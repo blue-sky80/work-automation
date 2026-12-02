@@ -1038,6 +1038,12 @@ def test_client_contacts_crud_and_primary(client):
     # 대표 담당자가 기존 clients 단일 담당자 칸에도 반영됨
     assert client.get(f"/api/clients/{customer['id']}").get_json()["data"]["manager_name"] == "박준영"
 
+    # 대표 여부를 보내지 않는 수정은 기존 대표 지정을 유지한다
+    response = client.put(
+        f"/api/contacts/{second['id']}", json={"name": "박준영", "role": "과장", "email": "jy.park@hanbit.co.kr"}
+    )
+    assert response.get_json()["data"]["is_primary"] == 1
+
     response = client.put(
         f"/api/contacts/{first['id']}",
         json={"name": "이서연", "role": "과장 · 총무팀", "phone": "010-3333-4444", "email": "lee@hanbit.co.kr"},

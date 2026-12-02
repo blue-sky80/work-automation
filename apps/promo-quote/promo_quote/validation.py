@@ -128,7 +128,7 @@ def parse_contact_payload(data: dict) -> dict:
         "phone": _s(data.get("phone")),
         "email": email,
         "memo": _s(data.get("memo")),
-        "is_primary": _bool(data.get("is_primary")),
+        "is_primary": _bool(data.get("is_primary")) if data.get("is_primary") is not None else None,
     }
     if errors:
         raise ValidationError(errors)

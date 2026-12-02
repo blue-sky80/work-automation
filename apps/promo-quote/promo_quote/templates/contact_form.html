@@ -40,6 +40,7 @@
     <div class="field span-2">
       <label style="display:flex;gap:8px;align-items:center;cursor:pointer">
         <input type="checkbox" name="is_primary" value="1" {{ 'checked' if contact.get('is_primary') }}>
+        <input type="hidden" name="is_primary" value="0">
         대표 담당자로 지정 (견적서·메일의 기본 수신자)
       </label>
     </div>

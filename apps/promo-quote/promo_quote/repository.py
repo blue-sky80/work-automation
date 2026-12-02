@@ -276,7 +276,8 @@ def create_contact(db: sqlite3.Connection, client_id: int, data: dict) -> dict:
 
 def update_contact(db: sqlite3.Connection, contact_id: int, data: dict) -> dict:
     contact = _contact_row(db, contact_id)
-    is_primary = bool(data.get("is_primary"))
+    requested = data.get("is_primary")
+    is_primary = bool(contact["is_primary"]) if requested is None else bool(requested)
     if is_primary:
         db.execute(
             "UPDATE client_contacts SET is_primary = 0 WHERE client_id = ? AND id <> ?",
