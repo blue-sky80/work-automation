@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · 판촉물 견적관리{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="code-big">{{ code }}</div>
+  <h1 style="margin-top:8px">{{ message }}</h1>
+  <p class="muted" style="margin-top:10px">요청을 처리하지 못했습니다. 주소를 확인하거나 대시보드로 돌아가 주세요.</p>
+  <div class="form-actions" style="justify-content:center">
+    <a class="btn btn-primary" href="{{ url_for('pages.index') }}">대시보드로</a>
+    <a class="btn" href="{{ url_for('pages.quotes') }}">견적서 목록</a>
+  </div>
+</div>
+{% endblock %}

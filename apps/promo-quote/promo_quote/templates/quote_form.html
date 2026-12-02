@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}{{ '새 견적서' if mode == 'new' else '견적서 수정' }} · 판촉물 견적관리{% endblock %}
+{% block content %}
+{% set editing = mode == 'edit' %}
+{% set totals = draft_totals(draft) %}
+<div class="breadcrumb">
+  <a href="{{ url_for('pages.quotes') }}">견적서</a> /
+  {% if editing %}<a href="{{ url_for('pages.quote_detail', quote_id=quote.id) }}">{{ quote.quote_no }}</a> / 수정{% else %}새 견적서{% endif %}
+</div>
+<div class="page-head">
+  <div>
+    <h1>{% if editing %}견적서 수정{% else %}새 견적서{% endif %}</h1>
+    <p class="sub">{% if editing %}저장하면 새 버전이 만들어지고, 기존 버전은 그대로 보관됩니다.{% else %}거래처와 품목을 입력하면 금액이 자동 계산됩니다.{% endif %}</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-ghost" href="{{ url_for('pages.quote_detail', quote_id=quote.id) if editing else url_for('pages.quotes') }}">취소</a>
+  </div>
+</div>
+
+{% if errors %}
+<div class="notice notice-warn">입력값을 확인해 주세요. 표시된 항목을 수정한 뒤 다시 저장하세요.</div>
+{% endif %}
+
+<form method="post" id="quote-form" class="stack" novalidate>
+  <section class="card">
+    <div class="card-head">
+      <h2>기본 정보</h2>
+      {% if editing %}<span class="hint">현재 v{{ quote.current_version }} → 저장 시 v{{ quote.current_version + 1 }}</span>{% endif %}
+    </div>
+    <div class="form-grid cols-3">
+      <div class="field">
+        <label for="client_id">거래처 <span class="req">*</span></label>
+        <select id="client_id" name="client_id" required class="{{ 'is-invalid' if errors.client_id }}">
+          <option value="">거래처를 선택하세요</option>
+          {% for client in clients %}
+          <option value="{{ client.id }}" {{ 'selected' if draft.client_id|string == client.id|string }}>{{ client.name }}{% if client.manager_name %} · {{ client.manager_name }}{% endif %}</option>
+          {% endfor %}
+        </select>
+        {% if errors.client_id %}<p class="error">{{ errors.client_id }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label for="quote_date">견적일 <span class="req">*</span></label>
+        <input type="date" id="quote_date" name="quote_date" value="{{ draft.quote_date }}" class="{{ 'is-invalid' if errors.quote_date }}">
+        {% if errors.quote_date %}<p class="error">{{ errors.quote_date }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label for="valid_until">유효기간</label>
+        <input type="date" id="valid_until" name="valid_until" value="{{ draft.valid_until }}" class="{{ 'is-invalid' if errors.valid_until }}">
+        {% if errors.valid_until %}<p class="error">{{ errors.valid_until }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label for="manager_name">담당자</label>
+        <input type="text" id="manager_name" name="manager_name" value="{{ draft.manager_name }}" placeholder="예: 김영업">
+      </div>
+      <div class="field">
+        <label for="status">상태</label>
+        <select id="status" name="status" class="{{ 'is-invalid' if errors.status }}">
+          {% for item in quote_statuses %}
+          <option value="{{ item }}" {{ 'selected' if draft.status == item }}>{{ item }}</option>
+          {% endfor %}
+        </select>
+        {% if errors.status %}<p class="error">{{ errors.status }}</p>{% endif %}
+      </div>
+    </div>
+    <div id="client-preview" class="client-preview" hidden></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>품목</h2>
+      <span class="hint">공급가액 = 수량 × 단가 (자동 계산)</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data items-table">
+        <thead>
+          <tr>
+            <th class="col-no">No</th>
+            <th>품명 <span class="req">*</span></th>
+            <th>규격 / 색상</th>
+            <th>인쇄방식</th>
+            <th style="width:90px">수량</th>
+            <th style="width:110px">단가(원)</th>
+            <th style="width:110px" class="num">공급가액</th>
+            <th>비고</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody id="item-rows">
+          {% for item in draft['items'] %}
+          <tr class="item-row">
+            <td class="col-no">{{ loop.index }}</td>
+            <td><input type="text" name="item_name" value="{{ item.name }}" placeholder="예: 스테인리스 텀블러" autocomplete="off"></td>
+            <td><input type="text" name="item_spec" value="{{ item.spec }}" placeholder="규격 / 색상" autocomplete="off"></td>
+            <td><input type="text" name="item_print_method" value="{{ item.print_method }}" list="print-methods" placeholder="인쇄방식" autocomplete="off"></td>
+            <td><input type="number" name="item_quantity" min="1" step="1" value="{{ item.quantity if item.quantity not in [None, ''] else 1 }}"></td>
+            <td><input type="number" name="item_unit_price" min="0" step="1" value="{{ item.unit_price if item.unit_price is not none else '' }}" placeholder="0"></td>
+            <td class="col-amount">0원</td>
+            <td><input type="text" name="item_note" value="{{ item.note }}" placeholder="비고" autocomplete="off"></td>
+            <td class="col-actions"><button type="button" class="row-actions" data-remove-row title="행 삭제" aria-label="행 삭제">&times;</button></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if errors.get('items') %}<p class="error" style="margin-top:8px">{{ errors.get('items') }}</p>{% endif %}
+    {% for key, message in errors.items() %}{% if key.startswith('item_') %}<p class="error" style="margin-top:4px">{{ message }}</p>{% endif %}{% endfor %}
+    <div class="form-actions">
+      <button type="button" class="btn btn-sm" id="add-item">+ 품목 행 추가</button>
+    </div>
+
+    <div class="picker no-print">
+      <div class="picker-head">
+        <strong>제품 카탈로그에서 추가</strong>
+        <span class="small muted">제품을 고르면 품명·규격·단가와 인쇄판비가 자동 입력됩니다.</span>
+      </div>
+      <input type="search" id="product-search" placeholder="제품명 · 카테고리 · 규격 검색" autocomplete="off">
+      <div class="picker-results" id="product-results"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>추가 비용</h2>
+      <span class="hint">인쇄판비(동판비), 배송비, 포장비 등</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data items-table">
+        <thead>
+          <tr>
+            <th class="col-no">No</th>
+            <th>항목명</th>
+            <th style="width:150px" class="num">금액(원)</th>
+            <th>비고</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody id="extra-rows">
+          {% for extra in draft['extras'] %}
+          <tr class="extra-row">
+            <td class="col-no">{{ loop.index }}</td>
+            <td><input type="text" name="extra_label" value="{{ extra.label }}" list="extra-labels" placeholder="예: 인쇄판비" autocomplete="off"></td>
+            <td><input type="text" name="extra_amount" inputmode="numeric" value="{{ extra.amount if extra.amount is not none else '' }}" placeholder="0" style="text-align:right"></td>
+            <td><input type="text" name="extra_note" value="{{ extra.note }}" placeholder="비고" autocomplete="off"></td>
+            <td class="col-actions"><button type="button" class="row-actions" data-remove-row title="행 삭제" aria-label="행 삭제">&times;</button></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn btn-sm" id="add-extra">+ 추가 비용 행 추가</button>
+    </div>
+  </section>
+
+  <div class="grid grid-2">
+    <section class="card">
+      <div class="card-head"><h2>비고</h2></div>
+      <div class="field">
+        <textarea name="memo" placeholder="납품 조건, 인쇄 사양, 결제 조건 등">{{ draft.memo }}</textarea>
+      </div>
+      {% if editing %}
+      <div class="divider"></div>
+      <div class="field">
+        <label for="change_note">수정 사유 <span class="muted small">(버전 이력에 남습니다)</span></label>
+        <textarea id="change_note" name="change_note" placeholder="예: 수량 300→350개, 텀블러 단가 조정"></textarea>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>금액 합계</h2><span class="hint">부가세 10% 자동</span></div>
+      <div class="totals-panel">
+        <div class="totals-row"><span>품목 합계</span><span id="total-item">{{ totals.item_total|won }}</span></div>
+        <div class="totals-row"><span>추가 비용</span><span id="total-extra">{{ totals.extra_total|won }}</span></div>
+        <div class="totals-row"><span>공급가액</span><span id="total-supply">{{ totals.supply_total|won }}</span></div>
+        <div class="totals-row"><span>부가세 (10%)</span><span id="total-vat">{{ totals.vat_total|won }}</span></div>
+        <div class="totals-row grand"><span>총합계</span><span id="total-grand">{{ totals.grand_total|won }}</span></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">금액은 저장 시 서버에서 다시 계산됩니다.</p>
+    </section>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{% if editing %}v{{ quote.current_version + 1 }}(으)로 저장{% else %}견적서 등록{% endif %}</button>
+    <a class="btn btn-ghost" href="{{ url_for('pages.quote_detail', quote_id=quote.id) if editing else url_for('pages.quotes') }}">취소</a>
+    {% if editing %}<span class="small muted">저장해도 v{{ quote.current_version }}은(는) 삭제되지 않습니다.</span>{% endif %}
+  </div>
+</form>
+
+<datalist id="print-methods">
+  <option value="실크인쇄"></option>
+  <option value="레이저인쇄"></option>
+  <option value="UV인쇄"></option>
+  <option value="전사인쇄"></option>
+  <option value="자수"></option>
+  <option value="날염"></option>
+  <option value="각인"></option>
+  <option value="인쇄없음"></option>
+</datalist>
+<datalist id="extra-labels">
+  <option value="인쇄판비"></option>
+  <option value="동판비"></option>
+  <option value="배송비"></option>
+  <option value="포장비"></option>
+  <option value="샘플비"></option>
+</datalist>
+
+<script type="application/json" id="clients-data">{{ clients|tojson }}</script>
+<script type="application/json" id="products-data">{{ products|tojson }}</script>
+{% endblock %}

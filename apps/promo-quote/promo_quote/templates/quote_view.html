@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}{{ quote.quote_no }} v{{ version.version }} · 견적서{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ url_for('pages.quotes') }}">견적서</a> / {{ quote.quote_no }}</div>
+
+<div class="quote-head">
+  <div>
+    <div class="quote-no">{{ quote.quote_no }} <span class="badge" data-status="{{ version.status }}">{{ version.status }}</span></div>
+    <div class="client">{{ version.client.name or quote.client_name }} · {{ version.quote_date|date_dot }} · v{{ version.version }}{% if is_current %} (현재){% endif %}</div>
+  </div>
+  <div class="quote-actions">
+    <a class="btn btn-primary" href="{{ url_for('pages.quote_edit', quote_id=quote.id) }}">수정 (새 버전)</a>
+    <a class="btn" href="{{ url_for('pages.quote_print', quote_id=quote.id, version=version.version) }}" target="_blank" rel="noopener">인쇄 / PDF</a>
+    <a class="btn" href="{{ url_for('pages.quote_versions', quote_id=quote.id) }}">버전 이력 ({{ versions|length }})</a>
+    <form class="inline-form" method="post" action="{{ url_for('pages.quote_delete', quote_id=quote.id) }}" data-confirm="{{ quote.quote_no }} 견적서와 모든 버전을 삭제할까요? 되돌릴 수 없습니다.">
+      <button class="btn btn-danger" type="submit">삭제</button>
+    </form>
+  </div>
+</div>
+
+{% if not is_current %}
+<div class="notice notice-warn">
+  현재 v{{ quote.current_version }}이 아니라 <strong>이전 버전 v{{ version.version }}</strong>을 보고 있습니다.
+  이 내용을 기준으로 새 버전을 만들려면 아래 “이 버전으로 복원”을 사용하세요.
+</div>
+{% endif %}
+
+<div class="version-bar no-print">
+  <form method="get" action="{{ url_for('pages.quote_detail', quote_id=quote.id) }}">
+    <label for="version-select" class="muted small">버전 보기</label>
+    <select id="version-select" name="version" data-autosubmit>
+      {% for row in versions|reverse %}
+      <option value="{{ row.version }}" {{ 'selected' if row.version == version.version }}>v{{ row.version }} · {{ row.created_at[:10]|date_dot }} · {{ row.change_note or '사유 없음' }}</option>
+      {% endfor %}
+    </select>
+    <noscript><button class="btn btn-sm" type="submit">보기</button></noscript>
+  </form>
+  <span class="muted small">저장 시각 {{ version.created_at }}</span>
+  {% if not is_current %}
+  <form method="post" action="{{ url_for('pages.quote_version_restore', quote_id=quote.id, version=version.version) }}" data-confirm="v{{ version.version }} 내용으로 새 버전을 만들까요?">
+    <input type="text" name="change_note" placeholder="복원 사유 (선택)" style="width:180px;padding:6px 10px;font-size:13px">
+    <button class="btn btn-sm btn-primary" type="submit">이 버전으로 복원</button>
+  </form>
+  {% endif %}
+</div>
+
+<div class="grid grid-side">
+  <div>
+    <section class="card">
+      <div class="card-head"><h2>견적 정보</h2></div>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="label">견적일</span><span class="value">{{ version.quote_date|date_dot }}</span></div>
+        <div class="meta-item"><span class="label">유효기간</span><span class="value">{{ version.valid_until|date_dot }}</span></div>
+        <div class="meta-item"><span class="label">담당자</span><span class="value">{{ version.manager_name or '-' }}</span></div>
+        <div class="meta-item"><span class="label">상태</span><span class="value"><span class="badge" data-status="{{ version.status }}">{{ version.status }}</span></span></div>
+      </div>
+      {% if version.memo %}
+      <div class="divider"></div>
+      <div class="small muted">비고</div>
+      <p style="margin:6px 0 0;white-space:pre-line">{{ version.memo }}</p>
+      {% endif %}
+    </section>
+
+    <section class="card flush">
+      <div class="card-head" style="padding:20px 22px 0;margin-bottom:10px">
+        <h2>품목</h2>
+        <span class="hint">{{ version['items']|length }}개 품목{% if version.extras %} · 추가 비용 {{ version.extras|length }}건{% endif %}</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th class="center" style="width:44px">No</th>
+              <th>품명</th>
+              <th>규격 / 색상</th>
+              <th>인쇄방식</th>
+              <th class="num">수량</th>
+              <th class="num">단가</th>
+              <th class="num">공급가액</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in version['items'] %}
+            <tr>
+              <td class="center">{{ loop.index }}</td>
+              <td class="row-title">{{ item.name }}</td>
+              <td>{{ item.spec or '-' }}</td>
+              <td>{{ item.print_method or '-' }}</td>
+              <td class="num">{{ item.quantity|comma }}</td>
+              <td class="num">{{ item.unit_price|won }}</td>
+              <td class="num">{{ item.supply_amount|won }}</td>
+              <td class="small muted">{{ item.note or '' }}</td>
+            </tr>
+            {% endfor %}
+            {% for extra in version.extras %}
+            <tr class="is-muted">
+              <td class="center">+</td>
+              <td>{{ extra.label }}</td>
+              <td colspan="3" class="muted small">추가 비용</td>
+              <td class="num"></td>
+              <td class="num">{{ extra.amount|won }}</td>
+              <td class="small muted">{{ extra.note or '' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;justify-content:flex-end;padding:16px 22px 22px">
+        <div class="totals-panel">
+          <div class="totals-row"><span>품목 합계</span><span>{{ (version.supply_total - (version.extras|sum(attribute='amount'))) |won }}</span></div>
+          <div class="totals-row"><span>추가 비용</span><span>{{ version.extras|sum(attribute='amount')|won }}</span></div>
+          <div class="totals-row"><span>공급가액</span><span>{{ version.supply_total|won }}</span></div>
+          <div class="totals-row"><span>부가세 (10%)</span><span>{{ version.vat_total|won }}</span></div>
+          <div class="totals-row grand"><span>총합계</span><span>{{ version.grand_total|won }}</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside>
+    <section class="card">
+      <div class="card-head"><h2>거래처</h2><a class="small" href="{{ url_for('pages.client_detail', client_id=quote.client_id) }}">열기</a></div>
+      <div class="client-box">
+        <div><span class="label">업체명</span>{{ version.client.name or '-' }}</div>
+        <div><span class="label">사업자번호</span>{{ version.client.business_no or '-' }}</div>
+        <div><span class="label">대표자</span>{{ version.client.ceo_name or '-' }}</div>
+        <div><span class="label">담당자</span>{{ version.client.manager_name or '-' }}</div>
+        <div><span class="label">연락처</span>{{ version.client.phone or '-' }}</div>
+        <div><span class="label">이메일</span>{{ version.client.email or '-' }}</div>
+        <div class="span-2" style="grid-column:1 / -1"><span class="label">주소</span>{{ version.client.address or '-' }}</div>
+      </div>
+      <p class="small muted" style="margin:12px 0 0">거래처 정보는 이 버전이 저장될 당시 값입니다.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>이 버전</h2></div>
+      <dl class="kv" style="grid-template-columns:82px 1fr">
+        <dt>버전</dt><dd>v{{ version.version }} / 전체 {{ versions|length }}</dd>
+        <dt>저장</dt><dd>{{ version.created_at }}</dd>
+        <dt>수정 사유</dt><dd style="white-space:pre-line">{{ version.change_note or '-' }}</dd>
+      </dl>
+      <div class="form-actions">
+        <a class="btn btn-sm" href="{{ url_for('pages.quote_compare', quote_id=quote.id) }}">버전 비교</a>
+        <a class="btn btn-sm" href="{{ url_for('pages.quote_print', quote_id=quote.id, version=version.version) }}" target="_blank" rel="noopener">인쇄 미리보기</a>
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

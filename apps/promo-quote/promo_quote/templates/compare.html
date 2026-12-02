@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}v{{ v1 }} ↔ v{{ v2 }} 비교 · {{ quote.quote_no }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ url_for('pages.quotes') }}">견적서</a> / <a href="{{ url_for('pages.quote_detail', quote_id=quote.id) }}">{{ quote.quote_no }}</a> / 버전 비교</div>
+<div class="page-head">
+  <div>
+    <h1>v{{ v1 }} ↔ v{{ v2 }} 변경 내역</h1>
+    <p class="sub">{{ quote.quote_no }} · {{ quote.client_name }}</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn" href="{{ url_for('pages.quote_versions', quote_id=quote.id) }}">버전 이력</a>
+    <a class="btn" href="{{ url_for('pages.quote_detail', quote_id=quote.id) }}">현재 견적서</a>
+  </div>
+</div>
+
+<form class="toolbar card" method="get" action="{{ url_for('pages.quote_compare', quote_id=quote.id) }}" style="padding:14px 16px">
+  <span class="muted small">기준</span>
+  <select name="v1">
+    {% for row in versions %}
+    <option value="{{ row.version }}" {{ 'selected' if row.version == v1 }}>v{{ row.version }} · {{ row.change_note or row.created_at[:10] }}</option>
+    {% endfor %}
+  </select>
+  <span class="muted">→</span>
+  <span class="muted small">비교</span>
+  <select name="v2">
+    {% for row in versions %}
+    <option value="{{ row.version }}" {{ 'selected' if row.version == v2 }}>v{{ row.version }} · {{ row.change_note or row.created_at[:10] }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-primary" type="submit">다시 비교</button>
+</form>
+
+<div class="diff-summary">
+  <span class="diff-chip">품목 변경 {{ diff.summary.item_changed }}</span>
+  <span class="diff-chip">품목 추가 {{ diff.summary.item_added }}</span>
+  <span class="diff-chip">품목 삭제 {{ diff.summary.item_removed }}</span>
+  {% if diff.meta_changes or diff.client_changes %}<span class="diff-chip">정보 변경 {{ diff.meta_changes|length + diff.client_changes|length }}</span>{% endif %}
+  {% if not diff.changed %}<span class="diff-chip down">변경 없음</span>{% endif %}
+</div>
+
+<section class="card">
+  <div class="card-head"><h2>금액 차이</h2><span class="hint">v{{ v2 }} − v{{ v1 }}</span></div>
+  <div class="table-wrap">
+    <table class="data diff">
+      <thead><tr><th>항목</th><th class="num">v{{ v1 }}</th><th class="num">v{{ v2 }}</th><th class="num">차이</th></tr></thead>
+      <tbody>
+        {% for key in ['supply_total', 'vat_total', 'grand_total'] %}
+        {% set row = diff.totals[key] %}
+        <tr>
+          <td>{{ row.label }}</td>
+          <td class="num before">{{ row.before|won }}</td>
+          <td class="num after">{{ row.after|won }}</td>
+          <td class="num">
+            {% if row.diff > 0 %}<span class="diff-up">+{{ row.diff|won }}</span>
+            {% elif row.diff < 0 %}<span class="diff-down">{{ row.diff|won }}</span>
+            {% else %}<span class="muted">0원</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>품목 변경</h2></div>
+  {% set changed_items = diff['items']|selectattr('status', 'ne', 'same')|list %}
+  {% if changed_items %}
+  <div class="table-wrap">
+    <table class="data diff">
+      <thead>
+        <tr><th>품명</th><th>규격</th><th>인쇄</th><th>변경 내용</th><th class="center">상태</th></tr>
+      </thead>
+      <tbody>
+        {% for item in changed_items %}
+        <tr class="{{ 'row-added' if item.status == 'added' else ('row-removed' if item.status == 'removed' else 'row-changed') }}">
+          <td class="row-title">{{ item.name }}</td>
+          <td>{{ item.spec or '-' }}</td>
+          <td>{{ item.print_method or '-' }}</td>
+          <td>
+            {% if item.status == 'added' %}
+              새 품목 · {{ item.after.quantity|comma }}개 × {{ item.after.unit_price|won }} = <strong>{{ item.after.supply_amount|won }}</strong>
+            {% elif item.status == 'removed' %}
+              삭제된 품목 · {{ item.before.quantity|comma }}개 × {{ item.before.unit_price|won }} = <strong>{{ item.before.supply_amount|won }}</strong>
+            {% else %}
+              {% for change in item.changes %}
+                <div>{{ change.label }}: <span class="before">{{ change.before|comma if change.field in ['quantity', 'unit_price', 'supply_amount'] else (change.before or '-') }}</span>
+                  <span class="diff-arrow">→</span>
+                  <strong>{{ change.after|comma if change.field in ['quantity', 'unit_price', 'supply_amount'] else (change.after or '-') }}</strong>
+                  {% if change.field in ['unit_price', 'supply_amount'] %}<span class="small muted">원</span>{% endif %}
+                </div>
+              {% endfor %}
+            {% endif %}
+          </td>
+          <td class="center">
+            {% if item.status == 'added' %}<span class="badge" data-status="확정">추가</span>
+            {% elif item.status == 'removed' %}<span class="badge" data-status="취소">삭제</span>
+            {% else %}<span class="badge" data-status="발송">변경</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">품목 변경이 없습니다.</div>
+  {% endif %}
+</section>
+
+{% if diff.extras|selectattr('status', 'ne', 'same')|list %}
+<section class="card">
+  <div class="card-head"><h2>추가 비용 변경</h2></div>
+  <div class="table-wrap">
+    <table class="data diff">
+      <thead><tr><th>항목</th><th>변경 내용</th><th class="center">상태</th></tr></thead>
+      <tbody>
+        {% for extra in diff.extras|selectattr('status', 'ne', 'same')|list %}
+        <tr class="{{ 'row-added' if extra.status == 'added' else ('row-removed' if extra.status == 'removed' else 'row-changed') }}">
+          <td class="row-title">{{ extra.label }}</td>
+          <td>
+            {% if extra.status == 'added' %}추가 · {{ extra.after.amount|won }}
+            {% elif extra.status == 'removed' %}삭제 · {{ extra.before.amount|won }}
+            {% else %}{{ extra.before.amount|won }} <span class="diff-arrow">→</span> <strong>{{ extra.after.amount|won }}</strong>{% endif %}
+          </td>
+          <td class="center"><span class="badge" data-status="{{ '확정' if extra.status == 'added' else ('취소' if extra.status == 'removed' else '발송') }}">{{ {'added': '추가', 'removed': '삭제', 'changed': '변경'}[extra.status] }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="card">
+  <div class="card-head"><h2>견적 정보 변경</h2></div>
+  {% if diff.meta_changes or diff.client_changes %}
+  <div class="table-wrap">
+    <table class="data diff">
+      <thead><tr><th>항목</th><th>v{{ v1 }}</th><th>v{{ v2 }}</th></tr></thead>
+      <tbody>
+        {% for change in diff.meta_changes + diff.client_changes %}
+        <tr class="row-changed">
+          <td>{{ change.label }}</td>
+          <td class="before">{{ change.before or '-' }}</td>
+          <td class="after">{{ change.after or '-' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">견적 정보 변경이 없습니다.</div>
+  {% endif %}
+</section>
+{% endblock %}

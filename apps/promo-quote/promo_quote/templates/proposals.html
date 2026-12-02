@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}제안서 만들기 · 판촉물 견적관리{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>제안서 만들기</h1>
+    <p class="sub">거래처와 추천 제품(또는 견적서)을 고르면 16:9 PPT 제안서를 만들어 바로 내려받을 수 있습니다.</p>
+  </div>
+</div>
+
+{% if errors %}
+<div class="notice notice-warn">
+  {% if errors.form %}{{ errors.form }}{% else %}입력값을 확인해 주세요.{% endif %}
+  {% for key, message in errors.items() if key != 'form' %}<div>{{ message }}</div>{% endfor %}
+</div>
+{% endif %}
+
+<form method="post" action="{{ url_for('pages.proposal_download') }}" class="proposal-layout" id="proposal-form">
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>기본 정보</h2></div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="client_id">대상 거래처 <span class="req">*</span></label>
+          <select id="client_id" name="client_id" required class="{{ 'is-invalid' if errors.client_id }}">
+            <option value="">거래처를 선택하세요</option>
+            {% for client in clients %}
+            <option value="{{ client.id }}" {{ 'selected' if form.get('client_id')|string == client.id|string }}>{{ client.name }}{% if client.manager_name %} · {{ client.manager_name }}{% endif %}</option>
+            {% endfor %}
+          </select>
+          {% if errors.client_id %}<p class="error">{{ errors.client_id }}</p>{% endif %}
+        </div>
+        <div class="field">
+          <label for="title">제안서 제목 <span class="req">*</span></label>
+          <input type="text" id="title" name="title" value="{{ form.get('title', '') }}" required class="{{ 'is-invalid' if errors.title }}" placeholder="예: 2026년 신년 판촉물 제안">
+          {% if errors.title %}<p class="error">{{ errors.title }}</p>{% endif %}
+        </div>
+        <div class="field span-2">
+          <label for="purpose">제안 목적 · 인사말</label>
+          <textarea id="purpose" name="purpose" placeholder="예: 귀사의 창립 20주년을 축하드립니다. 임직원과 고객께 드릴 기념품으로 실용성과 브랜드 노출을 함께 고려한 3종을 제안드립니다.">{{ form.get('purpose', '') }}</textarea>
+          <p class="help">비워 두면 기본 인사말로 자동 작성됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>추천 제품</h2>
+        <span class="hint">여러 개 선택할 수 있습니다.</span>
+      </div>
+      {% if errors.product_ids %}<p class="error">{{ errors.product_ids }}</p>{% endif %}
+      <div class="product-picker">
+        <input class="search" type="search" id="proposal-product-search" placeholder="제품명 · 카테고리 검색" autocomplete="off">
+        {% if products %}
+        <div class="product-list">
+          {% for product in products %}
+          <label class="product-option" data-name="{{ product.name }} {{ product.category }} {{ product.spec }}">
+            <input type="checkbox" name="product_ids" value="{{ product.id }}" {{ 'checked' if product.id|string in (form.get('product_ids') or [])|map('string')|list }}>
+            <span>
+              <span class="po-name">{{ product.name }}</span>
+              <span class="po-meta">{{ product.category }} · {{ product.spec or '규격 미등록' }} · MOQ {{ product.moq|comma }}개 · {{ product.base_price|won }}</span>
+            </span>
+          </label>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty">등록된 제품이 없습니다. <a href="{{ url_for('pages.product_new') }}">제품을 먼저 등록</a>하세요.</div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>또는 기존 견적서로 만들기</h2>
+        <span class="hint">견적서를 고르면 품목·금액 요약 슬라이드가 들어갑니다.</span>
+      </div>
+      <div class="field">
+        <label for="quote_id">견적서 선택</label>
+        <select id="quote_id" name="quote_id">
+          <option value="">사용하지 않음</option>
+          {% for quote in quotes %}
+          <option value="{{ quote.id }}" {{ 'selected' if form.get('quote_id')|string == quote.id|string }}>{{ quote.quote_no }} · {{ quote.client_name }} · {{ quote.grand_total|won }}</option>
+          {% endfor %}
+        </select>
+        {% if errors.quote_id %}<p class="error">{{ errors.quote_id }}</p>{% endif %}
+      </div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary style="cursor:pointer;font-weight:700">공급사 정보 (제안서에 표시)</summary>
+        <div class="form-grid" style="margin-top:14px">
+          <div class="field"><label for="supplier_name">상호</label><input type="text" id="supplier_name" name="supplier_name" value="{{ form.get('supplier_name') or supplier.supplier_name }}"></div>
+          <div class="field"><label for="supplier_business_no">사업자등록번호</label><input type="text" id="supplier_business_no" name="supplier_business_no" value="{{ form.get('supplier_business_no') or supplier.supplier_business_no }}"></div>
+          <div class="field"><label for="supplier_ceo">대표자</label><input type="text" id="supplier_ceo" name="supplier_ceo" value="{{ form.get('supplier_ceo') or supplier.supplier_ceo }}"></div>
+          <div class="field"><label for="supplier_phone">연락처</label><input type="text" id="supplier_phone" name="supplier_phone" value="{{ form.get('supplier_phone') or supplier.supplier_phone }}"></div>
+          <div class="field"><label for="supplier_email">이메일</label><input type="email" id="supplier_email" name="supplier_email" value="{{ form.get('supplier_email') or supplier.supplier_email }}"></div>
+          <div class="field"><label for="supplier_address">주소</label><input type="text" id="supplier_address" name="supplier_address" value="{{ form.get('supplier_address') or supplier.supplier_address }}"></div>
+          <div class="field span-2"><label for="supplier_bank">입금 계좌</label><input type="text" id="supplier_bank" name="supplier_bank" value="{{ form.get('supplier_bank') or supplier.supplier_bank }}"></div>
+        </div>
+        <p class="help" style="margin-top:8px">기본값은 <a href="{{ url_for('pages.settings') }}">설정</a>의 공급자 정보입니다.</p>
+      </details>
+    </section>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">제안서 PPT 다운로드</button>
+      <span class="small muted">.pptx 파일로 저장되어 PowerPoint·Keynote에서 바로 편집할 수 있습니다.</span>
+    </div>
+  </div>
+
+  <aside class="stack">
+    <section class="card">
+      <div class="card-head"><h2>슬라이드 구성</h2><span class="hint">16:9</span></div>
+      <ol class="slide-plan">
+        <li><span class="no">1</span><span>표지 · 수신 거래처, 제안명, 날짜, 공급사</span></li>
+        <li><span class="no">2</span><span>제안 요약 · 목적과 추천 포인트</span></li>
+        <li><span class="no">3</span><span>추천 제품 비교표 · 품명 / MOQ / 인쇄 / 단가 / 제작기간</span></li>
+        <li><span class="no">4</span><span>제품별 상세 또는 견적 요약</span></li>
+        <li><span class="no">5</span><span>진행 일정 · 시안 → 제작 → 검수 → 납품</span></li>
+        <li><span class="no">6</span><span>마무리 · 감사 인사와 연락처</span></li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>이런 때 사용하세요</h2></div>
+      <ul class="small muted" style="margin:0;padding-left:18px">
+        <li>신규 거래처 첫 제안</li>
+        <li>시즌·기념일 판촉물 제안</li>
+        <li>견적서와 함께 보내는 제안 자료</li>
+        <li>사내 검토용 요약 자료</li>
+      </ul>
+    </section>
+  </aside>
+</form>
+{% endblock %}

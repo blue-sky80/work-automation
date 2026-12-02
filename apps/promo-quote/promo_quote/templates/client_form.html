@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ '거래처 등록' if mode == 'new' else '거래처 수정' }} · 판촉물 견적관리{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ url_for('pages.clients') }}">거래처</a> / {{ '등록' if mode == 'new' else '수정' }}</div>
+<div class="page-head">
+  <div>
+    <h1>{{ '거래처 등록' if mode == 'new' else '거래처 수정' }}</h1>
+    <p class="sub">사업자등록번호·담당자 정보를 함께 저장하면 견적서에 바로 반영됩니다.</p>
+  </div>
+</div>
+
+<form method="post" class="card">
+  <div class="form-grid">
+    <div class="field">
+      <label for="name">업체명 <span class="req">*</span></label>
+      <input type="text" id="name" name="name" value="{{ client.get('name', '') }}" required autofocus class="{{ 'is-invalid' if errors.name }}">
+      {% if errors.name %}<p class="error">{{ errors.name }}</p>{% endif %}
+    </div>
+    <div class="field">
+      <label for="business_no">사업자등록번호</label>
+      <input type="text" id="business_no" name="business_no" value="{{ client.get('business_no', '') }}" placeholder="123-45-67890">
+    </div>
+    <div class="field">
+      <label for="ceo_name">대표자</label>
+      <input type="text" id="ceo_name" name="ceo_name" value="{{ client.get('ceo_name', '') }}">
+    </div>
+    <div class="field">
+      <label for="manager_name">담당자명</label>
+      <input type="text" id="manager_name" name="manager_name" value="{{ client.get('manager_name', '') }}">
+    </div>
+    <div class="field">
+      <label for="phone">연락처</label>
+      <input type="text" id="phone" name="phone" value="{{ client.get('phone', '') }}" placeholder="02-000-0000">
+    </div>
+    <div class="field">
+      <label for="email">이메일</label>
+      <input type="email" id="email" name="email" value="{{ client.get('email', '') }}" class="{{ 'is-invalid' if errors.email }}" placeholder="name@company.co.kr">
+      {% if errors.email %}<p class="error">{{ errors.email }}</p>{% endif %}
+    </div>
+    <div class="field span-2">
+      <label for="address">주소</label>
+      <input type="text" id="address" name="address" value="{{ client.get('address', '') }}">
+    </div>
+    <div class="field span-2">
+      <label for="memo">메모</label>
+      <textarea id="memo" name="memo" placeholder="발주 주기, 시안 선호도, 납품처 등">{{ client.get('memo', '') }}</textarea>
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">저장</button>
+    <a class="btn btn-ghost" href="{{ url_for('pages.clients') }}">취소</a>
+    {% if mode == 'edit' %}
+    <span class="spacer"></span>
+    <button class="btn btn-danger" type="submit" form="delete-client" formnovalidate>삭제</button>
+    {% endif %}
+  </div>
+</form>
+
+{% if mode == 'edit' %}
+<form id="delete-client" method="post" action="{{ url_for('pages.client_delete', client_id=client.id) }}" data-confirm="{{ client.name }} 거래처를 삭제할까요? 연결된 견적서가 있으면 삭제할 수 없습니다."></form>
+{% endif %}
+{% endblock %}

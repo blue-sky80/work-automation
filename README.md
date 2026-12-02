@@ -12,7 +12,9 @@ work-automation/
 ├── .gitignore
 ├── .env.example              # 환경변수 예시 (.env 로 복사해서 사용)
 ├── requirements.txt          # 의존성 목록
-├── pytest.ini                # pytest 설정 (src 를 import 경로에 추가)
+├── pytest.ini                # pytest 설정 (src, apps/promo-quote 를 import 경로에 추가)
+├── apps/
+│   └── promo-quote/          # 판촉물 업체용 견적관리 웹앱 (자세한 내용은 apps/promo-quote/README.md)
 ├── data/
 │   └── sample_sales.csv      # 예제 데이터
 ├── src/
@@ -24,7 +26,8 @@ work-automation/
 │   └── run_daily_report.py   # 일일 리포트 실행 엔트리포인트
 ├── tests/
 │   ├── test_reporter.py      # reporter 단위 테스트
-│   └── test_config.py        # config 단위 테스트
+│   ├── test_config.py        # config 단위 테스트
+│   └── test_promo_quote.py   # 판촉물 앱 테스트 (거래처·제품·견적 버전·스케줄·PPT)
 └── .github/
     └── workflows/
         └── ci.yml            # main push / PR 시 pytest 자동 실행
@@ -38,6 +41,25 @@ work-automation/
 
 새 자동화를 만들 때는 `src/automation/` 아래에 모듈을 추가하고,
 `scripts/` 에 실행 스크립트를 하나 더 두는 식으로 확장하면 됩니다.
+
+## 앱: 판촉물 견적관리 (`apps/promo-quote`)
+
+판촉물 업체 운영을 위한 **거래처 · 제품 카탈로그 · 견적서 버전관리 · 제작 스케줄 · 제안서(PPT)** 웹 프로그램입니다.
+Flask + SQLite로 만들어 별도 DB 없이 실행됩니다.
+
+```bash
+cd apps/promo-quote
+pip install -r ../../requirements.txt
+python3 -m flask --app app seed-demo   # (선택) 예제 데이터
+python3 app.py                         # http://127.0.0.1:5001
+```
+
+- 거래처/제품 등록 → 견적서 작성(금액·부가세 자동 계산) → 수정 시 `v2`, `v3` 새 버전 보관 → 버전 비교·복원
+- 스케줄(시안·제작·검수·납품) D-day 관리, 오늘/이번 주/지연 필터
+- 거래처와 추천 제품(또는 견적서)을 골라 **제안서 `.pptx` 다운로드**
+- A4 인쇄 레이아웃으로 견적서 출력·PDF 저장
+
+자세한 기능, 화면, API, 데이터 위치는 [apps/promo-quote/README.md](apps/promo-quote/README.md)를 참고하세요.
 
 ## 로컬 실행 방법
 
@@ -85,7 +107,7 @@ python scripts/run_daily_report.py --format xlsx --output-dir reports
 pytest
 ```
 
-`pytest.ini` 의 `pythonpath = src` 설정 덕분에 `src` 를 별도로 설치하지 않아도 됩니다.
+`pytest.ini` 의 `pythonpath = src apps/promo-quote` 설정 덕분에 별도 설치 없이 두 패키지를 모두 import 할 수 있습니다.
 특정 파일만 돌리려면 `pytest tests/test_reporter.py -v` 처럼 실행합니다.
 
 ## CI

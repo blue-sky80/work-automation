@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}설정 · 판촉물 견적관리{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>설정</h1>
+    <p class="sub">공급자 정보는 견적서 인쇄와 제안서 PPT에 그대로 표시됩니다.</p>
+  </div>
+</div>
+
+<form method="post" class="card">
+  <div class="card-head"><h2>공급자 정보</h2><span class="hint">견적서 · 제안서 공통</span></div>
+  <div class="form-grid">
+    <div class="field">
+      <label for="supplier_name">상호</label>
+      <input type="text" id="supplier_name" name="supplier_name" value="{{ supplier.supplier_name }}" placeholder="예: (주)판촉마루">
+    </div>
+    <div class="field">
+      <label for="supplier_business_no">사업자등록번호</label>
+      <input type="text" id="supplier_business_no" name="supplier_business_no" value="{{ supplier.supplier_business_no }}" placeholder="123-45-67890">
+    </div>
+    <div class="field">
+      <label for="supplier_ceo">대표자</label>
+      <input type="text" id="supplier_ceo" name="supplier_ceo" value="{{ supplier.supplier_ceo }}">
+    </div>
+    <div class="field">
+      <label for="supplier_phone">연락처</label>
+      <input type="text" id="supplier_phone" name="supplier_phone" value="{{ supplier.supplier_phone }}" placeholder="02-000-0000">
+    </div>
+    <div class="field">
+      <label for="supplier_email">이메일</label>
+      <input type="email" id="supplier_email" name="supplier_email" value="{{ supplier.supplier_email }}">
+    </div>
+    <div class="field">
+      <label for="supplier_address">주소</label>
+      <input type="text" id="supplier_address" name="supplier_address" value="{{ supplier.supplier_address }}">
+    </div>
+    <div class="field span-2">
+      <label for="supplier_bank">입금 계좌</label>
+      <input type="text" id="supplier_bank" name="supplier_bank" value="{{ supplier.supplier_bank }}" placeholder="예: 우리은행 1002-345-678901 (주)판촉마루">
+    </div>
+    <div class="field span-2">
+      <label for="supplier_note">기본 안내 문구</label>
+      <textarea id="supplier_note" name="supplier_note" placeholder="견적서 비고가 비어 있을 때 표시됩니다.">{{ supplier.supplier_note }}</textarea>
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">저장</button>
+  </div>
+</form>
+
+<section class="card">
+  <div class="card-head"><h2>데이터 · 실행 정보</h2></div>
+  <dl class="kv">
+    <dt>저장 방식</dt><dd>이 PC의 SQLite 파일 (<span class="code">apps/promo-quote/data/promo_quote.db</span>)</dd>
+    <dt>예제 데이터</dt><dd><span class="code">flask --app app seed-demo</span> — 빈 DB일 때만 예제 거래처·제품·견적·일정을 넣습니다.</dd>
+    <dt>데이터 초기화</dt><dd>앱을 종료한 뒤 <span class="code">data/promo_quote.db</span> 파일을 지우고 다시 실행하세요.</dd>
+    <dt>백업</dt><dd>같은 DB 파일을 복사해 두면 됩니다.</dd>
+  </dl>
+</section>
+{% endblock %}

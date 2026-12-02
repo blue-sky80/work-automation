@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}대시보드 · 판촉물 견적관리{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div>
+    <h1>오늘의 판촉물 업무</h1>
+    <p>거래처·제품·견적 버전·납기 일정을 한 화면에서 관리하고, 제안서 PPT까지 바로 만들어 보세요.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('pages.quote_new') }}">+ 새 견적서</a>
+    <a class="btn" href="{{ url_for('pages.proposals') }}">제안서 만들기</a>
+    <a class="btn" href="{{ url_for('pages.schedule_new') }}">일정 등록</a>
+  </div>
+</section>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="label">등록 거래처</div>
+    <div class="value">{{ stats.client_count }}<small>곳</small></div>
+    <div class="foot"><a href="{{ url_for('pages.clients') }}">거래처 관리 →</a></div>
+  </div>
+  <div class="stat-card">
+    <div class="label">등록 제품</div>
+    <div class="value">{{ stats.product_count }}<small>종</small></div>
+    <div class="foot"><a href="{{ url_for('pages.products') }}">제품 카탈로그 →</a></div>
+  </div>
+  <div class="stat-card">
+    <div class="label">이번 달 견적 금액</div>
+    <div class="value">{{ stats.month_total|won }}</div>
+    <div class="foot">견적서 {{ stats.quote_count }}건 · 확정 {{ stats.status_counts.get('확정', 0) }}건</div>
+  </div>
+  <div class="stat-card {{ 'is-alert' if stats.overdue_count }}">
+    <div class="label">일정</div>
+    <div class="value">{{ stats.today_count }}<small>건 오늘</small></div>
+    <div class="foot">{% if stats.overdue_count %}<span style="color:var(--danger);font-weight:700">지연 {{ stats.overdue_count }}건</span>{% else %}지연 없음{% endif %} · <a href="{{ url_for('pages.schedules') }}">전체 일정 →</a></div>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <div>
+    <section class="card flush">
+      <div class="card-head" style="padding:20px 22px 0;margin-bottom:10px">
+        <h2>최근 견적서</h2>
+        <a class="small" href="{{ url_for('pages.quotes') }}">전체 보기 →</a>
+      </div>
+      <div class="table-wrap">
+        {% if quotes %}
+        <table class="data">
+          <thead>
+            <tr>
+              <th>견적번호</th>
+              <th>거래처</th>
+              <th>견적일</th>
+              <th class="center">버전</th>
+              <th class="center">상태</th>
+              <th class="num">총합계</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for quote in quotes %}
+            <tr>
+              <td><a class="row-title" href="{{ url_for('pages.quote_detail', quote_id=quote.id) }}">{{ quote.quote_no }}</a></td>
+              <td>{{ quote.client_name }}</td>
+              <td class="nowrap">{{ quote.quote_date|date_dot }}</td>
+              <td class="center">v{{ quote.current_version }}</td>
+              <td class="center"><span class="badge" data-status="{{ quote.status }}">{{ quote.status or '작성중' }}</span></td>
+              <td class="num">{{ quote.grand_total|won }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="empty" style="margin:0 20px 20px">
+          <strong>아직 견적서가 없습니다</strong>
+          거래처를 등록하고 첫 견적서를 만들어 보세요.
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>다가오는 일정</h2>
+        <a class="small" href="{{ url_for('pages.schedules') }}">스케줄 보기 →</a>
+      </div>
+      {% if stats.upcoming %}
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>일정</th><th>단계</th><th>거래처</th><th class="center">마감</th><th class="center">D-day</th></tr>
+          </thead>
+          <tbody>
+            {% for row in stats.upcoming %}
+            <tr>
+              <td class="row-title">{{ row.title }}</td>
+              <td><span class="tag">{{ row.stage }}</span></td>
+              <td>{{ row.client_name or '-' }}</td>
+              <td class="center nowrap">{{ row.due_date|date_dot }}</td>
+              <td class="center">
+                <span class="badge badge-dday" data-dday="{{ 'overdue' if row.is_overdue else ('today' if row.dday == 0 else ('urgent' if row.is_urgent else 'normal')) }}">{{ row.dday_label }}</span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty">예정된 일정이 없습니다. <a href="{{ url_for('pages.schedule_new') }}">일정을 등록</a>해 보세요.</div>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside>
+    <section class="card">
+      <div class="card-head"><h2>빠른 시작</h2></div>
+      <div class="stack">
+        <a class="btn btn-block" href="{{ url_for('pages.client_new') }}">+ 거래처 등록</a>
+        <a class="btn btn-block" href="{{ url_for('pages.product_new') }}">+ 제품 등록</a>
+        <a class="btn btn-block" href="{{ url_for('pages.quote_new') }}">+ 견적서 작성</a>
+        <a class="btn btn-block" href="{{ url_for('pages.proposals') }}">+ 제안서 PPT 만들기</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>견적 상태</h2></div>
+      <ul class="timeline">
+        {% for status in quote_statuses %}
+        <li>
+          <span class="badge" data-status="{{ status }}">{{ status }}</span>
+          <span class="vnote muted">{{ loop.index }}번째 단계</span>
+          <strong>{{ stats.status_counts.get(status, 0) }}건</strong>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </aside>
+</div>
+
+{% endblock %}

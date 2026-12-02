@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}거래처 · 판촉물 견적관리{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>거래처</h1>
+    <p class="sub">업체 정보를 등록하면 견적서 작성 시 자동으로 불러옵니다.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary" href="{{ url_for('pages.client_new') }}">+ 거래처 등록</a>
+  </div>
+</div>
+
+<form class="toolbar" method="get" action="{{ url_for('pages.clients') }}">
+  <input class="search" type="search" name="q" value="{{ q }}" placeholder="업체명 · 담당자 · 연락처 검색">
+  <button class="btn" type="submit">검색</button>
+  {% if q %}<a class="btn btn-ghost" href="{{ url_for('pages.clients') }}">초기화</a>{% endif %}
+  <span class="muted small">전체 {{ clients|length }}곳</span>
+</form>
+
+<section class="card flush">
+  {% if clients %}
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>업체명</th>
+          <th>담당자</th>
+          <th>연락처</th>
+          <th>이메일</th>
+          <th class="center">견적</th>
+          <th class="actions">관리</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for client in clients %}
+        <tr>
+          <td>
+            <a class="row-title" href="{{ url_for('pages.client_detail', client_id=client.id) }}">{{ client.name }}</a>
+            {% if client.business_no %}<div class="row-sub">{{ client.business_no }}</div>{% endif %}
+          </td>
+          <td>{{ client.manager_name or '-' }}{% if client.ceo_name %}<div class="row-sub">대표 {{ client.ceo_name }}</div>{% endif %}</td>
+          <td class="nowrap">{{ client.phone or '-' }}</td>
+          <td>{{ client.email or '-' }}</td>
+          <td class="center">{{ client.quote_count }}건</td>
+          <td class="actions">
+            <a class="btn btn-sm" href="{{ url_for('pages.quote_new') }}?client_id={{ client.id }}">견적</a>
+            <a class="btn btn-sm" href="{{ url_for('pages.client_edit', client_id=client.id) }}">수정</a>
+            <form class="inline-form" method="post" action="{{ url_for('pages.client_delete', client_id=client.id) }}" data-confirm="{{ client.name }} 거래처를 삭제할까요? 연결된 견적서가 있으면 삭제할 수 없습니다.">
+              <button class="btn btn-sm btn-danger" type="submit">삭제</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty" style="margin:20px">
+    <strong>{% if q %}검색 결과가 없습니다{% else %}등록된 거래처가 없습니다{% endif %}</strong>
+    {% if q %}다른 검색어로 찾아보세요.{% else %}첫 거래처를 등록하면 견적서 작성이 빨라집니다.{% endif %}
+    <div class="form-actions" style="justify-content:center">
+      <a class="btn btn-primary" href="{{ url_for('pages.client_new') }}">+ 거래처 등록</a>
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

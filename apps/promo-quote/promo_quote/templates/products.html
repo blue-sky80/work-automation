@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}제품관리 · 판촉물 견적관리{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>제품관리</h1>
+    <p class="sub">판촉물 카탈로그를 등록해 두면 견적서 품목과 제안서에 바로 불러올 수 있습니다.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary" href="{{ url_for('pages.product_new') }}">+ 제품 등록</a>
+  </div>
+</div>
+
+<form class="toolbar" method="get" action="{{ url_for('pages.products') }}">
+  <input class="search" type="search" name="q" value="{{ q }}" placeholder="제품명 · 규격 · 색상 검색">
+  <select name="category">
+    <option value="">전체 카테고리</option>
+    {% for item in categories %}
+    <option value="{{ item }}" {{ 'selected' if category == item }}>{{ item }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn" type="submit">검색</button>
+  {% if q or category %}<a class="btn btn-ghost" href="{{ url_for('pages.products') }}">초기화</a>{% endif %}
+  <span class="muted small">전체 {{ products|length }}종</span>
+</form>
+
+{% if products %}
+<div class="grid grid-3">
+  {% for product in products %}
+  <section class="card">
+    <div class="card-head" style="margin-bottom:10px">
+      <span class="tag">{{ product.category }}</span>
+      <span class="small muted">{{ product.lead_days }}일 소요</span>
+    </div>
+    <h2 style="font-size:17px">{{ product.name }}</h2>
+    <p class="muted small" style="margin:6px 0 12px">{{ product.spec or '규격 미등록' }}{% if product.colors %} · {{ product.colors }}{% endif %}</p>
+    <dl class="kv" style="grid-template-columns:92px 1fr;font-size:13px">
+      <dt>기준 단가</dt><dd><strong>{{ product.base_price|won }}</strong></dd>
+      <dt>최소 수량</dt><dd>{{ product.moq|comma }}개</dd>
+      <dt>인쇄판비</dt><dd>{{ product.plate_cost|won }}</dd>
+      <dt>인쇄 방식</dt><dd>{{ product.print_methods_text or '협의' }}</dd>
+    </dl>
+    {% if product.note %}<p class="small muted" style="margin:10px 0 0;white-space:pre-line">{{ product.note }}</p>{% endif %}
+    <div class="form-actions">
+      <a class="btn btn-sm" href="{{ url_for('pages.product_edit', product_id=product.id) }}">수정</a>
+      <a class="btn btn-sm btn-primary" href="{{ url_for('pages.quote_new') }}?product_id={{ product.id }}">견적에 추가</a>
+      <form class="inline-form" method="post" action="{{ url_for('pages.product_delete', product_id=product.id) }}" data-confirm="{{ product.name }} 제품을 삭제할까요? 이미 만든 견적서에는 영향이 없습니다.">
+        <button class="btn btn-sm btn-danger" type="submit">삭제</button>
+      </form>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% else %}
+<section class="card">
+  <div class="empty">
+    <strong>{% if q or category %}조건에 맞는 제품이 없습니다{% else %}등록된 제품이 없습니다{% endif %}</strong>
+    제품을 등록하면 견적서 작성 시 품명·규격·단가·판비가 자동으로 채워집니다.
+    <div class="form-actions" style="justify-content:center">
+      <a class="btn btn-primary" href="{{ url_for('pages.product_new') }}">+ 제품 등록</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

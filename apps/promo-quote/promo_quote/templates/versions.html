@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ quote.quote_no }} 버전 이력 · 견적서{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ url_for('pages.quotes') }}">견적서</a> / <a href="{{ url_for('pages.quote_detail', quote_id=quote.id) }}">{{ quote.quote_no }}</a> / 버전 이력</div>
+<div class="page-head">
+  <div>
+    <h1>버전 이력</h1>
+    <p class="sub">{{ quote.quote_no }} · {{ quote.client_name }} · 현재 v{{ quote.current_version }} · 총 {{ versions|length }}개 버전</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn" href="{{ url_for('pages.quote_detail', quote_id=quote.id) }}">현재 견적서</a>
+    <a class="btn btn-primary" href="{{ url_for('pages.quote_edit', quote_id=quote.id) }}">수정 (새 버전)</a>
+  </div>
+</div>
+
+<section class="card">
+  <div class="card-head"><h2>저장된 버전</h2><span class="hint">수정할 때마다 이전 내용이 그대로 보관됩니다.</span></div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th class="center" style="width:64px">버전</th>
+          <th>수정 사유</th>
+          <th>저장 시각</th>
+          <th>견적일</th>
+          <th class="center">상태</th>
+          <th class="num">공급가액</th>
+          <th class="num">부가세</th>
+          <th class="num">총합계</th>
+          <th class="actions">관리</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in versions|reverse %}
+        <tr>
+          <td class="center">
+            <strong>v{{ row.version }}</strong>
+            {% if row.version == quote.current_version %}<div class="row-sub">현재</div>{% endif %}
+          </td>
+          <td>{{ row.change_note or '-' }}</td>
+          <td class="small nowrap">{{ row.created_at }}</td>
+          <td class="nowrap">{{ row.quote_date|date_dot }}</td>
+          <td class="center"><span class="badge" data-status="{{ row.status }}">{{ row.status }}</span></td>
+          <td class="num">{{ row.supply_total|won }}</td>
+          <td class="num">{{ row.vat_total|won }}</td>
+          <td class="num">{{ row.grand_total|won }}</td>
+          <td class="actions">
+            <a class="btn btn-sm" href="{{ url_for('pages.quote_detail', quote_id=quote.id, version=row.version) }}">보기</a>
+            {% if row.version != quote.current_version %}
+            <form class="inline-form" method="post" action="{{ url_for('pages.quote_version_restore', quote_id=quote.id, version=row.version) }}" data-confirm="v{{ row.version }} 내용으로 새 버전을 만들까요?">
+              <button class="btn btn-sm" type="submit">복원</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>두 버전 비교</h2><span class="hint">품목·수량·단가·총액 차이를 확인합니다.</span></div>
+  {% if default_v1 %}
+  <form class="toolbar" method="get" action="{{ url_for('pages.quote_compare', quote_id=quote.id) }}">
+    <select name="v1">
+      {% for row in versions %}
+      <option value="{{ row.version }}" {{ 'selected' if row.version == default_v1 }}>v{{ row.version }} · {{ row.created_at[:16] }}</option>
+      {% endfor %}
+    </select>
+    <span class="muted">↔</span>
+    <select name="v2">
+      {% for row in versions %}
+      <option value="{{ row.version }}" {{ 'selected' if row.version == default_v2 }}>v{{ row.version }} · {{ row.created_at[:16] }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary" type="submit">비교하기</button>
+  </form>
+  {% else %}
+  <div class="empty">비교하려면 버전이 2개 이상 필요합니다. 견적서를 수정해 v2를 만들어 보세요.</div>
+  {% endif %}
+</section>
+{% endblock %}

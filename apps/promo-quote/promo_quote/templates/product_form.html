@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ '제품 등록' if mode == 'new' else '제품 수정' }} · 판촉물 견적관리{% endblock %}
+{% block content %}
+{% set selected_methods = product.get('print_methods', []) or [] %}
+<div class="breadcrumb"><a href="{{ url_for('pages.products') }}">제품관리</a> / {{ '등록' if mode == 'new' else '수정' }}</div>
+<div class="page-head">
+  <div>
+    <h1>{{ '제품 등록' if mode == 'new' else '제품 수정' }}</h1>
+    <p class="sub">카테고리·기준 단가·판비·제작 기간을 저장하면 견적과 일정, 제안서가 자동으로 계산됩니다.</p>
+  </div>
+</div>
+
+<form method="post" class="card">
+  <div class="form-grid">
+    <div class="field">
+      <label for="name">제품명 <span class="req">*</span></label>
+      <input type="text" id="name" name="name" value="{{ product.get('name', '') }}" required autofocus class="{{ 'is-invalid' if errors.name }}">
+      {% if errors.name %}<p class="error">{{ errors.name }}</p>{% endif %}
+    </div>
+    <div class="field">
+      <label for="category">카테고리</label>
+      <select id="category" name="category">
+        {% for item in categories %}
+        <option value="{{ item }}" {{ 'selected' if product.get('category') == item }}>{{ item }}</option>
+        {% endfor %}
+      </select>
+      {% if errors.category %}<p class="error">{{ errors.category }}</p>{% endif %}
+    </div>
+    <div class="field">
+      <label for="spec">규격 / 소재</label>
+      <input type="text" id="spec" name="spec" value="{{ product.get('spec', '') }}" placeholder="예: 350ml / 스테인리스 이중진공">
+    </div>
+    <div class="field">
+      <label for="colors">색상 옵션</label>
+      <input type="text" id="colors" name="colors" value="{{ product.get('colors', '') }}" placeholder="예: 화이트, 블랙, 네이비">
+    </div>
+    <div class="field">
+      <label for="moq">최소주문수량 (MOQ)</label>
+      <input type="number" id="moq" name="moq" min="1" step="1" value="{{ product.get('moq', 100) }}" class="{{ 'is-invalid' if errors.moq }}">
+      {% if errors.moq %}<p class="error">{{ errors.moq }}</p>{% endif %}
+    </div>
+    <div class="field">
+      <label for="base_price">기준 단가 (원)</label>
+      <input type="number" id="base_price" name="base_price" min="0" step="1" value="{{ product.get('base_price', '') }}" placeholder="0" class="{{ 'is-invalid' if errors.base_price }}">
+      {% if errors.base_price %}<p class="error">{{ errors.base_price }}</p>{% endif %}
+    </div>
+    <div class="field">
+      <label for="plate_cost">기본 인쇄판비 (원)</label>
+      <input type="number" id="plate_cost" name="plate_cost" min="0" step="1" value="{{ product.get('plate_cost', '') }}" placeholder="0" class="{{ 'is-invalid' if errors.plate_cost }}">
+      {% if errors.plate_cost %}<p class="error">{{ errors.plate_cost }}</p>{% endif %}
+    </div>
+    <div class="field">
+      <label for="lead_days">예상 제작 소요일 (일)</label>
+      <input type="number" id="lead_days" name="lead_days" min="0" step="1" value="{{ product.get('lead_days', 7) }}" class="{{ 'is-invalid' if errors.lead_days }}">
+      {% if errors.lead_days %}<p class="error">{{ errors.lead_days }}</p>{% endif %}
+    </div>
+    <div class="field span-2">
+      <label>지원 인쇄 방식</label>
+      <div class="method-grid">
+        {% for method in ['실크인쇄', '레이저인쇄', 'UV인쇄', '전사인쇄', '자수', '날염', '각인', '인쇄없음'] %}
+        <label class="check-chip">
+          <input type="checkbox" name="print_methods" value="{{ method }}" {{ 'checked' if method in selected_methods }}>
+          <span>{{ method }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="field span-2">
+      <label for="note">특징 / 메모</label>
+      <textarea id="note" name="note" placeholder="보온 시간, 포장 방식, 인증 정보 등">{{ product.get('note', '') }}</textarea>
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">저장</button>
+    <a class="btn btn-ghost" href="{{ url_for('pages.products') }}">취소</a>
+    {% if mode == 'edit' %}
+    <span class="spacer"></span>
+    <button class="btn btn-danger" type="submit" form="delete-product" formnovalidate>삭제</button>
+    {% endif %}
+  </div>
+</form>
+
+{% if mode == 'edit' %}
+<form id="delete-product" method="post" action="{{ url_for('pages.product_delete', product_id=product.id) }}" data-confirm="{{ product.name }} 제품을 삭제할까요? 이미 만든 견적서에는 영향이 없습니다."></form>
+{% endif %}
+{% endblock %}

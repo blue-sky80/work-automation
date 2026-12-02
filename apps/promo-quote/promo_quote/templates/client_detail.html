@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ client.name }} · 거래처{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ url_for('pages.clients') }}">거래처</a> / {{ client.name }}</div>
+<div class="page-head">
+  <div>
+    <h1>{{ client.name }}</h1>
+    <p class="sub">{{ client.business_no or '사업자번호 미등록' }}{% if client.ceo_name %} · 대표 {{ client.ceo_name }}{% endif %}</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary" href="{{ url_for('pages.quote_new') }}?client_id={{ client.id }}">+ 견적서 작성</a>
+    <a class="btn" href="{{ url_for('pages.client_edit', client_id=client.id) }}">수정</a>
+    <form class="inline-form" method="post" action="{{ url_for('pages.client_delete', client_id=client.id) }}" data-confirm="{{ client.name }} 거래처를 삭제할까요? 연결된 견적서가 있으면 삭제할 수 없습니다.">
+      <button class="btn btn-danger" type="submit">삭제</button>
+    </form>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <div>
+    <section class="card">
+      <div class="card-head"><h2>견적서</h2><span class="hint">{{ quotes|length }}건</span></div>
+      {% if quotes %}
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>견적번호</th><th>견적일</th><th class="center">버전</th><th class="center">상태</th><th class="num">총합계</th></tr></thead>
+          <tbody>
+            {% for quote in quotes %}
+            <tr>
+              <td><a class="row-title" href="{{ url_for('pages.quote_detail', quote_id=quote.id) }}">{{ quote.quote_no }}</a></td>
+              <td class="nowrap">{{ quote.quote_date|date_dot }}</td>
+              <td class="center">v{{ quote.current_version }}</td>
+              <td class="center"><span class="badge" data-status="{{ quote.status }}">{{ quote.status or '작성중' }}</span></td>
+              <td class="num">{{ quote.grand_total|won }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty">이 거래처의 견적서가 없습니다. <a href="{{ url_for('pages.quote_new') }}?client_id={{ client.id }}">첫 견적서 작성</a></div>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>관련 일정</h2><a class="small" href="{{ url_for('pages.schedule_new') }}?client_id={{ client.id }}">+ 일정 추가</a></div>
+      {% if schedules %}
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>일정</th><th>단계</th><th class="center">마감</th><th class="center">상태</th><th class="center">D-day</th></tr></thead>
+          <tbody>
+            {% for row in schedules %}
+            <tr>
+              <td class="row-title">{{ row.title }}</td>
+              <td><span class="tag">{{ row.stage }}</span></td>
+              <td class="center nowrap">{{ row.due_date|date_dot }}</td>
+              <td class="center"><span class="badge" data-status="{{ row.status }}">{{ row.status }}</span></td>
+              <td class="center"><span class="badge badge-dday" data-dday="{{ 'overdue' if row.is_overdue else ('today' if row.dday == 0 else ('urgent' if row.is_urgent else 'normal')) }}">{{ row.dday_label }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty">등록된 일정이 없습니다.</div>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside class="card">
+    <div class="card-head"><h2>거래처 정보</h2></div>
+    <dl class="kv">
+      <dt>업체명</dt><dd>{{ client.name }}</dd>
+      <dt>사업자등록번호</dt><dd>{{ client.business_no or '-' }}</dd>
+      <dt>대표자</dt><dd>{{ client.ceo_name or '-' }}</dd>
+      <dt>담당자</dt><dd>{{ client.manager_name or '-' }}</dd>
+      <dt>연락처</dt><dd>{{ client.phone or '-' }}</dd>
+      <dt>이메일</dt><dd>{{ client.email or '-' }}</dd>
+      <dt>주소</dt><dd>{{ client.address or '-' }}</dd>
+      <dt>메모</dt><dd style="white-space:pre-line">{{ client.memo or '-' }}</dd>
+      <dt>등록일</dt><dd>{{ client.created_at[:10]|date_dot }}</dd>
+    </dl>
+  </aside>
+</div>
+{% endblock %}

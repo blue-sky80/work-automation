@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}견적서 · 판촉물 견적관리{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>견적서</h1>
+    <p class="sub">수정할 때마다 v1, v2, v3… 새 버전으로 보관되어 언제든 비교·복원할 수 있습니다.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary" href="{{ url_for('pages.quote_new') }}">+ 새 견적서</a>
+  </div>
+</div>
+
+<form class="toolbar" method="get" action="{{ url_for('pages.quotes') }}">
+  <input class="search" type="search" name="q" value="{{ q }}" placeholder="견적번호 · 거래처 · 담당자 검색">
+  <select name="status">
+    <option value="">전체 상태</option>
+    {% for item in quote_statuses %}
+    <option value="{{ item }}" {{ 'selected' if status == item }}>{{ item }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn" type="submit">검색</button>
+  {% if q or status %}<a class="btn btn-ghost" href="{{ url_for('pages.quotes') }}">초기화</a>{% endif %}
+  <span class="muted small">{{ quotes|length }}건</span>
+</form>
+
+<section class="card flush">
+  {% if quotes %}
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>견적번호</th>
+          <th>거래처</th>
+          <th>견적일</th>
+          <th>유효기간</th>
+          <th class="center">버전</th>
+          <th class="center">상태</th>
+          <th class="num">공급가액</th>
+          <th class="num">총합계</th>
+          <th class="actions">관리</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for quote in quotes %}
+        <tr>
+          <td><a class="row-title" href="{{ url_for('pages.quote_detail', quote_id=quote.id) }}">{{ quote.quote_no }}</a>
+            {% if quote.manager_name %}<div class="row-sub">담당 {{ quote.manager_name }}</div>{% endif %}
+          </td>
+          <td>{{ quote.client_name }}</td>
+          <td class="nowrap">{{ quote.quote_date|date_dot }}</td>
+          <td class="nowrap">{{ quote.valid_until|date_dot }}</td>
+          <td class="center"><a href="{{ url_for('pages.quote_versions', quote_id=quote.id) }}">v{{ quote.current_version }}</a></td>
+          <td class="center"><span class="badge" data-status="{{ quote.status }}">{{ quote.status or '작성중' }}</span></td>
+          <td class="num">{{ quote.supply_total|won }}</td>
+          <td class="num"><strong>{{ quote.grand_total|won }}</strong></td>
+          <td class="actions">
+            <a class="btn btn-sm" href="{{ url_for('pages.quote_print', quote_id=quote.id) }}" target="_blank" rel="noopener">인쇄</a>
+            <a class="btn btn-sm" href="{{ url_for('pages.quote_edit', quote_id=quote.id) }}">수정</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty" style="margin:20px">
+    <strong>{% if q or status %}조건에 맞는 견적서가 없습니다{% else %}아직 견적서가 없습니다{% endif %}</strong>
+    거래처를 고르고 품목을 입력하면 공급가액·부가세·총합계가 자동 계산됩니다.
+    <div class="form-actions" style="justify-content:center">
+      <a class="btn btn-primary" href="{{ url_for('pages.quote_new') }}">+ 새 견적서</a>
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
