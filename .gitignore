@@ -41,3 +41,7 @@ tox.ini
 .idea/
 .DS_Store
 Thumbs.db
+
+# --- 판촉물 견적관리 앱 데이터 ---
+apps/promo-quote/data/
+*.db
