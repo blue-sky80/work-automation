@@ -7,7 +7,7 @@ from itertools import zip_longest
 
 from flask import Blueprint, flash, redirect, render_template, request, send_file, url_for
 
-from . import repository, scheduling, validation
+from . import mailer, repository, scheduling, validation
 from .db import get_db
 from .proposal import PPTX_MIME, build_from_payload
 from .validation import ValidationError
@@ -51,6 +51,7 @@ def _quote_draft_from_form(form) -> dict:
     items, extras = _rows_from_form(form)
     return {
         "client_id": form.get("client_id", ""),
+        "contact_id": form.get("contact_id", ""),
         "quote_date": form.get("quote_date", ""),
         "valid_until": form.get("valid_until", ""),
         "manager_name": form.get("manager_name", ""),
@@ -65,6 +66,7 @@ def _blank_quote_draft(client_id: str = "") -> dict:
     today = date.today()
     return {
         "client_id": client_id,
+        "contact_id": "",
         "quote_date": today.isoformat(),
         "valid_until": (today + timedelta(days=14)).isoformat(),
         "manager_name": "",
@@ -80,6 +82,7 @@ def _blank_quote_draft(client_id: str = "") -> dict:
 def _draft_from_version(quote: dict, version: dict) -> dict:
     return {
         "client_id": quote["client_id"],
+        "contact_id": version.get("contact_id") or "",
         "quote_date": version["quote_date"],
         "valid_until": version["valid_until"],
         "manager_name": version["manager_name"],
@@ -163,6 +166,7 @@ def client_detail(client_id: int):
         "client_detail.html",
         active="clients",
         client=client,
+        contacts=repository.contacts_for_client(db, client_id),
         quotes=quote_rows,
         schedules=schedule_rows,
     )
@@ -195,6 +199,212 @@ def client_delete(client_id: int):
     repository.delete_client(get_db(), client_id)
     flash(f"거래처 '{client['name']}'을(를) 삭제했습니다.", "success")
     return redirect(url_for("pages.clients"))
+
+
+# ---------------------------------------------------------------------------
+# 거래처 담당자
+# ---------------------------------------------------------------------------
+
+
+def _contact_form_context(db, client_id: int, contact: dict, mode: str, errors: dict) -> dict:
+    return {
+        "active": "clients",
+        "client": repository.get_client(db, client_id),
+        "contact": contact,
+        "mode": mode,
+        "errors": errors,
+    }
+
+
+@pages.get("/clients/<int:client_id>/contacts/new")
+def contact_new(client_id: int):
+    db = get_db()
+    blank = {"name": "", "role": "", "phone": "", "email": "", "memo": "", "is_primary": False}
+    return render_template(
+        "contact_form.html", **_contact_form_context(db, client_id, blank, "new", {})
+    )
+
+
+@pages.post("/clients/<int:client_id>/contacts/new")
+def contact_create(client_id: int):
+    db = get_db()
+    try:
+        data = validation.parse_contact_payload(request.form)
+    except ValidationError as exc:
+        contact = request.form.to_dict()
+        contact["is_primary"] = bool(request.form.get("is_primary"))
+        return (
+            render_template(
+                "contact_form.html", **_contact_form_context(db, client_id, contact, "new", exc.errors)
+            ),
+            400,
+        )
+    repository.create_contact(db, client_id, data)
+    flash(f"담당자 '{data['name']}'을(를) 등록했습니다.", "success")
+    return redirect(url_for("pages.client_detail", client_id=client_id))
+
+
+@pages.get("/clients/<int:client_id>/contacts/<int:contact_id>/edit")
+def contact_edit(client_id: int, contact_id: int):
+    db = get_db()
+    contact = repository.get_contact(db, contact_id)
+    return render_template(
+        "contact_form.html", **_contact_form_context(db, client_id, contact, "edit", {})
+    )
+
+
+@pages.post("/clients/<int:client_id>/contacts/<int:contact_id>/edit")
+def contact_update(client_id: int, contact_id: int):
+    db = get_db()
+    try:
+        data = validation.parse_contact_payload(request.form)
+    except ValidationError as exc:
+        contact = {**request.form.to_dict(), "id": contact_id}
+        contact["is_primary"] = bool(request.form.get("is_primary"))
+        return (
+            render_template(
+                "contact_form.html", **_contact_form_context(db, client_id, contact, "edit", exc.errors)
+            ),
+            400,
+        )
+    repository.update_contact(db, contact_id, data)
+    flash("담당자 정보를 수정했습니다.", "success")
+    return redirect(url_for("pages.client_detail", client_id=client_id))
+
+
+@pages.post("/clients/<int:client_id>/contacts/<int:contact_id>/primary")
+def contact_primary(client_id: int, contact_id: int):
+    repository.set_primary_contact(get_db(), contact_id)
+    flash("대표 담당자로 지정했습니다.", "success")
+    return redirect(url_for("pages.client_detail", client_id=client_id))
+
+
+@pages.post("/clients/<int:client_id>/contacts/<int:contact_id>/delete")
+def contact_delete(client_id: int, contact_id: int):
+    contact = repository.get_contact(get_db(), contact_id)
+    repository.delete_contact(get_db(), contact_id)
+    flash(f"담당자 '{contact['name']}'을(를) 삭제했습니다.", "success")
+    return redirect(url_for("pages.client_detail", client_id=client_id))
+
+
+# ---------------------------------------------------------------------------
+# 메일 (가져오기·조회·발송 / 수정·삭제 기능 없음)
+# ---------------------------------------------------------------------------
+
+
+def _email_filter_args() -> dict:
+    return {
+        "client_id": request.args.get("client_id", type=int),
+        "direction": request.args.get("direction", ""),
+        "q": request.args.get("q", "").strip(),
+    }
+
+
+@pages.get("/emails")
+def emails():
+    db = get_db()
+    filters = _email_filter_args()
+    rows = repository.list_emails(db, **filters)
+    return render_template(
+        "emails.html",
+        active="emails",
+        emails=rows,
+        filters=filters,
+        clients=repository.list_clients(db),
+        configured=mailer.is_configured(),
+    )
+
+
+@pages.get("/emails/<int:email_id>")
+def email_detail(email_id: int):
+    return render_template(
+        "email_detail.html", active="emails", email=repository.get_email(get_db(), email_id)
+    )
+
+
+@pages.post("/emails/sync")
+def emails_sync():
+    db = get_db()
+    try:
+        limit = int(request.form.get("limit") or 20)
+    except ValueError:
+        limit = 20
+    try:
+        result = mailer.fetch_messages(limit=limit, days=14)
+    except mailer.MailNotConfigured as exc:
+        flash(str(exc), "warning")
+        return redirect(url_for("pages.emails"))
+    except mailer.MailError as exc:
+        flash(str(exc), "error")
+        return redirect(url_for("pages.emails"))
+    created = 0
+    for message in result["messages"]:
+        _email_id, is_new = repository.record_email(db, message)
+        created += 1 if is_new else 0
+    flash(
+        f"네이버 메일 {len(result['messages'])}건을 확인해 {created}건을 새로 저장했습니다.",
+        "success",
+    )
+    return redirect(url_for("pages.emails"))
+
+
+@pages.get("/emails/compose")
+def email_compose():
+    db = get_db()
+    return render_template(
+        "email_compose.html",
+        active="emails",
+        clients=repository.list_clients(db),
+        contacts=repository.all_contacts(db),
+        form={},
+        errors={},
+        configured=mailer.is_configured(),
+    )
+
+
+@pages.post("/emails/compose")
+def email_compose_send():
+    db = get_db()
+    form = request.form.to_dict()
+    try:
+        data = validation.parse_email_payload(form)
+        sent = mailer.send_message(data["to"], data["subject"], data["body"], data.get("cc", ""))
+    except ValidationError as exc:
+        return (
+            render_template(
+                "email_compose.html",
+                active="emails",
+                clients=repository.list_clients(db),
+                contacts=repository.all_contacts(db),
+                form=form,
+                errors=exc.errors,
+                configured=mailer.is_configured(),
+            ),
+            400,
+        )
+    except mailer.MailNotConfigured as exc:
+        flash(str(exc), "warning")
+        return redirect(url_for("pages.email_compose"))
+    except mailer.MailError as exc:
+        flash(str(exc), "error")
+        return redirect(url_for("pages.email_compose"))
+    email_id, _created = repository.record_email(
+        db,
+        {
+            "direction": "sent",
+            "sender": sent["sender"],
+            "recipients": data["to"] + (f", {data['cc']}" if data.get("cc") else ""),
+            "subject": data["subject"],
+            "body": data["body"],
+            "sent_at": repository.now_text(),
+            "folder": "보낸편지함",
+            "naver_message_id": sent.get("naver_message_id") or "",
+            "client_id": data.get("client_id"),
+            "contact_id": data.get("contact_id"),
+        },
+    )
+    flash("메일을 보냈습니다.", "success")
+    return redirect(url_for("pages.email_detail", email_id=email_id))
 
 
 # ---------------------------------------------------------------------------
@@ -341,6 +551,11 @@ def quote_new():
                     {"label": f"{product['name']} 인쇄판비", "amount": product["plate_cost"], "note": ""}
                 ]
 
+    if draft["client_id"]:
+        client_contacts = repository.contacts_for_client(db, int(draft["client_id"]))
+        if client_contacts:
+            draft["contact_id"] = str(client_contacts[0]["id"])
+
     return render_template(
         "quote_form.html",
         active="quotes",
@@ -350,6 +565,7 @@ def quote_new():
         errors={},
         clients=clients,
         products=repository.list_products(db),
+        contacts=repository.all_contacts(db),
     )
 
 
@@ -367,6 +583,7 @@ def quote_create():
             render_template(
                 "quote_form.html", active="quotes", mode="new", quote=None, draft=draft,
                 errors=exc.errors, clients=clients, products=products,
+                contacts=repository.all_contacts(db),
             ),
             400,
         )
@@ -412,6 +629,7 @@ def quote_edit(quote_id: int):
         errors={},
         clients=repository.list_clients(db),
         products=repository.list_products(db),
+        contacts=repository.all_contacts(db),
     )
 
 
@@ -430,6 +648,7 @@ def quote_update(quote_id: int):
             render_template(
                 "quote_form.html", active="quotes", mode="edit", quote=quote, draft=draft,
                 errors=exc.errors, clients=clients, products=products,
+                contacts=repository.all_contacts(db),
             ),
             400,
         )
@@ -691,6 +910,7 @@ def _proposal_context(db):
         "quotes": repository.list_quotes(db, limit=100),
         "supplier": repository.get_settings(db),
         "categories": repository.PRODUCT_CATEGORIES,
+        "contacts": repository.all_contacts(db),
     }
 
 

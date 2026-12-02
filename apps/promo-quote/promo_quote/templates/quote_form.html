@@ -39,6 +39,17 @@
         {% if errors.client_id %}<p class="error">{{ errors.client_id }}</p>{% endif %}
       </div>
       <div class="field">
+        <label for="contact_id">수신 담당자</label>
+        <select id="contact_id" name="contact_id" class="{{ 'is-invalid' if errors.contact_id }}">
+          <option value="" {{ 'selected' if not draft.contact_id }}>대표 담당자 자동</option>
+          {% for contact in contacts %}
+          <option value="{{ contact.id }}" data-client="{{ contact.client_id }}" data-primary="{{ contact.is_primary }}" {{ 'selected' if draft.contact_id|string == contact.id|string }}>{{ contact.name }}{% if contact.role %} · {{ contact.role }}{% endif %}{% if contact.email %} · {{ contact.email }}{% endif %}</option>
+          {% endfor %}
+        </select>
+        {% if errors.contact_id %}<p class="error">{{ errors.contact_id }}</p>{% endif %}
+        <p class="small muted" style="margin:4px 0 0">거래처를 고르면 그 거래처 담당자만 표시됩니다.</p>
+      </div>
+      <div class="field">
         <label for="quote_date">견적일 <span class="req">*</span></label>
         <input type="date" id="quote_date" name="quote_date" value="{{ draft.quote_date }}" class="{{ 'is-invalid' if errors.quote_date }}">
         {% if errors.quote_date %}<p class="error">{{ errors.quote_date }}</p>{% endif %}
@@ -206,5 +217,6 @@
 </datalist>
 
 <script type="application/json" id="clients-data">{{ clients|tojson }}</script>
+<script type="application/json" id="contacts-data">{{ contacts|tojson }}</script>
 <script type="application/json" id="products-data">{{ products|tojson }}</script>
 {% endblock %}

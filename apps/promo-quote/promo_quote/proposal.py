@@ -442,6 +442,17 @@ def _closing_slide(prs, *, client: dict, supplier: dict, page: int):
         color=RGBColor(0xDC, 0xE5, 0xF7),
         line_spacing=1.5,
     )
+    if client.get("contact_name"):
+        _text(
+            slide,
+            MARGIN,
+            Inches(4.35),
+            Inches(10.5),
+            Inches(0.4),
+            f"받는 분: {client['contact_name']}" + (f" ({client['contact_email']})" if client.get("contact_email") else ""),
+            size=12,
+            color=WHITE,
+        )
     _rect(slide, MARGIN, Inches(4.85), Inches(1.1), Inches(0.06), BLUE)
     contact = [
         supplier.get("supplier_name") or "",
@@ -515,6 +526,12 @@ def build_from_payload(db, payload: dict) -> tuple[BytesIO, str]:
     from . import repository
 
     client = repository.get_client(db, payload["client_id"])
+    receiver = repository.resolve_quote_contact(
+        db, payload["client_id"], payload.get("contact_id")
+    )
+    if receiver:
+        client["contact_name"] = receiver["name"]
+        client["contact_email"] = receiver["email"]
     supplier = repository.get_settings(db)
     for key, value in (payload.get("supplier") or {}).items():
         if value:

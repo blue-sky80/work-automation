@@ -52,6 +52,7 @@
         <div class="meta-item"><span class="label">견적일</span><span class="value">{{ version.quote_date|date_dot }}</span></div>
         <div class="meta-item"><span class="label">유효기간</span><span class="value">{{ version.valid_until|date_dot }}</span></div>
         <div class="meta-item"><span class="label">담당자</span><span class="value">{{ version.manager_name or '-' }}</span></div>
+        <div class="meta-item"><span class="label">수신 담당자</span><span class="value">{{ version.contact_name or version.client.manager_name or '-' }}{% if version.contact_email %}<div class="small muted">{{ version.contact_email }}</div>{% endif %}</span></div>
         <div class="meta-item"><span class="label">상태</span><span class="value"><span class="badge" data-status="{{ version.status }}">{{ version.status }}</span></span></div>
       </div>
       {% if version.memo %}
@@ -126,6 +127,7 @@
         <div><span class="label">사업자번호</span>{{ version.client.business_no or '-' }}</div>
         <div><span class="label">대표자</span>{{ version.client.ceo_name or '-' }}</div>
         <div><span class="label">담당자</span>{{ version.client.manager_name or '-' }}</div>
+        <div><span class="label">수신 담당자</span>{{ version.contact_name or '-' }}{% if version.contact_email %} ({{ version.contact_email }}){% endif %}</div>
         <div><span class="label">연락처</span>{{ version.client.phone or '-' }}</div>
         <div><span class="label">이메일</span>{{ version.client.email or '-' }}</div>
         <div class="span-2" style="grid-column:1 / -1"><span class="label">주소</span>{{ version.client.address or '-' }}</div>

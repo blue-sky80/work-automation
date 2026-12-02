@@ -997,3 +997,277 @@ def test_quote_delete_form(client):
     assert response.status_code == 200
     assert "삭제했습니다" in response.get_data(as_text=True)
     assert client.get(f"/api/quotes/{quote['id']}").status_code == 404
+
+
+# ---------------------------------------------------------------------------
+# 거래처 담당자 (복수 담당자)
+# ---------------------------------------------------------------------------
+
+
+def make_contact(client, client_id, name="이서연", **overrides):
+    payload = {
+        "name": name,
+        "role": "대리 · 구매팀",
+        "phone": "010-1111-2222",
+        "email": "seoyeon@hanbit.co.kr",
+        "memo": "오전 통화 선호",
+        "is_primary": False,
+    }
+    payload.update(overrides)
+    response = client.post(f"/api/clients/{client_id}/contacts", json=payload)
+    assert response.status_code == 201, response.get_json()
+    return response.get_json()["data"]
+
+
+def test_client_contacts_crud_and_primary(client):
+    customer = make_client(client, manager_name="", phone="", email="")
+
+    first = make_contact(client, customer["id"], name="이서연")
+    second = make_contact(client, customer["id"], name="박준영", email="jy.park@hanbit.co.kr")
+    assert first["is_primary"] == 1  # 첫 담당자는 자동으로 대표
+    assert second["is_primary"] == 0
+
+    rows = client.get(f"/api/clients/{customer['id']}/contacts").get_json()["data"]
+    assert [row["name"] for row in rows] == ["이서연", "박준영"]
+
+    response = client.post(f"/api/contacts/{second['id']}/primary")
+    assert response.status_code == 200
+    assert response.get_json()["data"]["is_primary"] == 1
+    rows = client.get(f"/api/clients/{customer['id']}/contacts").get_json()["data"]
+    assert [row["name"] for row in rows] == ["박준영", "이서연"]
+    # 대표 담당자가 기존 clients 단일 담당자 칸에도 반영됨
+    assert client.get(f"/api/clients/{customer['id']}").get_json()["data"]["manager_name"] == "박준영"
+
+    response = client.put(
+        f"/api/contacts/{first['id']}",
+        json={"name": "이서연", "role": "과장 · 총무팀", "phone": "010-3333-4444", "email": "lee@hanbit.co.kr"},
+    )
+    assert response.status_code == 200
+    assert response.get_json()["data"]["role"] == "과장 · 총무팀"
+
+    response = client.delete(f"/api/contacts/{second['id']}")
+    assert response.status_code == 200
+    rows = client.get(f"/api/clients/{customer['id']}/contacts").get_json()["data"]
+    assert [row["name"] for row in rows] == ["이서연"]
+    assert rows[0]["is_primary"] == 1  # 대표가 지워지면 남은 담당자가 대표가 됨
+
+
+def test_legacy_client_contact_is_migrated(client):
+    customer = make_client(client, manager_name="정기존", phone="02-777-8888", email="old@hanbit.co.kr")
+
+    rows = client.get(f"/api/clients/{customer['id']}/contacts").get_json()["data"]
+
+    assert len(rows) == 1
+    assert rows[0]["name"] == "정기존"
+    assert rows[0]["email"] == "old@hanbit.co.kr"
+    assert rows[0]["is_primary"] == 1
+
+
+def test_contact_validation_requires_name_and_valid_email(client):
+    customer = make_client(client)
+    response = client.post(
+        f"/api/clients/{customer['id']}/contacts", json={"name": "", "email": "not-an-email"}
+    )
+    assert response.status_code == 400
+    errors = response.get_json()["errors"]
+    assert "name" in errors
+    assert "email" in errors
+
+
+def test_quote_uses_selected_contact_and_defaults_to_primary(client):
+    customer = make_client(client, manager_name="", phone="", email="")
+    primary = make_contact(client, customer["id"], name="이서연", email="seoyeon@hanbit.co.kr")
+    second = make_contact(client, customer["id"], name="박준영", email="jy.park@hanbit.co.kr")
+
+    payload = quote_payload(customer["id"])
+    payload["contact_id"] = second["id"]
+    response = client.post("/api/quotes", json=payload)
+    assert response.status_code == 201
+    quote = response.get_json()["data"]
+    assert quote["current"]["contact_id"] == second["id"]
+    assert quote["current"]["contact_name"] == "박준영"
+    assert quote["current"]["contact_email"] == "jy.park@hanbit.co.kr"
+
+    default_quote = make_quote(client, customer["id"])
+    assert default_quote["current"]["contact_name"] == "이서연"
+
+    html = client.get(f"/quotes/{quote['id']}").get_data(as_text=True)
+    assert "박준영" in html
+    assert "jy.park@hanbit.co.kr" in html
+
+    form = client.get("/quotes/new").get_data(as_text=True)
+    assert 'id="contact_id"' in form
+    assert "이서연" in form
+
+
+def test_contact_form_pages(client):
+    customer = make_client(client)
+    response = client.post(
+        f"/clients/{customer['id']}/contacts/new",
+        data={"name": "최담당", "role": "차장", "phone": "010-5555-6666", "email": "choi@hanbit.co.kr"},
+        follow_redirects=True,
+    )
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    assert "최담당" in html
+    assert "대표" in html
+
+    contact = client.get(f"/api/clients/{customer['id']}/contacts").get_json()["data"][0]
+    response = client.post(
+        f"/clients/{customer['id']}/contacts/{contact['id']}/edit",
+        data={"name": "최담당", "role": "부장", "phone": "010-5555-6666", "email": "choi@hanbit.co.kr"},
+        follow_redirects=True,
+    )
+    assert response.status_code == 200
+    assert "부장" in response.get_data(as_text=True)
+
+
+# ---------------------------------------------------------------------------
+# 메일 보관 (읽기 전용)
+# ---------------------------------------------------------------------------
+
+
+def add_email(app, **overrides):
+    from promo_quote import repository
+    from promo_quote.db import get_db
+
+    payload = {
+        "direction": "received",
+        "sender": "이서연 <seoyeon@hanbit.co.kr>",
+        "recipients": "me@promoquote.co.kr",
+        "subject": "텀블러 견적 문의",
+        "body": "안녕하세요. 350ml 텀블러 300개 견적 부탁드립니다.",
+        "sent_at": "2026-11-30 10:20:00",
+        "folder": "INBOX",
+        "naver_message_id": "<abc123@naver.com>",
+        "attachments": [{"filename": "spec.pdf", "size": 2048, "content_type": "application/pdf"}],
+    }
+    payload.update(overrides)
+    with app.app_context():
+        email_id, created = repository.record_email(get_db(), payload)
+    return email_id, created
+
+
+def test_email_saved_and_matched_to_client_contact(app, client):
+    customer = make_client(client, manager_name="", phone="", email="")
+    make_contact(client, customer["id"], name="이서연", email="seoyeon@hanbit.co.kr")
+
+    email_id, created = add_email(app)
+    assert created is True
+
+    response = client.get("/api/emails")
+    assert response.status_code == 200
+    rows = response.get_json()["data"]
+    assert len(rows) == 1
+    assert rows[0]["subject"] == "텀블러 견적 문의"
+    assert rows[0]["client_id"] == customer["id"]
+    assert rows[0]["client_name"] == "한빛기획"
+    assert rows[0]["contact_name"] == "이서연"
+    assert rows[0]["attachments"][0]["filename"] == "spec.pdf"
+
+    detail = client.get(f"/api/emails/{email_id}").get_json()["data"]
+    assert "300개" in detail["body"]
+    assert detail["naver_message_id"] == "<abc123@naver.com>"
+
+
+def test_email_naver_message_id_dedupes(app, client):
+    add_email(app)
+    _email_id, created = add_email(app, subject="같은 메일 다시 가져오기")
+    assert created is False
+    assert len(client.get("/api/emails").get_json()["data"]) == 1
+
+
+def test_email_endpoints_are_read_only(app, client):
+    email_id, _created = add_email(app)
+
+    assert client.put(f"/api/emails/{email_id}", json={"subject": "수정"}).status_code == 405
+    assert client.patch(f"/api/emails/{email_id}", json={"subject": "수정"}).status_code == 405
+    assert client.delete(f"/api/emails/{email_id}").status_code == 405
+    assert client.post(f"/api/emails/{email_id}", json={}).status_code == 405
+    # 존재하지 않는 하위 경로도 열리지 않음
+    assert client.delete("/api/emails").status_code == 405
+    assert client.put("/api/emails", json={}).status_code == 405
+
+
+def test_email_pages_render_without_edit_or_delete(client, app):
+    email_id, _created = add_email(app)
+
+    listing = client.get("/emails")
+    assert listing.status_code == 200
+    assert "텀블러 견적 문의" in listing.get_data(as_text=True)
+
+    detail = client.get(f"/emails/{email_id}")
+    assert detail.status_code == 200
+    html = detail.get_data(as_text=True)
+    assert "spec.pdf" in html
+    assert "읽기 전용" in html
+    assert "메일 수정" not in html
+    assert f"/emails/{email_id}/delete" not in html
+    assert f"/emails/{email_id}/edit" not in html
+
+
+def test_email_sync_without_naver_configuration_returns_message(client, monkeypatch):
+    monkeypatch.delenv("NAVER_EMAIL", raising=False)
+    monkeypatch.delenv("NAVER_APP_PASSWORD", raising=False)
+
+    response = client.post("/api/emails/sync")
+    body = response.get_json()
+
+    assert body["ok"] is False
+    assert body["needs_configuration"] is True
+    assert "NAVER_EMAIL" in body["message"]
+
+    page = client.post("/emails/sync", data={"limit": "5"}, follow_redirects=True)
+    assert page.status_code == 200
+    assert "NAVER_EMAIL" in page.get_data(as_text=True)
+
+
+def test_email_compose_validation_and_send_without_configuration(client, monkeypatch):
+    monkeypatch.delenv("NAVER_EMAIL", raising=False)
+    monkeypatch.delenv("NAVER_APP_PASSWORD", raising=False)
+
+    response = client.post("/api/emails/send", json={"to": "bad", "subject": "", "body": ""})
+    assert response.status_code == 400
+    errors = response.get_json()["errors"]
+    assert "to" in errors and "subject" in errors and "body" in errors
+
+    response = client.post(
+        "/api/emails/send",
+        json={"to": "customer@example.com", "subject": "견적 안내", "body": "견적서 첨부드립니다."},
+    )
+    assert response.get_json()["needs_configuration"] is True
+    assert client.get("/api/emails").get_json()["data"] == []
+
+
+def test_mailer_parses_body_and_attachments():
+    from promo_quote import mailer
+
+    raw = (
+        "From: =?UTF-8?B?7J207ISc7Jew?= <seoyeon@hanbit.co.kr>\n"
+        "To: me@promoquote.co.kr\n"
+        "Subject: =?UTF-8?B?7IKs7J207IWYIOyCrO2YiOy/sQ==?=\n"
+        "Date: Mon, 30 Nov 2026 10:20:00 +0900\n"
+        "Message-ID: <sample@naver.com>\n"
+        "MIME-Version: 1.0\n"
+        'Content-Type: multipart/mixed; boundary="BOUND"\n'
+        "\n"
+        "--BOUND\n"
+        "Content-Type: text/plain; charset=utf-8\n"
+        "\n"
+        "안녕하세요. 견적 부탁드립니다.\n"
+        "--BOUND\n"
+        'Content-Type: application/pdf; name="spec.pdf"\n'
+        'Content-Disposition: attachment; filename="spec.pdf"\n'
+        "Content-Transfer-Encoding: base64\n"
+        "\n"
+        "cGRm\n"
+        "--BOUND--\n"
+    ).encode("utf-8")
+
+    message = mailer.parse_message(raw)
+
+    assert message["naver_message_id"] == "<sample@naver.com>"
+    assert "견적 부탁드립니다" in message["body"]
+    assert message["attachments"][0]["filename"] == "spec.pdf"
+    assert message["attachments"][0]["size"] == 3
+    assert message["sent_at"].startswith("2026-11-30")

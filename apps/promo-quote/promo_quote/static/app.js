@@ -75,9 +75,11 @@
 
     var clients = readJSON("clients-data", []);
     var products = readJSON("products-data", []);
+    var contacts = readJSON("contacts-data", []);
     var itemsBody = document.getElementById("item-rows");
     var extrasBody = document.getElementById("extra-rows");
     var clientSelect = document.getElementById("client_id");
+    var contactSelect = document.getElementById("contact_id");
     var preview = document.getElementById("client-preview");
 
     function itemRowHtml(item) {
@@ -167,6 +169,27 @@
       setText("total-grand", won(supply + vat));
     }
 
+    function filterContacts() {
+      if (!contactSelect) return;
+      var clientId = clientSelect.value;
+      var firstMatch = null;
+      Array.prototype.forEach.call(contactSelect.options, function (option) {
+        if (!option.dataset.client) return;
+        var match = !clientId || option.dataset.client === clientId;
+        option.hidden = !match;
+        option.disabled = !match;
+        if (match && !firstMatch) firstMatch = option;
+      });
+      var selected = contactSelect.options[contactSelect.selectedIndex];
+      if (!selected || selected.disabled) {
+        var primary = Array.prototype.filter.call(contactSelect.options, function (option) {
+          return option.dataset.client === clientId && option.dataset.primary === "1";
+        })[0];
+        contactSelect.value = firstMatch ? (primary || firstMatch).value : "";
+      }
+      renderClientPreview();
+    }
+
     function renderClientPreview() {
       if (!preview) return;
       var selected = clients.filter(function (client) {
@@ -177,11 +200,14 @@
         preview.innerHTML = "";
         return;
       }
+      var contact = contacts.filter(function (row) {
+        return String(row.id) === String(contactSelect ? contactSelect.value : "");
+      })[0];
       preview.hidden = false;
       preview.innerHTML = [
-        ["담당자", selected.manager_name || "-"],
-        ["연락처", selected.phone || "-"],
-        ["이메일", selected.email || "-"],
+        ["수신 담당자", contact ? contact.name + (contact.role ? " · " + contact.role : "") : "대표 담당자"],
+        ["담당자 연락처", contact ? contact.phone || "-" : selected.phone || "-"],
+        ["담당자 이메일", contact ? contact.email || "-" : selected.email || "-"],
         ["사업자번호", selected.business_no || "-"],
         ["주소", selected.address || "-"],
         ["대표자", selected.ceo_name || "-"],
@@ -252,7 +278,9 @@
       addExtraRow({});
     });
 
-    clientSelect.addEventListener("change", renderClientPreview);
+    clientSelect.addEventListener("change", filterContacts);
+    if (contactSelect) contactSelect.addEventListener("change", renderClientPreview);
+    filterContacts();
 
     var productSearch = document.getElementById("product-search");
     var productResults = document.getElementById("product-results");

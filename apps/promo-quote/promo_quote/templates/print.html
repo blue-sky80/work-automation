@@ -47,6 +47,7 @@
         <tr><th>유효기간</th><td>{{ version.valid_until|date_dot }}</td></tr>
         <tr><th>수신</th><td>{{ version.client.name or quote.client_name }} 귀하</td></tr>
         <tr><th>담당자</th><td>{{ version.manager_name or '-' }}</td></tr>
+        <tr><th>수신 담당자</th><td>{{ version.contact_name or version.client.manager_name or '-' }}{% if version.contact_email %} ({{ version.contact_email }}){% endif %}</td></tr>
         <tr><th>버전</th><td>v{{ version.version }}{% if version.version == quote.current_version %} (최신){% endif %}</td></tr>
       </table>
     </section>

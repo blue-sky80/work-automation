@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}메일 쓰기 · 판촉물 견적관리{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ url_for('pages.emails') }}">메일</a> / 메일 쓰기</div>
+<div class="page-head">
+  <div>
+    <h1>메일 쓰기</h1>
+    <p class="sub">네이버 메일 계정으로 보냅니다. 보낸 메일도 거래처·담당자와 연결해 기록에 남습니다.</p>
+  </div>
+</div>
+
+{% if not configured %}
+<div class="notice notice-warn">
+  네이버 메일이 설정되지 않았습니다. <code>.env</code> 또는 실행 환경변수에 <code>NAVER_EMAIL</code>과 <code>NAVER_APP_PASSWORD</code>(네이버 앱 비밀번호)를 넣어 주세요.
+</div>
+{% endif %}
+
+<form method="post" class="card stack">
+  <div class="form-grid">
+    <div class="field">
+      <label for="compose-client">거래처</label>
+      <select id="compose-client" name="client_id">
+        <option value="">연결 안 함</option>
+        {% for item in clients %}
+        <option value="{{ item.id }}" {{ 'selected' if form.get('client_id')|string == item.id|string }}>{{ item.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="compose-contact">담당자</label>
+      <select id="compose-contact" name="contact_id">
+        <option value="">선택 안 함</option>
+        {% for contact in contacts %}
+        <option value="{{ contact.id }}" data-client="{{ contact.client_id }}" data-email="{{ contact.email }}" data-primary="{{ contact.is_primary }}" {{ 'selected' if form.get('contact_id')|string == contact.id|string }}>{{ contact.client_name }} · {{ contact.name }}{% if contact.role %} ({{ contact.role }}){% endif %}{% if contact.email %} · {{ contact.email }}{% endif %}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field span-2">
+      <label for="compose-to">받는 사람 <span class="req">*</span></label>
+      <input type="text" id="compose-to" name="to" value="{{ form.get('to', '') }}" placeholder="name@company.co.kr (여러 명은 쉼표로 구분)" class="{{ 'is-invalid' if errors.to }}">
+      {% if errors.to %}<p class="error">{{ errors.to }}</p>{% endif %}
+    </div>
+    <div class="field span-2">
+      <label for="compose-cc">참조</label>
+      <input type="text" id="compose-cc" name="cc" value="{{ form.get('cc', '') }}" placeholder="선택 사항">
+    </div>
+    <div class="field span-2">
+      <label for="compose-subject">제목 <span class="req">*</span></label>
+      <input type="text" id="compose-subject" name="subject" value="{{ form.get('subject', '') }}" class="{{ 'is-invalid' if errors.subject }}">
+      {% if errors.subject %}<p class="error">{{ errors.subject }}</p>{% endif %}
+    </div>
+    <div class="field span-2">
+      <label for="compose-body">본문 <span class="req">*</span></label>
+      <textarea id="compose-body" name="body" rows="12" class="{{ 'is-invalid' if errors.body }}">{{ form.get('body', '') }}</textarea>
+      {% if errors.body %}<p class="error">{{ errors.body }}</p>{% endif %}
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">보내기</button>
+    <a class="btn btn-ghost" href="{{ url_for('pages.emails') }}">취소</a>
+  </div>
+</form>
+
+<script type="application/json" id="contacts-data">{{ contacts|tojson }}</script>
+<script>
+(function () {
+  var clientSelect = document.getElementById("compose-client");
+  var contactSelect = document.getElementById("compose-contact");
+  var toInput = document.getElementById("compose-to");
+  if (!clientSelect || !contactSelect) return;
+
+  function filterContacts() {
+    var clientId = clientSelect.value;
+    var firstMatch = null;
+    Array.prototype.forEach.call(contactSelect.options, function (option) {
+      if (!option.dataset.client) return;
+      var match = !clientId || option.dataset.client === clientId;
+      option.hidden = !match;
+      option.disabled = !match;
+      if (match && !firstMatch) firstMatch = option;
+    });
+    var selected = contactSelect.options[contactSelect.selectedIndex];
+    if (!selected || selected.disabled) {
+      contactSelect.value = "";
+      var primary = Array.prototype.filter.call(contactSelect.options, function (option) {
+        return option.dataset.client === clientId && option.dataset.primary === "1";
+      })[0];
+      if (firstMatch) contactSelect.value = (primary || firstMatch).value;
+    }
+  }
+
+  contactSelect.addEventListener("change", function () {
+    var option = contactSelect.options[contactSelect.selectedIndex];
+    if (!option || !option.dataset.email) return;
+    if (toInput && !toInput.value.trim()) toInput.value = option.dataset.email;
+  });
+
+  clientSelect.addEventListener("change", filterContacts);
+  filterContacts();
+})();
+</script>
+{% endblock %}

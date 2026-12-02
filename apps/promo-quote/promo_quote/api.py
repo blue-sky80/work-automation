@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from flask import Blueprint, jsonify, request, send_file
 
-from . import repository, scheduling, validation
+from . import mailer, repository, scheduling, validation
 from .db import get_db
 from .proposal import PPTX_MIME, build_from_payload
 from .validation import ValidationError
@@ -91,6 +91,129 @@ def update_client(client_id: int):
 def delete_client(client_id: int):
     repository.delete_client(get_db(), client_id)
     return ok({"id": client_id, "deleted": True})
+
+
+# ---------------------------------------------------------------------------
+# 거래처 담당자
+# ---------------------------------------------------------------------------
+
+
+@api.get("/clients/<int:client_id>/contacts")
+def list_contacts(client_id: int):
+    rows = repository.contacts_for_client(get_db(), client_id)
+    return ok(rows, count=len(rows))
+
+
+@api.post("/clients/<int:client_id>/contacts")
+def create_contact(client_id: int):
+    data = validation.parse_contact_payload(_payload())
+    contact = repository.create_contact(get_db(), client_id, data)
+    return ok(contact, status=201)
+
+
+@api.get("/contacts/<int:contact_id>")
+def get_contact(contact_id: int):
+    return ok(repository.get_contact(get_db(), contact_id))
+
+
+@api.put("/contacts/<int:contact_id>")
+def update_contact(contact_id: int):
+    data = validation.parse_contact_payload(_payload())
+    return ok(repository.update_contact(get_db(), contact_id, data))
+
+
+@api.post("/contacts/<int:contact_id>/primary")
+def primary_contact(contact_id: int):
+    return ok(repository.set_primary_contact(get_db(), contact_id))
+
+
+@api.delete("/contacts/<int:contact_id>")
+def delete_contact(contact_id: int):
+    repository.delete_contact(get_db(), contact_id)
+    return ok({"id": contact_id, "deleted": True})
+
+
+# ---------------------------------------------------------------------------
+# 메일 (조회·가져오기·발송만. 수정·삭제 API는 제공하지 않습니다)
+# ---------------------------------------------------------------------------
+
+
+@api.get("/emails")
+def list_emails():
+    rows = repository.list_emails(
+        get_db(),
+        client_id=request.args.get("client_id", type=int),
+        contact_id=request.args.get("contact_id", type=int),
+        direction=request.args.get("direction", ""),
+        q=request.args.get("q", ""),
+    )
+    return ok(rows, count=len(rows))
+
+
+@api.get("/emails/<int:email_id>")
+def get_email(email_id: int):
+    return ok(repository.get_email(get_db(), email_id))
+
+
+@api.post("/emails/sync")
+def sync_emails():
+    payload = _payload()
+    try:
+        limit = int(payload.get("limit") or 20)
+    except (TypeError, ValueError):
+        limit = 20
+    try:
+        days = int(payload.get("days") or 7)
+    except (TypeError, ValueError):
+        days = 7
+    try:
+        result = mailer.fetch_messages(
+            limit=limit, days=days, folder=str(payload.get("folder") or "INBOX")
+        )
+    except mailer.MailNotConfigured as exc:
+        return jsonify({"ok": False, "needs_configuration": True, "message": str(exc)})
+    except mailer.MailError as exc:
+        return jsonify({"ok": False, "error": "mail", "message": str(exc)}), 502
+    created = 0
+    db = get_db()
+    for message in result["messages"]:
+        _email_id, is_new = repository.record_email(db, message)
+        created += 1 if is_new else 0
+    return ok(
+        {
+            "folder": result["folder"],
+            "fetched": len(result["messages"]),
+            "created": created,
+            "skipped": len(result["messages"]) - created,
+        }
+    )
+
+
+@api.post("/emails/send")
+def send_email():
+    data = validation.parse_email_payload(_payload())
+    try:
+        sent = mailer.send_message(data["to"], data["subject"], data["body"], data.get("cc", ""))
+    except mailer.MailNotConfigured as exc:
+        return jsonify({"ok": False, "needs_configuration": True, "message": str(exc)})
+    except mailer.MailError as exc:
+        return jsonify({"ok": False, "error": "mail", "message": str(exc)}), 502
+    email_id, _created = repository.record_email(
+        get_db(),
+        {
+            "direction": "sent",
+            "sender": sent["sender"],
+            "recipients": data["to"] + (f", {data['cc']}" if data.get("cc") else ""),
+            "subject": data["subject"],
+            "body": data["body"],
+            "sent_at": repository.now_text(),
+            "folder": "보낸편지함",
+            "naver_message_id": sent.get("naver_message_id") or "",
+            "client_id": data.get("client_id"),
+            "contact_id": data.get("contact_id"),
+        },
+    )
+    return ok(repository.get_email(get_db(), email_id), status=201)
 
 
 # ---------------------------------------------------------------------------

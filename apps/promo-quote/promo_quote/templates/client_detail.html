@@ -19,6 +19,37 @@
 <div class="grid grid-side">
   <div>
     <section class="card">
+      <div class="card-head"><h2>담당자</h2><a class="small" href="{{ url_for('pages.contact_new', client_id=client.id) }}">+ 담당자 추가</a></div>
+      {% if contacts %}
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>이름</th><th>직급 / 부서</th><th>연락처</th><th>이메일</th><th class="center">대표</th><th class="col-actions"></th></tr></thead>
+          <tbody>
+            {% for contact in contacts %}
+            <tr>
+              <td class="row-title">{{ contact.name }}{% if contact.memo %}<div class="small muted" style="white-space:pre-line">{{ contact.memo }}</div>{% endif %}</td>
+              <td>{{ contact.role or '-' }}</td>
+              <td class="nowrap">{{ contact.phone or '-' }}</td>
+              <td>{{ contact.email or '-' }}</td>
+              <td class="center">{% if contact.is_primary %}<span class="badge" data-status="확정">대표</span>{% else %}<form class="inline-form" method="post" action="{{ url_for('pages.contact_primary', client_id=client.id, contact_id=contact.id) }}"><button class="btn btn-sm" type="submit">대표 지정</button></form>{% endif %}</td>
+              <td class="col-actions nowrap">
+                <a class="btn btn-sm" href="{{ url_for('pages.contact_edit', client_id=client.id, contact_id=contact.id) }}">수정</a>
+                <form class="inline-form" method="post" action="{{ url_for('pages.contact_delete', client_id=client.id, contact_id=contact.id) }}" data-confirm="{{ contact.name }} 담당자를 삭제할까요?">
+                  <button class="btn btn-sm btn-danger" type="submit">삭제</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty">등록된 담당자가 없습니다. <a href="{{ url_for('pages.contact_new', client_id=client.id) }}">첫 담당자 등록</a></div>
+      {% endif %}
+      <p class="small muted" style="margin:10px 0 0">견적서·제안서 작성 시 이 중에서 수신 담당자를 고를 수 있습니다. 비워 두면 대표 담당자가 선택됩니다.</p>
+    </section>
+
+    <section class="card">
       <div class="card-head"><h2>견적서</h2><span class="hint">{{ quotes|length }}건</span></div>
       {% if quotes %}
       <div class="table-wrap">
@@ -73,7 +104,7 @@
       <dt>업체명</dt><dd>{{ client.name }}</dd>
       <dt>사업자등록번호</dt><dd>{{ client.business_no or '-' }}</dd>
       <dt>대표자</dt><dd>{{ client.ceo_name or '-' }}</dd>
-      <dt>담당자</dt><dd>{{ client.manager_name or '-' }}</dd>
+      <dt>대표 담당자</dt><dd>{{ client.manager_name or '-' }}</dd>
       <dt>연락처</dt><dd>{{ client.phone or '-' }}</dd>
       <dt>이메일</dt><dd>{{ client.email or '-' }}</dd>
       <dt>주소</dt><dd>{{ client.address or '-' }}</dd>

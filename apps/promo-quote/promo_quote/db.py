@@ -59,11 +59,43 @@ CREATE TABLE IF NOT EXISTS quote_versions (
     status TEXT NOT NULL DEFAULT '작성중',
     memo TEXT NOT NULL DEFAULT '',
     client_snapshot TEXT NOT NULL DEFAULT '{}',
+    contact_id INTEGER REFERENCES client_contacts(id) ON DELETE SET NULL,
+    contact_name TEXT NOT NULL DEFAULT '',
+    contact_email TEXT NOT NULL DEFAULT '',
     supply_total INTEGER NOT NULL DEFAULT 0,
     vat_total INTEGER NOT NULL DEFAULT 0,
     grand_total INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL,
     UNIQUE (quote_id, version)
+);
+
+CREATE TABLE IF NOT EXISTS client_contacts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT '',
+    phone TEXT NOT NULL DEFAULT '',
+    email TEXT NOT NULL DEFAULT '',
+    memo TEXT NOT NULL DEFAULT '',
+    is_primary INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS emails (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_id INTEGER REFERENCES clients(id) ON DELETE SET NULL,
+    contact_id INTEGER REFERENCES client_contacts(id) ON DELETE SET NULL,
+    direction TEXT NOT NULL DEFAULT 'received',
+    sender TEXT NOT NULL DEFAULT '',
+    recipients TEXT NOT NULL DEFAULT '',
+    subject TEXT NOT NULL DEFAULT '',
+    body TEXT NOT NULL DEFAULT '',
+    sent_at TEXT NOT NULL DEFAULT '',
+    folder TEXT NOT NULL DEFAULT '',
+    naver_message_id TEXT,
+    attachments TEXT NOT NULL DEFAULT '[]',
+    created_at TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS quote_items (
@@ -114,7 +146,22 @@ CREATE INDEX IF NOT EXISTS idx_quote_extras_version ON quote_extras (version_id)
 CREATE INDEX IF NOT EXISTS idx_quotes_client ON quotes (client_id);
 CREATE INDEX IF NOT EXISTS idx_schedules_due ON schedules (due_date);
 CREATE INDEX IF NOT EXISTS idx_products_category ON products (category);
+CREATE INDEX IF NOT EXISTS idx_client_contacts_client ON client_contacts (client_id, is_primary);
+CREATE INDEX IF NOT EXISTS idx_emails_client ON emails (client_id, sent_at);
+CREATE INDEX IF NOT EXISTS idx_emails_contact ON emails (contact_id, sent_at);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_emails_naver_message
+    ON emails (naver_message_id)
+    WHERE naver_message_id IS NOT NULL AND naver_message_id <> '';
 """
+
+# 기존 DB에 새 컬럼을 더합니다(CREATE TABLE IF NOT EXISTS는 이미 있는 표를 바꾸지 않음).
+MIGRATIONS = {
+    "quote_versions": {
+        "contact_id": "INTEGER",
+        "contact_name": "TEXT NOT NULL DEFAULT ''",
+        "contact_email": "TEXT NOT NULL DEFAULT ''",
+    },
+}
 
 
 def connect(path: str) -> sqlite3.Connection:
@@ -139,16 +186,25 @@ def close_db(exc: BaseException | None = None) -> None:
         db.close()
 
 
+def _migrate(conn: sqlite3.Connection) -> None:
+    for table, columns in MIGRATIONS.items():
+        existing = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+        for name, ddl in columns.items():
+            if name not in existing:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}")
+    conn.commit()
+
+
 def init_db(path: str | None = None) -> None:
     if path is None:
         conn = get_db()
         conn.executescript(SCHEMA)
-        conn.commit()
+        _migrate(conn)
     else:
         conn = connect(path)
         try:
             conn.executescript(SCHEMA)
-            conn.commit()
+            _migrate(conn)
         finally:
             conn.close()
 

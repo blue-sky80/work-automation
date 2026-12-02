@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ '담당자 등록' if mode == 'new' else '담당자 수정' }} · {{ client.name }} · 판촉물 견적관리{% endblock %}
+{% block content %}
+<div class="breadcrumb">
+  <a href="{{ url_for('pages.clients') }}">거래처</a> /
+  <a href="{{ url_for('pages.client_detail', client_id=client.id) }}">{{ client.name }}</a> /
+  {{ '담당자 등록' if mode == 'new' else '담당자 수정' }}
+</div>
+<div class="page-head">
+  <div>
+    <h1>{{ '담당자 등록' if mode == 'new' else '담당자 수정' }}</h1>
+    <p class="sub">{{ client.name }} · 한 거래처에 여러 담당자를 등록하고 대표 담당자를 지정할 수 있습니다.</p>
+  </div>
+</div>
+
+<form method="post" class="card">
+  <div class="form-grid">
+    <div class="field">
+      <label for="name">이름 <span class="req">*</span></label>
+      <input type="text" id="name" name="name" value="{{ contact.get('name', '') }}" required autofocus class="{{ 'is-invalid' if errors.name }}">
+      {% if errors.name %}<p class="error">{{ errors.name }}</p>{% endif %}
+    </div>
+    <div class="field">
+      <label for="role">직급 / 부서</label>
+      <input type="text" id="role" name="role" value="{{ contact.get('role', '') }}" placeholder="예: 대리 · 구매팀">
+    </div>
+    <div class="field">
+      <label for="phone">전화번호</label>
+      <input type="text" id="phone" name="phone" value="{{ contact.get('phone', '') }}" placeholder="010-0000-0000">
+    </div>
+    <div class="field">
+      <label for="email">이메일</label>
+      <input type="email" id="email" name="email" value="{{ contact.get('email', '') }}" class="{{ 'is-invalid' if errors.email }}" placeholder="name@company.co.kr">
+      {% if errors.email %}<p class="error">{{ errors.email }}</p>{% endif %}
+    </div>
+    <div class="field span-2">
+      <label for="memo">메모</label>
+      <textarea id="memo" name="memo" placeholder="통화 가능 시간, 선호 연락 방법 등">{{ contact.get('memo', '') }}</textarea>
+    </div>
+    <div class="field span-2">
+      <label style="display:flex;gap:8px;align-items:center;cursor:pointer">
+        <input type="checkbox" name="is_primary" value="1" {{ 'checked' if contact.get('is_primary') }}>
+        대표 담당자로 지정 (견적서·메일의 기본 수신자)
+      </label>
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">저장</button>
+    <a class="btn btn-ghost" href="{{ url_for('pages.client_detail', client_id=client.id) }}">취소</a>
+    {% if mode == 'edit' %}
+    <span class="spacer"></span>
+    <button class="btn btn-danger" type="submit" form="delete-contact" formnovalidate>담당자 삭제</button>
+    {% endif %}
+  </div>
+</form>
+
+{% if mode == 'edit' %}
+<form id="delete-contact" method="post" action="{{ url_for('pages.contact_delete', client_id=client.id, contact_id=contact.id) }}" data-confirm="{{ contact.name }} 담당자를 삭제할까요?"></form>
+{% endif %}
+{% endblock %}

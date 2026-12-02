@@ -69,6 +69,17 @@ def _int_value(
 # ---------------------------------------------------------------------------
 
 
+def _valid_email(text: str) -> bool:
+    return bool(text) and "@" in text and "." in text.split("@")[-1]
+
+
+def _checked_email(value: Any, label: str, errors: dict[str, str], key: str) -> str:
+    text = _s(value)
+    if text and not _valid_email(text):
+        errors[key] = f"{label} 형식이 올바르지 않습니다."
+    return text
+
+
 def parse_client_payload(data: dict) -> dict:
     errors: dict[str, str] = {}
     name = _s(data.get("name"))
@@ -76,9 +87,7 @@ def parse_client_payload(data: dict) -> dict:
         errors["name"] = "업체명을 입력하세요."
     elif len(name) > 120:
         errors["name"] = "업체명은 120자 이내로 입력하세요."
-    email = _s(data.get("email"))
-    if email and ("@" not in email or "." not in email.split("@")[-1]):
-        errors["email"] = "이메일 형식이 올바르지 않습니다."
+    email = _checked_email(data.get("email"), "이메일", errors, "email")
     result = {
         "name": name,
         "business_no": _s(data.get("business_no")),
@@ -88,6 +97,72 @@ def parse_client_payload(data: dict) -> dict:
         "email": email,
         "address": _s(data.get("address")),
         "memo": _s(data.get("memo")),
+    }
+    if errors:
+        raise ValidationError(errors)
+    return result
+
+
+# ---------------------------------------------------------------------------
+# 거래처 담당자
+# ---------------------------------------------------------------------------
+
+
+def _bool(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    return str(value or "").strip().lower() in ("1", "true", "on", "yes", "y")
+
+
+def parse_contact_payload(data: dict) -> dict:
+    errors: dict[str, str] = {}
+    name = _s(data.get("name"))
+    if not name:
+        errors["name"] = "담당자 이름을 입력하세요."
+    elif len(name) > 60:
+        errors["name"] = "담당자 이름은 60자 이내로 입력하세요."
+    email = _checked_email(data.get("email"), "이메일", errors, "email")
+    result = {
+        "name": name,
+        "role": _s(data.get("role")),
+        "phone": _s(data.get("phone")),
+        "email": email,
+        "memo": _s(data.get("memo")),
+        "is_primary": _bool(data.get("is_primary")),
+    }
+    if errors:
+        raise ValidationError(errors)
+    return result
+
+
+# ---------------------------------------------------------------------------
+# 메일 발송
+# ---------------------------------------------------------------------------
+
+
+def parse_email_payload(data: dict) -> dict:
+    errors: dict[str, str] = {}
+    to = _s(data.get("to"))
+    if not to:
+        errors["to"] = "받는 사람 이메일을 입력하세요."
+    else:
+        for address in [part.strip() for part in to.replace(";", ",").split(",") if part.strip()]:
+            if not _valid_email(address):
+                errors["to"] = "받는 사람 이메일 형식이 올바르지 않습니다."
+                break
+    subject = _s(data.get("subject"))
+    if not subject:
+        errors["subject"] = "제목을 입력하세요."
+    body = str(data.get("body") or "").strip()
+    if not body:
+        errors["body"] = "본문을 입력하세요."
+    result = {
+        "to": to,
+        "cc": _s(data.get("cc")),
+        "subject": subject,
+        "body": body,
+        "client_id": _int_value(data.get("client_id"), "거래처", errors, "client_id", minimum=1),
+        "contact_id": _int_value(data.get("contact_id"), "담당자", errors, "contact_id", minimum=1),
     }
     if errors:
         raise ValidationError(errors)
@@ -215,8 +290,11 @@ def parse_quote_payload(data: dict) -> dict:
         except AmountError as exc:
             errors["items"] = str(exc)
 
+    contact_id = _int_value(data.get("contact_id"), "수신 담당자", errors, "contact_id", minimum=1)
+
     result = {
         "client_id": client_id,
+        "contact_id": contact_id or None,
         "quote_date": quote_date,
         "valid_until": valid_until,
         "manager_name": _s(data.get("manager_name")),
@@ -316,6 +394,7 @@ def parse_proposal_payload(data: dict) -> dict:
     if not title:
         errors["title"] = "제안서 제목을 입력하세요."
     product_ids = _int_list(data.get("product_ids"))
+    contact_id = _int_value(data.get("contact_id"), "수신 담당자", errors, "contact_id", minimum=1)
     quote_id = _int_value(data.get("quote_id"), "견적서", errors, "quote_id", minimum=1)
     if not quote_id and not product_ids:
         errors["product_ids"] = "추천 제품을 한 개 이상 선택하거나 견적서를 고르세요."
@@ -329,6 +408,7 @@ def parse_proposal_payload(data: dict) -> dict:
                 supplier[key] = value
     result = {
         "client_id": client_id,
+        "contact_id": contact_id or None,
         "title": title,
         "purpose": _s(data.get("purpose")),
         "product_ids": product_ids,

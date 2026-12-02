@@ -31,6 +31,16 @@
           {% if errors.client_id %}<p class="error">{{ errors.client_id }}</p>{% endif %}
         </div>
         <div class="field">
+          <label for="contact_id">수신 담당자</label>
+          <select id="contact_id" name="contact_id">
+            <option value="">대표 담당자 자동</option>
+            {% for contact in contacts %}
+            <option value="{{ contact.id }}" data-client="{{ contact.client_id }}" data-primary="{{ contact.is_primary }}" {{ 'selected' if form.get('contact_id')|string == contact.id|string }}>{{ contact.name }}{% if contact.role %} · {{ contact.role }}{% endif %}</option>
+            {% endfor %}
+          </select>
+          <p class="small muted" style="margin:4px 0 0">거래처를 고르면 그 거래처 담당자만 표시됩니다.</p>
+        </div>
+        <div class="field">
           <label for="title">제안서 제목 <span class="req">*</span></label>
           <input type="text" id="title" name="title" value="{{ form.get('title', '') }}" required class="{{ 'is-invalid' if errors.title }}" placeholder="예: 2026년 신년 판촉물 제안">
           {% if errors.title %}<p class="error">{{ errors.title }}</p>{% endif %}
@@ -132,4 +142,36 @@
     </section>
   </aside>
 </form>
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="contacts-data">{{ contacts|tojson }}</script>
+<script>
+(function () {
+  var clientSelect = document.getElementById("client_id");
+  var contactSelect = document.getElementById("contact_id");
+  if (!clientSelect || !contactSelect) return;
+
+  function filterContacts() {
+    var clientId = clientSelect.value;
+    var firstMatch = null;
+    Array.prototype.forEach.call(contactSelect.options, function (option) {
+      if (!option.dataset.client) return;
+      var match = !clientId || option.dataset.client === clientId;
+      option.hidden = !match;
+      option.disabled = !match;
+      if (match && !firstMatch) firstMatch = option;
+    });
+    var selected = contactSelect.options[contactSelect.selectedIndex];
+    if (!selected || selected.disabled) {
+      var primary = Array.prototype.filter.call(contactSelect.options, function (option) {
+        return option.dataset.client === clientId && option.dataset.primary === "1";
+      })[0];
+      contactSelect.value = firstMatch ? (primary || firstMatch).value : "";
+    }
+  }
+
+  clientSelect.addEventListener("change", filterContacts);
+  filterContacts();
+})();
+</script>
 {% endblock %}

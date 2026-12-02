@@ -16,6 +16,7 @@
     <nav class="nav">
       <a class="nav-link {{ 'is-active' if active == 'index' }}" href="{{ url_for('pages.index') }}">대시보드</a>
       <a class="nav-link {{ 'is-active' if active == 'clients' }}" href="{{ url_for('pages.clients') }}">거래처</a>
+      <a class="nav-link {{ 'is-active' if active == 'emails' }}" href="{{ url_for('pages.emails') }}">메일</a>
       <a class="nav-link {{ 'is-active' if active == 'products' }}" href="{{ url_for('pages.products') }}">제품관리</a>
       <a class="nav-link {{ 'is-active' if active == 'quotes' }}" href="{{ url_for('pages.quotes') }}">견적서</a>
       <a class="nav-link {{ 'is-active' if active == 'schedules' }}" href="{{ url_for('pages.schedules') }}">스케줄</a>

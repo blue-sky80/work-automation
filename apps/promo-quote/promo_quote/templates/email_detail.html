@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ email.subject or '(제목 없음)' }} · 메일{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ url_for('pages.emails') }}">메일</a> / {{ email.subject or '(제목 없음)' }}</div>
+<div class="page-head">
+  <div>
+    <h1>{{ email.subject or '(제목 없음)' }}</h1>
+    <p class="sub">
+      <span class="badge" data-status="{{ '발송' if email.direction == 'sent' else '작성중' }}">{{ '보낸 메일' if email.direction == 'sent' else '받은 메일' }}</span>
+      {% if email.folder %}<span class="badge badge-soft">{{ email.folder }}</span>{% endif %}
+      {{ email.sent_at or email.created_at }}
+    </p>
+  </div>
+  <div class="page-actions">
+    <a class="btn" href="{{ url_for('pages.emails') }}">목록으로</a>
+    {% if email.client_name %}<a class="btn" href="{{ url_for('pages.client_detail', client_id=email.client_id) }}">거래처 보기</a>{% endif %}
+  </div>
+</div>
+
+<div class="notice">네이버 메일에서 가져와 보관한 메일입니다. 읽기 전용으로, 이 화면에서 수정하거나 삭제할 수 없습니다.</div>
+
+<div class="grid grid-side">
+  <section class="card">
+    <div class="card-head"><h2>본문</h2></div>
+    <div style="white-space:pre-wrap;line-height:1.7">{{ email.body or '본문이 없습니다.' }}</div>
+
+    {% if email.attachments %}
+    <div class="divider"></div>
+    <div class="card-head"><h3>첨부파일</h3><span class="hint">{{ email.attachments|length }}개</span></div>
+    <ul style="margin:0;padding-left:18px">
+      {% for file in email.attachments %}
+      <li class="small">{{ file.filename }} <span class="muted">· {{ (file.size / 1024)|round(1) }}KB · {{ file.content_type }}</span></li>
+      {% endfor %}
+    </ul>
+    <p class="small muted" style="margin:8px 0 0">첨부파일 원본은 네이버 메일에 있습니다.</p>
+    {% endif %}
+  </section>
+
+  <aside class="card">
+    <div class="card-head"><h2>메일 정보</h2></div>
+    <dl class="kv">
+      <dt>보낸사람</dt><dd>{{ email.sender or '-' }}</dd>
+      <dt>받는사람</dt><dd>{{ email.recipients or '-' }}</dd>
+      <dt>일시</dt><dd>{{ email.sent_at or '-' }}</dd>
+      <dt>폴더</dt><dd>{{ email.folder or '-' }}</dd>
+      <dt>거래처</dt><dd>{{ email.client_name or '연결 없음' }}</dd>
+      <dt>담당자</dt><dd>{{ email.contact_name or '-' }}</dd>
+      <dt>메시지 ID</dt><dd class="small" style="word-break:break-all">{{ email.naver_message_id or '-' }}</dd>
+      <dt>보관일</dt><dd>{{ email.created_at }}</dd>
+    </dl>
+  </aside>
+</div>
+{% endblock %}

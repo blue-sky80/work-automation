@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}메일 · 판촉물 견적관리{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>메일</h1>
+    <p class="sub">네이버 메일에서 가져온 메일을 거래처·담당자와 연결해 보관합니다. 가져온 메일은 읽기 전용입니다.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn" href="{{ url_for('pages.email_compose') }}">메일 쓰기</a>
+    <form class="inline-form" method="post" action="{{ url_for('pages.emails_sync') }}">
+      <select name="limit" aria-label="가져올 메일 수" style="width:auto">
+        <option value="10">최근 10건</option>
+        <option value="20" selected>최근 20건</option>
+        <option value="50">최근 50건</option>
+      </select>
+      <button class="btn btn-primary" type="submit">네이버 메일에서 가져오기</button>
+    </form>
+  </div>
+</div>
+
+{% if not configured %}
+<div class="notice notice-warn">
+  네이버 메일이 설정되지 않았습니다. <code>.env</code> 또는 실행 환경변수에 <code>NAVER_EMAIL</code>과 <code>NAVER_APP_PASSWORD</code>(네이버 앱 비밀번호)를 넣으면 가져오기·보내기를 쓸 수 있습니다. 비밀번호는 코드나 DB에 저장하지 않습니다.
+</div>
+{% endif %}
+
+<form class="card" method="get" action="{{ url_for('pages.emails') }}">
+  <div class="form-grid cols-3">
+    <div class="field">
+      <label for="filter-client">거래처</label>
+      <select id="filter-client" name="client_id">
+        <option value="">전체 거래처</option>
+        {% for item in clients %}
+        <option value="{{ item.id }}" {{ 'selected' if filters.client_id and filters.client_id == item.id }}>{{ item.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-direction">구분</label>
+      <select id="filter-direction" name="direction">
+        <option value="" {{ 'selected' if not filters.direction }}>전체</option>
+        <option value="received" {{ 'selected' if filters.direction == 'received' }}>받은 메일</option>
+        <option value="sent" {{ 'selected' if filters.direction == 'sent' }}>보낸 메일</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-q">검색</label>
+      <input type="search" id="filter-q" name="q" value="{{ filters.q }}" placeholder="제목 · 주소 · 본문">
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">조회</button>
+    <a class="btn btn-ghost" href="{{ url_for('pages.emails') }}">초기화</a>
+    <span class="small muted">가져온 메일 {{ emails|length }}건</span>
+  </div>
+</form>
+
+<section class="card">
+  {% if emails %}
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>구분</th><th>일시</th><th>거래처 / 담당자</th><th>보낸사람 → 받는사람</th><th>제목</th><th class="center">첨부</th></tr></thead>
+      <tbody>
+        {% for email in emails %}
+        <tr>
+          <td class="center"><span class="badge" data-status="{{ '발송' if email.direction == 'sent' else '작성중' }}">{{ '보냄' if email.direction == 'sent' else '받음' }}</span></td>
+          <td class="nowrap">{{ email.sent_at or email.created_at }}</td>
+          <td>{% if email.client_name %}<a class="row-title" href="{{ url_for('pages.client_detail', client_id=email.client_id) }}">{{ email.client_name }}</a>{% if email.contact_name %} · {{ email.contact_name }}{% endif %}{% else %}<span class="muted">연결 없음</span>{% endif %}</td>
+          <td class="small">{{ email.sender or '-' }}<br>{{ email.recipients or '-' }}</td>
+          <td><a class="row-title" href="{{ url_for('pages.email_detail', email_id=email.id) }}">{{ email.subject or '(제목 없음)' }}</a>
+            {% if email.preview %}<div class="small muted">{{ email.preview }}</div>{% endif %}</td>
+          <td class="center">{{ email.attachments|length or '-' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    <strong>보관된 메일이 없습니다</strong>
+    위의 “네이버 메일에서 가져오기”를 누르면 최근 받은 메일을 거래처·담당자와 연결해 저장합니다. 가져온 메일은 수정·삭제할 수 없습니다.
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
