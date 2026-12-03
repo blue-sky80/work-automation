@@ -35,6 +35,24 @@ class CliError(RuntimeError):
     """사용자 입력 오류."""
 
 
+def _tick_size(value: str):
+    """--tick-size 값: krx / auto / 숫자."""
+    text = str(value).strip().lower()
+    if text in ("krx", "국내", "국내주식"):
+        return "krx"
+    if text in ("auto", "none", "자동"):
+        return None
+    try:
+        number = float(text)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(
+            f"호가 단위는 krx 또는 숫자여야 합니다: {value}"
+        ) from error
+    if number <= 0:
+        raise argparse.ArgumentTypeError("호가 단위는 0보다 커야 합니다.")
+    return number
+
+
 # ---------------------------------------------------------------------- 공통
 def _add_grid_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--csv", type=Path, help="OHLCV CSV 경로(없으면 --price 로 범위 계산)")
@@ -49,6 +67,8 @@ def _add_grid_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--price", type=float, help="현재가(CSV 가 없을 때 범위·ATR 중심가로 사용)")
     parser.add_argument("--range-pct", type=float, default=0.10, help="CSV·범위가 없을 때 현재가 ±비율(기본 0.10)")
     parser.add_argument("--atr", action="store_true", help="ATR 기반 자동 갭 사용")
+    parser.add_argument("--tick-size", type=_tick_size, default="krx",
+                        help="호가 단위: krx(국내주식, 기본) / 0.01(해외·코인) / 숫자")
     parser.add_argument("--atr-multiplier", type=float, default=1.0, help="ATR 배수(기본 1.0)")
     parser.add_argument("--atr-period", type=int, default=14, help="ATR 기간(기본 14)")
     parser.add_argument("--steps-down", type=int, default=10, help="ATR 그리드 하단 칸 수(기본 10)")
@@ -88,6 +108,7 @@ def _build_plan(args: argparse.Namespace, candles: Sequence[Candle] | None) -> G
             steps_up=up,
             period=args.atr_period,
             center_price=args.price,
+            tick_size=args.tick_size,
         )
 
     if args.low is not None and args.high is not None:
@@ -102,7 +123,7 @@ def _build_plan(args: argparse.Namespace, candles: Sequence[Candle] | None) -> G
         lower = args.price * (1.0 - args.range_pct)
         upper = args.price * (1.0 + args.range_pct)
 
-    return calculate_grid(lower, upper, args.steps, mode=args.mode)
+    return calculate_grid(lower, upper, args.steps, mode=args.mode, tick_size=args.tick_size)
 
 
 def _build_config(args: argparse.Namespace, plan: GridPlan) -> GridConfig:

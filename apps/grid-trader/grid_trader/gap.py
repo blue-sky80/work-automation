@@ -20,6 +20,17 @@ from .models import Candle, GridPlan
 DEFAULT_TICK_SIZE = 0.01
 AUTO_PERCENT_THRESHOLD = 0.10  # 범위 폭이 10% 를 넘으면 등비 선택
 
+# KRX 호가 단위(국내주식). (가격 미만, 호가)
+KRX_TICK_TABLE = (
+    (2_000, 1),
+    (5_000, 5),
+    (20_000, 10),
+    (50_000, 50),
+    (200_000, 100),
+    (500_000, 500),
+)
+KRX_MAX_TICK = 1_000
+
 
 def _validate_range(lower: float, upper: float, steps: int) -> None:
     if lower <= 0:
@@ -32,14 +43,42 @@ def _validate_range(lower: float, upper: float, steps: int) -> None:
         raise ValueError("칸 수가 너무 많습니다(최대 10,000).")
 
 
-def round_to_tick(price: float, tick_size: float | None = None) -> float:
-    """호가 단위(tick)로 반올림한다. tick_size 가 없으면 소수 4자리로 정리."""
-    if tick_size is None or tick_size <= 0:
+def krx_tick_size(price: float) -> float:
+    """국내주식 호가 단위(가격대별). KIS 주문 단가가 이 단위여야 체결된다."""
+    for limit, tick in KRX_TICK_TABLE:
+        if price < limit:
+            return float(tick)
+    return float(KRX_MAX_TICK)
+
+
+def _resolve_tick_size(tick_size: float | str | None, price: float) -> float | None:
+    """``tick_size`` 문자열(krx 등)을 가격대별 실제 호가로 바꾼다."""
+    if tick_size is None:
+        return None
+    if isinstance(tick_size, str):
+        normalized = tick_size.strip().lower()
+        if normalized in ("krx", "국내", "국내주식"):
+            return krx_tick_size(price)
+        try:
+            tick_size = float(normalized)
+        except ValueError as error:
+            raise ValueError(f"호가 단위를 해석할 수 없습니다: {tick_size!r} (krx 또는 숫자)") from error
+    return float(tick_size) if tick_size > 0 else None
+
+
+def round_to_tick(price: float, tick_size: float | str | None = None) -> float:
+    """호가 단위(tick)로 반올림한다.
+
+    ``tick_size`` 가 ``"krx"`` 이면 가격대별 국내주식 호가 단위를 쓴다.
+    ``None`` 이면 소수 4자리로 정리한다.
+    """
+    tick = _resolve_tick_size(tick_size, price)
+    if tick is None:
         return round(float(price), 4)
-    ticks = round(float(price) / tick_size)
+    ticks = round(float(price) / tick)
     if ticks <= 0:
         ticks = 1
-    return round(ticks * tick_size, 6)
+    return round(ticks * tick, 6)
 
 
 def _dedupe_levels(levels: Iterable[float], lower: float, upper: float) -> tuple[float, ...]:
@@ -71,7 +110,7 @@ def calculate_grid(
     upper: float,
     steps: int,
     mode: str = "auto",
-    tick_size: float | None = DEFAULT_TICK_SIZE,
+    tick_size: float | str | None = DEFAULT_TICK_SIZE,
 ) -> GridPlan:
     """하단·상단·칸 수로 가격 레벨 사다리를 만든다.
 
@@ -80,7 +119,8 @@ def calculate_grid(
         upper: 그리드 상단 가격(마지막 레벨).
         steps: 칸 수(레벨 사이 간격의 개수). 레벨 개수 = steps + 1.
         mode: ``arithmetic`` | ``percent`` | ``auto``.
-        tick_size: 호가 단위. ``None`` 이면 소수 4자리 반올림.
+        tick_size: 호가 단위. ``"krx"``=국내주식 가격대별 호가, 숫자=고정 단위,
+            ``None``=소수 4자리.
     """
     _validate_range(lower, upper, steps)
     resolved = resolve_mode(lower, upper, mode)
@@ -152,7 +192,7 @@ def grid_from_atr(
     period: int = 14,
     mode: str = "arithmetic",
     center_price: float | None = None,
-    tick_size: float | None = DEFAULT_TICK_SIZE,
+    tick_size: float | str | None = DEFAULT_TICK_SIZE,
 ) -> GridPlan:
     """ATR 로 간격을 정하고 현재가를 중심으로 레벨을 만든다.
 

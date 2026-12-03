@@ -22,6 +22,7 @@ from grid_trader.gap import (
     calculate_atr,
     calculate_grid,
     grid_from_atr,
+    krx_tick_size,
     resolve_mode,
 )
 from grid_trader.models import Candle, OrderKind
@@ -93,6 +94,23 @@ def test_grid_levels_are_rounded_to_tick():
     plan = calculate_grid(10_000, 20_000, 3, mode="arithmetic", tick_size=1)
     assert all(float(level).is_integer() for level in plan.levels)
     assert plan.levels[1] == pytest.approx(13_333.0, abs=1)
+
+
+def test_krx_tick_sizes_by_price_band():
+    assert krx_tick_size(1_500) == 1
+    assert krx_tick_size(3_000) == 5
+    assert krx_tick_size(15_000) == 10
+    assert krx_tick_size(30_000) == 50
+    assert krx_tick_size(70_000) == 100
+    assert krx_tick_size(300_000) == 500
+    assert krx_tick_size(1_000_000) == 1_000
+
+
+def test_grid_with_krx_tick_is_orderable():
+    plan = calculate_grid(50_000, 70_000, 20, mode="arithmetic", tick_size="krx")
+    assert len(plan.levels) >= 2
+    assert all(level % 100 == 0 for level in plan.levels)
+    assert plan.levels[0] >= 50_000 and plan.levels[-1] <= 70_000
 
 
 def test_atr_and_atr_grid():
@@ -628,6 +646,20 @@ def test_cli_auto_gap_json(capsys):
     payload = json.loads(capsys.readouterr().out)
     assert payload["levels"] == [100.0, 125.0, 150.0, 175.0, 200.0]
     assert payload["mode"] == "arithmetic"
+
+
+def test_cli_uses_krx_tick_by_default(capsys):
+    code = main(["auto-gap", "--low", "50000", "--high", "70000", "--steps", "10", "--json"])
+    assert code == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert all(level % 100 == 0 for level in payload["levels"])
+
+
+def test_cli_tick_size_override(capsys):
+    code = main(["auto-gap", "--low", "100", "--high", "200", "--steps", "4",
+                 "--mode", "arithmetic", "--tick-size", "0.01", "--json"])
+    assert code == 0
+    assert json.loads(capsys.readouterr().out)["levels"][1] == 125.0
 
 
 def test_cli_auto_gap_without_input_fails(capsys):
