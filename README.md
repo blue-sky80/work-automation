@@ -12,9 +12,10 @@ work-automation/
 ├── .gitignore
 ├── .env.example              # 환경변수 예시 (.env 로 복사해서 사용)
 ├── requirements.txt          # 의존성 목록
-├── pytest.ini                # pytest 설정 (src, apps/promo-quote 를 import 경로에 추가)
+├── pytest.ini                # pytest 설정 (src, apps/promo-quote, apps/grid-trader 를 import 경로에 추가)
 ├── apps/
-│   └── promo-quote/          # 판촉물 업체용 견적관리 웹앱 (자세한 내용은 apps/promo-quote/README.md)
+│   ├── promo-quote/          # 판촉물 업체용 견적관리 웹앱 (자세한 내용은 apps/promo-quote/README.md)
+│   └── grid-trader/          # 그리드 매매·백테스트 파이썬 프로그램 (자세한 내용은 apps/grid-trader/README.md)
 ├── data/
 │   └── sample_sales.csv      # 예제 데이터
 ├── src/
@@ -27,7 +28,8 @@ work-automation/
 ├── tests/
 │   ├── test_reporter.py      # reporter 단위 테스트
 │   ├── test_config.py        # config 단위 테스트
-│   └── test_promo_quote.py   # 판촉물 앱 테스트 (거래처·제품·견적 버전·스케줄·PPT)
+│   ├── test_promo_quote.py   # 판촉물 앱 테스트 (거래처·제품·견적 버전·스케줄·PPT)
+│   └── test_grid_trader.py   # 그리드 매매 테스트 (갭 계산·엔진·백테스트·KIS 모의 응답)
 └── .github/
     └── workflows/
         └── ci.yml            # main push / PR 시 pytest 자동 실행
@@ -60,6 +62,28 @@ python3 app.py                         # http://127.0.0.1:5001
 - A4 인쇄 레이아웃으로 견적서 출력·PDF 저장
 
 자세한 기능, 화면, API, 데이터 위치는 [apps/promo-quote/README.md](apps/promo-quote/README.md)를 참고하세요.
+
+## 앱: 그리드 매매·백테스트 (`apps/grid-trader`)
+
+주가가 오르내릴 때 일정 간격마다 자동으로 사고팔아 변동을 수익으로 바꾸는 **그리드 매매**
+프로그램입니다. 자동 갭 계산, OHLCV 백테스트(수익률·MDD·승률), API 키 없이 돌아가는
+모의매매, 한국투자증권 Open API 연동(모의/실전 분리)까지 한 패키지에 들어 있습니다.
+
+```bash
+cd apps/grid-trader
+pip install -r ../../requirements.txt
+
+python3 -m grid_trader auto-gap --csv data/sample_ohlcv.csv --steps 20   # 자동 갭/레벨
+python3 -m grid_trader backtest --csv data/sample_ohlcv.csv --steps 20   # 백테스트
+python3 -m grid_trader trade --symbol 005930 --price 70000 --paper --once # 모의매매
+```
+
+- 과거 고점/저점 범위 또는 ATR(변동성)으로 **칸 간격을 자동 계산**(등차·등비·auto)
+- 매수 체결 → 한 칸 위 자동 익절, 매도 체결 → 한 칸 아래 자동 매수, 중복 주문 방지
+- 총 수익률·실현/미실현 손익·최대 낙폭(MDD)·체결 횟수·승률 리포트
+- 기본은 모의투자(`paper`), 실제 주문은 `--live` 를 명시해야만 동작
+
+자세한 사용법과 KIS 연동 설정은 [apps/grid-trader/README.md](apps/grid-trader/README.md)를 참고하세요.
 
 ## 로컬 실행 방법
 
@@ -107,7 +131,7 @@ python scripts/run_daily_report.py --format xlsx --output-dir reports
 pytest
 ```
 
-`pytest.ini` 의 `pythonpath = src apps/promo-quote` 설정 덕분에 별도 설치 없이 두 패키지를 모두 import 할 수 있습니다.
+`pytest.ini` 의 `pythonpath = src apps/promo-quote apps/grid-trader` 설정 덕분에 별도 설치 없이 세 패키지를 모두 import 할 수 있습니다.
 특정 파일만 돌리려면 `pytest tests/test_reporter.py -v` 처럼 실행합니다.
 
 ## CI
@@ -125,6 +149,9 @@ Python 3.10·3.12 로 `pytest` 를 실행합니다. 실패하면 PR 이 빨간�
 | `AUTOMATION_REQUESTS_TIMEOUT` | 외부 API 호출 타임아웃(초) | `10` |
 | `EXTERNAL_API_URL` | 외부 API 주소(선택) | `https://api.example.com` |
 | `EXTERNAL_API_KEY` | 외부 API 키(선택, **커밋 금지**) | (없음) |
+| `KIS_APP_KEY` / `KIS_APP_SECRET` | 한국투자증권 Open API 앱키/시크릿 (선택, **커밋 금지**) | (없음) |
+| `KIS_ACCOUNT` | 한국투자증권 계좌번호 (`12345678-01` 형식) | (없음) |
+| `KIS_IS_PAPER` | `true`=모의투자 도메인, `false`=실전투자 도메인 | `true` |
 
 ## 주의사항
 
