@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>시안 여행·출장 허브 | 환율·알리페이 3% 수수료·입국·코스</title>
+<meta name="description" content="시안 자유여행·출장자를 위한 실전 허브. 알리페이 3% 수수료 계산, 위안↔원 환산, 1인 경비 계산, 입국·결제 체크리스트, 반나절부터 3박4일까지 코스 플래너, 공항 이동·야경·결제 먹통 대처 가이드.">
+<meta name="theme-color" content="#f1e8d8">
+<meta property="og:title" content="시안 여행·출장 허브">
+<meta property="og:description" content="환율·수수료 계산부터 입국 체크리스트, 시안 코스까지 한 장에. 2026년 12월 현지 기준.">
+<meta property="og:type" content="website">
+<style>
+/* ============ 1. tokens ============ */
+:root{
+  --paper:#f1e8d8;
+  --paper-2:#e7dbc4;
+  --card:#fbf6ec;
+  --card-2:#f5edde;
+  --ink:#231b13;
+  --ink-soft:#463a2c;
+  --muted:#7c6b55;
+  --line:#d7c6a7;
+  --line-soft:#e8ddc9;
+  --red:#ad3a2c;
+  --red-deep:#8b2b20;
+  --red-soft:#f7e2db;
+  --gold:#a3781f;
+  --gold-soft:#f4e6c5;
+  --jade:#2b6659;
+  --jade-soft:#dfeee7;
+  --shadow:0 1px 0 rgba(35,27,19,.05),0 16px 36px -24px rgba(35,27,19,.55);
+  --r:16px;
+  --display:"Do Hyeon","Black Han Sans",-apple-system,sans-serif;
+  --body:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#161210;
+    --paper-2:#1d1814;
+    --card:#211b16;
+    --card-2:#1a1511;
+    --ink:#f0e6d5;
+    --ink-soft:#cfc3b0;
+    --muted:#9b8a74;
+    --line:#3b3127;
+    --line-soft:#2c241c;
+    --red:#e0705c;
+    --red-deep:#f08a76;
+    --red-soft:#3a211b;
+    --gold:#d6a94c;
+    --gold-soft:#352a16;
+    --jade:#62c3a7;
+    --jade-soft:#153027;
+    --shadow:0 1px 0 rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.9);
+  }
+}
+/* ============ 2. base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 380px at 50% -160px, rgba(173,58,44,.10), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(35,27,19,.035) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(35,27,19,.022) 0 1px, transparent 1px 56px);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.62;
+  letter-spacing:-.012em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  padding-bottom:calc(34px + env(safe-area-inset-bottom));
+}
+@media (prefers-color-scheme: dark){
+  body{background-image:
+    radial-gradient(1200px 380px at 50% -160px, rgba(224,112,92,.12), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.016) 0 1px, transparent 1px 56px);}
+}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2,h3,h4{line-height:1.24; letter-spacing:-.02em; font-weight:400}
+h1,h2,h3{font-family:var(--display)}
+ul,ol{margin:0; padding:0}
+a{color:var(--red); text-underline-offset:3px}
+button{font:inherit; color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--red); outline-offset:3px; border-radius:6px}
+.num{font-family:var(--mono); font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+.wrap{width:100%; max-width:1100px; margin:0 auto; padding:0 16px}
+@media (min-width:760px){ .wrap{padding:0 28px} }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* ============ 3. header ============ */
+.site-head{position:relative; padding:16px 0 0; overflow:hidden}
+.head-row{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.brand{display:flex; align-items:center; gap:11px; min-width:0}
+.brand-mark{flex:none; width:38px; height:52px; filter:drop-shadow(0 6px 8px rgba(140,40,28,.22))}
+.brand h1{font-size:clamp(21px,5vw,31px); letter-spacing:-.01em; white-space:nowrap}
+.brand .cn{display:block; font-family:var(--mono); font-size:10px; letter-spacing:.3em; color:var(--red); margin-bottom:2px}
+.brand .cn b{font-weight:700}
+.tagline{margin-top:12px; color:var(--ink-soft); font-size:14.5px; max-width:52ch}
+.tagline b{color:var(--ink); font-weight:700}
+.head-meta{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
+.badge{
+  display:inline-flex; align-items:center; gap:5px;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.04em;
+  border:1px solid var(--line); background:var(--card); color:var(--muted);
+  padding:4px 8px; border-radius:999px;
+}
+.badge b{color:var(--red); font-weight:700}
+.switch{
+  position:relative;
+  flex:none; display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  background:var(--card); border:1px solid var(--line); border-radius:999px;
+  padding:7px 9px 7px 11px; font-size:11px; font-weight:700; color:var(--muted);
+  user-select:none; box-shadow:var(--shadow);
+}
+.switch input{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+.switch .track{position:relative; width:33px; height:18px; border-radius:999px; background:var(--line); transition:background .2s}
+.switch .knob{position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fffdf7; box-shadow:0 1px 3px rgba(0,0,0,.35); transition:transform .2s}
+.switch input:checked + .track{background:var(--red)}
+.switch input:checked + .track .knob{transform:translateX(15px)}
+.switch input:focus-visible + .track{outline:2px solid var(--red); outline-offset:3px}
+.hero{position:relative; height:124px; margin-top:14px; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line); overflow:hidden}
+.hero svg{position:absolute; inset:0; width:100%; height:100%}
+.hero .stamp{
+  position:absolute; right:14px; top:12px; transform:rotate(-4deg);
+  border:1.5px solid var(--red); color:var(--red); border-radius:6px;
+  padding:4px 7px; font-family:var(--mono); font-size:10px; letter-spacing:.14em; line-height:1.3;
+  background:rgba(251,246,236,.55); text-align:center;
+}
+@media (prefers-color-scheme: dark){ .hero .stamp{background:rgba(33,27,22,.5)} }
+@media (max-width:520px){
+  .hero{height:104px}
+  .hero .stamp{font-size:9px; right:10px}
+  .brand h1{font-size:19px}
+  .brand-mark{width:32px; height:44px}
+  .tagline{font-size:13.5px}
+  .switch{font-size:10px; padding:6px 8px}
+}
+@media (max-width:430px){ .brand .cn-en{display:none} }
+@media (max-width:360px){
+  .tab{padding:8px 7px; font-size:11.5px}
+  .tabbar-inner{gap:3px}
+  .brand h1{font-size:18px}
+}
+/* ============ 4. tab bar ============ */
+.tabbar{
+  position:sticky; top:0; z-index:40;
+  background:rgba(241,232,216,.94);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+@media (prefers-color-scheme: dark){ .tabbar{background:rgba(22,18,16,.94)} }
+.tabbar-inner{display:flex; gap:6px; padding:8px 0; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.tabbar-inner::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:9px 12px; border:1px solid transparent; border-radius:999px;
+  background:transparent; color:var(--ink-soft); font-size:13px; font-weight:700;
+  white-space:nowrap; cursor:pointer; transition:background .18s,color .18s,box-shadow .18s;
+}
+.tab .tn{font-family:var(--mono); font-size:10px; letter-spacing:.02em; opacity:.55}
+.tab:hover{background:var(--card)}
+.tab[aria-selected="true"]{background:var(--red); border-color:var(--red); color:#fff6ea; box-shadow:0 8px 18px -12px rgba(140,40,28,.95)}
+.tab[aria-selected="true"] .tn{opacity:.85}
+@media (max-width:520px){
+  .tab{padding:8px 10px; font-size:12.5px}
+  .tab .tn{display:none}
+}
+/* ============ 5. panels & cards ============ */
+main{padding-bottom:8px}
+.panel{display:none; padding:18px 0 6px}
+.panel.active{display:block; animation:rise .3s ease both}
+@keyframes rise{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+.panel-head{display:flex; gap:13px; align-items:flex-start; margin:12px 0 16px}
+.han{
+  flex:none; writing-mode:vertical-rl; text-orientation:upright;
+  font-family:var(--display); font-size:14px; letter-spacing:.16em;
+  background:var(--red); color:#fff6ea; padding:8px 6px; border-radius:5px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+}
+.eyebrow{font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; color:var(--gold); font-weight:700; margin-bottom:4px}
+.panel-head h2{font-size:clamp(22px,4.6vw,29px)}
+.panel-head .lead{margin-top:6px; color:var(--ink-soft); font-size:14px; max-width:62ch}
+.grid{display:grid; gap:14px; min-width:0}
+@media (min-width:860px){
+  .grid-2{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:16px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+@media (min-width:760px){ .card{padding:20px} }
+.card h3{font-size:18.5px; display:flex; align-items:baseline; flex-wrap:wrap; gap:8px}
+.h3-sub{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--muted); font-weight:400}
+.card > h3 + p.sub, .card .sub{margin-top:4px; color:var(--muted); font-size:12.8px}
+.hint{margin-top:12px; font-size:12px; color:var(--muted); line-height:1.55}
+.hint b{color:var(--ink-soft)}
+.divider{height:1px; background:var(--line-soft); margin:16px 0}
+
+/* inputs */
+.field{display:flex; flex-direction:column; gap:5px; min-width:0}
+.field > span, .field > label{font-size:12px; font-weight:700; color:var(--muted)}
+input[type="number"],input[type="text"],select{
+  width:100%; min-width:0;
+  border:1px solid var(--line); background:var(--card-2); color:var(--ink);
+  border-radius:10px; padding:10px 11px; font:inherit; font-size:15px;
+  font-variant-numeric:tabular-nums;
+  appearance:none;
+}
+select{
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 17px) calc(50% + 1px),calc(100% - 12px) calc(50% + 1px);
+  background-size:5px 5px,5px 5px; background-repeat:no-repeat;
+  padding-right:34px;
+}
+input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{appearance:none; margin:0}
+input[type="number"]{-moz-appearance:textfield}
+input::placeholder{color:var(--muted); opacity:.75}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
+  border-radius:999px; padding:8px 13px; font-size:12.5px; font-weight:700;
+  cursor:pointer; transition:background .16s,border-color .16s,color .16s;
+}
+.btn:hover{background:var(--card-2); border-color:var(--muted)}
+.btn:disabled{opacity:.5; cursor:default}
+.btn.red{background:var(--red); border-color:var(--red); color:#fff6ea}
+.btn.red:hover{background:var(--red-deep); border-color:var(--red-deep)}
+.btn.armed{background:var(--red-soft); border-color:var(--red); color:var(--red)}
+
+/* ============ 6. FX & fee ============ */
+.rate-row{display:flex; align-items:flex-end; gap:12px; margin-top:14px}
+.rate-row .field{flex:1}
+.rate-note{
+  flex:none; min-width:92px; text-align:right; font-size:11px; color:var(--muted); line-height:1.4;
+  padding-bottom:4px; white-space:nowrap;
+}
+.rate-note b{display:block; color:var(--ink); font-family:var(--mono); font-size:12.5px; font-weight:700}
+.conv-grid{display:grid; grid-template-columns:1fr 34px 1fr; gap:6px; align-items:end; margin-top:14px}
+.conv-box{min-width:0}
+.conv-cur{display:block; font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--muted); margin-bottom:4px}
+.conv-input{position:relative; display:flex; align-items:center}
+.conv-input .sym{position:absolute; font-family:var(--mono); font-size:13px; color:var(--muted); pointer-events:none}
+.conv-input .sym:first-child{left:10px}
+.conv-input .sym:last-child{right:9px}
+.conv-input input{font-family:var(--mono); font-size:19px; font-weight:700; padding:12px 10px; border-radius:12px; text-align:right; background:var(--card)}
+.conv-input.has-pre input{text-align:left}
+.quick{margin-top:14px; padding-top:10px; border-top:1px solid var(--line-soft)}
+.quick-title{font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:var(--gold); font-weight:700; margin-bottom:4px}
+.quick-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:5px 0; border-bottom:1px dashed var(--line-soft); font-size:12.5px; color:var(--ink-soft)}
+.quick-row:last-child{border-bottom:0}
+.quick-row b{font-family:var(--mono); font-size:12.5px; color:var(--ink); font-weight:600; white-space:nowrap}
+.quick-row b em{font-style:normal; color:var(--muted); font-weight:400}
+.conv-input.has-pre input{padding-left:26px}
+.conv-input.has-post input{padding-right:26px}
+.swap{
+  align-self:end; height:44px; width:34px; border-radius:10px; border:1px solid var(--line);
+  background:var(--card-2); color:var(--muted); cursor:pointer; font-size:15px; line-height:1;
+}
+.swap:hover{color:var(--red); border-color:var(--red)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.chip{
+  border:1px solid var(--line); background:var(--card); border-radius:999px;
+  padding:5px 10px; font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); cursor:pointer;
+}
+.chip:hover{border-color:var(--red); color:var(--red)}
+.chip.on{background:var(--red-soft); border-color:var(--red); color:var(--red); font-weight:700}
+
+/* ticket stub */
+.stub{
+  position:relative; margin-top:14px; padding:14px 14px 16px;
+  background:linear-gradient(180deg,var(--card-2),var(--card));
+  border:1px solid var(--line); border-radius:12px;
+}
+.stub-top{display:flex; justify-content:space-between; align-items:center; gap:8px; font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; color:var(--muted); border-bottom:1px dashed var(--line); padding-bottom:8px; margin-bottom:10px}
+.fee-line{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:4px 0; font-size:13px; color:var(--ink-soft)}
+.fee-line b{font-family:var(--mono); font-size:15px; color:var(--ink); font-weight:700}
+.fee-line em{font-style:normal; color:var(--muted); font-size:11px}
+.fee-line.big{margin-top:2px; font-size:13.5px; color:var(--ink); font-weight:700}
+.fee-line.big b{font-size:24px; color:var(--red)}
+.fee-line.krw b{font-size:13px; color:var(--muted); font-weight:600}
+.tear{position:relative; border-top:1px dashed var(--line); margin:10px -14px}
+.tear::before,.tear::after{content:""; position:absolute; top:-7px; width:13px; height:13px; border-radius:50%; background:var(--paper); border:1px solid var(--line)}
+.tear::before{left:-7px}
+.tear::after{right:-7px}
+.tipbox{
+  margin-top:12px; padding:10px 12px; border-radius:10px;
+  background:var(--gold-soft); border-left:3px solid var(--gold);
+  font-size:12.2px; line-height:1.55; color:var(--ink-soft);
+}
+.tipbox b{color:var(--ink)}
+.tipbox .save{font-family:var(--mono); font-weight:700; color:var(--jade)}
+
+/* ============ 7. budget ============ */
+.budget-form{display:grid; gap:12px; margin-top:14px}
+@media (min-width:620px){ .budget-form{grid-template-columns:1fr 1fr} }
+.budget-grid{display:grid; gap:16px; margin-top:2px}
+@media (min-width:900px){
+  .budget-grid{grid-template-columns:1.02fr .98fr; gap:26px; align-items:start}
+  .budget-grid .budget-form{grid-template-columns:1fr}
+}
+.budget-side{min-width:0}
+.budget-form .field.wide{grid-column:1/-1}
+.stepper{display:flex; align-items:center; gap:0; border:1px solid var(--line); border-radius:10px; background:var(--card-2); overflow:hidden}
+.stepper button{
+  width:42px; height:42px; border:0; background:transparent; color:var(--ink-soft);
+  font-size:19px; line-height:1; cursor:pointer;
+}
+.stepper button:hover{background:var(--card); color:var(--red)}
+.stepper output{
+  flex:1; text-align:center; font-family:var(--mono); font-size:16px; font-weight:700;
+  border-left:1px solid var(--line-soft); border-right:1px solid var(--line-soft);
+  padding:0 6px; line-height:42px; min-width:0;
+}
+.opt-grid{display:grid; gap:8px; grid-template-columns:1fr}
+@media (min-width:520px){ .opt-grid{grid-template-columns:1fr 1fr} }
+.opt{
+  position:relative; display:flex; align-items:center; gap:9px;
+  border:1px solid var(--line); border-radius:11px; background:var(--card); padding:9px 11px;
+  cursor:pointer; font-size:13px; line-height:1.35; transition:border-color .15s,background .15s;
+}
+.opt input{position:absolute; opacity:0; width:1px; height:1px}
+.opt .box{
+  flex:none; width:19px; height:19px; border-radius:5px; border:1.5px solid var(--line);
+  background:var(--card-2); position:relative;
+}
+.opt input:checked + .box{background:var(--red); border-color:var(--red)}
+.opt input:checked + .box::after{content:""; position:absolute; left:5px; top:1px; width:5px; height:10px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+.opt input:focus-visible + .box{outline:2px solid var(--red); outline-offset:3px}
+.opt .opt-txt{flex:1; min-width:0}
+.opt .opt-txt b{display:block; font-weight:700}
+.opt .opt-fee{font-family:var(--mono); font-size:11.5px; color:var(--muted); white-space:nowrap}
+.opt:has(input:checked){border-color:var(--red); background:var(--red-soft)}
+@media (prefers-color-scheme: dark){ .opt:has(input:checked){background:var(--red-soft)} }
+.ledger{margin-top:14px; border-top:1px solid var(--line-soft)}
+.ledger-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line-soft); font-size:13.5px}
+.ledger-row span:first-child{color:var(--ink-soft)}
+.ledger-row .dots{flex:1; border-bottom:1px dotted var(--line); margin:0 4px; transform:translateY(-3px); min-width:10px}
+.ledger-row b{font-family:var(--mono); font-size:14px; white-space:nowrap}
+.ledger-row.total{border-bottom:0; padding-top:12px; font-size:14px; color:var(--ink); font-weight:700}
+.ledger-row.total b{font-size:26px; color:var(--red)}
+.ledger-row.krw b{font-size:13px; color:var(--muted); font-weight:600}
+.ledger-row.sub{font-size:12px; color:var(--muted); border-bottom:0; padding:2px 0}
+.ledger-row.sub b{font-size:12.5px; color:var(--muted)}
+.budget-out:empty{display:none}
+.budget-note{margin-top:10px; font-size:11.5px; color:var(--muted)}
+
+/* ============ 8. checklist ============ */
+.ck-overview{display:grid; gap:14px; align-items:center; margin-top:4px}
+@media (min-width:720px){ .ck-overview{grid-template-columns:auto 1fr} }
+.ck-big{display:flex; align-items:baseline; gap:8px}
+.ck-big .pct{font-family:var(--mono); font-size:38px; font-weight:700; color:var(--red); line-height:1}
+.ck-big .of{font-family:var(--mono); font-size:13px; color:var(--muted)}
+.ck-bar{height:9px; background:var(--line-soft); border-radius:999px; overflow:hidden; margin-top:4px}
+.ck-bar > span{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--red),var(--gold)); transition:width .35s ease}
+.ck-next{margin-top:9px; font-size:12.5px; color:var(--muted)}
+.ck-next b{color:var(--ink)}
+.ck-actions{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap}
+.ck-groups{display:grid; gap:14px; margin-top:14px}
+@media (min-width:860px){ .ck-groups{grid-template-columns:1fr 1fr} .ck-groups .ck-group.wide{grid-column:1/-1} }
+.ck-group-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:6px}
+.ck-group-head h3{font-size:17px}
+.ck-group-head .ck-count{font-family:var(--mono); font-size:11.5px; color:var(--muted)}
+.ck-group .ck-bar{height:5px; margin-bottom:4px}
+.check-item{display:flex; gap:11px; align-items:flex-start; padding:10px 2px; border-bottom:1px dashed var(--line-soft); cursor:pointer}
+.check-item:last-child{border-bottom:0}
+.check-item input{
+  appearance:none; -webkit-appearance:none; flex:none; width:22px; height:22px; margin:1px 0 0;
+  border:1.5px solid var(--line); border-radius:6px; background:var(--card-2); position:relative; cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.check-item input:checked{background:var(--red); border-color:var(--red)}
+.check-item input:checked::after{content:""; position:absolute; left:5.5px; top:1.5px; width:5px; height:10.5px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+.ck-body{min-width:0}
+.ck-body b{display:block; font-size:13.8px; font-weight:700; line-height:1.4; transition:color .15s}
+.ck-body small{display:block; margin-top:2px; font-size:11.8px; color:var(--muted); line-height:1.45}
+.check-item input:checked ~ .ck-body b{color:var(--muted); text-decoration:line-through; text-decoration-thickness:1px; text-decoration-color:var(--line)}
+.ck-group .tipbox{margin-top:12px}
+
+/* ============ 9. course ============ */
+.planner-controls{display:grid; gap:14px; margin-top:4px}
+@media (min-width:760px){ .planner-controls{grid-template-columns:1fr 1fr; gap:22px} }
+.control-label{display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:7px}
+.seg{display:flex; flex-wrap:wrap; gap:6px}
+.seg button{
+  border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
+  border-radius:999px; padding:7px 12px; font-size:12.5px; font-weight:700; cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.seg button:hover{border-color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--red); border-color:var(--red); color:#fff6ea}
+.course-summary{
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+  margin-top:16px; padding:13px 14px; border-radius:12px;
+  background:var(--paper-2); border:1px solid var(--line);
+}
+.cs-kicker{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--gold); font-weight:700}
+.course-summary p{font-size:13.5px; color:var(--ink-soft); margin-top:3px}
+.cs-right{text-align:right; flex:none}
+.cs-right .lbl{display:block; font-size:10.5px; color:var(--muted)}
+.cs-right b{font-family:var(--mono); font-size:21px; color:var(--red)}
+.cs-right small{display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted)}
+.season{margin-top:12px; font-size:12.2px; color:var(--ink-soft); background:var(--gold-soft); border:1px solid rgba(163,120,31,.25); border-radius:10px; padding:9px 11px}
+.season b{color:var(--gold)}
+.day{margin-top:20px}
+#coursePlan{max-width:780px; margin:0 auto}
+.day-head{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; padding-bottom:8px; border-bottom:1px solid var(--line-soft); margin-bottom:12px}
+.day-no{font-family:var(--mono); font-size:11px; font-weight:700; color:#fff6ea; background:var(--red); padding:3px 6px; border-radius:5px; letter-spacing:.04em}
+.day-head h4{font-family:var(--display); font-size:17px}
+.day-meta{font-size:11.5px; color:var(--muted)}
+.tl{list-style:none}
+.tl li{display:grid; grid-template-columns:46px 12px minmax(0,1fr); column-gap:10px; position:relative; padding-bottom:15px}
+.tl li::before{content:""; position:absolute; left:calc(46px + 10px + 5px); top:15px; bottom:-1px; border-left:1.5px dashed var(--line)}
+.tl li:last-child::before{display:none}
+.tnum{font-family:var(--mono); font-size:11.5px; color:var(--muted); text-align:right; padding-top:3px; letter-spacing:-.02em}
+.dot{width:11px; height:11px; border-radius:50%; background:var(--card); border:2px solid var(--red); margin-top:5px; z-index:1; box-shadow:0 0 0 3px var(--card)}
+.tl-body{min-width:0; padding-bottom:2px}
+.tl-title{font-size:14.5px; font-weight:700; line-height:1.4}
+.tl-sub{font-size:12.5px; color:var(--ink-soft); margin-top:2px; line-height:1.5}
+.tl-tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:5px}
+.tag{font-family:var(--mono); font-size:10px; letter-spacing:.02em; padding:2px 6px; border-radius:4px; border:1px solid var(--line); color:var(--muted); background:var(--card-2)}
+.tag.fee{color:var(--jade); border-color:rgba(43,102,89,.35); background:var(--jade-soft)}
+.tl-tip{margin-top:6px; font-size:11.8px; color:var(--ink-soft); line-height:1.5; padding-left:2px}
+.tl-tip span{font-family:var(--mono); font-size:9px; letter-spacing:.1em; color:var(--gold); font-weight:700; margin-right:5px; border:1px solid rgba(163,120,31,.4); padding:1px 4px; border-radius:3px}
+
+/* ============ 10. guides & faq ============ */
+.guide-list{display:grid; gap:14px; margin-top:4px}
+@media (min-width:920px){ .guide-list{grid-template-columns:1fr 1fr; align-items:start} }
+.guide h3{font-size:20px; line-height:1.3}
+.guide .gmeta{display:flex; flex-wrap:wrap; gap:7px; margin:6px 0 12px; font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.03em}
+.guide p{font-size:14px; line-height:1.72; color:var(--ink-soft); margin:0 0 10px}
+.guide p:last-child{margin-bottom:0}
+.guide b{color:var(--ink)}
+.guide .rows{margin:10px 0 12px; border-top:1px solid var(--line-soft)}
+.guide .row{display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px dashed var(--line-soft); font-size:13px}
+.guide .row .k{color:var(--muted)}
+.guide .row .v{font-family:var(--mono); font-size:12.5px; text-align:right}
+.guide ol,.guide ul{margin:0 0 10px; padding-left:18px}
+.guide li{font-size:13.8px; line-height:1.68; color:var(--ink-soft); margin-bottom:5px}
+.guide li b{color:var(--ink)}
+.guide .callout{background:var(--gold-soft); border-left:3px solid var(--gold); border-radius:0 10px 10px 0; padding:10px 12px; font-size:12.8px; line-height:1.6; color:var(--ink-soft)}
+.guide .callout b{color:var(--ink)}
+.faq-wrap{margin-top:14px}
+@media (min-width:900px){
+  .faq-wrap{columns:2; column-gap:28px}
+  .faq{break-inside:avoid}
+  .faq:first-of-type{border-top:0}
+}
+.faq{border-bottom:1px solid var(--line-soft)}
+.faq:first-of-type{border-top:1px solid var(--line-soft)}
+.faq summary{
+  list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+  padding:13px 2px; font-size:13.8px; font-weight:700; line-height:1.45;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; flex:none; font-family:var(--mono); font-size:16px; color:var(--red); line-height:1.2}
+.faq[open] summary::after{content:"–"}
+.faq .a{padding:0 2px 14px; font-size:13.3px; color:var(--ink-soft); line-height:1.72}
+.faq .a b{color:var(--ink)}
+.faq .a .src{display:block; margin-top:6px; font-size:11px; color:var(--muted)}
+
+/* revenue */
+.rev-grid{display:grid; gap:10px; margin-top:12px}
+@media (min-width:700px){ .rev-grid{grid-template-columns:repeat(3,1fr)} }
+.rev{padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--card-2)}
+.rev .tagline-r{font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--gold); font-weight:700}
+.rev h4{font-family:var(--display); font-size:15px; margin:4px 0 3px}
+.rev p{font-size:12px; color:var(--muted); line-height:1.5; margin:0}
+
+/* ============ 11. ads & partners ============ */
+.ad{display:none}
+body.ads-on .ad{display:block}
+.ad{
+  margin:14px 0 0; padding:14px; border-radius:14px;
+  border:1.5px dashed var(--line);
+  background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(124,107,85,.055) 12px 13px);
+}
+.ad-inner{text-align:center}
+.ad-tag{display:inline-block; font-family:var(--mono); font-size:9px; letter-spacing:.14em; color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:1px 5px}
+.ad-title{font-family:var(--display); font-size:15px; color:var(--muted); margin-top:8px}
+.ad-sub{font-size:11.5px; color:var(--muted); margin-top:2px; opacity:.85}
+.ad.leader{min-height:96px; display:none; align-items:center; justify-content:center}
+body.ads-on .ad.leader{display:flex}
+@media (min-width:760px){ body.ads-on .ad.leader{min-height:112px} }
+.partners{display:none; margin-top:14px}
+body.ads-on .partners{display:block}
+.partner-grid{display:grid; gap:10px; margin-top:8px}
+@media (min-width:640px){ .partner-grid{grid-template-columns:repeat(3,1fr)} }
+.partner{
+  border:1.5px dashed var(--line); border-radius:12px; padding:12px; background:var(--card);
+  min-width:0;
+}
+.partner .p-tag{font-family:var(--mono); font-size:9px; letter-spacing:.1em; color:var(--gold); font-weight:700}
+.partner h4{font-family:var(--display); font-size:14.5px; margin:3px 0 3px}
+.partner p{font-size:11.5px; color:var(--muted); line-height:1.45}
+.partner .p-cta{display:inline-block; margin-top:8px; font-size:11px; font-weight:700; color:var(--red); border-bottom:1px dashed var(--red)}
+
+/* ============ 12. footer ============ */
+.site-foot{margin-top:34px; border-top:1px solid var(--line); background:var(--paper-2); padding:24px 0 calc(18px + env(safe-area-inset-bottom))}
+.foot-grid{display:grid; gap:18px}
+@media (min-width:760px){ .foot-grid{grid-template-columns:1.4fr 1fr} }
+.foot-brand{display:flex; align-items:center; gap:10px}
+.foot-brand .seal{
+  width:44px; height:44px; flex:none; display:grid; place-items:center;
+  border:2px solid var(--red); border-radius:6px; color:var(--red);
+  font-family:var(--display); font-size:13px; line-height:1.05; text-align:center;
+  transform:rotate(-5deg);
+}
+.foot-brand b{display:block; font-family:var(--display); font-size:16px; font-weight:400}
+.foot-brand small{font-size:11px; color:var(--muted)}
+.site-foot p{font-size:11.5px; color:var(--muted); line-height:1.7; margin-top:10px}
+.site-foot h4{font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--muted); margin-bottom:6px}
+.site-foot ul{list-style:none; font-size:11.5px; color:var(--muted); line-height:1.75}
+.site-foot ul li::before{content:"· "; color:var(--gold)}
+.foot-end{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:18px; padding-top:12px; border-top:1px solid var(--line); font-family:var(--mono); font-size:10px; color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 56" aria-hidden="true">
+          <path d="M20 1v6" stroke="#a3781f" stroke-width="1.6" fill="none"/>
+          <rect x="14" y="7" width="12" height="3" rx="1" fill="#a3781f"/>
+          <ellipse cx="20" cy="20" rx="11" ry="10" fill="#ad3a2c"/>
+          <ellipse cx="20" cy="20" rx="11" ry="10" fill="none" stroke="#7f261b" stroke-width="1"/>
+          <path d="M13 13q7 4 14 0M13 27q7-4 14 0" stroke="#7f261b" stroke-width="1.1" fill="none" opacity=".7"/>
+          <rect x="15" y="30" width="10" height="3" rx="1" fill="#a3781f"/>
+          <path d="M18 33v7M20 33v10M22 33v7" stroke="#a3781f" stroke-width="1.3"/>
+          <path d="M17 44h6l-1 4h-4z" fill="#ad3a2c"/>
+        </svg>
+        <div>
+          <span class="cn"><b>西安</b><span class="cn-en"> · XI'AN FIELD HUB</span></span>
+          <h1>시안 여행·출장 허브</h1>
+        </div>
+      </div>
+      <label class="switch" for="adsToggle">
+        <span>광고·제휴 자리</span>
+        <input type="checkbox" id="adsToggle" role="switch" aria-label="광고·제휴 자리 표시">
+        <span class="track" aria-hidden="true"><span class="knob"></span></span>
+      </label>
+    </div>
+    <p class="tagline">환율과 <b>알리페이 3% 수수료</b>, 입국 준비, 반나절 코스까지 — 시안에서 바로 꺼내 쓰는 네 가지 도구.</p>
+    <div class="head-meta">
+      <span class="badge">기준 <b>2026.12</b></span>
+      <span class="badge">현지 확인 · 공식 채널 우선</span>
+      <span class="badge">회원가입 없음</span>
+    </div>
+    <div class="hero" aria-hidden="true">
+      <svg viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <pattern id="merlon" width="56" height="12" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="26" height="9" fill="#231b13" opacity=".14"/>
+          </pattern>
+        </defs>
+        <circle cx="1010" cy="34" r="24" fill="#a3781f" opacity=".12"/>
+        <circle cx="1010" cy="34" r="13" fill="#a3781f" opacity=".28"/>
+        <g fill="#231b13" opacity=".10">
+          <rect x="120" y="106" width="52" height="16"/>
+          <path d="M114 106h64l-8-7h-48z"/>
+          <rect x="134" y="90" width="24" height="11"/>
+          <path d="M127 90h38l-6-6h-26z"/>
+          <path d="M146 84h4v-7h-4z"/>
+        </g>
+        <g fill="#231b13" opacity=".08">
+          <rect x="912" y="108" width="46" height="14"/>
+          <path d="M906 108h58l-7-6h-44z"/>
+          <rect x="924" y="94" width="20" height="10"/>
+          <path d="M918 94h32l-5-5h-22z"/>
+        </g>
+        <g fill="#ad3a2c" opacity=".62">
+          <path d="M372 0v24M406 0v18M440 0v28" stroke="#ad3a2c" stroke-width="1.2" fill="none" opacity=".75"/>
+          <ellipse cx="372" cy="36" rx="10" ry="12"/>
+          <ellipse cx="406" cy="30" rx="8" ry="10"/>
+          <ellipse cx="440" cy="40" rx="11" ry="13"/>
+          <path d="M364 46h16M399 38h14M430 52h20" stroke="#a3781f" stroke-width="2.4"/>
+          <path d="M372 52v7M368 52v5M376 52v5M406 44v6M440 56v8M435 56v6M445 56v6" stroke="#a3781f" stroke-width="1.2" fill="none"/>
+        </g>
+        <g fill="#231b13" opacity=".13">
+          <rect x="0" y="122" width="1200" height="38"/>
+          <rect x="0" y="110" width="1200" height="12" fill="url(#merlon)"/>
+          <rect x="0" y="105" width="1200" height="3" opacity=".6"/>
+        </g>
+        <g fill="#ad3a2c" opacity=".30">
+          <rect x="456" y="112" width="96" height="10"/>
+          <path d="M432 112h144l-16-11H448z"/>
+          <rect x="474" y="88" width="60" height="14"/>
+          <path d="M444 88h120l-14-10H458z"/>
+          <rect x="484" y="68" width="40" height="11"/>
+          <path d="M462 68h84l-12-9H474z"/>
+          <path d="M484 59h40l-9-9H496z"/>
+          <path d="M500 50v-9" stroke="#ad3a2c" stroke-width="2"/>
+          <circle cx="500" cy="39" r="2.4"/>
+        </g>
+        <g fill="#231b13" opacity=".24">
+          <rect x="692" y="150" width="96" height="10"/>
+          <rect x="696" y="138" width="88" height="12"/>
+          <rect x="700" y="126" width="80" height="12"/>
+          <rect x="704" y="114" width="72" height="12"/>
+          <rect x="708" y="102" width="64" height="12"/>
+          <rect x="712" y="90" width="56" height="12"/>
+          <rect x="716" y="78" width="48" height="12"/>
+          <rect x="720" y="66" width="40" height="12"/>
+          <rect x="724" y="56" width="32" height="10"/>
+          <path d="M740 56V42" stroke="#231b13" stroke-width="2"/>
+          <circle cx="740" cy="40" r="2.6"/>
+        </g>
+        <g fill="#a3781f" opacity=".20">
+          <rect x="576" y="112" width="96" height="10"/>
+          <path d="M568 112h112l-12-8H580z"/>
+          <rect x="596" y="96" width="56" height="8"/>
+          <path d="M588 96h72l-9-7H597z"/>
+        </g>
+      </svg>
+      <span class="stamp">FIELD NOTES<br>DEC 2026</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="시안 허브 탭">
+  <div class="wrap">
+    <div class="tabbar-inner" role="tablist" aria-label="도구 선택">
+      <button class="tab" id="tab-1" role="tab" aria-controls="panel-1" aria-selected="true"><span class="tn">01</span>경비·환율</button>
+      <button class="tab" id="tab-2" role="tab" aria-controls="panel-2" aria-selected="false" tabindex="-1"><span class="tn">02</span>체크리스트</button>
+      <button class="tab" id="tab-3" role="tab" aria-controls="panel-3" aria-selected="false" tabindex="-1"><span class="tn">03</span>코스 플래너</button>
+      <button class="tab" id="tab-4" role="tab" aria-controls="panel-4" aria-selected="false" tabindex="-1"><span class="tn">04</span>가이드·FAQ</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= TAB 1 ================= -->
+<section class="panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+  <div class="panel-head">
+    <span class="han" aria-hidden="true">經費</span>
+    <div>
+      <p class="eyebrow">TAB 01 · MONEY</p>
+      <h2>경비·환율 계산기</h2>
+      <p class="lead">200위안을 넘으면 붙는 3% 수수료까지 미리 계산하고, 시안 1인 경비를 숙박·식비·티켓으로 나눠 뽑아봅니다.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <!-- FX -->
+    <section class="card" aria-labelledby="fx-h">
+      <h3 id="fx-h">환율 환산 <span class="h3-sub">CNY ↔ KRW</span></h3>
+      <p class="sub">어느 칸에 넣어도 반대쪽이 바로 바뀝니다.</p>
+      <div class="rate-row">
+        <label class="field" for="rate">
+          <span>적용 환율 (원/위안)</span>
+          <input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="195" aria-describedby="rateHint">
+        </label>
+        <div class="rate-note" id="rateHint">1위안 = 195원</div>
+      </div>
+      <div class="conv-grid">
+        <div class="conv-box">
+          <span class="conv-cur">CNY · 위안</span>
+          <div class="conv-input has-pre">
+            <span class="sym">¥</span>
+            <input id="cny" type="text" inputmode="decimal" autocomplete="off" value="100" aria-label="위안 금액">
+          </div>
+        </div>
+        <button class="swap" id="swap" type="button" aria-label="반대 통화 칸으로 입력 이동" title="반대 통화 칸으로">⇅</button>
+        <div class="conv-box">
+          <span class="conv-cur">KRW · 원</span>
+          <div class="conv-input has-post">
+            <input id="krw" type="text" inputmode="numeric" autocomplete="off" aria-label="원화 금액">
+            <span class="sym">원</span>
+          </div>
+        </div>
+      </div>
+      <div class="chips" role="group" aria-label="빠른 금액">
+        <button type="button" class="chip" data-cny="50">¥50</button>
+        <button type="button" class="chip" data-cny="100">¥100</button>
+        <button type="button" class="chip" data-cny="500">¥500</button>
+        <button type="button" class="chip" data-cny="1000">¥1,000</button>
+        <button type="button" class="chip" data-cny="3000">¥3,000</button>
+      </div>
+      <p class="hint">환율은 자동 갱신이 아닌 <b>참고값</b>입니다. 카드사·은행 고시 환율과 2~3% 차이가 날 수 있으니 결제 전에 확인하세요. 입력한 값은 이 기기에 저장됩니다.</p>
+      <div class="quick" aria-label="자주 쓰는 시안 값">
+        <p class="quick-title">자주 쓰는 시안 값</p>
+        <div id="quickList"></div>
+      </div>
+    </section>
+
+    <!-- FEE -->
+    <section class="card" aria-labelledby="fee-h">
+      <h3 id="fee-h">알리페이·위챗페이 수수료 <span class="h3-sub">3% OVER ¥200</span></h3>
+      <p class="sub">해외카드를 연결했을 때 실제로 카드에 찍히는 금액.</p>
+      <div class="rate-row">
+        <label class="field" for="feeAmount">
+          <span>결제 금액 (위안)</span>
+          <input id="feeAmount" type="text" inputmode="decimal" autocomplete="off" value="268">
+        </label>
+        <div class="rate-note">기준<b>건당 ¥200</b></div>
+      </div>
+      <div id="feeOut" aria-live="off"></div>
+      <p class="hint">수수료는 카드사가 아니라 <b>알리페이·위챗페이가 해외카드 결제에 붙이는 서비스 수수료</b>입니다. 환불되면 수수료도 같은 비율로 돌려받습니다.</p>
+    </section>
+  </div>
+
+  <!-- BUDGET -->
+  <section class="card" aria-labelledby="bd-h" style="margin-top:14px">
+    <h3 id="bd-h">시안 1인 경비 계산기 <span class="h3-sub">항공권 제외</span></h3>
+    <p class="sub">숙박 등급과 일수, 넣을 티켓만 고르면 예상 총액이 나옵니다.</p>
+    <div class="budget-grid">
+    <div class="budget-form">
+      <label class="field" for="lodge">
+        <span>숙박 등급 (1박)</span>
+        <select id="lodge">
+          <option value="150">이코노미·게스트하우스 ¥150</option>
+          <option value="300" selected>3성·비즈니스 ¥300</option>
+          <option value="450">4성 ¥450</option>
+          <option value="750">5성·럭셔리 ¥750</option>
+        </select>
+      </label>
+      <div class="field">
+        <span id="nightsLabel">숙박 일수</span>
+        <div class="stepper" role="group" aria-labelledby="nightsLabel">
+          <button type="button" id="minus" aria-label="숙박 하루 줄이기">−</button>
+          <output id="nights" aria-live="polite">2박</output>
+          <button type="button" id="plus" aria-label="숙박 하루 늘리기">+</button>
+        </div>
+      </div>
+      <label class="field" for="food">
+        <span>식비 수준 (1일)</span>
+        <select id="food">
+          <option value="50">간단하게 · ¥50</option>
+          <option value="100" selected>현지식당 보통 · ¥100</option>
+          <option value="180">한 끼는 제대로 · ¥180</option>
+        </select>
+      </label>
+      <label class="field" for="airport">
+        <span>공항 이동 (왕복)</span>
+        <select id="airport">
+          <option value="16" selected>지하철 14호선 · ¥16</option>
+          <option value="300">택시·디디 · ¥300</option>
+        </select>
+      </label>
+      <div class="field wide">
+        <span>넣을 티켓·체험</span>
+        <div class="opt-grid">
+          <label class="opt"><input type="checkbox" data-opt="bmy" data-fee="120" checked><span class="box"></span><span class="opt-txt"><b>병마용 + 리산원</b><small>실명 예약 · 반나절</small></span><span class="opt-fee">¥120</span></label>
+          <label class="opt"><input type="checkbox" data-opt="wall" data-fee="99" checked><span class="box"></span><span class="opt-txt"><b>성벽 + 자전거</b><small>입장 54 + 대여 45</small></span><span class="opt-fee">¥99</span></label>
+          <label class="opt"><input type="checkbox" data-opt="changhen" data-fee="249"><span class="box"></span><span class="opt-txt"><b>장한가 공연</b><small>최저 좌석 기준 · 12월 휴연</small></span><span class="opt-fee">¥249</span></label>
+          <label class="opt"><input type="checkbox" data-opt="huaqing" data-fee="120"><span class="box"></span><span class="opt-txt"><b>화청궁</b><small>병마용과 같은 날</small></span><span class="opt-fee">¥120</span></label>
+          <label class="opt"><input type="checkbox" data-opt="pagoda" data-fee="80"><span class="box"></span><span class="opt-txt"><b>대안탑·대자은사</b><small>입장 50 + 등탑 30</small></span><span class="opt-fee">¥80</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="budget-side">
+      <div class="budget-out" id="budgetOut"></div>
+      <p class="budget-note">시내 교통은 1일 ¥30으로 잡았습니다. 쇼핑·기념품·업무 접대비는 빠져 있습니다.</p>
+    </div>
+    </div>
+  </section>
+
+  <aside class="ad leader" aria-label="광고 자리">
+    <div class="ad-inner">
+      <span class="ad-tag">AD · GOOGLE ADSENSE</span>
+      <p class="ad-title">디스플레이 배너 자리 (728×90 / 320×100)</p>
+      <p class="ad-sub">애드센스 승인 뒤 이 영역에 광고가 붙습니다.</p>
+    </div>
+    <div class="partner-grid" style="margin-top:12px">
+      <article class="partner"><span class="p-tag">TICKET · 클룩</span><h4>병마용·장한가 티켓</h4><p>예약 대행 상품과 공식가를 비교해 노출.</p><span class="p-cta">제휴 링크 자리</span></article>
+      <article class="partner"><span class="p-tag">HOTEL · 트립닷컴</span><h4>종루·성안 호텔</h4><p>동선이 짧은 성안 숙소. 3성 1박 ¥300 전후.</p><span class="p-cta">제휴 링크 자리</span></article>
+      <article class="partner"><span class="p-tag">DATA · eSIM</span><h4>중국 eSIM</h4><p>홍콩 라우팅·VPN 불필요 여부 표기.</p><span class="p-cta">제휴 링크 자리</span></article>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= TAB 2 ================= -->
+<section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0">
+  <div class="panel-head">
+    <span class="han" aria-hidden="true">入境</span>
+    <div>
+      <p class="eyebrow">TAB 02 · ARRIVAL</p>
+      <h2>입국·결제·로밍 체크리스트</h2>
+      <p class="lead">출발 전에 끝내야 하는 것과, 도착해서 확인해야 하는 것을 순서대로. 체크한 상태는 이 기기에 남습니다.</p>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="ck-h">
+    <h3 id="ck-h" class="sr-only">전체 진행률</h3>
+    <div class="ck-overview">
+      <div class="ck-big">
+        <span class="pct" id="ckPct">0%</span>
+        <span class="of"><span id="ckDone">0</span> / <span id="ckTotal">24</span></span>
+      </div>
+      <div>
+        <div class="ck-bar"><span id="ckBar"></span></div>
+        <p class="ck-next" id="ckNext">다음 할 일 · 여권 유효기간 확인</p>
+      </div>
+    </div>
+    <div class="ck-actions">
+      <span class="badge">무비자 30일 · 2028-12-31까지</span>
+      <button class="btn" type="button" id="ckReset">체크 초기화</button>
+    </div>
+  </section>
+
+  <div class="ck-groups">
+    <section class="ck-group card">
+      <div class="ck-group-head"><h3>출발 전 <span class="h3-sub">D-7 ~ D-1</span></h3><span class="ck-count">0 / 14</span></div>
+      <div class="ck-bar"><span></span></div>
+      <label class="check-item"><input type="checkbox" data-ck="passport"><span class="ck-body"><b>여권 유효기간 6개월 이상</b><small>입국일 기준. 무비자는 일반여권 소지자가 대상입니다.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="visa"><span class="ck-body"><b>무비자 30일 조건 확인</b><small>관광·비즈니스·친지·경유. 취업·유학·공연은 비자 필요. 2028.12.31까지 연장(2026.12.1 발표).</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="flight"><span class="ck-body"><b>왕복 항공권·숙소 예약 확인서 저장</b><small>입국심사에서 체류 일정과 주소를 물을 수 있습니다. 오프라인에서도 열리게.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="cdac"><span class="ck-body"><b>중국 온라인 입국카드(CDAC) 작성</b><small>s.nia.gov.cn · 무료. 2025.11.20 시행. 도착 1~3일 전 작성 권장.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="alipay"><span class="ck-body"><b>알리페이 설치 · 여권 실명인증</b><small>인증 전에는 결제 한도가 낮습니다(약 $2,000).</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="alipaycard"><span class="ck-body"><b>알리페이에 해외카드 등록</b><small>Visa·Mastercard·JCB 등. 200위안 초과 결제에 3% 수수료.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="wechat"><span class="ck-body"><b>위챗페이도 등록 (백업 결제)</b><small>한쪽이 막힐 때 바로 바꿀 수 있게. 신규 카드 프로모션은 앱 공지 확인.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="esim"><span class="ck-body"><b>eSIM 또는 로밍 준비</b><small>홍콩·싱가포르 라우팅이면 VPN 없이 카톡·구글. 본토 라우팅은 차단.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="amap"><span class="ck-body"><b>고덕지도(Amap) 설치 · 오프라인 지도</b><small>구글지도는 중국 내 도보·대중교통 경로가 부정확합니다.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="didi"><span class="ck-body"><b>디디추싱 설치 · 가입</b><small>한국 번호로 인증되는지 미리 확인. 공항 승차장 위치도 저장.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="cash"><span class="ck-body"><b>소액 위안 현금 ¥300~500</b><small>QR 결제가 막힐 때의 최후 수단. 공항 ATM 수수료 확인.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="ticket"><span class="ck-body"><b>병마용·장한가 등 실명 예약</b><small>병마용은 공식 채널(bmy.com.cn·위챗)에서 여권 정보로. 장한가는 12월 1일부터 휴연.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="insurance"><span class="ck-body"><b>여행자보험</b><small>해외 의료비·휴대품 손해. 중국 병원은 선불이 일반적입니다.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="plug"><span class="ck-body"><b>220V 변환 플러그</b><small>중국은 A·I형. 한국 C·F 플러그는 어댑터가 필요합니다.</small></span></label>
+      <div class="tipbox"><b>순서 팁</b> — 입국카드는 항공편과 첫 숙소가 확정된 뒤에 쓰세요. 항공편이 바뀌면 다시 제출하면 됩니다.</div>
+    </section>
+
+    <section class="ck-group card">
+      <div class="ck-group-head"><h3>공항·입국 <span class="h3-sub">D-DAY</span></h3><span class="ck-count">0 / 4</span></div>
+      <div class="ck-bar"><span></span></div>
+      <label class="check-item"><input type="checkbox" data-ck="cdacqr"><span class="ck-body"><b>입국카드 QR 캡처 저장</b><small>비행기 안이나 입국장에서 데이터가 없어도 열리게.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="immigration"><span class="ck-body"><b>입국심사 답변 준비</b><small>방문 목적, 숙소 이름·주소, 체류 일수. 비즈니스면 초청·방문 일정 설명.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="fingerprint"><span class="ck-body"><b>지문 등록 · 입국 도장 확인</b><small>무비자 입국도 체류 기한(30일)을 넘기지 않도록 날짜를 확인하세요.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="luggage"><span class="ck-body"><b>수하물 · 환전 · 교통 확인</b><small>국제선은 T5. 도착층에서 지하철 14호선 표지판을 따라가면 됩니다.</small></span></label>
+      <div class="tipbox"><b>T5 안내</b> — 2025년 2월 개항한 T5는 터미널 안에 지하철 机场(T5)역이 있습니다. T1·T2·T3에 내렸다면 机场西역을 이용하세요.</div>
+    </section>
+
+    <section class="ck-group card wide">
+      <div class="ck-group-head"><h3>도착 후 <span class="h3-sub">D+0 ~ D+1</span></h3><span class="ck-count">0 / 6</span></div>
+      <div class="ck-bar"><span></span></div>
+      <div class="grid grid-2" style="gap:0 22px">
+        <div>
+          <label class="check-item"><input type="checkbox" data-ck="data"><span class="ck-body"><b>eSIM·로밍 데이터 켜짐 확인</b><small>카톡·구글 접속이 되는지 먼저 테스트. 안 되면 라우팅 문제입니다.</small></span></label>
+          <label class="check-item"><input type="checkbox" data-ck="metro"><span class="ck-body"><b>공항 → 시내 이동</b><small>지하철 14호선 + 2호선(종루), 또는 공항버스 ¥25.</small></span></label>
+          <label class="check-item"><input type="checkbox" data-ck="checkin"><span class="ck-body"><b>호텔 체크인 · 여권 제시</b><small>호텔 숙박은 주숙등기를 호텔이 처리합니다. 여권 원본을 들고 가세요.</small></span></label>
+        </div>
+        <div>
+          <label class="check-item"><input type="checkbox" data-ck="paytest"><span class="ck-body"><b>알리페이 소액 결제 테스트</b><small>편의점에서 ¥10 이하로 먼저. 200위안 이하는 수수료 0원.</small></span></label>
+          <label class="check-item"><input type="checkbox" data-ck="mappath"><span class="ck-body"><b>고덕지도로 숙소 → 첫 일정 길찾기</b><small>지하철 출구 번호까지 확인해 두면 다음 날이 편합니다.</small></span></label>
+          <label class="check-item"><input type="checkbox" data-ck="diditest"><span class="ck-body"><b>디디 호출 테스트</b><small>출발지 핀을 지도에서 직접 옮겨 잡는 연습. 기사 채팅은 번역 기능을 쓰세요.</small></span></label>
+        </div>
+      </div>
+      <div class="tipbox"><b>결제가 안 되면</b> — 앱 안의 <b>결제 QR 방향</b>(내 QR 보여주기 / 가맹점 QR 스캔)부터 확인하세요. 대부분 여기서 갈립니다.</div>
+    </section>
+  </div>
+
+  <aside class="ad leader" aria-label="광고 자리">
+    <div class="ad-inner">
+      <span class="ad-tag">AD · GOOGLE ADSENSE</span>
+      <p class="ad-title">체크리스트 하단 배너 자리</p>
+      <p class="ad-sub">여행 준비 콘텐츠와 자연스럽게 붙는 위치입니다.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= TAB 3 ================= -->
+<section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
+  <div class="panel-head">
+    <span class="han" aria-hidden="true">行程</span>
+    <div>
+      <p class="eyebrow">TAB 03 · ITINERARY</p>
+      <h2>시안 코스 플래너</h2>
+      <p class="lead">출장 틈새 반나절부터 3박 4일까지, 스타일에 맞춰 시간표와 이동 수단을 바로 뽑습니다.</p>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="pl-h">
+    <h3 id="pl-h" class="sr-only">코스 조건</h3>
+    <div class="planner-controls">
+      <div class="control-block">
+        <span class="control-label" id="durLabel">기간</span>
+        <div class="seg" role="group" aria-labelledby="durLabel" id="durSeg">
+          <button type="button" data-dur="half" aria-pressed="false">반나절</button>
+          <button type="button" data-dur="d2" aria-pressed="false">1박 2일</button>
+          <button type="button" data-dur="d3" aria-pressed="true">2박 3일</button>
+          <button type="button" data-dur="d4" aria-pressed="false">3박 4일</button>
+        </div>
+      </div>
+      <div class="control-block">
+        <span class="control-label" id="styleLabel">스타일</span>
+        <div class="seg" role="group" aria-labelledby="styleLabel" id="styleSeg">
+          <button type="button" data-style="heritage" aria-pressed="true">핵심 유적지</button>
+          <button type="button" data-style="night" aria-pressed="false">야경·미식</button>
+          <button type="button" data-style="slow" aria-pressed="false">여유</button>
+        </div>
+      </div>
+    </div>
+    <div class="course-summary" aria-live="polite" id="courseSummary"></div>
+    <p class="season" id="seasonNote"></p>
+    <div id="coursePlan"></div>
+    <p class="hint">이동 시간은 지하철·도보 기준의 어림값입니다. 예약 시간대, 일몰, 휴연일, 교통 체증에 따라 순서를 바꾸세요. 겨울은 해가 17:30 전후에 지므로 야경 코스를 앞당기는 편이 좋습니다.</p>
+  </section>
+
+  <aside class="partners" aria-label="제휴 링크 자리">
+    <div class="ad" style="display:block; margin-top:14px">
+      <div class="ad-inner">
+        <span class="ad-tag">AD · 제휴(어필리에이트)</span>
+        <p class="ad-title">코스에 필요한 예약 자리</p>
+        <p class="ad-sub">아래 카드가 실제 제휴 링크로 바뀌는 자리입니다. 지금은 구조만 보여줍니다.</p>
+      </div>
+      <div class="partner-grid">
+        <article class="partner"><span class="p-tag">TICKET · 클룩/트립닷컴</span><h4>병마용·장한가 티켓</h4><p>실명 예약 대행과 셔틀 포함 상품. 공식가 대비 수수료를 비교해 노출.</p><span class="p-cta">제휴 링크 자리</span></article>
+        <article class="partner"><span class="p-tag">HOTEL · 트립닷컴</span><h4>종루·영녕문 호텔</h4><p>성안 숙소는 동선이 짧습니다. 3성 기준 1박 ¥300 전후.</p><span class="p-cta">제휴 링크 자리</span></article>
+        <article class="partner"><span class="p-tag">DATA · eSIM</span><h4>중국 eSIM</h4><p>홍콩 라우팅·VPN 불필요 여부를 표기해 비교.</p><span class="p-cta">제휴 링크 자리</span></article>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="ad leader" aria-label="광고 자리">
+    <div class="ad-inner">
+      <span class="ad-tag">AD · GOOGLE ADSENSE</span>
+      <p class="ad-title">코스 결과 아래 배너 자리</p>
+      <p class="ad-sub">코스를 다 읽은 직후라 예약 광고 전환율이 높은 위치입니다.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= TAB 4 ================= -->
+<section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0">
+  <div class="panel-head">
+    <span class="han" aria-hidden="true">指南</span>
+    <div>
+      <p class="eyebrow">TAB 04 · FIELD GUIDE</p>
+      <h2>시안 실전 가이드 &amp; FAQ</h2>
+      <p class="lead">검색으로 들어오는 사람이 실제로 궁금해하는 것들. 공항 이동, 야경 동선, 결제 먹통, 병마용 예약, eSIM.</p>
+    </div>
+  </div>
+
+  <div class="guide-list">
+    <article class="guide card" id="g-airport">
+      <h3>셴양공항에서 시안 시내까지 — 도착 시간대별 선택</h3>
+      <div class="gmeta"><span>2026.12 확인</span><span>·</span><span>읽는 시간 4분</span><span>·</span><span>공항 이동</span></div>
+      <p>시안셴양국제공항(XIY)은 시안 도심에서 북서쪽으로 약 40km 떨어져 있습니다. 국제선은 <b>2025년 2월 개항한 T5</b>를 쓰고, T5 안에는 지하철 14호선 <b>机场(T5)</b>역이 바로 붙어 있습니다. T1·T2·T3에 내렸다면 <b>机场西</b>역을 이용하세요.</p>
+      <div class="rows">
+        <div class="row"><span class="k">지하철 14호선 + 2호선</span><span class="v">¥8 안팎 · 70~90분</span></div>
+        <div class="row"><span class="k">공항버스 (종루 노선)</span><span class="v">¥25 · 75~90분</span></div>
+        <div class="row"><span class="k">택시 · 디디</span><span class="v">¥100~150 · 40~60분</span></div>
+      </div>
+      <p>지하철은 14호선으로 <b>시안북역(北客站)</b>까지 간 뒤 2호선으로 갈아탑니다. 환승 통로가 길어 짐이 많으면 15분 정도 더 잡으세요. 시내 방향 막차는 22:24로, 21:30 이후에 착륙하면 입국심사와 수하물을 거쳐 타기 빠듯합니다.</p>
+      <p>그 시간대에는 공항버스(심야 노선 22:20~01:00)나 택시가 현실적입니다. 디디 승차장은 T5 <b>P5A 주차동 지하 1층</b>에 있고, 국내선 도착에서 도보로 5분쯤 걸립니다. 2인 이상이면 택시가 지하철보다 편하고, 4인이 나눠 타면 1인당 1만원 아래로 떨어집니다.</p>
+      <div class="callout"><b>짐이 적고 21시 전 도착</b>이라면 지하철이 가장 저렴하고 예측 가능합니다. 반대로 <b>밤 도착·짐 많음·2인 이상</b>이면 디디를 미리 깔아두고 바로 호출하세요.</div>
+    </article>
+
+    <article class="guide card" id="g-night">
+      <h3>회족거리·대당불야성, 저녁 네 시간 동선</h3>
+      <div class="gmeta"><span>2026.12 확인</span><span>·</span><span>읽는 시간 3분</span><span>·</span><span>야경·미식</span></div>
+      <p>시안의 저녁은 성안과 대안탑 권역으로 나뉩니다. 둘 다 하려면 <b>17:00 종루 출발</b>이 기준입니다. 종루역은 2호선, 대안탑역은 3·4호선입니다.</p>
+      <ol>
+        <li><b>17:00 종루·고루 광장</b> — 조명이 켜지기 전 낮의 성안을 먼저 담습니다. 종루 안에 오르려면 ¥50.</li>
+        <li><b>17:20 회족거리</b> — 북원문 쪽 골목부터. 양러우파오모 ¥25~35, 로우자모 ¥12~20, 량피 ¥10~15, 양꼬치 ¥5~10 수준입니다. 값은 흥정이 기본이고, 위생은 사람 많은 집을 고르세요.</li>
+        <li><b>19:00 성벽 야경</b> — 영녕문(남문) 광장에서 성루 조명을 봅니다. 성벽 위로 올라가려면 입장 ¥54, 겨울은 20:00에 닫습니다.</li>
+        <li><b>19:40 대당불야성</b> — 대안탑역에서 내려 2km 보행 거리. 무료 개방이고 조명은 19:00~22:00 무렵입니다.</li>
+        <li><b>21:00 대안탑 북광장</b> — 음악분수는 3~11월 평일 19:00·21:00 회차. <b>12~2월은 동파 방지로 중단</b>되니 겨울에는 조명만 봅니다.</li>
+      </ol>
+      <div class="callout"><b>먹거리 주의</b> — 회족거리는 관광객 가격이 섞여 있습니다. 같은 메뉴라도 골목 안쪽이 20~30% 싼 경우가 많고, 카드 대신 알리페이 QR이 기본입니다.</div>
+    </article>
+
+    <article class="guide card" id="g-pay">
+      <h3>중국 결제가 안 될 때 — 알리페이·위챗페이 6단계 점검</h3>
+      <div class="gmeta"><span>2026.12 확인</span><span>·</span><span>읽는 시간 4분</span><span>·</span><span>결제</span></div>
+      <p>중국은 노점부터 택시까지 QR 결제가 기본입니다. 결제가 막혔을 때는 아래 순서로 확인하면 대부분 풀립니다.</p>
+      <ol>
+        <li><b>QR 방향을 확인</b> — 내 결제 QR을 보여주는 방식(付款码)과 가맹점 QR을 스캔하는 방식(扫码)이 다릅니다. 점원에게 “扫我还是我扫你?”라고 물으면 바로 해결됩니다.</li>
+        <li><b>200위안 초과 여부</b> — 200위안을 넘으면 3% 수수료가 붙습니다. 결제가 거절된 게 아니라 수수료가 붙은 것일 수 있으니 금액을 확인하세요.</li>
+        <li><b>실명인증</b> — 여권 인증 전에는 한도가 낮습니다(약 $2,000). 인증하면 건당 $5,000·연 $50,000까지 늘어납니다.</li>
+        <li><b>카드사 해외결제 차단</b> — 카드사 앱에서 해외 사용 허용과 한도를 확인합니다. 첫 결제는 본인 인증 문자가 올 수 있습니다.</li>
+        <li><b>네트워크</b> — eSIM 데이터가 꺼졌거나 본토 라우팅으로 카톡·구글이 막힌 상태일 수 있습니다. 알리페이·위챗은 중국 서버라 대개 되지만, 안 되면 Wi-Fi로 바꿔 보세요.</li>
+        <li><b>현금·호텔 프런트</b> — ATM에서 소액을 뽑고, 호텔 프런트에 카드 결제가 되는지 확인합니다. 식당에서 개인 위챗 송금을 부탁하는 경우는 금액을 다시 확인하세요.</li>
+      </ol>
+      <div class="callout"><b>수수료 아끼는 법</b> — 200위안 이하 결제는 수수료가 0원입니다. 큰 결제는 가맹점이 허락하면 200위안 이하로 나눠 결제하세요. 위챗페이는 신규 해외카드에 일 1,000위안까지 수수료 면제 프로모션을 진행한 적이 있으니, 출발 전 앱 공지를 확인하면 좋습니다.</div>
+    </article>
+
+    <article class="guide card" id="g-bmy">
+      <h3>병마용, 오전 9시가 답인 이유 — 예약과 동선</h3>
+      <div class="gmeta"><span>2026.12 확인</span><span>·</span><span>읽는 시간 4분</span><span>·</span><span>유적지</span></div>
+      <p>병마용 입장권은 성인 <b>¥120</b>으로 1년 내내 같고, 1·2·3호갱과 2km 떨어진 리산원(진시황릉)까지 포함됩니다. 두 구역 사이는 무료 셔틀이 다닙니다. 모든 방문객이 <b>실명·시간대 예약제</b>라, 공식 사이트 bmy.com.cn이나 위챗 계정에서 여권 정보로 미리 예약해야 합니다.</p>
+      <div class="rows">
+        <div class="row"><span class="k">개찰</span><span class="v">08:30</span></div>
+        <div class="row"><span class="k">마지막 입장 (3/16~11/15)</span><span class="v">17:00</span></div>
+        <div class="row"><span class="k">마지막 입장 (11/16~3/15)</span><span class="v">16:30</span></div>
+        <div class="row"><span class="k">가는 길</span><span class="v">2→1→9호선 화칭츠 + 버스</span></div>
+      </div>
+      <p>시내에서 지하철 9호선으로 화칭츠(华清池)역까지 간 뒤 602·613번 버스나 디디로 10분쯤 더 갑니다. 문에서 문까지 <b>1시간 20분</b>은 잡으세요. 1호갱이 가장 크고, 3호갱 → 2호갱 순으로 보면 동선이 자연스럽습니다.</p>
+      <p>오전 9시 입장을 권하는 이유는 단체 관광객이 10시 30분 이후에 몰리기 때문입니다. 1호갱 앞에서 사람 벽에 막히지 않으려면 첫 시간대를 잡으세요. 리산원까지 보려면 <b>1시간 30분</b>을 더 잡아야 하고, 겨울 막입장이 16:30이라 오후 일정은 넉넉하게 잡지 않는 편이 좋습니다.</p>
+      <div class="callout"><b>예약 주의</b> — 박물원은 공식 판매처가 자체 사이트와 위챗 두 곳뿐이라고 밝혔습니다. 영어 사이트의 ‘Ticket’ 링크가 제3자 플랫폼으로 연결되는 경우가 있으니, 중국어 예약 메뉴나 위챗 계정을 쓰세요. 당일 현장 구매는 기대하지 마세요.</div>
+    </article>
+
+    <article class="guide card" id="g-esim">
+      <h3>eSIM·로밍, 카톡과 구글이 되는 조합</h3>
+      <div class="gmeta"><span>2026.12 확인</span><span>·</span><span>읽는 시간 3분</span><span>·</span><span>인터넷</span></div>
+      <p>중국 본토 인터넷망에서는 카카오톡·구글·인스타그램이 막힙니다. eSIM이 이 제한을 피하는 방법은 <b>어느 나라 망으로 트래픽이 나가느냐</b>입니다.</p>
+      <ul>
+        <li><b>중국 본토 라우팅 eSIM</b> — 현지 통신사 망을 그대로 씁니다. 싸지만 카톡·구글은 VPN 없이 안 됩니다.</li>
+        <li><b>홍콩·싱가포르 라우팅(로밍형) eSIM</b> — 데이터가 해외를 거쳐 나가서 VPN 없이 카톡·구글·유튜브가 됩니다. 가격은 조금 비쌉니다.</li>
+        <li><b>한국 통신사 로밍</b> — 대개 해외 라우팅이라 구글이 됩니다. 하루 요금과 속도를 비교하세요.</li>
+        <li><b>호텔 Wi-Fi</b> — 중국망이라 VPN이 필요합니다. 업무 메일·드라이브는 eSIM 데이터로 처리하는 편이 안전합니다.</li>
+      </ul>
+      <p>구매 페이지에서 <b>“中国大陆 사용 가능, VPN 불필요”</b> 또는 라우팅 국가(홍콩·싱가포르)를 확인하는 것이 핵심입니다. 알리페이·위챗·고덕지도는 어느 쪽이든 대개 작동합니다. VPN은 현지에서 다운로드가 막히므로 출발 전에 설치·결제해 두어야 합니다.</p>
+      <div class="callout"><b>업무 출장이라면</b> — 노트북용 eSIM 라우터나 듀얼 SIM을 준비하고, 회의 전에 구글 미트·드라이브 접속을 미리 테스트하세요. 호텔 와이파이만 믿으면 회의 직전에 막힐 수 있습니다.</div>
+    </article>
+    <article class="guide card" id="g-work">
+      <h3>출장자를 위한 시안 — 회의, 인쇄, 짐 보관, 영수증</h3>
+      <div class="gmeta"><span>2026.12 확인</span><span>·</span><span>읽는 시간 3분</span><span>·</span><span>출장</span></div>
+      <p>시안 출장은 호텔과 성안 동선만 잡으면 대부분 해결됩니다. 회의 장소는 호텔 비즈니스센터나 성안의 공유 오피스가 무난하고, 카페는 오후에 붐빕니다. 예약 없이 들어가려면 오전 10시 전이 좋습니다.</p>
+      <ul>
+        <li><b>인쇄·스캔</b> — 호텔 프런트에 PDF를 보내면 됩니다. 보통 1장 ¥1~3, 컬러는 조금 더 비쌉니다. USB를 챙기면 편합니다.</li>
+        <li><b>짐 보관</b> — 체크아웃 후 호텔에 맡기거나 시안북역 코인락커를 이용하세요. 공항으로 바로 갈 때 동선이 짧습니다.</li>
+        <li><b>영수증(发票)</b> — 택시·식당에서 “要发票(fāpiào)”라고 하면 됩니다. 회사 정산에는 여권 이름과 함께 요청하세요.</li>
+        <li><b>명함</b> — 종이 명함보다 위챗 QR이 통합니다. 프로필에 회사명과 직함을 영문으로 넣어두세요.</li>
+      </ul>
+      <p>회의가 끝나고 2시간이 남는다면 <b>성벽 영녕문 구간</b>이나 <b>종루 야경</b>이 가장 가깝습니다. 이동 없이 걸어서 끝낼 수 있는 코스입니다.</p>
+      <div class="callout"><b>결제 팁</b> — 접대비가 큰 날은 200위안 초과 결제가 생깁니다. 카드 한도와 3% 수수료를 미리 계산해 두면 정산이 편합니다.</div>
+    </article>
+  </div>
+
+  <section class="card" style="margin-top:14px" aria-labelledby="faq-h">
+    <h3 id="faq-h">자주 묻는 질문 <span class="h3-sub">FAQ</span></h3>
+    <div class="faq-wrap">
+      <details class="faq" name="faq"><summary>한국인은 시안에 비자 없이 갈 수 있나요?</summary><div class="a">일반여권으로 관광·비즈니스·친지 방문·경유 목적이면 <b>30일까지 무비자</b>입니다. 2026년 12월 1일 중국 외교부가 2028년 12월 31일까지 연장을 발표했습니다. 취업·유학·공연·취재는 별도 비자가 필요하고, 입국심사에서 방문 목적과 숙소를 소명할 자료를 준비하는 게 좋습니다.<span class="src">출처: 주중국 대한민국 대사관 공지(2026-12-01)</span></div></details>
+      <details class="faq" name="faq"><summary>입국카드는 꼭 미리 온라인으로 써야 하나요?</summary><div class="a">입국카드 작성 자체는 의무지만, 온라인 작성은 선택입니다. 2025년 11월 20일부터 국가이민관리국 홈페이지(<b>s.nia.gov.cn</b>)와 ‘이민국 12367’ 앱·위챗·알리페이 미니프로그램에서 무료로 쓸 수 있습니다. 공식 공지는 “입국 전”이라고만 하고 72시간 제한을 두지 않지만, 항공편과 첫 숙소가 확정된 <b>출발 1~3일 전</b>에 쓰는 것이 안전합니다. 공항에서 QR·자동기기·종이카드로도 작성할 수 있습니다.<span class="src">출처: 국가이민관리국 2025년 제4호 공고</span></div></details>
+      <details class="faq" name="faq"><summary>알리페이·위챗페이 수수료는 얼마인가요?</summary><div class="a">해외카드로 결제할 때 <b>건당 200위안 이하는 0원</b>, 200위안을 넘으면 <b>결제액의 3%</b>가 붙습니다. 알리페이와 위챗페이가 같습니다. 환불되면 수수료도 같은 비율로 돌려받습니다. 결제 한도는 실명인증 전 약 $2,000, 인증 후 건당 $5,000·연 $50,000입니다.<span class="src">출처: 텐페이 국제카드 규정 · 알리페이 고객센터</span></div></details>
+      <details class="faq" name="faq"><summary>200위안이 넘는 결제는 어떻게 아끼나요?</summary><div class="a">가맹점이 허락하면 <b>200위안 이하로 나눠 결제</b>하세요. 500위안이면 167위안씩 3번으로 나누면 수수료가 0원이 됩니다. 다만 분할을 거절하는 곳도 있고, 위챗페이는 신규 해외카드에 일 1,000위안까지 수수료 면제 프로모션을 운영한 적이 있어 앱 공지를 확인할 가치가 있습니다. 현금이나 유니온페이 카드도 대안입니다.</div></details>
+      <details class="faq" name="faq"><summary>eSIM으로 카카오톡이 되나요?</summary><div class="a">eSIM의 <b>라우팅 국가</b>에 달렸습니다. 홍콩·싱가포르 라우팅(로밍형)이면 VPN 없이 카톡·구글·유튜브가 됩니다. 중국 본토 라우팅이면 차단됩니다. 구매 페이지에서 “中国大陆 사용 가능”과 “VPN 불필요” 표기를 확인하고, 애매하면 판매처에 라우팅 국가를 물어보세요.</div></details>
+      <details class="faq" name="faq"><summary>장한가 공연은 지금 볼 수 있나요?</summary><div class="a">2026 시즌 장한가는 <b>12월 1일부터 휴연</b>하고 12월 24일 이후 회차부터 재개합니다. 보통 3~11월에 운영하며, 회차는 18:30·19:55·21:20·22:45, 좌석은 ¥249~988입니다. 휴연 기간에는 실내 공연 <b>《규규대진(赳赳大秦)》</b>이 대안이 됩니다. 야외 공연이라 당일 날씨에 따라 취소될 수 있습니다.<span class="src">출처: 장한가 공식 예매 안내</span></div></details>
+      <details class="faq" name="faq"><summary>병마용은 예약 없이 가도 되나요?</summary><div class="a">모든 방문객이 <b>실명·시간대 예약</b>이라 미리 예약하는 게 원칙입니다. 공식 사이트 bmy.com.cn이나 위챗 계정에서 여권 정보로 예약하고, 당일 여권 원본을 지참하세요. 하루 65,000명이 차면 판매가 멈추고, 연휴에는 조기 매진됩니다. 겨울 막입장은 16:30입니다.</div></details>
+      <details class="faq" name="faq"><summary>시안 성벽 자전거는 어떻게 빌리나요?</summary><div class="a">성벽 입장료 <b>¥54</b>를 내고 올라간 뒤 남문 등 대여소에서 1인용 <b>3시간 ¥45</b>(보증금 ¥100~200 별도)로 빌립니다. 13.7km 한 바퀴는 사진 포함 1시간 30분~2시간 30분. 겨울에는 성벽이 20:00에 닫고 대여소도 그 전에 마감하니 오후에 타세요. 만 12세 미만은 1인용 자전거 탑승이 제한됩니다.</div></details>
+      <details class="faq" name="faq"><summary>택시 바가지를 어떻게 피하나요?</summary><div class="a">디디추싱으로 호출하면 요금이 앱에 미리 뜹니다. 길에서 잡을 때는 <b>미터기(打表)</b>를 켜 달라고 하고, 공항→종루는 통행료 포함 <b>¥100~150</b>이 정상 범위입니다. 공항 승차장은 정해진 구역을 이용하고, 기사가 흥정을 제안하면 디디로 바꾸는 편이 안전합니다.</div></details>
+      <details class="faq" name="faq"><summary>팁 문화·전압·물은 어떤가요?</summary><div class="a">팁은 <b>없습니다</b>. 고급 식당은 서비스차지가 붙을 수 있습니다. 전압은 220V지만 콘센트가 A·I형이라 한국 C·F 플러그는 <b>어댑터</b>가 필요합니다. 수돗물은 마시지 말고 생수를 사세요. 편의점 500ml가 ¥2~3 수준입니다.</div></details>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:14px" aria-labelledby="rev-h">
+    <h3 id="rev-h">이 사이트의 수익 구조 <span class="h3-sub">수익화 미리보기</span></h3>
+    <p class="sub">광고·제휴 스위치를 켜면 위아래 자리가 점선으로 드러납니다. 지금은 자리와 구조를 미리 보여 드리는 단계입니다.</p>
+    <div class="rev-grid">
+      <div class="rev"><span class="tagline-r">DISPLAY</span><h4>애드센스</h4><p>여행 준비 글은 체류 시간이 길어 배너 노출이 안정적입니다. 상단·결과 하단 두 자리.</p></div>
+      <div class="rev"><span class="tagline-r">AFFILIATE</span><h4>티켓·호텔·eSIM</h4><p>병마용·장한가 티켓, 성안 호텔, 중국 eSIM. 예약 링크가 붙는 자리입니다.</p></div>
+      <div class="rev"><span class="tagline-r">LOCAL</span><h4>현지 업체 자리</h4><p>통역·차량·현지 투어. 시안에 있는 사람만 팔 수 있는 자리로 확장.</p></div>
+    </div>
+  </section>
+
+  <aside class="partners" aria-label="제휴 링크 자리">
+    <div class="ad" style="display:block; margin-top:14px">
+      <div class="ad-inner">
+        <span class="ad-tag">AD · 제휴(어필리에이트)</span>
+        <p class="ad-title">가이드 하단 예약 카드</p>
+        <p class="ad-sub">글을 다 읽은 사람이 누르는 자리. 실제 링크는 승인 후 연결합니다.</p>
+      </div>
+      <div class="partner-grid">
+        <article class="partner"><span class="p-tag">TICKET</span><h4>병마용 입장권</h4><p>공식 채널 예약이 원칙. 대행 상품은 수수료를 비교해 노출.</p><span class="p-cta">제휴 링크 자리</span></article>
+        <article class="partner"><span class="p-tag">STAY</span><h4>종루·성안 호텔</h4><p>동선이 짧은 성안 숙소. 3성 1박 ¥300 전후.</p><span class="p-cta">제휴 링크 자리</span></article>
+        <article class="partner"><span class="p-tag">DATA</span><h4>중국 eSIM</h4><p>홍콩 라우팅 여부로 카톡·구글 사용이 갈립니다.</p><span class="p-cta">제휴 링크 자리</span></article>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="ad leader" aria-label="광고 자리">
+    <div class="ad-inner">
+      <span class="ad-tag">AD · GOOGLE ADSENSE</span>
+      <p class="ad-title">가이드 하단 배너 자리</p>
+      <p class="ad-sub">FAQ를 읽고 나오는 지점의 반응형 배너.</p>
+    </div>
+  </aside>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="seal" aria-hidden="true">西安<br>手帖</span>
+          <div>
+            <b>시안 여행·출장 허브</b>
+            <small>현지에서 쓰는 네 가지 도구 · 실전 허브</small>
+          </div>
+        </div>
+        <p>요금·운영시간·정책은 2026년 12월 확인 기준이며 달라질 수 있습니다. 예약과 결제 전에 박물관·관광지·공항의 공식 채널에서 다시 확인하세요. 이 페이지는 정보 제공용으로, 예약이나 결제를 대신하지 않습니다.</p>
+      </div>
+      <div>
+        <h4>확인한 출처</h4>
+        <ul>
+          <li>국가이민관리국 온라인 입국카드 (s.nia.gov.cn)</li>
+          <li>주중국 대한민국 대사관 · 주시안 총영사관 공지</li>
+          <li>텐페이(위챗페이) 국제카드 수수료 규정 · 알리페이 고객센터</li>
+          <li>시안셴양국제공항 · 시안 지하철 14호선 안내</li>
+          <li>진시황제릉박물원 · 화청궁 · 시안 성벽 공식 안내</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-end">
+      <span>XI'AN FIELD HUB · PROTOTYPE</span>
+      <span>수치 기준 2026-12-06</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"한국인은 시안에 비자 없이 갈 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"일반여권 소지자는 관광·비즈니스·친지 방문·경유 목적으로 30일까지 무비자 입국이 가능합니다. 2026년 12월 1일 발표로 2028년 12월 31일까지 연장되었습니다. 취업·유학·공연 등 다른 목적은 비자가 필요합니다."}},
+    {"@type":"Question","name":"중국 입국카드는 미리 온라인으로 써야 하나요?","acceptedAnswer":{"@type":"Answer","text":"입국카드 작성은 의무지만 온라인 작성은 선택입니다. 2025년 11월 20일부터 국가이민관리국(s.nia.gov.cn)에서 무료로 미리 쓸 수 있고, 공항에서 QR·자동기기·종이카드로도 작성할 수 있습니다."}},
+    {"@type":"Question","name":"알리페이·위챗페이 해외카드 수수료는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"건당 200위안 이하는 수수료가 없고, 200위안을 넘으면 결제 금액의 3%가 붙습니다. 환불되면 수수료도 같은 비율로 돌려받습니다."}},
+    {"@type":"Question","name":"시안 공항에서 시내까지 어떻게 가나요?","acceptedAnswer":{"@type":"Answer","text":"지하철 14호선으로 시안북역까지 간 뒤 2호선으로 갈아타면 종루까지 약 70~90분, 8위안 안팎입니다. 공항버스는 25위안에 75~90분, 택시·디디는 100~150위안에 40~60분 걸립니다."}},
+    {"@type":"Question","name":"장한가 공연은 언제 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"장한가는 화청궁 야외 공연으로 보통 3~11월에 운영하며, 2026 시즌은 12월 1일부터 24일까지 휴연하고 12월 25일 재개합니다. 실내 공연인 《규규대진(赳赳大秦)》이 대안이 됩니다."}},
+    {"@type":"Question","name":"시안 성벽 자전거는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"성벽 입장료는 54위안, 자전거 대여는 1인용 3시간 45위안(보증금 별도)입니다. 겨울에는 성벽이 20:00에 닫고 대여소도 그 전에 마감하므로 오후에 타세요."}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- helpers ---------- */
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var LS = {
+  get:function(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } },
+  set:function(k,v){ try{ localStorage.setItem(k,String(v)); }catch(e){} }
+};
+var won = function(n){ return Math.round(n).toLocaleString("ko-KR"); };
+var cny = function(n){
+  var r = Math.round(n*100)/100;
+  return r.toLocaleString("ko-KR",{maximumFractionDigits:2});
+};
+var clampNum = function(v,min,max,fallback){
+  var n = parseFloat(v);
+  if(!isFinite(n)) return fallback;
+  return Math.min(max,Math.max(min,n));
+};
+var parseNum = function(v){
+  var n = parseFloat(String(v==null?"":v).replace(/,/g,"").replace(/[^0-9.\-]/g,""));
+  return isFinite(n) ? n : NaN;
+};
+var groupNum = function(n,dec){
+  if(!isFinite(n)) return "";
+  return Number(n).toLocaleString("ko-KR",{maximumFractionDigits: dec?2:0});
+};
+
+var rate = clampNum(LS.get("xh.rate","195"),0.01,10000,195);
+
+/* ---------- tabs ---------- */
+var tabs = $$(".tab"), panels = $$(".panel");
+function selectTab(i, focus){
+  if(i<0 || i>=tabs.length) i = 0;
+  tabs.forEach(function(t,j){
+    var on = i===j;
+    t.setAttribute("aria-selected", on?"true":"false");
+    t.tabIndex = on?0:-1;
+  });
+  panels.forEach(function(p,j){ p.classList.toggle("active", i===j); });
+  if(focus) tabs[i].focus();
+  try{ sessionStorage.setItem("xh.tab", String(i)); }catch(e){}
+}
+tabs.forEach(function(t,i){
+  t.addEventListener("click", function(){ selectTab(i); });
+  t.addEventListener("keydown", function(e){
+    var n = null;
+    if(e.key==="ArrowRight") n = (i+1)%tabs.length;
+    else if(e.key==="ArrowLeft") n = (i-1+tabs.length)%tabs.length;
+    else if(e.key==="Home") n = 0;
+    else if(e.key==="End") n = tabs.length-1;
+    if(n!==null){ e.preventDefault(); selectTab(n,true); }
+  });
+});
+var savedTab = 0;
+try{ savedTab = parseInt(sessionStorage.getItem("xh.tab")||"0",10); }catch(e){}
+selectTab(isFinite(savedTab)?savedTab:0,false);
+
+/* ---------- ads switch ---------- */
+var adsToggle = $("#adsToggle");
+var adsOn = LS.get("xh.ads","0")==="1";
+adsToggle.checked = adsOn;
+document.body.classList.toggle("ads-on", adsOn);
+adsToggle.addEventListener("change", function(){
+  document.body.classList.toggle("ads-on", adsToggle.checked);
+  LS.set("xh.ads", adsToggle.checked?"1":"0");
+});
+
+/* ---------- FX ---------- */
+var rateEl = $("#rate"), cnyEl = $("#cny"), krwEl = $("#krw"), rateHint = $("#rateHint");
+var fxCny = clampNum(LS.get("xh.cny","100"),0,100000000,100);
+rateEl.value = rate;
+function paintRate(){
+  rateHint.innerHTML = "1위안 = <b>"+won(rate)+"원</b>";
+}
+function paintFx(){
+  cnyEl.value = fxCny ? groupNum(fxCny,2) : "";
+  krwEl.value = groupNum(Math.round(fxCny*rate),0);
+}
+paintRate(); paintFx();
+
+cnyEl.addEventListener("input", function(){
+  var v = parseNum(cnyEl.value);
+  fxCny = isFinite(v) ? Math.max(0,v) : 0;
+  krwEl.value = groupNum(Math.round(fxCny*rate),0);
+  LS.set("xh.cny", fxCny);
+  refreshAll();
+});
+cnyEl.addEventListener("blur", function(){
+  cnyEl.value = fxCny ? groupNum(fxCny,2) : "";
+});
+krwEl.addEventListener("input", function(){
+  var v = parseNum(krwEl.value);
+  fxCny = isFinite(v) ? Math.max(0,v/rate) : 0;
+  cnyEl.value = groupNum(fxCny,2);
+  LS.set("xh.cny", fxCny);
+  refreshAll();
+});
+krwEl.addEventListener("blur", function(){
+  krwEl.value = groupNum(Math.round(fxCny*rate),0);
+});
+rateEl.addEventListener("input", function(){
+  var v = parseFloat(rateEl.value);
+  if(isFinite(v) && v>0){ rate = v; LS.set("xh.rate", rate); }
+  paintRate();
+  if(document.activeElement !== krwEl) krwEl.value = groupNum(Math.round(fxCny*rate),0);
+  refreshAll();
+});
+rateEl.addEventListener("blur", function(){
+  if(!(parseFloat(rateEl.value)>0)){ rateEl.value = rate; paintRate(); }
+});
+
+$("#swap").addEventListener("click", function(){
+  var target = document.activeElement === cnyEl ? krwEl : cnyEl;
+  target.focus();
+  try{ target.select(); }catch(e){}
+});
+
+$$(".chip").forEach(function(ch){
+  ch.addEventListener("click", function(){
+    $$(".chip").forEach(function(c){ c.classList.remove("on"); });
+    ch.classList.add("on");
+    fxCny = parseFloat(ch.getAttribute("data-cny")) || 0;
+    LS.set("xh.cny", fxCny);
+    paintFx();
+    refreshAll();
+  });
+});
+
+/* ---------- fee ---------- */
+var feeEl = $("#feeAmount"), feeOut = $("#feeOut");
+var feeAmt = clampNum(LS.get("xh.fee","268"),0,10000000,268);
+feeEl.value = groupNum(feeAmt,0);
+function renderFee(){
+  var a = feeAmt;
+  var fee = a>200 ? a*0.03 : 0;
+  var charged = a+fee;
+  var n = Math.max(1, Math.ceil(a/200));
+  var each = Math.ceil(a/n);
+  var tip;
+  if(a<=0){
+    tip = "결제 금액을 입력하면 수수료와 카드 청구액이 계산됩니다.";
+  } else if(a<=200){
+    tip = "<b>200위안 이하</b>라 수수료가 <span class=\"save\">0원</span>입니다. 이 금액은 한 번에 결제하는 게 좋습니다.";
+  } else {
+    var full = Math.floor(a/200);
+    var rem = Math.round((a-full*200)*100)/100;
+    var parts = full>0 ? ("¥200씩 "+full+"번"+(rem>0?" + ¥"+cny(rem)+" 한 번":"")) : "한 번";
+    tip = "200위안 이하로 <b>"+n+"회</b> 나누면("+parts+") 수수료 <span class=\"save\">¥"+cny(fee)+" ("+won(fee*rate)+"원)</span>를 아낼 수 있습니다. 가맹점이 나눠 결제를 받아줄 때만 가능합니다.";
+  }
+  feeOut.innerHTML =
+    '<div class="stub">'+
+      '<div class="stub-top"><span>PAYMENT SLIP · XI\'AN</span><span>CNY</span></div>'+
+      '<p class="fee-line"><span>결제 금액</span><b>¥'+cny(a)+'</b></p>'+
+      '<p class="fee-line"><span>해외카드 수수료 <em>'+(a>200?"3%":"200위안 이하 면제")+'</em></span><b>'+(fee?"¥"+cny(fee):"¥0")+'</b></p>'+
+      '<div class="tear"></div>'+
+      '<p class="fee-line big"><span>카드 청구액</span><b>¥'+cny(charged)+'</b></p>'+
+      '<p class="fee-line krw"><span>원화 환산 · 환율 '+won(rate)+'원</span><b>'+won(charged*rate)+'원</b></p>'+
+      '<div class="tipbox">'+tip+'</div>'+
+    '</div>';
+}
+feeEl.addEventListener("input", function(){
+  var v = parseNum(feeEl.value);
+  feeAmt = isFinite(v)?Math.max(0,v):0;
+  LS.set("xh.fee", feeAmt);
+  renderFee();
+});
+feeEl.addEventListener("blur", function(){
+  feeEl.value = groupNum(feeAmt,0);
+});
+
+/* ---------- budget ---------- */
+var lodgeEl = $("#lodge"), foodEl = $("#food"), airEl = $("#airport");
+var nightsEl = $("#nights"), budgetOut = $("#budgetOut");
+var nights = Math.round(clampNum(LS.get("xh.nights","2"),0,14,2));
+var optMeta = {
+  bmy:["병마용 + 리산원",120],
+  wall:["성벽 + 자전거",99],
+  changhen:["장한가 공연",249],
+  huaqing:["화청궁",120],
+  pagoda:["대안탑·대자은사",80]
+};
+var optEls = $$("input[data-opt]");
+optEls.forEach(function(el){
+  el.checked = LS.get("xh.opt."+el.getAttribute("data-opt"), el.checked?"1":"0")==="1";
+});
+lodgeEl.value = LS.get("xh.lodge","300");
+if(!lodgeEl.value) lodgeEl.value = "300";
+foodEl.value = LS.get("xh.food","100");
+if(!foodEl.value) foodEl.value = "100";
+airEl.value = LS.get("xh.air","16");
+if(!airEl.value) airEl.value = "16";
+
+function renderBudget(){
+  var lodge = parseFloat(lodgeEl.value)||0;
+  var food = parseFloat(foodEl.value)||0;
+  var air = parseFloat(airEl.value)||0;
+  var days = nights+1;
+  var lodging = lodge*nights;
+  var meals = food*days;
+  var local = 30*days;
+  var tickets = 0;
+  var rows = "";
+  rows += '<div class="ledger-row"><span>숙박 · '+nights+'박</span><span class="dots"></span><b>¥'+cny(lodging)+'</b></div>';
+  rows += '<div class="ledger-row"><span>식비 · '+days+'일</span><span class="dots"></span><b>¥'+cny(meals)+'</b></div>';
+  rows += '<div class="ledger-row"><span>시내 교통 · 1일 ¥30</span><span class="dots"></span><b>¥'+cny(local)+'</b></div>';
+  rows += '<div class="ledger-row"><span>공항 이동 (왕복)</span><span class="dots"></span><b>¥'+cny(air)+'</b></div>';
+  optEls.forEach(function(el){
+    if(!el.checked) return;
+    var key = el.getAttribute("data-opt");
+    var m = optMeta[key];
+    if(!m) return;
+    tickets += m[1];
+    rows += '<div class="ledger-row"><span>'+m[0]+'</span><span class="dots"></span><b>¥'+cny(m[1])+'</b></div>';
+  });
+  var total = lodging+meals+local+air+tickets;
+  rows += '<div class="ledger-row total"><span>총 예상 경비</span><b>¥'+cny(total)+'</b></div>';
+  rows += '<div class="ledger-row krw"><span>원화 환산 · 환율 '+won(rate)+'원</span><b>'+won(total*rate)+'원</b></div>';
+  rows += '<div class="ledger-row sub"><span>1일 평균</span><b>¥'+cny(Math.round(total/days))+' · '+won(total*rate/days)+'원</b></div>';
+  budgetOut.innerHTML = '<div class="ledger">'+rows+'</div>';
+}
+function setNights(n){
+  nights = Math.max(0, Math.min(14, n));
+  LS.set("xh.nights", nights);
+  nightsEl.textContent = nights+"박";
+  renderBudget();
+}
+nightsEl.textContent = nights+"박";
+$("#minus").addEventListener("click", function(){ setNights(nights-1); });
+$("#plus").addEventListener("click", function(){ setNights(nights+1); });
+lodgeEl.addEventListener("change", function(){ LS.set("xh.lodge", lodgeEl.value); renderBudget(); });
+foodEl.addEventListener("change", function(){ LS.set("xh.food", foodEl.value); renderBudget(); });
+airEl.addEventListener("change", function(){ LS.set("xh.air", airEl.value); renderBudget(); });
+optEls.forEach(function(el){
+  el.addEventListener("change", function(){
+    LS.set("xh.opt."+el.getAttribute("data-opt"), el.checked?"1":"0");
+    renderBudget();
+  });
+});
+
+/* ---------- checklist ---------- */
+var cks = $$("input[data-ck]");
+var totalCk = cks.length;
+cks.forEach(function(c){
+  var key = "xh.ck."+c.getAttribute("data-ck");
+  c.checked = LS.get(key,"0")==="1";
+  c.addEventListener("change", function(){
+    LS.set(key, c.checked?"1":"0");
+    updateCheck();
+  });
+});
+function updateCheck(){
+  var done = 0;
+  $$(".ck-group").forEach(function(g){
+    var items = $$("input[data-ck]", g);
+    var d = items.filter(function(i){ return i.checked; }).length;
+    done += d;
+    var cnt = $(".ck-count", g);
+    if(cnt) cnt.textContent = d+" / "+items.length;
+    var bar = $(".ck-bar > span", g);
+    if(bar) bar.style.width = (items.length? (d/items.length*100):0)+"%";
+  });
+  var pct = totalCk ? Math.round(done/totalCk*100) : 0;
+  $("#ckDone").textContent = done;
+  $("#ckTotal").textContent = totalCk;
+  $("#ckPct").textContent = pct+"%";
+  $("#ckBar").style.width = pct+"%";
+  var next = null;
+  for(var i=0;i<cks.length;i++){ if(!cks[i].checked){ next = cks[i]; break; } }
+  var nextEl = $("#ckNext");
+  if(next){
+    var label = $(".ck-body b", next.closest(".check-item"));
+    nextEl.innerHTML = "다음 할 일 · <b>"+(label?label.textContent:"")+"</b>";
+  } else {
+    nextEl.innerHTML = "<b>모두 완료</b> — 여권과 결제 수단만 다시 확인하고 출국하세요.";
+  }
+}
+var resetBtn = $("#ckReset");
+var armed = false, armTimer = null;
+resetBtn.addEventListener("click", function(){
+  if(!armed){
+    armed = true;
+    resetBtn.textContent = "한 번 더 누르면 초기화";
+    resetBtn.classList.add("armed");
+    armTimer = setTimeout(function(){
+      armed = false;
+      resetBtn.textContent = "체크 초기화";
+      resetBtn.classList.remove("armed");
+    }, 3500);
+    return;
+  }
+  cks.forEach(function(c){
+    c.checked = false;
+    LS.set("xh.ck."+c.getAttribute("data-ck"), "0");
+  });
+  armed = false;
+  clearTimeout(armTimer);
+  resetBtn.textContent = "체크 초기화";
+  resetBtn.classList.remove("armed");
+  updateCheck();
+});
+
+/* ---------- course data ---------- */
+function it(t,title,sub,move,tip,fee){
+  return {t:t,title:title,sub:sub||"",move:move||"",tip:tip||"",fee:fee||0};
+}
+function day(title,meta,items){ return {title:title,meta:meta,items:items}; }
+
+var H1 = day("도착과 성안","오후 도착 기준",[
+  it("14:00","호텔 체크인","종루·영녕문 권역","공항에서 80~90분","짐을 두고 바로 나오면 반나절을 벌 수 있습니다."),
+  it("15:30","성벽 영녕문 · 자전거 한 바퀴","남→서→북→동 13.7km, 사진 포함 2시간","2호선 영녕문역","일몰 40분 전에 올라 조명 켜지는 순간을 노리세요. 겨울 대여는 20:00 전 마감.",99),
+  it("18:00","종루·고루 야경","광장에서 무료, 종루 입장은 ¥50","도보 10분","지하 상가를 지나면 큰길 신호등을 덜 건넙니다.",0),
+  it("19:00","회족거리 저녁","양러우파오모 · 로우자모 · 양꼬치","도보 8분","골목 안쪽이 20~30% 싼 경우가 많습니다.")
+]);
+var H2 = day("병마용과 화청궁","하루 통째",[
+  it("07:40","호텔 출발","린퉁 방면","2→1→9호선, 1시간 20분","출근 시간대는 환승이 붐빕니다. 10분 여유를 두세요."),
+  it("09:00","병마용 1·2·3호갱","예약 시간대 30분 전 도착 · 여권 원본","9호선 화칭츠 + 버스","1호갱 → 3호갱 → 2호갱 순이 동선이 짧습니다. 오디오가이드 ¥40.",120),
+  it("12:30","점심 · 린퉁","관광지 식당가 1인 ¥30~50","도보","입구 밖으로 나가면 선택지가 더 많습니다."),
+  it("14:00","리산원(진시황릉)","무료 셔틀 5분 · 왕복 1시간 30분","무료 셔틀","표 한 장에 포함. 동거마관이 핵심입니다.",0),
+  it("16:00","화청궁","여산 기슭 온천 궁궐, 1시간 30분","차 15분","케이블카는 별도 요금입니다.",120),
+  it("18:30","장한가 공연","주룽호 야외 무대 · 65~70분","도보","12월 1일부터 휴연, 24일 이후 재개(공식 예매처 확인). 공연일은 15:00 이후 동문에서 여권으로 좌석권 교환.",249),
+  it("21:10","시내 복귀","9호선 막차 확인","9호선 + 2호선 1시간","22:45 회차는 자정 무렵 끝나 택시가 안전합니다.")
+]);
+var H3 = day("시내 유적","박물관과 대안탑",[
+  it("09:00","산시역사박물관","무료 · 시간 지정 예약 필수","2호선 소자이역","예약은 5일 전 17:00에 풀립니다. 허자춘 보물관은 별도 ¥270.",0),
+  it("12:00","점심","샤오자이 · 면 요리","도보","박물관 근처는 줄이 깁니다. 한 블록 옮기세요."),
+  it("13:30","대안탑·대자은사","입장 50 + 등탑 30 · 2~3시간","3·4호선 대안탑역","탑 계단이 좁습니다. 가벼운 신발.",80),
+  it("16:30","대당불야성","무료 보행 거리 2km","도보","점등 전에 걸어두면 인파가 덜합니다.",0),
+  it("18:30","저녁","궈러우 등 시안 메뉴","도보","관광지 밖 골목 식당이 가격이 안정적입니다.")
+]);
+var H4 = day("출국","오전 일정 뒤 공항",[
+  it("09:30","비림박물관","서예 석비 · 1시간 30분","2호선 영녕문역","영녕문 안쪽이라 동선이 짧습니다.",75),
+  it("11:30","서원문 골목","기념품 · 서예","도보","가격 흥정은 30%부터 시작하세요."),
+  it("12:30","점심 후 공항","국제선 2시간 30분 전 도착","2호선 + 14호선 90분","국제선은 T5입니다. 면세점은 출국장 안쪽.")
+]);
+
+var N1 = day("도착과 야경","일몰부터",[
+  it("15:00","호텔 체크인","종루 권역","공항에서 80~90분","성안 숙소가 야경 동선에 유리합니다."),
+  it("16:30","성벽 일몰 자전거","남문에서 서문 쪽으로","2호선 영녕문역","반 바퀴만 타도 충분. 조명 켜진 성루를 보고 내려오세요.",99),
+  it("18:30","종루 야경","광장에서 사진","도보 10분","차량 통행이 많은 시간이라 횡단보도 신호를 지키세요."),
+  it("19:30","회족거리 미식","양꼬치 10꼬치 ¥50 · 량피 ¥12","도보 8분","사람 많은 집이 회전이 빨라 재료가 신선합니다."),
+  it("21:00","대당불야성","2km 야경 거리 · 무료","3·4호선 대안탑역 20분","점등 19:00~22:00. 거리 공연은 19:30 전후.")
+]);
+var N2 = day("대안탑과 미식","낮부터 밤까지",[
+  it("09:30","소안탑·서양시","무료 산책","2호선 남소문역","소안탑은 무료, 주변 골목이 조용합니다."),
+  it("11:30","점심 · 뱡뱡면","1인 ¥20~30","도보","넓은 면을 비벼 먹는 시안 대표 메뉴."),
+  it("13:30","대안탑 북광장·대자은사","입장 50 + 등탑 30","3·4호선 대안탑역","광장은 무료, 사찰과 탑은 유료입니다.",80),
+  it("16:00","곡강지 공원","당나라 정원 · 노을","차 15분","호수 둘레 산책로가 30분쯤 됩니다."),
+  it("18:00","대당불야성 야식","꼬치·디저트","도보","저녁 7시 이후가 가장 붐빕니다."),
+  it("20:30","대안탑 북광장 야경","겨울엔 분수 중단, 조명만","도보","음악분수는 3~11월 19:00·21:00 회차.")
+]);
+var N3 = day("성안 미식과 야경","한 바퀴 더",[
+  it("10:00","비림박물관 또는 서원문","서예 석비 · 기념품","2호선 영녕문역","비림 ¥75, 서원문은 무료.",75),
+  it("12:00","훠궈 점심","1인 ¥60~90","도보","점심 세트가 저녁보다 20~30% 쌉니다."),
+  it("14:00","대명궁 유적공원","당나라 궁궐 터","4호선 대명궁역","넓어서 2시간은 잡으세요.",60),
+  it("17:30","성벽 야경","영녕문 광장","2호선 영녕문역","성벽 위는 겨울 20:00 마감.",54),
+  it("19:00","종루 근처 저녁","마무리 한 끼","도보","다음 날 출국이면 과식은 금물.")
+]);
+var N4 = day("출국","마지막 한 끼",[
+  it("10:00","서원문·서양시","기념품 마무리","도보","남은 위챗페이 잔액은 편의점에서 쓰세요."),
+  it("12:00","마지막 파오모","양러우파오모","도보","빵을 잘게 뜯는 게 맛의 절반."),
+  it("14:00","공항 이동","국제선 2시간 30분 전","2호선 + 14호선 90분","T5 국제선.")
+]);
+
+var S1 = day("도착과 성벽 산책","느린 오후",[
+  it("15:00","호텔 체크인","종루 권역","공항에서 80~90분","성안 숙소면 차 없이 다닙니다."),
+  it("16:00","성벽 위 산책","남문 → 서문 구간, 자전거 없이","2호선 영녕문역","조명 켜질 때 내려오면 됩니다.",54),
+  it("18:00","종루 광장 카페","커피 한 잔","도보","광장 주변은 저녁부터 붐빕니다."),
+  it("19:00","회족거리 가볍게","간식만","도보","양은 조금씩, 여러 집에서.")
+]);
+var S2 = day("박물관과 대안탑","여유 있는 하루",[
+  it("09:30","산시역사박물관","무료 · 예약 필수","2호선 소자이역","오전 시간대가 가장 한산합니다.",0),
+  it("12:00","점심","현지식당","도보","관광지보다 한 블록 안쪽."),
+  it("14:00","대안탑 광장","산책 · 등탑은 선택","3·4호선 대안탑역","등탑 ¥30, 광장은 무료.",30),
+  it("16:00","곡강지 공원","호수 산책","차 15분","해 질 무렵이 가장 좋습니다."),
+  it("18:30","저녁","시안 면 요리","도보","예약 없이 들어갈 수 있는 집으로.")
+]);
+var S3 = day("서안의 오래된 골목","취향대로",[
+  it("10:00","소안탑·서양시","무료","2호선 남소문역","주변 골목에 작은 가게가 많습니다."),
+  it("12:00","점심","로우자모","도보","1인 ¥20 안쪽."),
+  it("14:00","대명궁 유적공원","넓은 공원","4호선 대명궁역","자전거 대여도 있습니다.",60),
+  it("17:00","당나라 테마 카페","쉬어가기","차 10분","일몰 전에 창가 자리."),
+  it("19:00","성벽 근처 저녁","마무리","도보","야경은 광장에서 무료로.")
+]);
+var S4 = day("출국","천천히",[
+  it("10:00","서원문 골목","기념품","도보","짐이 늘지 않게 여유 있게."),
+  it("12:00","점심","가까운 식당","도보","공항 이동 90분을 계산하세요."),
+  it("13:30","공항 이동","국제선 2시간 30분 전","2호선 + 14호선 90분","T5 국제선.")
+]);
+
+var HALF_H = day("반나절 · 유적지 압축","13:00~18:30",[
+  it("13:00","산시역사박물관","무료 · 예약 필수","2호선 소자이역","예약이 없으면 비림박물관(¥75)으로 대체하세요.",0),
+  it("15:30","성벽 영녕문 · 자전거","남문 → 서문 왕복","차 20분","1시간 30분이면 충분합니다.",99),
+  it("17:30","종루·회족거리","저녁까지","도보","회의 뒤라면 가벼운 메뉴로.")
+]);
+var HALF_N = day("반나절 · 야경과 미식","16:00~21:30",[
+  it("16:00","성벽 일몰 자전거","남문 → 서문","2호선 영녕문역","일몰 40분 전 출발.",99),
+  it("18:30","대안탑 북광장","야경 · 무료","3·4호선 대안탑역","겨울엔 분수 없이 조명만."),
+  it("19:30","대당불야성","2km 보행","도보","저녁 식사는 거리 안쪽에서."),
+  it("21:00","회족거리 야식","마무리","차 15분","늦게까지 여는 집이 많습니다.")
+]);
+var HALF_S = day("반나절 · 여유 산책","14:30~19:30",[
+  it("14:30","곡강지 공원","호수 산책","4호선 곡강지역","그늘이 많아 낮에도 걷기 좋습니다."),
+  it("16:00","대안탑 광장","산책","차 15분","탑은 올라가지 않아도 충분."),
+  it("17:30","성벽 위 노을","남문 구간","2호선 영녕문역","겨울 20:00 마감.",54),
+  it("19:00","종루 근처 저녁","가벼운 한 끼","도보","출장 동선 마무리.")
+]);
+
+var PLANS = {
+  half:{ heritage:[HALF_H], night:[HALF_N], slow:[HALF_S] },
+  d2:{ heritage:[H1,H2], night:[N1,N2], slow:[S1,S2] },
+  d3:{ heritage:[H1,H2,H3], night:[N1,N2,N3], slow:[S1,S2,S3] },
+  d4:{ heritage:[H1,H2,H3,H4], night:[N1,N2,N3,N4], slow:[S1,S2,S3,S4] }
+};
+var DUR_LABEL = { half:"반나절", d2:"1박 2일", d3:"2박 3일", d4:"3박 4일" };
+var STYLE_LABEL = { heritage:"핵심 유적지", night:"야경·미식", slow:"여유" };
+var DUR_SUB = {
+  half:"4~5시간", d2:"1일 반", d3:"2일 반", d4:"3일 반"
+};
+
+var cstate = {
+  dur: LS.get("xh.dur","d3"),
+  style: LS.get("xh.style","heritage")
+};
+if(!PLANS[cstate.dur]) cstate.dur = "d3";
+if(!STYLE_LABEL[cstate.style]) cstate.style = "heritage";
+
+function seasonText(){
+  var m = new Date().getMonth()+1;
+  if(m===12 || m<=2){
+    return "<b>지금(12~2월)</b> 장한가는 12월 1일부터 휴연해 24일 이후 재개, 대안탑 음악분수는 동파 방지로 중단, 성벽은 20:00에 닫습니다. 일몰이 17:40 전후라 야경 코스를 1시간 앞당기세요.";
+  }
+  if(m>=3 && m<=5){
+    return "<b>봄(3~5월)</b> 장한가 개막, 대안탑 분수 재개(19:00·21:00). 병마용은 연휴 사흘 전에 예약하세요.";
+  }
+  if(m>=6 && m<=8){
+    return "<b>여름(6~8월)</b> 낮 기온이 35도까지 오릅니다. 병마용은 오전, 성벽 자전거는 일몰 후에. 분수 21:00 회차가 시원합니다.";
+  }
+  return "<b>가을(9~11월)</b> 걷기 가장 좋은 계절입니다. 국경절 연휴(10/1~7)에는 병마용·성벽이 크게 붐빕니다.";
+}
+
+function renderCourse(){
+  var days = PLANS[cstate.dur][cstate.style];
+  var feeSum = 0;
+  days.forEach(function(d){ d.items.forEach(function(i){ feeSum += (i.fee||0); }); });
+  $("#courseSummary").innerHTML =
+    '<div class="cs-left">'+
+      '<span class="cs-kicker">'+DUR_LABEL[cstate.dur]+' · '+STYLE_LABEL[cstate.style].toUpperCase()+'</span>'+
+      '<p>'+days.length+'일 동선 · 하루 3~5개 지점 · 이동은 지하철·도보 기준</p>'+
+    '</div>'+
+    '<div class="cs-right"><span class="lbl">이 코스 입장료 약</span><b>¥'+cny(feeSum)+'</b><small>'+won(feeSum*rate)+'원</small></div>';
+  $("#seasonNote").innerHTML = seasonText();
+  var html = days.map(function(d,di){
+    var items = d.items.map(function(x){
+      return '<li>'+
+        '<span class="tnum">'+x.t+'</span>'+
+        '<span class="dot" aria-hidden="true"></span>'+
+        '<div class="tl-body">'+
+          '<p class="tl-title">'+x.title+'</p>'+
+          (x.sub?'<p class="tl-sub">'+x.sub+'</p>':'')+
+          ((x.move||x.fee)?'<div class="tl-tags">'+
+            (x.move?'<span class="tag">'+x.move+'</span>':'')+
+            (x.fee?'<span class="tag fee">입장 ¥'+x.fee+'</span>':'')+
+          '</div>':'')+
+          (x.tip?'<p class="tl-tip"><span>TIP</span> '+x.tip+'</p>':'')+
+        '</div>'+
+      '</li>';
+    }).join("");
+    return '<section class="day">'+
+      '<div class="day-head"><span class="day-no">D'+(di+1)+'</span><h4>'+d.title+'</h4><span class="day-meta">'+d.meta+'</span></div>'+
+      '<ol class="tl">'+items+'</ol>'+
+    '</section>';
+  }).join("");
+  $("#coursePlan").innerHTML = html;
+  $$("#durSeg button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-dur")===cstate.dur?"true":"false");
+  });
+  $$("#styleSeg button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-style")===cstate.style?"true":"false");
+  });
+}
+$$("#durSeg button").forEach(function(b){
+  b.addEventListener("click", function(){
+    cstate.dur = b.getAttribute("data-dur");
+    LS.set("xh.dur", cstate.dur);
+    renderCourse();
+  });
+});
+$$("#styleSeg button").forEach(function(b){
+  b.addEventListener("click", function(){
+    cstate.style = b.getAttribute("data-style");
+    LS.set("xh.style", cstate.style);
+    renderCourse();
+  });
+});
+
+/* ---------- boot ---------- */
+var QUICK = [
+  ["공항버스 (종루 방면)",25],
+  ["병마용 입장",120],
+  ["성벽 + 자전거",99],
+  ["3성 호텔 1박",300],
+  ["지하철 1회",3],
+  ["대자은사·대안탑",50]
+];
+function renderQuick(){
+  var el = $("#quickList");
+  if(!el) return;
+  el.innerHTML = QUICK.map(function(q){
+    return '<div class="quick-row"><span>'+q[0]+'</span><b>¥'+cny(q[1])+' <em>· '+won(q[1]*rate)+'원</em></b></div>';
+  }).join("");
+}
+function refreshAll(){
+  renderFee();
+  renderBudget();
+  renderCourse();
+  renderQuick();
+}
+refreshAll();
+updateCheck();
+})();
+</script>
+</body>
+</html>
