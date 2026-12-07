@@ -396,6 +396,49 @@ input::placeholder{color:var(--muted); opacity:.75}
 .opt .opt-fee{font-family:var(--mono); font-size:11.5px; color:var(--muted); white-space:nowrap}
 .opt:has(input:checked){border-color:var(--red); background:var(--red-soft)}
 @media (prefers-color-scheme: dark){ .opt:has(input:checked){background:var(--red-soft)} }
+.opt-txt b i{font-style:normal; font-weight:400; color:var(--muted); font-size:10.5px; margin-left:3px}
+
+/* ticket picker — one block per place */
+.tk-field{grid-column:1/-1}
+.tk-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.tk-head > span{font-size:12px; font-weight:700; color:var(--muted)}
+.tk-head > span em{font-style:normal; font-weight:400; opacity:.85; margin-left:5px; font-size:11px}
+.tk-sum{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--red); background:var(--red-soft); border-radius:999px; padding:3px 9px; white-space:nowrap}
+.tk-help{margin:6px 0 9px; font-size:11.5px; line-height:1.5; color:var(--muted)}
+.tk-list{display:grid; gap:6px; min-width:0}
+.tkg{border:1px solid var(--line); border-radius:12px; background:var(--card); min-width:0}
+.tkg > summary{list-style:none; display:flex; align-items:center; gap:9px; padding:9px 10px; cursor:pointer; border-radius:12px}
+.tkg > summary::-webkit-details-marker{display:none}
+.tkg > summary:hover{background:var(--card-2)}
+.tkg[open]{background:var(--card-2)}
+.tkg[open] > summary{border-bottom:1px dashed var(--line-soft); border-radius:12px 12px 0 0}
+.tkg-ic{flex:none; width:26px; height:26px; display:grid; place-items:center; border-radius:7px; background:var(--red); color:#fff6ea; font-family:var(--display); font-size:13px; line-height:1}
+.tkg-tt{flex:1; min-width:0}
+.tkg-tt b{display:block; font-size:12.8px; line-height:1.25; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.tkg-tt small{display:block; margin-top:1px; font-size:10.5px; line-height:1.3; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.tkg-badge{flex:none; min-width:38px; text-align:center; font-family:var(--mono); font-size:10.5px; color:var(--muted); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:2px 6px}
+.tkg-badge.on{background:var(--red); border-color:var(--red); color:#fff6ea}
+.tkg-caret{flex:none; width:7px; height:7px; border-right:1.6px solid var(--muted); border-bottom:1.6px solid var(--muted); transform:rotate(45deg); margin:-4px 4px 0 0; transition:transform .15s}
+.tkg[open] .tkg-caret{transform:rotate(-135deg); margin-top:4px}
+.tkg-body{display:grid; gap:6px; padding:9px 10px 10px; min-width:0}
+.tkg-body .opt{padding:7px 9px; font-size:12.3px}
+.tkg-body .opt .opt-txt small{font-size:10.6px; color:var(--muted); line-height:1.4}
+.tkg-note{margin:1px 0 0; font-size:10.8px; line-height:1.55; color:var(--muted)}
+.tkg-note b{color:var(--ink-soft)}
+.tkg-note .warn{color:var(--red); font-weight:700}
+.tkrow{display:grid; gap:5px; margin-top:2px; padding-top:7px; border-top:1px dashed var(--line-soft); min-width:0}
+.tkrow-h{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:11px; color:var(--muted); font-weight:700}
+.tkrow-h b{font-family:var(--mono); font-size:11px; color:var(--red); font-weight:700; text-align:right}
+.tkrow-h i{font-style:normal; font-weight:400; font-size:10px; color:var(--muted); margin-left:4px}
+@media (min-width:960px){ .budget-grid .budget-side{position:sticky; top:56px} }
+.tk-sel{width:100%; font-family:var(--body); font-size:12px; padding:7px 8px; border-radius:9px; border:1px solid var(--line); background:var(--card); color:var(--ink)}
+.tkchips{display:flex; flex-wrap:wrap; gap:5px}
+.tkchip{position:relative; display:inline-flex; align-items:center; gap:4px; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:5px 9px; font-size:11px; line-height:1.2; color:var(--ink-soft); cursor:pointer}
+.tkchip input{position:absolute; opacity:0; width:1px; height:1px}
+.tkchip em{font-style:normal; font-family:var(--mono); font-size:10px; color:var(--muted)}
+.tkchip:has(input:checked){background:var(--red-soft); border-color:var(--red); color:var(--ink)}
+.tkchip:has(input:checked) em{color:var(--red)}
+.tkchip:focus-within{outline:2px solid var(--red); outline-offset:2px}
 .ledger{margin-top:14px; border-top:1px solid var(--line-soft)}
 .ledger-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line-soft); font-size:13.5px}
 .ledger-row span:first-child{color:var(--ink-soft)}
@@ -988,7 +1031,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
   <!-- BUDGET -->
   <section class="card" aria-labelledby="bd-h" style="margin-top:14px">
     <h3 id="bd-h">시안 1인 경비 계산기 <span class="h3-sub">항공권 제외</span></h3>
-    <p class="sub">숙박 등급과 일수, 넣을 티켓만 고르면 예상 총액이 나옵니다.</p>
+    <p class="sub">숙박 등급과 일수, 장소별로 고른 티켓·체험까지 더해 예상 총액이 나옵니다.</p>
     <div class="budget-grid">
     <div class="budget-form">
       <label class="field" for="lodge">
@@ -1023,15 +1066,208 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
           <option value="300">택시·디디 · ¥300</option>
         </select>
       </label>
-      <div class="field wide">
-        <span>넣을 티켓·체험</span>
-        <div class="opt-grid">
-          <label class="opt"><input type="checkbox" data-opt="bmy" data-fee="120" checked><span class="box"></span><span class="opt-txt"><b>병마용 + 리산원</b><small>실명 예약 · 반나절</small></span><span class="opt-fee">¥120</span></label>
-          <label class="opt"><input type="checkbox" data-opt="wall" data-fee="99" checked><span class="box"></span><span class="opt-txt"><b>성벽 + 자전거</b><small>입장 54 + 대여 45</small></span><span class="opt-fee">¥99</span></label>
-          <label class="opt"><input type="checkbox" data-opt="changhen" data-fee="249"><span class="box"></span><span class="opt-txt"><b>장한가 공연</b><small>최저 좌석 기준 · 12월 휴연</small></span><span class="opt-fee">¥249</span></label>
-          <label class="opt"><input type="checkbox" data-opt="huaqing" data-fee="120"><span class="box"></span><span class="opt-txt"><b>화청궁</b><small>병마용과 같은 날</small></span><span class="opt-fee">¥120</span></label>
-          <label class="opt"><input type="checkbox" data-opt="pagoda" data-fee="80"><span class="box"></span><span class="opt-txt"><b>대안탑·대자은사</b><small>입장 50 + 등탑 30</small></span><span class="opt-fee">¥80</span></label>
+      <div class="field wide tk-field">
+        <div class="tk-head">
+          <span>넣을 티켓·체험 <em>장소별로 펼쳐 고르기</em></span>
+          <output id="tkSum" class="tk-sum">0곳 · ¥0</output>
         </div>
+        <p class="tk-help">장소를 누르면 세부 항목과 옵션이 열립니다. 체크·선택한 금액은 오른쪽 계산서에 바로 더해지고, 이 기기에 저장됩니다.</p>
+        <div class="tk-list">
+
+        <details class="tkg" data-key="bmy" data-name="병마용" open>
+          <summary>
+            <span class="tkg-ic" aria-hidden="true">俑</span>
+            <span class="tkg-tt"><b>병마용 · 리산원</b><small>입장 ¥120 · 실명 예약 · 반나절</small></span>
+            <span class="tkg-badge" data-tkg-badge>0</span>
+            <span class="tkg-caret" aria-hidden="true"></span>
+          </summary>
+          <div class="tkg-body">
+            <label class="opt"><input type="checkbox" data-tk="bmy-adm" data-fee="120" checked><span class="box"></span><span class="opt-txt"><b>입장권 <i>1·2·3호갱 + 리산원</i></b><small>동계(11/16~3/15) 16:30 입장 마감</small></span><span class="opt-fee">¥120</span></label>
+            <label class="opt"><input type="checkbox" data-tk="bmy-cart" data-fee="15"><span class="box"></span><span class="opt-txt"><b>리산원 전동차</b><small>4개 정류장 순환 · 걸으면 6km</small></span><span class="opt-fee">¥15</span></label>
+            <label class="opt"><input type="checkbox" data-tk="bmy-park" data-fee="5"><span class="box"></span><span class="opt-txt"><b>박물관 관내 전동차</b><small>제1검표문 안에서 갱 앞까지 · 걸어도 10분</small></span><span class="opt-fee">¥5</span></label>
+            <label class="opt"><input type="checkbox" data-tk="bmy-audio" data-fee="40"><span class="box"></span><span class="opt-txt"><b>오디오가이드</b><small>1인 기기 대여 · 1호갱 안내대에서</small></span><span class="opt-fee">¥40</span></label>
+            <label class="opt"><input type="checkbox" data-tk="bmy-guide" data-fee="90"><span class="box"></span><span class="opt-txt"><b>공식 해설 <i>1~5인 1회</i></b><small>1호갱 안내대 접수 · 팀 기준 요금</small></span><span class="opt-fee">¥90</span></label>
+            <label class="opt"><input type="checkbox" data-tk="bmy-meal" data-fee="60"><span class="box"></span><span class="opt-txt"><b>주변 식사 <i>예산</i></b><small>관광객 식당 1인 · 리산원 안에는 식당 없음</small></span><span class="opt-fee">¥60</span></label>
+            <p class="tkg-note"><b>예약</b> — 성수기·비수기 같은 ¥120. 공식은 bmy.com.cn과 위챗 '秦始皇帝陵博物院' 두 곳뿐이고, 여권 정보로 시간대까지 정해 예약합니다.</p>
+          </div>
+        </details>
+
+        <details class="tkg" data-key="hq" data-name="화청궁" open>
+          <summary>
+            <span class="tkg-ic" aria-hidden="true">宮</span>
+            <span class="tkg-tt"><b>화청궁 · 장한가</b><small>입장 ¥120 · 공연 ¥179~988</small></span>
+            <span class="tkg-badge" data-tkg-badge>0</span>
+            <span class="tkg-caret" aria-hidden="true"></span>
+          </summary>
+          <div class="tkg-body">
+            <label class="opt"><input type="checkbox" data-tk="hq-adm" data-fee="120"><span class="box"></span><span class="opt-txt"><b>화청궁 입장권</b><small>07:30~17:30 · 17:00 매표·입장 마감</small></span><span class="opt-fee">¥120</span></label>
+            <div class="tkrow">
+              <div class="tkrow-h"><span>장한가 공연 · 좌석 등급</span><b id="chOut">휴연 12/1~23</b></div>
+              <select id="chSeat" class="tk-sel" aria-label="장한가 좌석 등급">
+                <option value="">보지 않음</option>
+                <option value="중구">중구 정면 · 정가 ¥409~</option>
+                <option value="동서A">동서 A · 정가 ¥339~</option>
+                <option value="동서B">동서 B · 정가 ¥299~</option>
+                <option value="귀빈C">귀빈 C · ¥588</option>
+                <option value="귀빈B">귀빈 B · ¥888</option>
+                <option value="귀빈A">귀빈 A · ¥988</option>
+              </select>
+              <div class="tkchips" role="radiogroup" aria-label="장한가 회차">
+                <label class="tkchip"><input type="radio" name="tk-ch-show" value="1" data-tk data-fee="0" checked><span>1회차</span><em>18:30</em></label>
+                <label class="tkchip"><input type="radio" name="tk-ch-show" value="2" data-tk data-fee="0"><span>2회차</span><em>19:55</em></label>
+                <label class="tkchip"><input type="radio" name="tk-ch-show" value="3" data-tk data-fee="0"><span>3회차</span><em>21:20</em></label>
+                <label class="tkchip"><input type="radio" name="tk-ch-show" value="4" data-tk data-fee="0"><span>4회차</span><em>22:45</em></label>
+              </div>
+            </div>
+            <label class="opt"><input type="checkbox" data-tk="hq-1212" data-fee="258"><span class="box"></span><span class="opt-txt"><b>《12·12》 실내 실경 <i>瑶光阁</i></b><small>12/20 재개 · 1인 ¥258 · 약 60분</small></span><span class="opt-fee">¥258</span></label>
+            <p class="tkg-note"><b>휴연</b> — 2026년 장한가는 <span class="warn">12/1~23 휴연, 12/24 재개</span>. 그 사이엔 《규규대진》(C ¥338~, 화요일 휴연)이 대안입니다. 좌석은 구역만 고르고 번호는 자동 배정. 2회차(19:55~21:05)가 9호선 막차 22:42에 가장 안전합니다.</p>
+          </div>
+        </details>
+
+        <details class="tkg" data-key="wall" data-name="성벽" open>
+          <summary>
+            <span class="tkg-ic" aria-hidden="true">城</span>
+            <span class="tkg-tt"><b>시안 성벽</b><small>입장 ¥54 · 자전거는 옵션</small></span>
+            <span class="tkg-badge" data-tkg-badge>0</span>
+            <span class="tkg-caret" aria-hidden="true"></span>
+          </summary>
+          <div class="tkg-body">
+            <label class="opt"><input type="checkbox" data-tk="wall-adm" data-fee="54" checked><span class="box"></span><span class="opt-txt"><b>입장권 <i>13.7km 한 바퀴</i></b><small>동계 08:00~20:00 · 19:30 마지막 입장</small></span><span class="opt-fee">¥54</span></label>
+            <label class="opt"><input type="checkbox" data-tk="wall-bike" data-fee="45" checked><span class="box"></span><span class="opt-txt"><b>자전거 대여 <i>3시간</i></b><small>보증금 ¥100 별도 · 20:00 전 반납</small></span><span class="opt-fee">¥45</span></label>
+            <div class="tkrow">
+              <div class="tkrow-h"><span>전동차</span></div>
+              <div class="tkchips" role="radiogroup" aria-label="성벽 전동차">
+                <label class="tkchip"><input type="radio" name="tk-wall-cart" value="0" data-tk data-fee="0" checked><span>안 탐</span></label>
+                <label class="tkchip"><input type="radio" name="tk-wall-cart" value="30" data-tk data-fee="30"><span>구간</span><em>¥30</em></label>
+                <label class="tkchip"><input type="radio" name="tk-wall-cart" value="80" data-tk data-fee="80"><span>한 바퀴</span><em>¥80</em></label>
+              </div>
+            </div>
+            <p class="tkg-note"><b>주의</b> — 자전거는 12세 미만·65세 이상 대여 불가, 비·눈이면 대여 중단. 겨울 일몰 17:40이라 15:30~16:00에 올라야 노을과 야경을 다 봅니다.</p>
+          </div>
+        </details>
+
+        <details class="tkg" data-key="tower" data-name="종·고루">
+          <summary>
+            <span class="tkg-ic" aria-hidden="true">樓</span>
+            <span class="tkg-tt"><b>종루 · 고루</b><small>어디를 오르느냐에 따라 ¥30~50</small></span>
+            <span class="tkg-badge" data-tkg-badge>0</span>
+            <span class="tkg-caret" aria-hidden="true"></span>
+          </summary>
+          <div class="tkg-body">
+            <div class="tkrow" style="border-top:0; padding-top:0">
+              <div class="tkrow-h"><span>오를 곳 고르기</span></div>
+              <div class="tkchips" role="radiogroup" aria-label="종루·고루 선택">
+                <label class="tkchip"><input type="radio" name="tk-jz" value="0" data-tk data-fee="0" checked><span>안 감</span></label>
+                <label class="tkchip"><input type="radio" name="tk-jz" value="bell30" data-tk data-fee="30"><span>종루만</span><em>¥30</em></label>
+                <label class="tkchip"><input type="radio" name="tk-jz" value="drum30" data-tk data-fee="30"><span>고루만</span><em>¥30</em></label>
+                <label class="tkchip"><input type="radio" name="tk-jz" value="50" data-tk data-fee="50"><span>연합권</span><em>¥50</em></label>
+              </div>
+            </div>
+            <p class="tkg-note"><b>고르는 법</b> — 따로 사면 ¥60이라 연합권이 ¥10 쌉니다. 동계 08:30~18:00(17:30 매표 마감). 고루 문을 나서면 바로 회민거리고, 종루는 지하 통로로만 오릅니다.</p>
+          </div>
+        </details>
+
+        <details class="tkg" data-key="pagoda" data-name="대안탑">
+          <summary>
+            <span class="tkg-ic" aria-hidden="true">塔</span>
+            <span class="tkg-tt"><b>대안탑 · 대자은사</b><small>입장 ¥50 + 등탑 ¥30</small></span>
+            <span class="tkg-badge" data-tkg-badge>0</span>
+            <span class="tkg-caret" aria-hidden="true"></span>
+          </summary>
+          <div class="tkg-body">
+            <label class="opt"><input type="checkbox" data-tk="pag-adm" data-fee="50"><span class="box"></span><span class="opt-txt"><b>대자은사 입장권</b><small>08:00~17:30 · 현장 매표 가능</small></span><span class="opt-fee">¥50</span></label>
+            <label class="opt"><input type="checkbox" data-tk="pag-top" data-fee="30"><span class="box"></span><span class="opt-txt"><b>대안탑 등탑</b><small>08:30~17:00 · 탑 아래 매표소에서만</small></span><span class="opt-fee">¥30</span></label>
+            <p class="tkg-note"><b>참고</b> — 등탑권은 대자은사 입장권이 있어야 살 수 있습니다. 북광장 음악분수는 12~2월 동파 방지로 중단되고, 대당불야성 거리는 무료입니다.</p>
+          </div>
+        </details>
+
+        <details class="tkg" data-key="museum" data-name="박물관">
+          <summary>
+            <span class="tkg-ic" aria-hidden="true">博</span>
+            <span class="tkg-tt"><b>섬서역사박물관</b><small>상설관 무료 · 특별전 ¥270</small></span>
+            <span class="tkg-badge" data-tkg-badge>0</span>
+            <span class="tkg-caret" aria-hidden="true"></span>
+          </summary>
+          <div class="tkg-body">
+            <label class="opt"><input type="checkbox" data-tk="mus-mural" data-fee="270"><span class="box"></span><span class="opt-txt"><b>당대벽화진품관</b><small>유료 특별전 · 이 표로 기본관 예약 없이 입장</small></span><span class="opt-fee">¥270</span></label>
+            <p class="tkg-note"><b>무료 상설관</b> — 기본 전시는 ¥0이지만 실명 예약이 필수입니다. 5일 전 17:00에 풀리고 하루 12,000명, 월요일 휴관, 겨울 09:00~17:30(16:30 마감). 실패하면 시안박물관(소안탑)이 무료 대안입니다.</p>
+          </div>
+        </details>
+
+        <details class="tkg" data-key="huashan" data-name="화산">
+          <summary>
+            <span class="tkg-ic" aria-hidden="true">山</span>
+            <span class="tkg-tt"><b>화산 당일치기</b><small>동계 입장 ¥100 · 삭도 별도</small></span>
+            <span class="tkg-badge" data-tkg-badge>0</span>
+            <span class="tkg-caret" aria-hidden="true"></span>
+          </summary>
+          <div class="tkg-body">
+            <label class="opt"><input type="checkbox" data-tk="hs-adm" data-fee="100"><span class="box"></span><span class="opt-txt"><b>입장권 <i>동계 12~2월</i></b><small>성수기 ¥160 · 실명·시간대 예약</small></span><span class="opt-fee">¥100</span></label>
+            <div class="tkrow">
+              <div class="tkrow-h"><span>북봉 케이블카</span></div>
+              <div class="tkchips" role="radiogroup" aria-label="화산 북봉 케이블카">
+                <label class="tkchip"><input type="radio" name="tk-hs-n" value="0" data-tk data-fee="0" checked><span>안 탐</span></label>
+                <label class="tkchip"><input type="radio" name="tk-hs-n" value="45" data-tk data-fee="45"><span>편도</span><em>¥45</em></label>
+                <label class="tkchip"><input type="radio" name="tk-hs-n" value="80" data-tk data-fee="80"><span>왕복</span><em>¥80</em></label>
+              </div>
+            </div>
+            <div class="tkrow">
+              <div class="tkrow-h"><span>서봉 케이블카</span></div>
+              <div class="tkchips" role="radiogroup" aria-label="화산 서봉 케이블카">
+                <label class="tkchip"><input type="radio" name="tk-hs-w" value="0" data-tk data-fee="0" checked><span>안 탐</span></label>
+                <label class="tkchip"><input type="radio" name="tk-hs-w" value="120" data-tk data-fee="120"><span>편도</span><em>¥120</em></label>
+                <label class="tkchip"><input type="radio" name="tk-hs-w" value="240" data-tk data-fee="240"><span>왕복</span><em>¥240</em></label>
+              </div>
+            </div>
+            <div class="tkrow">
+              <div class="tkrow-h"><span>진산 셔틀 <i>편도 20·40</i></span></div>
+              <div class="tkchips" role="radiogroup" aria-label="화산 셔틀">
+                <label class="tkchip"><input type="radio" name="tk-hs-sh" value="0" data-tk data-fee="0" checked><span>안 탐</span></label>
+                <label class="tkchip"><input type="radio" name="tk-hs-sh" value="40" data-tk data-fee="40"><span>북봉선 왕복</span><em>¥40</em></label>
+                <label class="tkchip"><input type="radio" name="tk-hs-sh" value="80" data-tk data-fee="80"><span>서봉선 왕복</span><em>¥80</em></label>
+              </div>
+            </div>
+            <p class="tkg-note"><b>동계 공지</b> — <span class="warn">서봉(태화) 삭도는 11/23~12/20 점검 휴지</span>라 그 기간엔 북봉 케이블카로만 오릅니다. 장공잔도·요자번신도 9/15부터 휴지. 표는 48시간 유효하고 시안북→화산북 열차 ¥54.5는 따로입니다.</p>
+          </div>
+        </details>
+
+        <details class="tkg" data-key="furong" data-name="부용원">
+          <summary>
+            <span class="tkg-ic" aria-hidden="true">園</span>
+            <span class="tkg-tt"><b>대당부용원</b><small>입장 ¥120 · 야간 조명</small></span>
+            <span class="tkg-badge" data-tkg-badge>0</span>
+            <span class="tkg-caret" aria-hidden="true"></span>
+          </summary>
+          <div class="tkg-body">
+            <label class="opt"><input type="checkbox" data-tk="fr-adm" data-fee="120"><span class="box"></span><span class="opt-txt"><b>입장권</b><small>09:00~22:00 · 21:00 입장 마감</small></span><span class="opt-fee">¥120</span></label>
+            <div class="tkrow">
+              <div class="tkrow-h"><span>《몽회대당》 실내 공연</span></div>
+              <div class="tkchips" role="radiogroup" aria-label="몽회대당 공연">
+                <label class="tkchip"><input type="radio" name="tk-fr-show" value="0" data-tk data-fee="0" checked><span>안 봄</span></label>
+                <label class="tkchip"><input type="radio" name="tk-fr-show" value="298" data-tk data-fee="298"><span>문+일반석</span><em>¥298</em></label>
+                <label class="tkchip"><input type="radio" name="tk-fr-show" value="418" data-tk data-fee="418"><span>문+귀빈석</span><em>¥418</em></label>
+              </div>
+            </div>
+            <p class="tkg-note"><b>12월</b> — 수상 실경 《대당추몽》은 4~10월 시즌이라 이맘때는 없습니다. 실내 《몽회대당》이 17:00·19:00에 서고, 4호선 대당부용원역에서 바로입니다. 등급별 298~518.</p>
+          </div>
+        </details>
+
+        <details class="tkg" data-key="indoor" data-name="실내">
+          <summary>
+            <span class="tkg-ic" aria-hidden="true">館</span>
+            <span class="tkg-tt"><b>눈·비 오는 날 실내</b><small>비림 ¥75 · 장안십이시진 ¥128</small></span>
+            <span class="tkg-badge" data-tkg-badge>0</span>
+            <span class="tkg-caret" aria-hidden="true"></span>
+          </summary>
+          <div class="tkg-body">
+            <label class="opt"><input type="checkbox" data-tk="in-beilin" data-fee="75"><span class="box"></span><span class="opt-txt"><b>비림박물관</b><small>예약 없이 입장 · 서예 석비 · 2시간</small></span><span class="opt-fee">¥75</span></label>
+            <label class="opt"><input type="checkbox" data-tk="in-1212" data-fee="128"><span class="box"></span><span class="opt-txt"><b>장안십이시진</b><small>10:00~22:00 · 당풍 실내 거리와 공연</small></span><span class="opt-fee">¥128</span></label>
+            <p class="tkg-note"><b>팁</b> — 겨울 오후에 바깥 일정이 막히면 성안에서 바로 움직일 수 있는 두 곳입니다.</p>
+          </div>
+        </details>
+
+        </div>
+        <p class="src-note"><b>출처</b> 각 명소 공식 예매처(2026.12 확인) · 화산 동계 요금 공고(2026.11.26) · 장한가 공식 좌석표</p>
       </div>
     </div>
     <div class="budget-side">
@@ -1645,13 +1881,13 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
         <div class="rows">
           <div class="row"><span class="k">입장료 (12~2월)</span><span class="v">¥100 (3~11월 ¥160)</span></div>
           <div class="row"><span class="k">서봉 케이블카 왕복</span><span class="v">¥240 (편도 ¥120)</span></div>
-          <div class="row"><span class="k">북봉 케이블카 왕복</span><span class="v">¥90 (편도 ¥45)</span></div>
+          <div class="row"><span class="k">북봉 케이블카 왕복</span><span class="v">¥80 (편도 ¥45 · 동계)</span></div>
           <div class="row"><span class="k">서봉 셔틀</span><span class="v">편도 ¥40</span></div>
           <div class="row"><span class="k">북봉 셔틀</span><span class="v">편도 ¥20</span></div>
           <div class="row"><span class="k">시안북 → 화산북</span><span class="v">¥54.5 · 28~40분</span></div>
         </div>
-        <p>표는 48시간 유효하고, 서봉·북봉 케이블카와 셔틀은 별도입니다. 서봉으로 올라 남봉(2,154m) → 동봉 → 중봉 → 북봉으로 내려오는 <b>‘서상북하’</b>가 5~6시간으로 가장 무난합니다. 서봉 케이블카는 20분, 북봉은 8분 걸립니다.</p>
-        <p>겨울에는 계단 결빙과 바람이 변수입니다. 장갑·방한모·미끄럼 방지 신발은 필수이고, 강풍이면 케이블카가 멈출 수 있습니다. 장공잔도(长空栈道, ¥30)와 요자번신(鹞子翻身, ¥30)은 얼음이 있으면 운영을 멈춥니다.</p>
+        <p>표는 48시간 유효하고, 서봉·북봉 케이블카와 셔틀은 별도입니다. 서봉으로 올라 남봉(2,154m) → 동봉 → 중봉 → 북봉으로 내려오는 <b>‘서상북하’</b>가 5~6시간으로 가장 무난합니다. 서봉 케이블카는 20분, 북봉은 8분 걸립니다. 다만 <b>2026년 11월 23일~12월 20일은 서봉(태화) 케이블카가 정비로 멈춰</b>, 그 기간에는 북봉 케이블카로 오르내리는 ‘북상북하’만 됩니다.</p>
+        <p>겨울에는 계단 결빙과 바람이 변수입니다. 장갑·방한모·미끄럼 방지 신발은 필수이고, 강풍이면 케이블카가 멈출 수 있습니다. 장공잔도(长空栈道, ¥30)와 요자번신(鹞子翻身, ¥30)은 2026년 9월 15일부터 시설 점검으로 휴지 중이라, 재개 공지를 확인하기 전에는 일정에 넣지 마세요.</p>
         <p>하산은 16:00~17:00에 끝내고 18시 전후 열차로 돌아오세요. 겨울 일몰이 17:40이라 산 위에서 어두워지면 계단이 위험합니다. 케이블카 매표 마감과 막차 시간을 입장할 때 확인합니다.</p>
         <div class="callout"><b>호객 주의</b> — 화산북역 앞에서 ‘셔틀’이라며 다른 유원지로 데려가는 경우가 있습니다. 무료 버스는 역 앞 정류장의 1·2호선이고, 표는 공식 위챗 ‘华山旅游服务平台’에서 사세요.</div>
         <p class="src-note"><b>출처</b> 화산(华山) 풍경구 운영 안내 · 시안북역 열차 시간표</p>
@@ -2268,23 +2504,88 @@ feeEl.addEventListener("blur", function(){
 var lodgeEl = $("#lodge"), foodEl = $("#food"), airEl = $("#airport");
 var nightsEl = $("#nights"), budgetOut = $("#budgetOut");
 var nights = Math.round(clampNum(LS.get("xh.nights","2"),0,14,2));
-var optMeta = {
-  bmy:["병마용 + 리산원",120],
-  wall:["성벽 + 자전거",99],
-  changhen:["장한가 공연",249],
-  huaqing:["화청궁",120],
-  pagoda:["대안탑·대자은사",80]
+var chSeatEl = $("#chSeat"), chOut = $("#chOut"), tkSumEl = $("#tkSum");
+var CH_PRICE = {
+  "중구":[409,409,389,369],
+  "동서A":[339,339,309,289],
+  "동서B":[299,299,269,249],
+  "귀반C":[588,588,588,588],
+  "귀반B":[888,888,888,888],
+  "귀반A":[988,988,988,988]
 };
-var optEls = $$("input[data-opt]");
-optEls.forEach(function(el){
-  el.checked = LS.get("xh.opt."+el.getAttribute("data-opt"), el.checked?"1":"0")==="1";
+var CH_PROMO = {
+  "중구":[359,329,309,289],
+  "동서A":[289,269,239,219],
+  "동서B":[249,229,199,179]
+};
+var tkEls = $$("input[data-tk]");
+tkEls.forEach(function(el){
+  if(el.type === "radio"){
+    var rv = LS.get("xh.tk.r."+el.name, null);
+    if(rv !== null) el.checked = (el.value === rv);
+  } else {
+    el.checked = LS.get("xh.tk."+el.getAttribute("data-tk"), el.checked?"1":"0")==="1";
+  }
 });
+if(chSeatEl) chSeatEl.value = LS.get("xh.tk.chSeat","");
+if(chSeatEl && !CH_PRICE[chSeatEl.value]) chSeatEl.value = "";
 lodgeEl.value = LS.get("xh.lodge","300");
 if(!lodgeEl.value) lodgeEl.value = "300";
 foodEl.value = LS.get("xh.food","100");
 if(!foodEl.value) foodEl.value = "100";
 airEl.value = LS.get("xh.air","16");
 if(!airEl.value) airEl.value = "16";
+
+function chShow(){
+  var el = document.querySelector('input[name="tk-ch-show"]:checked');
+  return el ? (parseInt(el.value,10)||1) : 1;
+}
+function chPick(){
+  var seat = chSeatEl ? (chSeatEl.value||"") : "";
+  var shows = CH_PRICE[seat];
+  var s = chShow();
+  if(!shows) return {seat:"", show:s, price:0};
+  return {seat:seat, show:s, price:shows[s-1]||0};
+}
+function tkFee(el){
+  if(!el.checked) return 0;
+  var f = parseFloat(el.getAttribute("data-fee"));
+  return isFinite(f) ? f : 0;
+}
+function groupSum(g){
+  var sum = 0, n = 0;
+  $$("input[data-tk]", g).forEach(function(el){
+    var f = tkFee(el);
+    if(!f) return;
+    sum += f; n++;
+  });
+  if(chSeatEl && g.contains(chSeatEl)){
+    var c = chPick();
+    if(c.price){ sum += c.price; n++; }
+  }
+  return {sum:sum, n:n};
+}
+function renderTk(){
+  var grand = 0, places = 0;
+  $$(".tkg").forEach(function(g){
+    var r = groupSum(g);
+    var b = g.querySelector("[data-tkg-badge]");
+    if(b){
+      b.textContent = r.n ? ("¥"+cny(r.sum)) : "0";
+      b.classList.toggle("on", r.n > 0);
+    }
+    if(r.sum){ grand += r.sum; places++; }
+  });
+  if(tkSumEl) tkSumEl.textContent = places+"곳 · ¥"+cny(grand);
+  if(chOut){
+    var c = chPick();
+    if(!c.seat){ chOut.textContent = "휴연 12/1~23"; }
+    else {
+      var promo = (CH_PROMO[c.seat]||[])[c.show-1];
+      chOut.textContent = c.show+"회차 · ¥"+cny(c.price)+(promo ? (" (활동가 ¥"+cny(promo)+")") : "");
+    }
+  }
+}
 
 function renderBudget(){
   var lodge = parseFloat(lodgeEl.value)||0;
@@ -2300,19 +2601,18 @@ function renderBudget(){
   rows += '<div class="ledger-row"><span>식비 · '+days+'일</span><span class="dots"></span><b>¥'+cny(meals)+'</b></div>';
   rows += '<div class="ledger-row"><span>시내 교통 · 1일 ¥30</span><span class="dots"></span><b>¥'+cny(local)+'</b></div>';
   rows += '<div class="ledger-row"><span>공항 이동 (왕복)</span><span class="dots"></span><b>¥'+cny(air)+'</b></div>';
-  optEls.forEach(function(el){
-    if(!el.checked) return;
-    var key = el.getAttribute("data-opt");
-    var m = optMeta[key];
-    if(!m) return;
-    tickets += m[1];
-    rows += '<div class="ledger-row"><span>'+m[0]+'</span><span class="dots"></span><b>¥'+cny(m[1])+'</b></div>';
+  $$(".tkg").forEach(function(g){
+    var r = groupSum(g);
+    if(!r.sum) return;
+    tickets += r.sum;
+    rows += '<div class="ledger-row"><span>'+(g.getAttribute("data-name")||"티켓")+' · '+r.n+'개</span><span class="dots"></span><b>¥'+cny(r.sum)+'</b></div>';
   });
   var total = lodging+meals+local+air+tickets;
   rows += '<div class="ledger-row total"><span>총 예상 경비</span><b>¥'+cny(total)+'</b></div>';
   rows += '<div class="ledger-row krw"><span>원화 환산 · 환율 '+won(rate)+'원</span><b>'+won(total*rate)+'원</b></div>';
   rows += '<div class="ledger-row sub"><span>1일 평균</span><b>¥'+cny(Math.round(total/days))+' · '+won(total*rate/days)+'원</b></div>';
   budgetOut.innerHTML = '<div class="ledger">'+rows+'</div>';
+  renderTk();
 }
 function setNights(n){
   nights = Math.max(0, Math.min(14, n));
@@ -2326,11 +2626,16 @@ $("#plus").addEventListener("click", function(){ setNights(nights+1); });
 lodgeEl.addEventListener("change", function(){ LS.set("xh.lodge", lodgeEl.value); renderBudget(); });
 foodEl.addEventListener("change", function(){ LS.set("xh.food", foodEl.value); renderBudget(); });
 airEl.addEventListener("change", function(){ LS.set("xh.air", airEl.value); renderBudget(); });
-optEls.forEach(function(el){
+tkEls.forEach(function(el){
   el.addEventListener("change", function(){
-    LS.set("xh.opt."+el.getAttribute("data-opt"), el.checked?"1":"0");
+    if(el.type === "radio") LS.set("xh.tk.r."+el.name, el.value);
+    else LS.set("xh.tk."+el.getAttribute("data-tk"), el.checked?"1":"0");
     renderBudget();
   });
+});
+if(chSeatEl) chSeatEl.addEventListener("change", function(){
+  LS.set("xh.tk.chSeat", chSeatEl.value);
+  renderBudget();
 });
 
 /* ---------- checklist ---------- */
