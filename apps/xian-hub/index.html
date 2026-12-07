@@ -588,7 +588,40 @@ body.ads-on .partners{display:block}
 .foot-note{margin-top:18px; padding-top:12px; border-top:1px dashed var(--line)}
 .foot-note h4{font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--muted); margin-bottom:4px}
 .foot-note p{font-size:11px; color:var(--muted); line-height:1.7; margin:0}
-.foot-end{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:18px; padding-top:12px; border-top:1px solid var(--line); font-family:var(--mono); font-size:10px; color:var(--muted)}</style>
+.foot-end{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:18px; padding-top:12px; border-top:1px solid var(--line); font-family:var(--mono); font-size:10px; color:var(--muted)}
+/* ============ 13. guide photo galleries ============ */
+.g-gallery{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:2px 0 6px}
+.g-gallery .g-shot{
+  position:relative; display:block; overflow:hidden; aspect-ratio:4/3; width:100%;
+  margin:0; padding:0; font:inherit; color:inherit; text-align:left; cursor:zoom-in;
+  -webkit-appearance:none; appearance:none;
+  border-radius:10px; border:1px solid var(--line); background:var(--card-2);
+}
+.g-gallery .g-shot:first-of-type{grid-column:1/-1; aspect-ratio:16/9}
+.g-gallery img{display:block; width:100%; height:100%; object-fit:cover}
+.g-gallery .g-shot::after{
+  content:"\2922"; position:absolute; right:6px; bottom:6px;
+  font-family:var(--mono); font-size:10px; line-height:1.2; padding:2px 5px;
+  border-radius:5px; background:rgba(35,27,19,.62); color:#fff8ee;
+}
+.g-gallery .g-shot:focus-visible{outline:2px solid var(--red); outline-offset:2px}
+.g-credit{margin:0 0 12px; font-size:10.5px; line-height:1.55; color:var(--muted)}
+.g-credit a{color:inherit; text-decoration:underline; text-underline-offset:2px}
+@media (min-width:760px){
+  .g-gallery{grid-template-columns:repeat(3,1fr); gap:7px}
+  .g-gallery .g-shot:first-of-type{grid-column:auto; aspect-ratio:4/3}
+  .g-credit{font-size:11px}
+}
+.g-lb{position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(18,13,10,.94)}
+.g-lb[hidden]{display:none}
+.g-lb figure{margin:0; display:flex; flex-direction:column; gap:10px; max-width:100%; max-height:100%}
+.g-lb img{max-width:100%; max-height:78vh; object-fit:contain; border-radius:8px; background:#000}
+.g-lb figcaption{font-size:11.5px; line-height:1.5; color:#e9dcc6; text-align:center}
+.g-lb figcaption a{color:#f0c98a; text-decoration:underline}
+.g-lb-close{position:absolute; top:12px; right:12px; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.28); background:rgba(0,0,0,.35); color:#fff; font-size:24px; line-height:1; cursor:pointer}
+.g-lb-close:focus-visible{outline:2px solid #f0c98a; outline-offset:2px}
+@media print{ .g-lb{display:none!important} }
+</style>
 </head>
 <body>
 
@@ -1048,6 +1081,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>시안셴양국제공항(XIY)은 시안 도심에서 북서쪽으로 약 40km 떨어져 있습니다. 국제선은 <b>2025년 2월 개항한 T5</b>를 쓰고, T5 안에는 지하철 14호선 <b>机场(T5)</b>역이 바로 붙어 있습니다. T1·T2·T3에 내렸다면 <b>机场西</b>역을 이용하세요.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/airport-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:20250911_Xi%27an_Xianyang_International_Airport_-_Terminal_5.jpg" data-cap="시안셴양국제공항 T5 터미널 외관 — Windmemories, CC BY-SA 4.0" aria-label="시안셴양국제공항 T5 터미널 외관 크게 보기">
+            <img src="img/airport-1.jpg" alt="시안셴양국제공항 T5 터미널 외관" width="1100" height="733" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/airport-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:20250911_Xi%27an_Xianyang_International_Airport_-_Interior_of_Terminal_5_03.jpg" data-cap="T5 터미널 출국장 안내 표지 — Windmemories, CC BY-SA 4.0" aria-label="T5 터미널 출국장 안내 표지 크게 보기">
+            <img src="img/airport-2.jpg" alt="T5 터미널 출국장 안내 표지" width="1100" height="733" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/airport-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:20250911_Xi%27an_Xianyang_International_Airport_-_Interior_of_Terminal_5_01.jpg" data-cap="T5 터미널 내부 중앙홀 — Windmemories, CC BY-SA 4.0" aria-label="T5 터미널 내부 중앙홀 크게 보기">
+            <img src="img/airport-3.jpg" alt="T5 터미널 내부 중앙홀" width="1000" height="666" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:20250911_Xi%27an_Xianyang_International_Airport_-_Terminal_5.jpg" target="_blank" rel="noopener" title="20250911 Xi&#x27;an Xianyang International Airport - Terminal 5.jpg">…Terminal 5.jpg</a> (Windmemories, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:20250911_Xi%27an_Xianyang_International_Airport_-_Interior_of_Terminal_5_03.jpg" target="_blank" rel="noopener" title="20250911 Xi&#x27;an Xianyang International Airport - Interior of Terminal 5 03.jpg">…Interior of Terminal 5 03.jpg</a> (Windmemories, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:20250911_Xi%27an_Xianyang_International_Airport_-_Interior_of_Terminal_5_01.jpg" target="_blank" rel="noopener" title="20250911 Xi&#x27;an Xianyang International Airport - Interior of Terminal 5 01.jpg">…Interior of Terminal 5 01.jpg</a> (Windmemories, CC BY-SA 4.0)</figcaption>
+        </figure>
+
         <div class="rows">
           <div class="row"><span class="k">지하철 14호선 + 2호선</span><span class="v">¥8 안팎 · 70~90분</span></div>
           <div class="row"><span class="k">공항버스 (종루 노선)</span><span class="v">¥25 · 75~90분</span></div>
@@ -1070,6 +1116,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>시안 지하철은 2025년 말 15호선 개통으로 <b>12개 노선·246개 역, 총 422km</b>가 됐습니다. 여행자가 실제로 쓰는 노선은 다섯 개로 좁혀집니다. 2호선은 시안북역에서 종루·영녕문·소자이를 잇고, 4호선은 시안북역·시안역·대안탑·대당부용원을 지납니다. 9호선은 병마용과 화청궁 방면, 14호선은 공항과 북역, 8호선은 순환선입니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/metro-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:Train_of_Line_3,_Xi%27an_Metro,_May_3_2023.jpg" data-cap="시안 지하철 3호선 열차 — A Chinese ID, CC BY-SA 4.0" aria-label="시안 지하철 3호선 열차 크게 보기">
+            <img src="img/metro-1.jpg" alt="시안 지하철 3호선 열차" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/metro-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:Train_of_Line_14_in_Xi%27an_Metro,_May_3_2023_(New_JC).jpg" data-cap="시안 지하철 14호선 열차 — A Chinese ID, CC BY-SA 4.0" aria-label="시안 지하철 14호선 열차 크게 보기">
+            <img src="img/metro-2.jpg" alt="시안 지하철 14호선 열차" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/metro-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:Houweizhai_Station.jpg" data-cap="시안 지하철 역내 벽화 — Bingwins, CC BY-SA 3.0" aria-label="시안 지하철 역내 벽화 크게 보기">
+            <img src="img/metro-3.jpg" alt="시안 지하철 역내 벽화" width="1100" height="618" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Train_of_Line_3,_Xi%27an_Metro,_May_3_2023.jpg" target="_blank" rel="noopener" title="Train of Line 3, Xi&#x27;an Metro, May 3 2023.jpg">Train of Line 3, Xi&#x27;an Metro, May 3 2023.jpg</a> (A Chinese ID, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Train_of_Line_14_in_Xi%27an_Metro,_May_3_2023_(New_JC).jpg" target="_blank" rel="noopener" title="Train of Line 14 in Xi&#x27;an Metro, May 3 2023 (New JC).jpg">Train of Line 14 in Xi&#x27;an Metro, May 3 20…</a> (A Chinese ID, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Houweizhai_Station.jpg" target="_blank" rel="noopener" title="Houweizhai Station.jpg">Houweizhai Station.jpg</a> (Bingwins, CC BY-SA 3.0)</figcaption>
+        </figure>
+
         <div class="rows">
           <div class="row"><span class="k">2호선</span><span class="v">시안북역 · 종루 · 영녕문 · 소자이</span></div>
           <div class="row"><span class="k">4호선</span><span class="v">시안북역 · 시안역 · 대안탑 · 대당부용원</span></div>
@@ -1094,6 +1153,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>중국에서는 길에서 택시를 잡기 어렵고, 잡아도 목적지를 말하기가 쉽지 않습니다. 디디추싱(滴滴出行)은 영문 인터페이스, 해외 전화번호 가입, 국제카드 결제를 지원합니다. 알리페이나 위챗에 이미 가입돼 있다면 앱을 따로 깔지 않고 <b>알리페이 → 검색 → DiDi / 滴滴出行</b> 미니프로그램으로 호출할 수 있습니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/didi-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:20250911_Xi%27an_Xianyang_International_Airport_-_Taxis.jpg" data-cap="시안셴양공항 택시 승차장 — Windmemories, CC BY-SA 4.0" aria-label="시안셴양공항 택시 승차장 크게 보기">
+            <img src="img/didi-1.jpg" alt="시안셴양공항 택시 승차장" width="1100" height="733" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/didi-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Xi%27an_-_inside_of_a_Taxi_-_panoramio.jpg" data-cap="시안 택시 차 안 — ·˙·ChinaUli2010·.·, CC BY 3.0" aria-label="시안 택시 차 안 크게 보기">
+            <img src="img/didi-2.jpg" alt="시안 택시 차 안" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/didi-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:%E5%B0%9A%E5%8B%A4%E8%B7%AF%E4%B8%8E%E4%B8%9C%E4%BA%8C%E8%B7%AF%E5%8D%81%E5%AD%97_-_panoramio.jpg" data-cap="시안 시내의 택시 — monicker, CC BY-SA 3.0" aria-label="시안 시내의 택시 크게 보기">
+            <img src="img/didi-3.jpg" alt="시안 시내의 택시" width="1000" height="666" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:20250911_Xi%27an_Xianyang_International_Airport_-_Taxis.jpg" target="_blank" rel="noopener" title="20250911 Xi&#x27;an Xianyang International Airport - Taxis.jpg">20250911 Xi&#x27;an Xianyang International Air…</a> (Windmemories, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Xi%27an_-_inside_of_a_Taxi_-_panoramio.jpg" target="_blank" rel="noopener" title="·˙·ChinaUli2010·.· Xi&#x27;an - inside of a Taxi - panoramio.jpg">·˙·ChinaUli2010·.· Xi&#x27;an - inside of a Ta…</a> (·˙·ChinaUli2010·.·, CC BY 3.0) · <a href="https://commons.wikimedia.org/wiki/File:%E5%B0%9A%E5%8B%A4%E8%B7%AF%E4%B8%8E%E4%B8%9C%E4%BA%8C%E8%B7%AF%E5%8D%81%E5%AD%97_-_panoramio.jpg" target="_blank" rel="noopener" title="尚勤路与东二路十字 - panoramio.jpg">尚勤路与东二路十字 - panoramio.jpg</a> (monicker, CC BY-SA 3.0)</figcaption>
+        </figure>
+
         <ol>
           <li><b>출발지 핀</b> — 지도에서 호텔 정문, 주차장 입구, 공항 승차장처럼 기사가 찾기 쉬운 지점을 직접 찍습니다. 기본 위치가 건물 반대편에 찍히는 일이 많습니다.</li>
           <li><b>목적지</b> — 한글 주소는 인식되지 않습니다. 호텔이면 중국어 이름을 복사해 넣고, 관광지면 정문 이름(예: 秦始皇帝陵博物院)을 씁니다. 지도에서 직접 찍어도 됩니다.</li>
@@ -1164,6 +1236,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>병마용 입장권은 성인 <b>¥120</b>으로 성수기·비수기 가격이 같고, 1·2·3호갱과 2km 떨어진 리산원(진시황릉)까지 포함됩니다. 두 구역 사이는 무료 셔틀이 다닙니다. 모든 방문객이 <b>실명·시간대 예약제</b>라, 공식 사이트 bmy.com.cn이나 위챗 계정 '秦始皇帝陵博物院'에서 여권 정보로 미리 예약해야 합니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/bmy-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Army,_Pit_1_09.jpg" data-cap="병마용 1호갱의 병사 대열 — Gary Lee Todd, Ph.D., CC0" aria-label="병마용 1호갱의 병사 대열 크게 보기">
+            <img src="img/bmy-1.jpg" alt="병마용 1호갱의 병사 대열" width="1100" height="733" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/bmy-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Army,_Pit_1_01.jpg" data-cap="병마용 병사 토용 근경 — Gary Lee Todd, Ph.D., CC0" aria-label="병마용 병사 토용 근경 크게 보기">
+            <img src="img/bmy-2.jpg" alt="병마용 병사 토용 근경" width="733" height="1100" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/bmy-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:The_Terracotta_Army_Museum_(50617518702).jpg" data-cap="진시황병마용박물관 입구 — Hugh Llewelyn from Keynsham, UK, CC BY-SA 2.0" aria-label="진시황병마용박물관 입구 크게 보기">
+            <img src="img/bmy-3.jpg" alt="진시황병마용박물관 입구" width="1100" height="732" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Army,_Pit_1_09.jpg" target="_blank" rel="noopener" title="Qin Terracotta Army, Pit 1 09.jpg">Qin Terracotta Army, Pit 1 09.jpg</a> (Gary Lee Todd, Ph.D., CC0) · <a href="https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Army,_Pit_1_01.jpg" target="_blank" rel="noopener" title="Qin Terracotta Army, Pit 1 01.jpg">Qin Terracotta Army, Pit 1 01.jpg</a> (Gary Lee Todd, Ph.D., CC0) · <a href="https://commons.wikimedia.org/wiki/File:The_Terracotta_Army_Museum_(50617518702).jpg" target="_blank" rel="noopener" title="The Terracotta Army Museum (50617518702).jpg">The Terracotta Army Museum (50617518702).jpg</a> (Hugh Llewelyn from Keynsham, UK, CC BY-SA 2.0)</figcaption>
+        </figure>
+
         <div class="rows">
           <div class="row"><span class="k">개찰</span><span class="v">08:30</span></div>
           <div class="row"><span class="k">마지막 입장 (3/16~11/15)</span><span class="v">17:00</span></div>
@@ -1187,6 +1272,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>화청궁 입장료는 성인 <b>¥120</b>, 운영은 07:30~17:30(입장 마감 17:00)입니다. 당현종과 양귀비의 온천 궁궐터와 오간정, 병간정을 1시간 30분~2시간이면 봅니다. 장한가는 입장권과 별도로 파는 야외 실경 공연입니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/changhen-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg" data-cap="화청궁 정문 — 源義信, CC BY-SA 4.0" aria-label="화청궁 정문 크게 보기">
+            <img src="img/changhen-1.jpg" alt="화청궁 정문" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/changhen-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:Huaqing_Hot_Springs_-_Emperor_Xuanzong_of_Tang_Dynasty_(24)_(50439179908).jpg" data-cap="화청궁 원지와 정자 — Larry Koester, CC BY 2.0" aria-label="화청궁 원지와 정자 크게 보기">
+            <img src="img/changhen-2.jpg" alt="화청궁 원지와 정자" width="1100" height="733" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/changhen-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:Huaqing_Hot_Spring,_Xi%27an_China_(4453240579).jpg" data-cap="화청궁 어용탕 — Kevin Poh from Petaling Jaya, Malaysia, CC BY 2.0" aria-label="화청궁 어용탕 크게 보기">
+            <img src="img/changhen-3.jpg" alt="화청궁 어용탕" width="1000" height="750" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg" target="_blank" rel="noopener" title="2023-10-08 Huaqing Palace 華清宮.jpg">2023-10-08 Huaqing Palace 華清宮.jpg</a> (源義信, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Huaqing_Hot_Springs_-_Emperor_Xuanzong_of_Tang_Dynasty_(24)_(50439179908).jpg" target="_blank" rel="noopener" title="Huaqing Hot Springs - Emperor Xuanzong of Tang Dynasty (24) (50439179908).jpg">Huaqing Hot Springs - Emperor Xuanzong of…</a> (Larry Koester, CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Huaqing_Hot_Spring,_Xi%27an_China_(4453240579).jpg" target="_blank" rel="noopener" title="Huaqing Hot Spring, Xi&#x27;an China (4453240579).jpg">Huaqing Hot Spring, Xi&#x27;an China (44532405…</a> (Kevin Poh from Petaling Jaya, Malaysia, CC BY 2.0)</figcaption>
+        </figure>
+
         <div class="rows">
           <div class="row"><span class="k">귀빈 A / B / C</span><span class="v">¥988 / ¥888 / ¥588</span></div>
           <div class="row"><span class="k">중구 (정면)</span><span class="v">¥409 · 2회차 ¥359</span></div>
@@ -1211,6 +1309,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>성벽 입장료는 <b>¥54</b>입니다. 11~2월은 남문(영녕문) 일대가 08:00~20:00(19:30 마지막 입장)이고, 다른 문은 대개 20:00에 닫습니다. 자전거 대여는 남문 동·서쪽, 동문·서문·북문, 한광문에 있고 <b>20:00 전후로 마감</b>합니다. 20:00 이후에는 남문 양쪽에만 반납할 수 있습니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/wall-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:Xi%27an_city_walls_(77996).jpg" data-cap="시안 성벽 위 산책로 — Ideophagous, CC BY-SA 4.0" aria-label="시안 성벽 위 산책로 크게 보기">
+            <img src="img/wall-1.jpg" alt="시안 성벽 위 산책로" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/wall-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:Bicycles_Xian_city_wall_Dagny.JPG" data-cap="성벽 위 대여 자전거 — Immanuel Giel, CC BY-SA 4.0" aria-label="성벽 위 대여 자전거 크게 보기">
+            <img src="img/wall-2.jpg" alt="성벽 위 대여 자전거" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/wall-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:A_historic_building_seen_from_atop_the_Xi%27an_city_wall_(35300671430).jpg" data-cap="성벽에서 본 각루 — shankar s. from Dubai, united arab emirates, CC BY 2.0" aria-label="성벽에서 본 각루 크게 보기">
+            <img src="img/wall-3.jpg" alt="성벽에서 본 각루" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Xi%27an_city_walls_(77996).jpg" target="_blank" rel="noopener" title="Xi&#x27;an city walls (77996).jpg">Xi&#x27;an city walls (77996).jpg</a> (Ideophagous, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Bicycles_Xian_city_wall_Dagny.JPG" target="_blank" rel="noopener" title="Bicycles Xian city wall Dagny.JPG">Bicycles Xian city wall Dagny.JPG</a> (Immanuel Giel, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:A_historic_building_seen_from_atop_the_Xi%27an_city_wall_(35300671430).jpg" target="_blank" rel="noopener" title="A historic building seen from atop the Xi&#x27;an city wall (35300671430).jpg">A historic building seen from atop the Xi…</a> (shankar s. from Dubai, united arab emirates, CC BY 2.0)</figcaption>
+        </figure>
+
         <div class="rows">
           <div class="row"><span class="k">1인용</span><span class="v">3시간 ¥45 · 보증금 ¥100</span></div>
           <div class="row"><span class="k">2인용</span><span class="v">3시간 ¥90 · 보증금 ¥100~200</span></div>
@@ -1233,6 +1344,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>기본 전시는 무료지만 <b>‘무료불면예약(免费不免预约)’</b>입니다. 공식 위챗 '陕西历史博物馆'에서 실명 예약하고, 여권으로도 됩니다. 관람 <b>5일 전 17:00</b>에 풀립니다(예: 12월 7일이면 12월 12일분). 하루 12,000명, 월요일 휴관. 겨울 운영은 09:00~17:30, 16:30 입장 마감입니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/museum-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:Shaanxi_History_Museum_2.JPG" data-cap="섬서역사박물관 외관 — jesse, CC BY-SA 4.0" aria-label="섬서역사박물관 외관 크게 보기">
+            <img src="img/museum-1.jpg" alt="섬서역사박물관 외관" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/museum-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:Shaanxi_History_Museum_Ticket_Box_Office_n_Queue.JPG" data-cap="섬서역사박물관 매표·입장 줄 — Xianxing, CC BY-SA 3.0" aria-label="섬서역사박물관 매표·입장 줄 크게 보기">
+            <img src="img/museum-2.jpg" alt="섬서역사박물관 매표·입장 줄" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/museum-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:Tang_dynasty_gold-embedded_disc,_Shaanxi_History_Museum.jpg" data-cap="당대 금은장식 원판(소장품) — Deadkid dk, CC BY-SA 3.0" aria-label="당대 금은장식 원판(소장품) 크게 보기">
+            <img src="img/museum-3.jpg" alt="당대 금은장식 원판(소장품)" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Shaanxi_History_Museum_2.JPG" target="_blank" rel="noopener" title="Shaanxi History Museum 2.JPG">Shaanxi History Museum 2.JPG</a> (jesse, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Shaanxi_History_Museum_Ticket_Box_Office_n_Queue.JPG" target="_blank" rel="noopener" title="Shaanxi History Museum Ticket Box Office n Queue.JPG">Shaanxi History Museum Ticket Box Office…</a> (Xianxing, CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:Tang_dynasty_gold-embedded_disc,_Shaanxi_History_Museum.jpg" target="_blank" rel="noopener" title="Tang dynasty gold-embedded disc, Shaanxi History Museum.jpg">Tang dynasty gold-embedded disc, Shaanxi…</a> (Deadkid dk, CC BY-SA 3.0)</figcaption>
+        </figure>
+
         <p>예약은 전날이 아니라 5일 전 정시에 하는 게 핵심입니다. 인원 정보를 미리 넣어두고 17:00에 ‘예약’을 눌러야 하며, 정보만 채운 것은 예약이 아닙니다. 반드시 ‘성공 주문’ 화면을 확인하세요. 같은 증명서로 30일 내 4건, 위챗 계정당 7일 내 3건까지 예약할 수 있고, 노쇼하면 180일간 예약이 제한됩니다.</p>
         <p>특별전 ‘당대 벽화 진품전’은 별도 유료(약 ¥270)이고, 이를 사면 기본 전시 예약을 따로 하지 않아도 되는 경우가 있습니다. 규정이 바뀔 수 있으니 구매 화면에서 확인하세요.</p>
         <p>실패했을 때의 대안입니다. <b>①시안박물관(小雁塔)</b> — 무료, 5일 전 18:00 방출, 하루 15,000명, 화요일 휴관, 08:30~18:00(17:00 입장 마감). 외국인은 서문에서 여권으로. <b>②비림박물관</b> — ¥75, 서예 석비, 예약 없이 입장. <b>③장안십이시진</b> — 성인 ¥128, 10:00~22:00, 당풍 실내 거리. <b>④진한관(秦汉馆)</b> — 시내에서 멀고 17:30에 별도 방출.</p>
@@ -1250,6 +1374,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>대안탑 북광장에서 대당불야성까지 2km 보행 거리입니다. 거리는 24시간 열려 있고, 조명은 18:30~24:00(겨울에는 18:00~19:00 사이 점등), 상점은 10:00~23:00입니다. 공연은 19:00부터 시작합니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/tangnight-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:2023-10-10_Great_Tang_All_Day_Mall_(%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E%E6%AD%A5%E8%A1%8C%E8%A1%97),_Hsi-an_(%E8%A5%BF%E5%AE%89)_02.jpg" data-cap="대당불야성 표지석 — 源義信, CC BY-SA 4.0" aria-label="대당불야성 표지석 크게 보기">
+            <img src="img/tangnight-1.jpg" alt="대당불야성 표지석" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/tangnight-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:2023-10-10_Great_Tang_All_Day_Mall_(%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E%E6%AD%A5%E8%A1%8C%E8%A1%97),_Hsi-an_(%E8%A5%BF%E5%AE%89)_01.jpg" data-cap="대당불야성 보행거리 야경 — 源義信, CC BY-SA 4.0" aria-label="대당불야성 보행거리 야경 크게 보기">
+            <img src="img/tangnight-2.jpg" alt="대당불야성 보행거리 야경" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/tangnight-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_29.jpg" data-cap="대당불야성 야외 무대 공연 — 源義信, CC BY 4.0" aria-label="대당불야성 야외 무대 공연 크게 보기">
+            <img src="img/tangnight-3.jpg" alt="대당불야성 야외 무대 공연" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:2023-10-10_Great_Tang_All_Day_Mall_(%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E%E6%AD%A5%E8%A1%8C%E8%A1%97),_Hsi-an_(%E8%A5%BF%E5%AE%89)_02.jpg" target="_blank" rel="noopener" title="2023-10-10 Great Tang All Day Mall (大唐不夜城步行街), Hsi-an (西安) 02.jpg">…Great Tang All Day Mall (大唐不夜城步行街), Hsi…</a> (源義信, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:2023-10-10_Great_Tang_All_Day_Mall_(%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E%E6%AD%A5%E8%A1%8C%E8%A1%97),_Hsi-an_(%E8%A5%BF%E5%AE%89)_01.jpg" target="_blank" rel="noopener" title="2023-10-10 Great Tang All Day Mall (大唐不夜城步行街), Hsi-an (西安) 01.jpg">…Great Tang All Day Mall (大唐不夜城步行街), Hsi…</a> (源義信, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_29.jpg" target="_blank" rel="noopener" title="2023-10-10 西安大唐不夜城 Great Tang All Day Mall 29.jpg">…西安大唐不夜城 Great Tang All Day Mall 29.jpg</a> (源義信, CC BY 4.0)</figcaption>
+        </figure>
+
         <div class="rows">
           <div class="row"><span class="k">점등</span><span class="v">18:30 전후 (겨울 18:00~19:00)</span></div>
           <div class="row"><span class="k">재회장안</span><span class="v">19:00 · 개원광장</span></div>
@@ -1274,6 +1411,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>시안의 저녁은 성안과 대안탑 권역으로 나뉩니다. 둘 다 하려면 <b>17:00 종루 출발</b>이 기준입니다. 종루역은 2호선, 대안탑역은 3·4호선입니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/night-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:Xi%27an_Bell_Tower_at_night.jpg" data-cap="밤의 시안 종루 — TarnishedPath, CC BY-SA 4.0" aria-label="밤의 시안 종루 크게 보기">
+            <img src="img/night-1.jpg" alt="밤의 시안 종루" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/night-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:Drum_Tower_Xi%27an.jpg" data-cap="밤의 시안 고루 — TarnishedPath, CC BY-SA 4.0" aria-label="밤의 시안 고루 크게 보기">
+            <img src="img/night-2.jpg" alt="밤의 시안 고루" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/night-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:20230924_Giant_Wild_Goose_Pagoda_at_night_02.jpg" data-cap="대안탑 북광장 분수 조명 — Windmemories, CC BY-SA 4.0" aria-label="대안탑 북광장 분수 조명 크게 보기">
+            <img src="img/night-3.jpg" alt="대안탑 북광장 분수 조명" width="1100" height="733" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Xi%27an_Bell_Tower_at_night.jpg" target="_blank" rel="noopener" title="Xi&#x27;an Bell Tower at night.jpg">Xi&#x27;an Bell Tower at night.jpg</a> (TarnishedPath, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Drum_Tower_Xi%27an.jpg" target="_blank" rel="noopener" title="Drum Tower Xi&#x27;an.jpg">Drum Tower Xi&#x27;an.jpg</a> (TarnishedPath, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:20230924_Giant_Wild_Goose_Pagoda_at_night_02.jpg" target="_blank" rel="noopener" title="20230924 Giant Wild Goose Pagoda at night 02.jpg">20230924 Giant Wild Goose Pagoda at night…</a> (Windmemories, CC BY-SA 4.0)</figcaption>
+        </figure>
+
         <ol>
           <li><b>17:00 종루·고루 광장</b> — 조명이 켜지기 전 낮의 성안을 먼저 담습니다. 종루 안에 오르려면 ¥50.</li>
           <li><b>17:20 회족거리</b> — 북원문 쪽 골목부터. 양러우파오모 ¥25~35, 러우자모 ¥12~20, 량피 ¥10~15, 양꼬치 ¥5~10 수준입니다. 값은 흥정이 기본이고, 위생은 사람 많은 집을 고르세요.</li>
@@ -1295,6 +1445,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>화산은 시안북역에서 고속열차로 <b>28~40분, 2등석 ¥54.5</b>입니다. 첫차가 06:26쯤이라 07시 전후 열차를 타면 08:30 개장에 맞습니다. 화산북역에서 무료 버스 1·2호선이 07:00~19:00에 유원지 센터까지 10~15분 간격으로 다니고, 그 뒤에는 택시로 ¥10~15입니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/huashan-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:The_Chess_Pavilion,_Huashan,_China.jpg" data-cap="화산 서봉과 바둑정 — May Wung, CC BY-SA 4.0" aria-label="화산 서봉과 바둑정 크게 보기">
+            <img src="img/huashan-1.jpg" alt="화산 서봉과 바둑정" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/huashan-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:West_Peak_Cable_Car,_Mount_Hua_1.jpg" data-cap="화산 서봉 케이블카 — H2v5o68z, CC0" aria-label="화산 서봉 케이블카 크게 보기">
+            <img src="img/huashan-2.jpg" alt="화산 서봉 케이블카" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/huashan-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:Mount_Hua_-_panoramio.jpg" data-cap="화산 절벽의 사당 — Raffaele Nicolussi, CC BY 3.0" aria-label="화산 절벽의 사당 크게 보기">
+            <img src="img/huashan-3.jpg" alt="화산 절벽의 사당" width="1100" height="730" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:The_Chess_Pavilion,_Huashan,_China.jpg" target="_blank" rel="noopener" title="The Chess Pavilion, Huashan, China.jpg">The Chess Pavilion, Huashan, China.jpg</a> (May Wung, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:West_Peak_Cable_Car,_Mount_Hua_1.jpg" target="_blank" rel="noopener" title="West Peak Cable Car, Mount Hua 1.jpg">West Peak Cable Car, Mount Hua 1.jpg</a> (H2v5o68z, CC0) · <a href="https://commons.wikimedia.org/wiki/File:Mount_Hua_-_panoramio.jpg" target="_blank" rel="noopener" title="Mount Hua - panoramio.jpg">Mount Hua - panoramio.jpg</a> (Raffaele Nicolussi, CC BY 3.0)</figcaption>
+        </figure>
+
         <div class="rows">
           <div class="row"><span class="k">입장료 (12~2월)</span><span class="v">¥100 (3~11월 ¥160)</span></div>
           <div class="row"><span class="k">서봉 케이블카 왕복</span><span class="v">¥240 (편도 ¥120)</span></div>
@@ -1320,6 +1483,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>시안 숙소는 네 구역으로 나뉩니다. 같은 가격이라도 위치에 따라 하루 이동 시간이 1~2시간 달라집니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/hotels-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:Gorgeously_Illumminated_Drum_Tower_(35300686590).jpg" data-cap="성안 종루·고루 일대 야경 — shankar s. from Dubai, united arab emirates, CC BY 2.0" aria-label="성안 종루·고루 일대 야경 크게 보기">
+            <img src="img/hotels-1.jpg" alt="성안 종루·고루 일대 야경" width="1100" height="729" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/hotels-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda,_Xi%27an,_China_-_001.jpg" data-cap="대안탑 권역 야경 — Maros M r a z (Maros), CC BY-SA 3.0" aria-label="대안탑 권역 야경 크게 보기">
+            <img src="img/hotels-2.jpg" alt="대안탑 권역 야경" width="1100" height="733" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/hotels-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:Ke_Ji_Road,xi%27an,CHINA_-_panoramio.jpg" data-cap="고신구 과기로 일대 — miumiu熊, CC BY-SA 3.0" aria-label="고신구 과기로 일대 크게 보기">
+            <img src="img/hotels-3.jpg" alt="고신구 과기로 일대" width="1000" height="750" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Gorgeously_Illumminated_Drum_Tower_(35300686590).jpg" target="_blank" rel="noopener" title="Gorgeously Illumminated Drum Tower (35300686590).jpg">Gorgeously Illumminated Drum Tower (35300…</a> (shankar s. from Dubai, united arab emirates, CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda,_Xi%27an,_China_-_001.jpg" target="_blank" rel="noopener" title="Giant Wild Goose Pagoda, Xi&#x27;an, China - 001.jpg">Giant Wild Goose Pagoda, Xi&#x27;an, China - 0…</a> (Maros M r a z (Maros), CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:Ke_Ji_Road,xi%27an,CHINA_-_panoramio.jpg" target="_blank" rel="noopener" title="Ke Ji Road,xi&#x27;an,CHINA - panoramio.jpg">Ke Ji Road,xi&#x27;an,CHINA - panoramio.jpg</a> (miumiu熊, CC BY-SA 3.0)</figcaption>
+        </figure>
+
         <div class="rows">
           <div class="row"><span class="k">종루·남문 (성안)</span><span class="v">¥250~600 · 성벽·회족거리 도보</span></div>
           <div class="row"><span class="k">대안탑·곡강</span><span class="v">¥500~900 · 불야성·박물관 도보</span></div>
@@ -1344,6 +1520,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>세 곳은 성격이 다릅니다. 회족거리는 성안 북원문 일대의 이슬람 거리, 영흥방은 중산문 안의 정리된 미식 골목, 싸진차오(洒金桥)는 회족거리에서 북서쪽으로 10분 걸어가는 생활 골목입니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/food-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:Xi%27an_roujiamo_01.jpg" data-cap="시안 러우자모(肉夹馍) — KQuhen, CC BY-SA 4.0" aria-label="시안 러우자모(肉夹馍) 크게 보기">
+            <img src="img/food-1.jpg" alt="시안 러우자모(肉夹馍)" width="1100" height="733" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/food-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:Biang_Biang_noodles,_May_2019.jpg" data-cap="삥삥면(油泼面) — 颜邯, CC BY-SA 4.0" aria-label="삥삥면(油泼面) 크게 보기">
+            <img src="img/food-2.jpg" alt="삥삥면(油泼面)" width="825" height="1100" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/food-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:Xi%E2%80%99an_Beef_Paomo.jpg" data-cap="시안 양고기 파오모(羊肉泡馍) — Banej, CC BY-SA 4.0" aria-label="시안 양고기 파오모(羊肉泡馍) 크게 보기">
+            <img src="img/food-3.jpg" alt="시안 양고기 파오모(羊肉泡馍)" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Xi%27an_roujiamo_01.jpg" target="_blank" rel="noopener" title="Xi&#x27;an roujiamo 01.jpg">Xi&#x27;an roujiamo 01.jpg</a> (KQuhen, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Biang_Biang_noodles,_May_2019.jpg" target="_blank" rel="noopener" title="Biang Biang noodles, May 2019.jpg">Biang Biang noodles, May 2019.jpg</a> (颜邯, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Xi%E2%80%99an_Beef_Paomo.jpg" target="_blank" rel="noopener" title="Xi’an Beef Paomo.jpg">Xi’an Beef Paomo.jpg</a> (Banej, CC BY-SA 4.0)</figcaption>
+        </figure>
+
         <div class="rows">
           <div class="row"><span class="k">회족거리</span><span class="v">관광객 많음 · 골목 안쪽 20~30% 저렴</span></div>
           <div class="row"><span class="k">영흥방</span><span class="v">약 50개 노점 · ¥10~25 · 09:00~22:30</span></div>
@@ -1410,6 +1599,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>시안 출장은 회의 장소가 어디냐로 숙소가 갈립니다. <b>고신구(高新区)</b>는 과기로·당연로 일대 CBD에 본사와 오피스가 모여 있고, 3·6·8호선이 지납니다. 힐튼·그랜드하얏트·아투르·지(全季) 등 ¥400~800대가 많습니다. 종루까지 40분, 공항버스는 즈청리바이호텔에서 ¥25입니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/bizhotel-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:CBD_of_Xi%27An_High-tech_zone_in_the_morning.jpg" data-cap="고신구 CBD 아침 풍경 — Nishino Asuka, CC BY-SA 4.0" aria-label="고신구 CBD 아침 풍경 크게 보기">
+            <img src="img/bizhotel-1.jpg" alt="고신구 CBD 아침 풍경" width="732" height="1100" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/bizhotel-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:TangYan_Road,xi%27an,CHINA_-_panoramio.jpg" data-cap="당연로 야경 — miumiu熊, CC BY-SA 3.0" aria-label="당연로 야경 크게 보기">
+            <img src="img/bizhotel-2.jpg" alt="당연로 야경" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/bizhotel-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:Fortune_Center_,xi%27an,CHINA_-_panoramio.jpg" data-cap="고신구 포춘센터 — miumiu熊, CC BY-SA 3.0" aria-label="고신구 포춘센터 크게 보기">
+            <img src="img/bizhotel-3.jpg" alt="고신구 포춘센터" width="1100" height="844" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:CBD_of_Xi%27An_High-tech_zone_in_the_morning.jpg" target="_blank" rel="noopener" title="CBD of Xi&#x27;An High-tech zone in the morning.jpg">CBD of Xi&#x27;An High-tech zone in the mornin…</a> (Nishino Asuka, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:TangYan_Road,xi%27an,CHINA_-_panoramio.jpg" target="_blank" rel="noopener" title="TangYan Road,xi&#x27;an,CHINA - panoramio.jpg">TangYan Road,xi&#x27;an,CHINA - panoramio.jpg</a> (miumiu熊, CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:Fortune_Center_,xi%27an,CHINA_-_panoramio.jpg" target="_blank" rel="noopener" title="Fortune Center ,xi&#x27;an,CHINA - panoramio.jpg">Fortune Center ,xi&#x27;an,CHINA - panoramio.jpg</a> (miumiu熊, CC BY-SA 3.0)</figcaption>
+        </figure>
+
         <p><b>경개구(经开区)·시안북역</b>은 2·4·14호선이 만나고 ¥300~500대입니다. 다음 날 아침 고속열차나 공항으로 바로 갈 때 유리합니다. 14호선으로 공항 T5까지 30분 안팎입니다.</p>
         <p><b>곡강(曲江)</b>은 컨벤션과 호텔이 모인 신개발지입니다. 4·8호선, ¥500~900대, 대안탑까지 15분. 회의장이 곡강국제컨벤션센터라면 이쪽이 낫습니다.</p>
         <div class="rows">
@@ -1434,6 +1636,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>병마용 주변에서 가장 흔한 수법은 <b>‘박물관은 여기가 아니고 셔틀을 타야 한다’</b>며 다른 곳으로 데려가는 것입니다. 가짜 진시황릉지궁(秦陵地宫), 세계팔대기적관 같은 인공 관광지로 가서 돈을 받습니다. 진짜 무료 셔틀은 박물관과 리산원 사이를 다니는 것뿐이고, 유원지 밖에서 태우지 않습니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/scam-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:2023-10-08_Terracotta_Army_Museum_entrance_%E7%A7%A6%E5%A7%8B%E7%9A%87%E5%85%B5%E9%A6%AC%E4%BF%91%E5%8D%9A%E7%89%A9%E8%88%98%E5%85%A5%E5%8F%A3.jpg" data-cap="진시황병마용박물관 정문 — 源義信, CC BY-SA 4.0" aria-label="진시황병마용박물관 정문 크게 보기">
+            <img src="img/scam-1.jpg" alt="진시황병마용박물관 정문" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/scam-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:2023-10-08_Statue_of_Chin_Shih_Huang_(Terracotta_Army_Museum_entrance)_%E7%A7%A6%E5%A7%8B%E7%9A%87%E5%85%B5%E9%A6%AC%E4%BF%91%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%85%A5%E5%8F%A3%E8%99%95%E7%A7%A6%E5%A7%8B%E7%9A%87%E9%9B%95%E5%83%8F_03.jpg" data-cap="박물관 입구 진시황 동상과 매표소 — 源義信, CC BY-SA 4.0" aria-label="박물관 입구 진시황 동상과 매표소 크게 보기">
+            <img src="img/scam-2.jpg" alt="박물관 입구 진시황 동상과 매표소" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/scam-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:2016_Qin_Shihuang_Statue_at_Lintong.jpg" data-cap="임동 진시황 동상 — Gary Todd, CC0" aria-label="임동 진시황 동상 크게 보기">
+            <img src="img/scam-3.jpg" alt="임동 진시황 동상" width="733" height="1100" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:2023-10-08_Terracotta_Army_Museum_entrance_%E7%A7%A6%E5%A7%8B%E7%9A%87%E5%85%B5%E9%A6%AC%E4%BF%91%E5%8D%9A%E7%89%A9%E8%88%98%E5%85%A5%E5%8F%A3.jpg" target="_blank" rel="noopener" title="2023-10-08 Terracotta Army Museum entrance 秦始皇兵馬俑博物舘入口.jpg">2023-10-08 Terracotta Army Museum entranc…</a> (源義信, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:2023-10-08_Statue_of_Chin_Shih_Huang_(Terracotta_Army_Museum_entrance)_%E7%A7%A6%E5%A7%8B%E7%9A%87%E5%85%B5%E9%A6%AC%E4%BF%91%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%85%A5%E5%8F%A3%E8%99%95%E7%A7%A6%E5%A7%8B%E7%9A%87%E9%9B%95%E5%83%8F_03.jpg" target="_blank" rel="noopener" title="2023-10-08 Statue of Chin Shih Huang (Terracotta Army Museum entrance) 秦始皇兵馬俑博物館入口處秦始皇雕像 03.jpg">2023-10-08 Statue of Chin Shih Huang (Ter…</a> (源義信, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:2016_Qin_Shihuang_Statue_at_Lintong.jpg" target="_blank" rel="noopener" title="2016 Qin Shihuang Statue at Lintong.jpg">2016 Qin Shihuang Statue at Lintong.jpg</a> (Gary Todd, CC0)</figcaption>
+        </figure>
+
         <p>시안역 동광장의 ‘유5(游5)’도 사칭이 많습니다. 진짜는 흰색 시내버스, 정해진 승차장에서 줄을 서고 요금은 ¥7입니다. 검은 차가 ‘¥150에 병마용’이라며 태우고 중간에 다른 곳에 내리는 사례가 있습니다.</p>
         <p>관광지 입구에서 ‘공식 가이드’를 자처하는 사람, ‘무료 기념품’을 주고 상점으로 끌고 가는 사람, 병마용 의상을 입고 사진을 찍은 뒤 요금을 받는 사람을 조심하세요. 해설은 <b>1호갱 왼쪽의 공식 안내데스크</b>나 공식 오디오가이드(약 ¥40)를 이용합니다.</p>
         <p>표는 공식 위챗 ‘秦始皇帝陵博物院’에서만 삽니다. ‘팀 표·내부 표’는 없습니다. 입장은 여권 실명이고, 겨울 마지막 입장은 16:30입니다.</p>
@@ -1452,6 +1667,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>12월 낮 최고 6도·밤 -4도, 1월 5도·-5도가 평년값입니다. 습도가 35~50%로 건조하고 눈은 적습니다. 바람이 불면 체감이 5도 이상 떨어집니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/winter-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:%E5%9F%8E%E5%A2%99%E9%9B%AA_Ancient_city_wall_in_heavy_snow_-_panoramio.jpg" data-cap="눈 내린 시안 성벽과 해자 — monicker, CC BY-SA 3.0" aria-label="눈 내린 시안 성벽과 해자 크게 보기">
+            <img src="img/winter-1.jpg" alt="눈 내린 시안 성벽과 해자" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/winter-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E9%A3%9E%E9%9B%AA_City_wall_and_snow_in_earyly_Feb_2008_-_panoramio.jpg" data-cap="눈 쌓인 성벽 — monicker, CC BY-SA 3.0" aria-label="눈 쌓인 성벽 크게 보기">
+            <img src="img/winter-2.jpg" alt="눈 쌓인 성벽" width="1000" height="750" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/winter-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:Snow_in_Xi%27an_(20250125).jpg" data-cap="눈 내린 시안 거리 — Fumikas Sagisavas, CC0" aria-label="눈 내린 시안 거리 크게 보기">
+            <img src="img/winter-3.jpg" alt="눈 내린 시안 거리" width="750" height="1000" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:%E5%9F%8E%E5%A2%99%E9%9B%AA_Ancient_city_wall_in_heavy_snow_-_panoramio.jpg" target="_blank" rel="noopener" title="城墙雪 Ancient city wall in heavy snow - panoramio.jpg">城墙雪 Ancient city wall in heavy snow - pan…</a> (monicker, CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E9%A3%9E%E9%9B%AA_City_wall_and_snow_in_earyly_Feb_2008_-_panoramio.jpg" target="_blank" rel="noopener" title="马面飞雪 City wall and snow in earyly Feb 2008 - panoramio.jpg">马面飞雪 City wall and snow in earyly Feb 200…</a> (monicker, CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:Snow_in_Xi%27an_(20250125).jpg" target="_blank" rel="noopener" title="Snow in Xi&#x27;an (20250125).jpg">Snow in Xi&#x27;an (20250125).jpg</a> (Fumikas Sagisavas, CC0)</figcaption>
+        </figure>
+
         <div class="rows">
           <div class="row"><span class="k">12월</span><span class="v">6°C / -4°C · 강수 적음</span></div>
           <div class="row"><span class="k">1월</span><span class="v">5°C / -5°C · 가장 추움</span></div>
@@ -1476,6 +1704,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>2025년 6월 28일부터 중국 <b>국내선</b>은 3C 표시가 없거나 흐린 보조배터리, 리콜 모델을 기내에 반입할 수 없습니다. 한국행 직항은 국제선이라 이 3C 규정의 적용 대상이 아니고, 기존 기준(정격 에너지 100Wh 이하)을 적용받습니다. 다만 중국 국내선으로 갈아타는 일정이면 국내 구간에서 3C를 확인합니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/exit-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:Xi%27an_airport_MU_check-in_counters,_07-2014.JPG" data-cap="시안공항 체크인 카운터 — Sunnya343, CC BY-SA 4.0" aria-label="시안공항 체크인 카운터 크게 보기">
+            <img src="img/exit-1.jpg" alt="시안공항 체크인 카운터" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/exit-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:Xi%27an_Xianyang_International_Airport_T3_Departure_hall_20140502.jpg" data-cap="T3 터미널 출발층 — 颐园新居, CC BY-SA 3.0" aria-label="T3 터미널 출발층 크게 보기">
+            <img src="img/exit-2.jpg" alt="T3 터미널 출발층" width="1100" height="688" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/exit-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AE%89%E5%92%B8%E9%98%B3%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BAT3%E8%88%AA%E7%AB%99%E6%A5%BC%E4%B8%9C%E8%88%AA%E6%9F%9C%E5%8F%B0.jpg" data-cap="T3 터미널 체크인 구역 — Liuxingy, CC BY-SA 4.0" aria-label="T3 터미널 체크인 구역 크게 보기">
+            <img src="img/exit-3.jpg" alt="T3 터미널 체크인 구역" width="1000" height="750" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Xi%27an_airport_MU_check-in_counters,_07-2014.JPG" target="_blank" rel="noopener" title="Xi&#x27;an airport MU check-in counters, 07-2014.JPG">Xi&#x27;an airport MU check-in counters, 07-20…</a> (Sunnya343, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Xi%27an_Xianyang_International_Airport_T3_Departure_hall_20140502.jpg" target="_blank" rel="noopener" title="Xi&#x27;an Xianyang International Airport T3 Departure hall 20140502.jpg">Xi&#x27;an Xianyang International Airport T3 D…</a> (颐园新居, CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AE%89%E5%92%B8%E9%98%B3%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BAT3%E8%88%AA%E7%AB%99%E6%A5%BC%E4%B8%9C%E8%88%AA%E6%9F%9C%E5%8F%B0.jpg" target="_blank" rel="noopener" title="西安咸阳国际机场T3航站楼东航柜台.jpg">西安咸阳国际机场T3航站楼东航柜台.jpg</a> (Liuxingy, CC BY-SA 4.0)</figcaption>
+        </figure>
+
         <p>보조배터리는 위탁 수하물로 부칠 수 없고 기내에만 듭니다. 100Wh 이하(20,000mAh급은 대개 74Wh)는 항공사 승인 없이 2개까지, 100~160Wh는 승인 후 2개까지, 160Wh 초과는 안 됩니다. 정격 에너지 표시가 선명해야 합니다.</p>
         <div class="rows">
           <div class="row"><span class="k">보조배터리</span><span class="v">기내만 · ≤100Wh 2개</span></div>
@@ -1501,6 +1742,19 @@ body.ads-on .partners{display:block}
       </summary>
       <div class="guide-body">
         <p>시안북역에서 뤄양(洛阳)까지는 <b>380km, 고속열차로 1시간 15분~1시간 47분</b>입니다. 하루 100편이 넘어 표만 있으면 아침에 가서 밤에 돌아오는 당일치기가 됩니다. 첫차는 06:13이고, 가장 빠른 <b>G652(07:07→08:22)</b>를 타면 용문석굴 개장(08:00)에 맞춰 도착합니다.</p>
+        <figure class="g-gallery">
+          <button type="button" class="g-shot" data-full="img/luoyang-1.jpg" data-src="https://commons.wikimedia.org/wiki/File:27381-Luoyang,_Longmen_Grottoes.jpg" data-cap="룽먼석굴 — xiquinhosilva, CC BY 2.0" aria-label="룽먼석굴 크게 보기">
+            <img src="img/luoyang-1.jpg" alt="룽먼석굴" width="1000" height="666" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/luoyang-2.jpg" data-src="https://commons.wikimedia.org/wiki/File:White_Horse_Temple,_Luoyang,_Henan,_China_-_panoramio.jpg" data-cap="백마사 산문 — Randy Rambo, CC BY 3.0" aria-label="백마사 산문 크게 보기">
+            <img src="img/luoyang-2.jpg" alt="백마사 산문" width="1100" height="825" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="g-shot" data-full="img/luoyang-3.jpg" data-src="https://commons.wikimedia.org/wiki/File:27495-Luoyang,_White_Horse_Temple.jpg" data-cap="백마사 대전 — xiquinhosilva, CC BY 2.0" aria-label="백마사 대전 크게 보기">
+            <img src="img/luoyang-3.jpg" alt="백마사 대전" width="1100" height="787" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="g-credit">사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:27381-Luoyang,_Longmen_Grottoes.jpg" target="_blank" rel="noopener" title="27381-Luoyang, Longmen Grottoes.jpg">27381-Luoyang, Longmen Grottoes.jpg</a> (xiquinhosilva, CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:White_Horse_Temple,_Luoyang,_Henan,_China_-_panoramio.jpg" target="_blank" rel="noopener" title="White Horse Temple, Luoyang, Henan, China - panoramio.jpg">White Horse Temple, Luoyang, Henan, China…</a> (Randy Rambo, CC BY 3.0) · <a href="https://commons.wikimedia.org/wiki/File:27495-Luoyang,_White_Horse_Temple.jpg" target="_blank" rel="noopener" title="27495-Luoyang, White Horse Temple.jpg">27495-Luoyang, White Horse Temple.jpg</a> (xiquinhosilva, CC BY 2.0)</figcaption>
+        </figure>
+
         <div class="rows">
           <div class="row"><span class="k">G652 (최단)</span><span class="v">07:07 → 08:22 · 1시간 15분</span></div>
           <div class="row"><span class="k">2등석</span><span class="v">정가 ¥174.5~178 · 변동 ¥157~209</span></div>
@@ -2235,6 +2489,52 @@ function refreshAll(){
 }
 refreshAll();
 updateCheck();
+})();
+</script>
+
+<div class="g-lb" id="gLightbox" role="dialog" aria-modal="true" aria-label="사진 확대" hidden>
+  <button class="g-lb-close" type="button" aria-label="닫기">&times;</button>
+  <figure>
+    <img id="gLbImg" alt="">
+    <figcaption><span id="gLbCap"></span> <a id="gLbSrc" href="#" target="_blank" rel="noopener">원본 페이지</a></figcaption>
+  </figure>
+</div>
+<script>
+/* ---------- guide photo lightbox ---------- */
+(function(){
+  var lb = document.getElementById("gLightbox");
+  if(!lb) return;
+  var img = document.getElementById("gLbImg");
+  var cap = document.getElementById("gLbCap");
+  var src = document.getElementById("gLbSrc");
+  var btn = lb.querySelector(".g-lb-close");
+  var last = null;
+  function open(a){
+    var t = a.querySelector("img");
+    img.src = a.getAttribute("data-full") || (t ? t.src : "");
+    img.alt = (t && t.alt) || "";
+    cap.textContent = a.getAttribute("data-cap") || "";
+    src.href = a.getAttribute("data-src") || "#";
+    lb.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    last = a;
+    try { btn.focus(); } catch(e) {}
+  }
+  function close(){
+    lb.hidden = true;
+    img.removeAttribute("src");
+    document.documentElement.style.overflow = "";
+    if(last && last.focus) last.focus();
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest(".g-gallery .g-shot") : null;
+    if(a){ e.preventDefault(); open(a); return; }
+    if(e.target === lb) close();
+  });
+  btn.addEventListener("click", close);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !lb.hidden) close();
+  });
 })();
 </script>
 </body>
