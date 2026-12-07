@@ -968,7 +968,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
   <section class="card rt-card" id="rateTrend" aria-labelledby="rt-h">
     <div class="rt-head">
       <div class="rt-sum">
-        <p class="rt-eyebrow">RATE TREND · 최근 10영업일</p>
+        <p class="rt-eyebrow" id="rtEyebrow">RATE TREND · 최근 10영업일</p>
         <h3 class="rt-title" id="rt-h">최근 위안화 환율 추이 <span>CNY→KRW</span></h3>
         <p class="rt-now"><b id="rtNow">197.55<em>원</em></b><span class="rt-delta dn" id="rtDelta">▼ 0.78원</span></p>
         <dl class="rt-stats">
@@ -3121,6 +3121,8 @@ var RATE_HISTORY = [
   if(nowEl) nowEl.innerHTML = num(last.r) + "<em>원</em>";
   var asOf = document.getElementById("rtAsOf");
   if(asOf) asOf.textContent = last.d;
+  var eyebrow = document.getElementById("rtEyebrow");
+  if(eyebrow) eyebrow.textContent = "RATE TREND \u00B7 최근 " + n + "영업일";
 
   function setDelta(el, diff, pct){
     if(!el) return;
