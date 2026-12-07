@@ -530,6 +530,43 @@ input::placeholder{color:var(--muted); opacity:.75}
 .tl-tip{margin-top:6px; font-size:11.8px; color:var(--ink-soft); line-height:1.5; padding-left:2px}
 .tl-tip span{font-family:var(--mono); font-size:9px; letter-spacing:.1em; color:var(--gold); font-weight:700; margin-right:5px; border:1px solid rgba(163,120,31,.4); padding:1px 4px; border-radius:3px}
 
+/* ---------- 내 선택 맞춤 플래너 ---------- */
+.mode-switch{display:grid; grid-template-columns:1fr 1fr; gap:5px; margin:2px 0 14px; padding:5px; border:1px solid var(--line); border-radius:14px; background:var(--paper-2)}
+.mode-switch button{display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; border:1px solid transparent; background:transparent; border-radius:10px; padding:9px 8px; font-size:13px; font-weight:700; color:var(--muted); cursor:pointer; transition:background .15s,color .15s,border-color .15s}
+.mode-switch button:hover{color:var(--ink-soft)}
+.mode-switch button[aria-pressed="true"]{background:var(--card); border-color:var(--line); color:var(--ink); box-shadow:var(--shadow)}
+.mode-switch .mc{font-family:var(--mono); font-size:10.5px; font-weight:700; color:var(--red); background:var(--red-soft); border-radius:999px; padding:1px 6px; white-space:nowrap}
+.cp{margin:0 0 14px; padding:12px 13px; border:1px solid var(--line); border-radius:12px; background:var(--card-2)}
+.cp[hidden]{display:none}
+.cp-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.cp-title{margin:0; font-size:12.5px; font-weight:700; color:var(--ink)}
+.cp-head .btn{padding:5px 10px; font-size:11.5px}
+.cp-chips{display:grid; grid-template-columns:repeat(auto-fill,minmax(138px,1fr)); gap:6px; margin-top:9px; min-width:0}
+.cp-chip{display:flex; align-items:center; gap:6px; min-width:0; border:1px solid var(--line); background:var(--card); border-radius:10px; padding:7px 8px; font-size:12px; color:var(--ink-soft); cursor:pointer; text-align:left; transition:border-color .15s,background .15s}
+.cp-chip:hover{border-color:var(--muted)}
+.cp-chip .cp-tick{flex:none; width:15px; height:15px; border-radius:4px; border:1.5px solid var(--line); background:var(--card-2); display:grid; place-items:center; font-family:var(--mono); font-size:9px; line-height:1; color:transparent}
+.cp-chip .cp-name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700}
+.cp-chip .cp-fee{flex:none; font-family:var(--mono); font-size:10px; color:var(--muted); white-space:nowrap}
+.cp-chip[aria-pressed="true"]{border-color:var(--red); background:var(--red-soft); color:var(--ink)}
+.cp-chip[aria-pressed="true"] .cp-tick{background:var(--red); border-color:var(--red); color:#fff6ea}
+.cp-chip[aria-pressed="true"] .cp-fee{color:var(--red); font-weight:700}
+.cp-help{margin:9px 0 0; font-size:11px; line-height:1.55; color:var(--muted)}
+.cp-help b{color:var(--ink-soft)}
+.cp-empty{margin:0 0 16px; padding:12px 13px; border:1px dashed var(--red); border-radius:12px; background:var(--red-soft)}
+.cp-empty b{display:block; font-size:13.5px; color:var(--ink)}
+.cp-empty p{margin:4px 0 10px; font-size:12px; line-height:1.55; color:var(--ink-soft)}
+.cp-drop{margin:0 0 18px; padding:11px 13px; border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:0 12px 12px 0; background:var(--gold-soft)}
+.cp-drop-h{margin:0; font-size:12.5px; font-weight:700; color:var(--ink)}
+.cp-drop-h b{color:var(--gold)}
+.cp-drop ul{list-style:none; margin:6px 0 0; padding:0}
+.cp-drop li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1px 8px; align-items:baseline; padding:6px 0; font-size:11.5px; line-height:1.45; color:var(--ink-soft); border-bottom:1px dashed rgba(163,120,31,.3)}
+.cp-drop li:last-child{border-bottom:0}
+.cp-drop li b{font-weight:700; color:var(--ink)}
+.cp-drop li span{grid-column:1/-1; font-size:11px; line-height:1.5; color:var(--muted)}
+.cp-drop li em{grid-row:1; grid-column:2; font-style:normal; font-family:var(--mono); font-size:10.5px; color:var(--muted); white-space:nowrap}
+.cp-drop-note{margin:7px 0 0; font-size:10.8px; line-height:1.5; color:var(--muted)}
+@media (max-width:520px){ .mode-switch button{font-size:12px} }
+
 /* ============ 10. guides & faq ============ */
 .guide-list{display:grid; gap:14px; margin-top:4px}
 @media (min-width:920px){ .guide-list{grid-template-columns:1fr 1fr; align-items:start} }
@@ -1407,6 +1444,18 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
 
   <section class="card" aria-labelledby="pl-h">
     <h3 id="pl-h" class="sr-only">코스 조건</h3>
+    <div class="mode-switch" role="group" aria-label="코스 구성 방식">
+      <button type="button" data-mode="preset" aria-pressed="true" id="modePreset">추천 코스</button>
+      <button type="button" data-mode="custom" aria-pressed="false" id="modeCustom">내 선택 맞춤 <span class="mc" id="modeCount">0곳</span></button>
+    </div>
+    <div class="cp" id="customPanel" hidden>
+      <div class="cp-head">
+        <p class="cp-title">탭 01에서 고른 장소·옵션으로 자동 편성</p>
+        <button type="button" class="btn" data-cp-go="1">경비 탭 옵션 바꾸기</button>
+      </div>
+      <div class="cp-chips" id="cpChips" role="group" aria-label="장소 켜고 끄기"></div>
+      <p class="cp-help">칩을 켜면 <b>탭 01의 티켓 체크와 예산 합계</b>도 함께 바뀝니다. 반대로 탭 01에서 성벽 자전거·장한가 회차·박물관 벽화관·화산 케이블카 같은 옵션을 바꾸면 이 일정과 입장료가 바로 다시 계산됩니다.</p>
+    </div>
     <div class="planner-controls">
       <div class="control-block">
         <span class="control-label" id="durLabel">기간</span>
@@ -2613,6 +2662,7 @@ function renderBudget(){
   rows += '<div class="ledger-row sub"><span>1일 평균</span><b>¥'+cny(Math.round(total/days))+' · '+won(total*rate/days)+'원</b></div>';
   budgetOut.innerHTML = '<div class="ledger">'+rows+'</div>';
   renderTk();
+  if(courseReady) renderCourse();
 }
 function setNights(n){
   nights = Math.max(0, Math.min(14, n));
@@ -2890,10 +2940,12 @@ var DUR_SUB = {
 
 var cstate = {
   dur: LS.get("xh.dur","d3"),
-  style: LS.get("xh.style","heritage")
+  style: LS.get("xh.style","heritage"),
+  mode: LS.get("xh.mode","preset")
 };
 if(!PLANS[cstate.dur]) cstate.dur = "d3";
 if(!STYLE_LABEL[cstate.style]) cstate.style = "heritage";
+if(cstate.mode !== "custom") cstate.mode = "preset";
 
 function seasonText(){
   var m = new Date().getMonth()+1;
@@ -2909,7 +2961,45 @@ function seasonText(){
   return "<b>가을(9~11월)</b> 걷기 가장 좋은 계절입니다. 국경절 연휴(10/1~7)에는 병마용·성벽이 크게 붐빕니다.";
 }
 
+function courseItemsHtml(items){
+  return items.map(function(x){
+    return '<li>'+
+      '<span class="tnum">'+(x.t||"")+'</span>'+
+      '<span class="dot" aria-hidden="true"></span>'+
+      '<div class="tl-body">'+
+        '<p class="tl-title">'+x.title+'</p>'+
+        (x.sub?'<p class="tl-sub">'+x.sub+'</p>':'')+
+        ((x.move||x.fee||x.free)?'<div class="tl-tags">'+
+          (x.move?'<span class="tag">'+x.move+'</span>':'')+
+          (x.fee?'<span class="tag fee">입장 ¥'+x.fee+'</span>':'')+
+          (x.free?'<span class="tag">무료</span>':'')+
+        '</div>':'')+
+        (x.tip?'<p class="tl-tip"><span>TIP</span> '+x.tip+'</p>':'')+
+      '</div>'+
+    '</li>';
+  }).join("");
+}
+function courseDayHtml(d, di){
+  return '<section class="day">'+
+    '<div class="day-head"><span class="day-no">D'+(di+1)+'</span><h4>'+d.title+'</h4><span class="day-meta">'+d.meta+'</span></div>'+
+    '<ol class="tl">'+courseItemsHtml(d.items)+'</ol>'+
+  '</section>';
+}
+function paintCourseSegs(){
+  $$("#durSeg button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-dur")===cstate.dur?"true":"false");
+  });
+  $$("#styleSeg button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-style")===cstate.style?"true":"false");
+  });
+  var mc = $("#modeCount");
+  if(mc && typeof CP !== "undefined" && CP){
+    mc.textContent = CP.filter(function(p){ return cpPicked(p.id); }).length+"곳";
+  }
+}
 function renderCourse(){
+  paintCourseSegs();
+  if(cstate.mode === "custom"){ renderCustom(); return; }
   var days = PLANS[cstate.dur][cstate.style];
   var feeSum = 0;
   days.forEach(function(d){ d.items.forEach(function(i){ feeSum += (i.fee||0); }); });
@@ -2920,34 +3010,7 @@ function renderCourse(){
     '</div>'+
     '<div class="cs-right"><span class="lbl">이 코스 입장료 약</span><b>¥'+cny(feeSum)+'</b><small>'+won(feeSum*rate)+'원</small></div>';
   $("#seasonNote").innerHTML = seasonText();
-  var html = days.map(function(d,di){
-    var items = d.items.map(function(x){
-      return '<li>'+
-        '<span class="tnum">'+x.t+'</span>'+
-        '<span class="dot" aria-hidden="true"></span>'+
-        '<div class="tl-body">'+
-          '<p class="tl-title">'+x.title+'</p>'+
-          (x.sub?'<p class="tl-sub">'+x.sub+'</p>':'')+
-          ((x.move||x.fee)?'<div class="tl-tags">'+
-            (x.move?'<span class="tag">'+x.move+'</span>':'')+
-            (x.fee?'<span class="tag fee">입장 ¥'+x.fee+'</span>':'')+
-          '</div>':'')+
-          (x.tip?'<p class="tl-tip"><span>TIP</span> '+x.tip+'</p>':'')+
-        '</div>'+
-      '</li>';
-    }).join("");
-    return '<section class="day">'+
-      '<div class="day-head"><span class="day-no">D'+(di+1)+'</span><h4>'+d.title+'</h4><span class="day-meta">'+d.meta+'</span></div>'+
-      '<ol class="tl">'+items+'</ol>'+
-    '</section>';
-  }).join("");
-  $("#coursePlan").innerHTML = html;
-  $$("#durSeg button").forEach(function(b){
-    b.setAttribute("aria-pressed", b.getAttribute("data-dur")===cstate.dur?"true":"false");
-  });
-  $$("#styleSeg button").forEach(function(b){
-    b.setAttribute("aria-pressed", b.getAttribute("data-style")===cstate.style?"true":"false");
-  });
+  $("#coursePlan").innerHTML = days.map(courseDayHtml).join("");
 }
 $$("#durSeg button").forEach(function(b){
   b.addEventListener("click", function(){
@@ -2963,6 +3026,481 @@ $$("#styleSeg button").forEach(function(b){
     renderCourse();
   });
 });
+
+/* ---------- 내 선택 맞춤 플래너 (탭 01 ↔ 탭 03 양방향 연동) ---------- */
+var courseReady = false;
+var CPAREA = {east:"동부 임동", qujiang:"곡강", city:"성안", far:"화산"};
+var CP = [
+  {id:"bmy",     name:"병마용·리산원",     area:"east",    slots:["m"],     hint:"¥120~"},
+  {id:"hq",      name:"화청궁·장한가",     area:"east",    slots:["a"],     hint:"¥120~"},
+  {id:"wall",    name:"시안 성벽",         area:"city",    slots:["e"],     hint:"¥54~"},
+  {id:"tower",   name:"종루·고루",         area:"city",    slots:["m","e"], hint:"¥50"},
+  {id:"pagoda",  name:"대안탑",            area:"qujiang", slots:["a"],     hint:"¥50~"},
+  {id:"museum",  name:"섬서역사박물관",    area:"qujiang", slots:["a","m"], hint:"¥270"},
+  {id:"huashan", name:"화산",              area:"far",     slots:["m"],     hint:"¥100~"},
+  {id:"furong",  name:"대당부용원",        area:"qujiang", slots:["e"],     hint:"¥120~"},
+  {id:"indoor",  name:"비림·장안십이시진", chip:"비림·십이시진", area:"city", slots:["a","e"], hint:"¥75~"}
+];
+var CPID = {}, CPNAME = {};
+CP.forEach(function(p){ CPID[p.id] = p; CPNAME[p.id] = p.name; });
+var CP_ON = {
+  bmy:["bmy-adm"], hq:["hq-adm"], wall:["wall-adm"], tower:null, pagoda:["pag-adm"],
+  museum:["mus-mural"], huashan:["hs-adm"], furong:["fr-adm"], indoor:["in-beilin"]
+};
+var CP_FILL = {
+  heritage:{
+    m:{title:"서원문 골목 산책", sub:"무료 · 서예·기념품 가게", move:"도보"},
+    a:{title:"회민거리 점심", sub:"량피 · 양러우파오모 1인 ¥25~40", move:"도보"},
+    e:{title:"종루 광장·성벽 아래 야경 산책", sub:"무료 · 조명 켜지는 시간", move:"도보"}
+  },
+  night:{
+    m:{title:"늦잠과 호텔 근처 브런치", sub:"무료 일정 · 몸을 먼저 회복", move:"도보"},
+    a:{title:"카페에서 쉬어가기", sub:"성안 골목 카페 · 1인 ¥30", move:"도보"},
+    e:{title:"대당불야성 2km 야경 거리", sub:"무료 보행 거리 · 점등 19:00", move:"3·4호선 대안탑역"}
+  },
+  slow:{
+    m:{title:"호텔 조식 · 종루 광장 산책", sub:"무료 · 서두르지 않는 아침", move:"도보"},
+    a:{title:"곡강지 호수 산책", sub:"무료 공원 · 30분 코스", move:"4호선 곡강지역"},
+    e:{title:"사금교 야경과 차 한 잔", sub:"무료 · 호수 위 다리", move:"도보"}
+  }
+};
+var CP_PRI = {
+  heritage:["museum","wall","tower","pagoda","indoor","furong"],
+  night:["furong","wall","tower","pagoda","indoor","museum"],
+  slow:["tower","museum","indoor","pagoda","wall","furong"]
+};
+
+function cpGroup(id){ return document.querySelector('.tkg[data-key="'+id+'"]'); }
+function cpSum(id){ var g = cpGroup(id); return g ? groupSum(g).sum : 0; }
+function cpPicked(id){ var g = cpGroup(id); return g ? groupSum(g).n > 0 : false; }
+function cpChecked(id, key){
+  var g = cpGroup(id); if(!g) return false;
+  var el = g.querySelector('input[data-tk="'+key+'"]');
+  return !!(el && el.checked);
+}
+function cpRadio(name){
+  var el = document.querySelector('input[name="'+name+'"]:checked');
+  return el ? el.value : "0";
+}
+function cpPersist(el){
+  if(el.type === "radio"){ if(el.checked) LS.set("xh.tk.r."+el.name, el.value); }
+  else LS.set("xh.tk."+el.getAttribute("data-tk"), el.checked?"1":"0");
+}
+function cpSet(id, on){
+  var g = cpGroup(id);
+  if(!g) return;
+  if(on){
+    var keep = CP_ON[id] || [];
+    $$('input[type="checkbox"][data-tk]', g).forEach(function(b){
+      b.checked = keep.indexOf(b.getAttribute("data-tk")) >= 0;
+    });
+    if(id === "tower"){
+      var r = $('input[name="tk-jz"][value="50"]', g);
+      if(r) r.checked = true;
+    }
+  } else {
+    $$('input[type="checkbox"][data-tk]', g).forEach(function(b){ b.checked = false; });
+    $$('input[type="radio"][data-tk]', g).forEach(function(r){ if(r.value === "0") r.checked = true; });
+  }
+  if(id === "hq" && chSeatEl && !on){ chSeatEl.value = ""; LS.set("xh.tk.chSeat",""); }
+  $$("input[data-tk]", g).forEach(cpPersist);
+  renderBudget();
+}
+
+function paintCp(){
+  var el = $("#cpChips");
+  if(!el) return;
+  var count = 0;
+  var html = CP.map(function(p){
+    var on = cpPicked(p.id);
+    var fee = on ? cpSum(p.id) : 0;
+    if(on) count++;
+    return '<button type="button" class="cp-chip" data-cp="'+p.id+'" aria-pressed="'+(on?"true":"false")+'">'+
+      '<span class="cp-tick" aria-hidden="true">✓</span>'+
+      '<span class="cp-name">'+(p.chip || p.name)+'</span>'+
+      '<span class="cp-fee">'+((on && fee) ? "¥"+cny(fee) : p.hint)+'</span>'+
+    '</button>';
+  }).join("");
+  el.innerHTML = html;
+  var mc = $("#modeCount");
+  if(mc) mc.textContent = count+"곳";
+}
+
+function cpItems(id, ctx){
+  ctx = ctx || {};
+  var fee = cpSum(id);
+  var slot = ctx.slot || "";
+  if(id === "bmy"){
+    var cart = cpChecked("bmy","bmy-cart"), audio = cpChecked("bmy","bmy-audio"), guide = cpChecked("bmy","bmy-guide");
+    return [
+      {t:"07:40", title:"호텔 출발 · 린퉁 방면", sub:"2→1→9호선 1시간 20분", move:"지하철", tip:"출근 시간대는 환승이 붐빕니다. 10분 여유를 두세요."},
+      {t:"09:00", title:"병마용 1·2·3호갱", sub:"예약 시간대 30분 전 도착 · 여권 원본", move:"9호선 화칭츠 + 버스", fee:fee,
+       tip:"1→3→2호갱 순이 동선이 짧습니다."+(audio?" 오디오가이드 포함.":"")+(guide?" 공식 해설은 1호갱 안내대에서 접수.":"")},
+      {t:"12:30", title:"점심 · 린퉁", sub:"관광지 식당가 1인 ¥30~50", move:"도보"},
+      {t:"14:00", title:"리산원(진시황릉)", sub: cart ? "무료 셔틀 5분 · 전동차 ¥15" : "무료 셔틀 5분 · 걸으면 6km", move:"무료 셔틀",
+       tip:"병마용 표 한 장에 포함. 동거마관이 핵심입니다."}
+    ];
+  }
+  if(id === "hq"){
+    var seat = chSeatEl ? chSeatEl.value : "";
+    var after = !!ctx.after;
+    var out = [
+      {t: after ? "16:00" : "13:20", title: after ? "병마용에서 화청궁으로" : "호텔 출발 · 린퉁 방면",
+       sub: after ? "차 15분 · 9호선 화칭츠" : "2→1→9호선 1시간 20분", move: after ? "차·디디" : "지하철"}
+    ];
+    out.push({t: after ? "16:10" : "14:30", title:"화청궁", sub:"여산 기슭 온천 궁궐 · 1시간 30분 · 17:00 입장 마감", move:"도보", fee:fee,
+      tip:"케이블카는 별도 요금입니다."});
+    if(seat){
+      var sh = chShow();
+      var tt = ["18:30","19:55","21:20","22:45"][sh-1] || "18:30";
+      out.push({t:tt, title:"장한가 · "+seat, sub: sh+"회차 "+tt+" · 65~70분", move:"주룽호 야외 무대 도보",
+        tip:"12월 1~23일은 휴연이고 24일 재개입니다. 휴연일에는 《규규대진》(화요일 휴연)으로 대체하세요."});
+    } else if(cpChecked("hq","hq-1212")){
+      out.push({t:"18:00", title:"《12·12》 실내 실경", sub:"瑶光阁 · 약 60분 · 12/20 재개", move:"도보"});
+    } else {
+      out.push({t:"18:30", title:"주룽호 야경 산책", sub:"공연 없이 호수 둘레 30분", move:"도보",
+        tip:"장한가를 넣으려면 탭 01에서 좌석 등급을 고르세요."});
+    }
+    out.push({t:"21:10", title:"시내 복귀", sub:"9호선 + 2호선 1시간", move:"지하철",
+      tip:"9호선 막차를 확인하세요. 3·4회차는 택시가 안전합니다."});
+    return out;
+  }
+  if(id === "wall"){
+    var bike = cpChecked("wall","wall-bike");
+    var cart = cpRadio("tk-wall-cart");
+    var sub = bike ? "영녕문 대여 → 서문 방향 자전거 1시간 · 일몰 17:40" : "남문 → 서문 구간 산책";
+    if(cart === "30") sub += " · 전동차 구간";
+    if(cart === "80") sub += " · 전동차 한 바퀴";
+    return [{t:"16:30", title: bike ? "성벽 일몰 자전거 1시간" : "성벽 위 노을 산책", sub:sub, move:"2호선 영녕문역", fee:fee,
+      tip:"겨울 20:00 폐장, 자전거는 20:00 전 반납. 비·눈이면 대여 중단."}];
+  }
+  if(id === "tower"){
+    var jz = cpRadio("tk-jz");
+    var nm = jz === "50" ? "종루·고루 연합권" : jz === "bell30" ? "종루" : jz === "drum30" ? "고루" : "종루·고루 광장";
+    var eve = slot === "e";
+    return [{t: eve ? "18:00" : "10:00", title:nm,
+      sub: eve ? "조명 켜진 광장 · 무료로 봐도 충분" : "동계 08:30~18:00 · 17:30 매표 마감",
+      move:"2호선 종루역", fee:fee, tip:"고루 문을 나서면 바로 회민거리입니다."}];
+  }
+  if(id === "pagoda"){
+    var top = cpChecked("pagoda","pag-top");
+    return [{t: ctx.arrival ? "15:00" : "13:30", title:"대자은사·대안탑", sub:"입장 ¥50"+(top ? " + 등탑 ¥30" : " (등탑 제외)")+" · 2~3시간",
+      move:"3·4호선 대안탑역", fee:fee,
+      tip: top ? "탑 계단이 좁습니다. 가벼운 신발." : "등탑권은 대자은사 입장권이 있어야 살 수 있습니다."}];
+  }
+  if(id === "museum"){
+    var morning = slot !== "a";
+    return [
+      {t: morning ? "09:00" : (ctx.arrival ? "15:00" : "14:00"), title:"섬서역사박물관 상설관", sub:"무료 · 실명 예약 필수 · 월요일 휴관", move:"2호선 소자이역",
+       tip:"예약은 5일 전 17:00에 풀립니다. 겨울 09:00~17:30(16:30 마감)."},
+      {t: morning ? "10:40" : (ctx.arrival ? "16:00" : "15:30"), title:"당대벽화진품관", sub:"특별전 · 이 표로 기본관 예약 없이 입장", move:"별관 2층", fee:fee}
+    ];
+  }
+  if(id === "furong"){
+    var show = cpRadio("tk-fr-show");
+    return [{t:"18:30", title:"대당부용원", sub:"입장 ¥120 · 21:00 입장 마감 · 야간 조명", move:"4호선 대당부용원역", fee:fee,
+      tip: show !== "0" ? "《몽회대당》 실내 공연 포함 · 17:00·19:00 회차." : "수상 실경 《대당추몽》은 4~10월 시즌이라 이맘때 없습니다. 실내 《몽회대당》은 탭 01에서 고를 수 있습니다."}];
+  }
+  if(id === "indoor"){
+    var beilin = cpChecked("indoor","in-beilin"), twelve = cpChecked("indoor","in-1212");
+    var t = slot === "m" ? "09:30" : (twelve && !beilin ? "19:00" : (slot === "e" ? "17:30" : "14:00"));
+    var nm = [beilin ? "비림박물관" : null, twelve ? "장안십이시진" : null].filter(Boolean).join(" · ") || "비림·장안십이시진";
+    var sub = [beilin ? "서예 석비 2시간" : null, twelve ? "당풍 실내 거리 10:00~22:00" : null].filter(Boolean).join(" · ");
+    return [{t:t, title:nm, sub:sub, move:"2호선 영녕문역", fee:fee,
+      tip:"겨울 오후 바깥 일정이 막힐 때 성안에서 바로 움직일 수 있습니다."}];
+  }
+  if(id === "huashan"){
+    var n = cpRadio("tk-hs-n"), w = cpRadio("tk-hs-w"), sh = cpRadio("tk-hs-sh");
+    var cab = [];
+    if(w !== "0") cab.push("서봉 케이블카 "+(w === "120" ? "편도" : "왕복"));
+    if(n !== "0") cab.push("북봉 케이블카 "+(n === "45" ? "편도" : "왕복"));
+    if(sh !== "0") cab.push("진산 셔틀 "+(sh === "40" ? "북봉선" : "서봉선"));
+    var up = w !== "0" ? "서봉 올라 북봉으로" : (n !== "0" ? "북봉 케이블카 왕복" : "케이블카 없이 등산");
+    return [
+      {t:"06:40", title:"호텔 출발 · 시안북역", sub:"2호선 25분 · 발권 여유 20분", move:"지하철"},
+      {t:"07:10", title:"고속열차 시안북 → 화산북", sub:"28~40분 · 2등석 ¥54.5(별도)", move:"고속열차",
+       tip:"첫차 06:26. 07시 전후 열차를 타면 08:30 개장에 맞습니다."},
+      {t:"08:30", title:"화산 입장 · 케이블카", sub:"동계 입장 ¥100"+(cab.length ? " · "+cab.join(" · ") : "")+" · 표는 48시간 유효",
+       move:"무료 버스 1·2호선 10~15분", fee:fee,
+       tip:"서봉(태화) 삭도는 11/23~12/20 점검 휴지 — 이 기간엔 북봉 케이블카로 오르내리는 '북상북하'만 됩니다."},
+      {t:"09:20", title:up, sub:"서상북하 5~6시간 · 북상북하 4시간 안팎", move:"케이블카 8~20분"},
+      {t:"15:30", title:"하산 · 화산북역", sub:"무료 버스 10~15분", move:"버스"},
+      {t:"16:30", title:"고속열차 화산북 → 시안북", sub:"28~40분 · 18:00 전후 시내 도착", move:"고속열차"}
+    ];
+  }
+  return [];
+}
+
+function cpSpan(id, slot, ctx){
+  ctx = ctx || {};
+  var a = !!ctx.arrival, af = !!ctx.after;
+  if(id === "bmy") return [460, 930];
+  if(id === "hq") return af ? [960, 1270] : [800, 1270];
+  if(id === "wall") return [990, 1110];
+  if(id === "tower") return slot === "e" ? [1080, 1170] : [600, 690];
+  if(id === "pagoda") return a ? [900, 1050] : [810, 960];
+  if(id === "museum") return slot === "m" ? [540, 750] : [(a ? 900 : 840), (a ? 900 : 840) + 180];
+  if(id === "furong") return [1110, 1260];
+  if(id === "indoor") return slot === "m" ? [570, 690] : (slot === "e" ? [1050, 1260] : [840, 960]);
+  if(id === "huashan") return [400, 1080];
+  return [600, 720];
+}
+
+function cpBuild(){
+  var picked = {};
+  CP.forEach(function(p){ picked[p.id] = cpPicked(p.id); });
+  var N = cstate.dur === "half" ? 1 : ({d2:2, d3:3, d4:4}[cstate.dur] || 3);
+  var days = [];
+  for(var i=0;i<N;i++){
+    var d = {
+      no:i+1, slots:{m:[], a:[], e:[]}, open:{m:false, a:true, e:true},
+      places:[], spans:[], full:null, departure:false, arrival:false
+    };
+    if(cstate.dur !== "half"){
+      if(i === 0){ d.arrival = true; }
+      else if(cstate.dur === "d4" && i === N-1){ d.open = {m:true, a:false, e:false}; d.departure = true; }
+      else { d.open = {m:true, a:true, e:true}; }
+    }
+    days.push(d);
+  }
+  var overflow = [];
+  function pushOver(id, reason){ overflow.push({id:id, reason:reason, fee:cpSum(id)}); }
+
+  var eastIds = ["bmy","hq"].filter(function(id){ return picked[id]; });
+  var eastReason = cstate.dur === "half"
+    ? "동부 임동은 왕복 2시간 + 관람 4시간이라 반나절엔 무리입니다"
+    : "동부 임동은 하루가 필요합니다";
+  var pool = days.filter(function(d){ return d.open.m && d.open.a; });
+
+  if(cstate.dur === "half"){
+    eastIds.forEach(function(id){ pushOver(id, eastReason); });
+    if(picked.huashan) pushOver("huashan", "화산은 종일 일정이라 반나절엔 무리입니다");
+  } else {
+    if(eastIds.length){
+      var ed = pool.shift();
+      if(ed){
+        ed.full = "east";
+        eastIds.forEach(function(id, k){
+          var s = k ? "a" : "m";
+          ed.slots[s].push(id); ed.places.push(id);
+          ed.spans.push(cpSpan(id, s, {after:(id === "hq" && ed.slots.m.indexOf("bmy") >= 0)}));
+        });
+      } else {
+        eastIds.forEach(function(id){ pushOver(id, eastReason); });
+      }
+    }
+    if(picked.huashan){
+      var hd = pool.shift();
+      if(hd){ hd.full = "huashan"; hd.slots.m.push("huashan"); hd.places.push("huashan"); hd.spans.push(cpSpan("huashan","m",{})); }
+      else pushOver("huashan", "종일 일정이라 따로 하루가 필요합니다");
+    }
+  }
+
+  var order = CP_PRI[cstate.style] || CP_PRI.heritage;
+  var shorts = CP.filter(function(p){ return picked[p.id] && p.area !== "east" && p.area !== "far"; })
+                 .sort(function(a,b){ return order.indexOf(a.id) - order.indexOf(b.id); });
+  function capFor(d, s){
+    if(!d.open[s]) return 0;
+    if(cstate.dur === "half"){
+      if(s === "a") return cstate.style === "night" ? 0 : 1;
+      return 2;
+    }
+    if(s === "e") return 2;
+    return 1;
+  }
+  function overlaps(d, span){
+    return d.spans.some(function(sp){ return !(span[1] <= sp[0] || span[0] >= sp[1]); });
+  }
+  function freeSlot(d, p){
+    for(var k=0;k<p.slots.length;k++){
+      var s = p.slots[k];
+      if(d.slots[s].length >= capFor(d, s)) continue;
+      if(overlaps(d, cpSpan(p.id, s, {arrival:d.arrival, after:(p.id === "hq" && d.slots.m.indexOf("bmy") >= 0)}))) continue;
+      return s;
+    }
+    return null;
+  }
+  function scoreSlot(d, p, s){
+    if(d.full) return -1;
+    if(d.departure) return (p.id === "indoor" && s === "m") ? 3 : -1;
+    var areas = d.places.map(function(id){ return CPID[id].area; });
+    var own = p.area;
+    var sc = 1;
+    if(!areas.length) sc += d.arrival ? (s === "e" ? 4 : 2) : 3;
+    else if(areas.indexOf(own) >= 0) sc += 5;
+    return sc;
+  }
+  var capHalf = cstate.dur === "half" ? (cstate.style === "slow" ? 2 : 3) : 99;
+  var shortCount = 0;
+  shorts.forEach(function(p){
+    if(shortCount >= capHalf){ pushOver(p.id, "반나절 4~5시간에는 이만큼 담기 어렵습니다"); return; }
+    var best = null, bs = -2, bslot = null;
+    days.forEach(function(d){
+      var s = freeSlot(d, p);
+      if(!s) return;
+      var sc = scoreSlot(d, p, s);
+      if(sc < 0) return;
+      if(sc > bs){ bs = sc; best = d; bslot = s; }
+    });
+    if(!best){
+      pushOver(p.id, cstate.dur === "half" ? "반나절 4~5시간에는 이만큼 담기 어렵습니다" : "남은 시간대가 모자랍니다");
+      return;
+    }
+    best.slots[bslot].push(p.id);
+    best.places.push(p.id);
+    best.spans.push(cpSpan(p.id, bslot, {arrival:best.arrival, after:(p.id === "hq" && best.slots.m.indexOf("bmy") >= 0)}));
+    shortCount++;
+  });
+
+  var fill = CP_FILL[cstate.style] || CP_FILL.heritage;
+  var outDays = [], feeTotal = 0, placed = 0;
+  function mins(t){ var p = String(t||"0:0").split(":"); return (parseInt(p[0],10)||0)*60 + (parseInt(p[1],10)||0); }
+  function flat(blocks){ var a = []; blocks.forEach(function(b){ b.forEach(function(x){ a = a.concat(x.items); }); }); return a; }
+  var WINDOW = {m:[6*60, 12*60], a:[12*60, 17*60], e:[17*60, 24*60]};
+  days.forEach(function(d){
+    var blocks = {m:[], a:[], e:[]}, feeDay = 0;
+    ["m","a","e"].forEach(function(s){
+      d.slots[s].forEach(function(id){
+        feeDay += cpSum(id); placed++;
+        var ctx = {slot:s, arrival:d.arrival, after: (id === "hq" && d.slots.m.indexOf("bmy") >= 0)};
+        var its = cpItems(id, ctx);
+        blocks[s].push({t: its.length ? its[0].t : "", items: its});
+      });
+    });
+    if(d.arrival){
+      var busyA = flat([blocks.m, blocks.a, blocks.e]).some(function(it){
+        var v = mins(it.t); return v >= 12*60 && v < 14*60 + 30;
+      });
+      if(!busyA) blocks.a.push({t:"14:00", items:[{t:"14:00", title:"호텔 체크인", sub:"종루·영녕문 권역 · 짐 풀기", move:"공항에서 80~90분",
+        tip:"짐을 두고 바로 나오면 반나절을 벌 수 있습니다."}]});
+    }
+    ["m","a","e"].forEach(function(s){
+      if(!d.open[s] || d.slots[s].length) return;
+      if(d.departure && s !== "m") return;
+      if(cstate.dur === "half" && cstate.style === "night" && s === "a") return;
+      var busy = flat([blocks.m, blocks.a, blocks.e]).some(function(it){
+        var v = mins(it.t); return v >= WINDOW[s][0] && v < WINDOW[s][1];
+      });
+      if(busy) return;
+      var f = d.departure ? {title:"짐 맡기고 마지막 산책", sub:"체크아웃 후 호텔에 짐 보관 · 서원문 골목", move:"도보"} : fill[s];
+      if(!f) return;
+      blocks[s].push({t: s === "m" ? "09:30" : (s === "a" ? "13:00" : "18:00"),
+        items:[{t: s === "m" ? "09:30" : (s === "a" ? "13:00" : "18:00"), title:f.title, sub:f.sub, move:f.move, free:true}]});
+    });
+    var items = [];
+    ["m","a","e"].forEach(function(s){
+      blocks[s].sort(function(x,y){ return mins(x.t) - mins(y.t); });
+      blocks[s].forEach(function(b){ items = items.concat(b.items); });
+    });
+    if(d.departure){
+      items.push({t:"13:00", title:"공항으로", sub:"2호선 + 14호선 90분 · 국제선 2시간 30분 전", move:"지하철",
+        tip:"국제선은 T5입니다. 면세점은 출국장 안쪽."});
+    }
+    var ts = items.map(function(x){ return x.t; }).filter(Boolean);
+    feeTotal += feeDay;
+    outDays.push({
+      title: cpDayTitle(d),
+      meta: (ts.length ? ts[0]+"~"+ts[ts.length-1] : "자유 일정") + " · " +
+            (d.places.length ? d.places.length+"곳" : "자유") +
+            (feeDay ? " · 입장 ¥"+cny(feeDay) : " · 무료"),
+      items: items
+    });
+  });
+  return {days: outDays, overflow: overflow, fee: feeTotal, placed: placed,
+          pickedCount: CP.filter(function(p){ return picked[p.id]; }).length};
+}
+
+function cpDayTitle(d){
+  if(d.full === "east") return d.places.length > 1 ? "병마용과 화청궁" : (d.places[0] === "bmy" ? "병마용·리산원" : "화청궁·장한가");
+  if(d.full === "huashan") return "화산 당일치기";
+  if(d.departure && !d.places.length) return "출국";
+  if(!d.places.length) return "여유일 · 자유 일정";
+  var areas = [];
+  d.places.forEach(function(id){ var a = CPID[id].area; if(areas.indexOf(a) < 0) areas.push(a); });
+  var base = areas.length === 1 ? CPAREA[areas[0]]+" 권역" : areas.map(function(a){ return CPAREA[a]; }).join(" → ");
+  if(d.departure) return "출국 · " + base;
+  if(d.arrival) return "도착과 " + areas.map(function(a){ return CPAREA[a]; }).join("·");
+  return base;
+}
+
+function renderCustom(){
+  paintCp();
+  var pickedList = CP.filter(function(p){ return cpPicked(p.id); });
+  if(!pickedList.length){
+    var pd = PLANS[cstate.dur][cstate.style], pf = 0;
+    pd.forEach(function(d){ d.items.forEach(function(i){ pf += (i.fee || 0); }); });
+    $("#courseSummary").innerHTML =
+      '<div class="cs-left">'+
+        '<span class="cs-kicker">내 선택 맞춤 · 선택 없음</span>'+
+        '<p>탭 01에서 장소를 고르거나 아래 칩을 눌러보세요. 지금은 추천 코스를 보여줍니다.</p>'+
+      '</div>'+
+      '<div class="cs-right"><span class="lbl">추천 코스 입장료 약</span><b>¥'+cny(pf)+'</b><small>'+won(pf*rate)+'원</small></div>';
+    $("#seasonNote").innerHTML = seasonText();
+    $("#coursePlan").innerHTML =
+      '<div class="cp-empty"><b>아직 고른 장소가 없습니다</b>'+
+      '<p>탭 01 경비 계산기에서 티켓을 체크하거나, 위 칩에서 장소를 켜면 그 선택으로 일정을 다시 짭니다.</p>'+
+      '<button type="button" class="btn red" data-cp-go="1">경비 탭에서 장소 고르기</button></div>'+
+      pd.map(courseDayHtml).join("");
+    return;
+  }
+  var built = cpBuild();
+  $("#courseSummary").innerHTML =
+    '<div class="cs-left">'+
+      '<span class="cs-kicker">내 선택 맞춤 · '+DUR_LABEL[cstate.dur]+' · '+STYLE_LABEL[cstate.style].toUpperCase()+'</span>'+
+      '<p>선택 '+built.pickedCount+'곳 중 '+built.placed+'곳 편성 · 탭 01의 티켓·옵션과 실시간 연동</p>'+
+    '</div>'+
+    '<div class="cs-right"><span class="lbl">이 코스 입장료 약</span><b>¥'+cny(built.fee)+'</b><small>'+won(built.fee*rate)+'원</small></div>';
+  $("#seasonNote").innerHTML = seasonText();
+  var html = "";
+  if(built.overflow.length){
+    html += '<div class="cp-drop"><p class="cp-drop-h">일정에 담지 못한 장소 <b>'+built.overflow.length+'곳</b></p><ul>'+
+      built.overflow.map(function(o){
+        return '<li><b>'+CPNAME[o.id]+'</b><span>'+o.reason+'</span>'+(o.fee ? '<em>¥'+cny(o.fee)+'</em>' : '')+'</li>';
+      }).join("")+'</ul>'+
+      '<p class="cp-drop-note">이 금액은 위 코스 입장료에 넣지 않았습니다. 경비 계산서에는 그대로 더해져 있습니다.</p></div>';
+  }
+  html += built.days.map(courseDayHtml).join("");
+  $("#coursePlan").innerHTML = html;
+}
+
+function applyMode(){
+  var custom = cstate.mode === "custom";
+  $$(".mode-switch button").forEach(function(b){
+    b.setAttribute("aria-pressed", (b.getAttribute("data-mode") === (custom ? "custom" : "preset")) ? "true" : "false");
+  });
+  var p = $("#customPanel");
+  if(p) p.hidden = !custom;
+  renderCourse();
+}
+$$(".mode-switch button").forEach(function(b){
+  b.addEventListener("click", function(){
+    cstate.mode = b.getAttribute("data-mode") === "custom" ? "custom" : "preset";
+    LS.set("xh.mode", cstate.mode);
+    applyMode();
+  });
+});
+(function(){
+  var chips = $("#cpChips");
+  if(chips){
+    chips.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-cp]") : null;
+      if(!b) return;
+      var id = b.getAttribute("data-cp");
+      cpSet(id, !cpPicked(id));
+    });
+  }
+  document.addEventListener("click", function(e){
+    var g = e.target && e.target.closest ? e.target.closest("[data-cp-go]") : null;
+    if(!g) return;
+    selectTab(0);
+    var f = $(".tk-field");
+    if(f) setTimeout(function(){ f.scrollIntoView({block:"start"}); }, 80);
+  });
+})();
+paintCp();
+
+applyMode();
+courseReady = true;
 
 /* ---------- boot ---------- */
 var QUICK = [
