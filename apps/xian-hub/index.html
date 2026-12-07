@@ -1019,33 +1019,46 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
 .mp-status.is-warn{color:var(--red)}
 .mp-status.is-warn b{color:var(--red)}
 .mp-frame{position:relative; margin-top:8px}
-.mp-svg{display:block; width:100%; max-width:800px; height:auto; margin:0 auto; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); touch-action:manipulation}
+.mp-svg{display:block; width:100%; max-width:800px; height:auto; margin:0 auto; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); touch-action:none; cursor:grab; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; overscroll-behavior:contain}
+.mp-svg.is-drag{cursor:grabbing}
+.mp-zoom{position:absolute; top:8px; right:8px; z-index:3; display:flex; align-items:center; gap:1px; padding:3px; border:1px solid var(--line); border-radius:999px; background:var(--card); box-shadow:var(--shadow)}
+.mp-zb{width:32px; height:32px; display:grid; place-items:center; padding:0; border:0; border-radius:50%; background:transparent; color:var(--ink-soft); font-size:17px; font-weight:700; line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent; font-family:var(--mono)}
+.mp-zb:hover{background:var(--paper-2)}
+.mp-zb:active{background:var(--line-soft)}
+.mp-zb[disabled]{opacity:.3; cursor:default; background:transparent}
+.mp-zv{min-width:36px; text-align:center; font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-soft); letter-spacing:.01em}
+.mp-zsep{width:1px; height:18px; background:var(--line); margin:0 2px}
+.mp-zr{font-size:15px}
+.mp-tip{margin:7px 0 0; text-align:center; font-size:10.5px; color:var(--muted); letter-spacing:.01em}
+.mp-tip b{color:var(--ink-soft); font-weight:700}
 .mp-paper{fill:var(--card-2)}
 .mp-grid{stroke:var(--line-soft); stroke-width:1}
 .mp-terrain{fill:var(--jade-soft); opacity:.62}
 .mp-terrain-warm{fill:var(--gold-soft); opacity:.6}
-.mp-terrain-lab{fill:var(--muted); font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-anchor:middle; opacity:.85; pointer-events:none}
-.mp-wall{fill:rgba(173,58,44,.06); stroke:var(--ink); stroke-width:5.5; opacity:.22; stroke-linejoin:round}
-.mp-wall-in{fill:none; stroke:var(--ink); stroke-width:1.2; opacity:.3}
-.mp-gate{stroke:var(--ink); stroke-width:2.4; opacity:.3}
-.mp-metro-case{fill:none; stroke:var(--card); stroke-width:5.5; opacity:.75; stroke-linecap:round; stroke-linejoin:round}
-.mp-metro{fill:none; stroke-width:2.6; opacity:.62; stroke-linecap:round; stroke-linejoin:round}
+.mp-terrain-lab{fill:var(--muted); font-family:var(--mono); font-size:calc(9.5px * var(--mpk,1)); letter-spacing:.16em; text-anchor:middle; opacity:.85; pointer-events:none}
+.mp-wall{fill:rgba(173,58,44,.06); stroke:var(--ink); stroke-width:calc(5.5px * var(--mpk,1)); opacity:.22; stroke-linejoin:round}
+.mp-wall-in{fill:none; stroke:var(--ink); stroke-width:calc(1.2px * var(--mpk,1)); opacity:.3}
+.mp-gate{stroke:var(--ink); stroke-width:calc(2.4px * var(--mpk,1)); opacity:.3}
+.mp-metro-case{fill:none; stroke:var(--card); stroke-width:calc(5.5px * var(--mpk,1)); opacity:.75; stroke-linecap:round; stroke-linejoin:round}
+.mp-metro{fill:none; stroke-width:calc(2.6px * var(--mpk,1)); opacity:.62; stroke-linecap:round; stroke-linejoin:round}
 .mp-m1{stroke:var(--ml1)} .mp-m2{stroke:var(--ml2)} .mp-m3{stroke:var(--ml3)}
 .mp-m4{stroke:var(--ml4)} .mp-m6{stroke:var(--ml6)}
 .mp-metro-lab{font-family:var(--mono); font-size:8.5px; font-weight:700; opacity:.8}
-.mp-route-halo{fill:none; stroke:var(--card); stroke-width:6.5; opacity:.9; stroke-linecap:round; stroke-linejoin:round}
-.mp-route{fill:none; stroke:var(--red); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:.95}
-.mp-route.dash{stroke-dasharray:7 6}
+.mp-route-halo{fill:none; stroke:var(--card); stroke-width:calc(6.5px * var(--mpk,1)); opacity:.9; stroke-linecap:round; stroke-linejoin:round}
+.mp-route{fill:none; stroke:var(--red); stroke-width:calc(2.4px * var(--mpk,1)); stroke-linecap:round; stroke-linejoin:round; opacity:.95}
+.mp-route.dash{stroke-dasharray:calc(7px * var(--mpk,1)) calc(6px * var(--mpk,1))}
 .mp-pin{cursor:pointer}
-.mp-dot{fill:var(--card); stroke:var(--muted); stroke-width:1.3; transition:fill .15s,stroke .15s}
-.mp-pin:hover .mp-dot{fill:var(--red-soft); stroke:var(--red); r:5}
+.mp-dot{fill:var(--card); stroke:var(--muted); stroke-width:calc(1.3px * var(--mpk,1)); transition:fill .15s,stroke .15s}
+.mp-pin:hover .mp-dot{fill:var(--red-soft); stroke:var(--red); r:calc(5px * var(--mpk,1))}
 .mp-pin:focus-visible{outline:none}
 .mp-pin:focus-visible .mp-dot, .mp-pin:focus-visible .mp-badge-bg{stroke:var(--gold); stroke-width:3}
-.mp-badge-bg{fill:var(--red); stroke:var(--card); stroke-width:2}
-.mp-badge-tx{fill:#fff6ea; font-family:var(--mono); font-size:10.5px; font-weight:700; text-anchor:middle; dominant-baseline:central; pointer-events:none}
-.mp-pin-lab{fill:var(--ink); font-size:10px; font-weight:700; paint-order:stroke; stroke:var(--card); stroke-width:3.2; stroke-linejoin:round; pointer-events:none}
-.mp-start-bg{fill:var(--ink); stroke:var(--card); stroke-width:2.5}
-.mp-start-tx{fill:var(--card); font-family:var(--display); font-size:10px; text-anchor:middle; dominant-baseline:central; pointer-events:none}
+.mp-badge-bg{fill:var(--red); stroke:var(--card); stroke-width:calc(2px * var(--mpk,1))}
+.mp-hit{fill:transparent; stroke:none; pointer-events:all}
+.mp-start-s{pointer-events:none}
+.mp-badge-tx{fill:#fff6ea; font-family:var(--mono); font-size:calc(10.5px * var(--mpk,1)); font-weight:700; text-anchor:middle; dominant-baseline:central; pointer-events:none}
+.mp-pin-lab{fill:var(--ink); font-size:calc(10px * var(--mpk,1)); font-weight:700; paint-order:stroke; stroke:var(--card); stroke-width:calc(3.2px * var(--mpk,1)); stroke-linejoin:round; pointer-events:none}
+.mp-start-bg{fill:var(--ink); stroke:var(--card); stroke-width:calc(2.5px * var(--mpk,1))}
+.mp-start-tx{fill:var(--card); font-family:var(--display); font-size:calc(10px * var(--mpk,1)); text-anchor:middle; dominant-baseline:central; pointer-events:none}
 .mp-off{stroke-dasharray:3 2.5}
 .mp-cluster{fill:var(--red-soft); stroke:var(--red); stroke-width:1; opacity:.45; stroke-dasharray:3 3}
 .mp-compass{stroke:var(--ink); opacity:.45; fill:none; stroke-width:1.2; pointer-events:none}
@@ -2094,6 +2107,13 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
         </defs>
         <g id="mpLayers"></g>
       </svg>
+      <div class="mp-zoom" id="mpZoom" role="group" aria-label="지도 확대·축소">
+        <button type="button" class="mp-zb" data-mp-zoom="out" aria-label="축소">−</button>
+        <output class="mp-zv" id="mpZoomVal" aria-label="현재 배율" aria-live="off">1.0x</output>
+        <button type="button" class="mp-zb" data-mp-zoom="in" aria-label="확대">＋</button>
+        <span class="mp-zsep" aria-hidden="true"></span>
+        <button type="button" class="mp-zb mp-zr" data-mp-zoom="reset" aria-label="선택한 범위로 되돌리기" disabled>↺</button>
+      </div>
       <div class="mp-legend" aria-hidden="true">
         <span><i class="pin"></i>선택 장소(순서)</span>
         <span><i class="dot"></i>누르면 추가</span>
@@ -2102,6 +2122,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
         <span><i class="wall"></i>시안 성곽</span>
         <span><i class="line"></i>지하철 1·2·3·4·6</span>
       </div>
+      <p class="mp-tip">지도를 <b>끌어서 이동</b> · <b>＋/－·휠·두 손가락</b>으로 확대 (최대 6배) · ↺는 지금 고른 범위로 복귀</p>
     </div>
     <div class="mp-chips-wrap">
       <p class="mp-chips-h"><span>지도에 올릴 장소 — 누르면 탭 02·04와 함께 바뀝니다</span><b id="mpCount">0곳</b></p>
@@ -4513,6 +4534,10 @@ var mpViewPref = LS.get("xh.map.view","city");
 if(["auto","city","wide"].indexOf(mpViewPref) < 0) mpViewPref = "auto";
 var mpGps = null;
 var mpReady = false;
+var MP_ZMIN = 1, MP_ZMAX = 6;
+var mpZ = {z:1, fx:0.5, fy:0.5};
+var mpLast = null;
+var mpRaf = 0;
 
 function mpHav(a,b){
   var R = 6371, rad = Math.PI/180;
@@ -4540,12 +4565,12 @@ function mpDur(m){
   var h = Math.floor(m/60), r = m%60;
   return h + "시간" + (r ? " " + r + "분" : "");
 }
-function mpClusterOn(b){ return (b.lon1-b.lon0) > 0.4; }
-function mpPinPos(item, p, b, ci, cn){
+function mpClusterOn(b){ return (b.lon1-b.lon0) > 0.4 && mpZ.z < 2.2; }
+function mpPinPos(item, p, b, ci, cn, k){
   var sp = mpSpot(item.id);
   if(mpClusterOn(b) && mpInCity(sp)){
     var ang = -Math.PI/2 + (2*Math.PI*ci)/Math.max(1, cn);
-    var rad = 25 + 6*Math.floor(ci/8);
+    var rad = (25 + 6*Math.floor(ci/8)) * (k || 1);
     return {x:p.x(MP_CLUSTER.lon) + Math.cos(ang)*rad, y:p.y(MP_CLUSTER.lat) + Math.sin(ang)*rad, cl:true};
   }
   return {x:p.x(sp.lon), y:p.y(sp.lat), cl:false};
@@ -4627,9 +4652,77 @@ function mpLinkApple(a, b){
     "&daddr=" + b.lat.toFixed(5) + "," + b.lon.toFixed(5) + "&dirflg=" + (mpMode === "car" ? "d" : "r");
 }
 
-function mpSvgBg(bounds, p){
+/* ---------- 카메라(이동·확대) ---------- */
+function mpNum(v){ return String(Math.round(v*1000)/1000); }
+function mpCamRect(pxw){
+  var z = Math.max(MP_ZMIN, Math.min(MP_ZMAX, mpZ.z));
+  var w = MP_VW/z, h = MP_VH/z;
+  var x = mpZ.fx*MP_VW - w/2, y = mpZ.fy*MP_VH - h/2;
+  x = Math.max(0, Math.min(MP_VW-w, x));
+  y = Math.max(0, Math.min(MP_VH-h, y));
+  if(MP_VW - w > 0.01) mpZ.fx = (x + w/2)/MP_VW;
+  if(MP_VH - h > 0.01) mpZ.fy = (y + h/2)/MP_VH;
+  return {x:x, y:y, w:w, h:h, z:z, k:Math.pow(z, -0.65), pxw:(pxw && pxw > 0) ? pxw : MP_VW};
+}
+function mpPanBy(dx, dy){
+  var c = mpCamRect();
+  if(MP_VW - c.w < 0.01 && MP_VH - c.h < 0.01) return;
+  var x = Math.max(0, Math.min(MP_VW-c.w, c.x+dx));
+  var y = Math.max(0, Math.min(MP_VH-c.h, c.y+dy));
+  mpZ.fx = (x + c.w/2)/MP_VW;
+  mpZ.fy = (y + c.h/2)/MP_VH;
+}
+function mpSetZoom(nz, ux, uy, fx, fy){
+  nz = Math.max(MP_ZMIN, Math.min(MP_ZMAX, nz));
+  if(!(nz > 0)) return;
+  mpZ.z = nz;
+  var w = MP_VW/nz, h = MP_VH/nz;
+  var x = ux - fx*w, y = uy - fy*h;
+  x = Math.max(0, Math.min(MP_VW-w, x));
+  y = Math.max(0, Math.min(MP_VH-h, y));
+  mpZ.fx = (x + w/2)/MP_VW;
+  mpZ.fy = (y + h/2)/MP_VH;
+}
+function mpZoomCenter(nz){
+  var c = mpCamRect();
+  mpSetZoom(nz, c.x + c.w/2, c.y + c.h/2, 0.5, 0.5);
+  mpPaintLayers();
+}
+function mpQueuePaint(){
+  if(mpRaf) return;
+  var raf = window.requestAnimationFrame || function(f){ return setTimeout(f, 16); };
+  mpRaf = raf(function(){ mpRaf = 0; mpPaintLayers(); });
+}
+function mpPaintLayers(){
+  var st = mpLast, svgEl = $("#mpSvg");
+  if(!st || !svgEl) return;
+  var rect = svgEl.getBoundingClientRect();
+  var c = mpCamRect(rect.width);
+  svgEl.setAttribute("viewBox", mpNum(c.x) + " " + mpNum(c.y) + " " + mpNum(c.w) + " " + mpNum(c.h));
+  svgEl.style.setProperty("--mpk", c.k.toFixed(4));
+  var pat = document.getElementById("mpDotGrid");
+  if(pat) pat.setAttribute("patternTransform", "scale(" + c.k.toFixed(4) + ")");
+  var g = $("#mpLayers");
+  if(g) g.innerHTML = mpSvgBg(st.b, st.p, c) + mpSvgRoute(st.o, st.order, st.p, st.b) + mpSvgPins(st.o, st.order, st.p, st.b, c);
+  mpPaintZoom(c);
+}
+function mpPaintZoom(c){
+  var v = $("#mpZoomVal");
+  if(v) v.textContent = c.z.toFixed(1) + "x";
+  $$("#mpZoom button").forEach(function(b){
+    var a = b.getAttribute("data-mp-zoom");
+    var off = (a === "in" && c.z >= MP_ZMAX - 0.001) || (a === "out" && c.z <= MP_ZMIN + 0.001) || (a === "reset" && c.z <= MP_ZMIN + 0.001);
+    if(off) b.setAttribute("disabled", "disabled"); else b.removeAttribute("disabled");
+  });
+}
+
+function mpSvgBg(bounds, p, c){
+  var k = c.k;
+  var u1 = c.w / c.pxw;
   var spanLon = bounds.lon1-bounds.lon0;
   var areaView = spanLon > 0.4 ? "wide" : "city";
+  var showMetro = spanLon <= 0.16 || c.z >= 2.2;
+  var showCluster = spanLon > 0.16 && c.z < 2.2;
   var out = '<rect class="mp-paper" x="0" y="0" width="' + MP_VW + '" height="' + MP_VH + '" rx="13"></rect>';
   out += '<rect x="0" y="0" width="' + MP_VW + '" height="' + MP_VH + '" fill="url(#mpDotGrid)" rx="13"></rect>';
   MP_AREAS.forEach(function(a){
@@ -4637,13 +4730,13 @@ function mpSvgBg(bounds, p){
     var cx = p.x(a.c[0]), cy = p.y(a.c[1]), rx = a.r[0]*p.k/111.32, ry = a.r[1]*p.k/111.32;
     out += '<ellipse class="mp-terrain" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '"></ellipse>';
   });
-  if(parseFloat(bounds.lon1) - parseFloat(bounds.lon0) <= 0.16){
+  if(showMetro){
     Object.keys(MP_METRO).forEach(function(ln){
-      var pts = MP_METRO[ln].map(function(c){ return p.x(c[0]).toFixed(1) + "," + p.y(c[1]).toFixed(1); }).join(" ");
+      var pts = MP_METRO[ln].map(function(co){ return p.x(co[0]).toFixed(1) + "," + p.y(co[1]).toFixed(1); }).join(" ");
       out += '<polyline class="mp-metro-case" points="' + pts + '"></polyline>';
       out += '<polyline class="mp-metro mp-m' + ln + '" points="' + pts + '"></polyline>';
     });
-  } else {
+  } else if(showCluster){
     var ccx = p.x(MP_CLUSTER.lon), ccy = p.y(MP_CLUSTER.lat);
     out += '<circle class="mp-cluster" cx="' + ccx.toFixed(1) + '" cy="' + ccy.toFixed(1) + '" r="38"></circle>';
     out += '<text class="mp-terrain-lab" x="' + ccx.toFixed(1) + '" y="' + (ccy+52).toFixed(1) + '">시안 시내</text>';
@@ -4661,16 +4754,23 @@ function mpSvgBg(bounds, p){
     var ry2 = a.r[1]*p.k/111.32;
     out += '<text class="mp-terrain-lab" x="' + p.x(a.c[0]).toFixed(1) + '" y="' + (p.y(a.c[1]) + (a.v === "wide" ? ry2*0.72 + 9 : 3)).toFixed(1) + '">' + a.n + '</text>';
   });
-  /* compass + scale */
-  out += '<g transform="translate(' + (MP_VW-42) + ',' + 34 + ')">' +
+  /* 화면 고정 오버레이: 나침반(오른아래)·거리자(왼아래) — 지도 배율과 무관하게 같은 화면 크기 */
+  var vx = c.x, vy = c.y, vw = c.w, vh = c.h;
+  out += '<g transform="translate(' + (vx+vw-30*u1).toFixed(1) + ',' + (vy+vh-32*u1).toFixed(1) + ') scale(' + u1.toFixed(4) + ')">' +
     '<path class="mp-compass" d="M0 -14 L5 4 L0 0 L-5 4 Z"></path>' +
     '<text class="mp-compass-tx" y="18">N</text></g>';
-  var cands = [1,2,5,10,20,50,100];
-  var barKm = cands.filter(function(k){ return k/p.kmpx >= 46 && k/p.kmpx <= 130; }).pop() || cands[0];
-  var barPx = barKm/p.kmpx;
-  var bx = MP_PAD, by = MP_VH-20;
-  out += '<g><path class="mp-scale" d="M' + bx + ' ' + by + 'h' + barPx.toFixed(1) + 'M' + bx + ' ' + (by-4) + 'v8 M' + (bx+barPx).toFixed(1) + ' ' + (by-4) + 'v8"></path>' +
-    '<text class="mp-scale-tx" x="' + (bx+barPx/2).toFixed(1) + '" y="' + (by-7) + '">' + barKm + 'km</text></g>';
+  var cands = [0.1,0.2,0.5,1,2,5,10,20,50,100];
+  var pxOf = function(km){ return (km/p.kmpx)/u1; };
+  var fit = cands.filter(function(km){ return pxOf(km) >= 46 && pxOf(km) <= 132; });
+  var barKm = fit.length ? fit[fit.length-1] : cands.reduce(function(a,b){
+    return Math.abs(pxOf(b)-84) < Math.abs(pxOf(a)-84) ? b : a;
+  });
+  var barPx = pxOf(barKm);
+  var barLab = barKm < 1 ? Math.round(barKm*1000) + "m" : (barKm % 1 ? barKm.toFixed(1) : barKm) + "km";
+  var bx = vx + 16*u1, by = vy + vh - 16*u1;
+  out += '<g transform="translate(' + bx.toFixed(1) + ',' + by.toFixed(1) + ') scale(' + u1.toFixed(4) + ')">' +
+    '<path class="mp-scale" d="M0 0h' + barPx.toFixed(1) + 'M0 -4v8 M' + barPx.toFixed(1) + ' -4v8"></path>' +
+    '<text class="mp-scale-tx" x="' + (barPx/2).toFixed(1) + '" y="-7">' + barLab + '</text></g>';
   return out;
 }
 
@@ -4697,10 +4797,18 @@ function mpSvgRoute(o, order, p, b){
   return out;
 }
 
-function mpSvgPins(o, order, p, b0){
+function mpSvgPins(o, order, p, b0, c){
+  var k = c.k;
+  var u1 = c.w / c.pxw;
+  var hit = 13 * u1;
   var out = "";
   var sel = {};
   order.forEach(function(item, i){ sel[item.id] = i; });
+  var vx0 = c.x, vy0 = c.y, vx1 = c.x + c.w, vy1 = c.y + c.h;
+  function hitRect(x, y, r){
+    if(r <= 5.2*k) return "";
+    return '<rect class="mp-hit" x="' + (x-r).toFixed(1) + '" y="' + (y-r).toFixed(1) + '" width="' + (2*r).toFixed(1) + '" height="' + (2*r).toFixed(1) + '" rx="' + (r*0.5).toFixed(1) + '"></rect>';
+  }
   /* unselected dots */
   CP.forEach(function(item){
     if(sel[item.id] !== undefined) return;
@@ -4711,14 +4819,15 @@ function mpSvgPins(o, order, p, b0){
     if(x < MP_PAD || x > MP_VW-MP_PAD || y < MP_PAD || y > MP_VH-MP_PAD) return;
     out += '<g class="mp-pin" data-mp="' + item.id + '" tabindex="0" role="button" aria-label="' + mpEsc(item.name) + ' 추가">' +
       '<title>' + mpEsc(item.name) + ' · 눌러서 동선에 추가</title>' +
-      '<circle class="mp-dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.2"></circle></g>';
+      hitRect(x, y, Math.max(hit, 4.2*k)) +
+      '<circle class="mp-dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (4.2*k).toFixed(2) + '"></circle></g>';
   });
   /* start pin */
   var sx = mpClampX(p.x(o.lon)), sy = mpClampY(p.y(o.lat));
-  out += '<g class="mp-pin" data-mp-start="1" tabindex="0" role="button" aria-label="출발지 ' + mpEsc(o.name) + '">' +
-    '<title>출발 · ' + mpEsc(o.name) + '</title>' +
-    '<rect class="mp-start-bg" x="' + (sx-11).toFixed(1) + '" y="' + (sy-11).toFixed(1) + '" width="22" height="22" rx="6"></rect>' +
-    '<text class="mp-start-tx" x="' + sx.toFixed(1) + '" y="' + (sy+0.5).toFixed(1) + '">S</text></g>';
+  var sb = 11*k;
+  out += '<g class="mp-pin mp-start-s" data-mp-start="1" aria-hidden="true">' +
+    '<rect class="mp-start-bg" x="' + (sx-sb).toFixed(1) + '" y="' + (sy-sb).toFixed(1) + '" width="' + (sb*2).toFixed(1) + '" height="' + (sb*2).toFixed(1) + '" rx="' + (6*k).toFixed(1) + '"></rect>' +
+    '<text class="mp-start-tx" x="' + sx.toFixed(1) + '" y="' + (sy + 0.5*k).toFixed(1) + '">S</text></g>';
   /* selected numbered pins */
   var boxes = [];
   function mpTake(x, y, w, h){
@@ -4734,31 +4843,31 @@ function mpSvgPins(o, order, p, b0){
   var clIdx = 0;
   order.forEach(function(item, i){
     var s = mpSpot(item.id);
-    var pp = mpPinPos(item, p, b0, clIdx, clTotal);
+    var pp = mpPinPos(item, p, b0, clIdx, clTotal, k);
     if(pp.cl) clIdx++;
-    var rx = pp.x, ry = pp.y;
-    var br = pp.cl ? 9 : 10.5;
-    var off = (rx < MP_PAD+10 || rx > MP_VW-MP_PAD-10 || ry < MP_PAD+10 || ry > MP_VH-MP_PAD-10) ? " mp-off" : "";
-    var x = mpClampX(rx), y = mpClampY(ry);
+    var br = (pp.cl ? 9 : 10.5) * k;
+    var off = (pp.x < MP_PAD+10 || pp.x > MP_VW-MP_PAD-10 || pp.y < MP_PAD+10 || pp.y > MP_VH-MP_PAD-10) ? " mp-off" : "";
+    var x = mpClampX(pp.x), y = mpClampY(pp.y);
     out += '<g class="mp-pin" data-mp="' + item.id + '" tabindex="0" role="button" aria-label="' + (i+1) + '번 ' + mpEsc(item.name) + ' 빼기">' +
       '<title>' + (i+1) + '. ' + mpEsc(item.name) + ' · 눌러서 동선에서 빼기</title>' +
-      '<circle class="mp-badge-bg' + off + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + br + '"></circle>' +
+      hitRect(x, y, Math.max(hit, br)) +
+      '<circle class="mp-badge-bg' + off + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + br.toFixed(2) + '"></circle>' +
       '<text class="mp-badge-tx" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '">' + (i+1) + '</text>';
     if(pp.cl){ out += '</g>'; return; }
     var lab = mpEsc(item.chip || item.name);
-    var lw = lab.replace(/&[a-z]+;/g,"x").length * 5.6 + 6;
+    var lw = (lab.replace(/&[a-z]+;/g,"x").length * 5.6 + 6) * k;
     var cands = [
-      {dx:14, dy:-9, an:"start"}, {dx:14, dy:14, an:"start"},
-      {dx:-14, dy:-9, an:"end"}, {dx:-14, dy:14, an:"end"}
+      {dx:14*k, dy:-9*k, an:"start"}, {dx:14*k, dy:14*k, an:"start"},
+      {dx:-14*k, dy:-9*k, an:"end"}, {dx:-14*k, dy:14*k, an:"end"}
     ];
     var placed = false;
-    for(var c=0;c<cands.length && !placed;c++){
-      var cd = cands[c];
+    for(var ci=0;ci<cands.length && !placed;ci++){
+      var cd = cands[ci];
       var lx = x + cd.dx, ly = y + cd.dy;
       var bx = cd.an === "end" ? lx - lw : lx;
-      if(lx < 4 || lx > MP_VW-4) continue;
-      if(bx < 2 || bx+lw > MP_VW-2 || ly < 10 || ly > MP_VH-4) continue;
-      if(mpTake(bx, ly-9, lw, 13)){ out += '<text class="mp-pin-lab" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + cd.an + '">' + lab + '</text>'; placed = true; }
+      if(lx < vx0+4*k || lx > vx1-4*k) continue;
+      if(bx < vx0+2*k || bx+lw > vx1-2*k || ly < vy0+10*k || ly > vy1-4*k) continue;
+      if(mpTake(bx, ly-9*k, lw, 13*k)){ out += '<text class="mp-pin-lab" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + cd.an + '">' + lab + '</text>'; placed = true; }
     }
     out += '</g>';
   });
@@ -4786,7 +4895,7 @@ function mpSay(msg, warn){
   el.classList.toggle("is-warn", !!warn);
 }
 
-function mpRender(){
+function mpRender(reset){
   if(!mpReady) return;
   var o = mpOrigin();
   var picked = CP.filter(function(p){ return cpPicked(p.id); });
@@ -4803,12 +4912,9 @@ function mpRender(){
   }
   var bounds = mpViewNow(o, order);
   var p = mpProj(bounds);
-  var svg = $("#mpLayers");
-  if(svg){
-    var svgEl = $("#mpSvg");
-    if(svgEl) svgEl.setAttribute("viewBox", "0 0 " + MP_VW + " " + MP_VH);
-    svg.innerHTML = mpSvgBg(bounds, p) + mpSvgRoute(o, order, p, bounds) + mpSvgPins(o, order, p, bounds);
-  }
+  if(reset) mpZ = {z:1, fx:0.5, fy:0.5};
+  mpLast = {o:o, order:order, b:bounds, p:p};
+  mpPaintLayers();
   mpPaintModes();
   /* chips */
   var chipEl = $("#mpChips");
@@ -4930,12 +5036,113 @@ function mpSetOrigin(id){
     b.addEventListener("click", function(){
       mpViewPref = b.getAttribute("data-mp-view") || "auto";
       LS.set("xh.map.view", mpViewPref);
-      mpRender();
+      mpRender(true);
     });
   });
   var svg = $("#mpSvg");
   if(svg){
+    var pts = {}, prim = null, moved = false, downPt = null, tapEl = null, pinch = null, tapGuard = 0;
+    function ts(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+    function camDims(){
+      var r = svg.getBoundingClientRect();
+      return {r:r, c:mpCamRect(r.width)};
+    }
+    function userAt(x, y, q){
+      var r = q.r, c = q.c;
+      var w = r.width || 1, h = r.height || 1;
+      return {x: c.x + (x - r.left)/w*c.w, y: c.y + (y - r.top)/h*c.h};
+    }
+    function zoomAtScreen(nz, ux, uy, clientX, clientY, r){
+      if(!r.width || !r.height) return;
+      var fx = (clientX - r.left)/r.width, fy = (clientY - r.top)/r.height;
+      fx = Math.max(0, Math.min(1, fx)); fy = Math.max(0, Math.min(1, fy));
+      mpSetZoom(nz, ux, uy, fx, fy);
+    }
+    function togglePin(g){
+      if(!g) return;
+      var id = g.getAttribute("data-mp");
+      if(!id) return;
+      tapGuard = ts();
+      cpSet(id, !cpPicked(id));
+    }
+    svg.addEventListener("pointerdown", function(e){
+      if(e.pointerType === "mouse" && e.button !== 0) return;
+      if(e.pointerType === "mouse" && e.ctrlKey && e.button === 0) return;
+      pts[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var ids = Object.keys(pts);
+      if(ids.length === 1){
+        prim = e.pointerId; moved = false; pinch = null;
+        tapEl = e.target && e.target.closest ? e.target.closest("[data-mp]") : null;
+        downPt = {x:e.clientX, y:e.clientY};
+        try{ svg.setPointerCapture(e.pointerId); }catch(err){}
+      } else if(ids.length === 2){
+        moved = true; tapEl = null;
+        var a = pts[ids[0]], b = pts[ids[1]];
+        pinch = {d: Math.sqrt(Math.pow(a.x-b.x,2)+Math.pow(a.y-b.y,2)) || 1, mx:(a.x+b.x)/2, my:(a.y+b.y)/2};
+      } else {
+        moved = true; tapEl = null; pinch = null;
+      }
+    });
+    svg.addEventListener("pointermove", function(e){
+      if(!pts[e.pointerId]) return;
+      var prev = pts[e.pointerId];
+      pts[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var ids = Object.keys(pts);
+      if(ids.length >= 2){
+        var a = pts[ids[0]], b = pts[ids[1]];
+        var d = Math.sqrt(Math.pow(a.x-b.x,2)+Math.pow(a.y-b.y,2)) || 1;
+        var mx = (a.x+b.x)/2, my = (a.y+b.y)/2;
+        if(!pinch){ pinch = {d:d, mx:mx, my:my}; return; }
+        var q = camDims();
+        if(!q.r.width) return;
+        var u = userAt(pinch.mx, pinch.my, q);
+        var nz = Math.max(MP_ZMIN, Math.min(MP_ZMAX, mpZ.z * d/(pinch.d||1)));
+        zoomAtScreen(nz, u.x, u.y, mx, my, q.r);
+        pinch = {d:d, mx:mx, my:my};
+        mpQueuePaint();
+        return;
+      }
+      if(prim !== e.pointerId || !downPt) return;
+      var dx = e.clientX - downPt.x, dy = e.clientY - downPt.y;
+      if(!moved && Math.sqrt(dx*dx+dy*dy) > 5){ moved = true; svg.classList.add("is-drag"); }
+      if(!moved) return;
+      if(mpZ.z <= MP_ZMIN + 0.001) return;
+      var q2 = camDims();
+      if(!q2.r.width) return;
+      mpPanBy(-(e.clientX - prev.x)/q2.r.width*q2.c.w, -(e.clientY - prev.y)/q2.r.height*q2.c.h);
+      mpQueuePaint();
+    });
+    function endPtr(e){
+      if(!pts[e.pointerId]) return;
+      tapGuard = ts();
+      delete pts[e.pointerId];
+      var ids = Object.keys(pts);
+      if(ids.length < 2) pinch = null;
+      if(e.pointerId === prim){
+        if(!moved && tapEl) togglePin(tapEl);
+        prim = null; downPt = null; tapEl = null; moved = false;
+      }
+      if(!ids.length){ prim = null; moved = false; pinch = null; svg.classList.remove("is-drag"); }
+    }
+    svg.addEventListener("pointerup", endPtr);
+    svg.addEventListener("pointercancel", function(e){
+      if(!pts[e.pointerId]) return;
+      delete pts[e.pointerId];
+      if(!Object.keys(pts).length){ prim = null; downPt = null; tapEl = null; moved = false; pinch = null; svg.classList.remove("is-drag"); }
+    });
+    svg.addEventListener("wheel", function(e){
+      e.preventDefault();
+      var dy = e.deltaY * (e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 300 : 1));
+      if(!dy || isNaN(dy)) return;
+      dy = Math.max(-240, Math.min(240, dy));
+      var q = camDims();
+      if(!q.r.width) return;
+      var u = userAt(e.clientX, e.clientY, q);
+      zoomAtScreen(mpZ.z * Math.exp(-dy * 0.0022), u.x, u.y, e.clientX, e.clientY, q.r);
+      mpQueuePaint();
+    }, {passive:false});
     svg.addEventListener("click", function(e){
+      if(ts() - tapGuard < 400) return;
       var g = e.target && e.target.closest ? e.target.closest("[data-mp]") : null;
       if(!g) return;
       var id = g.getAttribute("data-mp");
@@ -4949,6 +5156,20 @@ function mpSetOrigin(id){
       e.preventDefault();
       var id = g.getAttribute("data-mp");
       if(id) cpSet(id, !cpPicked(id));
+    });
+    $$("#mpZoom button").forEach(function(b){
+      b.addEventListener("click", function(){
+        var a = b.getAttribute("data-mp-zoom");
+        if(a === "in") mpZoomCenter(mpZ.z * 1.5);
+        else if(a === "out") mpZoomCenter(mpZ.z / 1.5);
+        else { mpZ = {z:1, fx:0.5, fy:0.5}; mpPaintLayers(); }
+      });
+    });
+    var rsT = 0;
+    window.addEventListener("resize", function(){
+      if(!mpLast) return;
+      clearTimeout(rsT);
+      rsT = setTimeout(function(){ mpPaintLayers(); }, 150);
     });
   }
   var chips = $("#mpChips");
