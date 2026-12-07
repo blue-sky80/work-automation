@@ -69,7 +69,7 @@
 }
 /* ============ 2. base ============ */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:72px}
 body{
   margin:0;
   background-color:var(--paper);
@@ -185,6 +185,19 @@ img,svg{max-width:100%}
 @media (max-width:520px){
   .tab{padding:8px 10px; font-size:12.5px}
   .tab .tn{display:none}
+}
+@media (max-width:440px){
+  .tab{padding:7px 6px; font-size:11.5px; gap:3px}
+  .tabbar-inner{gap:4px}
+}
+@media (max-width:370px){
+  .tab{padding:6px 5px; font-size:10.5px}
+  .tabbar-inner{gap:3px}
+}
+@media (max-width:340px){
+  .tab{padding:6px 4px; font-size:9.8px; letter-spacing:-.02em}
+  .tabbar-inner{gap:2px}
+  .tkc-tab{font-size:9.3px; padding:5px 4px}
 }
 /* ============ 5. panels & cards ============ */
 main{padding-bottom:8px}
@@ -874,6 +887,171 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
   .upd-sheet-foot{padding-left:14px; padding-right:14px}
 }
 @media print{ .upd-pop,.upd-modal{display:none!important} }
+
+/* ============ 15. 티켓 카테고리 탭 · 장소 카테고리 탭 ============ */
+.tkc-tabs{display:flex; gap:5px; overflow-x:auto; margin:0 0 8px; padding-bottom:2px; scrollbar-width:none; min-width:0}
+.tkc-tabs::-webkit-scrollbar{display:none}
+.tkc-tab{
+  flex:1 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  border:1px solid var(--line); background:var(--card); color:var(--muted);
+  border-radius:999px; padding:6px 9px; font-size:11.5px; font-weight:700; white-space:nowrap; cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.tkc-tab span[aria-hidden]{font-size:11px}
+.tkc-tab:hover{border-color:var(--muted); color:var(--ink-soft)}
+.tkc-tab[aria-pressed="true"]{background:var(--red); border-color:var(--red); color:#fff6ea}
+.cp-cat-tabs{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin:0 0 9px; min-width:0}
+.cp-cat-tab{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:0;
+  border:1px solid var(--line); background:var(--card); color:var(--muted);
+  border-radius:10px; padding:6px 3px; font-size:10.5px; font-weight:700; line-height:1.2; cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.cp-cat-tab .cp-cat-ic{font-size:13px}
+.cp-cat-tab .cp-cat-name{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%}
+.cp-cat-tab em{font-style:normal; font-family:var(--mono); font-size:9px; font-weight:700; color:var(--muted)}
+.cp-cat-tab em.on{color:var(--red)}
+.cp-cat-tab:hover{border-color:var(--muted); color:var(--ink-soft)}
+.cp-cat-tab[aria-pressed="true"]{background:var(--red); border-color:var(--red); color:#fff6ea}
+.cp-cat-tab[aria-pressed="true"] em{color:#fff6ea; opacity:.9}
+.cp-cat[hidden]{display:none}
+
+/* ============ 16. 동선 지도 (TAB 04) ============ */
+:root{--ml1:#3f6f9c; --ml2:#a8412f; --ml3:#8154a0; --ml4:#2b6659; --ml6:#a3781f}
+@media (prefers-color-scheme: dark){
+  :root{--ml1:#82abd4; --ml2:#e0705c; --ml3:#b896d8; --ml4:#62c3a7; --ml6:#d6a94c}
+}
+.mp-setup{display:grid; gap:14px; margin-top:2px}
+@media (min-width:840px){ .mp-setup{grid-template-columns:1.2fr .8fr; gap:24px} }
+.mp-field{min-width:0}
+.mp-origins{display:flex; flex-wrap:wrap; gap:6px}
+.mp-ori{
+  display:inline-flex; align-items:center; gap:5px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
+  border-radius:999px; padding:6px 11px; font-size:12px; font-weight:700; cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.mp-ori:hover{border-color:var(--muted)}
+.mp-ori[aria-pressed="true"]{background:var(--red); border-color:var(--red); color:#fff6ea}
+.mp-ori .mp-ori-i{font-family:var(--mono); font-size:9.5px; opacity:.72}
+.mp-gps{margin-top:8px}
+.mp-gps[aria-pressed="true"]{background:var(--jade); border-color:var(--jade); color:#f2fbf7}
+.mp-gps[aria-pressed="true"]:hover{background:var(--jade); border-color:var(--jade)}
+.mp-modes{margin-bottom:0}
+.mp-modes button{font-size:12px; padding:7px 11px}
+.mp-views{
+  display:flex; gap:3px; margin-top:9px; padding:3px;
+  border:1px solid var(--line); border-radius:999px; background:var(--paper-2);
+  width:max-content; max-width:100%;
+}
+.mp-views button{
+  border:1px solid transparent; background:transparent; color:var(--muted);
+  font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:999px; cursor:pointer;
+  white-space:nowrap;
+}
+.mp-views button:hover{color:var(--ink-soft)}
+.mp-views button[aria-pressed="true"]{background:var(--card); border-color:var(--line); color:var(--ink); box-shadow:var(--shadow)}
+.mp-status{margin:12px 0 0; font-size:11.8px; line-height:1.55; color:var(--muted); min-height:18px}
+.mp-status b{color:var(--ink-soft)}
+.mp-status.is-warn{color:var(--red)}
+.mp-status.is-warn b{color:var(--red)}
+.mp-frame{position:relative; margin-top:8px}
+.mp-svg{display:block; width:100%; max-width:800px; height:auto; margin:0 auto; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); touch-action:manipulation}
+.mp-paper{fill:var(--card-2)}
+.mp-grid{stroke:var(--line-soft); stroke-width:1}
+.mp-terrain{fill:var(--jade-soft); opacity:.62}
+.mp-terrain-warm{fill:var(--gold-soft); opacity:.6}
+.mp-terrain-lab{fill:var(--muted); font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-anchor:middle; opacity:.85; pointer-events:none}
+.mp-wall{fill:rgba(173,58,44,.06); stroke:var(--ink); stroke-width:5.5; opacity:.22; stroke-linejoin:round}
+.mp-wall-in{fill:none; stroke:var(--ink); stroke-width:1.2; opacity:.3}
+.mp-gate{stroke:var(--ink); stroke-width:2.4; opacity:.3}
+.mp-metro-case{fill:none; stroke:var(--card); stroke-width:5.5; opacity:.75; stroke-linecap:round; stroke-linejoin:round}
+.mp-metro{fill:none; stroke-width:2.6; opacity:.62; stroke-linecap:round; stroke-linejoin:round}
+.mp-m1{stroke:var(--ml1)} .mp-m2{stroke:var(--ml2)} .mp-m3{stroke:var(--ml3)}
+.mp-m4{stroke:var(--ml4)} .mp-m6{stroke:var(--ml6)}
+.mp-metro-lab{font-family:var(--mono); font-size:8.5px; font-weight:700; opacity:.8}
+.mp-route-halo{fill:none; stroke:var(--card); stroke-width:6.5; opacity:.9; stroke-linecap:round; stroke-linejoin:round}
+.mp-route{fill:none; stroke:var(--red); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:.95}
+.mp-route.dash{stroke-dasharray:7 6}
+.mp-pin{cursor:pointer}
+.mp-dot{fill:var(--card); stroke:var(--muted); stroke-width:1.3; transition:fill .15s,stroke .15s}
+.mp-pin:hover .mp-dot{fill:var(--red-soft); stroke:var(--red); r:5}
+.mp-pin:focus-visible{outline:none}
+.mp-pin:focus-visible .mp-dot, .mp-pin:focus-visible .mp-badge-bg{stroke:var(--gold); stroke-width:3}
+.mp-badge-bg{fill:var(--red); stroke:var(--card); stroke-width:2}
+.mp-badge-tx{fill:#fff6ea; font-family:var(--mono); font-size:10.5px; font-weight:700; text-anchor:middle; dominant-baseline:central; pointer-events:none}
+.mp-pin-lab{fill:var(--ink); font-size:10px; font-weight:700; paint-order:stroke; stroke:var(--card); stroke-width:3.2; stroke-linejoin:round; pointer-events:none}
+.mp-start-bg{fill:var(--ink); stroke:var(--card); stroke-width:2.5}
+.mp-start-tx{fill:var(--card); font-family:var(--display); font-size:10px; text-anchor:middle; dominant-baseline:central; pointer-events:none}
+.mp-off{stroke-dasharray:3 2.5}
+.mp-cluster{fill:var(--red-soft); stroke:var(--red); stroke-width:1; opacity:.45; stroke-dasharray:3 3}
+.mp-compass{stroke:var(--ink); opacity:.45; fill:none; stroke-width:1.2; pointer-events:none}
+.mp-compass-tx{fill:var(--ink); opacity:.55; font-family:var(--mono); font-size:9px; text-anchor:middle; pointer-events:none}
+.mp-scale{stroke:var(--ink); opacity:.45; stroke-width:1.4; pointer-events:none}
+.mp-scale-tx{fill:var(--muted); font-family:var(--mono); font-size:9px; text-anchor:middle; pointer-events:none}
+.mp-legend{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 13px; margin-top:8px; font-size:10.5px; color:var(--muted); line-height:1.4}
+.mp-legend span{display:inline-flex; align-items:center; gap:5px}
+.mp-legend i{flex:none; display:inline-block; width:16px; height:3px; border-radius:2px; background:var(--red)}
+.mp-legend i.dash{background:repeating-linear-gradient(90deg,var(--red) 0 4px,transparent 4px 7px)}
+.mp-legend i.wall{height:6px; background:var(--ink); opacity:.3}
+.mp-legend i.line{height:3px; background:var(--ml2)}
+.mp-legend i.pin{width:9px; height:9px; border-radius:50%; background:var(--red)}
+.mp-legend i.dot{border-radius:50%; width:7px; height:7px; background:var(--card); border:1.4px solid var(--muted)}
+.mp-chips-wrap{margin-top:14px; padding-top:11px; border-top:1px dashed var(--line-soft)}
+.mp-chips-h{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:7px}
+.mp-chips-h b{font-family:var(--mono); font-size:11px; color:var(--red); font-weight:700}
+.mp-cat-row{display:grid; gap:3px; margin-bottom:7px; min-width:0}
+.mp-cat-row > p{margin:0; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:.02em}
+.mp-chiprow{display:flex; gap:5px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; min-width:0; -webkit-overflow-scrolling:touch}
+.mp-chiprow::-webkit-scrollbar{display:none}
+.mp-chip{
+  flex:none; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+  border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
+  border-radius:999px; padding:4px 9px 4px 5px; font-size:11.5px; font-weight:600; cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.mp-chip:hover{border-color:var(--muted)}
+.mp-chip .mp-n{
+  flex:none; width:16px; height:16px; border-radius:50%; display:grid; place-items:center;
+  font-family:var(--mono); font-size:9.5px; font-weight:700; background:var(--line-soft); color:var(--muted);
+}
+.mp-chip[aria-pressed="true"]{background:var(--red-soft); border-color:var(--red); color:var(--ink); font-weight:700}
+.mp-chip[aria-pressed="true"] .mp-n{background:var(--red); color:#fff6ea}
+#mpSegs{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:10px}
+.mp-seg{display:grid; gap:5px; padding:10px 12px; border:1px solid var(--line); border-left:3px solid var(--red); border-radius:0 12px 12px 0; background:var(--card-2); min-width:0}
+.mp-seg-top{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; min-width:0}
+.mp-seg-ix{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--red); letter-spacing:.02em}
+.mp-seg-to{font-size:13.5px; font-weight:700; min-width:0}
+.mp-seg-badges{display:flex; gap:5px; margin-left:auto; flex-wrap:wrap}
+.mp-badge-min{font-family:var(--mono); font-size:11px; font-weight:700; color:#fff6ea; background:var(--red); padding:2px 7px; border-radius:999px; white-space:nowrap}
+.mp-badge-km{font-family:var(--mono); font-size:10px; color:var(--muted); border:1px solid var(--line); background:var(--card); padding:2px 6px; border-radius:999px; white-space:nowrap}
+.mp-seg-route{font-size:12px; line-height:1.55; color:var(--ink-soft); display:flex; flex-wrap:wrap; align-items:center; gap:5px}
+.mp-seg-route b{color:var(--ink)}
+.mp-chipm{font-family:var(--mono); font-size:9.5px; font-weight:700; color:var(--jade); background:var(--jade-soft); border-radius:4px; padding:1px 5px}
+.mp-km2{margin-left:auto; font-family:var(--mono); font-size:9.5px; color:var(--muted); white-space:nowrap; opacity:.9}
+.mp-seg-links{display:flex; gap:6px; flex-wrap:wrap}
+.mp-link{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  font-size:11px; font-weight:700; color:var(--ink-soft);
+  border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 9px;
+  transition:border-color .15s,color .15s;
+}
+.mp-link:hover{border-color:var(--red); color:var(--red)}
+.mp-empty{margin-top:12px; padding:14px; border:1px dashed var(--line); border-radius:12px; font-size:12.5px; line-height:1.6; color:var(--muted); background:var(--card-2)}
+.mp-empty b{display:block; color:var(--ink); font-size:13px; margin-bottom:3px}
+@media (max-width:520px){
+  .tkc-tab{font-size:11px; padding:6px 8px}
+  .cp-cat-tab{font-size:9.5px}
+  .mp-seg-badges{margin-left:0}
+}
+@media (max-width:440px){
+  .tkc-tab span[aria-hidden]{display:none}
+  .tkc-tab{font-size:10.5px; padding:6px 6px}
+}
+@media (max-width:360px){
+  .tkc-tabs{gap:4px}
+  .tkc-tab{font-size:9.3px; padding:5px 4px}
+}
 </style>
 </head>
 <body>
@@ -903,7 +1081,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
         <span class="track" aria-hidden="true"><span class="knob"></span></span>
       </label>
     </div>
-    <p class="tagline">환율과 <b>알리페이 3% 수수료</b>, 입국 준비, 반나절 코스까지 — 시안에서 바로 꺼내 쓰는 네 가지 도구.</p>
+    <p class="tagline">환율과 <b>알리페이 3% 수수료</b>, 입국 준비, 반나절 코스, 번호 핀 <b>동선 지도</b>까지 — 시안에서 바로 꺼내 쓰는 다섯 가지 도구.</p>
     <div class="head-meta">
       <span class="badge">기준 <b>2026.12</b></span>
       <span class="badge">현지 확인 · 공식 채널 우선</span>
@@ -987,7 +1165,8 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
       <button class="tab" id="tab-1" role="tab" aria-controls="panel-1" aria-selected="true"><span class="tn">01</span>경비·환율</button>
       <button class="tab" id="tab-2" role="tab" aria-controls="panel-2" aria-selected="false" tabindex="-1"><span class="tn">02</span>체크리스트</button>
       <button class="tab" id="tab-3" role="tab" aria-controls="panel-3" aria-selected="false" tabindex="-1"><span class="tn">03</span>코스 플래너</button>
-      <button class="tab" id="tab-4" role="tab" aria-controls="panel-4" aria-selected="false" tabindex="-1"><span class="tn">04</span>가이드·FAQ</button>
+      <button class="tab" id="tab-4" role="tab" aria-controls="panel-4" aria-selected="false" tabindex="-1"><span class="tn">04</span>동선 지도</button>
+      <button class="tab" id="tab-5" role="tab" aria-controls="panel-5" aria-selected="false" tabindex="-1"><span class="tn">05</span>가이드·FAQ</button>
     </div>
   </div>
 </nav>
@@ -1129,7 +1308,14 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
           <span>넣을 티켓·체험 <em>장소별로 펼쳐 고르기</em></span>
           <output id="tkSum" class="tk-sum">0곳 · ¥0</output>
         </div>
-        <p class="tk-help">장소를 누르면 세부 항목과 옵션이 열립니다. 체크·선택한 금액은 오른쪽 계산서에 바로 더해지고, 이 기기에 저장됩니다.</p>
+        <p class="tk-help">장소를 누르면 세부 항목과 옵션이 열립니다. 체크·선택한 금액은 오른쪽 계산서에 바로 더해지고, 이 기기에 저장됩니다. 아래 다섯 묶음 중 한 번에 하나만 펼쳐집니다.</p>
+        <div class="tkc-tabs" id="tkCatTabs" role="group" aria-label="티켓 카테고리 한 번에 하나 열기">
+          <button type="button" class="tkc-tab" data-tkcat="heritage" aria-pressed="true"><span aria-hidden="true">🏛️</span>유적·박물관</button>
+          <button type="button" class="tkc-tab" data-tkcat="nature" aria-pressed="false"><span aria-hidden="true">⛰️</span>산·공연</button>
+          <button type="button" class="tkc-tab" data-tkcat="cafe" aria-pressed="false"><span aria-hidden="true">☕</span>카페·골목</button>
+          <button type="button" class="tkc-tab" data-tkcat="art" aria-pressed="false"><span aria-hidden="true">🎨</span>예술·시장</button>
+          <button type="button" class="tkc-tab" data-tkcat="outer" aria-pressed="false"><span aria-hidden="true">🚗</span>외곽·근교</button>
+        </div>
         <div class="tk-list">
           <details class="tkg-cat" data-cat="heritage" open>
             <summary>
@@ -1139,7 +1325,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
               <span class="tkg-caret" aria-hidden="true"></span>
             </summary>
             <div class="tkc-body">
-            <details class="tkg" data-key="bmy" data-name="병마용" open>
+            <details class="tkg" data-key="bmy" data-name="병마용">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">俑</span>
                 <span class="tkg-tt"><b>병마용 · 리산원</b><small>입장 ¥120 · 실명 예약 · 반나절</small></span>
@@ -1156,7 +1342,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
                 <p class="tkg-note"><b>예약</b> — 성수기·비수기 같은 ¥120. 공식은 bmy.com.cn과 위챗 '秦始皇帝陵博物院' 두 곳뿐이고, 여권 정보로 시간대까지 정해 예약합니다.</p>
               </div>
             </details>
-            <details class="tkg" data-key="wall" data-name="성벽" open>
+            <details class="tkg" data-key="wall" data-name="성벽">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">城</span>
                 <span class="tkg-tt"><b>시안 성벽</b><small>입장 ¥54 · 자전거는 옵션</small></span>
@@ -1225,7 +1411,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
             </div>
           </details>
 
-          <details class="tkg-cat" data-cat="nature" open>
+          <details class="tkg-cat" data-cat="nature">
             <summary>
               <span class="tkc-ic" aria-hidden="true">⛰️</span>
               <span class="tkc-tt"><b>시내 산·공연·테마</b><small>화청궁·장한가·대안탑·대당부용원·화산</small></span>
@@ -1233,7 +1419,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
               <span class="tkg-caret" aria-hidden="true"></span>
             </summary>
             <div class="tkc-body">
-            <details class="tkg" data-key="hq" data-name="화청궁" open>
+            <details class="tkg" data-key="hq" data-name="화청궁">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">宮</span>
                 <span class="tkg-tt"><b>화청궁 · 장한가</b><small>입장 ¥120 · 공연 ¥179~988</small></span>
@@ -1336,7 +1522,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
             </div>
           </details>
 
-          <details class="tkg-cat" data-cat="cafe" open>
+          <details class="tkg-cat" data-cat="cafe">
             <summary>
               <span class="tkc-ic" aria-hidden="true">☕</span>
               <span class="tkc-tt"><b>카페거리·골목 산책</b><small>라오차이창·더푸샹·순청항·타이양먀오먼</small></span>
@@ -1399,7 +1585,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
             </div>
           </details>
 
-          <details class="tkg-cat" data-cat="art" open>
+          <details class="tkg-cat" data-cat="art">
             <summary>
               <span class="tkc-ic" aria-hidden="true">🎨</span>
               <span class="tkc-tt"><b>예술구·로컬시장·야식</b><small>다화1935·시창 시장·시잉·융싱팡</small></span>
@@ -1462,7 +1648,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
             </details>
             </div>
           </details>
-          <details class="tkg-cat" data-cat="outer" open>
+          <details class="tkg-cat" data-cat="outer">
             <summary>
               <span class="tkc-ic" aria-hidden="true">🚗</span>
               <span class="tkc-tt"><b>시안 외곽·근교</b><small>위안자춘·남오대·취화산·동물원·법문사·건릉</small></span>
@@ -1749,12 +1935,90 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
   </aside>
 </section>
 
-<!-- ================= TAB 4 ================= -->
+<!-- ================= TAB 4 · 동선 지도 ================= -->
 <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0">
+  <div class="panel-head">
+    <span class="han" aria-hidden="true">動線</span>
+    <div>
+      <p class="eyebrow">TAB 04 · ROUTE MAP</p>
+      <h2>동선 지도</h2>
+      <p class="lead">출발지와 이동 수단을 고르면, 코스 플래너에서 켠 장소가 실제 위치의 번호 핀으로 이어집니다. 구간별 거리·시간·교통편과 지도 앱 길찾기를 한 화면에서 봅니다.</p>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="mp-h">
+    <h3 id="mp-h" class="sr-only">출발지와 이동 수단</h3>
+    <div class="mp-setup">
+      <div class="mp-field">
+        <span class="control-label" id="mpOLabel">시작 위치 (출발지)</span>
+        <div class="mp-origins" id="mpOrigins" role="group" aria-labelledby="mpOLabel"></div>
+        <button type="button" class="btn mp-gps" id="mpGps" aria-pressed="false">📍 현재 위치(GPS)로 시작</button>
+      </div>
+      <div class="mp-field">
+        <span class="control-label" id="mpMLabel">이동 수단</span>
+        <div class="seg mp-modes" id="mpMode" role="group" aria-labelledby="mpMLabel">
+          <button type="button" data-mp-mode="metro" aria-pressed="true">🚇 지하철·도보</button>
+          <button type="button" data-mp-mode="car" aria-pressed="false">🚕 자차·디디택시</button>
+        </div>
+        <div class="mp-views" id="mpViews" role="group" aria-label="지도 범위">
+          <button type="button" data-mp-view="auto" aria-pressed="true">자동 맞춤</button>
+          <button type="button" data-mp-view="city" aria-pressed="false">시내 확대</button>
+          <button type="button" data-mp-view="wide" aria-pressed="false">광역 전체</button>
+        </div>
+      </div>
+    </div>
+    <p class="mp-status" id="mpStatus" aria-live="polite"></p>
+    <div class="mp-frame">
+      <svg id="mpSvg" class="mp-svg" viewBox="0 0 780 560" role="img" aria-labelledby="mpSvgTitle mpSvgDesc" preserveAspectRatio="xMidYMid meet">
+        <title id="mpSvgTitle">시안 동선 지도</title>
+        <desc id="mpSvgDesc">출발지와 선택한 관광지를 실제 위경도에 투영해 번호 핀과 동선으로 잇는 개략 지도입니다.</desc>
+        <defs>
+          <marker id="mpArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="#ad3a2c"></path>
+          </marker>
+          <pattern id="mpDotGrid" width="26" height="26" patternUnits="userSpaceOnUse">
+            <path d="M26 0H0V26" fill="none" stroke="#d7c6a7" stroke-width=".7" opacity=".55"></path>
+          </pattern>
+        </defs>
+        <g id="mpLayers"></g>
+      </svg>
+      <div class="mp-legend" aria-hidden="true">
+        <span><i class="pin"></i>선택 장소(순서)</span>
+        <span><i class="dot"></i>누르면 추가</span>
+        <span><i class="dash"></i>지하철·도보</span>
+        <span><i></i>자차·택시</span>
+        <span><i class="wall"></i>시안 성곽</span>
+        <span><i class="line"></i>지하철 1·2·3·4·6</span>
+      </div>
+    </div>
+    <div class="mp-chips-wrap">
+      <p class="mp-chips-h"><span>지도에 올릴 장소 — 누르면 탭 01·03과 함께 바뀝니다</span><b id="mpCount">0곳</b></p>
+      <div id="mpChips"></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:14px" aria-labelledby="mps-h">
+    <h3 id="mps-h">구간별 동선·시간 <span class="h3-sub" id="mpSegSub">S → ① → ②</span></h3>
+    <p class="sub">출발지에서 가까운 순서로 이은 동선입니다. 지도 핀이나 칩으로 장소를 바꾸면 거리·시간·교통편이 바로 다시 계산됩니다.</p>
+    <ol id="mpSegs"></ol>
+    <p class="hint">거리는 실제 좌표의 직선거리에 도로 보정(×1.2~1.33)을 더한 어림값, 시간은 대기·환승·도보를 포함한 어림값입니다. 실시간 교통·막차·출구 번호는 <b>고덕지도·애플지도</b>에서 확인하세요.</p>
+  </section>
+
+  <aside class="ad leader" aria-label="광고 자리">
+    <div class="ad-inner">
+      <span class="ad-tag">AD · GOOGLE ADSENSE</span>
+      <p class="ad-title">동선 결과 아래 배너 자리</p>
+      <p class="ad-sub">이동 계획을 본 직후라 예약·교통 광고 전환율이 높은 위치입니다.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= TAB 5 ================= -->
+<section class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" tabindex="0">
   <div class="panel-head">
     <span class="han" aria-hidden="true">指南</span>
     <div>
-      <p class="eyebrow">TAB 04 · FIELD GUIDE</p>
+      <p class="eyebrow">TAB 05 · FIELD GUIDE</p>
       <h2>시안 실전 가이드 23편</h2>
       <p class="lead">입국·결제부터 공항·지하철, 병마용·화산, 숨은 카페거리·로컬 산책, 뤄양 당일치기, 숙소·미식, 출장 실무까지. 2026년 12월 현지 기준으로 확인한 내용을 23편으로 정리했습니다. 카테고리를 고르고 필요한 글만 펼쳐 읽으세요.</p>
     </div>
@@ -2614,7 +2878,7 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
           <span class="seal" aria-hidden="true">西安<br>手帖</span>
           <div>
             <b>시안 여행·출장 허브</b>
-            <small>현지에서 쓰는 네 가지 도구 · 실전 허브</small>
+            <small>현지에서 쓰는 다섯 가지 도구 · 실전 허브</small>
           </div>
         </div>
         <p>요금·운영시간·정책은 2026년 12월 확인 기준이며 달라질 수 있습니다. 예약과 결제 전에 박물관·관광지·공항의 공식 채널에서 다시 확인하세요. 이 페이지는 정보 제공용으로, 예약이나 결제를 대신하지 않습니다. 가이드의 가격은 성인 1인 기준이고 별도 표기가 없으면 위안(CNY)입니다. 확인한 출처는 각 탭과 가이드 본문 하단에 표기했습니다.</p>
@@ -2722,6 +2986,7 @@ function selectTab(i, focus){
   });
   panels.forEach(function(p,j){ p.classList.toggle("active", i===j); });
   if(focus) tabs[i].focus();
+  if(i === 3 && mpReady) mpRender();
   try{ sessionStorage.setItem("xh.tab", String(i)); }catch(e){}
 }
 tabs.forEach(function(t,i){
@@ -2974,6 +3239,7 @@ function renderBudget(){
   rows += '<div class="ledger-row sub"><span>1일 평균</span><b>¥'+cny(Math.round(total/days))+' · '+won(total*rate/days)+'원</b></div>';
   budgetOut.innerHTML = '<div class="ledger">'+rows+'</div>';
   renderTk();
+  if(mpReady) mpRender();
   if(courseReady) renderCourse();
 }
 function setNights(n){
@@ -2999,6 +3265,31 @@ if(chSeatEl) chSeatEl.addEventListener("change", function(){
   LS.set("xh.tk.chSeat", chSeatEl.value);
   renderBudget();
 });
+
+/* ---------- ticket categories: 한 번에 묶음 하나만 펼침 ---------- */
+var tkCatEls = $$(".tkg-cat");
+var tkCatTabs = $$(".tkc-tab");
+function tkPaintCatTabs(cid){
+  tkCatTabs.forEach(function(b){
+    var on = b.getAttribute("data-tkcat") === cid;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+tkCatEls.forEach(function(d){
+  d.addEventListener("toggle", function(){
+    if(!d.open) return;
+    tkCatEls.forEach(function(o){ if(o !== d && o.open) o.open = false; });
+    tkPaintCatTabs(d.getAttribute("data-cat"));
+  });
+});
+tkCatTabs.forEach(function(b){
+  b.addEventListener("click", function(){
+    var cid = b.getAttribute("data-tkcat");
+    tkCatEls.forEach(function(d){ d.open = d.getAttribute("data-cat") === cid; });
+    tkPaintCatTabs(cid);
+  });
+});
+tkPaintCatTabs("heritage");
 
 /* ---------- checklist ---------- */
 var cks = $$("input[data-ck]");
@@ -3112,7 +3403,7 @@ applyGuideFilter();
 $$("[data-jump]").forEach(function(btn){
   btn.addEventListener("click", function(){
     gFilter = btn.getAttribute("data-jump") || "all";
-    selectTab(3);
+    selectTab(4);
     applyGuideFilter();
     var tools = $(".guide-tools");
     if(tools) setTimeout(function(){ tools.scrollIntoView({block:"start"}); }, 60);
@@ -3126,7 +3417,7 @@ $$("[data-jump]").forEach(function(btn){
   if(!h) return;
   var target = document.getElementById(h);
   if(target && target.classList.contains("guide")){
-    selectTab(3);
+    selectTab(4);
     target.open = true;
     setTimeout(function(){ target.scrollIntoView({block:"start"}); }, 60);
   }
@@ -3343,12 +3634,14 @@ $$("#styleSeg button").forEach(function(b){
 var courseReady = false;
 var CPAREA = {east:"동부 임동", qujiang:"곡강", city:"성안", north:"성북·대명궁", far:"화산", west:"서부 근교", south:"남부 진령", yuan:"서북 근교"};
 var CPCAT = [
-  {id:"heritage", ic:"🏛️", name:"대표 유적·박물관"},
-  {id:"nature",   ic:"⛰️", name:"시내 산·공연·테마"},
-  {id:"cafe",     ic:"☕", name:"카페거리·골목 산책"},
-  {id:"art",      ic:"🎨", name:"예술구·로컬시장·야식"},
-  {id:"outer",    ic:"🚗", name:"시안 외곽·근교"}
+  {id:"heritage", ic:"🏛️", name:"대표 유적·박물관", tab:"유적·박물관"},
+  {id:"nature",   ic:"⛰️", name:"시내 산·공연·테마", tab:"산·공연"},
+  {id:"cafe",     ic:"☕", name:"카페거리·골목 산책", tab:"카페·골목"},
+  {id:"art",      ic:"🎨", name:"예술구·로컬시장·야식", tab:"예술·시장"},
+  {id:"outer",    ic:"🚗", name:"시안 외곽·근교", tab:"외곽·근교"}
 ];
+var cpCat = LS.get("xh.cpcat","heritage");
+if(!CPCAT.some(function(c){ return c.id === cpCat; })) cpCat = "heritage";
 var CP = [
   {id:"bmy",     name:"병마용·리산원",     cat:"heritage", area:"east",    slots:["m"],     hint:"¥120~"},
   {id:"wall",    name:"시안 성벽",         cat:"heritage", area:"city",    slots:["e"],     hint:"¥54~"},
@@ -3451,22 +3744,30 @@ function paintCp(){
   if(!el) return;
   var byCat = {};
   CP.forEach(function(p){ (byCat[p.cat] = byCat[p.cat] || []).push(p); });
-  el.innerHTML = CPCAT.map(function(c){
+  var tabs = CPCAT.map(function(c){
     var list = byCat[c.id] || [];
     var onN = list.filter(function(p){ return cpPicked(p.id); }).length;
-    return '<div class="cp-cat" data-cp-cat="'+c.id+'">'+
-      '<p class="cp-cat-h"><span class="cp-cat-ic" aria-hidden="true">'+c.ic+'</span>'+c.name+
-      '<em class="'+(onN ? "on" : "")+'">선택 '+onN+'/'+list.length+'</em></p>'+
-      '<div class="cp-chips">'+list.map(function(p){
-        var on = cpPicked(p.id);
-        var fee = on ? cpSum(p.id) : 0;
-        return '<button type="button" class="cp-chip" data-cp="'+p.id+'" aria-pressed="'+(on?"true":"false")+'">'+
-          '<span class="cp-tick" aria-hidden="true">✓</span>'+
-          '<span class="cp-name">'+(p.chip || p.name)+'</span>'+
-          '<span class="cp-fee">'+((on && fee) ? "¥"+cny(fee) : p.hint)+'</span>'+
-        '</button>';
-      }).join("")+'</div></div>';
+    return '<button type="button" class="cp-cat-tab" data-cpcat="'+c.id+'" aria-pressed="'+(c.id === cpCat ? "true" : "false")+'">'+
+      '<span class="cp-cat-ic" aria-hidden="true">'+c.ic+'</span><span class="cp-cat-name">'+c.tab+'</span>'+
+      '<em class="'+(onN ? "on" : "")+'">'+onN+'</em></button>';
   }).join("");
+  el.innerHTML = '<div class="cp-cat-tabs" role="group" aria-label="장소 카테고리 전환">'+tabs+'</div>'+
+    CPCAT.map(function(c){
+      var list = byCat[c.id] || [];
+      var onN = list.filter(function(p){ return cpPicked(p.id); }).length;
+      return '<div class="cp-cat" data-cp-cat="'+c.id+'"'+(c.id === cpCat ? "" : " hidden")+'>'+
+        '<p class="cp-cat-h"><span class="cp-cat-ic" aria-hidden="true">'+c.ic+'</span>'+c.name+
+        '<em class="'+(onN ? "on" : "")+'">선택 '+onN+'/'+list.length+'</em></p>'+
+        '<div class="cp-chips">'+list.map(function(p){
+          var on = cpPicked(p.id);
+          var fee = on ? cpSum(p.id) : 0;
+          return '<button type="button" class="cp-chip" data-cp="'+p.id+'" aria-pressed="'+(on?"true":"false")+'">'+
+            '<span class="cp-tick" aria-hidden="true">✓</span>'+
+            '<span class="cp-name">'+(p.chip || p.name)+'</span>'+
+            '<span class="cp-fee">'+((on && fee) ? "¥"+cny(fee) : p.hint)+'</span>'+
+          '</button>';
+        }).join("")+'</div></div>';
+    }).join("");
   var mc = $("#modeCount");
   if(mc) mc.textContent = CP.filter(function(p){ return cpPicked(p.id); }).length+"곳";
 }
@@ -3964,7 +4265,14 @@ $$(".mode-switch button").forEach(function(b){
   var chips = $("#cpChips");
   if(chips){
     chips.addEventListener("click", function(e){
-      var b = e.target && e.target.closest ? e.target.closest("[data-cp]") : null;
+      if(!e.target || !e.target.closest) return;
+      var t = e.target.closest("[data-cpcat]");
+      if(t){
+        var cid = t.getAttribute("data-cpcat");
+        if(cid && cid !== cpCat){ cpCat = cid; LS.set("xh.cpcat", cpCat); paintCp(); }
+        return;
+      }
+      var b = e.target.closest("[data-cp]");
       if(!b) return;
       var id = b.getAttribute("data-cp");
       cpSet(id, !cpPicked(id));
@@ -3982,6 +4290,527 @@ paintCp();
 
 applyMode();
 courseReady = true;
+
+/* ---------- 동선 지도 (TAB 04) ---------- */
+var MP_W = 780, MP_H = 560, MP_PAD = 26;
+var MP_NUM = ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩","⑪","⑫","⑬","⑭","⑮","⑯","⑰","⑱","⑲","⑳","㉑","㉒","㉓"];
+var MP_ORIGINS = [
+  {id:"bell",    name:"종루·성안 중심",   short:"종루",     lat:34.2610, lon:108.9420, st:"종루",     lines:["2","6"]},
+  {id:"yongning",name:"영녕문(남문)",    short:"영녕문",   lat:34.2534, lon:108.9423, st:"영녕문",   lines:["2"]},
+  {id:"qujiang", name:"곡강(대안탑)",    short:"곡강",     lat:34.2198, lon:108.9594, st:"대안탑",   lines:["3","4"]},
+  {id:"gaoxin",  name:"고신구(비즈니스)", short:"고신구",   lat:34.2230, lon:108.8830, st:"과기로",   lines:["3","6"]},
+  {id:"north",   name:"시안북역(KTX)",   short:"시안북역", lat:34.3766, lon:108.9407, st:"시안북역", lines:["2","4","14"]},
+  {id:"airport", name:"시안셴양공항(T5)", short:"공항 T5",  lat:34.4470, lon:108.7520, st:"공항(T5)", lines:["14"]}
+];
+var MP_SPOT = {
+  bmy:          {lat:34.3850, lon:109.2731, st:"화칭츠",     ln:["9"],    walk:"602路 버스 15분"},
+  wall:         {lat:34.2534, lon:108.9423, st:"영녕문",     ln:["2"]},
+  tower:        {lat:34.2610, lon:108.9420, st:"종루",       ln:["2","6"]},
+  museum:       {lat:34.2253, lon:108.9514, st:"소자이",     ln:["2","3"], walk:"도보 8분"},
+  indoor:       {lat:34.2548, lon:108.9527, st:"영녕문",     ln:["2"],    walk:"도보 10분"},
+  hq:           {lat:34.3650, lon:109.2072, st:"화칭츠",     ln:["9"],    walk:"游613 버스 10분"},
+  pagoda:       {lat:34.2198, lon:108.9594, st:"대안탑",     ln:["3","4"]},
+  furong:       {lat:34.2149, lon:108.9691, st:"대당부용원", ln:["4"]},
+  huashan:      {lat:34.4833, lon:110.0833, st:"화산북",     ln:["고속철"], rail:true, walk:"셔틀 20분"},
+  laocaichang:  {lat:34.2570, lon:108.9670, st:"허핑먼",     ln:["4"],    walk:"D출구 도보 9분"},
+  defuxiang:    {lat:34.2500, lon:108.9430, st:"융닝먼",     ln:["2"],    walk:"도보 8분"},
+  shunchengxiang:{lat:34.2500, lon:108.9380, st:"융닝먼",    ln:["2"],    walk:"도보 5분"},
+  taiyangmiaomen:{lat:34.2590, lon:108.9330, st:"광지제",    ln:["6"],    walk:"도보 13분"},
+  dahua1935:    {lat:34.2720, lon:108.9770, st:"한위안뎬",   ln:["4"],    walk:"C1출구 도보 5분"},
+  xicang:       {lat:34.2630, lon:108.9290, st:"사금교",     ln:["1"],    walk:"B출구 도보 10분"},
+  xiying:       {lat:34.2200, lon:108.9880, st:"북지터우",   ln:["3"],    walk:"D출구 도보 7분"},
+  yongxingfang: {lat:34.2660, lon:108.9620, st:"차오양먼",   ln:["1"],    walk:"도보 10분"},
+  yuanjiacun:   {lat:34.4730, lon:108.4720, st:"성북여객역", ln:["버스"], walk:"직통버스 약 60분"},
+  nanwutai:     {lat:34.0080, lon:108.9880, st:"웨이취난",   ln:["2"],    walk:"730路 버스 40분"},
+  cuihuashan:   {lat:33.9950, lon:109.0000, st:"웨이취난",   ln:["2"],    walk:"905路 버스 50분"},
+  qinlingzoo:   {lat:34.0350, lon:108.8600, st:"웨이취난",   ln:["2"],    walk:"버스·택시 20분"},
+  famensi:      {lat:34.4399, lon:107.9045, st:"법문사",     ln:["고속철"], rail:true, walk:"셔틀 15분"},
+  qianling:     {lat:34.5744, lon:108.2142, st:"건현",       ln:["고속철"], rail:true, walk:"택시 20분"}
+};
+var MP_VIEWS = {
+  city:{lon0:108.875, lon1:109.005, lat0:34.200, lat1:34.285, label:"시내 확대"},
+  wide:{lon0:107.840, lon1:110.160, lat0:33.940, lat1:34.640, label:"광역 전체"}
+};
+var MP_VW = 780, MP_VH = 560;
+var MP_AREAS = [
+  {v:"city", n:"성안 城內", c:[108.9328,34.2648], r:[1.0,0.8]},
+  {v:"city", n:"곡강 曲江", c:[108.9730,34.2100], r:[2.6,1.9]},
+  {v:"city", n:"임동",      c:[109.0000,34.2720], r:[2.2,1.6]},
+  {v:"city", n:"대명궁",    c:[108.9850,34.2950], r:[1.9,1.3]},
+  {v:"wide", n:"병마용·린퉁", c:[109.2550,34.3800], r:[8,5]},
+  {v:"wide", n:"화산",        c:[110.0700,34.4850], r:[8,5]},
+  {v:"wide", n:"진령(남부)",  c:[108.9700,34.0200], r:[18,6]},
+  {v:"wide", n:"건릉·법문사", c:[108.0800,34.5000], r:[13,6]},
+  {v:"wide", n:"공항",        c:[108.7600,34.4450], r:[7,4]},
+  {v:"wide", n:"위안자춘",   c:[108.4700,34.4700], r:[6,4]}
+];
+var MP_METRO = {
+  "1":[[108.8500,34.2690],[108.8900,34.2700],[108.9250,34.2700],[108.9330,34.2650],[108.9460,34.2660],[108.9570,34.2680],[108.9760,34.2680],[109.0000,34.2640],[109.0400,34.2650]],
+  "2":[[108.9407,34.3766],[108.9420,34.3200],[108.9450,34.2960],[108.9450,34.2700],[108.9420,34.2610],[108.9423,34.2534],[108.9420,34.2440],[108.9450,34.2253],[108.9450,34.2000],[108.9450,34.1600]],
+  "3":[[108.8600,34.2450],[108.8900,34.2300],[108.9200,34.2270],[108.9450,34.2236],[108.9596,34.2186],[108.9720,34.2300],[108.9840,34.2420],[108.9880,34.2540],[108.9800,34.2640],[108.9700,34.2800]],
+  "4":[[108.9407,34.3766],[108.9500,34.3300],[108.9600,34.2960],[108.9600,34.2700],[108.9570,34.2600],[108.9570,34.2530],[108.9580,34.2400],[108.9596,34.2186],[108.9691,34.2149],[108.9760,34.2050]],
+  "6":[[108.8850,34.2280],[108.9130,34.2330],[108.9150,34.2420],[108.9280,34.2600],[108.9370,34.2600],[108.9450,34.2610],[108.9620,34.2593],[109.0000,34.2530],[109.0600,34.2700]]
+};
+var MP_WALL = {lon0:108.9290, lon1:108.9585, lat0:34.2530, lat1:34.2700};
+var MP_CLUSTER = {lat:34.2590, lon:108.9440};
+var mpOriginId = LS.get("xh.map.origin","bell");
+if(!MP_ORIGINS.some(function(o){ return o.id === mpOriginId; })) mpOriginId = "bell";
+var mpMode = LS.get("xh.map.mode","metro") === "car" ? "car" : "metro";
+var mpViewPref = LS.get("xh.map.view","city");
+if(["auto","city","wide"].indexOf(mpViewPref) < 0) mpViewPref = "auto";
+var mpGps = null;
+var mpReady = false;
+
+function mpHav(a,b){
+  var R = 6371, rad = Math.PI/180;
+  var dLat = (b.lat-a.lat)*rad, dLon = (b.lon-a.lon)*rad;
+  var h = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));
+}
+function mpSpot(id){ return MP_SPOT[id] || {lat:0, lon:0, st:"", ln:[]}; }
+function mpOrigin(){
+  if(mpOriginId === "gps" && mpGps){
+    return {id:"gps", name:"현재 위치(GPS)", short:"현재 위치", lat:mpGps.lat, lon:mpGps.lon, st:"", lines:[], gps:true};
+  }
+  return MP_ORIGINS.filter(function(o){ return o.id === mpOriginId; })[0] || MP_ORIGINS[0];
+}
+function mpRoad(km){ return km * (km > 20 ? 1.2 : 1.33); }
+function mpMin(km, mode){
+  if(mode === "car") return Math.max(4, Math.round(4 + km/(km > 15 ? 48 : 24)*60));
+  if(km <= 30) return Math.max(6, Math.round(11 + km/26*60));
+  if(km <= 70) return Math.round(20 + km/38*60);
+  return Math.round(30 + km/120*60 + 15);
+}
+function mpDur(m){
+  m = Math.max(0, Math.round(m));
+  if(m < 60) return m + "분";
+  var h = Math.floor(m/60), r = m%60;
+  return h + "시간" + (r ? " " + r + "분" : "");
+}
+function mpClusterOn(b){ return (b.lon1-b.lon0) > 0.4; }
+function mpPinPos(item, p, b, ci, cn){
+  var sp = mpSpot(item.id);
+  if(mpClusterOn(b) && mpInCity(sp)){
+    var ang = -Math.PI/2 + (2*Math.PI*ci)/Math.max(1, cn);
+    var rad = 25 + 6*Math.floor(ci/8);
+    return {x:p.x(MP_CLUSTER.lon) + Math.cos(ang)*rad, y:p.y(MP_CLUSTER.lat) + Math.sin(ang)*rad, cl:true};
+  }
+  return {x:p.x(sp.lon), y:p.y(sp.lat), cl:false};
+}
+function mpInBounds(pt, b){
+  return pt.lat >= b.lat0 && pt.lat <= b.lat1 && pt.lon >= b.lon0 && pt.lon <= b.lon1;
+}
+function mpInCity(pt){
+  var v = MP_VIEWS.city;
+  return pt.lat >= v.lat0 && pt.lat <= v.lat1 && pt.lon >= v.lon0 && pt.lon <= v.lon1;
+}
+function mpEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function mpFitBounds(o, order){
+  var lats = [o.lat], lons = [o.lon];
+  order.forEach(function(it){ var sp = mpSpot(it.id); lats.push(sp.lat); lons.push(sp.lon); });
+  var lat0 = Math.min.apply(null,lats), lat1 = Math.max.apply(null,lats);
+  var lon0 = Math.min.apply(null,lons), lon1 = Math.max.apply(null,lons);
+  var cos = Math.cos((lat0+lat1)/2*Math.PI/180);
+  var minLat = 0.085, minLon = minLat/cos;
+  var clat = (lat0+lat1)/2, clon = (lon0+lon1)/2;
+  if(lat1-lat0 < minLat){ lat0 = clat-minLat/2; lat1 = clat+minLat/2; }
+  if(lon1-lon0 < minLon){ lon0 = clon-minLon/2; lon1 = clon+minLon/2; }
+  var padLat = (lat1-lat0)*0.12 + 0.004, padLon = (lon1-lon0)*0.12 + 0.004;
+  return {lon0:lon0-padLon, lon1:lon1+padLon, lat0:lat0-padLat, lat1:lat1+padLat, label:"자동 맞춤"};
+}
+function mpProj(bounds){
+  var v = bounds;
+  var cos = Math.cos((v.lat0+v.lat1)/2*Math.PI/180);
+  var wDeg = (v.lon1-v.lon0)*cos, hDeg = v.lat1-v.lat0;
+  MP_VW = 780;
+  MP_VH = Math.round(Math.max(330, Math.min(620, MP_VW*hDeg/wDeg)));
+  var k = Math.min((MP_VW-2*MP_PAD)/wDeg, (MP_VH-2*MP_PAD)/hDeg);
+  var ox = (MP_VW - wDeg*k)/2, oy = (MP_VH - hDeg*k)/2;
+  return {
+    k:k,
+    x:function(lon){ return ox + (lon - v.lon0)*cos*k; },
+    y:function(lat){ return oy + (v.lat1 - lat)*k; },
+    kmpx:111.32/k
+  };
+}
+function mpClampX(v){ return Math.max(MP_PAD+8, Math.min(MP_VW-MP_PAD-8, v)); }
+function mpClampY(v){ return Math.max(MP_PAD+8, Math.min(MP_VH-MP_PAD-8, v)); }
+function mpViewNow(o, order){
+  if(mpViewPref === "city") return MP_VIEWS.city;
+  if(mpViewPref === "wide") return MP_VIEWS.wide;
+  return mpFitBounds(o, order);
+}
+function mpRouteHtml(o, s, roadKm, same){
+  if(same) return '<span class="mp-chipm">도보</span>출발지와 같은 자리 · ' + (mpMode === "car" ? "차를 부를 필요 없음" : "걸어서 바로");
+  if(mpMode === "car"){
+    return '<span class="mp-chipm">' + (o.id === "gps" ? "디디택시" : "자차·디디") + '</span>' +
+      (roadKm > 15 ? "고속도로 포함 " : "도심 도로 ") + roadKm.toFixed(1) + "km" +
+      (roadKm > 15 ? " · 주차장 먼저 확인" : "");
+  }
+  if(!o.st) return '<span class="mp-chipm">GPS</span>가까운 역·정류장은 지도 앱에서 확인';
+  if(s.rail) return '<span class="mp-chipm">고속철</span>시안북역 경유 → ' + mpEsc(s.st) + '역' + (s.walk ? ' · ' + mpEsc(s.walk) : '');
+  if(s.ln && s.ln[0] === "버스") return '<span class="mp-chipm">버스</span>' + mpEsc(s.st) + ' ' + mpEsc(s.walk || '');
+  var destLine = (s.ln && s.ln[0]) ? s.ln[0] : "2";
+  var shared = (s.ln || []).filter(function(l){ return o.lines.indexOf(l) >= 0; })[0];
+  var out;
+  if(o.st === s.st){
+    out = '<span class="mp-chipm">도보</span>출발지와 같은 역 · ' + mpEsc(o.st);
+  } else if(shared){
+    out = '<span class="mp-chipm">' + shared + '호선</span>' + mpEsc(o.st) + ' → ' + mpEsc(s.st);
+  } else {
+    out = '<span class="mp-chipm">' + (o.lines[0] || "2") + '호선</span>' + mpEsc(o.st) +
+          ' → <span class="mp-chipm">' + destLine + '호선</span>' + mpEsc(s.st) + ' · 환승 1회';
+  }
+  if(s.walk) out += ' · ' + mpEsc(s.walk);
+  return out;
+}
+function mpLinkAmap(a, b, labelA, labelB){
+  return "https://uri.amap.com/navigation?from=" + a.lon.toFixed(5) + "," + a.lat.toFixed(5) + "," + encodeURIComponent(labelA) +
+    "&to=" + b.lon.toFixed(5) + "," + b.lat.toFixed(5) + "," + encodeURIComponent(labelB) +
+    "&mode=" + (mpMode === "car" ? "car" : "bus") + "&policy=1&coordinate=wgs84&callnative=1&src=xianhub";
+}
+function mpLinkApple(a, b){
+  return "https://maps.apple.com/?saddr=" + a.lat.toFixed(5) + "," + a.lon.toFixed(5) +
+    "&daddr=" + b.lat.toFixed(5) + "," + b.lon.toFixed(5) + "&dirflg=" + (mpMode === "car" ? "d" : "r");
+}
+
+function mpSvgBg(bounds, p){
+  var spanLon = bounds.lon1-bounds.lon0;
+  var areaView = spanLon > 0.4 ? "wide" : "city";
+  var out = '<rect class="mp-paper" x="0" y="0" width="' + MP_VW + '" height="' + MP_VH + '" rx="13"></rect>';
+  out += '<rect x="0" y="0" width="' + MP_VW + '" height="' + MP_VH + '" fill="url(#mpDotGrid)" rx="13"></rect>';
+  MP_AREAS.forEach(function(a){
+    if(a.v !== areaView) return;
+    var cx = p.x(a.c[0]), cy = p.y(a.c[1]), rx = a.r[0]*p.k/111.32, ry = a.r[1]*p.k/111.32;
+    out += '<ellipse class="mp-terrain" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '"></ellipse>';
+  });
+  if(parseFloat(bounds.lon1) - parseFloat(bounds.lon0) <= 0.16){
+    Object.keys(MP_METRO).forEach(function(ln){
+      var pts = MP_METRO[ln].map(function(c){ return p.x(c[0]).toFixed(1) + "," + p.y(c[1]).toFixed(1); }).join(" ");
+      out += '<polyline class="mp-metro-case" points="' + pts + '"></polyline>';
+      out += '<polyline class="mp-metro mp-m' + ln + '" points="' + pts + '"></polyline>';
+    });
+  } else {
+    var ccx = p.x(MP_CLUSTER.lon), ccy = p.y(MP_CLUSTER.lat);
+    out += '<circle class="mp-cluster" cx="' + ccx.toFixed(1) + '" cy="' + ccy.toFixed(1) + '" r="38"></circle>';
+    out += '<text class="mp-terrain-lab" x="' + ccx.toFixed(1) + '" y="' + (ccy+52).toFixed(1) + '">시안 시내</text>';
+  }
+  (function(){
+    var x0 = p.x(MP_WALL.lon0), x1 = p.x(MP_WALL.lon1), y0 = p.y(MP_WALL.lat1), y1 = p.y(MP_WALL.lat0);
+    out += '<rect class="mp-wall" x="' + x0.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (x1-x0).toFixed(1) + '" height="' + (y1-y0).toFixed(1) + '" rx="4"></rect>';
+    if(areaView === "city"){
+      out += '<rect class="mp-wall-in" x="' + (x0+4).toFixed(1) + '" y="' + (y0+4).toFixed(1) + '" width="' + (x1-x0-8).toFixed(1) + '" height="' + (y1-y0-8).toFixed(1) + '" rx="2"></rect>';
+      out += '<path class="mp-gate" d="M' + p.x(108.9423).toFixed(1) + ' ' + (y1-3).toFixed(1) + 'v6 M' + p.x(108.9437).toFixed(1) + ' ' + (y0-3).toFixed(1) + 'v6 M' + (x0-3).toFixed(1) + ' ' + p.y(34.2610).toFixed(1) + 'h6 M' + (x1-3).toFixed(1) + ' ' + p.y(34.2610).toFixed(1) + 'h6"></path>';
+    }
+  })();
+  MP_AREAS.forEach(function(a){
+    if(a.v !== areaView) return;
+    var ry2 = a.r[1]*p.k/111.32;
+    out += '<text class="mp-terrain-lab" x="' + p.x(a.c[0]).toFixed(1) + '" y="' + (p.y(a.c[1]) + (a.v === "wide" ? ry2*0.72 + 9 : 3)).toFixed(1) + '">' + a.n + '</text>';
+  });
+  /* compass + scale */
+  out += '<g transform="translate(' + (MP_VW-42) + ',' + 34 + ')">' +
+    '<path class="mp-compass" d="M0 -14 L5 4 L0 0 L-5 4 Z"></path>' +
+    '<text class="mp-compass-tx" y="18">N</text></g>';
+  var cands = [1,2,5,10,20,50,100];
+  var barKm = cands.filter(function(k){ return k/p.kmpx >= 46 && k/p.kmpx <= 130; }).pop() || cands[0];
+  var barPx = barKm/p.kmpx;
+  var bx = MP_PAD, by = MP_VH-20;
+  out += '<g><path class="mp-scale" d="M' + bx + ' ' + by + 'h' + barPx.toFixed(1) + 'M' + bx + ' ' + (by-4) + 'v8 M' + (bx+barPx).toFixed(1) + ' ' + (by-4) + 'v8"></path>' +
+    '<text class="mp-scale-tx" x="' + (bx+barPx/2).toFixed(1) + '" y="' + (by-7) + '">' + barKm + 'km</text></g>';
+  return out;
+}
+
+function mpSvgRoute(o, order, p, b){
+  var out = "", prev = {lat:o.lat, lon:o.lon};
+  function ptOf(sp){
+    if(mpClusterOn(b) && mpInCity(sp)) return {x:p.x(MP_CLUSTER.lon), y:p.y(MP_CLUSTER.lat)};
+    return {x:p.x(sp.lon), y:p.y(sp.lat)};
+  }
+  order.forEach(function(item){
+    var s = mpSpot(item.id);
+    var A = mpClusterOn(b) && mpInCity(prev) ? {x:p.x(MP_CLUSTER.lon), y:p.y(MP_CLUSTER.lat)} : {x:p.x(prev.lon), y:p.y(prev.lat)};
+    var B = ptOf(s);
+    var x1 = mpClampX(A.x), y1 = mpClampY(A.y);
+    var x2 = mpClampX(B.x), y2 = mpClampY(B.y);
+    var dx = x2-x1, dy = y2-y1, len = Math.sqrt(dx*dx+dy*dy) || 1;
+    var cx = (x1+x2)/2 - dy/len*Math.min(34, len*0.14);
+    var cy = (y1+y2)/2 + dx/len*Math.min(34, len*0.14);
+    var d = "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1);
+    out += '<path class="mp-route-halo" d="' + d + '"></path>';
+    out += '<path class="mp-route' + (mpMode === "car" ? "" : " dash") + '" d="' + d + '" marker-end="url(#mpArrow)"></path>';
+    prev = s;
+  });
+  return out;
+}
+
+function mpSvgPins(o, order, p, b0){
+  var out = "";
+  var sel = {};
+  order.forEach(function(item, i){ sel[item.id] = i; });
+  /* unselected dots */
+  CP.forEach(function(item){
+    if(sel[item.id] !== undefined) return;
+    var s = mpSpot(item.id);
+    if(s.lat === 0) return;
+    if(mpClusterOn(b0) && mpInCity(s)) return;
+    var x = p.x(s.lon), y = p.y(s.lat);
+    if(x < MP_PAD || x > MP_VW-MP_PAD || y < MP_PAD || y > MP_VH-MP_PAD) return;
+    out += '<g class="mp-pin" data-mp="' + item.id + '" tabindex="0" role="button" aria-label="' + mpEsc(item.name) + ' 추가">' +
+      '<title>' + mpEsc(item.name) + ' · 눌러서 동선에 추가</title>' +
+      '<circle class="mp-dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.2"></circle></g>';
+  });
+  /* start pin */
+  var sx = mpClampX(p.x(o.lon)), sy = mpClampY(p.y(o.lat));
+  out += '<g class="mp-pin" data-mp-start="1" tabindex="0" role="button" aria-label="출발지 ' + mpEsc(o.name) + '">' +
+    '<title>출발 · ' + mpEsc(o.name) + '</title>' +
+    '<rect class="mp-start-bg" x="' + (sx-11).toFixed(1) + '" y="' + (sy-11).toFixed(1) + '" width="22" height="22" rx="6"></rect>' +
+    '<text class="mp-start-tx" x="' + sx.toFixed(1) + '" y="' + (sy+0.5).toFixed(1) + '">S</text></g>';
+  /* selected numbered pins */
+  var boxes = [];
+  function mpTake(x, y, w, h){
+    for(var b=0;b<boxes.length;b++){
+      var o2 = boxes[b];
+      if(x < o2.x+o2.w && x+w > o2.x && y < o2.y+o2.h && y+h > o2.y) return false;
+    }
+    boxes.push({x:x, y:y, w:w, h:h});
+    return true;
+  }
+  var clTotal = 0;
+  order.forEach(function(item){ if(mpClusterOn(b0) && mpInCity(mpSpot(item.id))) clTotal++; });
+  var clIdx = 0;
+  order.forEach(function(item, i){
+    var s = mpSpot(item.id);
+    var pp = mpPinPos(item, p, b0, clIdx, clTotal);
+    if(pp.cl) clIdx++;
+    var rx = pp.x, ry = pp.y;
+    var br = pp.cl ? 9 : 10.5;
+    var off = (rx < MP_PAD+10 || rx > MP_VW-MP_PAD-10 || ry < MP_PAD+10 || ry > MP_VH-MP_PAD-10) ? " mp-off" : "";
+    var x = mpClampX(rx), y = mpClampY(ry);
+    out += '<g class="mp-pin" data-mp="' + item.id + '" tabindex="0" role="button" aria-label="' + (i+1) + '번 ' + mpEsc(item.name) + ' 빼기">' +
+      '<title>' + (i+1) + '. ' + mpEsc(item.name) + ' · 눌러서 동선에서 빼기</title>' +
+      '<circle class="mp-badge-bg' + off + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + br + '"></circle>' +
+      '<text class="mp-badge-tx" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '">' + (i+1) + '</text>';
+    if(pp.cl){ out += '</g>'; return; }
+    var lab = mpEsc(item.chip || item.name);
+    var lw = lab.replace(/&[a-z]+;/g,"x").length * 5.6 + 6;
+    var cands = [
+      {dx:14, dy:-9, an:"start"}, {dx:14, dy:14, an:"start"},
+      {dx:-14, dy:-9, an:"end"}, {dx:-14, dy:14, an:"end"}
+    ];
+    var placed = false;
+    for(var c=0;c<cands.length && !placed;c++){
+      var cd = cands[c];
+      var lx = x + cd.dx, ly = y + cd.dy;
+      var bx = cd.an === "end" ? lx - lw : lx;
+      if(lx < 4 || lx > MP_VW-4) continue;
+      if(bx < 2 || bx+lw > MP_VW-2 || ly < 10 || ly > MP_VH-4) continue;
+      if(mpTake(bx, ly-9, lw, 13)){ out += '<text class="mp-pin-lab" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + cd.an + '">' + lab + '</text>'; placed = true; }
+    }
+    out += '</g>';
+  });
+  return out;
+}
+
+function mpPaintOrigins(){
+  var el = $("#mpOrigins");
+  if(!el) return;
+  el.innerHTML = MP_ORIGINS.map(function(o){
+    var on = mpOriginId === o.id;
+    return '<button type="button" class="mp-ori" data-mpori="' + o.id + '" aria-pressed="' + (on ? "true" : "false") + '">' + mpEsc(o.name) + '</button>';
+  }).join("");
+  var gps = $("#mpGps");
+  if(gps) gps.setAttribute("aria-pressed", mpOriginId === "gps" ? "true" : "false");
+}
+function mpPaintModes(){
+  $$("#mpMode button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mp-mode") === mpMode ? "true" : "false"); });
+  $$("#mpViews button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mp-view") === mpViewPref ? "true" : "false"); });
+}
+function mpSay(msg, warn){
+  var el = $("#mpStatus");
+  if(!el) return;
+  el.innerHTML = msg;
+  el.classList.toggle("is-warn", !!warn);
+}
+
+function mpRender(){
+  if(!mpReady) return;
+  var o = mpOrigin();
+  var picked = CP.filter(function(p){ return cpPicked(p.id); });
+  var rest = picked.slice(), order = [], cur = {lat:o.lat, lon:o.lon};
+  while(rest.length){
+    var bi = 0, bd = Infinity;
+    for(var j=0;j<rest.length;j++){
+      var dd = mpHav(cur, mpSpot(rest[j].id));
+      if(dd < bd){ bd = dd; bi = j; }
+    }
+    var pick = rest.splice(bi,1)[0];
+    order.push(pick);
+    cur = mpSpot(pick.id);
+  }
+  var bounds = mpViewNow(o, order);
+  var p = mpProj(bounds);
+  var svg = $("#mpLayers");
+  if(svg){
+    var svgEl = $("#mpSvg");
+    if(svgEl) svgEl.setAttribute("viewBox", "0 0 " + MP_VW + " " + MP_VH);
+    svg.innerHTML = mpSvgBg(bounds, p) + mpSvgRoute(o, order, p, bounds) + mpSvgPins(o, order, p, bounds);
+  }
+  mpPaintModes();
+  /* chips */
+  var chipEl = $("#mpChips");
+  if(chipEl){
+    var pos = {};
+    order.forEach(function(item, i){ pos[item.id] = i+1; });
+    chipEl.innerHTML = CPCAT.map(function(c){
+      var list = CP.filter(function(p2){ return p2.cat === c.id; });
+      return '<div class="mp-cat-row"><p>' + c.ic + ' ' + c.tab + '</p><div class="mp-chiprow">' +
+        list.map(function(item){
+          var on = pos[item.id] !== undefined;
+          return '<button type="button" class="mp-chip" data-mp-chip="' + item.id + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+            '<span class="mp-n">' + (on ? pos[item.id] : "+") + '</span>' + mpEsc(item.chip || item.name) + '</button>';
+        }).join("") + '</div></div>';
+    }).join("");
+  }
+  var cnt = $("#mpCount");
+  if(cnt) cnt.textContent = order.length + "곳";
+  /* segments */
+  var segEl = $("#mpSegs");
+  var totalKm = 0, totalMin = 0;
+  var rows = [];
+  var from = {lat:o.lat, lon:o.lon, name:o.name, st:o.st, lines:o.lines, id:o.id, gps:!!o.gps};
+  order.forEach(function(item, i){
+    var s = mpSpot(item.id);
+    var km = mpHav(from, s);
+    var road = mpRoad(km);
+    var same = km < 0.15;
+    var mins = same ? 4 : mpMin(road, mpMode);
+    totalKm += road; totalMin += mins;
+    var label = MP_NUM[i] || String(i+1);
+    var fromLab = i === 0 ? "S" : MP_NUM[i-1];
+    rows.push('<li class="mp-seg" data-mp-seg="' + item.id + '">' +
+      '<div class="mp-seg-top">' +
+        '<span class="mp-seg-ix">' + fromLab + " → " + label + '</span>' +
+        '<span class="mp-seg-to">' + mpEsc(item.name) + '</span>' +
+        '<span class="mp-seg-badges"><b class="mp-badge-min">' + (same ? "🚶 " : (mpMode === "car" ? "🚕 " : "🚇 ")) + mins + '분</b>' +
+        '<span class="mp-badge-km">' + (same ? "같은 자리" : road.toFixed(1) + 'km') + '</span></span>' +
+      '</div>' +
+      '<div class="mp-seg-route">' + mpRouteHtml(from, s, road, same) +
+        '<span class="mp-km2">' + (same ? '출발지와 같은 지점' : '직선 ' + km.toFixed(1) + 'km · 도로 보정 ' + road.toFixed(1) + 'km') + '</span></div>' +
+      '<div class="mp-seg-links">' +
+        '<a class="mp-link" href="' + mpEsc(mpLinkAmap(from, s, from.name, item.name)) + '" target="_blank" rel="noopener">고덕지도 길찾기</a>' +
+        '<a class="mp-link" href="' + mpEsc(mpLinkApple(from, s)) + '" target="_blank" rel="noopener">애플지도</a>' +
+      '</div></li>');
+    from = {lat:s.lat, lon:s.lon, name:item.name, st:s.st, lines:s.ln, id:item.id};
+  });
+  if(segEl){
+    segEl.innerHTML = order.length ? rows.join("") :
+      '<li class="mp-empty"><b>아직 고른 장소가 없습니다</b>지도 위 점을 누르거나 아래 칩을 켜면 여기에 구간별 동선이 나옵니다. 탭 03 코스 플래너의 선택과 같은 값입니다.</li>';
+  }
+  var sub = $("#mpSegSub");
+  if(sub){
+    sub.textContent = order.length ? ("S → " + order.map(function(x,i){ return MP_NUM[i] || (i+1); }).join(" → ") + " · 약 " + mpDur(totalMin) + " · " + totalKm.toFixed(1) + "km") : "S → ① → ②";
+  }
+  var modeLab = mpMode === "car" ? "자차·디디택시" : "지하철·도보";
+  var msg = "출발 <b>" + mpEsc(o.name) + "</b> · " + modeLab + " · <b>" + order.length + "곳</b>";
+  if(order.length) msg += " · 이동 약 <b>" + mpDur(totalMin) + " 도로 " + totalKm.toFixed(1) + "km</b>";
+  if(mpViewPref === "auto"){
+    msg += " · " + bounds.label;
+  } else {
+    msg += " · " + (mpViewPref === "city" ? MP_VIEWS.city.label : MP_VIEWS.wide.label);
+  }
+  var offN = 0;
+  order.forEach(function(it){ var sp = mpSpot(it.id); if(!mpInBounds(sp, bounds)) offN++; });
+  if(!mpInBounds(o, bounds)) offN++;
+  if(offN) msg += ' · <b>화면 밖 ' + offN + '곳</b>은 가장자리에 표시 — 광역/자동으로 넓혀 보세요';
+  mpSay(msg);
+}
+
+function mpSetOrigin(id){
+  mpOriginId = id;
+  if(id !== "gps") LS.set("xh.map.origin", id);
+  mpPaintOrigins();
+  mpRender();
+}
+(function(){
+  var org = $("#mpOrigins");
+  if(org){
+    org.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-mpori]") : null;
+      if(!b) return;
+      mpSetOrigin(b.getAttribute("data-mpori"));
+    });
+  }
+  var gps = $("#mpGps");
+  if(gps){
+    gps.addEventListener("click", function(){
+      if(mpOriginId === "gps" && mpGps){ mpSetOrigin("bell"); return; }
+      if(!navigator.geolocation){
+        mpSay("이 환경에서는 위치를 받을 수 없어 <b>종루·성안</b>에서 시작합니다.", true);
+        mpSetOrigin("bell");
+        return;
+      }
+      var old = gps.textContent;
+      gps.disabled = true;
+      gps.textContent = "📍 위치 확인 중…";
+      navigator.geolocation.getCurrentPosition(function(pos){
+        mpGps = {lat:pos.coords.latitude, lon:pos.coords.longitude};
+        gps.disabled = false; gps.textContent = old;
+        mpSetOrigin("gps");
+        mpSay("GPS 위치 " + mpGps.lat.toFixed(3) + ", " + mpGps.lon.toFixed(3) + "에서 시작합니다. 가장 가까운 역·정류장과 도보 시간은 지도 앱에서 확인하세요.");
+      }, function(err){
+        gps.disabled = false; gps.textContent = old;
+        var why = (err && err.code === 1) ? "위치 권한이 없어" : "위치를 확인하지 못해";
+        mpSetOrigin("bell");
+        mpSay(why + " 기본 숙소인 <b>종루·성안</b>에서 시작합니다.", true);
+      }, {enableHighAccuracy:false, timeout:8000, maximumAge:60000});
+    });
+  }
+  $$("#mpMode button").forEach(function(b){
+    b.addEventListener("click", function(){
+      mpMode = b.getAttribute("data-mp-mode") === "car" ? "car" : "metro";
+      LS.set("xh.map.mode", mpMode);
+      mpRender();
+    });
+  });
+  $$("#mpViews button").forEach(function(b){
+    b.addEventListener("click", function(){
+      mpViewPref = b.getAttribute("data-mp-view") || "auto";
+      LS.set("xh.map.view", mpViewPref);
+      mpRender();
+    });
+  });
+  var svg = $("#mpSvg");
+  if(svg){
+    svg.addEventListener("click", function(e){
+      var g = e.target && e.target.closest ? e.target.closest("[data-mp]") : null;
+      if(!g) return;
+      var id = g.getAttribute("data-mp");
+      if(!id) return;
+      cpSet(id, !cpPicked(id));
+    });
+    svg.addEventListener("keydown", function(e){
+      if(e.key !== "Enter" && e.key !== " ") return;
+      var g = e.target && e.target.closest ? e.target.closest("[data-mp]") : null;
+      if(!g) return;
+      e.preventDefault();
+      var id = g.getAttribute("data-mp");
+      if(id) cpSet(id, !cpPicked(id));
+    });
+  }
+  var chips = $("#mpChips");
+  if(chips){
+    chips.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-mp-chip]") : null;
+      if(!b) return;
+      var id = b.getAttribute("data-mp-chip");
+      cpSet(id, !cpPicked(id));
+    });
+  }
+})();
+mpPaintOrigins();
+mpPaintModes();
+mpReady = true;
 
 /* ---------- boot ---------- */
 var QUICK = [
