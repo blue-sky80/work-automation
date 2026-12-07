@@ -726,9 +726,9 @@ body.ads-on .partners{display:block}
       <div class="rate-row">
         <label class="field" for="rate">
           <span>적용 환율 (원/위안)</span>
-          <input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="195" aria-describedby="rateHint">
+          <input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="198" aria-describedby="rateHint">
         </label>
-        <div class="rate-note" id="rateHint">1위안 = 195원</div>
+        <div class="rate-note" id="rateHint">1위안 = 198원</div>
       </div>
       <div class="conv-grid">
         <div class="conv-box">
@@ -1646,7 +1646,7 @@ var groupNum = function(n,dec){
   return Number(n).toLocaleString("ko-KR",{maximumFractionDigits: dec?2:0});
 };
 
-var rate = clampNum(LS.get("xh.rate","195"),0.01,10000,195);
+var rate = clampNum(LS.get("xh.rate","198"),0.01,10000,198);
 
 /* ---------- tabs ---------- */
 var tabs = $$(".tab"), panels = $$(".panel");
