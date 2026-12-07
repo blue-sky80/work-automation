@@ -8,6 +8,9 @@
 <meta name="description" content="시안 자유여행·출장자를 위한 21편 실전 가이드. 알리페이 3% 수수료 계산, 위안↔원 환산, 입국·결제 체크리스트, 공항·지하철·디디, 병마용·화산·화청궁, 뤄양 당일치기, 숙소·미식, 출장 실무를 2026년 12월 현지 기준으로 정리했습니다.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="theme-color" content="#f1e8d8">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="canonical" href="https://blue-sky80.github.io/work-automation/apps/xian-hub/">
 <meta property="og:title" content="시안 여행·출장 허브 — 실전 가이드 21편">
 <meta property="og:description" content="환율·알리페이 수수료 계산부터 공항·지하철, 병마용·화산, 뤄양 당일치기, 숙소·미식, 출장 실무까지. 2026년 12월 현지 기준 21편.">
@@ -525,6 +528,12 @@ input::placeholder{color:var(--muted); opacity:.75}
 .guide:not([open]) .g-more .lbl-close{display:none}
 .guide-body{padding:14px 16px 16px}
 .guide-body > :first-child{margin-top:0}
+/* 확인한 출처 — 각 가이드·탭 본문 하단 */
+.src-note{
+  margin-top:14px; padding-top:9px; border-top:1px dashed var(--line-soft);
+  font-size:11px; line-height:1.65; color:var(--muted); text-wrap:pretty;
+}
+.src-note b{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--gold); font-weight:700; margin-right:5px}
 
 /* guide index on tab 1 */
 .g-index-list{display:grid; gap:8px; margin-top:12px}
@@ -571,7 +580,6 @@ body.ads-on .partners{display:block}
 /* ============ 12. footer ============ */
 .site-foot{margin-top:34px; border-top:1px solid var(--line); background:var(--paper-2); padding:24px 0 calc(18px + env(safe-area-inset-bottom))}
 .foot-grid{display:grid; gap:18px}
-@media (min-width:760px){ .foot-grid{grid-template-columns:1.4fr 1fr} }
 .foot-brand{display:flex; align-items:center; gap:10px}
 .foot-brand .seal{
   width:44px; height:44px; flex:none; display:grid; place-items:center;
@@ -581,7 +589,7 @@ body.ads-on .partners{display:block}
 }
 .foot-brand b{display:block; font-family:var(--display); font-size:16px; font-weight:400}
 .foot-brand small{font-size:11px; color:var(--muted)}
-.site-foot p{font-size:11.5px; color:var(--muted); line-height:1.7; margin-top:10px}
+.site-foot p{font-size:11.5px; color:var(--muted); line-height:1.7; margin-top:10px; max-width:76ch}
 .site-foot h4{font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--muted); margin-bottom:6px}
 .site-foot ul{list-style:none; font-size:11.5px; color:var(--muted); line-height:1.75}
 .site-foot ul li::before{content:"· "; color:var(--gold)}
@@ -807,6 +815,7 @@ body.ads-on .partners{display:block}
       </div>
       <div id="feeOut" aria-live="off"></div>
       <p class="hint">수수료는 카드사가 아니라 <b>알리페이·위챗페이가 해외카드 결제에 붙이는 서비스 수수료</b>입니다. 환불되면 수수료도 같은 비율로 돌려받습니다.</p>
+      <p class="src-note"><b>출처</b> 텐페이(위챗페이) 국제카드 수수료 규정 · 알리페이 고객센터</p>
     </section>
   </div>
 
@@ -909,7 +918,7 @@ body.ads-on .partners{display:block}
     <div class="ck-overview">
       <div class="ck-big">
         <span class="pct" id="ckPct">0%</span>
-        <span class="of"><span id="ckDone">0</span> / <span id="ckTotal">24</span></span>
+        <span class="of"><span id="ckDone">0</span> / <span id="ckTotal">25</span></span>
       </div>
       <div>
         <div class="ck-bar"><span id="ckBar"></span></div>
@@ -924,7 +933,7 @@ body.ads-on .partners{display:block}
 
   <div class="ck-groups">
     <section class="ck-group card">
-      <div class="ck-group-head"><h3>출발 전 <span class="h3-sub">D-7 ~ D-1</span></h3><span class="ck-count">0 / 14</span></div>
+      <div class="ck-group-head"><h3>출발 전 <span class="h3-sub">D-7 ~ D-1</span></h3><span class="ck-count">0 / 15</span></div>
       <div class="ck-bar"><span></span></div>
       <label class="check-item"><input type="checkbox" data-ck="passport"><span class="ck-body"><b>여권 유효기간 6개월 이상</b><small>입국일 기준. 무비자는 일반여권 소지자가 대상입니다.</small></span></label>
       <label class="check-item"><input type="checkbox" data-ck="visa"><span class="ck-body"><b>무비자 30일 조건 확인</b><small>관광·비즈니스·친지·경유. 취업·유학·공연은 비자 필요. 2028.12.31까지 연장(2026.12.1 발표).</small></span></label>
@@ -940,7 +949,9 @@ body.ads-on .partners{display:block}
       <label class="check-item"><input type="checkbox" data-ck="ticket"><span class="ck-body"><b>병마용·장한가 등 실명 예약</b><small>병마용은 공식 채널(bmy.com.cn·위챗)에서 여권 정보로. 장한가는 12월 1일부터 휴연.</small></span></label>
       <label class="check-item"><input type="checkbox" data-ck="insurance"><span class="ck-body"><b>여행자보험</b><small>해외 의료비·휴대품 손해. 중국 병원은 선불이 일반적입니다.</small></span></label>
       <label class="check-item"><input type="checkbox" data-ck="plug"><span class="ck-body"><b>220V 변환 플러그</b><small>중국은 A·I형. 한국 C·F 플러그는 어댑터가 필요합니다.</small></span></label>
+      <label class="check-item"><input type="checkbox" data-ck="powerbank"><span class="ck-body"><b>보조배터리 100Wh 이하 · 기내 반입</b><small>위탁 불가, 100Wh 이하 2개까지. 중국 국내선은 3C 표시 필수(2025.6.28 시행).</small></span></label>
       <div class="tipbox"><b>순서 팁</b> — 입국카드는 항공편과 첫 숙소가 확정된 뒤에 쓰세요. 항공편이 바뀌면 다시 제출하면 됩니다.</div>
+      <p class="src-note"><b>출처</b> 국가이민관리국 온라인 입국카드(s.nia.gov.cn) · 주중국 대한민국 대사관 · 주시안 총영사관 공지 · 중국민항국(CAAC) 보조배터리 반입 규정(2025-06-28 시행)</p>
     </section>
 
     <section class="ck-group card">
@@ -1103,6 +1114,7 @@ body.ads-on .partners{display:block}
         <p>그 시간대에는 공항버스나 택시가 현실적입니다. 종루 노선은 종루호텔에서 08:20~20:20에 출발하고, 공항에서 시내로는 08:50~21:30 운행합니다. 이후에는 마지막 항공편에 맞춘 심야 노선이 01:00까지 이어집니다. 디디 승차장은 T5 <b>P5A 주차동 지하 1층</b>에 있고, 국내선 도착에서 도보로 5분쯤 걸립니다.</p>
         <p>2인 이상이면 택시가 지하철보다 편하고, 4인이 나눠 타면 1인당 1만원 아래로 떨어집니다. 다만 출근 시간대(07:30~09:00)와 퇴근 시간대에는 20~30분 더 걸릴 수 있습니다.</p>
         <div class="callout"><b>짐이 적고 21시 전 도착</b>이라면 지하철이 가장 저렴하고 예측 가능합니다. 반대로 <b>밤 도착·짐 많음·2인 이상</b>이면 디디를 미리 깔아두고 바로 호출하세요.</div>
+        <p class="src-note"><b>출처</b> 시안셴양국제공항 T5 안내 · 시안 지하철 14호선 안내</p>
       </div>
     </details>
 
@@ -1140,6 +1152,7 @@ body.ads-on .partners{display:block}
         <p>알리페이로 타려면 <b>出行(교통) → 도시 西安 → 地铁乘车码</b>를 열어 개통합니다. 개찰구에서 QR을 대고, 나올 때 <b>같은 앱</b>으로 다시 댑니다. 들어갈 때 알리페이, 나올 때 위챗이면 개찰구가 열리지 않습니다. QR은 1인 1개라 동행이 있으면 각자 폰으로 찍어야 합니다.</p>
         <p>역마다 가방 검사가 있고, 북역·소자이처럼 환승 통로가 긴 역은 5~10분을 더 잡으세요. 출퇴근 시간(08:00~09:00, 18:00~19:00)은 혼잡합니다. 운행은 대략 06:00~23:30이지만 역마다 다릅니다.</p>
         <div class="callout"><b>공항 T5</b>는 14호선 机场(T5)역이 터미널과 바로 연결됩니다. 시내 방향 막차가 22:24이니 늦은 도착이면 공항버스로 바꾸세요. 북역에서 2호선 환승은 표지판을 따라 10~15분 걸립니다.</div>
+        <p class="src-note"><b>출처</b> 시안 지하철 운영 안내(노선·운임) · 시안셴양국제공항 T5 안내</p>
       </div>
     </details>
 
@@ -1202,6 +1215,7 @@ body.ads-on .partners{display:block}
           <li><b>현금·호텔 프런트</b> — ATM에서 소액을 뽑고, 호텔 프런트에 카드 결제가 되는지 확인합니다. 식당에서 개인 위챗 송금을 부탁하는 경우는 금액을 다시 확인하세요.</li>
         </ol>
         <div class="callout"><b>수수료 아끼는 법</b> — 200위안 이하 결제는 수수료가 0원입니다. 큰 결제는 가맹점이 허락하면 200위안 이하로 나눠 결제하세요. 위챗페이는 신규 해외카드에 일 1,000위안까지 수수료 면제 프로모션을 진행한 적이 있으니, 출발 전 앱 공지를 확인하면 좋습니다.</div>
+        <p class="src-note"><b>출처</b> 알리페이 고객센터 · 텐페이(위챗페이) 국제카드 수수료 규정</p>
       </div>
     </details>
 
@@ -1259,6 +1273,7 @@ body.ads-on .partners{display:block}
         <p>시내에서 지하철 9호선으로 화칭츠(华清池)역까지 간 뒤 602·613번 버스나 디디로 10분쯤 더 갑니다. 문에서 문까지 <b>1시간 20분</b>은 잡으세요. 1호갱이 가장 크고, 3호갱 → 2호갱 순으로 보면 동선이 자연스럽습니다.</p>
         <p>오전 9시 입장을 권하는 이유는 단체 관광객이 10시 30분 이후에 몰리기 때문입니다. 1호갱 앞에서 사람 벽에 막히지 않으려면 첫 시간대를 잡으세요. 리산원까지 보려면 <b>1시간 30분</b>을 더 잡아야 하고, 겨울 막입장이 16:30이라 오후 일정은 넉넉하게 잡지 않는 편이 좋습니다.</p>
         <div class="callout"><b>예약 주의</b> — 박물원은 공식 판매처가 자체 사이트와 위챗 두 곳뿐이라고 밝혔습니다. 영어 사이트의 ‘Ticket’ 링크가 제3자 플랫폼으로 연결되는 경우가 있으니, 중국어 예약 메뉴나 위챗 계정을 쓰세요. 당일 현장 구매는 기대하지 마세요.</div>
+        <p class="src-note"><b>출처</b> 진시황제릉박물원(bmy.com.cn) 공식 예매 안내</p>
       </div>
     </details>
 
@@ -1296,6 +1311,7 @@ body.ads-on .partners{display:block}
         <p>겨울에는 <b>12월 1~23일 휴연하고 24일 회차부터 재개</b>합니다(공식 예매처 표기). 휴연 기간에는 실내 공연 《12·12》나 《규규대진(赳赳大秦)》이 대안입니다. 《12·12》는 12월 1일 휴연, 20일 재개로 안내됩니다.</p>
         <p>시내 복귀는 <b>2회차(19:55~21:05)</b>가 가장 안전합니다. 9호선 화칭츠역에서 방직성 방면 막차가 <b>22:42</b>입니다. 3회차는 22:30에 끝나 막차와 10분 차이라 뛰어야 하고, 4회차는 지하철이 없습니다. 3·4회차는 린퉁 숙박이나 차량을 미리 잡으세요.</p>
         <div class="callout"><b>좌석 팁</b> — 같은 구역이라도 앞줄이 좋으면 일찍 줄을 서세요. 번호는 배정이지만 입장 순서가 빠르면 앞쪽을 받을 확률이 높습니다. 공연장 입구는 회차별로 다르니 표의 안내를 확인하세요.</div>
+        <p class="src-note"><b>출처</b> 화청궁 · 장한가 공식 예매 안내</p>
       </div>
     </details>
 
@@ -1331,6 +1347,7 @@ body.ads-on .partners{display:block}
         <p>12월 중순 일몰은 <b>17:40 전후</b>입니다. 15:30~16:00에 남문에서 올라 남→서 방향으로 달리면 서쪽 성벽에서 노을을 잡고, 조명이 켜진 성루를 보며 내려올 수 있습니다. 겨울 바람이 강해 장갑과 바람막이가 필요하고, 벽돌 노면이 고르지 않아 속도를 줄이세요.</p>
         <p>만 12세 미만과 65세 이상은 자전거를 빌릴 수 없습니다. 비·눈이 오면 대여를 멈추기도 합니다. 성벽 위에는 그늘이 없어 여름 정오는 피하고, 겨울에도 바람을 막을 수 있는 옷을 입습니다.</p>
         <div class="callout"><b>등불 축제</b> — 설 전후 남쪽 구간에서 성벽 등불 축제를 열면 저녁 입장이 따로 판매됩니다. 1~2월 방문이면 날짜와 입장권을 확인하세요.</div>
+        <p class="src-note"><b>출처</b> 시안 성벽(西安城墙) 운영 안내</p>
       </div>
     </details>
 
@@ -1361,6 +1378,7 @@ body.ads-on .partners{display:block}
         <p>특별전 ‘당대 벽화 진품전’은 별도 유료(약 ¥270)이고, 이를 사면 기본 전시 예약을 따로 하지 않아도 되는 경우가 있습니다. 규정이 바뀔 수 있으니 구매 화면에서 확인하세요.</p>
         <p>실패했을 때의 대안입니다. <b>①시안박물관(小雁塔)</b> — 무료, 5일 전 18:00 방출, 하루 15,000명, 화요일 휴관, 08:30~18:00(17:00 입장 마감). 외국인은 서문에서 여권으로. <b>②비림박물관</b> — ¥75, 서예 석비, 예약 없이 입장. <b>③장안십이시진</b> — 성인 ¥128, 10:00~22:00, 당풍 실내 거리. <b>④진한관(秦汉馆)</b> — 시내에서 멀고 17:30에 별도 방출.</p>
         <div class="callout"><b>주의</b> — 박물관은 제3자 판매를 인정하지 않는다고 공지합니다. 유료 ‘대리 예약’은 공식가와 별개의 수수료이니, 가능하면 직접 예약하세요. 입장할 때 예약에 쓴 여권 원본이 필요합니다.</div>
+        <p class="src-note"><b>출처</b> 섬서역사박물관 · 시안박물관 공식 예약 안내</p>
       </div>
     </details>
 
@@ -1470,6 +1488,7 @@ body.ads-on .partners{display:block}
         <p>겨울에는 계단 결빙과 바람이 변수입니다. 장갑·방한모·미끄럼 방지 신발은 필수이고, 강풍이면 케이블카가 멈출 수 있습니다. 장공잔도(长空栈道, ¥30)와 요자번신(鹞子翻身, ¥30)은 얼음이 있으면 운영을 멈춥니다.</p>
         <p>하산은 16:00~17:00에 끝내고 18시 전후 열차로 돌아오세요. 겨울 일몰이 17:40이라 산 위에서 어두워지면 계단이 위험합니다. 케이블카 매표 마감과 막차 시간을 입장할 때 확인합니다.</p>
         <div class="callout"><b>호객 주의</b> — 화산북역 앞에서 ‘셔틀’이라며 다른 유원지로 데려가는 경우가 있습니다. 무료 버스는 역 앞 정류장의 1·2호선이고, 표는 공식 위챗 ‘华山旅游服务平台’에서 사세요.</div>
+        <p class="src-note"><b>출처</b> 화산(华山) 풍경구 운영 안내 · 시안북역 열차 시간표</p>
       </div>
     </details>
 
@@ -1586,6 +1605,8 @@ body.ads-on .partners{display:block}
         </ul>
         <p>회의가 끝나고 2시간이 남는다면 <b>성벽 영녕문 구간</b>이나 <b>종루 야경</b>이 가장 가깝습니다. 이동 없이 걸어서 끝낼 수 있는 코스입니다.</p>
         <div class="callout"><b>결제 팁</b> — 접대비가 큰 날은 200위안 초과 결제가 생깁니다. 카드 한도와 3% 수수료를 미리 계산해 두면 정산이 편합니다.</div>
+        <div class="callout"><b>긴급할 때</b> — 여권 분실·사고·체포 같은 상황은 주시안 총영사관과 영사콜센터(24시간)에 먼저 연락합니다. 여권 사본과 얼굴 사진을 휴대폰에 저장해 두면 재발급이 빠릅니다.</div>
+        <p class="src-note"><b>출처</b> 주중국 대한민국 대사관 · 주시안 총영사관 공지</p>
       </div>
     </details>
 
@@ -1654,6 +1675,7 @@ body.ads-on .partners{display:block}
         <p>표는 공식 위챗 ‘秦始皇帝陵博物院’에서만 삽니다. ‘팀 표·내부 표’는 없습니다. 입장은 여권 실명이고, 겨울 마지막 입장은 16:30입니다.</p>
         <p>택시는 디디로 부르고 번호판을 확인하세요. 길에서 잡으면 <b>打表(미터기)</b>를 켜 달라고 합니다. 시내→병마용은 ¥100~130이 정상 범위입니다.</p>
         <div class="callout"><b>기념품</b> — 옥·도자기·석류는 가격과 진위를 알기 어렵습니다. 박물관 안 공식 문화상품점에서 사는 편이 안전합니다.</div>
+        <p class="src-note"><b>출처</b> 진시황제릉박물원(bmy.com.cn) · 화청궁 · 장한가 공식 예매 안내 · 주중국 대한민국 대사관 · 주시안 총영사관 여행 안전 공지</p>
       </div>
     </details>
 
@@ -1729,6 +1751,7 @@ body.ads-on .partners{display:block}
         <p>라이터와 성냥은 기내·위탁 모두 안 됩니다. 공항에서 자진 폐기합니다.</p>
         <p>주류는 위탁만 되고, 알코올 24~70%는 1인 5L까지, 70% 초과는 안 됩니다. 용기는 5L 이하·소매 포장이어야 합니다. 면세점 구매분은 봉인 상태와 영수증을 유지하세요.</p>
         <div class="callout"><b>환승 주의</b> — 귀국편이 중국 국내선을 거치면 3C 표시가 있는 보조배터리를 쓰는 게 안전합니다. 출발 전 항공사 앱에서 수하물 규정을 한 번 더 확인하세요.</div>
+        <p class="src-note"><b>출처</b> 중국민항국(CAAC) 보조배터리 반입 규정(2025-06-28 시행) · 시안셴양국제공항 T5 안내</p>
       </div>
     </details>
 
@@ -1839,20 +1862,7 @@ body.ads-on .partners{display:block}
             <small>현지에서 쓰는 네 가지 도구 · 실전 허브</small>
           </div>
         </div>
-        <p>요금·운영시간·정책은 2026년 12월 확인 기준이며 달라질 수 있습니다. 예약과 결제 전에 박물관·관광지·공항의 공식 채널에서 다시 확인하세요. 이 페이지는 정보 제공용으로, 예약이나 결제를 대신하지 않습니다. 가이드의 가격은 성인 1인 기준이고 별도 표기가 없으면 위안(CNY)입니다.</p>
-      </div>
-      <div>
-        <h4>확인한 출처</h4>
-        <ul>
-          <li>국가이민관리국 온라인 입국카드 (s.nia.gov.cn)</li>
-          <li>주중국 대한민국 대사관 · 주시안 총영사관 공지</li>
-          <li>텐페이(위챗페이) 국제카드 수수료 규정 · 알리페이 고객센터</li>
-          <li>시안셴양국제공항 T5 · 시안 지하철 14호선 안내</li>
-          <li>진시황제릉박물원(bmy.com.cn) · 화청궁 · 장한가 공식 예매 안내</li>
-          <li>섬서역사박물관 · 시안박물관 공식 예약 안내</li>
-          <li>화산 풍경구 · 시안 성벽 · 시안 지하철 운영 안내</li>
-          <li>중국민항국(CAAC) 보조배터리 반입 규정(2025-06-28 시행)</li>
-        </ul>
+        <p>요금·운영시간·정책은 2026년 12월 확인 기준이며 달라질 수 있습니다. 예약과 결제 전에 박물관·관광지·공항의 공식 채널에서 다시 확인하세요. 이 페이지는 정보 제공용으로, 예약이나 결제를 대신하지 않습니다. 가이드의 가격은 성인 1인 기준이고 별도 표기가 없으면 위안(CNY)입니다. 확인한 출처는 각 탭과 가이드 본문 하단에 표기했습니다.</p>
       </div>
     </div>
     <div class="foot-note">
