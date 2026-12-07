@@ -5923,6 +5923,12 @@ var SHS1 = day("도착과 톈즈팡","느린 오후",[
   it("17:00","신천지","무료 · 석쿠먼","10·13호선 신천지","해 진 뒤 조명이 좋습니다."),
   it("18:30","신천지 저녁","1인 100위안","도보","예약 없이 18시 전.")
 ]);
+var SHS3 = day("예원과 위위안루","느린 하루",[
+  it("10:00","예원","1시간 30분","10·14호선 예원역","월요일 휴원, 16:00 입장 마감. 동계 30위안.",30),
+  it("12:00","위위안 상가 점심","1인 50위안","도보","난샹소롱 2층.",50),
+  it("14:00","위위안루 산책","무료 · 1시간","10호선 상하이도서관","쓰난공관·옛 저택·동네 빵집."),
+  it("16:00","골목 카페","1인 35위안","도보","조용한 동네 카페.",35)
+]);
 var SHS2 = day("우캉루와 M50","여유 있는 하루",[
   it("10:00","우캉루","무료 · 1시간","10호선 상하이도서관","가로수 길."),
   it("11:30","안푸루 카페","커피 35위안","도보","브런치 겸."),
@@ -5956,8 +5962,8 @@ var SHN3 = day("와이탄과 루자쭈이 야경","낮부터 밤까지",[
 var SHPLANS = {
   half:{ heritage:[SH_HALF_H], night:[SH_HALF_N], slow:[SH_HALF_S] },
   d2:{ heritage:[SHH1,SHH2], night:[SHN1,SHN2], slow:[SHS1,SHS2] },
-  d3:{ heritage:[SHH1,SHH2,SHH3], night:[SHN1,SHN2,SHN3], slow:[SHS1,SHS2,SH_HALF_S] },
-  d4:{ heritage:[SHH1,SHH2,SHH3,SHH4], night:[SHN1,SHN2,SHN3,SHN4], slow:[SHS1,SHS2,SH_HALF_S,SHS4] }
+  d3:{ heritage:[SHH1,SHH2,SHH3], night:[SHN1,SHN2,SHN3], slow:[SHS1,SHS2,SHS3] },
+  d4:{ heritage:[SHH1,SHH2,SHH3,SHH4], night:[SHN1,SHN2,SHN3,SHN4], slow:[SHS1,SHS2,SHS3,SHS4] }
 };
 function shSeasonText(){
   return "<b>지금(12월)</b> 낮 8~10도·밤 3~5도로 강바람이 셉니다. 일몰이 <b>16:55</b>라 야외 일정은 16:30에 마무리하고 와이탄 조명(17:30)을 기다리세요. 예원은 <b>월요일</b>, 상하이박물관 동관은 <b>화요일</b>, 천문관은 <b>월요일</b> 휴관입니다. 디즈니는 12월 주말·연말이 성수기 요금(최대 689위안)입니다.";
