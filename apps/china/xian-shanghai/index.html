@@ -8336,9 +8336,11 @@ function xfApplyTickets(){
       c.classList.toggle("xf-hide", !any);
       var sum = c.querySelector("[data-cat-sum]");
       if(sum){
-        if(!sum.getAttribute("data-xf-orig")) sum.setAttribute("data-xf-orig", sum.textContent);
-        var n = Array.prototype.filter.call(c.querySelectorAll(".tkg[data-key]"), function(g){ return !g.classList.contains("xf-hide"); }).length;
-        sum.textContent = xfActive() ? (n + "곳") : sum.getAttribute("data-xf-orig");
+        var gs = Array.prototype.slice.call(c.querySelectorAll(".tkg[data-key]"));
+        var n = gs.filter(function(g){ return !g.classList.contains("xf-hide"); }).length;
+        var onN = gs.filter(function(g){ return groupFree(g) || groupSum(g).sum > 0; }).length;
+        sum.textContent = xfActive() ? (n + "곳") : (onN + "/" + gs.length + "곳");
+        sum.classList.toggle("on", onN > 0);
       }
       if(any && xfActive() && !c.hasAttribute("open")) c.setAttribute("open", "");
     });
