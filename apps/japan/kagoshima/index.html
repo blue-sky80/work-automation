@@ -66,7 +66,7 @@ button{font:inherit; color:inherit}
 .kicker::before{content:""; width:26px; height:1px; background:var(--sea)}
 .hero h1{font-size:clamp(26px,7vw,40px); line-height:1.22; margin:8px 0 0}
 .hero h1 .jp{display:block; font-family:Hahmlet,serif; font-size:.44em; letter-spacing:.22em; color:var(--ink2); font-weight:400; margin-top:6px}
-.hero p.lead{margin:10px 0 0; color:var(--ink2); font-size:13.5px; max-width:42em}
+.hero p.lead{margin:10px 0 0; color:var(--ink2); font-size:13.5px; max-width:42em; word-break:keep-all; overflow-wrap:anywhere}
 .hero-meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
 .pill{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:4px 9px; border:1px solid var(--line2); border-radius:999px; background:var(--card); color:var(--ink2)}
 .pill b{color:var(--ink); font-weight:600}
@@ -206,6 +206,88 @@ input:focus{outline:2px solid color-mix(in srgb,var(--sea) 60%, transparent); ou
 .tkg .tkmini{grid-column:2; grid-row:2; justify-self:end; align-self:center; appearance:none; border:1px solid var(--line2); background:var(--card); color:var(--ember); font-size:10.5px; padding:2px 8px; border-radius:999px; white-space:nowrap; cursor:pointer; font-family:Pretendard,sans-serif; line-height:1.5}
 .tkg .tkmini:hover{border-color:var(--ember); background:var(--paper)}
 .tkg[open] .tkmini{display:none}
+
+/* find bar: 실시간 검색 + 빠른 조건 */
+.findbar{margin:0 0 12px; padding:11px 12px; border:1px solid var(--line); border-radius:13px; background:var(--card); box-shadow:var(--shadow)}
+.findbar.compact{margin:12px 0 10px; padding:9px 10px; box-shadow:none; background:var(--paper)}
+.findbox{display:flex; align-items:center; gap:8px; min-width:0; border:1px solid var(--line2); border-radius:10px; background:var(--paper); padding:0 10px}
+.findbox:focus-within{border-color:var(--sea); box-shadow:0 0 0 2px color-mix(in srgb,var(--sea) 18%, transparent)}
+.findbox .mag{flex:0 0 auto; color:var(--ash); font-size:16px; line-height:1}
+.findbox input[type=search]{flex:1 1 auto; min-width:0; width:auto; border:0; background:transparent; padding:10px 0; font-size:14px; border-radius:0}
+.findbox input[type=search]:focus{outline:none}
+.findbox input[type=search]::-webkit-search-cancel-button{display:none}
+.findbox .sx{flex:0 0 auto; appearance:none; border:0; background:var(--paper2); color:var(--ink2); width:22px; height:22px; border-radius:50%; font-size:11px; line-height:1; cursor:pointer; padding:0}
+.findbox .sx:hover{background:var(--line); color:var(--ink)}
+.findbar .qchips{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+.findbar .chip.q{font-size:11.5px; padding:4px 10px}
+.findbar .chip.q[aria-pressed="true"]{background:var(--sea); border-color:var(--sea); color:#fff}
+.findbar .findmeta{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:8px}
+.findbar .hits{font-size:11.5px; color:var(--ink2)}
+.findbar .hits b{color:var(--ember); font-family:"Barlow Condensed",sans-serif; font-size:15px}
+.findbar .datefield{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink2); white-space:nowrap}
+.findbar .datefield input[type=date]{width:auto; max-width:150px; padding:4px 6px; font-size:12px; border-radius:7px; background:var(--paper)}
+.findbar .tiny{display:block}
+.emptyhint{border:1px dashed var(--line2); border-radius:11px; padding:14px 12px; font-size:12.5px; color:var(--ink2); text-align:center; background:var(--card)}
+.emptyhint .btn{margin-left:6px; vertical-align:middle}
+
+/* 휴관·점검 경고 */
+.warnb{display:inline-flex; align-items:center; gap:3px; font-size:10px; font-weight:700; line-height:1.5; padding:0 6px; border-radius:999px; background:color-mix(in srgb,var(--ember) 12%, var(--card)); border:1px solid var(--ember2); color:var(--ember); white-space:nowrap; flex:0 0 auto}
+.closedwarn{display:flex; gap:7px; align-items:flex-start; margin:9px 0 0; padding:7px 9px; border-radius:9px; border:1px solid var(--ember2); background:color-mix(in srgb,var(--ember) 7%, var(--card)); font-size:11.5px; line-height:1.55; color:var(--ink2)}
+.closedwarn b{color:var(--ember); flex:0 0 auto}
+.daywarn{display:flex; gap:6px; align-items:flex-start; margin:8px 0 0; padding:7px 9px; border-radius:9px; border:1px solid var(--ember2); background:color-mix(in srgb,var(--ember) 7%, var(--card)); font-size:11.5px; line-height:1.55}
+.daywarn b{color:var(--ember)}
+.planwarn{margin:0 0 10px; padding:10px 12px; border:1px solid var(--ember2); border-radius:11px; background:color-mix(in srgb,var(--ember) 8%, var(--card)); font-size:12px; line-height:1.6}
+.planwarn h4{font-family:Pretendard,sans-serif; font-size:12.5px; color:var(--ember); margin:0 0 4px; display:flex; align-items:center; gap:6px}
+.planwarn ul{margin:0; padding-left:17px}
+.planwarn li{margin:2px 0}
+.planwarn .tiny{color:var(--ink2)}
+
+/* 일정 공유 */
+.sharecard{background:linear-gradient(180deg, color-mix(in srgb,var(--sea3) 38%, var(--card)) 0%, var(--card) 62%)}
+.urlrow{display:flex; gap:7px; min-width:0; align-items:stretch}
+.urlrow input{flex:1 1 auto; min-width:0; font-family:"JetBrains Mono",monospace; font-size:11px; padding:9px 9px; background:var(--paper); color:var(--ink2); text-overflow:ellipsis}
+.urlrow .btn{flex:0 0 auto; white-space:nowrap}
+.sharebtns{display:flex; gap:7px; flex-wrap:wrap; margin-top:8px}
+.textview{margin-top:10px; border-top:1px dashed var(--line); padding-top:9px}
+.textview summary{cursor:pointer; font-size:12px; color:var(--ink2); font-weight:600}
+.textview textarea{width:100%; margin-top:8px; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink); font:12px/1.65 Pretendard,sans-serif; resize:vertical; user-select:text; -webkit-user-select:text}
+.fbtext{display:none; width:100%; margin-top:8px; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink); font:12px/1.6 Pretendard,sans-serif; user-select:text; -webkit-user-select:text}
+.fbtext.show{display:block}
+.datebox{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; padding-top:9px; border-top:1px dashed var(--line)}
+.datebox label.f{margin:0}
+.datebox input[type=date]{width:auto; max-width:160px; padding:5px 7px; font-size:12.5px; border-radius:7px; background:var(--paper)}
+.copymsg{min-height:17px; margin-top:6px; font-size:11.5px; color:var(--ok)}
+.copymsg.err{color:var(--ember)}
+.linkbtn{appearance:none; border:0; background:transparent; color:var(--sea); font-size:11.5px; padding:2px 0; cursor:pointer; border-bottom:1px solid color-mix(in srgb,var(--sea) 35%, transparent); line-height:1.4}
+.linkbtn:hover{color:var(--ember); border-bottom-color:var(--ember)}
+.findmeta .fmactions{display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap}
+
+/* 비공개 제보 */
+.fbpill{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:4px 10px; border:1px dashed var(--ember2); border-radius:999px; background:var(--card); color:var(--ember); cursor:pointer; font-family:inherit; font-weight:600; text-decoration:none}
+.fbpill:hover{background:color-mix(in srgb,var(--ember) 7%, var(--card)); border-color:var(--ember)}
+.fbfab{position:fixed; right:14px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:60; width:44px; height:44px; border-radius:50%; border:1px solid var(--line2); background:var(--card); color:var(--ink); box-shadow:0 6px 20px -6px rgba(0,0,0,.35); font-size:19px; line-height:1; cursor:pointer; display:grid; place-items:center}
+.fbfab:hover{border-color:var(--ember); background:var(--paper)}
+.fb-priv{margin:12px 0 14px; padding:9px 11px; border-radius:10px; border:1px solid var(--line); background:var(--paper); font-size:12px; color:var(--ink2); line-height:1.6}
+.fbfield{margin:0 0 14px}
+.fbfield .f{display:block; font-size:11.5px; color:var(--ink2); margin:0 0 5px; font-weight:600}
+.fbfield .req{color:var(--ember); font-size:10.5px; font-weight:700}
+.fbsort{display:flex; flex-wrap:wrap}
+.fbsort button{flex:1 1 auto; white-space:nowrap}
+.fbfield select,.fbfield textarea{width:100%; min-width:0; padding:9px 10px; border:1px solid var(--line2); border-radius:9px; background:var(--paper); color:var(--ink); font-size:14px; font-family:inherit}
+.fbfield textarea{resize:vertical; min-height:104px; line-height:1.6}
+.fbfield select:focus,.fbfield textarea:focus{outline:2px solid color-mix(in srgb,var(--sea) 60%, transparent); outline-offset:1px}
+.fbcount{text-align:right; font-size:10.5px; color:var(--ash); margin-top:3px; font-family:"JetBrains Mono",monospace}
+.fbmsg{margin:2px 0 12px; padding:9px 11px; border-radius:10px; border:1px solid var(--line); background:var(--paper); font-size:12px; line-height:1.6; color:var(--ink2)}
+.fbmsg.ok{border-color:color-mix(in srgb,var(--ok) 45%, var(--line)); background:color-mix(in srgb,var(--ok) 8%, var(--card)); color:var(--ink)}
+.fbmsg.warn{border-color:var(--ember2); background:color-mix(in srgb,var(--ember) 7%, var(--card)); color:var(--ink)}
+.fbmsg b{color:var(--ink)}
+@media(max-width:420px){ .pd-foot#fbFoot{flex-wrap:wrap} }
+@media(max-width:420px){ .urlrow{flex-wrap:wrap} .urlrow .btn{width:100%} }
+
+/* 지도 칩 필터 표시 */
+.mpgrp > summary .fcnt{font-size:10px; color:var(--ember); font-family:"JetBrains Mono",monospace; flex:0 0 auto; margin-left:2px}
+.mpgrp[hidden]{display:none}
+[data-mpchip][hidden]{display:none}
 
 /* place detail dialog */
 body.pd-open{overflow:hidden}
@@ -467,6 +549,7 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
         <span class="pill">100엔 <b class="mono">820.10원</b></span>
         <span class="pill">수록 명소 <b>81곳</b></span>
         <span class="pill">가이드 <b>13편</b></span>
+        <button class="pill fbpill" type="button" data-fb-open>💬 비공개 의견·오류 제보</button>
       </div>
     </div>
     <div>
@@ -583,6 +666,25 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
   <div class="panel-h"><span class="num">02</span><h2>티켓 · 체험</h2><span class="note">81곳 · 성인 1인 요금</span></div>
   <p class="lead">요금은 2026년 12월 8일 각 시설 공식 안내로 확인한 <b>성인 1인 기준</b>입니다. 고른 항목은 01 경비와 04 코스 플래너에 바로 반영되고, 지도에도 표시됩니다. 현장에서 달라질 수 있으니 방문 전 공식 사이트를 한 번 더 확인하세요.</p>
 
+  <div class="findbar" id="tkFind">
+    <div class="findbox">
+      <span class="mag" aria-hidden="true">⌕</span>
+      <input type="search" id="tkSearch" autocomplete="off" placeholder="장소·키워드 검색 (온천, 사쿠라지마…)" aria-label="81곳 키워드 검색">
+      <button type="button" class="sx" id="tkSearchClear" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <div class="qchips" id="tkQuick" role="group" aria-label="빠른 조건">
+      <button class="chip q" type="button" data-q="free" aria-pressed="false">무료만</button>
+      <button class="chip q" type="button" data-q="onsen" aria-pressed="false">온천·모래찜질</button>
+      <button class="chip q" type="button" data-q="open" aria-pressed="false" title="여행 첫날에 문을 여는 곳">오늘 열림</button>
+      <button class="chip q" type="button" data-q="indoor" aria-pressed="false">실내</button>
+    </div>
+    <div class="findmeta">
+      <span class="hits small" id="tkFindInfo">81곳 모두 표시</span>
+      <span class="fmactions"><button class="linkbtn" type="button" id="tkFindReset" hidden>조건 초기화</button>
+      <label class="datefield">여행 첫날 <input type="date" id="tripStartA" aria-label="여행 첫날"></label></span>
+    </div>
+  </div>
+
   <div class="tkbar">
     <div class="chips" id="tkChips" role="group" aria-label="권역 필터">
       <button class="chip" data-cat="all" aria-pressed="true">전체</button>
@@ -607,6 +709,7 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
   </div>
 
   <div id="tkList"></div>
+  <div class="emptyhint" id="tkEmpty" hidden>조건에 맞는 곳이 없습니다. 검색어를 줄이거나 빠른 조건을 풀어 보세요. <button type="button" class="btn sm" id="tkResetAll">조건 초기화</button></div>
 
   <div class="card" style="margin-top:6px">
     <h3>고른 곳 모아보기</h3>
@@ -679,7 +782,30 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
   <div class="panel-h"><span class="num">04</span><h2>코스 플래너</h2><span class="note">추천 코스 + 내 선택 맞춤</span></div>
   <p class="lead">추천 코스는 시간·이동을 이미 맞춰 둔 뼈대입니다. <b>내 선택 맞춤</b>은 02에서 고른 곳만 권역별로 묶어 날짜에 배분하고, 하루 8시간 30분을 넘으면 넘친 곳을 따로 알려 줍니다. 어느 쪽이든 항목을 빼면 02의 선택도 함께 풀립니다.</p>
 
-  <div class="seg" role="group" aria-label="코스 방식" style="margin-bottom:12px">
+  <div class="card sharecard" id="shareCard">
+    <h3>내 일정 공유·저장 <span class="tag">링크 · 텍스트</span></h3>
+    <p class="small" style="margin:0 0 9px">지금 고른 장소·일수·이동수단을 링크 하나에 담습니다. 링크를 연 사람은 같은 일정을 그대로 보고, 카톡·메모장에는 일자별 동선과 예상 비용을 글로 붙여 넣을 수 있습니다.</p>
+    <div class="urlrow">
+      <input type="text" id="shareUrl" readonly aria-label="공유 링크">
+      <button class="btn primary" type="button" id="copyShare">링크 복사</button>
+    </div>
+    <div class="sharebtns">
+      <button class="btn" type="button" id="copyText">일정표 텍스트 복사</button>
+      <button class="btn" type="button" id="shareNative" hidden>공유하기</button>
+    </div>
+    <details class="textview" id="planTextViewWrap">
+      <summary>일정표 텍스트로 보기 (길게 눌러 복사)</summary>
+      <textarea id="planTextView" readonly rows="12" aria-label="일정표 텍스트"></textarea>
+    </details>
+    <div class="datebox">
+      <label class="f" for="tripStartB">여행 첫날</label>
+      <input type="date" id="tripStartB" aria-label="여행 첫날">
+      <span class="tiny" id="tripDayHint"></span>
+    </div>
+    <div class="copymsg" id="copyMsg" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="seg" style="margin-bottom:12px" role="group" aria-label="코스 방식">
     <button id="modePreset" aria-pressed="true">추천 코스</button>
     <button id="modeCustom" aria-pressed="false">내 선택 맞춤</button>
   </div>
@@ -762,6 +888,20 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
   <div class="card" style="margin-top:12px">
     <h3>지도 밖에서 고르기 <span class="tag">선택 <span id="mpPickCount">0</span>곳</span></h3>
     <p class="small" style="margin:0">권역을 눌러 펼치고, 장소를 누르면 바로 켜지고 꺼집니다. 켜진 칩은 <b>동선 순번</b>으로 바뀌고 지도 핀·동선, 02 티켓·체험 체크, 01 경비, 04 코스 플래너가 같은 순간에 함께 바뀝니다.</p>
+    <div class="findbar compact" id="mpFind">
+      <div class="findbox">
+        <span class="mag" aria-hidden="true">⌕</span>
+        <input type="search" id="mpSearch" autocomplete="off" placeholder="81곳에서 바로 찾기 (온천, 폭포…)" aria-label="지도 장소 검색">
+        <button type="button" class="sx" id="mpSearchClear" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="qchips" id="mpQuick" role="group" aria-label="빠른 조건">
+        <button class="chip q" type="button" data-q="free" aria-pressed="false">무료만</button>
+        <button class="chip q" type="button" data-q="onsen" aria-pressed="false">온천·모래찜질</button>
+        <button class="chip q" type="button" data-q="open" aria-pressed="false" title="여행 첫날에 문을 여는 곳">오늘 열림</button>
+        <button class="chip q" type="button" data-q="indoor" aria-pressed="false">실내</button>
+      </div>
+      <div class="findmeta"><span class="hits small" id="mpFindInfo">81곳 모두 표시</span><button class="linkbtn" type="button" id="mpFindReset" hidden>조건 초기화</button></div>
+    </div>
     <div class="mpgroups" id="mpChips"></div>
   </div>
 
@@ -826,8 +966,8 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
         <div class="tw"><table>
           <thead><tr><th>항목</th><th>요금</th><th>메모</th></tr></thead>
           <tbody>
-            <tr><td>페리 편도(성인)</td><td class="n">250엔</td><td>15분, 낮 15분 간격, 승선권은 사쿠라지마港에서 지불</td></tr>
-            <tr><td>아일랜드뷰 1회</td><td class="n">230엔</td><td>桜島港 출발 30분 간격, 1주 약 55~60분</td></tr>
+            <tr><td>페리 편도(성인)</td><td class="n">250엔</td><td>15분, 낮 15~20분 간격, 승선권은 사쿠라지마港에서 지불</td></tr>
+            <tr><td>아일랜드뷰 1회</td><td class="n">230엔</td><td>桜島港 9:30~16:30, 30분 간격 · 1주 약 55분</td></tr>
             <tr><td>아일랜드뷰 1일권</td><td class="n">500엔</td><td>유노히라 전망대까지 왕복하면 이득</td></tr>
             <tr><td>CUTE 1일권</td><td class="n">1,400엔</td><td>시덴·시버스·시티뷰·아일랜드뷰·페리 무제한</td></tr>
             <tr><td>CUTE 2일권</td><td class="n">2,100엔</td><td>이틀에 나눠 사쿠라지마·시내를 돌 때</td></tr>
@@ -862,7 +1002,7 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
         <h5>모래찜질, 이렇게 하면 됩니다</h5>
         <ul>
           <li><b>사라쿠(砂むし会館)</b>: 8:30~21:00, 접수 20:00까지. 평일 12:00~13:00은 모래찜질 접수 중단. 예약은 받지 않습니다.</li>
-          <li>요금은 <b>砂むしセット 1,500엔</b>(浴衣 포함), 砂楽セット 2,100엔(대욕장+기념타월), 대욕장만 800엔. 12월 말 연말 특별요금 기간(12/29~1/3)에는 인상됩니다.</li>
+          <li>요금은 <b>砂むしセット 1,500엔</b>(모래찜질+대욕장+유카타), 砂楽セット 2,100엔(대욕장+유카타+기념타월), 대욕장만 800엔. 12월 말 연말 특별요금 기간(12/29~1/3)에는 인상됩니다.</li>
           <li><b>2026년 12월 14~18일은 설비 점검 휴관</b>입니다. 이 주에 이부스키를 잡았다면 일정을 바꾸세요.</li>
           <li>모래에 10~15분 누워 있고, 끝나면 대욕장에서 씻습니다. 전체 1시간 정도. 물을 미리 마시고, 심장·혈압 질환이 있으면 의사와 상의하세요.</li>
         </ul>
@@ -909,7 +1049,7 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
             <tr><td>시덴 1회</td><td class="n">200엔</td><td>한두 정거장</td></tr>
             <tr><td>시덴 1일권</td><td class="n">700엔</td><td>4회 이상 탈 때</td></tr>
             <tr><td>24시간권</td><td class="n">900엔</td><td>밤늦게까지 다닐 때</td></tr>
-            <tr><td>나이트패스</td><td class="n">300엔</td><td>18시 이후</td></tr>
+            <tr><td>나이트패스</td><td class="n">300엔</td><td>17시 이후 · 3~4월·7~8월·12~1월 판매</td></tr>
             <tr><td>시티뷰 1일권</td><td class="n">700엔</td><td>시덴·시버스까지 포함. 3곳 이상 볼 때</td></tr>
           </tbody>
         </table></div>
@@ -919,7 +1059,7 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
         <h5>요금 계산 예</h5>
         <ul>
           <li>추오역 → 덴몬칸 200엔·7분, 덴몬칸 → 아사히도리 200엔·5분. 한두 번이면 1회권이 맞습니다.</li>
-          <li>4회 이상이면 1일권 700엔, 18시 이후만 다니면 나이트패스 300엔이 이득입니다.</li>
+          <li>4회 이상이면 1일권 700엔, 17시 이후만 다니면 나이트패스 300엔이 이득입니다.</li>
           <li>시티뷰 1일권 700엔은 시덴·시버스까지 포함이라, 관광지 3곳을 도는 날은 이쪽이 낫습니다.</li>
         </ul>
         <p>하차할 때 앞문에서 내고, IC카드는 라피카만 됩니다. Suica·ICOCA는 시덴에서 쓸 수 없으니 1,000엔권을 준비하세요.</p>
@@ -1023,10 +1163,10 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
             <tr><td>기리시마·에비노</td><td class="n">5~9도</td><td class="n">-2~2도</td><td>패딩, 장갑, 방한화</td></tr>
           </tbody>
         </table></div>
-        <p>일몰이 <b>17:10~17:20</b>이라 야외 명소는 16:30이 마지막입니다. 시로야마 전망대·유노히라 전망대는 오후 4시 전에 올라가야 사쿠라지마가 보입니다. 비 오는 날은 센간엔보다 수족관·유신후루사토관 같은 실내로 바꾸세요.</p>
+        <p>일몰이 <b>17:10~17:25</b>라 야외 명소는 16:30이 마지막입니다. 시로야마 전망대·유노히라 전망대는 오후 4시 전에 올라가야 사쿠라지마가 보입니다. 비 오는 날은 센간엔보다 수족관·레이메이칸 같은 실내로 바꾸세요. 유신후루사토관은 2027-01-22까지 공사 휴관입니다.</p>
         <h5>12월 체크리스트</h5>
         <ul>
-          <li>일몰 17:10~17:20 — 야외 명소는 16:30이 마지막입니다. 오전에 무게를 두세요.</li>
+          <li>일몰 17:10~17:25 — 야외 명소는 16:30이 마지막입니다. 오전에 무게를 두세요.</li>
           <li>시내는 코트+목도리, 사쿠라지마·기리시마는 패딩·장갑·방한화.</li>
           <li>페리 갑판은 바람 때문에 체감이 2~3도 낮습니다. 방수 겉옷이 있으면 좋습니다.</li>
           <li>실내 난방이 강해 얇은 니트를 겹쳐 입는 편이 편합니다.</li>
@@ -1042,7 +1182,7 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
         <ul>
           <li><b>화산재</b>: 마스크와 안경(렌즈보다 안경이 편함)을 챙기고, 렌터카가 아니라면 옷을 털어냅니다. 우산은 재가 쌓이면 무거워집니다.</li>
           <li><b>유노히라 전망대</b>는 화구에서 2km 안쪽이라, 경보 레벨이 오르면 통제됩니다. 대신 아카미즈 전망광장·용암나기사공원에서 봅니다.</li>
-          <li><b>기리시마 신모에다케</b>는 2026년 11월 기준 <b>경보 레벨 2(화구 주변 규제)</b>가 발표돼 있습니다. 에비노 고원·다카치호가하라 일부 산책로가 통제될 수 있으니 현지 안내판을 따르세요.</li>
+          <li><b>기리시마 신모에다케</b>는 2026년 12월 기준 <b>경보 레벨 2(화구 주변 규제)</b>가 발표돼 있습니다. 에비노 고원·다카치호가하라 일부 산책로가 통제될 수 있으니 현지 안내판을 따르세요.</li>
           <li>숙소에 대피 경로와 대피소 위치를 물어 두고, 여행자보험에 화산·자연재해 특약이 있는지 확인합니다.</li>
         </ul>
         <p>비상 시 연락: 119(구급·화재), 110(경찰). 한국 대사관이 아니라 영사콜센터(+82-2-3210-0404)를 이용하면 한국어로 도움을 받을 수 있습니다.</p>
@@ -1146,11 +1286,55 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
 <footer>
   <div class="wrap">
     <span class="seal">鹿児島 旅帖</span>
-    <p class="fnote">가고시마 여행·출장 허브 — 사쿠라지마와 긴코만의 수첩. 기준일 2026-12-08, 환율 100엔 820.10원(한국수출입은행 고시). 수록 명소 81곳·가이드 13편. 이 페이지는 회원가입을 받지 않고 이름·연락처를 서버로 보내지 않습니다. 체크리스트·환율·선택은 사용 중인 브라우저(localStorage)에만 저장됩니다.</p>
+    <p class="fnote">가고시마 여행·출장 허브 — 사쿠라지마와 긴코만의 수첩. 기준일 2026-12-08, 환율 100엔 820.10원(한국수출입은행 고시). 수록 명소 81곳·가이드 13편. 이 페이지는 회원가입을 받지 않으며, 체크리스트·환율·선택은 사용 중인 브라우저(localStorage)에만 저장됩니다. 비공개 제보는 보내기를 누를 때만 작성한 내용과 연락처(선택)가 운영자에게 전달되고, 제보함 연결 전에는 브라우저에만 임시 저장됩니다.</p>
     <p class="tiny" style="margin-top:8px">출처: 가고시마현·가고시마시·이부스키시·기리시마시·야쿠시마정 공식 안내, 각 시설 공식 사이트, JR큐슈, 한국수출입은행. © 2026</p>
+    <button class="fbpill" type="button" data-fb-open style="margin-top:10px">💬 비공개 의견·오류 제보</button>
   </div>
 </footer>
 </div>
+<dialog id="fbDlg" class="pdlg fbdg" aria-labelledby="fbTitle">
+  <div class="pd-in">
+    <div class="pd-top">
+      <div class="pd-id">
+        <span class="pd-kick">PRIVATE NOTE · 운영자에게만</span>
+        <h3 id="fbTitle">💬 비공개 의견·오류 제보</h3>
+        <div class="pd-sub">틀린 요금·휴관일, 추가할 장소, 불편한 점을 알려 주세요.</div>
+      </div>
+      <button type="button" class="pd-x" id="fbClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="pd-scroll">
+      <p class="fb-priv">🔒 작성한 내용은 다른 방문자에게 공개되지 않으며 운영자만 확인합니다.</p>
+      <div class="fbfield">
+        <span class="f">분류</span>
+        <div class="seg fbsort" id="fbKind" role="group" aria-label="제보 분류">
+          <button type="button" data-kind="오류 제보" aria-pressed="true">오류 제보</button>
+          <button type="button" data-kind="장소 추가 요청" aria-pressed="false">장소 추가 요청</button>
+          <button type="button" data-kind="개선 의견" aria-pressed="false">개선 의견</button>
+        </div>
+      </div>
+      <div class="fbfield">
+        <label class="f" for="fbSpot">관련 장소 (선택)</label>
+        <select id="fbSpot"><option value="">선택 안 함</option></select>
+      </div>
+      <div class="fbfield">
+        <label class="f" for="fbBody">내용 <span class="req">필수</span></label>
+        <textarea id="fbBody" rows="5" maxlength="1000" placeholder="예: 사라쿠 요금이 1,500엔으로 바뀌었어요 / 이 장소를 추가해 주세요 / 모바일에서 표가 잘려요"></textarea>
+        <div class="fbcount"><span id="fbCount">0</span> / 1000</div>
+      </div>
+      <div class="fbfield">
+        <label class="f" for="fbContact">연락처 (선택)</label>
+        <input type="text" id="fbContact" maxlength="80" autocomplete="off" placeholder="답변받을 이메일·전화번호 (없어도 됩니다)">
+      </div>
+      <div class="fbmsg" id="fbMsg" role="status" aria-live="polite" hidden></div>
+    </div>
+    <textarea class="fbtext" id="fbTextView" readonly rows="8" aria-label="제보 내용 텍스트"></textarea>
+    <div class="pd-foot">
+      <span class="pd-sync" id="fbState">운영자만 확인합니다</span>
+      <button type="button" class="btn" id="fbCopy" hidden>복사하기</button>
+      <button type="button" class="btn primary" id="fbSend">비공개로 보내기</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="pdDlg" class="pdlg" aria-labelledby="pdTitle">
   <div class="pd-in">
     <div class="pd-top">
@@ -1178,11 +1362,29 @@ var LS = {
   set:function(k,v){ try{ localStorage.setItem(k,String(v)); }catch(e){} },
   del:function(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
+/* 비공개 제보함 — Formspree·Web3Forms·Google Form 등 엔드포인트 1줄만 넣으면 바로 POST 전송합니다.
+   비어 있으면 작성 내용을 브라우저(localStorage)에만 임시 보관합니다. */
+var FEEDBACK_ENDPOINT = "";
 function num(n){ n = Math.round(Number(n)||0); return n.toLocaleString('ko-KR'); }
 function yen(n){ return "¥" + num(n); }
 function won(n){ return num(Math.round(Number(n)||0)) + "원"; }
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---------------- 날짜 도우미 (휴관일·일정 공유) ---------------- */
+var DOW = ["일","월","화","수","목","금","토"];
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function ymd(d){ return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate()); }
+function parseYmd(s){
+  var p = String(s || "").split("-");
+  if(p.length !== 3) return null;
+  var d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10), 12, 0, 0);
+  return isFinite(d.getTime()) ? d : null;
+}
+function addDays(d, n){ var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+function todayYmd(){ return ymd(new Date()); }
+function mdLabel(d){ return (d.getMonth()+1) + "/" + pad2(d.getDate()); }
+function dateLabel(d){ return ymd(d) + "(" + DOW[d.getDay()] + ")"; }
 
 /* ---------------- rate ---------------- */
 var RATE0 = 820.10;
@@ -1258,7 +1460,7 @@ var TICKETS = [
     opts:[{l:"무료", f:0, free:true}] },
 
   { id:"ferry", name:"사쿠라지마 페리", jp:"桜島フェリー", cat:"sakura", fee:250, lat:31.5886, lon:130.5633, dwell:30,
-    hours:"4:00~23:30 (15분 간격)", closed:"없음",
+    hours:"4:00~23:30 (15~20분 간격)", closed:"없음",
     access:"가고시마港 사쿠라지마 승선장 ↔ 사쿠라지마港", src:SRC.ferry,
     desc:"15분이면 사쿠라지마. 편도 250엔이고, 승선권은 사쿠라지마港에서 지불합니다. 2025-10-01부터 24시간 운항은 끝났습니다.",
     opts:[{l:"편도(성인)", f:250},{l:"왕복 2매", f:500},{l:"자동차 3~4m 편도", f:1700}] },
@@ -1288,18 +1490,18 @@ var TICKETS = [
     desc:"1914년 대분화와 토석류를 패널·영상으로 보여 줍니다. 아이와 함께라면 방문자센터보다 이쪽이 반응이 좋습니다.",
     opts:[{l:"무료", f:0, free:true}] },
   { id:"islandview", name:"사쿠라지마 아일랜드뷰", jp:"サクラジマアイランドビュー", cat:"sakura", fee:500, lat:31.5961, lon:130.6601, dwell:60,
-    hours:"8:30~17:30 (30분 간격)", closed:"없음 (폭우 시 운휴)",
+    hours:"9:30~16:30 (30분 간격, 한 바퀴 55분)", closed:"없음 (폭우 시 운휴)",
     access:"사쿠라지마港 발착 순환버스", src:SRC.yokanavi,
-    desc:"사쿠라지마의 주요 전망지를 55~60분에 한 바퀴. 1일권 500엔이면 유노히라까지 왕복해도 이득입니다.",
+    desc:"사쿠라지마의 주요 전망지를 55분에 한 바퀴. 사쿠라지마港을 9:30에 첫차가 나고 막차는 16:30(17:25 귀항)입니다. 1일권 500엔이면 유노히라까지 왕복해도 이득입니다.",
     opts:[{l:"1일권(성인)", f:500},{l:"1회(성인)", f:230}] },
 
   { id:"saraku", name:"사라쿠 모래찜질", jp:"砂むし会館 砂楽", cat:"south", fee:1500, lat:31.2517, lon:130.6408, dwell:90,
     hours:"8:30~21:00 (접수 20:00)", closed:"12/14~18 설비점검 휴관",
     access:"이부스키역 차 3분·버스 5분", src:SRC.saraku,
     desc:"이부스키의 상징. 50도 넘는 모래에 10~15분 누웠다가 대욕장에서 씻습니다. 예약은 받지 않고, 전체 1시간쯤 걸립니다.",
-    opts:[{l:"砂むしセット(浴衣 포함)", f:1500},{l:"砂楽セット(모래찜질+대욕장+타월)", f:2100},{l:"대욕장만", f:800}] },
+    opts:[{l:"砂むしセット(모래찜질+대욕장+유카타)", f:1500},{l:"砂楽セット(모래찜질+대욕장+유카타+기념타월)", f:2100},{l:"대욕장만", f:800}] },
   { id:"tamatebako", name:"다마테바코 온천", jp:"ヘルシーランド たまて箱温泉", cat:"south", fee:900, lat:31.1997, lon:130.6244, dwell:60,
-    hours:"9:30~19:30 (접수 19:00)", closed:"매주 목요일",
+    hours:"9:30~19:30 (접수 19:00)", closed:"매주 목요일(공휴일이면 다음 날)",
     access:"야마가와역 차 10분", src:SRC.tamate,
     desc:"바다로 열린 절경 노천탕. 2025-11-26 리뉴얼 오픈. 수건은 대여 300엔이니 가져가면 아낍니다.",
     opts:[{l:"성인 이용료", f:900}] },
@@ -1316,7 +1518,7 @@ var TICKETS = [
   { id:"kaimondake", name:"가이몬다케", jp:"開聞岳", cat:"south", fee:0, lat:31.1797, lon:130.5278, dwell:180,
     hours:"등산 자유 (일출~일몰)", closed:"없음",
     access:"가이몬다케역에서 등산구까지 도보 30분", src:SRC.kankou,
-    desc:"'사쓰마 후지'라 불리는 원뿔형 화산(924m). 정상까지 왕복 4~5시간, 중급자 코스입니다. 12월은 일몰이 빨라 오전 출발이 필수입니다.",
+    desc:"'사쓰마 후지'라 불리는 원뿔형 화산(924m). 정상까지 왕복 4~6시간(평균 5시간 30분), 중급자 코스입니다. 12월은 일몰이 빨라 오전 출발이 필수입니다.",
     opts:[{l:"무료 (등산)", f:0, free:true}] },
   { id:"chiranbuke", name:"지란 무가저택 정원", jp:"知覧武家屋敷庭園", cat:"south", fee:530, lat:31.3764, lon:130.4463, dwell:60,
     hours:"9:00~17:00", closed:"없음",
@@ -1355,13 +1557,13 @@ var TICKETS = [
     desc:"온천 증기로 쪄 낸 계란과 채소를 팔고, 옆에 유료 족욕(성인 100엔)이 있습니다. 마루오 폭포와 함께 들르기 좋습니다.",
     opts:[{l:"족욕(성인)", f:100}] },
   { id:"takachihogawara", name:"다카치호가하라", jp:"高千穂河原", cat:"north", fee:0, lat:31.8839, lon:130.8486, dwell:60,
-    hours:"산책 자유 (비지터센터 9:00~17:00)", closed:"월요일(공휴일이면 다음 날)",
+    hours:"산책 자유 (비지터센터 9:00~17:00)", closed:"비지터센터 월요일(공휴일이면 다음 날)",
     access:"마루오에서 연산 순환버스 1시간", src:SRC.kirishima,
     desc:"다카치호봉 등산구이자 옛 기리시마 신궁 터. 해발 970m로 춥습니다. 버스가 하루 3편뿐이라 시간을 맞춰야 합니다.",
     opts:[{l:"무료 (주차 유료)", f:0, free:true}] },
 
   { id:"shiratani", name:"시라타니운수협", jp:"白谷雲水峡", cat:"island", fee:800, lat:30.3617, lon:130.5567, dwell:240,
-    hours:"일출~일몰 (버스 1일 7편)", closed:"없음",
+    hours:"일출~일몰 (관리동 8:30~16:30, 버스 1일 7편)", closed:"없음 (비류교·비류보도는 복구 공사로 통행금지)",
     access:"미야노우라에서 차 25분", src:SRC.yakushima,
     desc:"이끼 숲 '모노노케히메'의 배경. 2026-04-01부터 협력금이 800엔으로 올랐습니다. 1시간·3시간·4시간 코스가 있습니다.",
     opts:[{l:"협력금(고교생 이상)", f:800}] },
@@ -1377,7 +1579,7 @@ var TICKETS = [
     opts:[{l:"무료", f:0, free:true}] }
 ,
   { id:"reimeikan", name:"레이메이칸(현 역사·미술센터)", jp:"黎明館", cat:"city", fee:430, lat:31.5966, lon:130.5552, dwell:60,
-    hours:"9:00~18:00 (입관 17:30까지)", closed:"월요일(공휴일이면 다음 날)·매월 25일(주말이면 개관)·12/31~1/2",
+    hours:"9:00~18:00 (입관 17:30까지)", closed:"월요일(공휴일이면 다음 날)·매월 25일(주말이면 개관)·12/31~1/2 · 2층 상설전시 공사 중(1·3층 정상)",
     access:"시티뷰 '시로야마' 하차 도보 5분 · 시덴 '아사히도리' 하차 도보 12분", src:["가고시마현 문화예술정보","https://www.kago-bunka.pref.kagoshima.jp/facility/%e9%b9%bf%e5%85%90%e5%b3%b6%e7%9c%8c%e6%ad%b4%e5%8f%b2%e3%83%bb%e7%be%8e%e8%a1%93%e3%82%bb%e3%83%b3%e3%82%bf%e3%83%bc%e9%bb%8e%e6%98%8e%e9%a4%a8/"],
     desc:"쓰루마루성 안에 선 현립 역사·미술관. 사쓰마 번 700년사를 원형 전시실과 복원 모형으로 보여 주고, 성곽 돌벽과 해자 연꽃이 그대로 남아 있습니다. 상설전 성인 430엔.",
     opts:[{l:"상설전(성인·시외)", f:430},{l:"연간 패스포트(성인)", f:860}] },
@@ -1392,7 +1594,7 @@ var TICKETS = [
     desc:"사쓰마야키·근대 서양화·가고시마 출신 작가를 모은 시립 미술관. 상설전은 시외 성인 600엔이고, 기획전은 요금이 따로 붙습니다. 비 오는 날 시내 일정의 대안으로 좋습니다.",
     opts:[{l:"상설전(성인·시외)", f:600}] },
   { id:"xavier", name:"자비에르 기념성당", jp:"ザビエル記念聖堂", cat:"city", fee:0, lat:31.5962, lon:130.5535, dwell:25,
-    hours:"9:00~17:00 (미사·행사 시간에는 관람 제한)", closed:"없음",
+    hours:"성당 개방 (사무소 9:00~17:00, 일·월·공휴일 제외)", closed:"없음",
     access:"시덴 '다카미바바' 하차 도보 5분 · 시티뷰 '자비에르 공원 앞' 하차 즉시", src:["가고시마 카테드랄 자비에르 교회","https://xavier-kagoshima.net/seido/access/"],
     desc:"1549년 프란치스코 자비에르가 상륙한 것을 기념해 세운 성당. 대항해시대 범선을 닮은 외관과 종탑이 언덕 위에 서 있고, 1층 자료실은 무료로 열려 있습니다.",
     opts:[{l:"무료 (관람·자료실)", f:0, free:true}] },
@@ -1443,7 +1645,7 @@ var TICKETS = [
     desc:"1914년 대분화로 3m 높이 도리이가 하루 만에 묻혀 지금은 윗부분 1m만 남았습니다. 화산재의 두께를 몸으로 확인하는 자리로, 옆에 주차장과 작은 사당이 있습니다.",
     opts:[{l:"무료", f:0, free:true}] },
   { id:"michisakura", name:"미치노에키 사쿠라지마", jp:"道の駅 桜島", cat:"sakura", fee:0, lat:31.5917, lon:130.6606, dwell:30,
-    hours:"물산 9:00~17:00 · 식당 11:00~14:30 (주말 15:00)", closed:"제3월요일(공휴일이면 다음 날)",
+    hours:"물산 9:00~17:00 · 식당 평일 11:00~14:30(LO 14:00) / 주말·공휴일 11:00~15:00(LO 14:30)", closed:"물산 제3월요일(공휴일이면 다음 날)",
     access:"사쿠라지마港 도보 5분 · 아일랜드뷰 '불의 섬 메구미관' 하차", src:["미치노에키 사쿠라지마","https://www.megumikan.jp/"],
     desc:"사쿠라지마 대근·소귀나무·감귤을 파는 물산관. 식당에서는 사쿠라지마 대근 조림과 미소를 먹을 수 있고, 페리 승선장에서 걸어서 5분이라 마지막 코스로 좋습니다.",
     opts:[{l:"입장 무료 (식사·기념품 별도)", f:0, free:true}] },
@@ -1474,9 +1676,9 @@ var TICKETS = [
     opts:[{l:"입역료(중학생 이상)", f:300}] },
 
   { id:"chiringashima", name:"치린가시마", jp:"知林ヶ島", cat:"south", fee:0, lat:31.2272, lon:130.6414, dwell:50,
-    hours:"간조 전후 2~3시간만 모래길 통행 (3~10월 대조·중조)", closed:"만조 시 고립 · 섬 안 순회 2024년 이후 금지",
+    hours:"3~10월 대조·중조 간조 전후 2~3시간만 모래길 통행", closed:"11~2월 모래길 소멸 · 만조 시 고립 · 섬 안 순회 2024년 이후 금지",
     access:"이부스키역에서 차 15분 · 버스 '치린가시마 입구' 하차 도보 10분", src:["이부스키 관광넷","https://ibusuki.or.jp/tourism/view/chiringashima/"],
-    desc:"간조에 800m 모래길 '치리린 로드'가 열리는无人도. 걸어서 들어가 전망대와 종을 보고, 물이 차기 전에 돌아와야 합니다. 12월은 간조 시간대가 짧아 표를 미리 확인하세요.",
+    desc:"간조에 800m 모래길 '치리린 로드'가 열리는 무인도. 3~10월 대조·중조 간조 때만 걸어 들어갈 수 있고, 11~2월은 바람 방향이 바뀌어 모래길 자체가 나타나지 않습니다. 12월 일정에는 넣지 마세요.",
     opts:[{l:"무료 (모래길 도보)", f:0, free:true}] },
   { id:"nishioyama", name:"니시오야마 역", jp:"西大山駅", cat:"south", fee:0, lat:31.1861, lon:130.5736, dwell:20,
     hours:"24시간 (무인역)", closed:"없음",
@@ -1489,12 +1691,12 @@ var TICKETS = [
     desc:"돌로 만든 수로에 소면을 흘려 보내 집어 먹는 가고시마식 소면. 송어 소금구이와 잉어국이 붙은 정식이 인기이고, 여름에는 대기 1시간이 기본입니다. 12월은 한산합니다.",
     opts:[{l:"소면 1인분", f:700},{l:"A정식(소면·송어구이·잉어국·주먹밥)", f:2300}] },
   { id:"kaimonsanroku", name:"가이몬 산록 자연공원", jp:"開聞山麓自然公園", cat:"south", fee:400, lat:31.1903, lon:130.5350, dwell:60,
-    hours:"8:00~17:00 (입원 16:30까지)", closed:"부정기 휴원 (골프 대회 등)",
+    hours:"8:00~17:00 (입원 16:00까지)", closed:"부정기 휴원 (골프 대회 등)",
     access:"가이몬다케역에서 차 10분 · 이케다호에서 차 10분", src:["가고시마현 관광","https://www.kagoshima-kankou.com/guide/10703"],
     desc:"가이몬다케 동쪽 기슭의 아열대 식물원. 500종 10만 그루 사이로 토카라마가 풀려 있고, 전망대에서 이케다호와 동중국해가 내려다보입니다. 성인 400엔.",
     opts:[{l:"성인(중학생 이상)", f:400},{l:"어린이(초등학생)", f:250}] },
   { id:"flowerpark", name:"플라워파크 가고시마", jp:"フラワーパークかごしま", cat:"south", fee:630, lat:31.2397, lon:130.5906, dwell:70,
-    hours:"9:00~17:00 · 11/28~1/3은 21:00까지 (입장 20:30)", closed:"12/30·31",
+    hours:"9:00~17:00 · 11/28~1/3은 21:00까지 (입장 20:30)", closed:"12/30 · 12/31",
     access:"야마가와역에서 버스 20분·차 15분 · 이부스키역에서 버스 35분", src:["플라워파크 가고시마","https://www.fp-k.org/information/"],
     desc:"36ha에 사계절 꽃을 심는 정원. 겨울에는 일루미네이션(11/28~1/3, 21시까지)이 열려 낮과 밤이 다른 얼굴을 보입니다. 성인 630엔, 주차 무료.",
     opts:[{l:"성인(고교생 이상)", f:630}] },
@@ -1511,10 +1713,10 @@ var TICKETS = [
   { id:"makurazaki", name:"마쿠라자키 오사카나 센터", jp:"枕崎お魚センター", cat:"south", fee:0, lat:31.2703, lon:130.2982, dwell:45,
     hours:"9:00~17:00", closed:"부정기 · 연말연시",
     access:"마쿠라자키역에서 차 5분 · 버스 '하나토바시' 하차 도보 3분", src:["마쿠라자키 오사카나 센터","https://makurazaki-osakana.com/"],
-    desc:"가쓰오부시의 본고장 마쿠라자키 어시장 직판장. 가쓰오 타타키·가쓰오부시·어묵을 사고, 식당에서 '마쿠라자키 가쓰오센닌메시'를 먹습니다. 짚불 타타키 체험은 1꼬치 1,500엔.",
-    opts:[{l:"입장 무료", f:0, free:true},{l:"가쓰오 짚불 타타키 체험(1꼬치)", f:1500}] },
+    desc:"가쓰오부시의 본고장 마쿠라자키 어시장 직판장. 가쓰오 타타키·가쓰오부시·어묵을 사고, 식당에서 '마쿠라자키 가쓰오센닌메시'를 먹습니다. 짚불 타타키 체험은 1꼬치 1,500엔이고 2꼬치부터 되며, 전날 17시까지 예약합니다.",
+    opts:[{l:"입장 무료", f:0, free:true},{l:"가쓰오 짚불 타타키 체험(1꼬치 · 2꼬치부터)", f:1500}] },
   { id:"bonotsu", name:"보노쓰(휘진관)", jp:"坊津歴史資料センター輝津館", cat:"south", fee:310, lat:31.3156, lon:130.2122, dwell:45,
-    hours:"9:00~17:00 (입관 16:30까지)", closed:"연중무휴 (훈증·정리일 휴관)",
+    hours:"9:00~17:00 (입관 16:30까지)", closed:"12/29~1/3 · 훈증·정리일 휴관",
     access:"마쿠라자키역에서 버스 20분 '휘진관 앞' 하차", src:["南さつま시 관광협회","https://kanko-minamisatsuma.jp/spot/7565/"],
     desc:"옛날 중국·류큐와 교역한 항구 보노쓰의 자료관. 2층 테라스가 쌍검석을 가장 잘 보는 자리이고, 마을 자체가 조용한 어촌 풍경입니다. 성인 310엔.",
     opts:[{l:"성인(고교생 이상)", f:310}] },
@@ -1524,7 +1726,7 @@ var TICKETS = [
     desc:"사쓰마반도 서쪽 끝. 동중국해로 떨어지는 절벽과 등대가 있고, 해 질 무렵 수평선이 붉게 물듭니다. 바람을 막을 곳이 없어 겨울에는 방한이 필요합니다.",
     opts:[{l:"무료", f:0, free:true}] },
   { id:"sayuri", name:"사유리(야마가와 모래찜질)", jp:"山川砂むし温泉 砂湯里", cat:"south", fee:1100, lat:31.2003, lon:130.6122, dwell:60,
-    hours:"8:30~17:00 (접수 16:30까지)", closed:"수요일(공휴일이면 다음 날)",
+    hours:"8:30~17:00 (접수 16:30까지)", closed:"수요일(공휴일이면 다음 날) · 연말연시는 특별요금으로 영업",
     access:"야마가와역에서 차 10분·버스 20분 '타마테바코 온천' 하차 도보 5분", src:["이부스키 관광넷","https://ibusuki.or.jp/spa/sunamushi/sayuri/"],
     desc:"바닷가 모래에 파묻히는 작은 모래찜질집. 사라쿠보다 규모가 작아 1시간에 30명만 받고, 가이몬다케를 바라보는 위치가 좋습니다. 유카타 포함 1,100엔.",
     opts:[{l:"모래찜질(유카타 포함)", f:1100},{l:"모래찜질+타마테바코 온천 공통권", f:2000},{l:"욕장만", f:200}] },
@@ -1545,7 +1747,7 @@ var TICKETS = [
     desc:"해발 500m 언덕의 무료 공원. 리프트(왕복 600엔)로 올라가면 사쿠라지마·긴코만·기리시마 산군이 270도로 펼쳐집니다. 390m 슬라이드와 목장 체험이 있어 아이 동반에 좋습니다.",
     opts:[{l:"입장 무료", f:0, free:true},{l:"리프트 왕복(성인)", f:600}] },
   { id:"artmori", name:"기리시마 아트의 숲", jp:"霧島アートの森", cat:"north", fee:400, lat:31.9425, lon:130.7456, dwell:60,
-    hours:"9:00~17:00 (입장 16:30까지)", closed:"월요일(공휴일이면 다음 날)·12/29~1/2·정비 기간",
+    hours:"9:00~17:00 (입장 16:30까지)", closed:"월요일(공휴일이면 다음 날)·12/28~1/2·정비 기간",
     access:"구리노역에서 차 20분 · 규슈자동차도 구리노 IC에서 20분", src:["기리시마 아트의 숲","https://open-air-museum.org/facility"],
     desc:"잔디 언덕에 대형 조각을 세운 야외 미술관. 20ha를 걷는 동안 이탈리아·일본 작가의 설치작품이 이어지고, 실내관은 기획전을 합니다. 성인 400엔, 겨울은 사람이 적습니다.",
     opts:[{l:"입장(성인)", f:400}] },
@@ -1582,10 +1784,10 @@ var TICKETS = [
   { id:"izumibuke", name:"이즈미 후모토 무가저택군", jp:"出水麓武家屋敷群", cat:"north", fee:510, lat:32.0889, lon:130.3531, dwell:60,
     hours:"9:00~17:00 (입관 16:30까지)", closed:"제3수요일(공휴일이면 다음 날)",
     access:"이즈미역에서 차 5분", src:["이즈미시 관광","https://www.izumi-navi.jp/spots/post-959/"],
-    desc:"사쓰마 번 최대의 외성 마을. 돌담과 물길이 격자로 남은 60ha에 다케조에·사이쇼 저택과 역사관을 공통권 510엔으로 봅니다. 11~3월은 무휴.",
+    desc:"사쓰마 번 최대의 외성 마을. 돌담과 물길이 격자로 남은 60ha에 다케조에·사이쇼 저택과 역사관을 공통권 510엔으로 봅니다. 매월 제3수요일이 휴관일입니다.",
     opts:[{l:"3관 공통(고교생 이상)", f:510}] },
   { id:"izumitsuru", name:"이즈미 두루미 도래지", jp:"出水平野のツル", cat:"north", fee:0, lat:32.1019, lon:130.3272, dwell:60,
-    hours:"24시간 (관찰센터 9:00~17:00)", closed:"관찰센터 월요일(공휴일이면 다음 날)",
+    hours:"24시간 (관찰센터 9:00~17:00)", closed:"관찰센터 4~10월 월요일(공휴일이면 다음 날) · 11~3월 무휴",
     access:"이즈미역에서 차 10분 · 관찰센터 '쿠레인 파크 이즈미'", src:["이즈미시 관광","https://www.izumi-navi.jp/"],
     desc:"해마다 1만 마리가 넘는 두루미가 겨울을 나는 일본 최대 도래지. 11월부터 2월까지 논에 내려앉고, 아침 6~8시와 해 질 무렵에 가장 많이 움직입니다. 관찰센터 입장 330엔.",
     opts:[{l:"무료 (논 둑 관찰)", f:0, free:true},{l:"관찰센터 입장(성인)", f:330}] },
@@ -1596,14 +1798,14 @@ var TICKETS = [
     desc:"화강암 절벽을 60m 흘러내리는 폭포. 전망대에서 한 장에 담기고, 주차장에서 3분이라 짧게 들르기 좋습니다. 비 온 뒤에 물량이 가장 많습니다.",
     opts:[{l:"무료", f:0, free:true}] },
   { id:"yakusugimuseum", name:"야쿠스기 자연관", jp:"屋久杉自然館", cat:"island", fee:600, lat:30.3319, lon:130.5622, dwell:50,
-    hours:"9:00~17:00 (입관 16:30까지)", closed:"매월 첫 화요일·12/29~1/1",
+    hours:"9:00~17:00 (입관 16:30까지)", closed:"매월 첫 화요일(5·8월 제외)·12/29~1/1",
     access:"안보에서 차 5분 · '야쿠스기 자연관' 버스 하차 도보 3분", src:["야쿠스기 자연관","http://www.yakusugi-museum.com/"],
     desc:"야쿠스기와 야쿠시마 산림 역사를 다루는 박물관. 굽은 나무 '이지스기'가 왜 생기는지, 조몬스기가 몇 년인지를 실물 단면으로 보여 줍니다. 성인 600엔.",
     opts:[{l:"성인", f:600}] },
   { id:"hirauchi", name:"히라우치 해중온천", jp:"平内海中温泉", cat:"island", fee:300, lat:30.2264, lon:130.3944, dwell:45,
     hours:"간조 전후 약 2시간만 입수 가능", closed:"만조 시 입수 불가",
     access:"미야노우라에서 버스 80분 '히라우치 해중온천' 하차 도보 8분", src:["야쿠시마정 관광","https://www.town.yakushima.kagoshima.jp/"],
-    desc:"바닷물이 빠지면 암반에 물이 고이는 노천탕. 남녀 혼탕이라 수영복이나 타월을 두르고 들어가고, 협력금 300엔을 옆 상자에 냅니다. 간조표는 여행 전에 꼭 확인하세요.",
+    desc:"바닷물이 빠지면 암반에 물이 고이는 노천탕. 남녀 혼탕이라 수영복은 안 되고 타월·유카타를 둘러 입수합니다. 협력금 300엔을 옆 상자에 내고, 간조표는 여행 전에 꼭 확인하세요.",
     opts:[{l:"협력금(성인)", f:300}] },
   { id:"onoaida", name:"오노아이마 온천", jp:"尾之間温泉", cat:"island", fee:300, lat:30.2389, lon:130.5636, dwell:40,
     hours:"7:00~21:00 (월요일 12:00~21:00)", closed:"월요일 오전",
@@ -1616,7 +1818,7 @@ var TICKETS = [
     desc:"1km 백사장이 이어지는 일본 최대 아카우미가메 산란지. 12월에는 산란철이 아니라 조용히 걷기만 하면 되고, 라ム사르 습지로 등록된 모래밭입니다.",
     opts:[{l:"무료", f:0, free:true}] },
   { id:"tnsc", name:"다네가시마 우주센터", jp:"種子島宇宙センター", cat:"island", fee:0, lat:30.4014, lon:130.9686, dwell:90,
-    hours:"9:30~16:30 (우주과학기술관)", closed:"월요일(공휴일이면 화)·발사 시 임시휴관",
+    hours:"9:30~16:30 (우주과학기술관)", closed:"월요일(공휴일이면 화, 8월은 휴관 없음)·12/29~1/1·발사 시 임시휴관",
     access:"니시노오모테港에서 차 60분 · 다네가시마 공항에서 40분", src:["JAXA 다네가시마","https://fanfun.jaxa.jp/visit/tanegashima/"],
     desc:"'세계에서 가장 아름다운 로켓 발사장'. 실물대 H-IIA 모형과 ISS 일본 실험동 실물 모형이 있는 우주과학기술관이 무료이고, 예약하면 시설 안내 버스 투어(무료)도 탑니다.",
     opts:[{l:"무료 (과학기술관·버스 투어)", f:0, free:true}] },
@@ -1641,6 +1843,164 @@ TICKETS.forEach(function(t){
 function selFee(id){ var i = sel[id]; if(i === undefined) return null; return TICKETS.filter(function(t){return t.id===id;})[0].opts[i].f; }
 function pickedList(){ return TICKETS.filter(function(t){ return sel[t.id] !== undefined; }); }
 function pickedSum(){ return pickedList().reduce(function(a,t){ return a + t.opts[sel[t.id]].f; }, 0); }
+
+/* ---------------- 공유 링크 복원 (해시 #plan=...) ---------------- */
+var SHARED_PLAN = null;
+(function parseShareLink(){
+  var raw = "";
+  var m = /[#&?]plan=([^&]+)/.exec((location.hash || "") + "&" + (location.search || ""));
+  if(!m) return;
+  try{
+    var p = JSON.parse(unb64u(decodeURIComponent(m[1])));
+    if(!p || p.v !== 1) return;
+    SHARED_PLAN = p;
+    var keep = {};
+    if(Array.isArray(p.t)){
+      p.t.forEach(function(pair){
+        var t = TICKETS.filter(function(x){ return x.id === pair[0]; })[0];
+        var oi = parseInt(pair[1], 10);
+        if(t && t.opts[oi]){ keep[t.id] = 1; sel[t.id] = oi; LS.set("kgh.tk." + t.id, oi); }
+      });
+    }
+    TICKETS.forEach(function(t){ if(!keep[t.id]){ delete sel[t.id]; LS.del("kgh.tk." + t.id); } });
+    if(isFinite(p.n) && p.n >= 0 && p.n <= 30) LS.set("kgh.nights", Math.round(p.n));
+    if(parseYmd(p.s)){ tripStart = p.s; LS.set("kgh.start", p.s); }
+  }catch(e){ SHARED_PLAN = null; }
+})();
+
+/* ---------------- 검색·빠른 조건 분류 ---------------- */
+var ONSEN_IDS = { nagisa:1, saraku:1, tamatebako:1, "kirishima-onsen":1, magma:1, sayuri:1, hinatayama:1, hirauchi:1, onoaida:1 };
+var INDOOR_IDS = { ishin:1, amuran:1, ioworld:1, visitor:1, bousai:1, saraku:1, chirantokkou:1, reimeikan:1, bijutsukan:1, xavier:1, kencho:1, makurazaki:1, bonotsu:1, miyama:1, artmori:1, yakusugimuseum:1, teppokan:1, tnsc:1, uchinoura:1, bansei:1 };
+function spotHay(t){
+  if(!t) return "";
+  if(!t._hay) t._hay = [t.name, t.jp, t.desc, t.access, t.hours, t.closed, (CAT[t.cat] || {}).label, (PD[t.id] || {}).tag || ""].join(" ").toLowerCase();
+  return t._hay;
+}
+function matchQuery(t, q){
+  q = String(q || "").trim().toLowerCase();
+  if(!q) return true;
+  var hay = spotHay(t);
+  return q.split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
+}
+function spotFlags(t){
+  var minFee = Math.min.apply(null, t.opts.map(function(o){ return o.f; }));
+  return { free: minFee === 0, onsen: !!ONSEN_IDS[t.id], indoor: !!INDOOR_IDS[t.id] };
+}
+
+/* ---------------- 휴관일·점검 파서 ---------------- */
+var CLOSURE = {};
+(function buildClosure(){
+  var reISO = /(20\d{2})-(\d{2})-(\d{2})\s*~\s*(20\d{2})-(\d{2})-(\d{2})/;
+  var reRange = /(\d{1,2})\/(\d{1,2})\s*~\s*(\d{1,2})(?:\/(\d{1,2}))?/g;
+  var reNth = /(?:제|매월\s*)?\s*(\d|첫)\s*(일|월|화|수|목|금|토)요일/g;
+  TICKETS.forEach(function(t){
+    var txt = t.closed || "";
+    var c = { dow:[], nth:[], dates:[], ranges:[], mdranges:[], monthly:[], first:[], note:txt, partial:false };
+    if(!txt || /^없음/.test(txt)){ CLOSURE[t.id] = c; return; }
+    c.partial = /^(자료관|관찰센터|비지터센터)/.test(txt) || /요일\s*오전/.test(txt);
+    var rest = txt;
+    var mISO = rest.match(reISO);
+    if(mISO){
+      c.ranges.push({ a:mISO[1]+"-"+mISO[2]+"-"+mISO[3], b:mISO[4]+"-"+mISO[5]+"-"+mISO[6] });
+      rest = rest.replace(reISO, " ");
+    }
+    rest = rest.replace(/(\d{1,2})\/(\d{1,2})\s*~\s*(\d{1,2})(?:\/(\d{1,2}))?/g, function(all, m1, d1, m2, d2){
+      var endM = d2 ? parseInt(m2,10) : parseInt(m1,10);
+      var endD = d2 ? parseInt(d2,10) : parseInt(m2,10);
+      c.mdranges.push({ m1:parseInt(m1,10), d1:parseInt(d1,10), m2:endM, d2:endD });
+      return " ";
+    });
+    rest = rest.replace(/(\d{1,2})\/(\d{1,2})/g, function(all, m, d){ c.dates.push({ m:parseInt(m,10), d:parseInt(d,10) }); return " "; });
+    var mFirst = /(\d{1,2})월\s*첫\s*(\S)요일부터\s*(\d+)\s*일/.exec(rest);
+    if(mFirst){
+      c.first.push({ month:parseInt(mFirst[1],10), dow:"일월화수목금토".indexOf(mFirst[2]), days:parseInt(mFirst[3],10) });
+      rest = rest.replace(mFirst[0], " ");
+    }
+    var mMon = /(\d{1,2})월\s*첫\s*(일|월|화|수|목|금|토)요일/.exec(rest);
+    if(mMon){
+      c.first.push({ month:parseInt(mMon[1],10), dow:"일월화수목금토".indexOf(mMon[2]), days:1 });
+      rest = rest.replace(mMon[0], " ");
+    }
+    rest = rest.replace(/(\d|첫)\s*(일|월|화|수|목|금|토)요일/g, function(all, n, dow){
+      var idx = "일월화수목금토".indexOf(dow);
+      if(n === "첫") c.nth.push({ n:1, dow:idx });
+      else c.nth.push({ n:parseInt(n,10), dow:idx });
+      return " ";
+    });
+    var mDay = /매월\s*(\d{1,2})일/.exec(rest);
+    if(mDay){ c.monthly.push(parseInt(mDay[1],10)); rest = rest.replace(mDay[0], " "); }
+    if(/매주\s*(일|월|화|수|목|금|토)요일/.test(txt)){
+      c.dow.push("일월화수목금토".indexOf(/매주\s*(.)요일/.exec(txt)[1]));
+    } else if(!/제외/.test(txt)){
+      var w = /(^|[·,\s])(일|월|화|수|목|금|토)요일/.exec(rest);
+      if(w){ c.dow.push("일월화수목금토".indexOf(w[2])); }
+    }
+    if(/매월\s*25일/.test(txt) && c.monthly.indexOf(25) < 0) c.monthly.push(25);
+    /* 계절·월 단위 예외(파서로 표현하기 어려운 곳) */
+    if(t.id === "chiringashima") c.months = [11,12,1,2];
+    if(t.id === "izumitsuru"){ c.dow = []; c.dowM = [{ dow:1, m1:4, m2:10 }]; }
+    if(t.id === "tnsc") c.skipMonths = [8];
+    if(t.id === "yakusugimuseum") c.skipMonths = [5,8];
+    if(t.id === "teppokan") c.skipMonths = [7,8];
+    CLOSURE[t.id] = c;
+  });
+})();
+function inMdRange(md, r){
+  var cur = md.m * 100 + md.d, a = r.m1 * 100 + r.d1, b = r.m2 * 100 + r.d2;
+  if(a <= b) return cur >= a && cur <= b;
+  return cur >= a || cur <= b; /* 연말연시처럼 해를 넘는 구간 */
+}
+function firstDowDate(y, month, dow){
+  var d = new Date(y, month-1, 1, 12, 0, 0);
+  var add = (dow - d.getDay() + 7) % 7;
+  return addDays(d, add);
+}
+function closureOn(id, date){
+  var c = CLOSURE[id]; if(!c || !date) return null;
+  var key = ymd(date), md = { m:date.getMonth()+1, d:date.getDate() };
+  var skip = c.skipMonths && c.skipMonths.indexOf(md.m) >= 0;
+  if(c.months && c.months.indexOf(md.m) >= 0) return { text:c.note, partial:c.partial, why:"계절 폐쇄" };
+  for(var i=0;i<c.ranges.length;i++){
+    if(key >= c.ranges[i].a && key <= c.ranges[i].b) return { text:c.note, partial:c.partial, why:"공사·점검 휴관" };
+  }
+  for(i=0;i<c.mdranges.length;i++){ if(inMdRange(md, c.mdranges[i])) return { text:c.note, partial:c.partial, why:"휴관 기간" }; }
+  for(i=0;i<c.dates.length;i++){ if(c.dates[i].m === md.m && c.dates[i].d === md.d) return { text:c.note, partial:c.partial, why:"임시휴관" }; }
+  if(!skip) for(i=0;i<c.monthly.length;i++){ if(c.monthly[i] === md.d) return { text:c.note, partial:c.partial, why:"정기휴무" }; }
+  for(i=0;i<c.first.length;i++){
+    var f = c.first[i];
+    if(f.month !== md.m) continue;
+    var start = firstDowDate(date.getFullYear(), f.month, f.dow);
+    if(key >= ymd(start) && key <= ymd(addDays(start, f.days-1))) return { text:c.note, partial:c.partial, why:"정기휴무" };
+  }
+  if(!skip) for(i=0;i<c.nth.length;i++){
+    var n = c.nth[i];
+    if(date.getDay() !== n.dow) continue;
+    var nth = Math.floor((date.getDate()-1)/7) + 1;
+    if(nth === n.n) return { text:c.note, partial:c.partial, why:"정기휴무" };
+  }
+  if(!skip) for(i=0;i<c.dow.length;i++){ if(date.getDay() === c.dow[i]) return { text:c.note, partial:c.partial, why:"정기휴무" }; }
+  if(c.dowM){
+    for(i=0;i<c.dowM.length;i++){
+      var dm = c.dowM[i];
+      if(date.getDay() === dm.dow && md.m >= dm.m1 && md.m <= dm.m2) return { text:c.note, partial:c.partial, why:"정기휴무" };
+    }
+  }
+  return null;
+}
+function isOpenOn(id, date){ var w = closureOn(id, date); return !w || w.partial; }
+
+/* ---------------- 여행 첫날 ---------------- */
+var tripStart = LS.get("kgh.start", "");
+if(!parseYmd(tripStart)) tripStart = todayYmd();
+function tripDate(i){ var d = parseYmd(tripStart) || new Date(); return addDays(d, i || 0); }
+
+/* ---------------- 공유 링크 인코딩 ---------------- */
+function b64u(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function unb64u(s){
+  s = String(s || "").replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length % 4) s += "=";
+  return decodeURIComponent(escape(atob(s)));
+}
 
 /* ---------------- 장소별 상세 안내 (가이드형 모달 데이터) ---------------- */
 var PD = {
@@ -1743,7 +2103,7 @@ ferry:{
     "배 안 매점의 우동이 은근한 별미 — 짧은 항해라 먹고 내리기 바쁩니다.",
     "차량도 함께 실을 수 있어 렌터카 여행이면 이 배가 유일한 길입니다."
   ],
-  tip:"4:00~23:30, 15분 간격. 승선권은 가고시마 쪽에서 사지 않고 사쿠라지마港에 내린 뒤 지불합니다. 차량은 출항 30분 전 도착을 권합니다.",
+  tip:"4:00~23:30, 15~20분 간격. 승선권은 가고시마 쪽에서 사지 않고 사쿠라지마港에 내린 뒤 지불합니다. 차량은 출항 30분 전 도착을 권합니다.",
   watch:"2025-10-01부터 24시간 운항이 끝나 4:00~23:30입니다. 폭풍 시 결항하니 아침 첫 배를 탈 계획이면 운항 정보를 확인하세요.",
   opt:[
     { inc:"성인 1인 편도 15분", exc:"사쿠라지마 섬 안의 교통(아일랜드뷰 등)", fit:"한 번만 건너거나 날짜가 유동적인 분", buy:"가고시마港 승선장에서 탑승하고, 사쿠라지마港에서 현금·교통카드로 지불합니다.", vs:"왕복 2매(500엔)와 값은 같습니다(250×2). 돌아오는 날짜가 바뀔 수 있으면 편도로 사 두는 편이 안전합니다." },
@@ -1759,7 +2119,7 @@ yunohira:{
     "매점에서 라무네 한 병 — 사쿠라지마 사진의 정석입니다."
   ],
   tip:"아일랜드뷰 1일권(500엔)으로 올라와 유노히라에서 내리고, 다음 차로 내려오는 방식이 가장 편합니다. 12월은 바람이 강해 방한이 필요합니다.",
-  watch:"화구 2km 규제가 나오면 통제될 수 있습니다. 아일랜드뷰는 17:30 이후 운행이 없습니다.",
+  watch:"화구 2km 규제가 나오면 통제될 수 있습니다. 아일랜드뷰 막차는 사쿠라지마港 16:30 출발(17:25 귀항)입니다.",
   opt:[{ inc:"전망대 견학 — 무료", exc:"아일랜드뷰 운임(1회 230엔 / 1일권 500엔)", fit:"사쿠라지마에 오르는 모든 분", buy:"예약 없음. 아일랜드뷰 승차할 때 지불합니다." }]
 },
 akamizu:{
@@ -1875,7 +2235,7 @@ kaimondake:{
     "7합목·6합목의 조망 지점이 중간 쉼터 역할을 합니다.",
     "12월은 능선에 서리가 내려 설산처럼 보입니다."
   ],
-  tip:"왕복 4~5시간, 중급자 코스. 12월 일몰이 17시 15분 전후라 7시 이전 출발이 필수입니다. 등산화·장갑·물을 챙기세요.",
+  tip:"왕복 4~6시간(평균 5시간 30분), 중급자 코스. 12월 일몰이 17시 15분 전후라 7시 이전 출발이 필수입니다. 등산화·장갑·물을 챙기세요.",
   watch:"겨울 결빙 구간이 있습니다. 정상 통제 여부를 당일 확인하세요.",
   opt:[{ inc:"등산 — 무료", exc:"가이몬다케역에서 등산구까지 도보 30분, 주차", fit:"체력과 시간이 있는 등산객", buy:"없음 — 별도 입산료가 없습니다." }]
 },
@@ -2011,7 +2371,7 @@ reimeikan:{
     "성곽 돌벽과 해자 — 관람 뒤 성터를 따라 걸으면 쓰루마루성과 이어집니다.",
     "여름에는 해자에 연꽃이 피고, 12월에는 조용해 전시에 집중하기 좋습니다."
   ],
-  tip:"시티뷰 '시로야마'에서 내려 5분. 관람 60~90분을 잡고, 나오면 같은 성 안의 쓰루마루성 터와 시립미술관을 이어서 보세요. 월요일과 매월 25일은 휴관이라 일정에서 빼야 합니다.",
+  tip:"시티뷰 '시로야마'에서 내려 5분. 관람 60~90분을 잡고, 나오면 같은 성 안의 쓰루마루성 터와 시립미술관을 이어서 보세요. 월요일과 매월 25일은 휴관입니다. 2026-12-01~2027-04-25는 2층 상설전시만 LED 공사로 닫고 1·3층은 정상 개관합니다.",
   watch:"입관은 17:30까지. 12월은 17시가 지면 어두워지니 15시 이전 입장을 권합니다. 기획전은 요금이 따로입니다.",
   opt:[{ inc:"상설전 전시실 전체(원형 홀·역사·미술)", exc:"기획전, 카페·기념품", fit:"사쓰마 역사를 한 번에 정리하려는 분", buy:"현장 매표소. 20명 이상 단체는 할인됩니다." },
     { inc:"1년 동안 상설전 무제한", exc:"기획전", fit:"가고시마를 두 번 이상 오는 분", buy:"매표소에서 발권. 성인 860엔." }]
@@ -2170,7 +2530,7 @@ michisakura:{
     "기념품 코너 — 사쿠라지마 화산재 제품, 라무네.",
     "터미널 앞 광장 — 페리 시간까지 앉아 쉬기 좋습니다."
   ],
-  tip:"돌아오는 페리 20분 전에 들러 대근 절임과 라무네를 사는 코스가 편합니다. 식당은 14:30 라스트오더라 점심은 서두르세요.",
+  tip:"돌아오는 페리 20분 전에 들러 대근 절임과 라무네를 사는 코스가 편합니다. 식당 라스트오더는 평일 14:00·주말 14:30이라 점심은 서두르세요.",
   watch:"제3월요일 휴관(공휴일이면 다음 날). 식당은 주말에 15:00까지입니다.",
   opt:[{ inc:"입장·물산관 관람", exc:"식사·기념품", fit:"페리 시간을 기다리는 모든 분", buy:"없음 — 입장 무료." }]
 },
@@ -2237,15 +2597,15 @@ ogawa:{
   opt:[{ inc:"입역료·주차·산책로", exc:"식사·기념품", fit:"오스미 반도 자연 일정", buy:"주차장 컨테이너하우스에서 현장 결제." }]
 },
 chiringashima:{
-  tag:"간조에만 열리는 800m 모래길 — 연애 성취의 섬",
+  tag:"3~10월 간조에만 열리는 800m 모래길 — 연애 성취의 섬",
   view:[
     "치리린 로드 — 바닷물이 빠지면 나타나는 모래길 800m.",
     "전망대와 '치린즈 벨' — 섬 안의 작은 종.",
     "가이몬다케와 이부스키 바다 — 길 위에서 뒤돌아보는 풍경.",
     "건너편 해변 — 주차장과 화장실이 있습니다."
   ],
-  tip:"12월은 낮이 짧아 간조 시간대가 2시간 안팎입니다. 이부스키 관광넷의 간조 예측표를 보고, 물이 차기 1시간 전에는 돌아오세요. 섬 안 순회는 2024년 산사태 이후 금지입니다.",
-  watch:"만조에 갇히면 발이 잠깁니다. 섬에 화장실·물이 없고, 모래가 뜨거우니 신발을 챙기세요. 해파리에 주의.",
+  tip:"모래길은 3~10월 대조·중조 간조 때만 나타납니다. 11~2월은 바람 방향이 바뀌어 길이 생기지 않으니 12월에는 섬에 걸어 들어갈 수 없습니다. 가능한 달이라면 이부스키 관광넷의 간조 예측표를 보고, 물이 차기 1시간 전에는 돌아오세요. 섬 안 순회는 2024년 산사태 이후 금지입니다.",
+  watch:"11~2월은 모래길이 없습니다. 만조에 갇히면 발이 잠기고, 섬에 화장실·물이 없으며 모래가 뜨거우니 신발을 챙기세요.",
   opt:[{ inc:"모래길 도보와 섬 입도", exc:"없음", fit:"간조 시간에 맞출 수 있는 분", buy:"없음 — 무료." }]
 },
 nishioyama:{
@@ -2344,7 +2704,7 @@ bonotsu:{
     "마을 산책 — 오래된 항구 골목과 바다."
   ],
   tip:"마쿠라자키에서 버스 20분. 45분 관람 후 테라스에서 쌍검석을 보고, 마을을 10분 걷습니다. 조용한 어촌이라 점심집은 미리 확인하세요.",
-  watch:"연중무휴지만 훈증·정리일 휴관이 있습니다. 16:30 입관 마감.",
+  watch:"12/29~1/3과 훈증·정리일 휴관입니다. 16:30 입관 마감.",
   opt:[{ inc:"자료관 상설전과 전망 테라스", exc:"기념품", fit:"역사·항구 풍경을 좋아하는 분", buy:"현장 매표. 성인 310엔." }]
 },
 noma:{
@@ -2420,7 +2780,7 @@ artmori:{
     "카페 — 언덕을 바라보는 창."
   ],
   tip:"구리노 IC에서 20분. 1시간이면 야외 작품을 돌고, 기획전이 있으면 30분 더. 12월은 사람이 적어 조용히 걷기 좋습니다.",
-  watch:"월요일 휴관(공휴일이면 다음 날), 12/29~1/2 휴관. 입장 16:30 마감.",
+  watch:"월요일 휴관(공휴일이면 다음 날), 12/28~1/2 휴관. 입장 16:30 마감.",
   opt:[{ inc:"야외 조각 공원과 실내관 상설전", exc:"기획전·카페", fit:"미술·건축 산책", buy:"현장 매표. 성인 400엔." }]
 },
 takachiho:{
@@ -2503,7 +2863,7 @@ izumibuke:{
     "出水麓 역사관 — 지오라마와 영상.",
     "돌담 골목 — 격자로 난 물길을 따라 산책."
   ],
-  tip:"이즈미역에서 차 5분. 3관 공통권 510엔으로 1시간. 11~3월은 무휴라 겨울 여행에 부담이 없습니다. 두루미 도래지와 함께 반나절 코스로 묶으세요.",
+  tip:"이즈미역에서 차 5분. 3관 공통권 510엔으로 1시간. 매월 제3수요일만 피하면 됩니다. 두루미 도래지와 함께 반나절 코스로 묶으세요.",
   watch:"제3수요일 휴관(공휴일이면 다음 날). 입관 16:30까지.",
   opt:[{ inc:"역사관·다케조에·사이쇼 3관 공통", exc:"기념품·식사", fit:"역사·마을 산책", buy:"각 시설 매표소. 성인 510엔." }]
 },
@@ -2516,7 +2876,7 @@ izumitsuru:{
     "12월의 마나즈루·나베즈루 — 종류가 섞여 내려앉습니다."
   ],
   tip:"11월~2월이 시즌. 해 뜨고 2시간(6~8시)과 해 지기 전이 가장 활발합니다. 이즈미역에서 차 10분, 관찰센터 입장 330엔. 12월 이즈미는 아침이 0도 가까이 떨어집니다.",
-  watch:"관찰센터 월요일 휴관. 논에 들어가거나 새를 쫓으면 안 됩니다. 삼각대·대형 렌즈는 관찰소 안에서만.",
+  watch:"관찰센터는 4~10월 월요일 휴관, 11~3월은 무휴입니다. 논에 들어가거나 새를 쫓으면 안 됩니다. 삼각대·대형 렌즈는 관찰소 안에서만.",
   opt:[{ inc:"논 둑에서 관찰", exc:"관찰센터 입장료", fit:"새 사진·겨울 풍경", buy:"없음 — 무료." },
     { inc:"관찰센터 전시와 관찰 창", exc:"기념품", fit:"두루미를 자세히 보려는 분", buy:"현장 매표. 성인 330엔." }]
 },
@@ -2541,7 +2901,7 @@ yakusugimuseum:{
     "기념품 — 야쿠스기 목공품."
   ],
   tip:"안보에서 차 5분. 50분이면 충분하고, 시라타니 입산 전에 들르면 숲이 다르게 보입니다. 성인 600엔.",
-  watch:"매월 첫 화요일과 12/29~1/1 휴관. 입관 16:30 마감.",
+  watch:"매월 첫 화요일(5·8월 제외)과 12/29~1/1 휴관. 입관 16:30 마감.",
   opt:[{ inc:"상설전 관람", exc:"기념품", fit:"시라타니·조몬스기 전 사전 학습", buy:"현장 매표. 성인 600엔." }]
 },
 hirauchi:{
@@ -2553,8 +2913,8 @@ hirauchi:{
     "협력금 상자 — 300엔을 넣고 이용."
   ],
   tip:"미야노우라에서 버스 80분. 간조 전후 2시간만 가능하므로 여행 날짜를 간조표에 맞춰야 합니다. 12월은 물이 차갑고 바람이 세니 큰 수건을 챙기세요.",
-  watch:"만조에는 물에 잠깁니다. 혼탕이라 수영복·타월을 두르고, 미끄러운 바위를 조심하세요.",
-  opt:[{ inc:"암반탕 이용", exc:"수건·수영복", fit:"간조 시간에 맞출 수 있는 분", buy:"협력금 300엔을 현장 상자에." }]
+  watch:"만조에는 물에 잠깁니다. 혼탕이라 수영복은 안 되고 타월·유카타를 둘러 입수하며, 미끄러운 바위를 조심하세요.",
+  opt:[{ inc:"암반탕 이용", exc:"수건·유카타(지참)", fit:"간조 시간에 맞출 수 있는 분", buy:"협력금 300엔을 현장 상자에." }]
 },
 onoaida:{
   tag:"마을 공동탕 — 49도의 뜨거운 단순천",
@@ -2589,7 +2949,7 @@ tnsc:{
     "우주야자 광장 — 로켓 모형과 바다."
   ],
   tip:"니시노오모테에서 차 60분. 과학기술관 90분 + 버스 투어 60분이면 반나절. 버스 투어는 미리 예약해야 하고, 발사 일정이 있으면 임시휴관합니다.",
-  watch:"월요일 휴관(공휴일이면 화). 16:30 폐관. 발사 준비 기간에는 견학이 제한됩니다.",
+  watch:"월요일 휴관(공휴일이면 화, 8월은 무휴), 12/29~1/1 휴관. 16:30 폐관. 발사 준비 기간에는 견학이 제한됩니다.",
   opt:[{ inc:"과학기술관·시설 안내 버스 투어", exc:"식사·기념품", fit:"로켓·우주를 보러 온 분", buy:"무료 — 버스 투어는 사전 예약." }]
 },
 teppokan:{
@@ -2645,7 +3005,7 @@ var GRADE = {
   ishibashi:[3,"조용한 산책과 돌다리 사진 — 시내 일정의 여유"],
   akamizu:[3,"아일랜드뷰 코스에서 잠깐 내리는 바닷가 광장"],
   bousai:[3,"아이와 방재 이야기를 나누고 싶을 때"],
-  kaimondake:[3,"왕복 4~5시간 등산 — 체력과 시간이 있을 때"],
+  kaimondake:[3,"왕복 4~6시간 등산 — 체력과 시간이 있을 때"],
   ebino:[3,"차가 있어야 닿는 고원, 겨울 설경이 목적일 때"],
   "kirishima-onsen":[3,"마루오 폭포와 함께 들르는 100엔 족욕"],
   takachihogawara:[3,"버스가 하루 3편 — 등산객이나 고원이 목적일 때"],
@@ -2712,13 +3072,13 @@ ioworld:{r:"시티뷰 '수족관 앞(사쿠라지마 승선장)' 하차 즉시. 
 tenmonkan:{r:"시덴 '덴몬칸' 하차. 아케이드 양쪽으로 골목이 이어집니다.", t:"18시 이전에 들어가야 대기가 짧습니다. 12월 연말은 예약이 필요한 집이 많습니다.", b:"인기 흑돼지집은 전화 예약. 2인 이상 샤부샤부는 특히."},
 saigo:{r:"시티뷰 '사이고 동상 앞' 하차 즉시. 시로야마 등산로 입구와 같은 자리.", t:"아침 햇살에 사쿠라지마가 가장 잘 보입니다. 15분이면 충분.", b:"없음 — 무료."},
 ishibashi:{r:"시티뷰 '이시바시 기념공원 앞' 하차. 시덴 '이시바시'에서 도보 3분.", t:"자료관은 화~일 9:00~17:00. 공원은 24시간이라 아침 산책도 좋습니다.", b:"없음 — 무료."},
-ferry:{r:"시내에서 시티뷰 '수족관 앞' 또는 시덴 '수족관구' 하차 도보 5분 → 가고시마港 사쿠라지마 승선장. 15분 간격.", t:"4:00~23:30. 아침 첫 배는 4:00, 낮에는 15분마다. 차량은 출항 30분 전 도착.", b:"승선권은 가고시마 쪽에서 사지 않고 사쿠라지마港에서 지불합니다. 왕복권도 같은 값."},
+ferry:{r:"시내에서 시티뷰 '수족관 앞' 또는 시덴 '수족관구' 하차 도보 5분 → 가고시마港 사쿠라지마 승선장. 15~20분 간격.", t:"4:00~23:30. 아침 첫 배는 4:00, 낮에는 15~20분마다. 차량은 출항 30분 전 도착.", b:"승선권은 가고시마 쪽에서 사지 않고 사쿠라지마港에서 지불합니다. 왕복권도 같은 값."},
 yunohira:{r:"사쿠라지마港에서 아일랜드뷰 40분. '유노히라' 하차 후 전망대로 계단 5분.", t:"오전이 화구가 잘 보입니다. 12월은 바람이 강해 방한 필수.", b:"아일랜드뷰 1일권 500엔을 桜島港 매표소에서. 화구 2km 규제 시 통제."},
 akamizu:{r:"아일랜드뷰 '아카미즈 전망광장' 하차 즉시.", t:"노을 16:30~17:00. 바람을 막을 곳이 없습니다.", b:"없음 — 무료."},
 visitor:{r:"사쿠라지마港 도보 3분, 페리 터미널 바로 옆.", t:"섬 도착 직후 20분. 9:00~17:00.", b:"없음 — 무료."},
 nagisa:{r:"사쿠라지마港 도보 5분, 해안선을 따라 이어집니다.", t:"페리 타기 전 30분. 9:00~일몰.", b:"무료. 수건은 대여하지 않으니 지참."},
 bousai:{r:"사쿠라지마港 도보 8분. 방문자센터에서 5분 더.", t:"비 오는 날이나 아이 동반일 때. 9:00~17:00.", b:"없음 — 무료."},
-islandview:{r:"사쿠라지마港 매표소 앞 출발, 30분 간격. 한 바퀴 55~60분.", t:"12월 막차 17:30. 오후 일정은 15시 이전에 시작하세요.", b:"1일권 500엔 현장 구매. 중간 하차 자유."},
+islandview:{r:"사쿠라지마港 매표소 앞 출발, 30분 간격. 한 바퀴 55분.", t:"첫차 9:30, 막차 16:30(17:25 사쿠라지마港 귀항). 오후 일정은 14시 이전에 시작하세요.", b:"1일권 500엔 현장 구매. 중간 하차 자유."},
 saraku:{r:"JR 이부타마 1호 9:56 → 10:47 이부스키. 역에서 차 3분·버스 5분.", t:"접수 후 대기가 있어 오전에 넣으세요. 평일 12~13시는 모래찜질 접수 중단.", b:"예약 없음. 12/14~18 설비점검 휴관. 12/29~1/3 특별요금."},
 tamatebako:{r:"야마가와역에서 차 10분·버스 20분 '타마테바코 온천' 하차.", t:"일몰 30분 전(16:30) 입욕이 가장 좋습니다. 접수 19:00까지.", b:"현장 발권 900엔. 목요일 휴무. 수건 대여 300엔."},
 nagasakibana:{r:"이부스키역에서 버스 25분 '나가사키바나' 하차. 주차 무료.", t:"맑은 오전. 가이몬다케 등산과 같은 날 묶을 수 있습니다.", b:"없음 — 무료."},
@@ -2730,15 +3090,15 @@ jingu:{r:"공항에서 '기리시마 신궁' 액세스버스 40분. JR 기리시
 maruo:{r:"기리시마 온천시장에서 도보 10분, 도로변 주차 5~6대.", t:"일몰 후 21:30까지 라이트업. 낮에는 잠깐 세우기만.", b:"없음 — 무료."},
 ebino:{r:"기리시마 온천에서 차 30분. 버스는 계절 운행이라 택시가 현실적.", t:"오전. 12월 도로 결빙 구간과 신모에다케 규제를 확인.", b:"없음 — 주차 유료."},
 bokujo:{r:"기리시마 신궁에서 차 10분, 마루오에서 15분.", t:"오전에 가면 치즈·버터 체험 자리가 있습니다.", b:"입장 무료, 체험 현장 접수. 부정기 휴무 확인."},
-"kirishima-onsen":{r:"기리시마 이와사키 호텔 방면 버스 '마루오' 하차. 시장 안 족욕장.", t:"족욕 9:00~17:00. 마루오 폭포 산책 뒤.", b:"족욕 자판기·창구에서 100엔. 수건 지참."},
+"kirishima-onsen":{r:"기리시마 이와사키 호텔 방면 버스 '마루오' 하차. 시장 안 족욕장.", t:"족욕 9:00~17:00. 마루오 폭포 산책 뒤.", b:"족욕 입구에서 100엔(대여 수건 포함)."},
 takachihogawara:{r:"마루오에서 연산 순환버스 30분, 하루 3편뿐.", t:"버스 시간표를 먼저 확인하고 오전에. 해발 970m라 12월은 영하.", b:"없음 — 주차 유료."},
-shiratani:{r:"미야노우라에서 차 25분·버스 1일 7편. 왕복 시간표를 먼저.", t:"첫차로 들어가 오후에 나오는 일정. 12월 16:30이면 어두워집니다.", b:"입구에서 협력금 800엔 현장 납부."},
+shiratani:{r:"미야노우라에서 차 25분·버스 1일 7편. 왕복 시간표를 먼저.", t:"첫차로 들어가 오후에 나오는 일정. 12월 16:30이면 어두워집니다. 2026-10-18 재개 뒤에도 비류교·비류보도는 복구 공사로 통행금지입니다.", b:"입구에서 협력금 800엔 현장 납부."},
 jomon:{r:"3~11월은 아라카와 등산구까지 셔틀버스만. 12월은 직접 차로.", t:"새벽 4~5시 출발. 왕복 10시간이라 12월 당일은 무리입니다.", b:"협력금 1,000엔 + 등산버스 왕복 2,000엔(규제 기간)."},
 ohko:{r:"야쿠시마 공항·미야노우라에서 차 40분. 서쪽 해안도로.", t:"비 온 뒤 물량이 많습니다. 30분이면 충분.", b:"없음 — 무료, 진입로가 좁습니다."},
-reimeikan:{r:"시티뷰 '시로야마' 하차 도보 5분. 성터 안으로 들어가면 바로. 시덴 '아사히도리'에서 도보 12분.", t:"15시 이전 입장. 월요일과 매월 25일은 휴관이라 일정에서 빼세요.", b:"현장 매표 430엔. 기획전은 별도."},
+reimeikan:{r:"시티뷰 '시로야마' 하차 도보 5분. 성터 안으로 들어가면 바로. 시덴 '아사히도리'에서 도보 12분.", t:"15시 이전 입장. 월요일과 매월 25일은 휴관. 2026-12-01~2027-04-25는 2층만 공사, 1·3층은 정상.", b:"현장 매표 430엔. 기획전은 별도."},
 tsurumaru:{r:"시티뷰 '시로야마'에서 내려 성을 가로질러 덴몬칸 방향으로 걸어 나옵니다.", t:"어루문 통행 7:00~18:30. 12월은 16:30까지 들어가세요.", b:"없음 — 무료."},
 bijutsukan:{r:"레이메이칸 옆, 성터 안. 시티뷰 '시로야마' 도보 4분.", t:"레이메이칸과 2시간 묶음. 월요일 휴관.", b:"현장 매표. 시외 성인 600엔."},
-xavier:{r:"시덴 '다카미바바' 하차 도보 5분. 시티뷰 '자비에르 공원 앞' 하차 즉시.", t:"일요일 오전 미사 시간은 피하세요. 20~25분.", b:"없음 — 무료."},
+xavier:{r:"시덴 '다카미바바' 하차 도보 5분. 시티뷰 '자비에르 공원 앞' 하차 즉시.", t:"미사 중에도 조용히 뒤쪽에 앉아 20~25분 둘러볼 수 있습니다. 일요일 오전은 미사로 붐빕니다.", b:"없음 — 무료."},
 kencho:{r:"가고시마추오역에서 시버스 10분 '현청 앞' 하차 즉시. 차로 15분.", t:"평일 7:00~21:00, 주말·공휴일 10:00부터. 밤 야경도 좋습니다.", b:"없음 — 무료."},
 hirakawa:{r:"추오역에서 차 25분. 대중교통은 JR 이주인역에서 택시 10분.", t:"9:00 개장 직후가 동물이 활동적. 2시간.", b:"현장 매표. 시외 성인 1,000엔, 주차 400엔."},
 yoshino:{r:"추오역에서 차 20분. 시버스 '요시노 공원' 하차.", t:"12월 15시까지. 45분.", b:"없음 — 무료."},
@@ -2748,23 +3108,23 @@ jigenji:{r:"JR 이부스키마쿠라자키선 '조겐지' 역 도보 15분. 차�
 terukuni:{r:"시덴 '아사히도리' 도보 7분. 자비에르 성당과 5분 거리.", t:"자비에르 성당·시내 산책과 묶어 30분.", b:"없음 — 무료."},
 arimura:{r:"사쿠라지마港에서 차 20분. 아일랜드뷰 '아리무라' 하차 도보 5분.", t:"오전이 화구가 잘 보입니다. 30분 머물고 다음 차.", b:"없음 — 무료. 화구 규제 시 통제."},
 kurokami:{r:"사쿠라지마港에서 차 30분. 아일랜드뷰 노선 밖이라 택시·렌터카만.", t:"낮. 20분이면 충분.", b:"없음 — 무료."},
-michisakura:{r:"사쿠라지마港 도보 5분. 아일랜드뷰 '불의 섬 메구미관' 하차.", t:"페리 20분 전. 식당은 14:30 라스트오더.", b:"입장 무료. 제3월요일 휴관."},
+michisakura:{r:"사쿠라지마港 도보 5분. 아일랜드뷰 '불의 섬 메구미관' 하차.", t:"페리 20분 전. 식당 라스트오더는 평일 14:00·주말 14:30.", b:"입장 무료. 물산관은 제3월요일 휴관(공휴일이면 다음 날)."},
 magma:{r:"사쿠라지마港 도보 8분. 아일랜드뷰 '레인보 사쿠라지마' 하차 즉시.", t:"11:00~21:00, 수요일은 13:00부터. 접수 20:00.", b:"현장 발권 460엔. 수건 300엔."},
 kanoyabara:{r:"가노야 버스센터에서 차 10분. 다루미즈港에서 40분.", t:"12월은 비수기라 1시간이면 충분. 월요일 휴원.", b:"현장 매표. 11/14~ 성인 310엔."},
 uchinoura:{r:"가노야에서 차 50분. 가고시마 시내에서는 2시간 30분이라 1박 일정.", t:"8:30~16:30. 문위소에서 먼저 수속.", b:"무료. 로켓 정비 기간에는 견학 중단 — JAXA 페이지 확인."},
 sata:{r:"네지메港에서 차 60분. 가고시마 시내에서 페리 포함 3시간.", t:"8:00~일몰. 오전 도착 목표, 12월 16시면 어두워집니다.", b:"없음 — 입장·주차 무료."},
 ogawa:{r:"네지메에서 차 30분·가노야에서 60분. 주차장에서 왕복 2.4km.", t:"8:30~17:00. 왕복 60분이라 오전 출발.", b:"주차장에서 입역료 300엔 현장 결제."},
-chiringashima:{r:"이부스키역에서 차 15분. 버스 '치린가시마 입구' 도보 10분.", t:"간조 전후 2~3시간. 12월은 낮이 짧아 예측표 확인 필수.", b:"없음 — 무료. 섬 안 순회는 금지."},
+chiringashima:{r:"이부스키역에서 차 15분. 버스 '치린가시마 입구' 도보 10분.", t:"3~10월 대조·중조 간조 전후 2~3시간만 통행. 11~2월에는 모래길이 나타나지 않습니다.", b:"없음 — 무료. 섬 안 순회는 금지."},
 nishioyama:{r:"이부스키역에서 JR 20분, 가이몬다케역 환승. 하루 몇 편뿐.", t:"왕복 시간표를 먼저. 20분.", b:"승차권은 JR에서. 역무원 없음."},
 tosenkyo:{r:"가이몬다케역에서 차 10분. 가이몬다케 등산구 입구.", t:"11:00~15:30, 라스트오더 15:00. 12월은 대기 없음.", b:"식권 판매대에서 구매. 소면 700엔."},
 kaimonsanroku:{r:"가이몬다케역에서 차 10분. 이케다호에서 10분.", t:"8:00~17:00. 1시간.", b:"현장 매표 400엔. 부정기 휴원 확인."},
 flowerpark:{r:"야마가와역에서 버스 20분·차 15분. 이부스키역에서 버스 35분.", t:"16시 입장해 낮과 일루미네이션(21시까지)을 함께.", b:"현장 매표 630엔. 12/30·31 휴원."},
 bansei:{r:"가세다 버스터미널에서 차 20분. 지란에서 차 30분.", t:"9:00~17:00. 관람 50분.", b:"현장 매표 310엔. 12/31·1/1 휴관."},
 fukiage:{r:"가세다에서 차 20분. 후키아게하마 해변공원 주차장.", t:"겨울 일몰 시간. 40분.", b:"없음 — 무료."},
-makurazaki:{r:"마쿠라자키역에서 차 5분. 버스 '하나토바시' 도보 3분.", t:"11:30 이전 점심. 9:00~17:00.", b:"입장 무료. 타타키 체험은 전날 17시까지 예약."},
-bonotsu:{r:"마쿠라자키역에서 버스 20분 '휘진관 앞' 하차.", t:"9:00~17:00. 45분.", b:"현장 매표 310엔. 훈증일 휴관 확인."},
+makurazaki:{r:"마쿠라자키역에서 차 5분. 버스 '하나토바시' 도보 3분.", t:"11:30 이전 점심. 9:00~17:00.", b:"입장 무료. 타타키 체험은 1꼬치 1,500엔·2꼬치부터, 전날 17시까지 예약."},
+bonotsu:{r:"마쿠라자키역에서 버스 20분 '휘진관 앞' 하차.", t:"9:00~17:00. 45분.", b:"현장 매표 310엔. 12/29~1/3과 훈증·정리일 휴관."},
 noma:{r:"가세다에서 차 30분. 보노쓰에서 15분.", t:"일몰 전. 16:30에는 출발.", b:"없음 — 무료."},
-sayuri:{r:"야마가와역에서 차 10분·버스 20분. 타마테바코와 도보 5분.", t:"오전 접수. 16시에 마감될 수 있습니다. 수요일 휴무.", b:"현장 접수. 모래찜질 1,100엔, 타마테바코 공통권 2,000엔."},
+sayuri:{r:"야마가와역에서 차 10분·버스 20분. 타마테바코와 도보 5분.", t:"오전 접수. 16시에 마감될 수 있습니다. 수요일 휴무(공휴일이면 다음 날).", b:"현장 접수. 모래찜질 1,100엔, 타마테바코 공통권 2,000엔."},
 miyama:{r:"JR 이주인역에서 차 10분. 미야마 IC에서 5분.", t:"9:00~17:00. 체험 접수 14:30까지. 월요일 휴무.", b:"수장고 500엔, 체험 4,000엔부터. 체험은 전화 예약 권장."},
 mangrove:{r:"JR 히이레역 도보 20분·차 5분. 히이레 IC에서 5분.", t:"낮. 30분.", b:"없음 — 무료."},
 shinwa:{r:"기리시마 신궁에서 버스 20분 '신화의 마을 공원 입구'. 차 10분.", t:"맑은 오전에 리프트. 1시간 30분.", b:"입장 무료. 리프트 왕복 600엔 현장."},
@@ -2775,11 +3135,11 @@ onami:{r:"에비노 고원에서 차 5분. 주차장에서 둘레길 입구.", t
 kagojingu:{r:"JR 하야토역 도보 15분·차 5분. 국분 IC에서 10분.", t:"이동 중 30분. 11:30~12:30은 말 먹이 체험 불가.", b:"없음 — 무료."},
 hinatayama:{r:"JR 하야토역 차 5분. 국분 IC 10분, 공항에서 30분.", t:"공항 전 30~40분. 시설별 6:00~22:00.", b:"현장 결제 300~500엔. 수건 지참."},
 sogi:{r:"이사 시내에서 차 15분. 구리노 IC 25분, 주차 180대 무료.", t:"17시 도착 → 식사 → 18시 점등. 라이트업 12/1~1/31.", b:"없음 — 관람·주차 무료."},
-izumibuke:{r:"이즈미역에서 차 5분. 주차 37대.", t:"9:00~17:00. 11~3월 무휴. 1시간.", b:"3관 공통 510엔 현장."},
-izumitsuru:{r:"이즈미역에서 차 10분 '쿠레인 파크 이즈미'.", t:"해 뜨고 2시간(6~8시)과 해 지기 전. 12월 아침은 0도.", b:"관찰 무료, 관찰센터 330엔. 월요일 휴관."},
+izumibuke:{r:"이즈미역에서 차 5분. 주차 37대.", t:"9:00~17:00. 제3수요일 휴관(공휴일이면 다음 날). 1시간.", b:"3관 공통 510엔 현장."},
+izumitsuru:{r:"이즈미역에서 차 10분 '쿠레인 파크 이즈미'.", t:"해 뜨고 2시간(6~8시)과 해 지기 전. 12월 아침은 0도.", b:"관찰 무료, 관찰센터 330엔. 11~3월은 무휴, 4~10월은 월요일 휴관."},
 chihiro:{r:"야쿠시마 공항에서 차 40분. 안보에서 15분.", t:"낮. 30~40분.", b:"없음 — 무료."},
 yakusugimuseum:{r:"안보에서 차 5분. '야쿠스기 자연관' 버스 하차 도보 3분.", t:"시라타니 입산 전 50분. 첫 화요일 휴관.", b:"현장 매표 600엔."},
-hirauchi:{r:"미야노우라에서 버스 80분 '히라우치 해중온천' 도보 8분.", t:"간조 전후 2시간. 간조표를 여행 날짜에 맞추세요.", b:"협력금 300엔 현장 상자."},
+hirauchi:{r:"미야노우라에서 버스 80분 '히라우치 해중온천' 도보 8분.", t:"간조 전후 2시간. 간조표를 여행 날짜에 맞추세요. 수영복은 안 되고 타월·유카타를 두릅니다.", b:"협력금 300엔 현장 상자."},
 onoaida:{r:"미야노우라에서 버스 60분 '오노아이마 온천 입구' 도보 7분.", t:"7:00~21:00, 월요일은 12:00부터. 40분.", b:"현장 300엔. 수건·비누 지참."},
 nagata:{r:"미야노우라에서 차 30분. 버스 '나카노바시' 도보 3분.", t:"낮 산책. 5/1~9/30 야간 출입 금지.", b:"없음 — 무료."},
 tnsc:{r:"니시노오모테港에서 차 60분. 다네가시마 공항에서 40분.", t:"9:30~16:30. 과학기술관 90분 + 버스 투어 60분.", b:"무료. 버스 투어는 사전 예약, 월요일 휴관."},
@@ -2789,24 +3149,108 @@ chikura:{r:"니시노오모테에서 차 40분. 공항에서 30분.", t:"간조 
 var GLV = { 1:"1등급", 2:"2등급", 3:"3등급" };
 var GWHY = { 1:"꼭 가야 할 곳", 2:"동선이 맞으면 추천", 3:"여유가 있을 때" };
 function grdOf(id){ var g = GRADE[id]; return g ? g[0] : 0; }
+
+/* ---------------- 휴관·점검 배지 ---------------- */
+function warnFor(id, date){
+  var w = closureOn(id, date);
+  if(!w || w.partial) return null;
+  return { date:date, why:w.why, text:w.text };
+}
+function warnBadge(id, date){
+  var w = warnFor(id, date || tripDate(0));
+  if(!w) return "";
+  var d = dateLabel(w.date);
+  return '<span class="warnb" title="' + esc(d + " " + w.why + " — " + w.text) + '">⚠️ 휴관/점검 주의</span>';
+}
+function warnRow(id, date){
+  var w = warnFor(id, date || tripDate(0));
+  if(!w) return "";
+  return '<div class="closedwarn"><b>⚠️ 휴관·점검 주의</b><span>' + esc(dateLabel(w.date)) + '에 이 일정이 잡혀 있습니다 — ' + esc(w.why) + ' · ' + esc(w.text) + '</span></div>';
+}
 function grdHTML(id){
   var g = GRADE[id]; if(!g) return "";
   return '<span class="grd g'+g[0]+'" title="'+esc(g[1])+'">'+GLV[g[0]]+'</span>';
 }
 
-/* ---------------- 티켓 필터 (권역 + 등급) ---------------- */
+/* ---------------- 티켓 필터 (권역 + 등급 + 검색·빠른 조건) ---------------- */
 var fCat = "all", fGrd = "all";
+var tkQ = "", tkQuick = { free:false, onsen:false, open:false, indoor:false };
+function quickActive(q){ return !!(q.free || q.onsen || q.open || q.indoor); }
+function tkQuickMatch(t){
+  var f = spotFlags(t);
+  if(tkQuick.free && !f.free) return false;
+  if(tkQuick.onsen && !f.onsen) return false;
+  if(tkQuick.indoor && !f.indoor) return false;
+  if(tkQuick.open && !isOpenOn(t.id, tripDate(0))) return false;
+  return true;
+}
 function applyTkFilter(){
   var shown = 0;
   $$("#tkList details.tkg").forEach(function(g){
+    var t = spotById(g.getAttribute("data-key"));
     var okc = (fCat === "all" || g.getAttribute("data-cat") === fCat);
     var okg = (fGrd === "all" || g.getAttribute("data-grd") === fGrd);
-    var show = okc && okg;
+    var okq = !tkQ || (t && matchQuery(t, tkQ));
+    var okf = !quickActive(tkQuick) || (t && tkQuickMatch(t));
+    var show = okc && okg && okq && okf;
     g.style.display = show ? "" : "none";
     if(show) shown++;
   });
   var info = $("#tkFilterInfo");
   if(info) info.textContent = shown + " / " + TICKETS.length + "곳";
+  var fi = $("#tkFindInfo");
+  if(fi){
+    fi.innerHTML = (tkQ || quickActive(tkQuick))
+      ? ("조건에 맞는 <b>" + shown + "</b>곳 / " + TICKETS.length + "곳")
+      : (TICKETS.length + "곳 모두 표시");
+  }
+  var empty = $("#tkEmpty");
+  if(empty) empty.hidden = shown > 0;
+  var fr = $("#tkFindReset");
+  if(fr) fr.hidden = !(tkQ || quickActive(tkQuick) || fCat !== "all" || fGrd !== "all");
+}
+function resetTkSearch(){
+  tkQ = ""; tkQuick = { free:false, onsen:false, open:false, indoor:false };
+  var s = $("#tkSearch"); if(s) s.value = "";
+  var c = $("#tkSearchClear"); if(c) c.hidden = true;
+  $$("#tkQuick .chip").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+  applyTkFilter();
+}
+function resetTkAll(){
+  resetTkSearch();
+  fCat = "all"; fGrd = "all";
+  $$("#tkChips .chip").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-cat") === "all" ? "true" : "false"); });
+  $$("#grdChips .chip").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-grd") === "all" ? "true" : "false"); });
+  applyTkFilter();
+}
+function resetMpSearch(){
+  mpQ = ""; mpQuick = { free:false, onsen:false, open:false, indoor:false };
+  var s = $("#mpSearch"); if(s) s.value = "";
+  $$("#mpQuick .chip").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+  applyChipFilter();
+}
+function bindFindBar(scope){
+  var input = $(scope + "Search"), clear = $(scope + "SearchClear"), quick = $(scope + "Quick");
+  function setQ(v){
+    if(scope === "#tk"){ tkQ = v; applyTkFilter(); }
+    else { mpQ = v; applyChipFilter(); }
+    if(clear) clear.hidden = !v;
+  }
+  if(input){
+    input.addEventListener("input", function(){ setQ(input.value.trim()); });
+    input.addEventListener("search", function(){ setQ(input.value.trim()); });
+  }
+  if(clear) clear.addEventListener("click", function(){ input.value = ""; setQ(""); input.focus(); });
+  if(quick){
+    quick.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("[data-q]") : null;
+      if(!b) return;
+      var k = b.getAttribute("data-q"), on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if(scope === "#tk"){ tkQuick[k] = on; applyTkFilter(); }
+      else { mpQuick[k] = on; applyChipFilter(); }
+    });
+  }
 }
 
 /* ---------------- 장소 상세 안내 모달 ---------------- */
@@ -2930,7 +3374,9 @@ $("#pdBody").addEventListener("change", function(e){
   $("#pdClose").addEventListener("click", closePd);
   $("#pdDone").addEventListener("click", closePd);
 })();
-try{ window.KGPD = PD; window.KGGRADE = GRADE; window.KGPDV = PDV; window.KGTICKETS = TICKETS; window.KGMB = MB; }catch(e){}
+try{ window.KGPD = PD; window.KGGRADE = GRADE; window.KGPDV = PDV; window.KGTICKETS = TICKETS; window.KGMB = MB;
+  window.KGCLOSURE = CLOSURE; window.KGCLOSURE_ON = closureOn; window.KGIS_OPEN = isOpenOn; window.KGFLAGS = spotFlags; window.KGMATCH = matchQuery;
+  window.KGTRIP_DATE = tripDate; window.KGWARN_FOR = warnFor; }catch(e){}
 
 
 /* ---------------- tabs ---------------- */
@@ -3092,6 +3538,16 @@ Object.keys(bdEls).forEach(function(k){
   });
 });
 function bdVal(k){ var v = parseFloat(bdEls[k].value); return isFinite(v) && v >= 0 ? v : 0; }
+function budgetTotalJpy(){
+  var nights = bdVal("nights"), days = nights + 1, people = Math.max(1, bdVal("people"));
+  var hotel = nights * bdVal("hotel");
+  var food = days * bdVal("food");
+  var move = days * bdVal("move");
+  var etc = days * bdVal("etc");
+  var ticket = pickedSum();
+  return { nights:nights, days:days, people:people, hotel:hotel, food:food, move:move, etc:etc, ticket:ticket,
+    total:(hotel + food + move + etc + ticket) * people };
+}
 function renderBudget(){
   var nights = bdVal("nights"), days = nights + 1, people = Math.max(1, bdVal("people"));
   var hotel = nights * bdVal("hotel");
@@ -3135,7 +3591,7 @@ function renderTickets(){
         + (o.d?'<span class="od">'+esc(o.d)+'</span>':'')+'</span></label>';
     }).join("");
     return '<details class="tkg'+(on?' on':'')+'" data-key="'+t.id+'" data-cat="'+t.cat+'" data-grd="'+grdOf(t.id)+'">'
-      + '<summary><span class="nm"><span class="catdot" style="background:'+CAT[t.cat].c+'"></span>'+esc(t.name)+' <span class="jp">'+esc(t.jp)+'</span>'+grdHTML(t.id)+'</span>'
+      + '<summary><span class="nm"><span class="catdot" style="background:'+CAT[t.cat].c+'"></span>'+esc(t.name)+' <span class="jp">'+esc(t.jp)+'</span>'+grdHTML(t.id)+warnBadge(t.id)+'</span>'
       + '<span class="fee">'+(headFee?yen(headFee):'무료')+'<small>'+esc(headSub)+'</small></span>'
       + '<span class="meta">'+esc(t.hours)+' · '+esc(t.closed)+'</span>'
       + '<button type="button" class="tkmini" data-pd="'+t.id+'" aria-label="'+esc(t.name)+' 상세 안내">상세 안내 ›</button></summary>'
@@ -3146,6 +3602,7 @@ function renderTickets(){
       + '<div><dt>휴무</dt><dd>'+esc(t.closed)+'</dd></div>'
       + '<div><dt>가는 길</dt><dd>'+esc(t.access)+'</dd></div>'
       + '</dl>'
+      + warnRow(t.id)
       + opts
       + '<div class="src">출처 <a href="'+t.src[1]+'" target="_blank" rel="noopener">'+esc(t.src[0])+'</a> · 확인 2026-12-08</div>'
       + '</div></details>';
@@ -3307,36 +3764,35 @@ function renderCourseList(){
 }
 function renderPreset(){
   var p = presetById(curPreset);
-  var fee = 0, count = 0, seen = {};
+  var fee = 0, count = 0, seen = {}, allWarns = [];
   var html = '<div class="card"><h3>'+esc(p.title)+'</h3><p class="small" style="margin:0 0 6px">'+esc(p.meta)+'</p>';
-  p.days.forEach(function(d){
-    html += '<div class="daybox"><h4>'+esc(d.t)+' <span class="dm">'+d.items.length+'곳</span></h4>';
+  p.days.forEach(function(d, di){
+    var dayDate = tripDate(di), warns = [];
+    html += '<div class="daybox"><h4>'+esc(d.t)+' <span class="dm">'+mdLabel(dayDate)+'('+DOW[dayDate.getDay()]+') · '+d.items.length+'곳</span></h4>';
     d.items.forEach(function(it){
       var s = spotById(it[1]);
       if(!s) return;
       if(!seen[s.id]){ seen[s.id] = 1; fee += s.fee; count++; }
+      var w = warnFor(s.id, dayDate);
+      if(w && !warns.some(function(x){ return x.name === s.name; })) warns.push({ name:s.name, date:dayDate, why:w.why, text:w.text });
       html += '<div class="stop"><span class="tm">'+it[0]+'</span>'
-        + '<span><span class="sn">'+esc(s.name)+'</span><span class="sd">'+esc(s.jp)+(it[2]?' · '+esc(it[2]):'')+'</span></span>'
+        + '<span><span class="sn">'+esc(s.name)+warnBadge(s.id, dayDate)+'</span><span class="sd">'+esc(s.jp)+(it[2]?' · '+esc(it[2]):'')+'</span></span>'
         + '<span class="sf">'+(s.fee?yen(s.fee):'무료')+'</span></div>';
     });
+    if(warns.length) html += '<div class="daywarn"><b>⚠️</b><span>' + warns.map(function(w){ return esc(w.name) + ' — ' + esc(w.why); }).join('<br>') + '</span></div>';
+    allWarns = allWarns.concat(warns);
     html += '</div>';
   });
   html += '</div>';
-  $("#planOut").innerHTML = html;
+  $("#planOut").innerHTML = planWarnHtml(allWarns) + html;
   $("#planJpy").textContent = yen(fee);
   $("#planKrw").textContent = won(fee * rate / 100);
   $("#planCount").textContent = count;
 }
 function nightsNow(){ return Math.max(0, bdVal("nights")); }
 function renderCustomDays(){ if(customMode) renderCustom(); }
-function renderCustom(){
-  var days = nightsNow() + 1;
+function buildCustomPlan(days){
   var list = pickedList();
-  if(!list.length){
-    $("#planOut").innerHTML = '<div class="card"><p class="small" style="margin:0 0 10px">02 티켓·체험에서 가고 싶은 곳을 고르면, 권역별로 묶어 ' + days + '일 일정에 배분합니다.</p><button class="btn primary" data-go="tickets">02 티켓·체험에서 고르기 →</button></div>';
-    $("#planJpy").textContent = "¥0"; $("#planKrw").textContent = "0원"; $("#planCount").textContent = "0";
-    return;
-  }
   var AREA_ORDER = ["city","sakura","south","north","island"];
   var groups = {}; AREA_ORDER.forEach(function(a){ groups[a] = []; });
   list.forEach(function(t){ groups[t.cat].push(t); });
@@ -3344,8 +3800,7 @@ function renderCustom(){
     "city>north":65, "north>city":65, "city>island":300, "island>city":300,
     "sakura>south":95, "south>sakura":95, "south>north":110, "north>south":110,
     "north>island":360, "island>north":360 };
-  var plan = [];      // {area, title, items:[{t,s,start,end}], travelIn}
-  var overflow = [];
+  var plan = [];      // {area, items:[{t,start,end}], travelIn}
   var CAP = 510, START = 9*60;
   var cur = null, curArea = null, clock = 0, lastArea = null;
 
@@ -3381,24 +3836,52 @@ function renderCustom(){
       lastArea = a;
     });
   });
-  // assign to real days; overflow beyond days
-  var total = pickedSum();
-  var shown = plan.slice(0, days);
-  var over = plan.slice(days);
-  var html = "";
+  return { plan:plan, total:pickedSum(), days:days };
+}
+function customShown(){
+  var days = nightsNow() + 1;
+  var m = buildCustomPlan(days);
+  return { days:days, shown:m.plan.slice(0, days), over:m.plan.slice(days), total:m.total };
+}
+function planWarnHtml(rows){
+  if(!rows.length) return "";
+  return '<div class="planwarn"><h4>⚠️ 휴관·점검 겹침 ' + rows.length + '건</h4><ul>'
+    + rows.map(function(r){ return '<li><b>' + esc(dateLabel(r.date)) + '</b> · ' + esc(r.name) + ' — ' + esc(r.why) + ' · ' + esc(r.text) + '</li>'; }).join('')
+    + '</ul><div class="tiny">그날 쉬는 곳은 다른 날로 옮기거나 대체 장소를 골라 두세요. 02 티켓·체험의 <b>열림</b> 필터로 한 번에 걸러 볼 수 있습니다.</div></div>';
+}
+function renderCustom(){
+  var days = nightsNow() + 1;
+  var list = pickedList();
+  if(!list.length){
+    $("#planOut").innerHTML = '<div class="card"><p class="small" style="margin:0 0 10px">02 티켓·체험에서 가고 싶은 곳을 고르면, 권역별로 묶어 ' + days + '일 일정에 배분합니다.</p><button class="btn primary" data-go="tickets">02 티켓·체험에서 고르기 →</button></div>';
+    $("#planJpy").textContent = "¥0"; $("#planKrw").textContent = "0원"; $("#planCount").textContent = "0";
+    return;
+  }
+  var model = customShown();
+  var shown = model.shown, over = model.over, total = model.total;
+  var html = "", allWarns = [];
   shown.forEach(function(d, i){
+    var dayDate = tripDate(i), warns = [];
     var mins = d.items.reduce(function(a,x){ return a + (x.end - x.start); }, 0);
     var fee = d.items.reduce(function(a,x){ return a + x.t.fee; }, 0);
+    d.items.forEach(function(x){
+      var w = warnFor(x.t.id, dayDate);
+      if(w) warns.push({ name:x.t.name, date:dayDate, why:w.why, text:w.text });
+    });
+    allWarns = allWarns.concat(warns);
     html += '<div class="card" style="margin-top:10px"><div class="daybox" style="border-left:0;padding-left:0;margin:0"><h4>'
       + (i+1) + '일차 · ' + CAT[d.area].label
-      + ' <span class="dm">' + d.items.length + '곳 · 체류 ' + Math.floor(mins/60) + '시간 ' + (mins%60) + '분 · ' + (fee?yen(fee):'무료') + '</span></h4>';
+      + ' <span class="dm">' + mdLabel(dayDate) + '(' + DOW[dayDate.getDay()] + ') · ' + d.items.length + '곳 · 체류 ' + Math.floor(mins/60) + '시간 ' + (mins%60) + '분 · ' + (fee?yen(fee):'무료') + '</span></h4>';
     d.items.forEach(function(x){
       html += '<div class="stop"><span class="tm">' + hhmm(x.start) + '</span>'
-        + '<span><span class="sn">' + esc(x.t.name) + '</span><span class="sd">'
+        + '<span><span class="sn">' + esc(x.t.name) + warnBadge(x.t.id, dayDate) + '</span><span class="sd">'
         + esc(x.t.jp) + ' · ' + (x.t.fee?yen(x.t.fee):'무료') + ' · 권역 이동 ' + d.travelIn + '분(첫 항목)</span></span>'
         + '<span class="sf">' + x.t.dwell + '분</span>'
         + '<button class="btn sm x" data-untick="' + x.t.id + '">빼기</button></div>';
     });
+    if(warns.length){
+      html += '<div class="daywarn"><b>⚠️</b><span>' + warns.map(function(w){ return esc(w.name) + ' — ' + esc(w.why); }).join('<br>') + '</span></div>';
+    }
     html += '</div></div>';
   });
   if(over.length){
@@ -3406,7 +3889,7 @@ function renderCustom(){
     html += '<div class="overflow"><b>일정에 못 들어간 ' + n + '곳</b> — ' + days + '일 기준으로 하루 8시간 30분을 넘었습니다. 숙박을 늘리거나 아래에서 빼세요.<br><span class="tiny">'
       + over.map(function(d){ return d.items.map(function(x){ return esc(x.t.name); }).join(', '); }).join(' / ') + '</span></div>';
   }
-  $("#planOut").innerHTML = html;
+  $("#planOut").innerHTML = planWarnHtml(allWarns) + html;
   var scheduled = shown.reduce(function(a,d){ return a + d.items.length; }, 0);
   $("#planJpy").textContent = yen(total);
   $("#planKrw").textContent = won(total * rate / 100);
@@ -3420,10 +3903,316 @@ $("#planOut").addEventListener("click", function(e){
 });
 function renderPlan(){
   if(customMode) renderCustom(); else renderPreset();
+  scheduleShare();
 }
 function renderPlanTotals(){
   if(customMode) renderCustom(); else renderPreset();
+  scheduleShare();
 }
+
+/* ---------------- 일정 공유 링크·텍스트 ---------------- */
+function sharePayload(){
+  return {
+    v:1,
+    s:tripStart,
+    n:nightsNow(),
+    m:customMode ? "custom" : curPreset,
+    o:(typeof originId === "string" ? originId : "chuo"),
+    d:(typeof moveMode === "string" ? moveMode : "transit"),
+    t:pickedList().map(function(t){ return [t.id, sel[t.id]]; })
+  };
+}
+function shareUrl(){ return location.href.split("#")[0] + "#plan=" + b64u(JSON.stringify(sharePayload())); }
+var copyMsgTimer = null;
+function setCopyMsg(msg, err){
+  var el = $("#copyMsg"); if(!el) return;
+  el.textContent = msg;
+  el.className = "copymsg" + (err ? " err" : "");
+  clearTimeout(copyMsgTimer);
+  copyMsgTimer = setTimeout(function(){ if(el) el.textContent = ""; }, 5200);
+}
+function copyToClipboard(text, okMsg, onDone, fallbackSel){
+  function done(ok){
+    if(ok){ if(onDone) onDone(true); else setCopyMsg(okMsg, false); return; }
+    var fb = fallbackSel ? $(fallbackSel) : null;
+    if(fb){
+      if(fb.tagName === "TEXTAREA"){
+        fb.value = text;
+        if(fb.id === "fbTextView") fb.classList.add("show");
+        var dw = fb.closest("details"); if(dw) dw.open = true;
+      }
+      try{ fb.focus(); fb.select(); }catch(e){}
+      setCopyMsg("자동 복사가 막혀 있습니다. 아래 칸의 글자를 길게 눌러 전체 선택한 뒤 복사해 주세요.", true);
+    } else {
+      setCopyMsg("자동 복사가 막혀 있습니다. 글자를 길게 눌러 직접 복사해 주세요.", true);
+    }
+    if(onDone) onDone(false);
+  }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-200px"; ta.style.left = "0"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0, ta.value.length); }catch(e){}
+    var ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+  } else fallback();
+}
+function planTextModel(){
+  var model = { days:[], modeLabel:"", total:0 };
+  if(customMode){
+    var m = customShown();
+    model.modeLabel = "내 선택 맞춤";
+    model.total = m.total;
+    m.shown.forEach(function(d, i){
+      model.days.push({ date:tripDate(i), title:(i+1)+"일차", area:CAT[d.area].label,
+        items:d.items.map(function(x){ return { t:x.t, time:hhmm(x.start), dwell:x.t.dwell, fee:x.t.fee, note:"", warn:warnFor(x.t.id, tripDate(i)) }; }) });
+    });
+  } else {
+    var p = presetById(curPreset), seen = {};
+    model.modeLabel = "추천 코스 · " + p.title;
+    p.days.forEach(function(d, i){
+      var items = [];
+      d.items.forEach(function(it){
+        var s = spotById(it[1]); if(!s) return;
+        if(!seen[s.id]){ seen[s.id] = 1; model.total += s.fee; }
+        items.push({ t:s, time:it[0], dwell:s.dwell, fee:s.fee, note:it[2] || "", warn:warnFor(s.id, tripDate(i)) });
+      });
+      model.days.push({ date:tripDate(i), title:d.t, area:"", items:items });
+    });
+  }
+  return model;
+}
+function buildPlanText(){
+  var m = planTextModel(), b = budgetTotalJpy();
+  var sd = parseYmd(tripStart) || new Date(), ed = addDays(sd, b.nights);
+  var lines = [];
+  lines.push("가고시마 여행 일정 · " + b.nights + "박 " + b.days + "일");
+  lines.push(dateLabel(sd) + " ~ " + dateLabel(ed));
+  lines.push("방식 " + m.modeLabel + " · 이동 " + ((typeof moveMode !== "undefined" && moveMode === "drive") ? "자차" : "대중교통") + " · 출발 " + (typeof origin === "function" ? origin().n : "가고시마추오역"));
+  lines.push("────────────────────────");
+  var dayList = [];
+  for(var di=0; di<b.days; di++){
+    dayList.push(m.days[di] || { date:tripDate(di), title:(di+1)+"일차", area:"자유 일정", items:[] });
+  }
+  dayList.forEach(function(d){
+    lines.push("■ " + d.title + (d.area ? " · " + d.area : "") + "  (" + mdLabel(d.date) + " " + DOW[d.date.getDay()] + ")");
+    var dayFee = 0;
+    d.items.forEach(function(x){
+      dayFee += x.fee;
+      lines.push("  " + x.time + "  " + x.t.name + " (" + x.t.jp + ")" + (x.fee ? " · " + yen(x.fee) : " · 무료") + (x.dwell ? " · " + x.dwell + "분" : "") + (x.note ? " · " + x.note : ""));
+    });
+    if(!d.items.length) lines.push("  (비어 있음 — 02 티켓·체험에서 장소를 고르세요)");
+    lines.push("  일차 합계 " + yen(dayFee) + " · " + won(dayFee * rate / 100));
+    lines.push("");
+  });
+  lines.push("────────────────────────");
+  lines.push("입장·체험 합계  " + yen(m.total) + " · " + won(m.total * rate / 100));
+  lines.push("숙박·식비 포함 예상 총경비 (" + b.people + "인)  " + yen(b.total) + " · " + won(b.total * rate / 100));
+  lines.push("  숙박 " + yen(b.hotel) + " / 식비 " + yen(b.food) + " / 교통 " + yen(b.move) + " / 기타 " + yen(b.etc));
+  var warns = [];
+  m.days.forEach(function(d){ d.items.forEach(function(x){ if(x.warn) warns.push(dateLabel(d.date) + " " + x.t.name + " — " + x.warn.why + " (" + x.warn.text + ")"); }); });
+  if(warns.length) lines.push("⚠️ 휴관·점검 주의  " + warns.length + "건\n  - " + warns.join("\n  - "));
+  lines.push("※ 환율 100엔 = " + rate + "원 적용 · 이동·체류 시간은 추정치입니다.");
+  lines.push("가고시마 여행·출장 허브");
+  return lines.join("\n");
+}
+var shareTimer = null;
+function updateShare(){
+  var urlEl = $("#shareUrl");
+  if(urlEl) urlEl.value = shareUrl();
+  var hint = $("#tripDayHint");
+  if(hint){
+    var sd = parseYmd(tripStart) || new Date(), n = nightsNow(), ed = addDays(sd, n);
+    hint.textContent = mdLabel(sd) + "(" + DOW[sd.getDay()] + ")~" + mdLabel(ed) + "(" + DOW[ed.getDay()] + ") · " + n + "박 " + (n+1) + "일 · 예상 " + won(budgetTotalJpy().total * rate / 100);
+  }
+}
+function scheduleShare(){ clearTimeout(shareTimer); shareTimer = setTimeout(updateShare, 20); }
+function paintTripInputs(){
+  ["#tripStartA", "#tripStartB"].forEach(function(sel){ var el = $(sel); if(el) el.value = tripStart; });
+  var isToday = tripStart === todayYmd();
+  $$("[data-q=\"open\"]").forEach(function(b){
+    b.textContent = isToday ? "오늘 열림" : "첫날 열림";
+    var d = parseYmd(tripStart);
+    b.setAttribute("title", (d ? dateLabel(d) : tripStart) + "에 문을 여는 곳");
+  });
+}
+function setTripStart(v){
+  if(!parseYmd(v)) return;
+  tripStart = v; LS.set("kgh.start", v);
+  paintTripInputs();
+  renderTickets();
+  renderPlan();
+  scheduleShare();
+}
+$$("#tripStartA, #tripStartB").forEach(function(el){ el.addEventListener("change", function(){ setTripStart(el.value); }); });
+$("#copyShare").addEventListener("click", function(){
+  var el = $("#shareUrl"); var url = shareUrl(); if(el) el.value = url;
+  copyToClipboard(url, "공유 링크를 복사했습니다. 카톡에 붙여 넣으면 같은 일정이 열립니다.", null, "#shareUrl");
+});
+$("#copyText").addEventListener("click", function(){
+  var txt = buildPlanText(), tv = $("#planTextView");
+  if(tv) tv.value = txt;
+  copyToClipboard(txt, "일정표를 복사했습니다. 카톡·메모장에 붙여 넣으세요.", null, "#planTextView");
+});
+if(navigator.share){
+  var sn = $("#shareNative");
+  if(sn){
+    sn.hidden = false;
+    sn.addEventListener("click", function(){
+      navigator.share({ title:"가고시마 여행 일정", text:buildPlanText().split("\n").slice(0,4).join("\n"), url:shareUrl() }).catch(function(){});
+    });
+  }
+}
+try{ window.KG_PLAN_TEXT = buildPlanText; window.KG_SHARE_URL = shareUrl; }catch(e){}
+
+/* ---------------- 비공개 의견·오류 제보 ---------------- */
+var fbKind = "오류 제보", fbLast = null;
+function fbFillSpots(){
+  var s = $("#fbSpot");
+  if(!s || s.getAttribute("data-filled")) return;
+  var html = '<option value="">선택 안 함</option>';
+  ["city","sakura","south","north","island"].forEach(function(cid){
+    html += '<optgroup label="' + esc(CAT[cid].label) + '">';
+    TICKETS.filter(function(t){ return t.cat === cid; }).forEach(function(t){
+      html += '<option value="' + t.id + '">' + esc(t.name) + ' (' + esc(t.jp) + ')</option>';
+    });
+    html += '</optgroup>';
+  });
+  s.innerHTML = html;
+  s.setAttribute("data-filled", "1");
+}
+function fbStoredCount(){
+  try{ var a = JSON.parse(LS.get("kgh.fb.outbox", "[]")); return Array.isArray(a) ? a.length : 0; }catch(e){ return 0; }
+}
+function paintFbState(){
+  var n = fbStoredCount(), el = $("#fbState");
+  if(el) el.textContent = n ? ("임시 저장 " + n + "건 · 운영자만 확인") : "운영자만 확인합니다";
+}
+function fbMsg(type, html){
+  var el = $("#fbMsg"); if(!el) return;
+  el.className = "fbmsg " + type;
+  el.innerHTML = html;
+  el.hidden = false;
+}
+function fbPayload(){
+  var spot = $("#fbSpot").value, body = $("#fbBody").value.trim();
+  var t = spot ? spotById(spot) : null;
+  return {
+    kind: fbKind,
+    spot: spot || "",
+    spotName: t ? t.name : "",
+    body: body,
+    contact: $("#fbContact").value.trim(),
+    page: "가고시마 여행·출장 허브",
+    url: location.href.split("#")[0],
+    at: new Date().toISOString()
+  };
+}
+function fbText(p){
+  var lines = [];
+  lines.push("[가고시마 허브 비공개 제보]");
+  lines.push("분류: " + p.kind);
+  if(p.spotName) lines.push("관련 장소: " + p.spotName + " (" + p.spot + ")");
+  lines.push("내용:");
+  lines.push(p.body);
+  if(p.contact) lines.push("연락처: " + p.contact);
+  lines.push("보낸 시각: " + p.at);
+  lines.push("페이지: " + p.url);
+  return lines.join("\n");
+}
+function fbStore(p){
+  var arr = [];
+  try{ arr = JSON.parse(LS.get("kgh.fb.outbox", "[]")); }catch(e){ arr = []; }
+  if(!Array.isArray(arr)) arr = [];
+  p.id = "fb-" + Date.now();
+  arr.push(p);
+  if(arr.length > 30) arr = arr.slice(-30);
+  LS.set("kgh.fb.outbox", JSON.stringify(arr));
+  LS.set("kgh.fb.last", JSON.stringify(p));
+  paintFbState();
+}
+function openFb(){
+  fbFillSpots();
+  var d = $("#fbDlg");
+  if(!d) return;
+  if(d.showModal){ try{ d.showModal(); }catch(e){ d.setAttribute("open", ""); } }
+  else d.setAttribute("open", "");
+  document.body.classList.add("pd-open");
+  paintFbState();
+  setTimeout(function(){ var b = $("#fbBody"); if(b) b.focus(); }, 60);
+}
+function closeFb(){
+  var d = $("#fbDlg");
+  if(d && d.open){ if(d.close) d.close(); else d.removeAttribute("open"); }
+  document.body.classList.remove("pd-open");
+}
+function fbStaged(prefix){
+  fbStore(fbLast);
+  fbMsg("warn", "<b>" + (prefix || "비공개 제보함 연결 준비 중입니다") + "</b><br>작성하신 내용이 임시 저장되었습니다. <b>복사하기</b> 버튼으로 카톡·메일로 보내 주시면 운영자가 확인할 수 있습니다.");
+  $("#fbCopy").hidden = false;
+}
+function fbReset(){
+  $("#fbBody").value = "";
+  $("#fbContact").value = "";
+  $("#fbSpot").value = "";
+  $("#fbCount").textContent = "0";
+  fbLast = null;
+  $("#fbCopy").hidden = true;
+}
+$$("[data-fb-open]").forEach(function(b){ b.addEventListener("click", openFb); });
+$("#fbClose").addEventListener("click", closeFb);
+$("#fbDlg").addEventListener("click", function(e){ if(e.target === $("#fbDlg")) closeFb(); });
+$("#fbDlg").addEventListener("cancel", function(e){ e.preventDefault(); closeFb(); });
+$$("#fbKind button").forEach(function(b){
+  b.addEventListener("click", function(){
+    fbKind = b.getAttribute("data-kind");
+    $$("#fbKind button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  });
+});
+$("#fbBody").addEventListener("input", function(){ $("#fbCount").textContent = String($("#fbBody").value.length); });
+$("#fbSend").addEventListener("click", function(){
+  var body = $("#fbBody").value.trim();
+  if(body.length < 5){
+    fbMsg("warn", "내용을 <b>5자 이상</b> 적어 주세요. 틀린 부분의 위치나 화면 이름을 함께 적으면 확인이 빠릅니다.");
+    $("#fbBody").focus();
+    return;
+  }
+  fbLast = fbPayload();
+  var btn = $("#fbSend");
+  if(!FEEDBACK_ENDPOINT){
+    fbStaged("비공개 제보함 연결 준비 중입니다");
+    return;
+  }
+  btn.disabled = true; btn.textContent = "보내는 중…";
+  fetch(FEEDBACK_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(fbLast)
+  }).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r; }).then(function(){
+    fbMsg("ok", "<b>제보를 보냈습니다.</b><br>운영자가 확인한 뒤 반영하겠습니다. 남겨 주신 연락처가 있으면 답변드릴 수 있습니다.");
+    fbReset();
+    $("#fbState").textContent = "운영자만 확인합니다";
+  }).catch(function(err){
+    fbStaged("전송이 되지 않아 임시 저장했습니다 (" + esc(err.message || "연결 실패") + ")");
+  }).then(function(){
+    btn.disabled = false; btn.textContent = "비공개로 보내기";
+  });
+});
+$("#fbCopy").addEventListener("click", function(){
+  if(!fbLast && LS.get("kgh.fb.last", "")){ try{ fbLast = JSON.parse(LS.get("kgh.fb.last", "")); }catch(e){} }
+  if(!fbLast){ fbMsg("warn", "복사할 제보가 없습니다. 내용을 적고 다시 보내 주세요."); return; }
+  var ftxt = fbText(fbLast), ftv = $("#fbTextView");
+  if(ftv){ ftv.value = ftxt; }
+  copyToClipboard(ftxt, "", function(ok){
+    fbMsg(ok ? "ok" : "warn", ok ? "제보 내용을 복사했습니다. 카톡·메일로 보내 주세요." : "자동 복사가 막혀 있습니다. 아래 칸의 글자를 길게 눌러 복사해 주세요.");
+  }, "#fbTextView");
+});
+paintFbState();
 $("#modePreset").addEventListener("click", function(){
   customMode = false; LS.set("kgh.mode","preset"); paintMode(); renderPlan();
 });
@@ -3625,7 +4414,7 @@ $("#mpOrigs").addEventListener("click", function(e){
   if(!b) return;
   originId = b.getAttribute("data-origin");
   LS.set("kgh.origin", originId);
-  paintOrigins(); paintPins(); paintChips(); renderSegs();
+  paintOrigins(); paintPins(); paintChips(); renderSegs(); scheduleShare();
   var o = origin();
   setCenter((prj(o.lat,o.lon))[0], (prj(o.lat,o.lon))[1], Math.max(mp.s, mp.base*2.6));
   showOriginSheet(o);
@@ -3818,7 +4607,7 @@ function setMoveMode(m){
   LS.set("kgh.mode2", moveMode);
   $("#mpTransit").setAttribute("aria-pressed", moveMode === "transit" ? "true" : "false");
   $("#mpDrive").setAttribute("aria-pressed", moveMode === "drive" ? "true" : "false");
-  paintPins(); renderSegs();
+  paintPins(); renderSegs(); scheduleShare();
   if(mpSheetId && spotById(mpSheetId)) showSpot(mpSheetId);
 }
 $("#mpTransit").addEventListener("click", function(){ setMoveMode("transit"); });
@@ -3907,6 +4696,42 @@ $("#mpLegend").innerHTML = Object.keys(CAT).map(function(k){
 
 /* ---------------- 지도 밖: 권역별 선택 칩 ---------------- */
 var MPCATS = ["city","sakura","south","north","island"];
+var mpQ = "", mpQuick = { free:false, onsen:false, open:false, indoor:false };
+function mpActive(){ return !!mpQ || quickActive(mpQuick); }
+function mpQuickMatch(t){
+  var f = spotFlags(t);
+  if(mpQuick.free && !f.free) return false;
+  if(mpQuick.onsen && !f.onsen) return false;
+  if(mpQuick.indoor && !f.indoor) return false;
+  if(mpQuick.open && !isOpenOn(t.id, tripDate(0))) return false;
+  return true;
+}
+function applyChipFilter(){
+  var total = 0;
+  MPCATS.forEach(function(cid){
+    var grp = $('[data-mpgrp="' + cid + '"]');
+    if(!grp) return;
+    var vis = 0;
+    $$("[data-mpchip]", grp).forEach(function(b){
+      var t = spotById(b.getAttribute("data-mpchip"));
+      var hit = !mpQ || (t && matchQuery(t, mpQ));
+      if(hit && quickActive(mpQuick)) hit = !!(t && mpQuickMatch(t));
+      b.hidden = !hit;
+      if(hit) vis++;
+    });
+    total += vis;
+    grp.hidden = (vis === 0 && mpActive());
+    var fc = $(".fcnt", grp);
+    if(fc){ fc.hidden = !mpActive(); fc.textContent = "표시 " + vis; }
+    if(mpActive() && vis > 0) grp.open = true;
+  });
+  var info = $("#mpFindInfo");
+  if(info) info.innerHTML = mpActive() ? ("조건에 맞는 <b>" + total + "</b>곳 / " + TICKETS.length + "곳") : (TICKETS.length + "곳 모두 표시");
+  var cl = $("#mpSearchClear");
+  if(cl) cl.hidden = !mpQ;
+  var fr = $("#mpFindReset");
+  if(fr) fr.hidden = !mpActive();
+}
 function renderChips(){
   var box = $("#mpChips");
   if(!box) return;
@@ -3914,6 +4739,7 @@ function renderChips(){
     var list = TICKETS.filter(function(t){ return t.cat === cid; });
     return '<details class="mpgrp" data-mpgrp="'+cid+'"'+(ci === 0 ? ' open' : '')+'>'
       + '<summary><span class="cd" style="background:'+CAT[cid].c+'"></span><span class="nm">'+esc(CAT[cid].label)+'</span>'
+      + '<span class="fcnt" hidden></span>'
       + '<span class="cnt" data-mpcnt="'+cid+'"><b>0</b>/'+list.length+'</span><span class="ar">▼</span></summary>'
       + '<div class="mpchiprow">'
       + list.map(function(t){
@@ -3921,6 +4747,7 @@ function renderChips(){
         }).join("")
       + '</div></details>';
   }).join("");
+  applyChipFilter();
 }
 function paintChips(){
   var box = $("#mpChips");
@@ -4035,12 +4862,31 @@ gChips.forEach(function(c){
 buildMap();
 paintOrigins();
 renderChips();
+bindFindBar("#tk"); bindFindBar("#mp");
+$("#tkResetAll").addEventListener("click", resetTkAll);
+$("#tkFindReset").addEventListener("click", resetTkAll);
+$("#mpFindReset").addEventListener("click", resetMpSearch);
+paintTripInputs();
+if(SHARED_PLAN){
+  if(SHARED_PLAN.m === "custom"){ customMode = true; }
+  else if(SHARED_PLAN.m && PRESETS.some(function(p){ return p.id === SHARED_PLAN.m; })){ customMode = false; curPreset = SHARED_PLAN.m; }
+  LS.set("kgh.mode", customMode ? "custom" : "preset");
+  LS.set("kgh.preset", curPreset);
+  var sharedOrigin = ORIGINS.some(function(o){ return o.id === SHARED_PLAN.o; }) || (SHARED_PLAN.o === "geo" && geoOrigin);
+  if(sharedOrigin){ originId = SHARED_PLAN.o; LS.set("kgh.origin", originId); }
+  if(SHARED_PLAN.d === "drive" && moveMode !== "drive"){ moveMode = "drive"; LS.set("kgh.mode2", "drive"); }
+  if(SHARED_PLAN.d === "transit" && moveMode !== "transit"){ moveMode = "transit"; LS.set("kgh.mode2", "transit"); }
+  $("#ntLabel").textContent = nightsNow() + "박 " + (nightsNow()+1) + "일";
+  paintMode(); paintOrigins(); renderTickets(); renderTkSum(); renderBudget(); renderPlan();
+  setCopyMsg("공유 링크로 일정을 불러왔습니다 — " + pickedList().length + "곳 · " + nightsNow() + "박 " + (nightsNow()+1) + "일", false);
+}
 setCenter(40, 50, mp.base*2.6);
 mapSyncAll();
 $("#mpTransit").setAttribute("aria-pressed", moveMode === "transit" ? "true" : "false");
 $("#mpDrive").setAttribute("aria-pressed", moveMode === "drive" ? "true" : "false");
 renderBudget();
 renderTkSum();
+updateShare();
 })();
 </script>
 </body>
