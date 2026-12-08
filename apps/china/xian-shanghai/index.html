@@ -9742,16 +9742,16 @@ var SPOT_GLAB = {1:"1등급 · 꼭 가야 할 곳", 2:"2등급 · 추천", 3:"3�
 /* ===== 🆘 현장 큰 글씨·긴급 카드 + 장소 예매 버튼 ===== */
 (function(){
   var PHRASES = [
-    {cn:"师傅，前面路口停一下。", py:"shīfu, qiánmiàn lùkǒu tíng yíxià.", ko:"기사님, 앞 교차로에서 세워 주세요.", ic:"🚕"},
-    {cn:"最近的地铁站怎么走？", py:"zuìjìn de dìtiě zhàn zěnme zǒu?", ko:"가장 가까운 지하철역이 어디예요?", ic:"🚇"},
-    {cn:"可以用支付宝或微信支付吗？", py:"kěyǐ yòng zhīfùbǎo huò wēixìn zhīfù ma?", ko:"알리페이나 위챗페이로 결제할 수 있어요?", ic:"💙"},
-    {cn:"可以刷卡吗？", py:"kěyǐ shuākǎ ma?", ko:"카드로 긁을 수 있어요?", ic:"💳"},
-    {cn:"请给我发票。", py:"qǐng gěi wǒ fāpiào.", ko:"영수증(파오) 주세요.", ic:"🧾"},
-    {cn:"可以用护照现场买票吗？", py:"kěyǐ yòng hùzhào xiànchǎng mǎi piào ma?", ko:"여권으로 현장에서 표를 살 수 있어요?", ic:"🎫"},
-    {cn:"请少放辣，不要太辣。", py:"qǐng shǎo fàng là, búyào tài là.", ko:"덜 맵게 해 주세요. 너무 맵지 않게요.", ic:"🍜"},
-    {cn:"这个多少钱？", py:"zhège duōshao qián?", ko:"이거 얼마예요?", ic:"💰"},
-    {cn:"洗手间在哪里？", py:"xǐshǒujiān zài nǎlǐ?", ko:"화장실이 어디예요?", ic:"🚻"},
-    {cn:"请帮我报警。", py:"qǐng bāng wǒ bàojǐng.", ko:"경찰을 불러 주세요.", ic:"🆘"}
+    {cn:"师傅，前面路口停一下。", br:["师傅，","前面路口停一下。"], py:"shīfu, qiánmiàn lùkǒu tíng yíxià.", ko:"기사님, 앞 교차로에서 세워 주세요.", ic:"🚕"},
+    {cn:"最近的地铁站怎么走？", br:["最近的地铁站","怎么走？"], py:"zuìjìn de dìtiě zhàn zěnme zǒu?", ko:"가장 가까운 지하철역이 어디예요?", ic:"🚇"},
+    {cn:"可以用支付宝或微信支付吗？", br:["可以用支付宝","或微信支付吗？"], py:"kěyǐ yòng zhīfùbǎo huò wēixìn zhīfù ma?", ko:"알리페이나 위챗페이로 결제할 수 있어요?", ic:"💙"},
+    {cn:"可以刷卡吗？", br:["可以刷卡吗？"], py:"kěyǐ shuākǎ ma?", ko:"카드로 긁을 수 있어요?", ic:"💳"},
+    {cn:"请给我发票。", br:["请给我发票。"], py:"qǐng gěi wǒ fāpiào.", ko:"영수증(파오) 주세요.", ic:"🧾"},
+    {cn:"可以用护照现场买票吗？", br:["可以用护照","现场买票吗？"], py:"kěyǐ yòng hùzhào xiànchǎng mǎi piào ma?", ko:"여권으로 현장에서 표를 살 수 있어요?", ic:"🎫"},
+    {cn:"请少放辣，不要太辣。", br:["请少放辣，","不要太辣。"], py:"qǐng shǎo fàng là, búyào tài là.", ko:"덜 맵게 해 주세요. 너무 맵지 않게요.", ic:"🍜"},
+    {cn:"这个多少钱？", br:["这个多少钱？"], py:"zhège duōshao qián?", ko:"이거 얼마예요?", ic:"💰"},
+    {cn:"洗手间在哪里？", br:["洗手间在哪里？"], py:"xǐshǒujiān zài nǎlǐ?", ko:"화장실이 어디예요?", ic:"🚻"},
+    {cn:"请帮我报警。", br:["请帮我报警。"], py:"qǐng bāng wǒ bàojǐng.", ko:"경찰을 불러 주세요.", ic:"🆘"}
   ];
   var modal = document.getElementById("emgModal");
   var show  = document.getElementById("emgShow");
@@ -9805,7 +9805,7 @@ var SPOT_GLAB = {1:"1등급 · 꼭 가야 할 곳", 2:"2등급 · 추천", 3:"3�
   function paint(i){
     cur = (i + PHRASES.length) % PHRASES.length;
     var p = PHRASES[cur];
-    var lines = linesOf(p.cn);
+    var lines = (p.br && p.br.length) ? p.br : linesOf(p.cn);
     cn.innerHTML = lines.map(esc).join("<br>");
     py.textContent = p.py; ko.textContent = p.ko;
     idxEl.textContent = (cur + 1) + " / " + PHRASES.length;
@@ -9889,6 +9889,8 @@ var SPOT_GLAB = {1:"1등급 · 꼭 가야 할 곳", 2:"2등급 · 추천", 3:"3�
     if(!box) return;
     var city = id.indexOf("sh-") === 0 ? "sh" : "xian";
     var name = nameOf(id);
+    var cityName = city === "sh" ? "상하이" : "시안";
+    var q = name ? (name.indexOf(cityName) >= 0 ? name : cityName + " " + name) : "";
     var mini = isMiniApp();
     Array.prototype.forEach.call(box.querySelectorAll("[data-book]"), function(a){
       var mine = a.getAttribute("data-city") === city;
@@ -9900,15 +9902,15 @@ var SPOT_GLAB = {1:"1등급 · 꼭 가야 할 곳", 2:"2등급 · 추천", 3:"3�
         /* 미니앱은 파일에 적힌 정적 링크(도시 대표 페이지)를 그대로 씁니다 */
         var cityUrl = (conf.city && conf.city[city]) || a.getAttribute("href");
         a.setAttribute("href", cityUrl);
-      } else if(name){
-        a.setAttribute("href", withAff((conf.search || a.getAttribute("href")) + encodeURIComponent(name), kind));
+      } else if(q){
+        a.setAttribute("href", withAff((conf.search || a.getAttribute("href")) + encodeURIComponent(q), kind));
       }
     });
     var note = document.getElementById("xhBookNote");
     if(note){
       note.textContent = mini
         ? (city === "sh" ? "상하이 대표 예약 페이지로 이동합니다 · 결제는 클룩·트립닷컴에서" : "시안 대표 예약 페이지로 이동합니다 · 결제는 클룩·트립닷컴에서")
-        : (name ? "‘" + name + "’ 검색 결과로 이동합니다 · 예약 가격은 같고 결제는 클룩·트립닷컴에서" : "예약 가격은 같고, 결제는 클룩·트립닷컴에서 이뤄집니다.");
+        : (q ? "‘" + q + "’ 검색 결과로 이동합니다 · 예약 가격은 같고 결제는 클룩·트립닷컴에서" : "예약 가격은 같고, 결제는 클룩·트립닷컴에서 이뤄집니다.");
     }
   }
   document.addEventListener("click", function(e){
