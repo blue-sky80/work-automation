@@ -1381,7 +1381,162 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
 .fb-msg.warn{color:var(--red)}
 .fb-msg[hidden]{display:none}
 
+/* ============ 🆘 현장 큰 글씨·긴급 ============ */
+.emg-cta{
+  display:inline-flex; align-items:center; gap:6px; min-height:40px;
+  border:1px solid var(--red); border-radius:999px; background:var(--red); color:#fff6ea;
+  font-family:var(--body); font-size:13px; font-weight:800; line-height:1.2; letter-spacing:-.01em;
+  padding:10px 14px; cursor:pointer; box-shadow:0 12px 26px -18px rgba(173,58,44,.95);
+}
+.emg-cta:hover{background:var(--red-deep); border-color:var(--red-deep)}
+.emg-cta:active{transform:translateY(1px)}
+.head-meta .emg-cta{min-height:0; padding:5px 11px; font-size:11.5px; border-radius:999px}
+.emg-top{
+  display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  margin:0 0 14px; padding:11px 13px;
+  border:1px solid #d9a08c; border-left:3px solid var(--red); border-radius:0 12px 12px 0;
+  background:var(--red-soft);
+}
+@media (prefers-color-scheme: dark){
+  .emg-top{border-color:#6d3a29; border-left-color:var(--red); background:#2d1a13}
+}
+.emg-top div{min-width:0; flex:1 1 180px}
+.emg-top b{display:block; font-size:13.5px; color:var(--ink); line-height:1.35}
+.emg-top p{margin:3px 0 0; font-size:11.5px; line-height:1.5; color:var(--ink-soft)}
+.emg-top .emg-cta{flex:none}
+body.emg-open{overflow:hidden}
+.emg{position:fixed; inset:0; z-index:150; display:grid; place-items:end center}
+.emg[hidden]{display:none}
+.emg-bg{position:absolute; inset:0; background:rgba(24,17,12,.58); backdrop-filter:blur(2px); border:0}
+.emg-sheet{
+  position:relative; width:100%; max-width:560px; max-height:92vh; overflow:auto;
+  -webkit-overflow-scrolling:touch; min-width:0;
+  background:var(--card); border:1px solid var(--line); border-radius:18px 18px 0 0;
+  padding:15px 14px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -22px 60px -30px rgba(0,0,0,.85);
+}
+@media (min-width:720px){
+  .emg{place-items:center; padding:16px}
+  .emg-sheet{border-radius:18px; max-height:86vh}
+}
+.emg-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px}
+.emg-eyebrow{margin:0; font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; color:var(--red)}
+.emg-head h2{margin:3px 0 0; font-family:var(--display); font-size:19px; line-height:1.25}
+.emg-x{
+  flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line);
+  background:var(--card-2); color:var(--muted); font-size:18px; line-height:1; cursor:pointer;
+}
+.emg-sec{margin:0 0 15px}
+.emg-sec:last-child{margin-bottom:0}
+.emg-sec h3{
+  display:flex; align-items:center; gap:6px; margin:0 0 7px;
+  font-family:var(--body); font-size:12px; font-weight:800; color:var(--red); letter-spacing:.02em;
+}
+.emg-sec h3 span{margin-left:auto; font-family:var(--mono); font-size:10px; font-weight:600; color:var(--muted)}
+.emg-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px}
+@media (max-width:359px){ .emg-grid{grid-template-columns:1fr} }
+.emg-call{
+  display:grid; gap:1px; min-width:0; text-decoration:none;
+  border:1px solid var(--line); border-radius:12px; background:var(--card-2); padding:9px 10px;
+}
+.emg-call:hover{border-color:var(--red)}
+.emg-call b{font-family:var(--mono); font-size:15.5px; font-weight:700; color:var(--red); letter-spacing:-.03em; line-height:1.2}
+.emg-call span{font-size:11.5px; line-height:1.4; color:var(--ink-soft)}
+.emg-call em{font-style:normal; font-family:var(--mono); font-size:9px; letter-spacing:.06em; color:var(--muted); text-transform:uppercase}
+.emg-note{
+  margin:8px 0 0; padding:8px 10px; border:1px dashed var(--line); border-radius:10px;
+  background:var(--card-2); font-size:11px; line-height:1.6; color:var(--muted);
+}
+.emg-note b{color:var(--ink-soft)}
+.emg-help{margin:0 0 8px; font-size:11.5px; line-height:1.55; color:var(--muted)}
+.emg-phrases{display:grid; gap:7px}
+.emg-ph{
+  display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto auto;
+  gap:1px 8px; width:100%; text-align:left; cursor:pointer;
+  border:1px solid var(--line); border-radius:12px; background:var(--card-2); padding:9px 11px;
+}
+.emg-ph:hover{border-color:var(--red); background:var(--red-soft)}
+.emg-ph-cn{font-size:16px; font-weight:800; line-height:1.35; color:var(--ink)}
+.emg-ph-py{font-family:var(--mono); font-size:10.5px; line-height:1.4; color:var(--gold); word-break:break-word}
+.emg-ph-ko{font-size:11.5px; line-height:1.45; color:var(--ink-soft)}
+.emg-ph-ic{grid-column:2; grid-row:1 / 4; align-self:center; font-size:17px; opacity:.75}
+.emg-show{
+  position:fixed; inset:0; z-index:170; display:flex; flex-direction:column; gap:8px;
+  background:var(--paper);
+  padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
+}
+.emg-show[hidden]{display:none}
+.emg-show-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.emg-show-top button{
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-soft);
+  font-family:var(--body); font-size:12px; font-weight:700; padding:7px 13px; cursor:pointer; min-height:36px;
+}
+.emg-show-idx{font-family:var(--mono); font-size:11px; color:var(--muted)}
+.emg-show-body{
+  flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; text-align:center; padding:6px 2px;
+}
+.emg-show-cn{
+  margin:0; font-family:var(--display), "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight:700; line-height:1.18; color:var(--ink); word-break:break-word; letter-spacing:.01em;
+}
+.emg-show-py{margin:0; font-family:var(--mono); font-size:16px; line-height:1.45; color:var(--gold); word-break:break-word}
+.emg-show-ko{margin:0; font-size:15px; line-height:1.5; color:var(--ink-soft); max-width:34ch}
+.emg-show-nav{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.emg-show-nav button{
+  border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink);
+  font-family:var(--body); font-size:13px; font-weight:700; padding:13px 8px; cursor:pointer; min-height:48px;
+}
+.emg-show-nav button:disabled{opacity:.4; cursor:default}
+/* 장소 상세 · 예매 연동 */
+.xhi-book{margin:14px 0 0; padding:10px 11px; border:1px solid var(--line); border-radius:14px; background:var(--card-2)}
+.xhi-book-t{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 7px; font-size:11.5px; font-weight:800; color:var(--ink)}
+.xhi-book-t em{
+  font-style:normal; font-family:var(--mono); font-size:9px; letter-spacing:.06em; color:var(--gold);
+  border:1px solid var(--line); border-radius:999px; padding:1px 6px;
+}
+.xhi-book-btns{display:grid; grid-template-columns:1fr 1fr; gap:6px; min-width:0}
+@media (max-width:339px){ .xhi-book-btns{grid-template-columns:1fr} }
+.xhi-book-a{
+  display:flex; align-items:center; justify-content:center; min-width:0; min-height:42px;
+  border:1px solid var(--line); border-radius:10px; background:var(--card); text-decoration:none;
+  font-size:12px; font-weight:700; line-height:1.25; text-align:center; padding:8px 6px; color:var(--ink);
+}
+.xhi-book-a.klook{border-color:#dd8b3a; color:#8a4a12; background:#fdf2e2}
+.xhi-book-a.trip{border-color:#3f7bb5; color:#1f4f6b; background:#eef4fa}
+@media (prefers-color-scheme: dark){
+  .xhi-book-a.klook{background:#2c2013; border-color:#8a5a22; color:#f0b070}
+  .xhi-book-a.trip{background:#132330; border-color:#2f5c85; color:#8fc0e8}
+}
+.xhi-book-a:hover{filter:brightness(.97)}
+.xhi-book-a[hidden]{display:none}
+.xhi-book-n{margin:6px 0 0; font-size:10.5px; line-height:1.5; color:var(--muted)}
+
 </style>
+
+<script>
+/* ===== 제휴 설정 (여기 한 곳만 고치면 285곳 전부에 적용) =====
+   쿠룩·트립닷컴 제휴 파트너 가입 뒤 받은 ID를 아래에 넣으면 예매 버튼 전부가 수익 링크로 바뀝니다.
+   - klook.aid        : 클룩 제휴 파트너 ID (예: "12345")
+   - trip.allianceid  : 트립닷컴 Alliance ID
+   - trip.sid         : 트립닷컴 SID(사이트 ID)
+   비워 두면 제휴 코드 없이 일반 예매 화면으로 연결됩니다. */
+var AFFILIATE_CONFIG = {
+  klook: {
+    aid: "",
+    search: "https://www.klook.com/ko/search/result/?query=",
+    city: { xian: "https://www.klook.com/ko/search/result/?query=%EC%8B%9C%EC%95%88",
+            sh:   "https://www.klook.com/ko/search/result/?query=%EC%83%81%ED%95%98%EC%9D%B4" }
+  },
+  trip: {
+    allianceid: "",
+    sid: "",
+    search: "https://kr.trip.com/things-to-do/list?keyword=",
+    city: { xian: "https://kr.trip.com/things-to-do/list?keyword=%EC%8B%9C%EC%95%88",
+            sh:   "https://kr.trip.com/things-to-do/list?keyword=%EC%83%81%ED%95%98%EC%9D%B4" }
+  }
+};
+</script>
 <script>/* 장소 등급 데이터: 1 필수 · 2 추천 · 3 여유 */
 var SPOT_GRADE = {"bmy": 1, "wall": 1, "tower": 1, "pagoda": 1, "bunye": 1, "museum": 1, "furong": 1, "hq": 2, "indoor": 2, "huashan": 2, "dmg": 2, "xym": 2, "gaojia": 2, "mosque": 2, "dtxishi": 2, "laocaichang": 2, "defuxiang": 2, "yongxingfang": 2, "dahua1935": 2, "qujiangchi": 2, "qinhan": 2, "qinglong": 2, "daxingshan": 2, "xian_incident": 2, "yuanjiacun": 2, "hanyangling": 2, "fenxiang": 3, "tongyi": 3, "sxart": 3, "banpo_art": 3, "bailuyuan": 3, "shijingli": 3, "nature_mus": 3, "expo": 3, "kunming": 3, "laogongchang": 3, "shunchengxiang": 3, "taiyangmiaomen": 3, "xicang": 3, "xiying": 3, "nanwutai": 3, "cuihuashan": 3, "qinlingzoo": 3, "famensi": 3, "qianling": 3, "gr": 3, "bpo": 3, "kg": 3, "xq": 3, "hch": 3, "dxj": 3, "qjc": 3, "dts": 3, "sh-waidan": 1, "sh-yuyuan": 1, "sh-pearl": 1, "sh-tower": 1, "sh-nanjinglu": 1, "sh-disney": 1, "sh-lujiazui": 1, "sh-museum": 2, "sh-cruise": 2, "sh-xintiandi": 2, "sh-tianzifang": 2, "sh-wukang": 2, "sh-yuyuanlu": 2, "sh-westbund": 2, "sh-m50": 2, "sh-jingan": 2, "sh-1933": 2, "sh-zhujiajiao": 2, "sh-planetarium": 2, "sh-suzhou": 2, "sh-hangzhou": 2, "sh-hongqiao": 2, "sh-histmus": 2, "sh-longhua": 2, "sh-map": 2, "sh-zhangyuan": 2, "sh-columbia": 2, "sh-yufo": 3, "sh-jufu": 3, "sh-daxue": 3, "sh-duolun": 3, "sh-artmuseum": 3, "sh-qibao": 3, "sh-panlong": 3, "sh-guangfulin": 3, "sh-sihang": 3, "sh-post": 3, "sh-xujiahui": 3, "sh-nathis": 3, "sh-wildzoo": 3, "sh-century": 3, "sh-gongqing": 3, "sh-jinchao": 3, "sh-1192": 3, "sh-psa": 3, "sh-tank": 3, "sh-long": 3, "sh-film": 3, "sh-nanxiang": 3, "sh-xinchang": 3, "sh-era": 3};
 
@@ -1433,6 +1588,7 @@ window.XH_ENRICH={"bmy":{"prac":{"open":"동계(11/16~3/15) 08:30~18:00 · 16:30
       <span class="badge">기준 <b>2026.12</b></span>
       <span class="badge">현지 확인 · 공식 채널 우선</span>
       <span class="badge">회원가입 없음</span>
+      <button type="button" class="emg-cta" data-emg-open aria-haspopup="dialog" aria-controls="emgModal">🆘 현장 큰 글씨·긴급</button>
       <button type="button" class="badge upd-open" id="updOpen" aria-haspopup="dialog" aria-controls="updModal">변경 이력 <b class="upd-count">(0)</b></button>
     </div>
     <div class="hero" aria-hidden="true">
@@ -2598,6 +2754,14 @@ window.XH_ENRICH={"bmy":{"prac":{"open":"동계(11/16~3/15) 08:30~18:00 · 16:30
 
 <!-- ================= TAB 3 ================= -->
 <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
+  <div class="emg-top" id="emgTop">
+    <div>
+      <b>🆘 현장에서 바로 쓰는 긴급 카드</b>
+      <p>경찰·구급·영사관 번호와, 택시·매표소·식당에서 화면을 보여 주는 큰 글씨 중국어 10문장.</p>
+    </div>
+    <button type="button" class="emg-cta" data-emg-open aria-haspopup="dialog" aria-controls="emgModal">🆘 큰 글씨 열기</button>
+  </div>
+
   <div class="xian-only" id="xianCheck">
   <div class="panel-head">
     <span class="han" aria-hidden="true">入境</span>
@@ -9305,7 +9469,66 @@ var RATE_HISTORY = [
   <div class="xhi-panel" role="dialog" aria-modal="true" aria-label="장소 상세 설명" tabindex="-1">
     <button type="button" class="xhi-x" data-xhi-close aria-label="상세 설명 닫기">×</button>
     <div id="xhInfoBody"></div>
+
+    <div class="xhi-book" id="xhBook">
+      <p class="xhi-book-t">🎟️ 예매·숙소 연결 <em>제휴 링크</em></p>
+      <div class="xhi-book-btns">
+        <a class="xhi-book-a klook" data-book="klook" data-city="xian" href="https://www.klook.com/ko/search/result/?query=%EC%8B%9C%EC%95%88" rel="nofollow sponsored">🎟️ 클룩에서 보기</a>
+        <a class="xhi-book-a trip" data-book="trip" data-city="xian" href="https://kr.trip.com/things-to-do/list?keyword=%EC%8B%9C%EC%95%88" rel="nofollow sponsored">🏨 트립닷컴에서 보기</a>
+        <a class="xhi-book-a klook" data-book="klook" data-city="sh" href="https://www.klook.com/ko/search/result/?query=%EC%83%81%ED%95%98%EC%9D%B4" rel="nofollow sponsored" hidden>🎟️ 클룩에서 보기</a>
+        <a class="xhi-book-a trip" data-book="trip" data-city="sh" href="https://kr.trip.com/things-to-do/list?keyword=%EC%83%81%ED%95%98%EC%9D%B4" rel="nofollow sponsored" hidden>🏨 트립닷컴에서 보기</a>
+      </div>
+      <p class="xhi-book-n" id="xhBookNote">예약 가격은 같고, 결제는 클룩·트립닷컴에서 안전하게 이뤄집니다.</p>
+    </div>
     <div class="xhi-foot" id="xhInfoFoot"></div>
+  </div>
+</div>
+
+
+<div class="emg" id="emgModal" hidden>
+  <div class="emg-bg" data-emg-close aria-hidden="true"></div>
+  <div class="emg-sheet" role="dialog" aria-modal="true" aria-labelledby="emgTitle">
+    <div class="emg-head">
+      <div>
+        <p class="emg-eyebrow">SOS · 现场</p>
+        <h2 id="emgTitle">🆘 긴급 연락처 · 현장 큰 글씨</h2>
+      </div>
+      <button type="button" class="emg-x" data-emg-close aria-label="긴급 카드 닫기">×</button>
+    </div>
+    <section class="emg-sec" aria-labelledby="emgCallH">
+      <h3 id="emgCallH">긴급 전화 <span>중국 현지 번호는 그대로</span></h3>
+      <div class="emg-grid">
+        <a class="emg-call" href="tel:110"><b>110</b><span>공안 · 경찰</span><em>POLICE</em></a>
+        <a class="emg-call" href="tel:120"><b>120</b><span>구급 · 앰뷸런스</span><em>AMBULANCE</em></a>
+        <a class="emg-call" href="tel:119"><b>119</b><span>화재 · 소방</span><em>FIRE</em></a>
+        <a class="emg-call" href="tel:122"><b>122</b><span>교통사고</span><em>TRAFFIC</em></a>
+        <a class="emg-call" href="tel:+82232100404"><b>+82-2-3210-0404</b><span>영사콜센터 · 24시간 한국어</span><em>KOREA 24H</em></a>
+        <a class="emg-call" href="tel:+862988351001"><b>+86-29-8835-1001</b><span>주시안 총영사관 · 科技路 33号 19층</span><em>XI'AN</em></a>
+        <a class="emg-call" href="tel:+862162955000"><b>+86-21-6295-5000</b><span>주상하이 총영사관 · 万山路 60号</span><em>SHANGHAI</em></a>
+      </div>
+      <p class="emg-note"><b>이렇게 쓰세요</b> — 중국에서는 110·119·120을 그대로 누르면 됩니다. 총영사관은 근무시간에만 받으니, 밤·휴일에는 <b>영사콜센터(24시간, 한국어)</b>로 거세요. 여권을 잃으면 경찰에서 <b>신고서(报案证明)</b>를 먼저 받아야 총영사관에서 여행증명서를 발급합니다.</p>
+    </section>
+    <section class="emg-sec" aria-labelledby="emgPhH">
+      <h3 id="emgPhH">눌러서 크게 보여주기 <span id="emgPhCount">10문장</span></h3>
+      <p class="emg-help">상대에게 화면을 들이밀면 됩니다. 문장을 누르면 중국어·병음·뜻이 전체 화면 큰 글씨로 열립니다.</p>
+      <div class="emg-phrases" id="emgPhrases"></div>
+    </section>
+  </div>
+</div>
+
+<div class="emg-show" id="emgShow" hidden>
+  <div class="emg-show-top">
+    <button type="button" data-emg-show-close aria-label="큰 글씨 닫기">✕ 닫기</button>
+    <span class="emg-show-idx" id="emgShowIdx">1 / 10</span>
+  </div>
+  <div class="emg-show-body" role="dialog" aria-modal="true" aria-label="현장 큰 글씨 문장">
+    <p class="emg-show-cn" id="emgShowCn"></p>
+    <p class="emg-show-py" id="emgShowPy"></p>
+    <p class="emg-show-ko" id="emgShowKo"></p>
+  </div>
+  <div class="emg-show-nav">
+    <button type="button" data-emg-prev>◀ 이전</button>
+    <button type="button" data-emg-next>다음 ▶</button>
   </div>
 </div>
 
@@ -9511,6 +9734,189 @@ var SPOT_GLAB = {1:"1등급 · 꼭 가야 할 곳", 2:"2등급 · 추천", 3:"3�
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape" && modal && !modal.hidden) close();
   });
+})();
+</script>
+
+
+<script>
+/* ===== 🆘 현장 큰 글씨·긴급 카드 + 장소 예매 버튼 ===== */
+(function(){
+  var PHRASES = [
+    {cn:"师傅，前面路口停一下。", py:"shīfu, qiánmiàn lùkǒu tíng yíxià.", ko:"기사님, 앞 교차로에서 세워 주세요.", ic:"🚕"},
+    {cn:"最近的地铁站怎么走？", py:"zuìjìn de dìtiě zhàn zěnme zǒu?", ko:"가장 가까운 지하철역이 어디예요?", ic:"🚇"},
+    {cn:"可以用支付宝或微信支付吗？", py:"kěyǐ yòng zhīfùbǎo huò wēixìn zhīfù ma?", ko:"알리페이나 위챗페이로 결제할 수 있어요?", ic:"💙"},
+    {cn:"可以刷卡吗？", py:"kěyǐ shuākǎ ma?", ko:"카드로 긁을 수 있어요?", ic:"💳"},
+    {cn:"请给我发票。", py:"qǐng gěi wǒ fāpiào.", ko:"영수증(파오) 주세요.", ic:"🧾"},
+    {cn:"可以用护照现场买票吗？", py:"kěyǐ yòng hùzhào xiànchǎng mǎi piào ma?", ko:"여권으로 현장에서 표를 살 수 있어요?", ic:"🎫"},
+    {cn:"请少放辣，不要太辣。", py:"qǐng shǎo fàng là, búyào tài là.", ko:"덜 맵게 해 주세요. 너무 맵지 않게요.", ic:"🍜"},
+    {cn:"这个多少钱？", py:"zhège duōshao qián?", ko:"이거 얼마예요?", ic:"💰"},
+    {cn:"洗手间在哪里？", py:"xǐshǒujiān zài nǎlǐ?", ko:"화장실이 어디예요?", ic:"🚻"},
+    {cn:"请帮我报警。", py:"qǐng bāng wǒ bàojǐng.", ko:"경찰을 불러 주세요.", ic:"🆘"}
+  ];
+  var modal = document.getElementById("emgModal");
+  var show  = document.getElementById("emgShow");
+  var list  = document.getElementById("emgPhrases");
+  var cn = document.getElementById("emgShowCn");
+  var py = document.getElementById("emgShowPy");
+  var ko = document.getElementById("emgShowKo");
+  var idxEl = document.getElementById("emgShowIdx");
+  var cur = 0, lastFocus = null;
+  if(!modal || !show || !list) return;
+
+  function esc(t){ return String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  list.innerHTML = PHRASES.map(function(p, i){
+    return '<button type="button" class="emg-ph" data-emg-i="' + i + '">' +
+      '<span class="emg-ph-cn">' + esc(p.cn) + '</span>' +
+      '<span class="emg-ph-py">' + esc(p.py) + '</span>' +
+      '<span class="emg-ph-ko">' + esc(p.ko) + '</span>' +
+      '<span class="emg-ph-ic" aria-hidden="true">' + p.ic + '</span>' +
+      '</button>';
+  }).join("");
+  var cnt = document.getElementById("emgPhCount");
+  if(cnt) cnt.textContent = PHRASES.length + "문장";
+
+  function openModal(){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("emg-open");
+    var x = modal.querySelector(".emg-x");
+    if(x && x.focus) x.focus();
+  }
+  function closeModal(){
+    modal.hidden = true;
+    if(!show.hidden) return;
+    document.body.classList.remove("emg-open");
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function linesOf(t){
+    /* 뜻이 끊기는 자리(쉼표)에서 먼저 줄을 나누고, 없으면 반으로 나눕니다 */
+    var i = t.indexOf("，");
+    if(i > 0 && i < t.length - 1) return [t.slice(0, i + 1), t.slice(i + 1)];
+    if(t.length > 7){ var m = Math.ceil(t.length / 2); return [t.slice(0, m), t.slice(m)]; }
+    return [t];
+  }
+  function fitBig(lines){
+    var w = show.clientWidth - 28;
+    var per = lines.reduce(function(a, l){ return Math.max(a, l.length); }, 1);
+    var size = Math.floor((w / per) * 0.94);
+    cn.style.fontSize = Math.max(28, Math.min(124, size)) + "px";
+  }
+  function paint(i){
+    cur = (i + PHRASES.length) % PHRASES.length;
+    var p = PHRASES[cur];
+    var lines = linesOf(p.cn);
+    cn.innerHTML = lines.map(esc).join("<br>");
+    py.textContent = p.py; ko.textContent = p.ko;
+    idxEl.textContent = (cur + 1) + " / " + PHRASES.length;
+    var prev = show.querySelector("[data-emg-prev]"), next = show.querySelector("[data-emg-next]");
+    if(prev) prev.disabled = cur === 0;
+    if(next) next.disabled = cur === PHRASES.length - 1;
+    fitBig(lines);
+  }
+  function openBig(i){
+    show.hidden = false;
+    modal.hidden = true;
+    document.body.classList.add("emg-open");
+    paint(i);
+    var b = show.querySelector("[data-emg-show-close]");
+    if(b && b.focus) b.focus();
+  }
+  function closeBig(){
+    show.hidden = true;
+    modal.hidden = false;
+    var ph = list.querySelector('[data-emg-i="' + cur + '"]');
+    if(ph && ph.focus) ph.focus();
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest("[data-emg-open]")){ e.preventDefault(); openModal(); return; }
+    var ph = t.closest("[data-emg-i]");
+    if(ph){ e.preventDefault(); openBig(parseInt(ph.getAttribute("data-emg-i"), 10) || 0); return; }
+    if(t.closest("[data-emg-show-close]")){ e.preventDefault(); closeBig(); return; }
+    if(t.closest("[data-emg-prev]")){ e.preventDefault(); paint(cur - 1); return; }
+    if(t.closest("[data-emg-next]")){ e.preventDefault(); paint(cur + 1); return; }
+    if(t.closest("[data-emg-close]")){ e.preventDefault(); closeModal(); return; }
+  }, true);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(!show.hidden){ e.preventDefault(); closeBig(); }
+      else if(!modal.hidden){ e.preventDefault(); closeModal(); }
+      return;
+    }
+    if(!show.hidden && (e.key === "ArrowRight" || e.key === "ArrowLeft")){
+      e.preventDefault(); paint(cur + (e.key === "ArrowRight" ? 1 : -1));
+    }
+  });
+  window.addEventListener("resize", function(){ if(!show.hidden) paint(cur); });
+
+  /* ---- 장소 상세: 클룩·트립닷컴 예매 버튼 ---- */
+  var AFF = window.AFFILIATE_CONFIG || {};
+  function isMiniApp(){
+    var p = (location.protocol || "").toLowerCase();
+    if(!(p === "http:" || p === "https:" || p === "file:")) return true;
+    try{ if(window.top && window.top !== window.self) return true; }catch(e){ return true; }
+    return false;
+  }
+  function cardOf(id){
+    return document.querySelector('#panel-2 .tkg[data-key="' + id + '"], #shTickets .tkg[data-key="' + id + '"]');
+  }
+  function nameOf(id){
+    var c = cardOf(id);
+    if(!c) return "";
+    var n = c.getAttribute("data-name");
+    if(!n){
+      var b = c.querySelector(".tkg-tt b");
+      if(b){ var t = b.cloneNode(true), g = t.querySelector("i"); if(g) g.remove(); n = (t.textContent || "").trim(); }
+    }
+    return (n || "").split(" · ")[0].trim();
+  }
+  function withAff(url, kind){
+    var k = AFF[kind] || {};
+    if(kind === "klook" && k.aid) return url + "&aid=" + encodeURIComponent(k.aid);
+    if(kind === "trip" && (k.allianceid || k.sid)){
+      var q = [];
+      if(k.allianceid) q.push("Allianceid=" + encodeURIComponent(k.allianceid));
+      if(k.sid) q.push("SID=" + encodeURIComponent(k.sid));
+      q.push("trip_sub1=xianhub");
+      return url + "&" + q.join("&");
+    }
+    return url;
+  }
+  function paintBook(id){
+    var box = document.getElementById("xhBook");
+    if(!box) return;
+    var city = id.indexOf("sh-") === 0 ? "sh" : "xian";
+    var name = nameOf(id);
+    var mini = isMiniApp();
+    Array.prototype.forEach.call(box.querySelectorAll("[data-book]"), function(a){
+      var mine = a.getAttribute("data-city") === city;
+      a.hidden = !mine;
+      if(!mine) return;
+      var kind = a.getAttribute("data-book");
+      var conf = AFF[kind] || {};
+      if(mini){
+        /* 미니앱은 파일에 적힌 정적 링크(도시 대표 페이지)를 그대로 씁니다 */
+        var cityUrl = (conf.city && conf.city[city]) || a.getAttribute("href");
+        a.setAttribute("href", cityUrl);
+      } else if(name){
+        a.setAttribute("href", withAff((conf.search || a.getAttribute("href")) + encodeURIComponent(name), kind));
+      }
+    });
+    var note = document.getElementById("xhBookNote");
+    if(note){
+      note.textContent = mini
+        ? (city === "sh" ? "상하이 대표 예약 페이지로 이동합니다 · 결제는 클룩·트립닷컴에서" : "시안 대표 예약 페이지로 이동합니다 · 결제는 클룩·트립닷컴에서")
+        : (name ? "‘" + name + "’ 검색 결과로 이동합니다 · 예약 가격은 같고 결제는 클룩·트립닷컴에서" : "예약 가격은 같고, 결제는 클룩·트립닷컴에서 이뤄집니다.");
+    }
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-info]") : null;
+    if(!b) return;
+    var id = b.getAttribute("data-info");
+    setTimeout(function(){ paintBook(id); }, 0);
+  }, true);
 })();
 </script>
 
