@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # 광고·제휴 자리는 각 페이지에 AD 로 표시되어 있습니다.
-Sitemap: https://blue-sky80.github.io/work-automation/sitemap.xml
+Sitemap: https://opennoteworks.com/sitemap.xml
