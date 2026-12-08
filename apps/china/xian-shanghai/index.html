@@ -1052,7 +1052,8 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
 .mp-route{fill:none; stroke:var(--red); stroke-width:calc(2.4px * var(--mpk,1)); stroke-linecap:round; stroke-linejoin:round; opacity:.95}
 .mp-route.dash{stroke-dasharray:calc(7px * var(--mpk,1)) calc(6px * var(--mpk,1))}
 .mp-pin{cursor:pointer}
-.mp-dot{fill:var(--card); stroke:var(--muted); stroke-width:calc(1.3px * var(--mpk,1)); transition:fill .15s,stroke .15s}
+.mp-dot{fill:var(--card); stroke:var(--red); stroke-width:calc(1.7px * var(--mpk,1)); transition:fill .15s,stroke .15s,r .15s; opacity:.95}
+/*mp-dot-v2*/
 .mp-pin:hover .mp-dot{fill:var(--red-soft); stroke:var(--red); r:calc(5px * var(--mpk,1))}
 .mp-pin:focus-visible{outline:none}
 .mp-pin:focus-visible .mp-dot, .mp-pin:focus-visible .mp-badge-bg{stroke:var(--gold); stroke-width:3}
@@ -1146,6 +1147,78 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
 .country-nav .cn-on em{opacity:.8}
 .country-nav a:hover{border-color:var(--gold)}
 .country-nav a:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.tkg-info{flex:none; border:1px solid var(--line); background:var(--card-2); color:var(--ink-soft);
+  font-family:var(--body); font-size:10.5px; font-weight:700; line-height:1; padding:5px 7px; border-radius:999px;
+  cursor:pointer; white-space:nowrap; letter-spacing:-.02em}
+.tkg > summary{gap:7px}
+.tkg-badge{min-width:34px}
+.tkg-grade{display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; margin-right:5px;
+  border-radius:4px; font-family:var(--mono); font-style:normal; font-size:9.5px; font-weight:700; line-height:1;
+  color:#fff; vertical-align:1px; flex:none}
+.tkg-grade.g1{background:var(--red)}
+.tkg-grade.g2{background:#a3781f}
+.tkg-grade.g3{background:#8d8175}
+.tkg-grades{display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 9px; min-width:0}
+.tkg-grades button{appearance:none; border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
+  font-family:var(--body); font-size:11.5px; font-weight:700; line-height:1.2; padding:6px 10px; border-radius:999px;
+  cursor:pointer; display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+.tkg-grades button b{font-family:var(--mono); font-size:10px; color:var(--muted); font-weight:700}
+.tkg-grades button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.tkg-grades button[aria-pressed="true"] b{color:rgba(255,255,255,.75)}
+.tkg.grade-off{display:none}
+.xhi-grade{display:inline-flex; align-items:center; gap:5px; margin:0 0 5px; font-family:var(--mono);
+  font-size:10.5px; letter-spacing:.04em; color:var(--muted)}
+.xhi-grade i{display:inline-flex; width:16px; height:16px; border-radius:4px; color:#fff; font-style:normal;
+  font-size:10px; font-weight:700; align-items:center; justify-content:center}
+.tkg-info:hover{border-color:var(--gold); color:var(--ink)}
+.tkg-info:active{transform:translateY(1px)}
+body.xhi-open{overflow:hidden}
+.xhi{position:fixed; inset:0; z-index:320; display:flex; align-items:flex-end; justify-content:center}
+.xhi[hidden]{display:none}
+.xhi-bg{position:absolute; inset:0; background:rgba(24,18,14,.52); backdrop-filter:blur(2px)}
+.xhi-panel{position:relative; width:100%; max-width:760px; max-height:88vh; overflow:auto; -webkit-overflow-scrolling:touch;
+  background:var(--card); color:var(--ink); border:1px solid var(--line); border-bottom:0;
+  border-radius:18px 18px 0 0; box-shadow:0 -12px 40px rgba(0,0,0,.28);
+  padding:18px 16px calc(22px + env(safe-area-inset-bottom))}
+@media (min-width:760px){
+  .xhi{align-items:center; padding:24px}
+  .xhi-panel{border-radius:18px; border-bottom:1px solid var(--line); max-height:82vh}
+}
+.xhi-x{position:absolute; top:10px; right:10px; width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
+  background:var(--card-2); color:var(--ink-soft); font-size:20px; line-height:1; cursor:pointer}
+.xhi-h{padding-right:44px; border-bottom:1px dashed var(--line); padding-bottom:12px; margin-bottom:14px}
+.xhi-eyebrow{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--muted); text-transform:uppercase}
+.xhi-h h2{font-family:var(--display); font-size:19px; line-height:1.3; margin:5px 0 4px; word-break:keep-all}
+.xhi-sub{font-size:12.5px; color:var(--ink-soft); line-height:1.5}
+.xhi-sec{margin:0 0 15px}
+.xhi-sec h3{font-size:12px; font-weight:800; color:var(--red); letter-spacing:.02em; margin:0 0 6px;
+  display:flex; align-items:center; gap:6px}
+.xhi-sec h3::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--red); flex:none}
+.xhi-sec p{margin:0; font-size:13px; line-height:1.72; color:var(--ink-soft); word-break:keep-all}
+.xhi-sec p b{color:var(--ink)}
+.xhi-route{font-size:12.5px; line-height:1.6; color:var(--ink-soft); margin:0 0 4px}
+.xhi-route b{color:var(--ink)}
+.xhi-opts{display:grid; gap:8px}
+.xhi-opt{border:1px solid var(--line); border-radius:12px; background:var(--card-2); padding:9px 11px}
+.xhi-opt.on{border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red)}
+.xhi-opt-t{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; min-width:0}
+.xhi-opt-t b{font-size:12.5px; color:var(--ink); min-width:0}
+.xhi-opt-t em{font-style:normal; font-family:var(--mono); font-size:11px; color:var(--red); font-weight:700; margin-left:auto}
+.xhi-opt-t .pick{font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--paper); background:var(--red);
+  border-radius:999px; padding:2px 6px}
+.xhi-opt-s{font-size:12px; line-height:1.55; color:var(--ink-soft); margin-top:3px}
+.xhi-opt-w{font-size:12px; line-height:1.55; color:var(--ink); margin-top:5px; padding-top:5px; border-top:1px dashed var(--line)}
+.xhi-opt-w span{font-family:var(--mono); font-size:9.5px; letter-spacing:.05em; color:var(--red); margin-right:5px}
+.xhi-note{font-size:12px; line-height:1.65; color:var(--muted)}
+.xhi-note b{color:var(--ink-soft)}
+.xhi-tip{border-left:3px solid var(--gold); background:rgba(163,120,31,.08); border-radius:0 10px 10px 0; padding:9px 11px}
+.xhi-tip p{font-size:12.5px; color:var(--ink)}
+.xhi-foot{position:sticky; bottom:0; margin-top:6px; padding:12px 0 2px; background:linear-gradient(to top,var(--card) 72%,rgba(0,0,0,0)); display:grid; gap:6px}
+.xhi-act{width:100%; border:1px solid var(--red); background:var(--red); color:#fff; font-family:var(--body);
+  font-size:14px; font-weight:800; padding:13px 14px; border-radius:12px; cursor:pointer}
+.xhi-act.on{background:var(--card); color:var(--red)}
+.xhi-act-hint{font-size:11.5px; color:var(--muted); text-align:center}
+
 body.rg-sh .rg-switch{border-color:#31586f}
 .sh-host{display:none}
 body.rg-sh .sh-host{display:block}
@@ -1171,6 +1244,9 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
   .rg-switch button{flex:1 1 0;justify-content:center;padding:8px 6px}
 }
 </style>
+<script>/* 장소 등급 데이터: 1 필수 · 2 추천 · 3 여유 */
+var SPOT_GRADE = {"bmy": 1, "wall": 1, "tower": 1, "pagoda": 1, "bunye": 1, "museum": 1, "furong": 1, "hq": 2, "indoor": 2, "huashan": 2, "dmg": 2, "xym": 2, "gaojia": 2, "mosque": 2, "dtxishi": 2, "laocaichang": 2, "defuxiang": 2, "yongxingfang": 2, "dahua1935": 2, "qujiangchi": 2, "qinhan": 2, "qinglong": 2, "daxingshan": 2, "xian_incident": 2, "yuanjiacun": 2, "hanyangling": 2, "fenxiang": 3, "tongyi": 3, "sxart": 3, "banpo_art": 3, "bailuyuan": 3, "shijingli": 3, "nature_mus": 3, "expo": 3, "kunming": 3, "laogongchang": 3, "shunchengxiang": 3, "taiyangmiaomen": 3, "xicang": 3, "xiying": 3, "nanwutai": 3, "cuihuashan": 3, "qinlingzoo": 3, "famensi": 3, "qianling": 3, "gr": 3, "bpo": 3, "kg": 3, "xq": 3, "hch": 3, "dxj": 3, "qjc": 3, "dts": 3, "sh-waidan": 1, "sh-yuyuan": 1, "sh-pearl": 1, "sh-tower": 1, "sh-nanjinglu": 1, "sh-disney": 1, "sh-lujiazui": 1, "sh-museum": 2, "sh-cruise": 2, "sh-xintiandi": 2, "sh-tianzifang": 2, "sh-wukang": 2, "sh-yuyuanlu": 2, "sh-westbund": 2, "sh-m50": 2, "sh-jingan": 2, "sh-1933": 2, "sh-zhujiajiao": 2, "sh-planetarium": 2, "sh-suzhou": 2, "sh-hangzhou": 2, "sh-hongqiao": 2, "sh-histmus": 2, "sh-longhua": 2, "sh-map": 2, "sh-zhangyuan": 2, "sh-columbia": 2, "sh-yufo": 3, "sh-jufu": 3, "sh-daxue": 3, "sh-duolun": 3, "sh-artmuseum": 3, "sh-qibao": 3, "sh-panlong": 3, "sh-guangfulin": 3, "sh-sihang": 3, "sh-post": 3, "sh-xujiahui": 3, "sh-nathis": 3, "sh-wildzoo": 3, "sh-century": 3, "sh-gongqing": 3, "sh-jinchao": 3, "sh-1192": 3, "sh-psa": 3, "sh-tank": 3, "sh-long": 3, "sh-film": 3, "sh-nanxiang": 3, "sh-xinchang": 3, "sh-era": 3};
+</script>
 </head>
 <body>
 
@@ -1554,8 +1630,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="bmy" data-name="병마용">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">俑</span>
-                <span class="tkg-tt"><b>병마용 · 리산원</b><small>입장 ¥120 · 실명 예약 · 반나절</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g1" aria-label="1등급">1</i>병마용 · 리산원</b><small>입장 ¥120 · 실명 예약 · 반나절</small></span>
+                <button type="button" class="tkg-info" data-info="bmy" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1571,8 +1647,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="wall" data-name="성벽">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">城</span>
-                <span class="tkg-tt"><b>시안 성벽</b><small>입장 ¥54 · 자전거는 옵션</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g1" aria-label="1등급">1</i>시안 성벽</b><small>입장 ¥54 · 자전거는 옵션</small></span>
+                <button type="button" class="tkg-info" data-info="wall" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1592,8 +1668,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="tower" data-name="종·고루">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">樓</span>
-                <span class="tkg-tt"><b>종루 · 고루</b><small>어디를 오르느냐에 따라 ¥30~50</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g1" aria-label="1등급">1</i>종루 · 고루</b><small>어디를 오르느냐에 따라 ¥30~50</small></span>
+                <button type="button" class="tkg-info" data-info="tower" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1612,8 +1688,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="museum" data-name="박물관">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">博</span>
-                <span class="tkg-tt"><b>섬서역사박물관</b><small>상설관 무료 · 특별전 ¥270</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g1" aria-label="1등급">1</i>섬서역사박물관</b><small>상설관 무료 · 특별전 ¥270</small></span>
+                <button type="button" class="tkg-info" data-info="museum" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1624,8 +1700,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="indoor" data-name="실내">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">館</span>
-                <span class="tkg-tt"><b>눈·비 오는 날 실내</b><small>비림 ¥75 · 장안십이시진 ¥128</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>눈·비 오는 날 실내</b><small>비림 ¥75 · 장안십이시진 ¥128</small></span>
+                <button type="button" class="tkg-info" data-info="indoor" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1637,8 +1713,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="xym" data-name="소안탑·시안박물원">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">塔</span>
-                <span class="tkg-tt"><b>소안탑·시안박물원</b><small>무료 · 화요일 휴관 · 2·5호선 난사오먼</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>소안탑·시안박물원</b><small>무료 · 화요일 휴관 · 2·5호선 난사오먼</small></span>
+                <button type="button" class="tkg-info" data-info="xym" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1650,8 +1726,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="dmg" data-name="대명궁 국가유적공원">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">宮</span>
-                <span class="tkg-tt"><b>대명궁 국가유적공원</b><small>바깥 공원 무료 · 코어 ¥60 · 2·4호선</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>대명궁 국가유적공원</b><small>바깥 공원 무료 · 코어 ¥60 · 2·4호선</small></span>
+                <button type="button" class="tkg-info" data-info="dmg" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1663,8 +1739,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="gr" data-name="광런사">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">寺</span>
-                <span class="tkg-tt"><b>광런사(广仁寺)</b><small>무료 · 예약 없음 · 1호선 위샹먼</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>광런사(广仁寺)</b><small>무료 · 예약 없음 · 1호선 위샹먼</small></span>
+                <button type="button" class="tkg-info" data-info="gr" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1676,8 +1752,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="bpo" data-name="반포박물관">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">陶</span>
-                <span class="tkg-tt"><b>반포박물관</b><small>동계 ¥40 · 1호선 반포역 · 08:00~17:00</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>반포박물관</b><small>동계 ¥40 · 1호선 반포역 · 08:00~17:00</small></span>
+                <button type="button" class="tkg-info" data-info="bpo" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1689,8 +1765,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="kg" data-name="산시고고박물관">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">考</span>
-                <span class="tkg-tt"><b>산시고고박물관</b><small>무료 · 예약 필수 · 수요일 휴관</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>산시고고박물관</b><small>무료 · 예약 필수 · 수요일 휴관</small></span>
+                <button type="button" class="tkg-info" data-info="kg" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1702,8 +1778,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="mosque" data-name="화각항 청진대사">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">寺</span>
-                <span class="tkg-tt"><b>화각항 청진대사</b><small>동계 ¥15 · 08:00~18:00 · 2호선 종루</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>화각항 청진대사</b><small>동계 ¥15 · 08:00~18:00 · 2호선 종루</small></span>
+                <button type="button" class="tkg-info" data-info="mosque" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1715,8 +1791,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="gaojia" data-name="가오자 대원·그림자극">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">院</span>
-                <span class="tkg-tt"><b>가오자 대원·그림자극</b><small>¥15 · 그림자극 +¥15 · 09:00~22:30</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>가오자 대원·그림자극</b><small>¥15 · 그림자극 +¥15 · 09:00~22:30</small></span>
+                <button type="button" class="tkg-info" data-info="gaojia" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1729,8 +1805,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="qinglong" data-name="청룡사">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">龍</span>
-                <span class="tkg-tt"><b>청룡사</b><small>무료 · 08:30~17:00 · 3호선 청룡사</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>청룡사</b><small>무료 · 08:30~17:00 · 3호선 청룡사</small></span>
+                <button type="button" class="tkg-info" data-info="qinglong" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1742,8 +1818,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="daxingshan" data-name="대흥선사">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">善</span>
-                <span class="tkg-tt"><b>대흥선사</b><small>무료 · 08:00~17:00 · 2호선 샤오자이</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>대흥선사</b><small>무료 · 08:00~17:00 · 2호선 샤오자이</small></span>
+                <button type="button" class="tkg-info" data-info="daxingshan" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1755,8 +1831,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="xian_incident" data-name="시안사변기념관·장쉐량공관">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">史</span>
-                <span class="tkg-tt"><b>시안사변기념관·장쉐량공관</b><small>무료 · 09:00~17:00 · 월요일 휴관</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>시안사변기념관·장쉐량공관</b><small>무료 · 09:00~17:00 · 월요일 휴관</small></span>
+                <button type="button" class="tkg-info" data-info="xian_incident" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1768,8 +1844,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="qinhan" data-name="섬서역사박물관 친한관">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">秦</span>
-                <span class="tkg-tt"><b>섬서역사박물관 친한관</b><small>무료 · 09:00~17:30 · 화요일 휴관 · 14호선</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>섬서역사박물관 친한관</b><small>무료 · 09:00~17:30 · 화요일 휴관 · 14호선</small></span>
+                <button type="button" class="tkg-info" data-info="qinhan" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1781,8 +1857,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="dtxishi" data-name="대당시서박물관">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">市</span>
-                <span class="tkg-tt"><b>대당시서박물관</b><small>¥60 · 09:00~17:30 · 월요일 휴관</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>대당시서박물관</b><small>¥60 · 09:00~17:30 · 월요일 휴관</small></span>
+                <button type="button" class="tkg-info" data-info="dtxishi" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1795,8 +1871,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="nature_mus" data-name="섬서자연박물관">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">自</span>
-                <span class="tkg-tt"><b>섬서자연박물관</b><small>전시관별 ¥30 · 09:00~17:00</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>섬서자연박물관</b><small>전시관별 ¥30 · 09:00~17:00</small></span>
+                <button type="button" class="tkg-info" data-info="nature_mus" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1820,8 +1896,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="hq" data-name="화청궁">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">宮</span>
-                <span class="tkg-tt"><b>화청궁 · 장한가</b><small>입장 ¥120 · 공연 ¥179~988</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>화청궁 · 장한가</b><small>입장 ¥120 · 공연 ¥179~988</small></span>
+                <button type="button" class="tkg-info" data-info="hq" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1851,8 +1927,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="pagoda" data-name="대안탑">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">塔</span>
-                <span class="tkg-tt"><b>대안탑 · 대자은사</b><small>입장 ¥50 + 등탑 ¥30</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g1" aria-label="1등급">1</i>대안탑 · 대자은사</b><small>입장 ¥50 + 등탑 ¥30</small></span>
+                <button type="button" class="tkg-info" data-info="pagoda" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1864,8 +1940,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="furong" data-name="부용원">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">園</span>
-                <span class="tkg-tt"><b>대당부용원</b><small>입장 ¥120 · 야간 조명</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g1" aria-label="1등급">1</i>대당부용원</b><small>입장 ¥120 · 야간 조명</small></span>
+                <button type="button" class="tkg-info" data-info="furong" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1884,8 +1960,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="huashan" data-name="화산">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">山</span>
-                <span class="tkg-tt"><b>화산 당일치기</b><small>동계 입장 ¥100 · 삭도 별도</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>화산 당일치기</b><small>동계 입장 ¥100 · 삭도 별도</small></span>
+                <button type="button" class="tkg-info" data-info="huashan" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1920,8 +1996,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="expo" data-name="시안세박원">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">園</span>
-                <span class="tkg-tt"><b>시안세박원</b><small>무료 · 09:00~22:00 · 3호선 샹후완</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>시안세박원</b><small>무료 · 09:00~22:00 · 3호선 샹후완</small></span>
+                <button type="button" class="tkg-info" data-info="expo" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1934,8 +2010,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="qujiangchi" data-name="취장츠 유적공원">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">池</span>
-                <span class="tkg-tt"><b>취장츠 유적공원</b><small>무료 · 호수 둘레 4km · 4호선</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>취장츠 유적공원</b><small>무료 · 호수 둘레 4km · 4호선</small></span>
+                <button type="button" class="tkg-info" data-info="qujiangchi" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1947,8 +2023,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="kunming" data-name="쿤밍츠·치시공원">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">湖</span>
-                <span class="tkg-tt"><b>쿤밍츠·치시공원</b><small>무료 · 동계 06:30~23:00 · 5호선+택시</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>쿤밍츠·치시공원</b><small>무료 · 동계 06:30~23:00 · 5호선+택시</small></span>
+                <button type="button" class="tkg-info" data-info="kunming" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1971,8 +2047,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="laocaichang" data-name="라오차이창 창의거리">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">☕</span>
-                <span class="tkg-tt"><b>라오차이창 창의거리</b><small>무료 · 4호선 허핑먼 D출구 9분 · 오후~일몰</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>라오차이창 창의거리</b><small>무료 · 4호선 허핑먼 D출구 9분 · 오후~일몰</small></span>
+                <button type="button" class="tkg-info" data-info="laocaichang" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1984,8 +2060,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="defuxiang" data-name="더푸샹·샹쯔먀오제">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">🍸</span>
-                <span class="tkg-tt"><b>더푸샹·샹쯔먀오제</b><small>무료 · 2호선 융닝먼 도보 8분 · 17시 이후</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>더푸샹·샹쯔먀오제</b><small>무료 · 2호선 융닝먼 도보 8분 · 17시 이후</small></span>
+                <button type="button" class="tkg-info" data-info="defuxiang" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -1997,8 +2073,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="shunchengxiang" data-name="순청항·서원문 골목">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">🧱</span>
-                <span class="tkg-tt"><b>순청항·서원문 골목</b><small>무료 · 2호선 융닝먼 도보 5분 · 오후</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>순청항·서원문 골목</b><small>무료 · 2호선 융닝먼 도보 5분 · 오후</small></span>
+                <button type="button" class="tkg-info" data-info="shunchengxiang" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2010,8 +2086,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="taiyangmiaomen" data-name="타이양먀오먼 카페골목">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">🌿</span>
-                <span class="tkg-tt"><b>타이양먀오먼 카페골목</b><small>무료 · 6호선 광지제 도보 13분 · 오후</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>타이양먀오먼 카페골목</b><small>무료 · 6호선 광지제 도보 13분 · 오후</small></span>
+                <button type="button" class="tkg-info" data-info="taiyangmiaomen" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2023,8 +2099,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="xq" data-name="싱칭궁공원">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">園</span>
-                <span class="tkg-tt"><b>싱칭궁공원</b><small>무료 · 6호선 교통대학·싱칭궁 · 06:00~22:00</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>싱칭궁공원</b><small>무료 · 6호선 교통대학·싱칭궁 · 06:00~22:00</small></span>
+                <button type="button" class="tkg-info" data-info="xq" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2036,8 +2112,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="hch" data-name="한청후공원">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">湖</span>
-                <span class="tkg-tt"><b>한청후공원</b><small>무료 · 8호선 다펑거 · 동절기 07:00~21:00</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>한청후공원</b><small>무료 · 8호선 다펑거 · 동절기 07:00~21:00</small></span>
+                <button type="button" class="tkg-info" data-info="hch" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2049,8 +2125,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="fenxiang" data-name="펀샹·나마스 골목">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">巷</span>
-                <span class="tkg-tt"><b>펀샹·나마스 골목</b><small>무료 · 카페·바·서점 · 오후~밤</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>펀샹·나마스 골목</b><small>무료 · 카페·바·서점 · 오후~밤</small></span>
+                <button type="button" class="tkg-info" data-info="fenxiang" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2063,8 +2139,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="tongyi" data-name="대당통이방">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">坊</span>
-                <span class="tkg-tt"><b>대당통이방</b><small>무료 · 술집은 16시 이후 · 대안탑 서쪽</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>대당통이방</b><small>무료 · 술집은 16시 이후 · 대안탑 서쪽</small></span>
+                <button type="button" class="tkg-info" data-info="tongyi" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2087,8 +2163,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="dahua1935" data-name="다화1935 예술거리">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">🎨</span>
-                <span class="tkg-tt"><b>다화1935 예술거리</b><small>무료 · 4호선 한위안뎬 C1 도보 5분 · 오후</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>다화1935 예술거리</b><small>무료 · 4호선 한위안뎬 C1 도보 5분 · 오후</small></span>
+                <button type="button" class="tkg-info" data-info="dahua1935" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2101,8 +2177,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="xicang" data-name="시창 시장·문창공원">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">🐦</span>
-                <span class="tkg-tt"><b>시창 시장·문창공원</b><small>무료 · 1호선 사금교 B 도보 10분 · 목·일 오전</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>시창 시장·문창공원</b><small>무료 · 1호선 사금교 B 도보 10분 · 목·일 오전</small></span>
+                <button type="button" class="tkg-info" data-info="xicang" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2114,8 +2190,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="xiying" data-name="시잉 영화단지">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">🎬</span>
-                <span class="tkg-tt"><b>시잉 영화단지</b><small>무료 · 3호선 북지터우 D 도보 7분 · 오후</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>시잉 영화단지</b><small>무료 · 3호선 북지터우 D 도보 7분 · 오후</small></span>
+                <button type="button" class="tkg-info" data-info="xiying" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2127,8 +2203,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="yongxingfang" data-name="융싱팡·사금교 미식">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">🍜</span>
-                <span class="tkg-tt"><b>융싱팡·사금교 미식</b><small>무료 · 1호선 차오양먼·사금교 · 저녁</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>융싱팡·사금교 미식</b><small>무료 · 1호선 차오양먼·사금교 · 저녁</small></span>
+                <button type="button" class="tkg-info" data-info="yongxingfang" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2140,8 +2216,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="dxj" data-name="둥신제 야시장">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">🍢</span>
-                <span class="tkg-tt"><b>둥신제 노포·야시장</b><small>무료 · 1호선 우루커우 · 20시 이후</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>둥신제 노포·야시장</b><small>무료 · 1호선 우루커우 · 20시 이후</small></span>
+                <button type="button" class="tkg-info" data-info="dxj" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2153,8 +2229,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="qjc" data-name="취장 창의구">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">🏙️</span>
-                <span class="tkg-tt"><b>취장 창의구(曲江创意谷)</b><small>무료 · 5호선 황취터우 · 10:00~22:00</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>취장 창의구(曲江创意谷)</b><small>무료 · 5호선 황취터우 · 10:00~22:00</small></span>
+                <button type="button" class="tkg-info" data-info="qjc" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2166,8 +2242,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="dts" data-name="대당시스">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">🐪</span>
-                <span class="tkg-tt"><b>대당시스·실크로드 풍정가</b><small>거리 무료 · 6호선 대당시스 · 박물관 ¥60</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>대당시스·실크로드 풍정가</b><small>거리 무료 · 6호선 대당시스 · 박물관 ¥60</small></span>
+                <button type="button" class="tkg-info" data-info="dts" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2179,8 +2255,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="laogongchang" data-name="라오강창 창의원">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">鋼</span>
-                <span class="tkg-tt"><b>라오강창 창의원</b><small>무료 · 10:00~17:30 · 월요일 휴관</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>라오강창 창의원</b><small>무료 · 10:00~17:30 · 월요일 휴관</small></span>
+                <button type="button" class="tkg-info" data-info="laogongchang" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2193,8 +2269,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="bunye" data-name="대당불야성">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">夜</span>
-                <span class="tkg-tt"><b>대당불야성</b><small>무료 · 점등 18:00 무렵 · 1.5km 보행거리</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g1" aria-label="1등급">1</i>대당불야성</b><small>무료 · 점등 18:00 무렵 · 1.5km 보행거리</small></span>
+                <button type="button" class="tkg-info" data-info="bunye" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2206,8 +2282,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="sxart" data-name="섬서성미술박물관">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">美</span>
-                <span class="tkg-tt"><b>섬서성미술박물관</b><small>무료 · 09:00~17:00 · 월요일 휴관</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>섬서성미술박물관</b><small>무료 · 09:00~17:00 · 월요일 휴관</small></span>
+                <button type="button" class="tkg-info" data-info="sxart" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2219,8 +2295,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="banpo_art" data-name="반포국제예술구">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">染</span>
-                <span class="tkg-tt"><b>반포국제예술구</b><small>무료 · 10:00~18:00 · 1호선 반포</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>반포국제예술구</b><small>무료 · 10:00~18:00 · 1호선 반포</small></span>
+                <button type="button" class="tkg-info" data-info="banpo_art" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2242,8 +2318,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
           <details class="tkg" data-key="yuanjiacun" data-name="위안자춘 민속마을">
             <summary>
               <span class="tkg-ic" aria-hidden="true">🏮</span>
-              <span class="tkg-tt"><b>위안자춘 민속마을</b><small>무료 · 서북 65km 차 1시간 · 반나절~하루</small></span>
-              <span class="tkg-badge" data-tkg-badge>0</span>
+              <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>위안자춘 민속마을</b><small>무료 · 서북 65km 차 1시간 · 반나절~하루</small></span>
+              <button type="button" class="tkg-info" data-info="yuanjiacun" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
               <span class="tkg-caret" aria-hidden="true"></span>
             </summary>
             <div class="tkg-body">
@@ -2255,8 +2331,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
           <details class="tkg" data-key="nanwutai" data-name="남오대(종남산)">
             <summary>
               <span class="tkg-ic" aria-hidden="true">⛰️</span>
-              <span class="tkg-tt"><b>남오대(종남산)</b><small>동계 ¥25 · 남부 진령 · 09:00~17:00</small></span>
-              <span class="tkg-badge" data-tkg-badge>0</span>
+              <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>남오대(종남산)</b><small>동계 ¥25 · 남부 진령 · 09:00~17:00</small></span>
+              <button type="button" class="tkg-info" data-info="nanwutai" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
               <span class="tkg-caret" aria-hidden="true"></span>
             </summary>
             <div class="tkg-body">
@@ -2267,8 +2343,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
           <details class="tkg" data-key="cuihuashan" data-name="취화산 지질공원">
             <summary>
               <span class="tkg-ic" aria-hidden="true">🏞️</span>
-              <span class="tkg-tt"><b>취화산 지질공원</b><small>동계 ¥40 · 남부 진령 · 09:00~17:00</small></span>
-              <span class="tkg-badge" data-tkg-badge>0</span>
+              <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>취화산 지질공원</b><small>동계 ¥40 · 남부 진령 · 09:00~17:00</small></span>
+              <button type="button" class="tkg-info" data-info="cuihuashan" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
               <span class="tkg-caret" aria-hidden="true"></span>
             </summary>
             <div class="tkg-body">
@@ -2279,8 +2355,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
           <details class="tkg" data-key="qinlingzoo" data-name="진령 야생동물원">
             <summary>
               <span class="tkg-ic" aria-hidden="true">🐼</span>
-              <span class="tkg-tt"><b>진령 야생동물원</b><small>동계 ¥80 · 남부 · 09:00~17:30</small></span>
-              <span class="tkg-badge" data-tkg-badge>0</span>
+              <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>진령 야생동물원</b><small>동계 ¥80 · 남부 · 09:00~17:30</small></span>
+              <button type="button" class="tkg-info" data-info="qinlingzoo" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
               <span class="tkg-caret" aria-hidden="true"></span>
             </summary>
             <div class="tkg-body">
@@ -2291,8 +2367,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
           <details class="tkg" data-key="famensi" data-name="법문사 문화경구">
             <summary>
               <span class="tkg-ic" aria-hidden="true">🛕</span>
-              <span class="tkg-tt"><b>법문사 문화경구</b><small>동계 ¥58 · 서부 120km · 09:00~17:00</small></span>
-              <span class="tkg-badge" data-tkg-badge>0</span>
+              <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>법문사 문화경구</b><small>동계 ¥58 · 서부 120km · 09:00~17:00</small></span>
+              <button type="button" class="tkg-info" data-info="famensi" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
               <span class="tkg-caret" aria-hidden="true"></span>
             </summary>
             <div class="tkg-body">
@@ -2304,8 +2380,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
           <details class="tkg" data-key="qianling" data-name="건릉(당 고종·측천무후)">
             <summary>
               <span class="tkg-ic" aria-hidden="true">⛩️</span>
-              <span class="tkg-tt"><b>건릉(당 고종·측천무후)</b><small>동계 ¥80 · 서북 80km · 08:30~17:30</small></span>
-              <span class="tkg-badge" data-tkg-badge>0</span>
+              <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>건릉(당 고종·측천무후)</b><small>동계 ¥80 · 서북 80km · 08:30~17:30</small></span>
+              <button type="button" class="tkg-info" data-info="qianling" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
               <span class="tkg-caret" aria-hidden="true"></span>
             </summary>
             <div class="tkg-body">
@@ -2317,8 +2393,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="hanyangling" data-name="한양릉(한 경제 양릉)">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">陵</span>
-                <span class="tkg-tt"><b>한양릉(한 경제 양릉)</b><small>동계 ¥55 · 08:30~18:00 · 14호선</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g2" aria-label="2등급">2</i>한양릉(한 경제 양릉)</b><small>동계 ¥55 · 08:30~18:00 · 14호선</small></span>
+                <button type="button" class="tkg-info" data-info="hanyangling" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2330,8 +2406,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="bailuyuan" data-name="바이루위안 영화성">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">影</span>
-                <span class="tkg-tt"><b>바이루위안 영화성</b><small>입장 무료 · 동계 09:00~18:00 · 927번</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>바이루위안 영화성</b><small>입장 무료 · 동계 09:00~18:00 · 927번</small></span>
+                <button type="button" class="tkg-info" data-info="bailuyuan" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2344,8 +2420,8 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
             <details class="tkg" data-key="shijingli" data-name="스징리(시경리)">
               <summary>
                 <span class="tkg-ic" aria-hidden="true">詩</span>
-                <span class="tkg-tt"><b>스징리(시경리)</b><small>무료 · 09:30~19:00 · 16호선 스징리</small></span>
-                <span class="tkg-badge" data-tkg-badge>0</span>
+                <span class="tkg-tt"><b><i class="tkg-grade g3" aria-label="3등급">3</i>스징리(시경리)</b><small>무료 · 09:30~19:00 · 16호선 스징리</small></span>
+                <button type="button" class="tkg-info" data-info="shijingli" aria-label="상세 설명">상세</button><span class="tkg-badge" data-tkg-badge>0</span>
                 <span class="tkg-caret" aria-hidden="true"></span>
               </summary>
               <div class="tkg-body">
@@ -2557,7 +2633,7 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
   <section class="card" aria-labelledby="mp-h">
     <h3 id="mp-h" class="sr-only">출발지와 이동 수단</h3>
     <div class="mp-go">
-      <span>지도에 올릴 장소는 탭 02에서 고릅니다. 핀을 눌러 바로 켜고 끌 수도 있습니다.</span>
+      <span>지도에 올릴 장소는 탭 02에서 고릅니다. 지도 위 연한 핀을 누르면 그 자리에서 상세 설명을 보고 동선에 넣거나 뺄 수 있습니다.</span>
       <button type="button" class="btn" data-go="tickets">티켓·체험에서 장소 바꾸기 →</button>
     </div>
     <div class="mp-setup">
@@ -2603,7 +2679,7 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
       </div>
       <div class="mp-legend" aria-hidden="true">
         <span><i class="pin"></i>선택 장소(순서)</span>
-        <span><i class="dot"></i>누르면 추가</span>
+        <span><i class="dot"></i>누르면 상세·추가</span>
         <span><i class="dash"></i>지하철·도보</span>
         <span><i></i>자차·택시</span>
         <span id="mpLegWall"><i class="wall"></i>시안 성곽</span>
@@ -5709,10 +5785,10 @@ function mpSvgPins(o, order, p, b0, c){
       }
     }
     mpPlaced.push([x, y]);
-    out += '<g class="mp-pin" data-mp="' + item.id + '" tabindex="0" role="button" aria-label="' + mpEsc(item.name) + ' 추가">' +
-      '<title>' + mpEsc(item.name) + ' · 눌러서 동선에 추가</title>' +
-      hitRect(x, y, Math.max(hit, 4.2*k)) +
-      '<circle class="mp-dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (4.2*k).toFixed(2) + '"></circle></g>';
+    out += '<g class="mp-pin" data-mp="' + item.id + '" tabindex="0" role="button" aria-label="' + mpEsc(item.name) + ' 상세 보기·동선에 추가">' +
+      '<title>' + mpEsc(item.name) + ' · 눌러서 상세 보기</title>' +
+      hitRect(x, y, Math.max(hit, 5.6*k)) +
+      '<circle class="mp-dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (5.4*k).toFixed(2) + '"></circle></g>';
   });
   /* start pin */
   var sx = mpClampX(p.x(o.lon)), sy = mpClampY(p.y(o.lat));
@@ -5740,7 +5816,7 @@ function mpSvgPins(o, order, p, b0, c){
     var br = (pp.cl ? 9 : 10.5) * k;
     var off = (pp.x < MP_PAD+10 || pp.x > MP_VW-MP_PAD-10 || pp.y < MP_PAD+10 || pp.y > MP_VH-MP_PAD-10) ? " mp-off" : "";
     var x = mpClampX(pp.x), y = mpClampY(pp.y);
-    out += '<g class="mp-pin" data-mp="' + item.id + '" tabindex="0" role="button" aria-label="' + (i+1) + '번 ' + mpEsc(item.name) + ' 빼기">' +
+    out += '<g class="mp-pin" data-mp="' + item.id + '" tabindex="0" role="button" aria-label="' + (i+1) + '번 ' + mpEsc(item.name) + ' 상세 보기·동선에서 빼기">' +
       '<title>' + (i+1) + '. ' + mpEsc(item.name) + ' · 눌러서 동선에서 빼기</title>' +
       hitRect(x, y, Math.max(hit, br)) +
       '<circle class="mp-badge-bg' + off + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + br.toFixed(2) + '"></circle>' +
@@ -6011,7 +6087,11 @@ function mpSetOrigin(id){
       var ids = Object.keys(pts);
       if(ids.length < 2) pinch = null;
       if(e.pointerId === prim){
-        if(!moved && tapEl) togglePin(tapEl);
+        if(!moved && tapEl){
+          var tapId = tapEl.getAttribute("data-mp");
+          if(tapId && window.xhOpenSpot){ tapGuard = ts(); window.xhOpenSpot(tapId); }
+          else togglePin(tapEl);
+        }
         prim = null; downPt = null; tapEl = null; moved = false;
       }
       if(!ids.length){ prim = null; moved = false; pinch = null; svg.classList.remove("is-drag"); }
@@ -6091,7 +6171,8 @@ function rgk(k){ return RG === "sh" ? "xh.sh." + k : "xh." + k; }
 function shPlace(key, name, ic, sub, body){
   return '<details class="tkg" data-key="'+key+'" data-name="'+name+'">'+
     '<summary><span class="tkg-ic" aria-hidden="true">'+ic+'</span>'+
-    '<span class="tkg-tt"><b>'+name+'</b><small>'+sub+'</small></span>'+
+    '<span class="tkg-tt"><b>'+(SPOT_GRADE[key] ? '<i class="tkg-grade g'+SPOT_GRADE[key]+'" aria-label="'+SPOT_GRADE[key]+'등급">'+SPOT_GRADE[key]+'</i>' : '')+name+'</b><small>'+sub+'</small></span>'+
+    '<button type="button" class="tkg-info" data-info="'+key+'">상세</button>'+
     '<span class="tkg-badge" data-tkg-badge>0</span><span class="tkg-caret" aria-hidden="true"></span></summary>'+
     '<div class="tkg-body">'+body+'</div></details>';
 }
@@ -8273,5 +8354,201 @@ var RATE_HISTORY = [
   }
 })();
 </script>
+
+<div class="xhi" id="xhInfo" hidden>
+  <div class="xhi-bg" data-xhi-close aria-hidden="true"></div>
+  <div class="xhi-panel" role="dialog" aria-modal="true" aria-label="장소 상세 설명" tabindex="-1">
+    <button type="button" class="xhi-x" data-xhi-close aria-label="상세 설명 닫기">×</button>
+    <div id="xhInfoBody"></div>
+    <div class="xhi-foot" id="xhInfoFoot"></div>
+  </div>
+</div>
+
+<script>
+/* 장소 등급: 1 필수 · 2 추천 · 3 여유·취향 */
+var SPOT_GLAB = {1:"1등급 · 꼭 가야 할 곳", 2:"2등급 · 추천", 3:"3등급 · 여유·취향"};
+(function(){
+  function hosts(){ return [document.getElementById("panel-2"), document.getElementById("shTickets")]; }
+  function stamp(host){
+    Array.prototype.forEach.call(host.querySelectorAll(".tkg"), function(c){
+      var g = SPOT_GRADE[c.getAttribute("data-key")];
+      if(g) c.setAttribute("data-grade", String(g));
+    });
+  }
+  function applyFilter(host, k){
+    host.setAttribute("data-grade-filter", k);
+    Array.prototype.forEach.call(host.querySelectorAll(".tkg"), function(c){
+      var g = c.getAttribute("data-grade") || "3";
+      if(k !== "all" && g !== k) c.classList.add("grade-off"); else c.classList.remove("grade-off");
+    });
+  }
+  function build(host){
+    if(!host) return;
+    stamp(host);
+    var k = host.getAttribute("data-grade-filter") || "all";
+    var tabs = host.querySelector(".tkc-tabs");
+    var wrap = host.querySelector(".tkg-grades");
+    if(!wrap){
+      wrap = document.createElement("div");
+      wrap.className = "tkg-grades";
+      wrap.setAttribute("role", "group");
+      wrap.setAttribute("aria-label", "장소 등급 필터");
+      if(tabs && tabs.parentNode) tabs.parentNode.insertBefore(wrap, tabs.nextSibling);
+      else host.insertBefore(wrap, host.firstChild);
+      wrap.addEventListener("click", function(e){
+        var b = e.target.closest ? e.target.closest("button[data-grade]") : null;
+        if(!b) return;
+        applyFilter(host, b.getAttribute("data-grade"));
+        build(host);
+      });
+    }
+    var cards = host.querySelectorAll(".tkg");
+    var cnt = {all: cards.length, 1:0, 2:0, 3:0};
+    Array.prototype.forEach.call(cards, function(c){
+      var g = c.getAttribute("data-grade") || "3";
+      if(cnt[g] !== undefined) cnt[g]++;
+    });
+    var label = {all:"전체", 1:"1등급", 2:"2등급", 3:"3등급"};
+    var html = "";
+    ["all","1","2","3"].forEach(function(key){
+      html += '<button type="button" data-grade="' + key + '" aria-pressed="' + (key === k ? "true" : "false") + '">' +
+        label[key] + ' <b>' + (cnt[key] || 0) + '</b></button>';
+    });
+    if(wrap.innerHTML !== html) wrap.innerHTML = html;
+    applyFilter(host, k);
+  }
+  function boot(){ hosts().forEach(build); }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(t && t.closest && (t.closest("#rgSwitch") || t.closest(".tkc-tab"))) setTimeout(boot, 80);
+  });
+  var mo = new MutationObserver(function(){ boot(); });
+  hosts().forEach(function(h){ if(h) mo.observe(h, {childList: true}); });
+  /* 상세 모달 머리에 등급 한 줄 */
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-info]") : null;
+    if(!b) return;
+    var g = SPOT_GRADE[b.getAttribute("data-info")];
+    if(!g) return;
+    setTimeout(function(){
+      var box = document.getElementById("xhInfoBody");
+      var h = box && box.querySelector(".xhi-h");
+      if(!h || h.querySelector(".xhi-grade")) return;
+      var el = document.createElement("span");
+      el.className = "xhi-grade";
+      el.innerHTML = '<i style="background:' + (g === 1 ? "var(--red)" : g === 2 ? "#a3781f" : "#8d8175") + '">' + g + '</i>' + SPOT_GLAB[g];
+      h.insertBefore(el, h.firstChild);
+    }, 0);
+  }, true);
+})();
+</script>
+<script>
+(function(){
+  var XH = {"info": {"bmy": {"see": "시안 동쪽 린퉁의 진시황릉 병마용갱입니다. 1호갱에 실제 크기의 도용 6,000여 구가 전투 대형으로 서 있고, 31년 만에 발굴이 끝난 2·3호갱이 지휘부와 특수부대의 편성을 보여 줍니다. 입장권 한 장으로 갱 세 곳과 리산원(진시황릉)까지 오갑니다.", "tip": "관람은 1호갱 → 3호갱 → 2호갱 순이 반복 동선을 줄입니다. 겨울 16:30 입장 마감이라 오전 9시 입장이 가장 여유롭습니다.", "cat": "heritage", "opt": {"bmy-adm": ["처음 오는 사람이면 이것만 켜면 됩니다", "갱 3곳 + 리산원까지 포함, 사실상 필수"], "bmy-cart": ["리산원까지 걸을 자신이 없을 때", "4개 정류장 순환 15분, 걸으면 6km입니다"], "bmy-park": ["갤 앞까지 편하게 가고 싶을 때", "검표문 안 1회 5분 거리라 급하지 않습니다"], "bmy-audio": ["설명을 들으며 천천히 볼 때", "1인 기기 대여, 1호갱 안내대"], "bmy-guide": ["일행 여러 명이 함께 들을 때", "1~5인 1회 요금이라 팀 기준압니다"], "bmy-meal": ["갱 관람 뒤에 여유가 있을 때", "관광객 식당가, 리산원 안에는 식당 없음"]}}, "wall": {"see": "1370년대 축조된 명대 시안 성벽으로 둘레 13.74km, 높이 12m입니다. 남문(영녕문)에서 서문까지가 성벽 위 걸음과 사진이 가장 좋고, 자전거를 빌리면 한 바퀴 100분쯤 걸립니다.", "tip": "일몰 17:40 무렵 올라가면 노을과 조명을 한 번에 봅니다. 겨울에는 20:00 폐장이고 비·눈이면 자전거 대여가 멈춥니다.", "cat": "heritage", "opt": {"wall-adm": ["성벽 위를 걸을 때", "입장권 54위안, 동계에도 같습니다"], "wall-bike": ["한 바퀴 돌고 싶을 때", "2시간 기산, 반납 시간을 지켜야 합니다"], "tk-wall-cart": ["걷기 어려운 동행이 있을 때", "구간·한 바퀴 전동차를 고릅니다"]}}, "tower": {"see": "1384년 세운 종루와 1380년 고루가 마주 서 있는 성안의 중심입니다. 밤에 조명이 켜진 두 누각과 사방으로 뻗은 도로가 시안의 기준점이 되고, 고루를 지나면 바로 회민거리입니다.", "tip": "종루 안쪽 좁은 전시는 관람객이 몰려 금방 지나갑니다. 광장에서 바라보는 것으로도 충분하고, 저녁엔 고루 쪽에서 은행나무 가로수가 예쁩니다.", "cat": "heritage", "opt": {"tk-jz": ["둘 다 올라가고 싶을 때", "연합권이 단품 2장보다 쌉니다"], "bell30": ["종루만 볼 때", "단품, 17:30 매표 마감"], "drum30": ["고루만 볼 때", "회민거리와 바로 이어집니다"]}}, "museum": {"see": "섬서역사박물관은 주·당·진·한의 유물로 기원전 11세기부터의 섬서를 한 번에 보여 줍니다. 상설관은 무료지만 실명 예약이 필요하고, 당대벽화진품관은 따로 값을 내고 예약 없이 들어갑니다.", "tip": "본관 예약은 5일 전 17:00에 풀립니다. 못 잡으면 친한관이나 산시고고박물관으로 대체하세요.", "cat": "heritage", "opt": {"mus-mural": ["벽화 원작을 보고 싶을 때", "특별전, 이 표로 상설관 예약 없이 입장"]}}, "indoor": {"see": "비림박물관은 한나라~청의 석비 1,000여 개를 세운 서예 박물관이고, 장안십이시진은 당 장안의 시장 풍경을 실내에 재현한 거리입니다. 비 오는 날 성안에서 반나절을 채우기 좋습니다.", "tip": "비림은 난이 높아 해설 없이 보면 지루합니다. 십이시진은 저녁 조명이 켜진 뒤가 사진에 좋습니다.", "cat": "heritage", "opt": {"in-beilin": ["서예·석비를 볼 때", "입장 75위안, 2시간"], "in-1212": ["당풍 실내 거리를 걸을 때", "10:00~22:00, 입장 120위안"]}}, "hq": {"see": "화청궁은 여산 기슭 온천 위에 세운 당 현종의 이궁입니다. 양귀비 목욕탕 터와 오간정, 뒤편 여산 케이블카가 이어지고, 밤에는 주룽호를 무대로 《장한가》가 열립니다.", "tip": "겨울 12월 1~23일은 《장한가》 휴연입니다. 24일 재개 전에 가면 규규대진이나 온천 위주로 보세요.", "cat": "nature", "opt": {"hq-adm": ["궁궐과 온천 터를 볼 때", "입장 120위안, 17:00 입장 마감"], "hq-1212": ["실내 실경 공연을 볼 때", "요광각, 약 60분, 겨울 회차 확인"], "tk-ch-seat": ["《장한가》를 볼 때", "회차별 좌석 등급에 따라 요금이 다릅니다"]}}, "pagoda": {"see": "652년 당 고종 때 세운 대안탑은 대자은사 경내에 서 있는 7층 벽돌탑입니다. 현장이 인도에서 가져온 경전을 보관하던 곳이고, 등탑하면 남쪽으로 대당불야성이 내려다보입니다.", "tip": "탑 안 계단이 좁고 경사가 있어 가벼운 신발이 좋습니다. 야경은 탑 밖 북광장 분수대 쪽이 시원합니다.", "cat": "nature", "opt": {"pag-adm": ["사찰 경내까지 볼 때", "입장 50위안, 대안탑 광장 포함"], "pag-top": ["탑에 올라가고 싶을 때", "등탑 30위안, 사찰 입장권이 있어야 삽니다"]}}, "furong": {"see": "대당부용원은 당 장안의 곡강에 있던 황실 정원을 2005년에 되살린 곳입니다. 12월에는 수상 실경 《대당추몽》이 쉬고, 실내 공연 《몽회대당》과 조명 켜진 누각이 중심이 됩니다.", "tip": "야간 조명이 켜지는 18:00 이후가 볼 만합니다. 입장 마감이 21:00이라 저녁 식사 뒤에 들르기 좋습니다.", "cat": "nature", "opt": {"fr-adm": ["조명 켜진 정원을 걸을 때", "입장 120위안, 21:00 마감"], "tk-fr-show": ["실내 공연을 함께 볼 때", "《몽회대당》 17:00·19:00 회차"]}}, "huashan": {"see": "화산은 오악의 서악으로, 다섯 봉우리가 화강암 절벽으로 이어집니다. 12월에는 서봉 케이블카가 점검으로 멈추는 기간이 있어 북봉으로 오르내리는 '북상북하'만 가능한 날이 있습니다.", "tip": "시안북역에서 고속열차로 30분, 화산북역에서 무료 버스로 15분입니다. 겨울 산 위는 영하라 방한과 장갑이 필수입니다.", "cat": "nature", "opt": {"hs-adm": ["입장만 낼 때", "동계 100위안, 표는 48시간 유효"], "tk-hs-w": ["서봉으로 올라갈 때", "점검 기간에는 운행하지 않습니다"], "tk-hs-n": ["북봉으로 오를 때", "겨울 철 계단이 미끄럽습니다"], "tk-hs-sh": ["봉우리 사이를 이동할 때", "진산 셔틀, 북봉선·서봉선"]}}, "laocaichang": {"see": "라오차이창은 1950년대 평융공장과 시장을 그대로 둔 문화거리입니다. 붉은 벽돌 공장에 카페·편집숍·전시가 들어갔고, 3층 테라스에서 성벽이 내려다보입니다.", "tip": "15~17시 빛이 가장 좋습니다. 성벽 영녕문과 도보 20분이라 성벽 산책 앞뒤에 붙이기 좋습니다.", "cat": "cafe", "opt": {"lc-laocaichang": ["골목만 걸을 때", "입장 무료, 가게는 11시부터"], "lc-laocaichang-coffee": ["테라스에서 쉴 때", "1인 30~40위안"]}}, "defuxiang": {"see": "더푸샹은 남문 안쪽 첫 카페·바 골목이고, 옆 샹쯔먀오제는 붉은 담장을 낀 작은 길입니다. 200m 남짓이지만 저녁 조명이 켜지면 시안에서 가장 밀도 높은 밤 풍경이 됩니다.", "tip": "17시 이후에 가야 골목답습니다. 금·토 밤은 시끄럽고, 바로 옆 샹쯔먀오제가 조금 더 조용하고 쌉니다.", "cat": "cafe", "opt": {"lc-defuxiang": ["저녁 산책에 넣을 때", "입장 무료"], "lc-defuxiang-drink": ["한 잔 할 때", "커피 30·칵테일 60위안 안팎"]}}, "shunchengxiang": {"see": "순청항은 성벽 안쪽을 따라 이어지는 돌담길입니다. 영녕문에서 문창문까지 1km 구간에 찻집·서예 가게·민박이 늘어서 있어 성벽 위와는 또 다른 결을 보여 줍니다.", "tip": "13.7km를 다 돌지 말고 영녕문~문창문만 걸으세요. 해질 무렵 담장 그늘이 좋습니다.", "cat": "cafe", "opt": {"lc-shunchengxiang": ["성벽 아래를 걸을 때", "입장 무료"], "lc-shunchengxiang-tea": ["찻집에서 쉴 때", "1인 30~50위안"]}}, "taiyangmiaomen": {"see": "타이양먀오먼은 플라타너스 가로수 아래 로스터리 카페와 독립 상점이 늘어선 골목입니다. 관광지보다 주민 동선에 가까워 낮에 조용히 앉아 있기 좋습니다.", "tip": "성안 서쪽, 광지계역에서 도보 13분입니다. 시창 시장과 묶으면 반나절 산책이 됩니다.", "cat": "cafe", "opt": {"lc-taiyangmiaomen": ["조용히 앉아 쉴 때", "입장 무료"], "lc-taiyangmiaomen-coffee": ["커피 한 잔", "1인 30~40위안"]}}, "dahua1935": {"see": "다화1935는 1935년 세운 섬서방직공장을 살린 예술거리입니다. 굴뚝과 톱니지붕 공장에 전시장·라이브하우스·카페가 들어갔습니다.", "tip": "성안에서 4호선으로 15분. 공연은 저녁 회차라 낮에는 전시와 카페 위주로 보세요.", "cat": "art", "opt": {"lc-dahua1935": ["전시·카페를 볼 때", "입장 무료"], "lc-dahua1935-show": ["공연을 볼 때", "회차·요금 현장 확인"]}}, "xicang": {"see": "시창 시장은 성벽 서쪽 문창공원 앞의 노천 골동품 시장입니다. 목·일 오전에만 서고, 화조·옛 책·돌·기념품이 좁은 골목을 채웁니다.", "tip": "오전 8~11시가 가장 활발합니다. 흥정은 반값부터 시작하고, 깨지기 쉬운 것은 포장을 확인하세요.", "cat": "art", "opt": {"lc-xicang": ["시장을 볼 때", "입장 무료, 목·일 오전"], "lc-xicang-buy": ["기념품을 살 때", "1인 예산"]}}, "xiying": {"see": "시잉 영화단지는 1958년 시안영화제작소 터입니다. 붉은 벽돌 촬영소와 포스터 전시, 작은 영화관이 남아 있어 사진 찍기 좋습니다.", "tip": "평일 낮은 조용하고 전시만 엽니다. 대안탑에서 3호선 1정거장입니다.", "cat": "art", "opt": {"lc-xiying": ["영화단지 산책", "입장 무료"], "lc-xiying-film": ["영화 한 편", "현장 발권"]}}, "yongxingfang": {"see": "융싱팡·사금교는 성안 동쪽의 향토음식 거리와 다리 위 야경입니다. 섬서 각지의 간식이 한 골목에 모여 있고, 사금교 아래 물길과 조명이 밤 풍경을 만듭니다.", "tip": "18시 이후가 활발합니다. 간식은 한 접시씩 나눠 먹어야 여러 가지를 맛봅니다.", "cat": "art", "opt": {"lc-yongxingfang": ["야시장을 걸을 때", "입장 무료"], "lc-yongxingfang-food": ["간식 예산", "1인 40~60위안"]}}, "yuanjiacun": {"see": "위안자춘은 관중 지방의 민속 마을을 재현한 곳으로, 손으로 만든 식초·떡·면을 그 자리에서 만듭니다. 시안 시내에서 북서쪽 1시간 거리입니다.", "tip": "주말 오후는 매우 붐빕니다. 평일 오전에 가면 만들기 체험을 가까이서 볼 수 있습니다.", "cat": "outer", "opt": {"lc-yuanjiacun": ["마을 산책", "입장 무료"], "lc-yuanjiacun-food": ["먹거리 예산", "1인 40위안 안팎"]}}, "nanwutai": {"see": "남오대는 진령 산맥 북쪽 기슭의 다섯 봉우리로, 당대 불교 사찰 터가 남아 있습니다. 겨울엔 눈이 쌓여 계단이 미끄럽지만 시내에서 가까운 산행지입니다.", "tip": "2호선 위취난역에서 730번 버스로 40분. 정상까지 2시간 안팎이라 오전 출발이 안전합니다.", "cat": "outer", "opt": {"lc-nanwutai": ["입장", "25위안"], "lc-nanwutai-cable": ["케이블카", "편도·왕복 선택"]}}, "cuihuashan": {"see": "취화산은 2000년 전 지진으로 산비탈이 무너져 생긴 산사태 지형입니다. 호수와 바위 절벽이 어우러진 길이 이어지고, 겨울엔 얼어붙은 폭포가 볼 만합니다.", "tip": "위취난역에서 905번 버스로 50분. 산길이 얼어 있으면 아이스크램폰을 빌리세요.", "cat": "outer", "opt": {"lc-cuihuashan": ["입장", "40위안"], "lc-cuihuashan-cable": ["케이블카", "왕복 할인"]}}, "qinlingzoo": {"see": "진령 동물원은 진령 북쪽 기슭에 자리한 대형 동물원으로, 판다·금빛원숭이·주작 등 진령의 동물을 모아 둡니다. 넓어서 하루가 걸립니다.", "tip": "사육사 설명 시간이 정해져 있으니 입구에서 시간표를 먼저 보세요. 겨울엔 야외 방사장이 비어 보일 수 있습니다.", "cat": "outer", "opt": {"lc-qinlingzoo": ["입장", "80위안"], "lc-qinlingzoo-cart": ["전동차", "공원이 넓습니다"]}}, "famensi": {"see": "법문사는 1987년 지궁에서 불지사리가 나온 사찰입니다. 문화경구 입장권에 합십사리탑과 법문사박물관이 포함되고, 옛 사찰 구역은 무료입니다.", "tip": "진신사리는 5월·10월에만 공개됩니다. 2026년 4월 20일부터 문화경구가 100→동계 58위안으로 내렸습니다.", "cat": "outer", "opt": {"lc-famensi": ["문화경구까지 볼 때", "동계 58위안"], "lc-famensi-shuttle": ["셔틀 이용", "편도 10위안, 걸으면 20분"]}}, "qianling": {"see": "건릉은 당 고종과 측천무후의 합장릉으로, 능 앞에 무자비(无字碑)가 서 있습니다. 영태공주묘·의덕태자묘의 벽화가 함께 열립니다.", "tip": "시안에서 80km, 차로 1시간 30분입니다. 주묘와 배장묘가 떨어져 있어 전동차가 편합니다.", "cat": "outer", "opt": {"lc-qianling": ["입장", "동계 80위안"], "lc-qianling-cart": ["전동차", "주묘~배장묘 20위안"]}}, "xym": {"see": "소안탑은 707년 당 중종 때 세운 15층 벽돌탑으로, 1,300년 된 탑이 지진에도 서 있습니다. 같은 경내의 시안박물원은 당 장안의 도시 지도와 유물을 정리해 보여 줍니다.", "tip": "화요일 휴관이고 무료입니다. 탑 위는 오르지 않고 아래에서 올려봅니다.", "cat": "heritage", "opt": {"lc-xym": ["탑과 박물원", "입장 무료, 화요일 휴관"], "lc-xym-bell": ["경내 종·북", "소액 후원"]}}, "dmg": {"see": "대명궁은 당 장안 3대 궁궐의 하나로, 함원전 터가 남아 있습니다. 공원으로 조성돼 바깥 공원은 무료이고, 함원전 유적관만 60위안입니다.", "tip": "공원이 넓어 자전거를 빌리면 한 시간에 돌 수 있습니다. 4호선 대명궁서역 C·D출구에서 도보 10분.", "cat": "heritage", "opt": {"lc-dmg": ["바깥 공원", "무료"], "dmg-core": ["함원전 유적관", "60위안"]}}, "gr": {"see": "광런사는 隋·唐 때 창건한 사찰로, 소안탑 바로 옆에 있습니다. 무료이고 향을 올리러 오는 현지인이 많아 조용합니다.", "tip": "소안탑과 함께 보면 좋습니다. 겨울 오전엔 향 연기가 낮게 깔립니다.", "cat": "heritage", "opt": {"lc-gr": ["사찰 산책", "입장 무료"]}}, "bpo": {"see": "반포박물관은 6,000년 전 앙소문화 반포 유적 위에 세운 박물관입니다. 생활 유물과 집터가 그대로 전시되고, 옆 반포국제예술구와 이어집니다.", "tip": "1호선 반포역에서 도보 15분. 동계 40위안, 08:00~17:00입니다.", "cat": "heritage", "opt": {"bpo-adm": ["박물관 입장", "동계 40위안"], "lc-bpo": ["야외 유적", "입장권에 포함"]}}, "kg": {"see": "산시고고박물관은 발굴 현장의 유물을 발견 순서대로 보여 주는 국내 유일의 고고 전문 박물관입니다. 향촌 마을 안에 있어 사람이 적고 조용합니다.", "tip": "무료·예약 필수, 수요일 휴관입니다. 2호선 위취난에서 738번 버스로 30분.", "cat": "heritage", "opt": {"lc-kg": ["상설관", "무료·예약 필수"], "lc-kg-special": ["특별전", "유료인 경우 있음"]}}, "xq": {"see": "싱칭궁공원은 당 현종이 형제와 살던 흥경궁 터에 만든 공원입니다. 호수 둘레와 침향정, 옛 나무가 남아 있고 06:00~22:00 무료입니다.", "tip": "6호선 교통대학·싱칭궁역 A출구에서 420m. 성안에서 2정거장이라 성벽 산책과 묶기 좋습니다.", "cat": "cafe", "opt": {"lc-xq": ["호수 산책", "입장 무료"], "lc-xq-boat": ["보트", "1척 40~60위안"]}}, "hch": {"see": "한청후공원은 한 장안성의 호성하를 살린 6km 수변 공원입니다. 한 무제 동상과 대풍각이 있고 무료로 열립니다.", "tip": "8호선 대풍각역에서 바로. 15~17시 빛이 좋고 대풍각은 별도 입장료가 있습니다.", "cat": "cafe", "opt": {"lc-hch": ["호수 산책", "입장 무료"], "lc-hch-boat": ["유람선", "30~40분"]}}, "dxj": {"see": "둥신제는 성안 동쪽 골목의 야시장입니다. 양꼬치·빙펀·전병이 늘어서고 저녁 7시 이후 불판 연기가 골목을 채웁니다.", "tip": "가격이 붙지 않은 집은 말하기 전에 확인하세요. 성안 숙소에서 걸어갈 수 있습니다.", "cat": "art", "opt": {"lc-dxj": ["야시장 산책", "입장 무료"], "lc-dxj-food": ["먹거리", "1인 30~50위안"]}}, "qjc": {"see": "취장 창의구는 1950년대 방직공장을 살린 예술 단지입니다. 화랑·공방·카페가 붉은 벽돌 사이에 들어가 있고, 주말엔 작은 시장이 섭니다.", "tip": "5호선 황취터우역 B출구에서 340m. 저녁엔 조명 켜진 벽돌이 예쁩니다.", "cat": "art", "opt": {"lc-qjc": ["단지 산책", "입장 무료"], "lc-qjc-coffee": ["카페", "1인 30안팎"]}}, "dts": {"see": "대당시스는 당 장안의 서시(西市)를 재현한 거리와 실크로드 풍정가입니다. 거리는 무료지만 박물관(60위안)은 월요일 휴관입니다.", "tip": "박물관은 16:00 매표 마감이니 먼저 보고 거리를 걸으세요. 야경은 23시까지.", "cat": "art", "opt": {"lc-dts": ["거리 산책", "입장 무료"], "lc-dts-museum": ["박물관", "60위안, 월 휴관"]}}, "mosque": {"see": "화각항 청진대사는 742년 당 현종 때 세운 중국식 정원의 이슬람 사원입니다. 첨탑 대신 비각과 목조 누각이 있고, 마당 네 곳을 지나면 예배전이 나옵니다.", "tip": "금요일 12:50 주마 예배에는 출입이 막힙니다. 무슬림은 무료이고, 비무슬림은 예배전 밖에서만 봅니다.", "cat": "heritage", "opt": {"mos-adm": ["입장", "동계 15·성수기 25위안"], "mos-tea": ["예배 참석", "무슬림 무료"]}}, "gaojia": {"see": "가오자 대원은 1641년 명대 관료 고악숭의 집으로, 86칸의 사합원에 고전 의상 박물관과 작은 그림자극 무대가 있습니다. 북원문 먹자골목 한가운데의 유일한 조용한 마당입니다.", "tip": "그림자극은 10:00~21:00 매시 한 회라 회차 경계에 도착하면 기다리지 않습니다.", "cat": "heritage", "opt": {"gaojia-adm": ["대원만 볼 때", "15위안"], "gaojia-shadow": ["그림자극까지 볼 때", "합계 30위안, 20~30분"], "gaojia-tea": ["마당에서 쉴 때", "차 10위안"]}}, "qinglong": {"see": "청룡사는 당대 밀종 도량으로, 혜과·공해 스님이 머문 곳입니다. 4월 벚꽃이 유명하지만 겨울엔 거의 비어 조용히 걷기 좋습니다.", "tip": "3호선 청룡사역 A출구에서 5분, 무료입니다. 대안탑에서 3호선 2정거장.", "cat": "heritage", "opt": {"lc-qinglong": ["입장·산책", "무료, 08:30~17:00"], "qinglong-tea": ["경내 다원", "20위안 안팎"]}}, "daxingshan": {"see": "대흥선사는 서진 때 세운 1,700년 사찰로, 당대 밀종의 중심이었습니다. 도심 한가운데지만 담장 안은 조용하고, 다원과 석조가 볼 만합니다.", "tip": "2호선 샤오자이역에서 도보 10분, 무료. 샤오자이 상권 점심과 묶기 좋습니다.", "cat": "heritage", "opt": {"lc-daxingshan": ["입장·산책", "무료, 08:00~17:00"], "daxingshan-incense": ["향화 세트", "20위안 안팎"]}}, "xian_incident": {"see": "시안사변기념관은 1936년 시안사변이 일어난 장쉐량 공관과 양후청 즈위안을 함께 관리합니다. 서양식 삼층 누대와 당시 집무실·회의실이 남아 있습니다.", "tip": "무료지만 여권 원본으로 인원을 세고 하루 4,080명까지입니다. 월요일 휴관, 서쪽 C동은 공사 중입니다.", "cat": "heritage", "opt": {"lc-xian_incident": ["관람", "무료, 여권 지참"], "xian_incident-book": ["도록", "30위안"]}}, "qinhan": {"see": "섬서역사박물관 친한관은 2024년 위하 북쪽 친한신성에 연 두 번째 관입니다. 진·한대 유물을 본관과 같은 규모로 전시하고, 건물 자체가 진한의 고대 건축을 닮았습니다.", "tip": "여권 원본만 있으면 예약 없이 들어갑니다. 14호선 친궁역 666m, 화요일 휴관.", "cat": "heritage", "opt": {"lc-qinhan": ["상설관", "무료, 여권 지참"], "qinhan-audio": ["오디오가이드", "30위안, 영어·중국어"]}}, "dtxishi": {"see": "대당시서박물관은 당 장안 서시 터 위에 세운 박물관입니다. 1층에 발굴된 도로와 수로가 그대로 남아 있고, 위층에는 실크로드 교역 유물이 이어집니다.", "tip": "2025년 6월부터 60위안으로 내렸습니다. 16:30 매표 마감, 월요일 휴관.", "cat": "heritage", "opt": {"dtxs-adm": ["상설+특별전", "60위안, 실명 예약"], "dtxs-vault": ["묘지고 체험", "150위안, 사전 예약"], "dtxs-audio": ["오디오가이드", "30위안"]}}, "nature_mus": {"see": "섬서자연박물관은 지구 37억 년과 진령의 생물을 다루는 자연사 박물관입니다. 자연관의 공룡 골격과 베일링관의 세계 야생동물 표본이 두 축입니다.", "tip": "전시관마다 30위안을 따로 냅니다. TV타워 옆이라 비 오는 날 아이와 반나절 보내기 좋습니다.", "cat": "heritage", "opt": {"nat-nature": ["자연관", "30위안, 5,000여 점"], "nat-beling": ["베일링관", "30위안, 세계 표본 700여 점"], "nat-dome": ["돔영화관", "30위안, 우대 없음"]}}, "expo": {"see": "시안세박원은 2011 세계원예박람회 터를 공원으로 남긴 곳입니다. 관운담 호수와 장안탑, 나라별 정원이 넓게 펼쳐지고 공원은 무료입니다.", "tip": "3호선 샹후완역 A1출구가 서문과 바로 이어집니다. 전시관은 17:30에 닫고 공원은 22시까지.", "cat": "nature", "opt": {"lc-expo": ["공원 산책", "무료, 09:00~22:00"], "expo-cart": ["전동차", "20위안, 공원이 넓습니다"], "expo-show": ["《시안 천고정》", "280위안 안팎, 옆 리조트"]}}, "qujiangchi": {"see": "취장츠 유적공원은 당 장안 곡강지 터에 물을 다시 채운 호수 공원입니다. 한파각과 명황잔월, 호수 둘레 4km 산책로가 무료로 열립니다.", "tip": "일몰 17:40 무렵 한파각이 물에 비칩니다. 대안탑에서 차 10분.", "cat": "nature", "opt": {"lc-qujiangchi": ["호수 산책", "무료"], "qujiangchi-boat": ["보트", "1척 60위안, 계절 운영"]}}, "kunming": {"see": "쿤밍츠는 기원전 120년 한 무제가 곤명국을 치려고 판 인공호수 터입니다. 치시광장과鹊桥, 호수를 낀 산책로가 무료로 이어집니다.", "tip": "동계 06:30~23:00 개방, 5호선 환러구역에서 택시 10분. 바람이 세니 방한하세요.", "cat": "nature", "opt": {"lc-kunming": ["호수 산책", "무료, 동계 06:30~23:00"], "kunming-boat": ["유람선", "80위안 안팎, 구간별"]}}, "fenxiang": {"see": "펀샹은 남대가 서쪽 400m의 카페·바 골목이고, 나마스는 그 옆 상가 거리입니다. 성안에서 가장 오래된 상업 구역 중 하나로, 낮엔 카페 밤엔 술집이 됩니다.", "tip": "6호선 광지제역 도보 8분. 성벽 영녕문까지 걸어 12분이라 저녁 동선 끝에 좋습니다.", "cat": "cafe", "opt": {"lc-fenxiang": ["골목 산책", "무료, 24시간"], "fenxiang-coffee": ["카페", "1인 30~45위안"], "fenxiang-drink": ["칵테일", "60위안 안팎, 19시 이후"]}}, "tongyi": {"see": "대당통이방은 대안탑 서쪽에 붙은 길이 327m의 당풍 원림 거리입니다. 식당과 바가 마당집 형태로 늘어서 있고, 저녁에 조명이 켜지면 골목 전체가 따뜻해집니다.", "tip": "술집은 16~17시에 엽니다. 식사 뒤 대당불야성까지 걸어 이어가기 좋습니다.", "cat": "cafe", "opt": {"lc-tongyi": ["저녁 산책", "무료"], "tongyi-dinner": ["저녁 1인", "60~100위안"]}}, "laogongchang": {"see": "라오강창은 1958년 섬서강철 공장을 그대로 둔 문화단지입니다. 용광로와 굴뚝 사이에 화랑·서점·카페가 들어갔고, 안의 시안 도시기억박물관이 옛 생활사를 보여 줍니다.", "tip": "거리는 무료, 도시기억박물관은 10:00~17:30에 열고 월요일 휴관입니다.", "cat": "art", "opt": {"lc-laogongchang": ["공장 거리", "무료"], "lc-laogongchang-mus": ["도시기억박물관", "무료, 월 휴관"], "laogongchang-coffee": ["카페", "35위안 안팎"]}}, "bunye": {"see": "대당불야성은 대안탑 남쪽에서 카이위안광장까지 1.5km 이어지는 보행 거리입니다. 당풍 조형물과 거리 공연, 조명이 밤새 이어집니다.", "tip": "주말 20~21시는 사람이 꽉 찹니다. 대안탑에서 남쪽으로 걸으며 내려오면 조명이 마주 보입니다.", "cat": "art", "opt": {"lc-bunye": ["야경 산책", "무료, 점등 18:00 무렵"], "bunye-snack": ["야식", "1인 30위안 안팎"]}}, "sxart": {"see": "섬서성미술박물관은 장안북로의 작은 미술관으로, 섬서 작가의 기획전을 돌아가며 엽니다. 상설 없이 전시가 바뀌어 갈 때마다 다른 얼굴을 봅니다.", "tip": "무료, 월요일 휴관입니다. 2호선 체육장역 B출구 360m로 접근이 좋습니다.", "cat": "art", "opt": {"lc-sxart": ["기획전", "무료, 월 휴관"], "sxart-book": ["도록", "40위안 안팎"]}}, "banpo_art": {"see": "반포국제예술구는 1950년대 서북제일인염공장을 살린 예술구입니다. 붉은 벽돌 공장에 화랑과 작업실, 카페가 들어가 평일엔 조용합니다.", "tip": "1호선 반포역 도보 10분, 10:00~18:00. 반포박물관과 함께 보면 반나절입니다.", "cat": "art", "opt": {"lc-banpo_art": ["화랑·골목", "무료"], "banpo_art-coffee": ["카페", "30~40위안"]}}, "hanyangling": {"see": "한양릉은 한 경제와 왕황후의 능원입니다. 지하 외장갱을 유리 통로로 걸으며 토용·가축·수레를 바로 눈앞에서 봅니다.", "tip": "동계 55위안, 16:30 입장 마감. 14호선 한양링역에서 도보 15분, 시내에서 75분입니다.", "cat": "outer", "opt": {"hyl-adm": ["입장", "동계 55·성수기 70위안"], "hyl-audio": ["오디오가이드", "30위안, 보증금 별도"]}}, "bailuyuan": {"see": "바이루위안 영화성은 소설 《백록원》을 배경으로 즈수이현성 세트를 지은 영화 테마 마을입니다. 관중 전통 가옥과 거리 공연, 체험관이 이어집니다.", "tip": "입장은 무료이고 공연·체험만 유료입니다. 시내에서 927번 버스로 1시간, 동계 18:00까지.", "cat": "outer", "opt": {"lc-bailuyuan": ["영화성 입장", "무료"], "bailuyuan-show": ["공연", "80위안 안팎, 회차 확인"], "bailuyuan-bus": ["927번 버스", "8위안 안팎"]}}, "shijingli": {"see": "스징리는 풍하 강변에 《시경》을 테마로 세운 마을입니다. 수향 골목과 국풍 건물, 공연장이 이어지고 입장은 무료입니다.", "tip": "16호선 스징리역 B출구 도보 8분. 주말 저녁 등불이 켜질 때 사진이 좋습니다.", "cat": "outer", "opt": {"lc-shijingli": ["마을 산책", "무료"], "shijingli-show": ["국풍 공연", "60위안 안팎, 시즌별"], "shijingli-tea": ["차·간식", "30~50위안"]}}, "sh-waidan": {"see": "와이탄은 황푸강 서안 1.5km에 52동의 근대 건축이 늘어선 거리입니다. 1920년대 은행·영사관·호텔이 그대로 남아 있고, 강 건너 루자쭈이의 마천루와 마주 봅니다.", "tip": "12월 일몰 16:55, 조명은 17:30 전후에 켜집니다. 17:10에 도착해 강변을 걷고 건물 앞에서 사진을 찍으세요.", "cat": "heritage", "opt": {"sh-waidan-walk": ["강변을 걸을 때", "무료, 24시간"], "sh-waidan-north": ["북와이탄까지 늘릴 때", "외백도교→북와이탄, 조용한 강변"], "sh-waidan-jazz": ["재즈바에 들를 때", "평화반점, 1인 198위안부터"]}}, "sh-pearl": {"see": "동방명주는 1994년 세운 468m 타워로, 루자쭈이의 첫 랜드마크입니다. 263m 전망층의 유리 바닥과 259m 회랑, 0m 역사관을 한 표로 봅니다.", "tip": "마지막 입장 20:00, 줄이 길어 17:00 전에 가는 편이 좋습니다. 야경은 아래 환형 보행교에서 보는 것이 더 시원합니다.", "cat": "heritage", "opt": {"tk-sh-pearl": ["관람권", "2구 199·3구 299위안"], "0": ["안 감", "밖에서 보기만 해도 충분"]}}, "sh-tower": {"see": "상하이타워는 632m, 118층 전망대까지 55초에 오릅니다. 546m 전망대에서 와이탄과 루자쭈이가 한눈에 들어오고, 댐퍼 아트 스페이스에서 건물을 흔들림 없이 잡는 감쇠기를 봅니다.", "tip": "마지막 입장 21:30. 일몰 30분 전에 올라가면 낮·노을·야경을 한 번에 담습니다.", "cat": "heritage", "opt": {"tk-sh-tower": ["118층", "180위안, 성인"], "0": ["안 감", "루자쭈이 산책으로 대체"]}}, "sh-yuyuan": {"see": "예원은 1559년 명대 관리의 개인 정원을 이어 온 곳으로, 2만㎡에 누각·연못·돌산이 겹겹이 들어 있습니다. 정원 밖 위위안 상가와 구곡교는 무료입니다.", "tip": "동계 30위안, 16:00 입장 마감, 월요일 휴원입니다. 예약 없이 매표소에서 삽니다.", "cat": "heritage", "opt": {"tk-sh-yuyuan": ["입장권", "동계 30위안"], "0": ["안 감", "상가·구곡교만 봐도 절반은 봅니다"]}}, "sh-museum": {"see": "상하이박물관은 인민광장 본관과 푸둥 동관으로 나뉩니다. 동관은 2024년에 문을 연 신관으로 상설전이 무료이고, 본관은 특별전만 유료로 엽니다.", "tip": "동관은 화요일, 본관은 월요일 휴관이라 요일을 헷갈리기 쉽습니다. 동관은 예약 없이 들어갑니다.", "cat": "heritage", "opt": {"sh-museum-east": ["동관 상설전", "무료, 화요일 휴관"], "tk-sh-museum": ["본관 특별전", "135·148위안, 월요일 휴관"]}}, "sh-disney": {"see": "상하이 디즈니랜드는 2016년 개장한 중국 본토 첫 디즈니 파크입니다. 12월 주말과 연말은 성수기 요금이고, 겨울 크리스마스 장식이 볼 만합니다.", "tip": "개장 시각이 날마다 달라 공식 달력으로 확인해야 합니다. 11호선 디즈니역에서 도보 5분.", "cat": "theme", "opt": {"tk-sh-disney": ["1일권", "475위안부터, 날짜별 차등"]}}, "sh-cruise": {"see": "황푸강 유람선은 와이탄과 루자쭈이 사이를 45~50분 도는 코스입니다. 강 위에서 두 강안의 조명을 한 번에 보는 것이 핵심입니다.", "tip": "야경 회차는 18:30 이후에 몰립니다. 16부두에서 타면 와이탄 출발보다 줄이 짧습니다.", "cat": "theme", "opt": {"tk-sh-cruise": ["유람선", "100~150위안, 회차별"]}}, "sh-era": {"see": "ERA 서커스는 상하이서커스시티에서 공연하는 곡예·무술 쇼입니다. 90분 동안 공중 그네와 오토바이 구체가 이어지고, 좌석 등급에 따라 값이 크게 갈립니다.", "tip": "월요일은 휴연인 경우가 많습니다. 1호선 상하이서커스시티역 3번 출구에서 5분.", "cat": "theme", "opt": {"tk-sh-era": ["관람권", "280위안부터, 좌석 등급별"]}}, "sh-zhujiajiao": {"see": "주자자오는 명·청 때 번성한 수향 고진으로, 36개의 돌다리와 좁은 수로가 남아 있습니다. 시내에서 17호선으로 한 번에 닿는 가장 가까운 수향 마을입니다.", "tip": "거리는 무료이고 배·정원만 유료입니다. 오전에 가야 단체 관광객이 오기 전 조용합니다.", "cat": "theme", "opt": {"sh-zhujiajiao-walk": ["마을 산책", "무료"], "sh-zhujiajiao-boat": ["나룻배", "1척 60~120위안"]}}, "sh-xintiandi": {"see": "신천지는 1920년대 석고문 이롱을 식당·카페로 재생한 구역입니다. 중공 1차대회 회의소가 남아 있어 역사와 상업이 겹쳐 있습니다.", "tip": "저녁 조명이 켜진 뒤가 예쁩니다. 10·13호선 신천지역 6번 출구에서 바로.", "cat": "cafe", "opt": {"sh-xintiandi-walk": ["산책", "무료"], "sh-xintiandi-dinner": ["저녁", "1인 120위안 안팎"]}}, "sh-tianzifang": {"see": "톈즈팡은 1930년대 공방과 주택이 뒤섞인 골목을 그대로 둔 상가입니다. 좁은 골목마다 카페·공예점·사진관이 들어가 미로처럼 이어집니다.", "tip": "주말 오후는 매우 붐빕니다. 9호선 다푸차오역 1번 출구에서 5분.", "cat": "cafe", "opt": {"sh-tianzifang-walk": ["골목 산책", "무료"], "sh-tianzifang-coffee": ["카페", "40위안 안팎"]}}, "sh-wukang": {"see": "우캉루는 1920년대 프랑스조계의 가로수 길입니다. 우캉빌딩(무캉다러우)과 작은 갤러리·카페가 이어지고, 안푸루는 연극·서점 거리로 붙어 있습니다.", "tip": "우캉빌딩 앞은 사진 줄이 깁니다. 평일 오전이나 비 오는 날이 한산합니다.", "cat": "cafe", "opt": {"sh-wukang-walk": ["가로수 산책", "무료"], "sh-wukang-coffee": ["카페", "40위안 안팎"]}}, "sh-yuyuanlu": {"see": "위위안루는 프랑스조계의 조용한 주거 골목입니다. 쓰난공관의 붉은 벽돌 별장과 작은 서점·카페가 이어지고, 관광객이 적어 걷기 좋습니다.", "tip": "쓰난공관은 무료 개방 구역과 예약 식당이 섞여 있습니다. 10호선 상하이도서관역에서 6분.", "cat": "cafe", "opt": {"sh-yuyuanlu-walk": ["산책", "무료"], "sh-yuyuanlu-coffee": ["카페", "45위안 안팎"]}}, "sh-westbund": {"see": "웨스트번드는 황푸강 서안의 옛 산업 지대를 미술관·갤러리로 바꾼 구역입니다. 강변 8km 산책로와 넓은 잔디가 시내와 다른 호흡을 줍니다.", "tip": "11호선 윈진루역에서 걸어 10분. 미술관을 한두 곳만 골라 걷는 편이 좋습니다.", "cat": "art", "opt": {"sh-westbund-walk": ["강변 산책", "무료"], "sh-westbund-art": ["미술관", "전시별 60~100위안"]}}, "sh-m50": {"see": "M50 창의원은 1930년대 방직공장을 그대로 쓴 예술 단지입니다. 50여 개 화랑과 작업실이 붉은 벽돌 사이에 들어가 있습니다.", "tip": "평일엔 작가 작업실이 열려 있습니다. 1·3·4호선 상하이역에서 도보 15분.", "cat": "art", "opt": {"sh-m50-walk": ["화랑 산책", "무료"], "sh-m50-coffee": ["카페", "35위안 안팎"]}}, "sh-nanjinglu": {"see": "난징동루는 와이탄에서 인민광장까지 이어지는 보행 상업 거리입니다. 북와이탄 쪽으로 빠지면 1933 라오창팡과 쑤저우허가 이어집니다.", "tip": "저녁 조명이 켜진 뒤가 볼 만합니다. 인민광장 쪽에서 와이탄 방향으로 걸어야 강을 만납니다.", "cat": "art", "opt": {"sh-nanjinglu-walk": ["보행 거리", "무료"], "sh-nanjinglu-snack": ["간식", "1인 30위안 안팎"]}}, "sh-planetarium": {"see": "상하이 천문관은 린강의 디수이호 옆에 있는 세계 최대급 천문관입니다. 돔 영사관과 우주 정거장 모형, 혹성 전시가 이어집니다.", "tip": "월요일 휴관이고 예약이 필수입니다. 16호선 디수이후역에서 도보 15분.", "cat": "art", "opt": {"tk-sh-planet": ["입장권", "30위안, 예약제"]}}, "sh-suzhou": {"see": "쑤저우는 상하이에서 고속철로 25분 거리의 수향 도시입니다. 졸정원·사자림 같은 정원과 핑탄루 골목이 중심입니다.", "tip": "당일치기라면 졸정원과 핑탄루만 골라도 충분합니다. 12306에서 왕복을 미리 끊으세요.", "cat": "outer", "opt": {"sh-suzhou-rail": ["고속철 왕복", "150위안 안팎"], "sh-suzhou-garden": ["정원 입장", "70~80위안"]}}, "sh-hangzhou": {"see": "항저우는 서호를 낀 도시로, 상하이에서 고속철 45~60분입니다. 서호 둘레와 영은사, 룽징차 마을이 고전 코스입니다.", "tip": "서호는 무료이고 영은사만 유료입니다. 주말엔 열차가 매진되니 미리 예약하세요.", "cat": "outer", "opt": {"sh-hangzhou-rail": ["고속철 왕복", "220위안 안팎"], "sh-hangzhou-temple": ["영은사", "75위안"]}}, "sh-hongqiao": {"see": "홍차오 NECC는 국가전시센터로 상하이 최대 전시장입니다. 출장 일정이 몰리는 곳이라 주변 호텔과 2호선이 붐빕니다.", "tip": "전시 기간엔 숙소가 2배로 뜁니다. 2호선 쉬징둥역에서 도보 8분.", "cat": "outer", "opt": {"sh-hongqiao-necc": ["전시장", "무료 입장, 사전 등록"]}}, "sh-lujiazui": {"see": "루자쭈이는 황푸강 동쪽의 금융지구입니다. 환형 보행교에서 세 개의 초고층과 와이탄을 한 번에 볼 수 있고, 장장(张江)은 2호선으로 20분입니다.", "tip": "출장지가 장장이라면 2호선 직통이 편합니다. 저녁엔 보행교에서 와이탄 조명을 봅니다.", "cat": "outer", "opt": {"sh-lujiazui-walk": ["보행교 산책", "무료"], "sh-lujiazui-coffee": ["카페", "35위안 안팎"]}}, "sh-jingan": {"see": "징안사는 도심 한가운데 있는 금빛 사찰입니다. 3층 전각과 옥불이 볼 만하고, 입장권이 곧 향화권입니다.", "tip": "음력 초하루·보름은 무료지만 매우 붐빕니다. 2·7·14호선 징안스역 출구가 담장 옆입니다.", "cat": "heritage", "opt": {"tk-sh-jingan": ["향화권", "50위안, 향 세 대 포함"]}}, "sh-yufo": {"see": "위포사는 1882년 창건한 선종 사찰로, 옥불 두 존을 모시고 있습니다. 2023년부터 향화권을 받지 않아 무료로 들어갑니다.", "tip": "경내 소면(나한상소면)이 유명합니다. 13호선 장닝루역 3번 출구에서 5분.", "cat": "heritage", "opt": {"sh-yufo-free": ["무료 입장", "향화권 없음"], "sh-yufo-noodle": ["소면 한 그릇", "20위안 안팎"]}}, "sh-jufu": {"see": "쥐푸창은 1930년대 프랑스조계의 주택가 골목을 재생한 구역입니다. 작은 카페·베이커리·편집숍이 붉은 지붕 아래 모여 있습니다.", "tip": "1·10·12호선 산시난루역 2번 출구에서 바로. 오후에 조용합니다.", "cat": "cafe", "opt": {"sh-jufu-walk": ["골목 산책", "무료"], "sh-jufu-coffee": ["카페", "40위안 안팎"]}}, "sh-daxue": {"see": "다쉐루는 양푸 우자오창 일대의 대학가 골목입니다. 1920년대 주택과 카페·서점이 늘어서고, 예전 상하이의 생활감이 남아 있습니다.", "tip": "10호선 장완체육장역에서 5분. 저녁엔 조명이 은은합니다.", "cat": "cafe", "opt": {"sh-daxue-walk": ["골목 산책", "무료"], "sh-daxue-coffee": ["카페", "35위안 안팎"]}}, "sh-1933": {"see": "1933 라오창팡은 1933년 세운 정육 공장을 그대로 쓴 복합 상가입니다. 콘크리트 우물 같은 구조와 좁은 계단이 독특합니다.", "tip": "입장 무료, 4·10호선 하이룬루역에서 8분. 사진 찍으러 오는 사람이 많습니다.", "cat": "art", "opt": {"sh-1933-walk": ["건물 산책", "무료"], "sh-1933-coffee": ["카페", "35위안 안팎"]}}, "sh-duolun": {"see": "둬룬루는 1920~30년대 문인들이 살던 거리이고, 톈아이루는 중국 근대 문학의 중심지였습니다. 루쉰기념관과 옛 출판사 자리가 남아 있습니다.", "tip": "3·8호선 훙커우축구장역 6번 출구에서 560m. 루쉰공원과 함께 걸으면 좋습니다.", "cat": "art", "opt": {"sh-duolun-walk": ["문학 거리", "무료"], "sh-duolun-cafe": ["카페", "35위안 안팎"]}}, "sh-artmuseum": {"see": "중화예술궁은 2010 엑스포 중국관을 미술관으로 바꾼 곳입니다. 붉은 왕관 모양 건물 안에서 대형 전시가 무료로 열립니다.", "tip": "8호선 중화예술궁역 3번 출구 100m. 월요일 휴관입니다.", "cat": "art", "opt": {"sh-artmuseum-free": ["상설·무료 전시", "무료, 월 휴관"], "sh-artmuseum-special": ["특별전", "전시별 60위안 안팎"]}}, "sh-qibao": {"see": "치바오 고진은 시내에서 지하철로 닿는 가장 가까운 수향 마을입니다. 남대가는 먹거리, 북대가는 공예·골동, 동쪽 끝에 치바오교사와 탑이 있습니다.", "tip": "거리는 24시간 무료, 교사·탑 5위안입니다. 주말 오후는 붐비니 오전이 좋습니다.", "cat": "outer", "opt": {"sh-qibao-walk": ["老街 산책", "무료"], "sh-qibao-boat": ["나룻배", "10위안"], "sh-qibao-temple": ["치바오교사·탑", "5위안"]}}, "sh-panlong": {"see": "판룽톈디는 청대 수향 마을을 재생한 상업 구역입니다. 운하와 돌다리를 그대로 두고 카페·식당을 채웠습니다.", "tip": "17호선 판룽루역 3번 출구 390m. 홍차오역에서 4정거장이라 공항 전후에 좋습니다.", "cat": "outer", "opt": {"sh-panlong-walk": ["수향 거리", "무료, 10:00~22:00"], "sh-panlong-coffee": ["카페", "40위안 안팎"]}}, "sh-guangfulin": {"see": "광푸린 문화유적은 수몰된 고대 마을과 유적을 수중 전시관으로 보여 주는 곳입니다. 공원과 야외 유적은 무료, 전시관만 유료입니다.", "tip": "9호선 송장대학성역에서 버스로 30분, 시내에서 1시간 30분입니다. 16:30 입장 마감.", "cat": "outer", "opt": {"tk-sh-guangfulin": ["A류 전시관", "평일 40·주말 50위안"], "sh-guangfulin-b": ["B류", "평일 30·주말 40위안"]}}, "sh-histmus": {"see": "상하이역사박물관은 옛 조키클럽 건물에 들어섰습니다. 개항기부터 근현대까지 상하이의 도시사를 한 층씩 보여 주고, 건물 자체가 전시입니다.", "tip": "무료·실명 예약, 월요일 휴관입니다. 인민광장역 11번 출구에서 150m입니다.", "cat": "heritage", "opt": {"sh-histmus-adm": ["상설관", "무료, 위챗 예약"], "sh-histmus-book": ["도록", "45위안 안팎"]}}, "sh-sihang": {"see": "쓰항창고 항전기념관은 1937년 800용사의 방어전이 벌어진 창고입니다. 서쪽 벽에 탄흔이 남아 있고, 층마다 전투 기록이 이어집니다.", "tip": "무료지만 예약이 필요하고 월요일 휴관입니다. 8·12호선 취푸루역에서 8분.", "cat": "heritage", "opt": {"sh-sihang-adm": ["관람", "무료, 위챗 예약"], "sh-sihang-book": ["도록", "30위안 안팎"]}}, "sh-post": {"see": "상하이우정박물관은 1924년 우정총국 건물을 그대로 쓴 박물관입니다. 옥상 정원에서 쑤저우허와 와이탄이 보이고, 1층은 지금도 우체국입니다.", "tip": "수·목·토·일 09:00~16:00만 열고 월·화·금은 닫습니다. 요일을 꼭 맞추세요.", "cat": "heritage", "opt": {"sh-post-adm": ["관람", "무료, 수·목·토·일"], "sh-post-card": ["엽서·우표", "15위안 안팎"]}}, "sh-xujiahui": {"see": "쉬자후이 성이냐시오 대성당은 1910년 세운 붉은 벽돌 고딕 성당입니다. 쌍탑과 스테인드글라스가 볼 만하고, 옆에 서광계기념관과 쉬자후이서원이 있습니다.", "tip": "관람은 화~금 09:00~12:00·13:00~16:00, 토요일은 오전만, 일·월 휴관입니다. 무료·예약 없음.", "cat": "heritage", "opt": {"sh-xujiahui-adm": ["성당 관람", "무료, 여권 지참"], "sh-xujiahui-book": ["안내 책자", "20위안 안팎"]}}, "sh-longhua": {"see": "룽화사는 3세기 창건으로 전하는 상하이 최대 고찰입니다. 오층 팔각탑과 나한당이 있고, 경내 소면이 유명합니다.", "tip": "무료(향은 자율), 07:00~16:30. 11·12호선 룽화역 5번 출구 바로 앞입니다.", "cat": "heritage", "opt": {"sh-longhua-adm": ["사찰 관람", "무료"], "sh-longhua-noodle": ["나한소면", "15위안 안팎"], "sh-longhua-pagoda": ["룽화탑", "10위안"]}}, "sh-nathis": {"see": "상하이자연박물관은 징안조각공원 안에 있습니다. 공룡 골격과 상하이 지층, 1,000여 점의 표본이 이어지고 4D 극장이 붙어 있습니다.", "tip": "2026년 3월부터 휴관일이 월→화요일로 바뀌었습니다. 성인 30위안, 실명 예약.", "cat": "heritage", "opt": {"sh-nathis-adm": ["입장권", "30위안, 실명 예약"], "sh-nathis-4d": ["4D 극장", "30위안, 회차 한정"]}}, "sh-wildzoo": {"see": "상하이야생동물원은 차량 관람 구역과 보행 구역이 나뉜 동물원입니다. 차를 타고 육식동물 방사장을 지나고, 보행 구역에서 판다·기린을 봅니다.", "tip": "2026년 3월부터 성인 190위안으로 올랐습니다. 12월은 16:30 폐장이라 오전에 가야 합니다.", "cat": "theme", "opt": {"sh-wildzoo-adm": ["입장권", "190위안, 온라인 특가 있음"], "sh-wildzoo-bus": ["차량 관람 버스", "무료, 입장권 포함"]}}, "sh-century": {"see": "스지공원은 상하이 최대 도심 공원으로 호수 12ha와 넓은 잔디가 있습니다. 루자쭈이에서 2정거장이라 출장 중 아침 운동 코스로 좋습니다.", "tip": "성인 10위안, 06:00~18:00. 겨울엔 일부 문이 17:00에 닫습니다.", "cat": "theme", "opt": {"sh-century-adm": ["입장권", "10위안"], "sh-century-bike": ["자전거", "30위안 안팎"]}}, "sh-gongqing": {"see": "궁칭삼림공원은 양푸의 숲 공원으로, 나무가 빽빽해 상하이에서 가장 숲다운 산책로가 있습니다. 겨울 수선화 전시가 열립니다.", "tip": "2021년부터 무료지만 위챗 예약이 필요합니다. 동계 06:00~17:00.", "cat": "theme", "opt": {"sh-gongqing-adm": ["공원 입장", "무료, 예약 필요"], "sh-gongqing-boat": ["보트", "40위안 안팎"]}}, "sh-columbia": {"see": "상성신소는 1924년 컬럼비아 컨트리클럽과 쑨커 별장을 살린 단지입니다. 푸른 물빛 수영장과 흰 건물, 카페·서점이 어우러집니다.", "tip": "단지 무료, 상점 10:00~22:00. 3·4호선 옌안시루역에서 도보 10분.", "cat": "cafe", "opt": {"sh-columbia-walk": ["단지 산책", "무료"], "sh-columbia-coffee": ["카페", "40위안 안팎"], "sh-columbia-book": ["북카페", "60위안 안팎"]}}, "sh-zhangyuan": {"see": "장위안은 1882년 장원 자리에 남은 석고문 43동을 살린 구역입니다. 골목마다 카페·부티크·전시가 들어가고, 옆 펑성리와 이어집니다.", "tip": "개방 구역은 무료, 상점 10:00~22:00. 2·12·13호선 난징시루역 4번 출구 8분.", "cat": "cafe", "opt": {"sh-zhangyuan-walk": ["석고문 단지", "무료"], "sh-zhangyuan-coffee": ["카페", "45위안 안팎"], "sh-zhangyuan-dinner": ["저녁", "1인 120위안 안팎"]}}, "sh-jinchao": {"see": "진차오8농은 1920년대 이롱 8개 골목을 살려 2024년 12월에 연 상업 구역입니다. 벽돌 골목에 카페·식당·전시가 들어갔습니다.", "tip": "무료, 10:00~22:00. 10호선 쓰촨베이루역 바로, 루쉰공원과 도보 10분.", "cat": "cafe", "opt": {"sh-jinchao-walk": ["이롱 산책", "무료"], "sh-jinchao-coffee": ["카페", "40위안 안팎"]}}, "sh-1192": {"see": "1192농 라오상하이 거리는 스지후이 지하 2층에 옛 상하이 거리를 그대로 옮긴 실내 거리입니다. 석고문과 전차, 옛 간판이 이어집니다.", "tip": "무료, 10:00~22:00. 2·4·6·9호선 스지따다오역 지하와 바로 연결됩니다.", "cat": "cafe", "opt": {"sh-1192-walk": ["실내 거리", "무료"], "sh-1192-snack": ["옛 상하이 간식", "20~40위안"]}}, "sh-map": {"see": "푸둥미술관은 장 누벨이 설계한 흰 석재 박스 미술관입니다. 두 개의 거울 전시실이 강 쪽을 향해 열려 와이탄이 액자처럼 비칩니다.", "tip": "12/15까지 휴관, 12/16부터 허스트 《Make|Believe》가 2027-08-15까지 열립니다. 10:00~21:00.", "cat": "art", "opt": {"sh-map-adm": ["관람권", "평일 100·주말 150위안"], "sh-map-book": ["도록", "60위안 안팎"]}}, "sh-psa": {"see": "PSA는 1897년 난스 발전소를 그대로 쓴 당대미술관입니다. 165m 굴뚝과 터빈홀을 살린 전시 공간, 옥상 데크가 인상적입니다.", "tip": "11:00~19:00, 월요일 휴관. 상설·무료 전시는 무료이고 화요일은 특별전도 무료입니다.", "cat": "art", "opt": {"sh-psa-adm": ["무료 전시", "무료, 화요일 전체 무료"], "sh-psa-special": ["특별전", "60위안 안팎"]}}, "sh-tank": {"see": "유관예술센터는 항공유 탱크 5기를 그대로 쓴 미술관입니다. 곡면 벽 안에서 소리·빛 설치가 울리고, 야외 잔디와 강변 산책로가 이어집니다.", "tip": "화~금 12:00~18:00, 주말 10:00부터, 월요일 휴관. 야외는 무료입니다.", "cat": "art", "opt": {"sh-tank-adm": ["전시", "60~120위안, 전시별"], "sh-tank-walk": ["강변·잔디", "무료"]}}, "sh-long": {"see": "룽미술관 서안관은 우산 모양 콘크리트 아치가 인상적인 미술관입니다. 중국 근현대 회화와 기획전을 큰 규모로 열고, 야외 광장 조각이 볼 만합니다.", "tip": "동절기 화~목 17:30, 금~일 20:00까지. 통표가 화~목 140·금~일 200위안입니다.", "cat": "art", "opt": {"sh-long-adm": ["통표", "화~목 140·금~일 200위안"], "sh-long-book": ["도록", "80위안 안팎"]}}, "sh-film": {"see": "상하이영화박물관은 4층 건물 전체를 상하이 영화 100년에 쓴 박물관입니다. 옛 촬영소 자리에 서 있고, 4층에서 성우·편집을 직접 해 봅니다.", "tip": "성인 60위안, 화~금 09:30~16:30, 주말 17:00까지, 월요일 휴관입니다.", "cat": "art", "opt": {"sh-film-adm": ["입장권", "60위안"], "sh-film-book": ["도록", "50위안 안팎"]}}, "sh-nanxiang": {"see": "난샹고진은 1,500년 된 운하 마을로, 샤오롱바오의 본가입니다. 랴오자오 돌다리와 云翔寺, 좁은 수로가 이어집니다.", "tip": "거리 무료, 정원·사찰만 유료. 난샹만두관은 10시 전에 줄을 서야 합니다.", "cat": "outer", "opt": {"sh-nanxiang-walk": ["고진 산책", "무료, 24시간"], "sh-nanxiang-garden": ["고의원·운상사", "정원 12·사찰 10위안"], "sh-nanxiang-bun": ["샤오롱바오", "1인 40위안 안팎"]}}, "sh-xinchang": {"see": "신창고진은 남송 때 생긴 수향 마을로, 영화 《색, 계》 촬영지입니다. 하이취안가를 따라 옛 상점과 돌다리가 남아 있습니다.", "tip": "거리 무료·24시간, 나룻배만 유료. 16호선 신창역에서 도보 15분, 시내에서 1시간입니다.", "cat": "outer", "opt": {"sh-xinchang-walk": ["고진 산책", "무료, 24시간"], "sh-xinchang-boat": ["나룻배", "1척 60위안"]}}}, "route": {"bmy": "지하철 9호선 화칭츠역 · 602路 버스 15분", "wall": "지하철 2호선 영녕문역", "tower": "지하철 2·6호선 종루역", "museum": "지하철 2·3호선 소자이역 · 도보 8분", "indoor": "지하철 2호선 영녕문역 · 도보 10분", "hq": "지하철 9호선 화칭츠역 · 游613 버스 10분", "pagoda": "지하철 3·4호선 대안탑역", "furong": "지하철 4호선 대당부용원역", "huashan": "고속철 화산북역 · 셔틀 20분", "laocaichang": "지하철 4호선 허핑먼역 · D출구 도보 9분", "defuxiang": "지하철 2호선 융닝먼역 · 도보 8분", "shunchengxiang": "지하철 2호선 융닝먼역 · 도보 5분", "taiyangmiaomen": "지하철 6호선 광지제역 · 도보 13분", "dahua1935": "지하철 4호선 한위안뎬역 · C1출구 도보 5분", "xicang": "지하철 1호선 사금교역 · B출구 도보 10분", "xiying": "지하철 3호선 북지터우역 · D출구 도보 7분", "yongxingfang": "지하철 1호선 차오양먼역 · 도보 10분", "yuanjiacun": "직통버스 약 60분 · 성북여객역", "nanwutai": "지하철 2호선 웨이취난역 · 730路 버스 40분", "cuihuashan": "지하철 2호선 웨이취난역 · 905路 버스 50분", "qinlingzoo": "지하철 2호선 웨이취난역 · 버스·택시 20분", "famensi": "고속철 법문사역 · 셔틀 15분", "qianling": "고속철 건현역 · 택시 20분", "xym": "지하철 2·5호선 난사오먼역 · 서쪽 도보 10분", "dmg": "지하철 4호선 대명궁역 · 2호선 대명궁서역 C·D출구 도보 10분", "gr": "지하철 1호선 위샹먼역 · D출구 도보 10분", "bpo": "지하철 1호선 반포역 · A출구 300m", "kg": "지하철 2호선 웨이취난역 · 738路 30분", "xq": "지하철 6호선 교통대학·싱칭궁역 · A출구 420m", "hch": "지하철 8호선 대풍각역 · A출구", "dxj": "지하철 1호선 우루커우역 · 도보 10분", "qjc": "지하철 5호선 황취터우역 · B출구 340m", "dts": "지하철 6호선 대당시스역 · 역에서 바로", "mosque": "지하철 2·6호선 종루역 · 도보 8분", "gaojia": "지하철 2·6호선 종루역 · 도보 350m", "qinglong": "지하철 3호선 청룡사역 · A출구 도보 5분", "daxingshan": "지하철 2·3호선 샤오자이역 · 도보 10분", "xian_incident": "지하철 4호선 대차스역 · 도보 10분", "qinhan": "지하철 14호선 친궁역 · 666m", "dtxishi": "지하철 5호선 시베이궁예대학역 · A출구 도보 10분", "nature_mus": "지하철 2호선 후이잔중신역 · 도보 12분", "expo": "지하철 3호선 샹후완역 · A1출구 바로", "qujiangchi": "지하철 4호선 취장츠시역 · 도보 8분", "kunming": "지하철 5호선 환러구역 · 택시 10분", "fenxiang": "지하철 6호선 광지제역 · 도보 8분", "tongyi": "지하철 3·4호선 대안탑역 · 도보 8분", "laogongchang": "지하철 1호선 완서우루역 · 택시 8분", "bunye": "지하철 3·4호선 대안탑역 · 도보 5분", "sxart": "지하철 2호선 체육장역 · B출구 360m", "banpo_art": "지하철 1호선 반포역 · 도보 10분", "hanyangling": "지하철 14호선 한양링역 · 도보 15분", "bailuyuan": "약 1시간 · 927번 버스", "shijingli": "지하철 16호선 스징리역 · B출구 도보 8분", "sh-waidan": "지하철 2·10호선 난징동루역 · 도보 10분", "sh-pearl": "지하철 2·14호선 루자쭈이역 · 2번 출구 도보 5분", "sh-tower": "지하철 2·14호선 루자쭈이역 · 6번 출구 도보 5분", "sh-yuyuan": "지하철 10·14호선 예원역 · 1번 출구 도보 5분", "sh-museum": "지하철 1·2·8호선 인민광장역 · 1번 출구 도보 8분", "sh-disney": "지하철 11호선 디즈니역 · 도보 5분", "sh-cruise": "지하철 10호선 예원역 · 16铺 부두 도보 12분", "sh-era": "지하철 1호선 상하이서커스시티역 · 3번 출구 도보 5분", "sh-zhujiajiao": "지하철 17호선 주자자오역 · 도보 15분", "sh-xintiandi": "지하철 10·13호선 신천지역 · 6번 출구", "sh-tianzifang": "지하철 9호선 다푸차오역 · 1번 출구 도보 5분", "sh-wukang": "지하철 10호선 상하이도서관역 · 도보 8분", "sh-yuyuanlu": "지하철 10호선 상하이도서관역 · 도보 6분", "sh-westbund": "지하철 11호선 윈진루역 · 도보 10분", "sh-m50": "지하철 1·3·4호선 상하이역역 · 도보 15분", "sh-nanjinglu": "지하철 2·10호선 난징동루역 · 보행거리", "sh-planetarium": "지하철 16호선 디수이후역 · 도보 15분", "sh-suzhou": "고속철 쑤저우역 · 6호선 3분", "sh-hangzhou": "고속철 항저우둥역 · 1호선 20분", "sh-hongqiao": "지하철 2호선 쉬징둥역 · 도보 8분", "sh-lujiazui": "지하철 2·14호선 루자쭈이역 · 도보 5분", "sh-jingan": "지하철 2·7·14호선 징안스역 · 출구 바로", "sh-yufo": "지하철 13호선 장닝루역 · 3호출구 도보 5분", "sh-jufu": "지하철 1·10·12호선 산시난루역 · 2호출구", "sh-daxue": "지하철 10호선 장완체육장역 · 도보 5분", "sh-1933": "지하철 4·10호선 하이룬루역 · 도보 8~10분", "sh-duolun": "지하철 3·8호선 훙커우축구장역 · 6호출구 560m", "sh-artmuseum": "지하철 8호선 중화예술궁역 · 3호출구 100m", "sh-qibao": "지하철 9호선 치바오역 · 2호출구 600m", "sh-panlong": "지하철 17호선 판룽루역 · 3호출구 390m", "sh-guangfulin": "지하철 9호선 송장대학성역 · 松江15路 30분", "sh-histmus": "지하철 1·2·8호선 인민광장역 · 11호출구 150m", "sh-sihang": "지하철 8·12호선 취푸루역 · 도보 8분", "sh-post": "지하철 10·12호선 톈퉁루역 · 도보 5분", "sh-xujiahui": "지하철 1·9·11호선 쉬자후이역 · 8호출구 170m", "sh-longhua": "지하철 11·12호선 룽화역 · 5호출구 바로", "sh-nathis": "지하철 13호선 자연박물관역 · 1호출구", "sh-wildzoo": "지하철 16호선 야생동물원역 · 도보 5분", "sh-century": "지하철 2호선 스지공원역 · 5호출구", "sh-gongqing": "지하철 8호선 스광루역 · 버스 10분", "sh-columbia": "지하철 3·4호선 옌안시루역 · 도보 10분", "sh-zhangyuan": "지하철 2·12·13호선 난징시루역 · 4호출구 도보 8분", "sh-jinchao": "지하철 10호선 쓰촨베이루역 · 바로", "sh-1192": "지하철 2·4·6·9호선 스지따다오역 · 지하 연결", "sh-map": "지하철 2·14호선 루자쭈이역 · 도보 10분", "sh-psa": "지하철 4·8호선 시짱난루역 · 도보 12분", "sh-tank": "지하철 11호선 윈진루역 · 5호출구 600m", "sh-long": "지하철 11호선 윈진루역 · 도보 8분", "sh-film": "지하철 1·4호선 상하이체육관역 · 1호출구 450m", "sh-nanxiang": "지하철 11호선 난샹역 · 도보 10분", "sh-xinchang": "지하철 16호선 신창역 · 도보 15분"}};
+  var CAT = {"heritage": "유적·박물관", "nature": "산·공원·공연", "cafe": "카페·골목", "art": "예술·시장", "outer": "외곽·근교", "theme": "테마·공원", "landmark": "랜드마크"};
+  var modal = document.getElementById("xhInfo");
+  var body = document.getElementById("xhInfoBody");
+  var lastFocus = null;
+  function esc(t){ return String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function cardOf(id){ return document.querySelector('#panel-2 .tkg[data-key="' + id + '"], #shTickets .tkg[data-key="' + id + '"]'); }
+  function build(id){
+    var d = XH.info[id] || {see:"", tip:"", opt:{}};
+    var card = cardOf(id);
+    var name = card ? ((card.getAttribute("data-name") || card.querySelector(".tkg-tt b").textContent) || "").trim() : id;
+    var sub  = card ? (card.querySelector(".tkg-tt small").textContent || "").trim() : "";
+    var note = card && card.querySelector(".tkg-note") ? card.querySelector(".tkg-note").innerHTML : "";
+    var h = "";
+    var gr = (window.SPOT_GRADE && window.SPOT_GRADE[id]) || 0;
+    var GLAB = {1:"1등급 · 꼭 가야 할 곳", 2:"2등급 · 추천", 3:"3등급 · 여유·취향"};
+    h += '<div class="xhi-h"><p class="xhi-eyebrow">' + esc(CAT[d.cat] || "장소") + ' · 장소 상세</p>';
+    if(gr) h += '<span class="xhi-grade"><i style="background:' + (gr === 1 ? "var(--red)" : gr === 2 ? "#a3781f" : "#8d8175") + '">' + gr + '</i>' + GLAB[gr] + '</span>';
+    h += '<h2>' + esc(name) + '</h2>';
+    if(sub) h += '<p class="xhi-sub">' + esc(sub) + '</p>';
+    h += '</div>';
+    if(d.see) h += '<section class="xhi-sec"><h3>어떤 곳인가</h3><p>' + esc(d.see) + '</p></section>';
+    if(XH.route[id]) h += '<section class="xhi-sec"><h3>가는 길</h3><p class="xhi-route">' + esc(XH.route[id]) + '</p></section>';
+    if(note) h += '<section class="xhi-sec"><h3>운영·예약·주의</h3><p class="xhi-note">' + note + '</p></section>';
+    var opts = card ? Array.prototype.slice.call(card.querySelectorAll("label.opt, label.tkchip")) : [];
+    if(opts.length){
+      h += '<section class="xhi-sec"><h3>옵션별 차이</h3><div class="xhi-opts">';
+      opts.forEach(function(lb){
+        var inp = lb.querySelector("input");
+        var t = lb.querySelector(".opt-txt b") || lb.querySelector("span");
+        var sm = lb.querySelector(".opt-txt small");
+        var fee = lb.querySelector(".opt-fee") || lb.querySelector("em");
+        var key = inp ? (inp.getAttribute("data-tk") || "") : "";
+        var on = inp && inp.checked;
+        var w = null;
+        if(d.opt){
+          w = d.opt[key] || (inp && inp.value && d.opt[inp.value]) || null;
+          if(!w && inp && inp.name) w = d.opt[inp.name] || null;
+        }
+        h += '<div class="xhi-opt' + (on ? " on" : "") + '">';
+        h += '<div class="xhi-opt-t">' + (on ? '<span class="pick">선택됨</span>' : '');
+        h += '<b>' + esc(t ? t.textContent : key) + '</b>';
+        h += '<em>' + esc(fee ? fee.textContent : "") + '</em></div>';
+        if(sm) h += '<p class="xhi-opt-s">' + esc(sm.textContent) + '</p>';
+        if(w) h += '<p class="xhi-opt-w"><span>이럴 때</span>' + esc(w[0]) + ' — ' + esc(w[1]) + '</p>';
+        h += '</div>';
+      });
+      h += '</div></section>';
+    }
+    if(d.tip) h += '<section class="xhi-sec"><h3>현지 팁</h3><div class="xhi-tip"><p>' + esc(d.tip) + '</p></div></section>';
+    return h;
+  }
+  function chipOf(id){ return document.querySelector('.mp-chip[data-mp-chip="' + id + '"]'); }
+  function isPicked(id){ var c = chipOf(id); return !!(c && c.getAttribute("aria-pressed") === "true"); }
+  function paintFoot(id){
+    var foot = document.getElementById("xhInfoFoot");
+    if(!foot) return;
+    var on = isPicked(id);
+    foot.innerHTML = '<button type="button" class="xhi-act' + (on ? " on" : "") + '" data-xhi-toggle="' + id + '">' +
+      (on ? "동선에서 빼기" : "동선에 추가") + '</button>' +
+      '<span class="xhi-act-hint">' + (on ? "지도에 순번 핀으로 표시됩니다" : "동선 지도·코스 플래너에 함께 반영됩니다") + '</span>';
+  }
+  function open(id){
+    body.innerHTML = build(id);
+    paintFoot(id);
+    modal.hidden = false;
+    document.body.classList.add("xhi-open");
+    var panel = modal.querySelector(".xhi-panel");
+    if(panel) panel.scrollTop = 0;
+    var x = modal.querySelector(".xhi-x");
+    if(x && x.focus) x.focus();
+  }
+  function close(){
+    modal.hidden = true;
+    document.body.classList.remove("xhi-open");
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-info]") : null;
+    if(b){
+      e.preventDefault(); e.stopPropagation();
+      lastFocus = b;
+      open(b.getAttribute("data-info"));
+      return;
+    }
+    var tg = e.target.closest ? e.target.closest("[data-xhi-toggle]") : null;
+    if(tg){
+      e.preventDefault(); e.stopPropagation();
+      var id = tg.getAttribute("data-xhi-toggle");
+      var c = chipOf(id);
+      if(c) c.click();
+      setTimeout(function(){ paintFoot(id); }, 60);
+      setTimeout(close, 170);
+      return;
+    }
+    if(e.target.closest && e.target.closest("[data-xhi-close]")){ e.preventDefault(); close(); }
+  }, true);
+  window.xhOpenSpot = open;
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && modal && !modal.hidden) close();
+  });
+})();
+</script>
+
 </body>
 </html>
