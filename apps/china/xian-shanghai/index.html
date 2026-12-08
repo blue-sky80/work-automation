@@ -8432,9 +8432,11 @@ function xfItineraryText(){
   out.push("西安 手帖 · https://blue-sky80.github.io/work-automation/apps/china/xian-shanghai/");
   return out.join("\n");
 }
+var XF_PUBLIC = "https://blue-sky80.github.io/work-automation/apps/china/xian-shanghai/";
 function xfShareUrl(){
   var ids = CP.filter(function(p){ return cpPicked(p.id); }).map(function(p){ return p.id; });
-  var base = location.href.split("#")[0].split("?")[0];
+  /* 미니앱 화면(pickle://)·파일로 연 경우에는 배포 주소로 공유 링크를 만든다 */
+  var base = /^https?:/i.test(location.protocol) ? location.href.split("#")[0].split("?")[0] : XF_PUBLIC;
   return base + "?v=1&r=" + RG + "&m=" + cstate.mode + "&d=" + cstate.dur + "&s=" + cstate.style +
     "&w=" + xfDay() + "&t=4" + (ids.length ? "&p=" + ids.join(",") : "");
 }
