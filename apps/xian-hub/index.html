@@ -1338,9 +1338,9 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
       <div class="rate-row">
         <label class="field" for="rate">
           <span>적용 환율 (원/위안)</span>
-          <input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="198" aria-describedby="rateHint">
+          <input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="197" aria-describedby="rateHint">
         </label>
-        <div class="rate-note" id="rateHint">1위안 = <b><span id="rateVal">198원</span></b></div>
+        <div class="rate-note" id="rateHint">1위안 = <b><span id="rateVal">197원</span></b></div>
       </div>
       <div class="conv-grid">
         <div class="conv-box">
@@ -1396,11 +1396,11 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
       <div class="rt-sum">
         <p class="rt-eyebrow" id="rtEyebrow">RATE TREND · 최근 10영업일</p>
         <h3 class="rt-title" id="rt-h">최근 위안화 환율 추이 <span>CNY→KRW</span></h3>
-        <p class="rt-now"><b id="rtNow">197.55<em>원</em></b><span class="rt-delta dn" id="rtDelta">▼ 0.78원</span></p>
+        <p class="rt-now"><b id="rtNow">196.96<em>원</em></b><span class="rt-delta dn" id="rtDelta">▼ 0.59원</span></p>
         <dl class="rt-stats">
-          <div class="rt-stat"><dt>최저</dt><dd id="rtMin">197.55<em>12/07</em></dd></div>
+          <div class="rt-stat"><dt>최저</dt><dd id="rtMin">196.96<em>12/08</em></dd></div>
           <div class="rt-stat"><dt>최고</dt><dd id="rtMax">201.76<em>11/24</em></dd></div>
-          <div class="rt-stat"><dt>기간 변동</dt><dd id="rtRange" class="dn">−4.21<em>−2.09%</em></dd></div>
+          <div class="rt-stat"><dt>기간 변동</dt><dd id="rtRange" class="dn">−4.80<em>−2.38%</em></dd></div>
         </dl>
       </div>
       <div class="rt-plot" id="rtPlot">
@@ -1408,7 +1408,7 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
         <div class="rt-tip" id="rtTip" hidden></div>
       </div>
     </div>
-    <p class="rt-foot">한국수출입은행 고시 매매기준율(CNH) · <span id="rtAsOf">2026-12-07</span> 기준. 점에 마우스를 올리거나 눌러 날짜별 환율을 봅니다. 위 적용 환율 칸은 반올림한 198원에서 시작하고, 직접 고쳐 쓸 수 있습니다.</p>
+    <p class="rt-foot">한국수출입은행 고시 매매기준율(CNH) · <span id="rtAsOf">2026-12-08</span> 기준. 점에 마우스를 올리거나 눌러 날짜별 환율을 봅니다. 위 적용 환율 칸은 반올림한 197원에서 시작하고, 직접 고쳐 쓸 수 있습니다.</p>
   </section>
 
   <!-- BUDGET -->
@@ -3361,7 +3361,7 @@ var groupNum = function(n,dec){
   return Number(n).toLocaleString("ko-KR",{maximumFractionDigits: dec?2:0});
 };
 
-var rate = clampNum(LS.get("xh.rate","198"),0.01,10000,198);
+var rate = clampNum(LS.get("xh.rate","197"),0.01,10000,197);
 var RG = LS.get("xh.region","xian") === "sh" ? "sh" : "xian";
 var PACK_READY = false;
 
@@ -7369,7 +7369,8 @@ var RATE_HISTORY = [
   {d:"2026-12-02", r:199.28},
   {d:"2026-12-03", r:199.06},
   {d:"2026-12-04", r:198.33},
-  {d:"2026-12-07", r:197.55}
+  {d:"2026-12-07", r:197.55},
+  {d:"2026-12-08", r:196.96}
 ];
 (function(){
   var host = document.getElementById("rateTrend");
