@@ -1942,6 +1942,7 @@ var CLOSURE = {};
     if(t.id === "tnsc") c.skipMonths = [8];
     if(t.id === "yakusugimuseum") c.skipMonths = [5,8];
     if(t.id === "teppokan") c.skipMonths = [7,8];
+    if(t.id === "sayuri") c.openRanges = [{ m1:12, d1:29, m2:1, d2:3 }];
     CLOSURE[t.id] = c;
   });
 })();
@@ -1959,6 +1960,7 @@ function closureOn(id, date){
   var c = CLOSURE[id]; if(!c || !date) return null;
   var key = ymd(date), md = { m:date.getMonth()+1, d:date.getDate() };
   var skip = c.skipMonths && c.skipMonths.indexOf(md.m) >= 0;
+  if(c.openRanges) for(var oi=0; oi<c.openRanges.length; oi++){ if(inMdRange(md, c.openRanges[oi])) return null; }
   if(c.months && c.months.indexOf(md.m) >= 0) return { text:c.note, partial:c.partial, why:"계절 폐쇄" };
   for(var i=0;i<c.ranges.length;i++){
     if(key >= c.ranges[i].a && key <= c.ranges[i].b) return { text:c.note, partial:c.partial, why:"공사·점검 휴관" };
