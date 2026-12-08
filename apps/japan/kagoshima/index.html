@@ -188,6 +188,86 @@ input:focus{outline:2px solid color-mix(in srgb,var(--sea) 60%, transparent); ou
 .facts dd{margin:0; color:var(--ink2)}
 .src{font-size:10.5px; color:var(--ash); margin-top:9px; display:flex; gap:6px; flex-wrap:wrap; align-items:center}
 
+/* place grade */
+.grd{display:inline-flex; align-items:center; justify-content:center; font-family:"Barlow Condensed","JetBrains Mono",sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.03em; line-height:1.6; padding:0 6px; border-radius:999px; border:1px solid var(--line2); color:var(--ink2); background:var(--paper); white-space:nowrap; flex:0 0 auto}
+.grd.g1{background:var(--ember); border-color:var(--ember); color:#fff}
+.grd.g2{background:color-mix(in srgb,var(--sea) 12%, var(--card)); border-color:color-mix(in srgb,var(--sea) 42%, var(--line)); color:var(--sea)}
+.grd.g3{background:var(--paper2); border-color:var(--line); color:var(--ash)}
+.tkg .nm .grd{font-size:10px; line-height:1.5; padding:0 5px}
+.grdbar{display:flex; gap:6px; align-items:center; margin:-4px 0 10px; flex-wrap:wrap; min-width:0}
+.grdbar .glbl{font-size:11px; color:var(--ash); letter-spacing:.06em; flex:0 0 auto}
+.grdbar .chips{flex:0 1 auto; -webkit-mask-image:none; mask-image:none; overflow-x:visible; flex-wrap:wrap}
+.grdbar .chip{font-size:11.5px; padding:4px 9px}
+.tkinfo{font-size:11.5px; color:var(--ink2); margin-left:auto; font-family:"JetBrains Mono",monospace; white-space:nowrap}
+.pdetail{display:flex; align-items:center; gap:8px; width:100%; margin:10px 0 0; padding:8px 11px; border:1px solid var(--line2); border-radius:10px; background:var(--paper); color:var(--ink); font-size:12px; text-align:left; cursor:pointer; line-height:1.45}
+.pdetail:hover{border-color:var(--ember)}
+.pdetail b{color:var(--ember); font-weight:700}
+.pdetail .arw{margin-left:auto; color:var(--ember); font-weight:700; flex:0 0 auto}
+.tkg .tkmini{grid-column:2; grid-row:2; justify-self:end; align-self:center; appearance:none; border:1px solid var(--line2); background:var(--card); color:var(--ember); font-size:10.5px; padding:2px 8px; border-radius:999px; white-space:nowrap; cursor:pointer; font-family:Pretendard,sans-serif; line-height:1.5}
+.tkg .tkmini:hover{border-color:var(--ember); background:var(--paper)}
+.tkg[open] .tkmini{display:none}
+
+/* place detail dialog */
+body.pd-open{overflow:hidden}
+dialog.pdlg{width:min(720px, calc(100vw - 20px)); max-width:calc(100vw - 20px); max-height:min(88vh, 880px); margin:auto; padding:0; border:1px solid var(--line2); border-radius:16px; background:var(--card); color:var(--ink); box-shadow:0 24px 60px -20px rgba(0,0,0,.55); overflow:hidden}
+dialog.pdlg::backdrop{background:rgba(12,18,20,.55)}
+.pd-in{display:flex; flex-direction:column; max-height:min(88vh, 880px); min-height:0}
+.pd-top{display:flex; gap:10px; align-items:flex-start; padding:14px 16px 10px; border-bottom:1px solid var(--line); background:var(--paper)}
+.pd-id{min-width:0; flex:1 1 auto}
+.pd-kick{display:block; font-family:"Barlow Condensed",sans-serif; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ember); font-weight:700}
+.pd-top h3{font-size:19px; line-height:1.3; margin:3px 0 4px; word-break:keep-all}
+.pd-sub{font-size:11.5px; color:var(--ink2); display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.pd-sub .jp{color:var(--ash)}
+.pd-sub .dot{color:var(--line2)}
+.pd-x{appearance:none; flex:0 0 auto; width:32px; height:32px; border-radius:9px; border:1px solid var(--line2); background:var(--card); color:var(--ink2); font-size:15px; line-height:1; cursor:pointer}
+.pd-x:hover{color:var(--ink); border-color:var(--ink2)}
+.pd-scroll{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:0 16px 8px; flex:1 1 auto; min-height:0; overscroll-behavior:contain}
+.pd-tag{font-size:13px; color:var(--ink2); margin:12px 0 0; line-height:1.6}
+.pd-why{display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin:10px 0 0; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:var(--paper); font-size:12px}
+.pd-why b{font-size:12px}
+.pd-why span:last-child{color:var(--ink2)}
+.pd-why.g1{border-color:color-mix(in srgb,var(--ember) 40%, var(--line)); background:color-mix(in srgb,var(--ember) 7%, var(--card))}
+.pd-facts{display:grid; gap:6px; margin:12px 0 0; font-size:12.5px}
+.pd-facts div{display:flex; gap:9px; align-items:flex-start}
+.pd-facts dt{flex:0 0 4.6em; color:var(--ash); font-size:11.5px; padding-top:1px}
+.pd-facts dd{margin:0; color:var(--ink2); min-width:0}
+.pd-h4{font-family:Pretendard,sans-serif; font-size:11.5px; letter-spacing:.08em; color:var(--ember); font-weight:700; margin:18px 0 7px; display:flex; align-items:center; gap:8px}
+.pd-h4::after{content:""; flex:1; height:1px; background:var(--line)}
+.pd-view{margin:0; padding:0; list-style:none; display:grid; gap:6px}
+.pd-view li{position:relative; padding-left:14px; font-size:13px; line-height:1.6; color:var(--ink)}
+.pd-view li::before{content:""; position:absolute; left:2px; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--sea2)}
+.pd-call{display:flex; gap:9px; margin:12px 0 0; padding:10px 11px; border-radius:10px; border:1px solid var(--line); background:var(--paper); font-size:12.5px; line-height:1.6}
+.pd-call b{flex:0 0 auto; align-self:flex-start; font-size:11px; letter-spacing:.05em; padding:2px 7px; border-radius:6px; white-space:nowrap}
+.pd-call.tip b{background:var(--sea); color:var(--paper)}
+.pd-call.warn b{background:var(--ember); color:#fff}
+.pd-call span{min-width:0}
+.pd-note{font-size:11.5px; color:var(--ink2); margin:0 0 8px}
+.pd-opts{display:grid; gap:9px}
+.pdopt{border:1px solid var(--line); border-radius:11px; background:var(--paper); overflow:hidden}
+.pdopt.on{border-color:var(--ember); background:color-mix(in srgb,var(--ember) 6%, var(--card)); box-shadow:0 0 0 1px color-mix(in srgb,var(--ember) 22%, transparent)}
+.pdopt-h{display:flex; gap:8px; align-items:center; padding:9px 11px; cursor:pointer}
+.pdopt-h input{width:17px; height:17px; accent-color:var(--ember); flex:0 0 auto; margin:0}
+.pdopt-mark{color:var(--ember); font-weight:700; font-size:12px; flex:0 0 auto}
+.pdopt-n{font-size:13px; font-weight:600; min-width:0; flex:1 1 auto}
+.pdopt-p{font-family:"Barlow Condensed",sans-serif; font-size:16px; font-weight:600; white-space:nowrap}
+.pdopt-d{margin:0; padding:0 11px 10px 36px; display:grid; gap:4px; font-size:12px}
+.pdopt-d div{display:flex; gap:8px; align-items:flex-start}
+.pdopt-d dt{flex:0 0 5.6em; color:var(--ash); font-size:11px; padding-top:1px}
+.pdopt-d dd{margin:0; color:var(--ink2); min-width:0}
+.pdopt-d .vs dt{color:var(--ember)}
+.pdopt-d .vs dd{color:var(--ink)}
+.pd-src{font-size:10.5px; color:var(--ash); margin:14px 0 10px}
+.pd-foot{display:flex; gap:8px; align-items:center; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--paper)}
+.pd-sync{font-size:11.5px; color:var(--ink2); flex:1 1 auto; min-width:0; line-height:1.45}
+.pd-foot .btn{flex:0 0 auto; white-space:nowrap}
+.pd-sub .pd-fee{flex-basis:100%; font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--ink2)}
+@media(min-width:760px){
+  .pd-top{padding:18px 20px 12px}
+  .pd-scroll{padding:0 20px 8px}
+  .pd-foot{padding:12px 20px}
+  .pd-top h3{font-size:22px}
+}
+
 /* checklist */
 .ckwrap{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px}
 .ckprog{display:flex; align-items:center; gap:10px; margin:0 0 8px}
@@ -458,6 +538,17 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
       <button class="chip" data-cat="island" aria-pressed="false">야쿠시마·섬</button>
     </div>
     <span class="tkcount" id="tkCount">선택 <b>0</b>곳 · <b>¥0</b></span>
+  </div>
+
+  <div class="grdbar">
+    <span class="glbl">등급</span>
+    <div class="chips" id="grdChips" role="group" aria-label="등급 필터">
+      <button class="chip" data-grd="all" aria-pressed="true">전체</button>
+      <button class="chip" data-grd="1" aria-pressed="false">1등급 · 필수</button>
+      <button class="chip" data-grd="2" aria-pressed="false">2등급 · 추천</button>
+      <button class="chip" data-grd="3" aria-pressed="false">3등급 · 여유</button>
+    </div>
+    <span class="tkinfo" id="tkFilterInfo">31 / 31곳</span>
   </div>
 
   <div id="tkList"></div>
@@ -914,6 +1005,23 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
   </div>
 </footer>
 </div>
+<dialog id="pdDlg" class="pdlg" aria-labelledby="pdTitle">
+  <div class="pd-in">
+    <div class="pd-top">
+      <div class="pd-id">
+        <span class="pd-kick">장소 안내 · 02 티켓·체험</span>
+        <h3 id="pdTitle">장소</h3>
+        <div class="pd-sub" id="pdSub"></div>
+      </div>
+      <button type="button" class="pd-x" id="pdClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="pd-scroll" id="pdBody"></div>
+    <div class="pd-foot">
+      <span class="pd-sync" id="pdSync" aria-live="polite"></span>
+      <button type="button" class="btn primary" id="pdDone">닫기</button>
+    </div>
+  </div>
+</dialog>
 <script>
 (function(){
 "use strict";
@@ -1133,6 +1241,540 @@ function selFee(id){ var i = sel[id]; if(i === undefined) return null; return TI
 function pickedList(){ return TICKETS.filter(function(t){ return sel[t.id] !== undefined; }); }
 function pickedSum(){ return pickedList().reduce(function(a,t){ return a + t.opts[sel[t.id]].f; }, 0); }
 
+/* ---------------- 장소별 상세 안내 (가이드형 모달 데이터) ---------------- */
+var PD = {
+senganen:{
+  tag:"사쿠라지마를 액자처럼 빌린 섬식 정원 — 시마즈 가문의 별장",
+  view:[
+    "고텐(御殿) — 시마즈 가문이 손님을 맞던 목조 별장. 다다미방에 앉으면 연못과 사쿠라지마가 한 폭의 그림처럼 겹칩니다.",
+    "쇼코슈세이칸(尚古集成館) — 시마즈가 세운 일본 최초의 서양식 공장 터. 기계·유리·도자기 전시가 같은 표에 포함됩니다.",
+    "안내판이 가리키는 '사쿠라지마가 연못에 비치는 자리' — 메이지 천황이 본 각도로, 사진이 가장 잘 나오는 지점입니다.",
+    "입구 쪽 사쓰마기리코(사쓰마 유리) 공방과 기념품점."
+  ],
+  tip:"개장 직후 9시나 15시 이후가 단체 관광객이 가장 적습니다. 고텐은 신발을 벗고 오르니 양말을 챙기고, 정원 한 바퀴 + 박물관까지 90분을 잡으세요. 시티뷰 '센간엔 앞' 정류장에서 입구까지 1분입니다.",
+  watch:"3월 첫 일요일은 휴원. 12월은 16:30 입장 마감이라 15시 이후에 도착하면 박물관을 먼저 보고 정원을 나중에 도는 편이 안전합니다.",
+  opt:[{ inc:"정원 산책 + 고텐 내부 관람 + 쇼코슈세이칸 박물관 상설전, 한 장으로 모두", exc:"말차 체험(다실에서 별도), 특별전, 기념품", fit:"처음 오는 분, 정원과 사쓰마 역사를 한 번에 보려는 분", buy:"현장 매표소에서 당일 구매. 주말 오전은 단체가 몰리니 공식 사이트 온라인 예매를 권합니다. 재입장은 되지 않습니다." }]
+},
+shiroyama:{
+  tag:"가고시마 시내·긴코만·사쿠라지마를 한 장에 담는 전망대",
+  view:[
+    "사쿠라지마를 정면에 두고 긴코만과 시가지가 발아래로 펼쳐집니다. 가고시마에서 가장 유명한 사진 자리.",
+    "전망대 아래 시로야마 공원에는 사이고 다카모리가 은거했다는 동굴과 사이고 동상이 이어집니다.",
+    "해 질 무렵 시가지 불빛과 사쿠라지마 실루엣이 겹치는 야경."
+  ],
+  tip:"12월 일몰은 17시 15분 전후 — 16시 30분에 도착하면 낮 풍경과 노을을 함께 봅니다. 내려올 때 사이고 동상까지 걸어 내려가면 15분입니다.",
+  watch:"전망대는 24시간이지만 시티뷰 운행이 17:30에 끊깁니다. 밤에는 택시나 렌터카로 오세요. 주차장은 유료입니다.",
+  opt:[{ inc:"전망대와 공원 산책 — 무료", exc:"시티뷰 운임 230엔(1회), 주차료", fit:"누구나. 시내 일정의 마무리로 좋습니다", buy:"예약 없음. 시티뷰는 하차할 때 현금이나 교통카드로 냅니다." }]
+},
+ishin:{
+  tag:"메이지 유신을 영상과 로봇으로 보여 주는 박물관 — 지금은 공사 휴관",
+  view:[
+    "로봇 사이고·오쿠보가 유신을 설명하는 영상관이 대표 전시입니다.",
+    "사쓰마 번 사람들의 생활상과 유신 이후 가고시마의 변화를 다룹니다.",
+    "1층의 영상·모형 전시는 아이도 지루하지 않게 볼 수 있습니다."
+  ],
+  tip:"이번 12월 여행에서는 내부 공사로 들어갈 수 없습니다. 유신 동선을 원하면 이시바시 기념공원 → 사이고 동상 → 시로야마 전망대로 대체하세요.",
+  watch:"2026-11-24~2027-01-22 공사 휴관. 휴관 기간에는 현장 매표도 하지 않으니 방문 전 공식 사이트에서 재개관 일정을 확인하세요.",
+  opt:[{ inc:"상설전과 영상관 관람(성인 600엔, 시외 요금)", exc:"특별전, 기념품", fit:"유신·사쓰마 역사에 관심 있는 분 — 단, 2027년 1월 22일 이후 방문에서", buy:"현장 매표소. 휴관 기간에는 온라인 예매도 판매하지 않으므로 재개관 후에 예약 없이 방문하면 됩니다." }]
+},
+amuran:{
+  tag:"아무플라자 옥상, 높이 91m의 관람차",
+  view:[
+    "사쿠라지마와 긴코만, 시내가 360도로 돌아갑니다.",
+    "한 바퀴 약 15분. 일몰 시간대에 타면 노을과 야경을 함께 봅니다.",
+    "옥상에 있어 바람이 강한 날은 흔들림이 있습니다."
+  ],
+  tip:"12월 일몰 30분 전(16:45 전후)에 타면 가장 좋습니다. 평일은 12시 개장이라 오전 일정에는 넣지 마세요.",
+  watch:"평일 12:00~19:45, 주말·공휴일 10:00~19:45. 강풍 시 운휴합니다.",
+  opt:[
+    { inc:"성인 1인 1회 탑승. 곤돌라 1대에 최대 4인까지 함께 탈 수 있습니다.", exc:"전세가 아니므로 다른 손님과 같은 곤돌라가 될 수 있습니다.", fit:"혼자 또는 2인", buy:"현장 발권. 아무플라자 옥상 창구에서 바로 삽니다.", vs:"곤돌라 전세(2,000엔)와 1,200엔 차이. 1~2인이면 이쪽이 맞습니다." },
+    { inc:"곤돌라 1대 전세 — 최대 4인이 옆자리 신경 쓰지 않고 탑니다.", exc:"5인 이상은 탈 수 없습니다.", fit:"가족·연인 3~4인, 사진 촬영이 목적일 때", buy:"현장 발권. 창구에서 인원을 말하고 전세를 요청하세요.", vs:"1인 800엔 기준 3인이면 2,400엔이라 전세(2,000엔)가 더 쌉니다. 2인 이하면 1회권이 이득입니다." }
+  ]
+},
+ioworld:{
+  tag:"긴코만과 남서제도의 바다를 담은 수족관 — 사쿠라지마 페리 승선장 옆",
+  view:[
+    "규슈 최대급 수조에서 사쿠라지마 앞바다와 남서제도 바다를 재현합니다.",
+    "돌고래·물개 쇼는 하루 여러 번 — 입구에서 시간표를 먼저 확인하세요.",
+    "페리 승선장 바로 옆이라 사쿠라지마 가기 전후로 들르기 좋습니다."
+  ],
+  tip:"관람 90분 + 쇼 20분. 페리 타기 40분 전에 들어가면 쇼 하나는 보고 나올 수 있습니다. 17시 입관 마감이니 오후 일정은 서두르세요.",
+  watch:"12월 임시휴관이 있습니다 — 첫 월요일부터 4일, 12/15, 12/22. 이 날짜는 피하세요.",
+  opt:[{ inc:"상설 전시 전관 + 돌고래·물개 쇼 관람", exc:"특별전, 체험 프로그램(별도)", fit:"아이 동반, 비 오는 날 실내 일정", buy:"현장 매표 또는 공식 온라인 예매. 단체는 사전 예약이 필요합니다." }]
+},
+tenmonkan:{
+  tag:"가고시마 최대 번화가 — 저녁은 여기서 끝납니다",
+  view:[
+    "아케이드 상점가에 흑돼지집·이자카야·기념품점이 빽빽합니다.",
+    "시로쿠마 빙수와 사쓰마 소주 — 가고시마 사람들이 실제로 찾는 집이 많습니다.",
+    "골목마다 작은 바가 있어 저녁 두 곳을 돌기 좋습니다."
+  ],
+  tip:"저녁은 18시 이전에 들어가야 대기가 짧습니다. 숙소를 덴몬칸 근처로 잡으면 저녁 동선이 가장 편합니다.",
+  watch:"점포별 영업시간이 다릅니다. 12월 연말에는 예약이 필요한 인기집이 많습니다.",
+  opt:[{ inc:"거리 산책 — 무료", exc:"식사·술·기념품", fit:"저녁을 시내에서 보내는 모든 분", buy:"예약 없음. 인기 흑돼지집은 전화 예약을 권합니다." }]
+},
+saigo:{
+  tag:"가고시마의 얼굴 — 시로야마로 오르는 길목의 사이고 동상",
+  view:[
+    "사이고 다카모리의 동상. 가고시마 시민의 만남의 장소로 쓰입니다.",
+    "시로야마 전망대와 도보로 이어져 사진 찍고 올라가기 좋습니다.",
+    "아침 햇살에 사쿠라지마가 가장 잘 보입니다."
+  ],
+  tip:"시로야마 전망대와 묶어 30분. 동상 뒤쪽 사이고 동굴도 함께 보세요.",
+  watch:"도로변이라 주차 공간이 거의 없습니다. 시티뷰로 오세요.",
+  opt:[{ inc:"무료", exc:"없음", fit:"시내 도보 동선 중간", buy:"없음 — 예약도 요금도 없습니다." }]
+},
+ishibashi:{
+  tag:"갑돌강 돌다리 5개를 옮겨 놓은 강변 공원",
+  view:[
+    "에도 시대 돌다리 5개를 보존한 공원. 사쿠라지마를 배경으로 산책로가 이어집니다.",
+    "돌다리 자료관은 무료 — 다리 구조와 옮겨 온 과정을 보여 줍니다.",
+    "강과 사쿠라지마를 함께 담는 사진 자리."
+  ],
+  tip:"자료관은 월요일 휴관이라 화~일요일에 맞추세요. 30분이면 충분합니다.",
+  watch:"자료관 9:00~17:00, 월요일 휴관. 공원 자체는 24시간입니다.",
+  opt:[{ inc:"공원과 다리 산책, 자료관 관람 — 모두 무료", exc:"주차료(유료)", fit:"조용한 산책과 사진", buy:"없음." }]
+},
+ferry:{
+  tag:"15분이면 사쿠라지마 — 갑판에서 화산이 가까워집니다",
+  view:[
+    "가고시마港에서 사쿠라지마港까지 15분. 갑판에 서면 사쿠라지마가 점점 커집니다.",
+    "배 안 매점의 우동이 은근한 별미 — 짧은 항해라 먹고 내리기 바쁩니다.",
+    "차량도 함께 실을 수 있어 렌터카 여행이면 이 배가 유일한 길입니다."
+  ],
+  tip:"4:00~23:30, 15분 간격. 승선권은 가고시마 쪽에서 사지 않고 사쿠라지마港에 내린 뒤 지불합니다. 차량은 출항 30분 전 도착을 권합니다.",
+  watch:"2025-10-01부터 24시간 운항이 끝나 4:00~23:30입니다. 폭풍 시 결항하니 아침 첫 배를 탈 계획이면 운항 정보를 확인하세요.",
+  opt:[
+    { inc:"성인 1인 편도 15분", exc:"사쿠라지마 섬 안의 교통(아일랜드뷰 등)", fit:"한 번만 건너거나 날짜가 유동적인 분", buy:"가고시마港 승선장에서 탑승하고, 사쿠라지마港에서 현금·교통카드로 지불합니다.", vs:"왕복 2매(500엔)와 값은 같습니다(250×2). 돌아오는 날짜가 바뀔 수 있으면 편도로 사 두는 편이 안전합니다." },
+    { inc:"왕복 2매 — 같은 날 또는 다른 날 사용", exc:"차량 운송", fit:"같은 날 사쿠라지마를 왕복하는 분", buy:"승선장 창구에서 왕복권 구매. 사쿠라지마港에서 지불하는 방식은 편도와 같습니다.", vs:"편도 2장과 값이 같지만 창구를 한 번만 서면 됩니다. 같은 날 왕복이 확실할 때 유리합니다." },
+    { inc:"3~4m 차량 1대 편도 — 차량 운임에 운전자 1명이 포함되는 것이 보통입니다", exc:"동승자 승선권(별도), 5m 이상 차량(별도 요금)", fit:"렌터카로 사쿠라지마를 일주하는 분", buy:"차량 게이트에서 차량 운임을 냅니다. 동승자는 승선권을 따로 삽니다.", vs:"사람만 건너는 편도 250엔과 비교 대상이 아닙니다. 차 없이 섬에 오르면 아일랜드뷰로 대체하세요." }
+  ]
+},
+yunohira:{
+  tag:"해발 373m — 일반인이 오를 수 있는 사쿠라지마 최고 지점",
+  view:[
+    "남岳 화구와 분연을 코앞에서 봅니다. 운이 좋으면 하루에도 몇 번 연기가 오릅니다.",
+    "긴코만과 가고시마 시내를 내려다보는 3층 전망대.",
+    "매점에서 라무네 한 병 — 사쿠라지마 사진의 정석입니다."
+  ],
+  tip:"아일랜드뷰 1일권(500엔)으로 올라와 유노히라에서 내리고, 다음 차로 내려오는 방식이 가장 편합니다. 12월은 바람이 강해 방한이 필요합니다.",
+  watch:"화구 2km 규제가 나오면 통제될 수 있습니다. 아일랜드뷰는 17:30 이후 운행이 없습니다.",
+  opt:[{ inc:"전망대 견학 — 무료", exc:"아일랜드뷰 운임(1회 230엔 / 1일권 500엔)", fit:"사쿠라지마에 오르는 모든 분", buy:"예약 없음. 아일랜드뷰 승차할 때 지불합니다." }]
+},
+akamizu:{
+  tag:"사쿠라지마를 마주 보는 바닷가 광장 — 노래하는 기념비",
+  view:[
+    "거대한 '노래하는 기념비'(야나기타 구니오 기념비)와 바다.",
+    "바로 앞에 사쿠라지마가 벽처럼 서 있어 노을 사진이 좋습니다.",
+    "아일랜드뷰가 들르는 코스라 유노히라와 함께 볼 수 있습니다."
+  ],
+  tip:"노을 시간대(16:30~17:15)에 맞추세요. 바람을 막을 곳이 없어 겨울에는 따뜻하게 입으세요.",
+  watch:"24시간. 화구 규제와 무관하게 열려 있습니다.",
+  opt:[{ inc:"무료", exc:"교통비", fit:"사진, 조용한 바다", buy:"없음." }]
+},
+visitor:{
+  tag:"사쿠라지마의 분화 역사를 20분에 정리하는 무료 센터",
+  view:[
+    "1914년 대분화와 용암 흐름을 모형·영상으로 보여 줍니다.",
+    "사쿠라지마의 식물과 동물, 지금의 화구 상황.",
+    "섬에 오르기 전에 들르면 이후 풍경이 다르게 보입니다."
+  ],
+  tip:"페리에서 내려 도보 3분. 20분만 들러도 좋으니 섬 일정의 첫 코스로 넣으세요.",
+  watch:"9:00~17:00. 무료.",
+  opt:[{ inc:"전시 관람 무료", exc:"기념품", fit:"섬에 처음 오는 분, 아이 동반", buy:"없음." }]
+},
+nagisa:{
+  tag:"길이 100m의 무료 족욕 — 바다를 보며 발을 담그는 곳",
+  view:[
+    "사쿠라지마 바다를 정면으로 보는 100m 족욕장.",
+    "옆 가게에서 사쿠라지마 라무네와 온천 계란을 팝니다.",
+    "페리 승선장에서 도보 5분 — 돌아오기 전 마지막 코스로."
+  ],
+  tip:"수건은 대여하지 않으니 꼭 챙기세요. 발 닦을 물티슈도 있으면 좋습니다.",
+  watch:"9:00~일몰. 물이 뜨거우니 발을 천천히 담그세요.",
+  opt:[{ inc:"족욕 무료", exc:"수건(지참), 음료·간식", fit:"페리 뒤 휴식", buy:"없음." }]
+},
+bousai:{
+  tag:"1914년 대분화와 토석류를 보여 주는 방재 센터",
+  view:[
+    "1914년 대분화 당시 용암이 바다까지 흘러간 과정을 영상으로 보여 줍니다.",
+    "토석류·화산재 대응을 아이도 이해할 수 있게 전시합니다.",
+    "방문자센터와 역할이 다릅니다 — 이쪽은 재해, 저쪽은 자연과 역사."
+  ],
+  tip:"아이와 함께라면 방문자센터보다 이쪽 반응이 좋습니다. 페리 승선장에서 도보 8분입니다.",
+  watch:"9:00~17:00. 무료.",
+  opt:[{ inc:"전시 관람 무료", exc:"없음", fit:"아이 동반, 방재에 관심 있는 분", buy:"없음." }]
+},
+islandview:{
+  tag:"사쿠라지마의 전망지를 55~60분에 한 바퀴 도는 순환버스",
+  view:[
+    "유노히라 전망대·아카미즈 광장·나기사공원 등 주요 지점을 순환합니다.",
+    "30분 간격, 한 바퀴 55~60분. 유노히라에서 내려 다음 차를 타는 방식이 일반적입니다.",
+    "1일권이면 중간 하차가 자유롭습니다."
+  ],
+  tip:"1일권(500엔)으로 유노히라에서 내리고 다음 차로 내려오세요. 12월 막차가 17:30이라 오후 일정은 15시 이전에 시작해야 여유롭습니다.",
+  watch:"폭우 시 운휴. 화구 규제 시 일부 구간이 바뀝니다.",
+  opt:[
+    { inc:"1일 무제한 승하차", exc:"차량 운송은 되지 않습니다", fit:"유노히라까지 왕복하거나 두 곳 이상 내리는 분", buy:"사쿠라지마港 매표소에서 구매. 승차할 때 보여 주면 됩니다.", vs:"1회 230엔 × 왕복 2회면 460엔이지만, 중간에 한 번만 더 내려도 1일권이 이득입니다." },
+    { inc:"1구간 1회 승차", exc:"환승·재승차", fit:"한 곳만 보고 바로 돌아올 때", buy:"승차할 때 운임을 냅니다(현금·교통카드).", vs:"유노히라 왕복만 해도 1일권(500엔)과 40엔 차이라 1일권이 편합니다." }
+  ]
+},
+saraku:{
+  tag:"이부스키의 상징 — 50도가 넘는 모래에 누워 있는 10~15분",
+  view:[
+    "유카타를 입고 모래에 누우면 직원이 모래를 덮어 줍니다. 10~15분이 지나면 몸이 뜨거워집니다.",
+    "모래에서 나와 대욕장에서 모래를 씻고 온천에 몸을 담급니다.",
+    "바닷가 바로 앞 — 나온 뒤 해변 산책이 이어집니다."
+  ],
+  tip:"예약은 받지 않습니다. 접수 후 대기 시간이 있어 전체 1시간~1시간 30분을 잡으세요. 12월은 설비점검 휴관(12/14~18)을 피해야 합니다.",
+  watch:"8:30~21:00, 접수 20:00까지. 12/14~18 설비점검 휴관.",
+  opt:[
+    { inc:"모래찜질 10~15분 + 유카타 대여", exc:"대욕장과 타월 — 모래는 간이 샤워로 털어냅니다.", fit:"모래찜질만 경험해 보고 싶은 분", buy:"접수처에서 현장 결제. 예약 없이 줄을 섭니다.", vs:"2,100엔 세트와 600엔 차이. 대욕장과 타월이 빠집니다." },
+    { inc:"모래찜질 + 대욕장 + 타월", exc:"식사·음료", fit:"모래찜질 뒤 온천까지 제대로 하고 싶은 분", buy:"접수처 현장 결제. 예약 없음.", vs:"1,500엔 세트에 대욕장·타월을 더한 값(600엔). 모래를 씻고 온천에 몸을 담그려면 이쪽입니다." },
+    { inc:"대욕장 이용만", exc:"모래찜질, 유카타, 타월(별도)", fit:"모래 없이 온천만 하려거나 시간이 없을 때", buy:"접수처 현장 결제.", vs:"모래찜질이 빠져 1,500엔 세트와 700엔 차이입니다." }
+  ]
+},
+tamatebako:{
+  tag:"바다로 열린 절경 노천탕 — 사쓰마반도 끝의 온천",
+  view:[
+    "수평선과 바로 이어지는 노천탕. 날씨에 따라 남녀가 교대합니다.",
+    "맑은 날에는 가이몬다케가 바다 건너로 보입니다.",
+    "2025-11-26 리뉴얼 오픈 — 탈의실과 휴게 공간이 새로 정비됐습니다."
+  ],
+  tip:"수건은 대여 300엔이니 가져가면 아낍니다. 일몰 시간대(16:30 전후) 입욕이 가장 좋습니다.",
+  watch:"매주 목요일 휴무. 접수 19:00까지. 야마가와역에서 차 10분 — 버스는 편수가 적습니다.",
+  opt:[{ inc:"대욕장·노천탕 이용", exc:"수건(대여 300엔), 식사", fit:"온천을 중심으로 하루를 잡는 분", buy:"현장 발권, 예약 없음." }]
+},
+nagasakibana:{
+  tag:"사쓰마반도 최남단 — 바다 끝에 선 곶",
+  view:[
+    "가이몬다케와 동중국해가 겹쳐 보이는 곶.",
+    "용궁 신사 — 우라시마 타로 전설이 붙은 작은 신사.",
+    "무료 주차장에서 5분 산책."
+  ],
+  tip:"맑은 날 오전이 가장 잘 보입니다. 가이몬다케 등산과 같은 날 묶을 수 있습니다.",
+  watch:"바람이 매우 강합니다. 24시간.",
+  opt:[{ inc:"무료 — 곶 산책과 신사 참배", exc:"주차 무료, 식사", fit:"남부 드라이브", buy:"없음." }]
+},
+ikedako:{
+  tag:"규슈 최대의 화구호 — 물 위에 가이몬다케가 내려앉는 호수",
+  view:[
+    "둘레 약 15km의 화구호. 바람이 없으면 가이몬다케가 수면에 그대로 비칩니다.",
+    "겨울~봄 호숫가 유채꽃밭.",
+    "이케다호 괴물 전설 — 호숫가 조형물이 아이들에게 인기입니다."
+  ],
+  tip:"바람 없는 아침이 반영 사진에 좋습니다. 12월 유채꽃은 이른 편이라 꽃밭은 1~2월이 절정입니다.",
+  watch:"24시간. 주변 식당은 영업시간이 짧습니다.",
+  opt:[{ inc:"무료", exc:"주차·식사", fit:"이부스키 남부 드라이브", buy:"없음." }]
+},
+kaimondake:{
+  tag:"사쓰마 후지 — 924m 원뿔 화산",
+  view:[
+    "정상에서 사쓰마반도와 동중국해, 날씨가 좋으면 야쿠시마까지 보입니다.",
+    "7합목·6합목의 조망 지점이 중간 쉼터 역할을 합니다.",
+    "12월은 능선에 서리가 내려 설산처럼 보입니다."
+  ],
+  tip:"왕복 4~5시간, 중급자 코스. 12월 일몰이 17시 15분 전후라 7시 이전 출발이 필수입니다. 등산화·장갑·물을 챙기세요.",
+  watch:"겨울 결빙 구간이 있습니다. 정상 통제 여부를 당일 확인하세요.",
+  opt:[{ inc:"등산 — 무료", exc:"가이몬다케역에서 등산구까지 도보 30분, 주차", fit:"체력과 시간이 있는 등산객", buy:"없음 — 별도 입산료가 없습니다." }]
+},
+chiranbuke:{
+  tag:"무사 저택 7채의 정원이 그대로 남은 거리",
+  view:[
+    "에도 시대 사쓰마 번 무사 저택 7채와 정원. 돌담 사이 골목이 그대로입니다.",
+    "집마다 다른 정원 — 사쿠라지마를 산으로 삼는 차경(빌려온 경치) 기법.",
+    "일부 저택은 녹차를 내 줍니다(집마다 다름)."
+  ],
+  tip:"입구 안내도에서 공개 중인 집을 확인하고 도세요. 지란 특공평화회관과 차로 5분이라 함께 묶습니다.",
+  watch:"9:00~17:00. 연중무휴.",
+  opt:[{ inc:"공개 저택 정원 관람(공통 입장권)", exc:"녹차·기념품 등 부대 비용", fit:"조용한 정원과 역사를 보려는 분", buy:"현장 매표소. 특공평화회관과 함께 도는 코스가 일반적입니다." }]
+},
+chirantokkou:{
+  tag:"가미카제 대원들의 기록 — 가고시마에서 가장 무거운 전시",
+  view:[
+    "대원들의 편지·유품·사진. 마지막 편지가 전시의 중심입니다.",
+    "영상관과 진주 소녀상.",
+    "출격 기록과 당시의 사회를 설명하는 패널."
+  ],
+  tip:"60~90분을 잡고 천천히 보세요. 사진 촬영이 제한된 구역이 있습니다.",
+  watch:"9:00~17:00, 입관 16:30까지. 연중무휴.",
+  opt:[{ inc:"전시 관람(성인 500엔)", exc:"기념품, 특별전", fit:"역사와 평화를 생각하는 여행", buy:"현장 매표소." }]
+},
+jingu:{
+  tag:"국보 본전을 품은 남큐슈 최대의 신사",
+  view:[
+    "본전·폐전·배전이 모두 국보입니다.",
+    "삼나무 숲의 참배로 — 12월 아침은 서리가 내립니다.",
+    "수여소의 기리시마 신궁 부적과 기념품."
+  ],
+  tip:"아침 일찍 참배하고 마루오 폭포·온천시장으로 내려오는 동선이 좋습니다. 공항에서 신궁 액세스버스로 40분입니다.",
+  watch:"참배는 자유, 수여소는 8:00~17:00. 주차는 유료입니다.",
+  opt:[{ inc:"참배 — 무료", exc:"주차료, 오미쿠지·부적", fit:"기리시마 첫 일정", buy:"없음. 예약이 필요 없습니다." }]
+},
+maruo:{
+  tag:"온천수가 흘러내리는 높이 23m 폭포 — 도로변의 짧은 들름",
+  view:[
+    "온천수가 흘러내려 겨울에는 김이 오릅니다.",
+    "일몰부터 21:30까지 라이트업.",
+    "온천시장에서 도보 10분."
+  ],
+  tip:"온천시장 족욕과 세트로 20~30분. 주차는 도로변 5~6대뿐이라 낮에는 잠깐 세우는 편이 좋습니다.",
+  watch:"24시간. 라이트업은 일몰~21:30.",
+  opt:[{ inc:"무료", exc:"없음", fit:"기리시마 온천시장 방문 시", buy:"없음." }]
+},
+ebino:{
+  tag:"해발 1,200m 고원 — 겨울 설경과 서리꽃",
+  view:[
+    "신모에다케·가라쿠니다케를 바라보는 고원 산책로.",
+    "12월은 서리꽃과 설경. 비지터센터에서 코스 안내를 받으세요.",
+    "30분·60분·90분 코스가 있습니다."
+  ],
+  tip:"12월은 도로가 어는 구간이 있습니다. 렌터카라면 겨울 타이어·체인 여부를 미리 확인하고 방한하세요.",
+  watch:"신모에다케 화구 2km 규제가 나오면 일부 산책로가 통제됩니다.",
+  opt:[{ inc:"산책로 이용 — 무료", exc:"주차료(유료), 비지터센터 일부 프로그램", fit:"차로 기리시마를 도는 분", buy:"없음. 주차장에서 요금을 냅니다." }]
+},
+bokujo:{
+  tag:"입장 무료 목장 — 아이 동반 만족도가 높은 곳",
+  view:[
+    "젖소·양·말이 있는 목장. 우유 소프트아이스크림이 대표 간식.",
+    "치즈·버터 만들기 체험(별도).",
+    "넓은 잔디밭에서 아이가 뛰어놀 수 있습니다."
+  ],
+  tip:"체험은 현장 접수 — 오전에 가면 자리가 있습니다. 신궁에서 차 10분입니다.",
+  watch:"부정기 휴무가 있습니다. 방문 전 공식 안내를 확인하세요.",
+  opt:[{ inc:"입장과 목장 산책 — 무료", exc:"체험 프로그램(유료), 식음료", fit:"아이 동반 가족", buy:"입장은 무료, 체험은 현장 접수." }]
+},
+"kirishima-onsen":{
+  tag:"온천 증기로 쪄 낸 계란과 채소 — 시장 옆 족욕",
+  view:[
+    "온천 증기로 익힌 계란과 채소를 파는 시장.",
+    "옆에 유료 족욕(성인 100엔) — 마루오 폭포 산책 뒤에 딱 맞습니다.",
+    "기리시마 온천의 증기 구경."
+  ],
+  tip:"계란은 즉석에서 까 먹습니다. 족욕은 9:00~17:00이니 오후 늦게 가지 마세요.",
+  watch:"점포별 휴무. 족욕 9:00~17:00.",
+  opt:[{ inc:"족욕 1회(성인 100엔)", exc:"수건, 계란·채소 구매", fit:"마루오 폭포와 함께 들르는 분", buy:"현장 발권(자판기·창구). 수건은 지참하세요." }]
+},
+takachihogawara:{
+  tag:"다카치호봉 등산구이자 옛 기리시마 신궁 터",
+  view:[
+    "해발 970m, 다카치호봉 등산로 입구.",
+    "옛 기리시마 신궁 터 — 지금은 비지터센터와 작은 사당이 있습니다.",
+    "고원 식생과 신모에다케 조망."
+  ],
+  tip:"마루오에서 연산 순환버스가 하루 3편뿐입니다. 시간표를 먼저 확인하고, 추우니 방한하세요.",
+  watch:"비지터센터는 월요일 휴관(공휴일이면 다음 날).",
+  opt:[{ inc:"산책과 등산구 이용 — 무료", exc:"주차료(유료), 버스 운임", fit:"등산 또는 조용한 고원", buy:"없음." }]
+},
+shiratani:{
+  tag:"이끼 숲 '모노노케히메'의 배경 — 야쿠시마의 대표 계곡",
+  view:[
+    "이끼가 덮인 숲길. 원시림 계곡의 물소리가 계속 이어집니다.",
+    "1시간·3시간·4시간 코스 — 3시간 코스(다이샤쿠다니~모노노케히메 숲)가 가장 인기입니다.",
+    "야쿠스기와 계곡의 청록색 물."
+  ],
+  tip:"버스가 1일 7편뿐입니다. 왕복 시간표를 먼저 확인하고 넉넉히 잡으세요. 미야노우라에서 차 25분입니다.",
+  watch:"일출~일몰. 버스 막차를 놓치면 차량 외에는 방법이 없습니다.",
+  opt:[{ inc:"협력금(고교생 이상) — 입구와 산책로 이용", exc:"버스 운임, 가이드·장비", fit:"야쿠시마 숲을 걷는 분", buy:"입구에서 현장 납부." }]
+},
+jomon:{
+  tag:"수천 년 된 야쿠스기 — 하루가 통째로 필요한 산행",
+  view:[
+    "왕복 10시간, 새벽 출발. 도보 거리가 길어 하루를 비워야 합니다.",
+    "도중에 윌슨 스텀프와 오래된 야쿠스기들이 이어집니다.",
+    "12월은 일몰이 이르고 산길이 어두워집니다."
+  ],
+  tip:"12월에는 일조 시간이 짧아 당일 왕복이 위험합니다. 이번 여행에서는 시라타니 쪽으로 대체하고, 조몬스기는 3~11월로 계획하세요.",
+  watch:"3~11월은 마이카 규제 — 아라카와 등산구까지 셔틀버스만 다닙니다. 왕복 10시간, 체력 안배가 필수입니다.",
+  opt:[
+    { inc:"산악 협력금(1일분)", exc:"아라카와 등산버스 왕복(규제 기간 2,000엔 별도)", fit:"규제 기간이 아닌 때(12월 등) 직접 차로 오르는 분", buy:"등산구에서 현장 납부.", vs:"3,000엔 옵션과 2,000엔 차이 — 등산버스 왕복이 빠집니다. 12월처럼 마이카 규제가 없으면 이쪽이 맞습니다." },
+    { inc:"협력금 + 아라카와 등산버스 왕복", exc:"식사·장비·가이드", fit:"3~11월 규제 기간에 버스로 오르는 분", buy:"협력금은 등산구에서, 버스는 예약·현장 발권.", vs:"협력금 1,000엔에 버스 왕복 2,000엔을 더한 값. 3~11월에는 버스를 타야 하므로 이 옵션이 필요합니다." }
+  ]
+},
+ohko:{
+  tag:"높이 88m — 야쿠시마 최대의 폭포, 바다로 곧장 떨어지는 물",
+  view:[
+    "폭포가 바다로 바로 떨어지는 드문 풍경.",
+    "주차장에서 1분이면 폭포 앞.",
+    "비 온 뒤에 물량이 가장 많습니다."
+  ],
+  tip:"주차장에서 1분이라 짧게 들르기 좋습니다. 야쿠시마 서쪽 드라이브 코스에 넣으세요.",
+  watch:"24시간. 진입 도로가 좁습니다.",
+  opt:[{ inc:"무료", exc:"없음", fit:"야쿠시마 서쪽 일주", buy:"없음." }]
+}
+};
+
+/* ---------------- 장소 등급 (1 필수 / 2 추천 / 3 여유) ---------------- */
+var GRADE = {
+  senganen:[1,"정원·고텐·박물관을 한 장으로 — 가고시마를 처음 보는 날의 대표 명소"],
+  shiroyama:[1,"사쿠라지마와 시내를 한 장에 담는 전망대, 시내 일정의 축"],
+  ferry:[1,"사쿠라지마로 가는 유일한 정기 항로이자 15분짜리 관광"],
+  yunohira:[1,"사쿠라지마 화구를 가장 가까이서 보는 최고 지점"],
+  saraku:[1,"이부스키를 오는 이유 — 이 지역에서 모래찜질을 하는 곳"],
+  jingu:[1,"국보 본전을 품은 남큐슈 최대 신사, 기리시마 일정의 중심"],
+  tenmonkan:[2,"저녁 식사와 기념품을 한 번에 해결하는 번화가"],
+  ioworld:[2,"아이 동반이나 비 오는 날에 힘이 되는 대형 수족관"],
+  saigo:[2,"시로야마로 오르는 길목의 무료 사진 명소"],
+  islandview:[2,"사쿠라지마 전망지를 도는 순환버스 — 유노히라에 가려면 탑니다"],
+  visitor:[2,"섬에 오르기 전 20분으로 사쿠라지마가 달라 보이는 무료 센터"],
+  nagisa:[2,"페리에서 내려 5분, 무료 족욕으로 쉬어 가는 곳"],
+  tamatebako:[2,"바다로 열린 노천탕 — 남부 일정의 마무리로 좋습니다"],
+  nagasakibana:[2,"사쓰마반도 최남단의 곶, 남부 드라이브의 끝"],
+  ikedako:[2,"가이몬다케가 물에 비치는 규슈 최대 화구호"],
+  chiranbuke:[2,"무사 저택 정원의 거리 — 지란 일정의 한 축"],
+  chirantokkou:[2,"가고시마에서 가장 무거운 역사 전시, 지란에서 함께 보는 곳"],
+  bokujo:[2,"아이가 있으면 만족도가 높은 무료 목장"],
+  maruo:[2,"온천시장과 묶어 20분에 보는 폭포"],
+  shiratani:[2,"야쿠시마에 간다면 대표 숲길 — 버스 시간표가 관건"],
+  ishin:[3,"유신 역사에 관심이 있을 때 — 지금은 2027-01-22까지 휴관"],
+  amuran:[3,"일몰 시간대에 맞으면 좋은 관람차, 일정이 넉넉할 때"],
+  ishibashi:[3,"조용한 산책과 돌다리 사진 — 시내 일정의 여유"],
+  akamizu:[3,"아일랜드뷰 코스에서 잠깐 내리는 바닷가 광장"],
+  bousai:[3,"아이와 방재 이야기를 나누고 싶을 때"],
+  kaimondake:[3,"왕복 4~5시간 등산 — 체력과 시간이 있을 때"],
+  ebino:[3,"차가 있어야 닿는 고원, 겨울 설경이 목적일 때"],
+  "kirishima-onsen":[3,"마루오 폭포와 함께 들르는 100엔 족욕"],
+  takachihogawara:[3,"버스가 하루 3편 — 등산객이나 고원이 목적일 때"],
+  jomon:[3,"왕복 10시간 — 3~11월 재방문으로 미루는 산행"],
+  ohko:[3,"야쿠시마 서쪽까지 차로 나설 때 들르는 폭포"]
+};
+var GLV = { 1:"1등급", 2:"2등급", 3:"3등급" };
+var GWHY = { 1:"꼭 가야 할 곳", 2:"동선이 맞으면 추천", 3:"여유가 있을 때" };
+function grdOf(id){ var g = GRADE[id]; return g ? g[0] : 0; }
+function grdHTML(id){
+  var g = GRADE[id]; if(!g) return "";
+  return '<span class="grd g'+g[0]+'" title="'+esc(g[1])+'">'+GLV[g[0]]+'</span>';
+}
+
+/* ---------------- 티켓 필터 (권역 + 등급) ---------------- */
+var fCat = "all", fGrd = "all";
+function applyTkFilter(){
+  var shown = 0;
+  $$("#tkList details.tkg").forEach(function(g){
+    var okc = (fCat === "all" || g.getAttribute("data-cat") === fCat);
+    var okg = (fGrd === "all" || g.getAttribute("data-grd") === fGrd);
+    var show = okc && okg;
+    g.style.display = show ? "" : "none";
+    if(show) shown++;
+  });
+  var info = $("#tkFilterInfo");
+  if(info) info.textContent = shown + " / " + TICKETS.length + "곳";
+}
+
+/* ---------------- 장소 상세 안내 모달 ---------------- */
+function dwellText(m){
+  if(m >= 60){ var h = Math.floor(m/60), r = m%60; return h + "시간" + (r ? " " + r + "분" : ""); }
+  return m + "분";
+}
+function feeText(t){
+  var fs = t.opts.map(function(o){ return o.f; });
+  var mn = Math.min.apply(null, fs), mx = Math.max.apply(null, fs);
+  if(mx === 0) return "무료";
+  if(mn === mx) return yen(mn);
+  if(mn === 0) return "무료 ~ " + yen(mx);
+  return yen(mn) + " ~ " + yen(mx);
+}
+function pdStatus(id){
+  var t = spotById(id), si = sel[id];
+  if(si === undefined) return "아직 선택하지 않았습니다 — 아래 옵션을 고르면 01 경비·04 코스·05 지도에 바로 반영됩니다.";
+  var o = t.opts[si];
+  return "지금 선택: " + o.l + " · " + (o.f ? yen(o.f) : "무료") + " — 01 경비·04 코스·05 지도에 반영 중입니다.";
+}
+function renderPd(id){
+  var t = spotById(id), d = PD[id]; if(!t || !d) return;
+  var g = GRADE[id] || [0, ""];
+  $("#pdTitle").textContent = t.name;
+  $("#pdSub").innerHTML = '<span class="jp">' + esc(t.jp) + '</span><span class="dot">·</span>' + esc(CAT[t.cat].label)
+    + '<span class="dot">·</span>예상 ' + dwellText(t.dwell)
+    + '<span class="pd-fee">성인 ' + feeText(t) + '</span>';
+  var why = g[0] ? '<div class="pd-why g' + g[0] + '"><span class="grd g' + g[0] + '">' + GLV[g[0]] + '</span><b>' + GWHY[g[0]] + '</b><span>' + esc(g[1]) + '</span></div>' : "";
+  var h = '<p class="pd-tag">' + esc(d.tag) + '</p>' + why;
+  h += '<dl class="pd-facts">'
+    + [[t.access, "가는 길"], [t.hours, "운영"], [t.closed, "휴무·주의"]].map(function(f){
+        return '<div><dt>' + f[1] + '</dt><dd>' + esc(f[0]) + '</dd></div>';
+      }).join("")
+    + '</dl>';
+  h += '<h4 class="pd-h4">볼거리</h4><ul class="pd-view">' + d.view.map(function(v){ return '<li>' + esc(v) + '</li>'; }).join("") + '</ul>';
+  h += '<div class="pd-call tip"><b>현장 팁</b><span>' + esc(d.tip) + '</span></div>';
+  if(d.watch) h += '<div class="pd-call warn"><b>주의</b><span>' + esc(d.watch) + '</span></div>';
+  var multi = t.opts.length > 1;
+  h += '<h4 class="pd-h4">' + (multi ? "체크박스 옵션 — 무엇이 다른가" : "이 티켓의 범위") + '</h4>';
+  if(multi) h += '<p class="pd-note">옵션 ' + t.opts.length + '개 중 하나만 선택됩니다. 아래에서 바로 체크하거나 해제할 수 있습니다.</p>';
+  h += '<div class="pd-opts">' + t.opts.map(function(o, i){
+    var p = d.opt[i] || {}, on = (sel[id] === i);
+    var mark = multi ? ["①","②","③","④"][i] : "•";
+    return '<div class="pdopt' + (on ? ' on' : '') + '" data-pdopt="' + i + '">'
+      + '<label class="pdopt-h"><input type="checkbox" data-mtk="' + id + '" data-mopt="' + i + '"' + (on ? ' checked' : '') + '>'
+      + '<span class="pdopt-mark">' + mark + '</span><span class="pdopt-n">' + esc(o.l) + '</span>'
+      + '<span class="pdopt-p">' + (o.f ? yen(o.f) : '무료') + '</span></label>'
+      + '<dl class="pdopt-d">'
+      + '<div><dt>포함</dt><dd>' + esc(p.inc || '') + '</dd></div>'
+      + '<div><dt>포함 안 됨</dt><dd>' + esc(p.exc || '') + '</dd></div>'
+      + (p.vs ? '<div class="vs"><dt>옵션 차이</dt><dd>' + esc(p.vs) + '</dd></div>' : '')
+      + '<div><dt>맞는 분</dt><dd>' + esc(p.fit || '') + '</dd></div>'
+      + '<div><dt>구매·예약</dt><dd>' + esc(p.buy || '') + '</dd></div>'
+      + '</dl></div>';
+  }).join("") + '</div>';
+  h += '<p class="pd-src">출처 <a href="' + t.src[1] + '" target="_blank" rel="noopener">' + esc(t.src[0]) + '</a> · 확인 2026-12-08</p>';
+  $("#pdBody").innerHTML = h;
+  $("#pdBody").scrollTop = 0;
+  $("#pdSync").textContent = pdStatus(id);
+}
+function openPlace(id){
+  if(!PD[id]) return;
+  renderPd(id);
+  var dlg = $("#pdDlg");
+  if(!dlg) return;
+  if(dlg.showModal){ if(!dlg.open) dlg.showModal(); }
+  else { dlg.setAttribute("open", ""); }
+  document.body.classList.add("pd-open");
+}
+function closePd(){
+  var dlg = $("#pdDlg");
+  if(!dlg) return;
+  if(dlg.close && dlg.open) dlg.close();
+  else dlg.removeAttribute("open");
+  document.body.classList.remove("pd-open");
+}
+function syncPd(id){
+  $$('#pdBody input[data-mtk="' + id + '"]').forEach(function(el){
+    el.checked = (sel[id] === parseInt(el.getAttribute("data-mopt"), 10));
+  });
+  $$("#pdBody .pdopt").forEach(function(box){
+    box.classList.toggle("on", sel[id] === parseInt(box.getAttribute("data-pdopt"), 10));
+  });
+  $("#pdSync").textContent = pdStatus(id);
+}
+
+$$("#grdChips .chip").forEach(function(c){
+  c.addEventListener("click", function(){
+    $$("#grdChips .chip").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    c.setAttribute("aria-pressed", "true");
+    fGrd = c.getAttribute("data-grd");
+    applyTkFilter();
+  });
+});
+$("#tkList").addEventListener("click", function(e){
+  var b = (e.target && e.target.closest) ? e.target.closest(".pdetail, .tkmini") : null;
+  if(b){ e.preventDefault(); openPlace(b.getAttribute("data-pd")); }
+});
+$("#pdBody").addEventListener("change", function(e){
+  var el = e.target;
+  if(!el || !el.getAttribute || !el.getAttribute("data-mtk")) return;
+  var id = el.getAttribute("data-mtk"), opt = parseInt(el.getAttribute("data-mopt"), 10);
+  setSel(id, opt, !!el.checked);
+  syncPd(id);
+});
+(function(){
+  var dlg = $("#pdDlg"); if(!dlg) return;
+  dlg.addEventListener("click", function(e){ if(e.target === dlg) closePd(); });
+  dlg.addEventListener("cancel", function(e){ e.preventDefault(); closePd(); });
+  $("#pdClose").addEventListener("click", closePd);
+  $("#pdDone").addEventListener("click", closePd);
+})();
+try{ window.KGPD = PD; window.KGGRADE = GRADE; }catch(e){}
+
+
 /* ---------------- tabs ---------------- */
 var tabs = $$(".tab");
 var panels = $$(".panel");
@@ -1334,11 +1976,13 @@ function renderTickets(){
         + '<span class="ol">'+esc(o.l)+'<span class="of">'+(o.f?yen(o.f):'무료')+'</span>'
         + (o.d?'<span class="od">'+esc(o.d)+'</span>':'')+'</span></label>';
     }).join("");
-    return '<details class="tkg'+(on?' on':'')+'" data-key="'+t.id+'" data-cat="'+t.cat+'">'
-      + '<summary><span class="nm"><span class="catdot" style="background:'+CAT[t.cat].c+'"></span>'+esc(t.name)+' <span class="jp">'+esc(t.jp)+'</span></span>'
+    return '<details class="tkg'+(on?' on':'')+'" data-key="'+t.id+'" data-cat="'+t.cat+'" data-grd="'+grdOf(t.id)+'">'
+      + '<summary><span class="nm"><span class="catdot" style="background:'+CAT[t.cat].c+'"></span>'+esc(t.name)+' <span class="jp">'+esc(t.jp)+'</span>'+grdHTML(t.id)+'</span>'
       + '<span class="fee">'+(headFee?yen(headFee):'무료')+'<small>'+esc(headSub)+'</small></span>'
-      + '<span class="meta">'+esc(t.hours)+' · '+esc(t.closed)+'</span></summary>'
-      + '<div class="body"><p class="desc">'+esc(t.desc)+'</p>'
+      + '<span class="meta">'+esc(t.hours)+' · '+esc(t.closed)+'</span>'
+      + '<button type="button" class="tkmini" data-pd="'+t.id+'" aria-label="'+esc(t.name)+' 상세 안내">상세 안내 ›</button></summary>'
+      + '<div class="body"><button type="button" class="pdetail" data-pd="'+t.id+'"><span>📖 <b>장소 상세 안내</b> · 볼거리·현장 팁·옵션 차이</span><span class="arw">›</span></button>'
+      + '<p class="desc">'+esc(t.desc)+'</p>'
       + '<dl class="facts">'
       + '<div><dt>운영</dt><dd>'+esc(t.hours)+'</dd></div>'
       + '<div><dt>휴무</dt><dd>'+esc(t.closed)+'</dd></div>'
@@ -1350,6 +1994,7 @@ function renderTickets(){
   }).join("");
   $("#tkList").innerHTML = html;
   $$("#tkList details.tkg").forEach(function(d){ if(openKeys[d.getAttribute("data-key")]) d.open = true; });
+  applyTkFilter();
 }
 function renderTkSum(){
   var list = pickedList();
@@ -1393,10 +2038,8 @@ $$("#tkChips .chip").forEach(function(c){
   c.addEventListener("click", function(){
     $$("#tkChips .chip").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
     c.setAttribute("aria-pressed","true");
-    var cat = c.getAttribute("data-cat");
-    $$(".tkg", $("#tkList")).forEach(function(g){
-      g.style.display = (cat === "all" || g.getAttribute("data-cat") === cat) ? "" : "none";
-    });
+    fCat = c.getAttribute("data-cat");
+    applyTkFilter();
   });
 });
 renderTickets(); renderTkSum();
