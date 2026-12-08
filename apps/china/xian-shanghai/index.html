@@ -1139,6 +1139,13 @@ sup.upd.upd-flash{background:var(--gold-soft); border-radius:4px; box-shadow:0 0
 .rg-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .rg-switch button[data-rg="sh"][aria-pressed="true"]{background:#1f4f6b;color:#f5f9fc}
 .rg-switch button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.country-nav{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:2px 0 8px; min-width:0}
+.country-nav .cn-on, .country-nav a{display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:100%; padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:var(--card-2); font-family:var(--body); font-size:12px; font-weight:700; line-height:1.25; color:var(--ink-soft); text-decoration:none; white-space:normal}
+.country-nav .cn-on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.country-nav em{font-family:var(--mono); font-style:normal; font-size:9.5px; letter-spacing:.06em; opacity:.75; white-space:nowrap}
+.country-nav .cn-on em{opacity:.8}
+.country-nav a:hover{border-color:var(--gold)}
+.country-nav a:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
 body.rg-sh .rg-switch{border-color:#31586f}
 .sh-host{display:none}
 body.rg-sh .sh-host{display:block}
@@ -1192,6 +1199,10 @@ body.rg-sh .han{background:#1f4f6b;color:#f2f7fb}
         <span class="track" aria-hidden="true"><span class="knob"></span></span>
       </label>
     </div>
+    <nav class="country-nav" aria-label="나라 선택">
+      <span class="cn-on" aria-current="page">🇨🇳 중국 <em>시안·상하이</em></span>
+      <a href="https://blue-sky80.github.io/work-automation/apps/japan/kagoshima/">🇯🇵 일본 <em>가고시마</em> →</a>
+    </nav>
     <div class="rg-switch" id="rgSwitch" role="group" aria-label="도시 선택">
       <button type="button" data-rg="xian" aria-pressed="true">🏮 시안 <em>XI'AN</em></button>
       <button type="button" data-rg="sh" aria-pressed="false">🏙️ 상하이 <em>SHANGHAI</em></button>
