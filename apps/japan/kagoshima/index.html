@@ -3477,7 +3477,12 @@ function pdStatus(id){
    일반 웹(http/https)에서는 그 장소 이름으로 검색된 페이지를,
    앱·파일로 연 화면(네트워크 밖)에서는 가고시마 대표 예약 페이지를 연다. */
 function affOpenedInApp(){ return !/^https?:/i.test(location.protocol); }
-function affQuery(t){ return String(t.name || t.jp || "").replace(/\s*\([^)]*\)\s*/g, " ").trim(); }
+/* 장소 이름으로 검색하되, 클룩·트립닷컴 검색이 다른 지역 상품을 먼저 물고 오지 않도록 "가고시마"를 붙인다. */
+function affQuery(t){
+  var n = String(t.name || t.jp || "").replace(/\s*\([^)]*\)\s*/g, " ").trim();
+  if(n && n.indexOf("가고시마") < 0) n += " 가고시마";
+  return n;
+}
 function affParams(kind){
   var c = AFFILIATE_CONFIG, out = "";
   if(!c.enabled) return "";
