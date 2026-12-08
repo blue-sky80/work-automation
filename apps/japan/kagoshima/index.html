@@ -317,15 +317,19 @@ dialog.pdlg::backdrop{background:rgba(12,18,20,.55)}
 .pin{position:absolute; transform:translate(-50%,-100%); pointer-events:auto; appearance:none; border:0; background:transparent; padding:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
 .pin i{display:grid; place-items:center; width:22px; height:22px; border-radius:50% 50% 50% 2px; background:var(--pc,#1f5c69); color:#fff; font-style:normal; font-size:10px; font-weight:700; font-family:"JetBrains Mono",monospace; border:1.5px solid #fff; transform:rotate(-45deg)}
 .pin i span{transform:rotate(45deg)}
-.pin b{font-size:9.5px; margin-top:2px; padding:1px 4px; border-radius:4px; background:color-mix(in srgb,var(--paper) 88%, transparent); color:var(--ink); white-space:nowrap; font-weight:600; display:none; max-width:96px; overflow:hidden; text-overflow:ellipsis}
-.pin.sel i{background:var(--ember); width:26px; height:26px; border-width:2px; box-shadow:0 0 0 3px color-mix(in srgb,var(--ember) 30%,transparent)}
+.pin b{position:absolute; top:calc(100% + 2px); left:50%; transform:translateX(-50%); font-size:9.5px; padding:1px 4px; border-radius:4px; background:color-mix(in srgb,var(--paper) 88%, transparent); color:var(--ink); white-space:nowrap; font-weight:600; display:none; max-width:96px; overflow:hidden; text-overflow:ellipsis; pointer-events:none}
+.pin.sel i{box-shadow:0 0 0 3px color-mix(in srgb,var(--ember) 30%,transparent), 0 0 0 6px color-mix(in srgb,var(--ember) 14%,transparent)}
 .pin.sel b,.pin:hover b,.pin:focus-visible b{display:block}
-.pin:hover,.pin:focus-visible{z-index:99!important}
+.pin i.u{width:15px; height:15px; border-radius:50%; transform:none; background:var(--pc,#1f5c69); border:1.4px solid var(--card); opacity:.92}
+.pin.picked i{background:var(--ember); width:24px; height:24px; border-width:2px; box-shadow:0 0 0 2px color-mix(in srgb,var(--card) 80%, transparent)}
+.pin.picked.lab b,.pin.picked.sel b,.pin.picked:hover b,.pin.picked:focus-visible b{display:block}
+.pin.picked{z-index:auto}
+.pin:hover,.pin:focus-visible{z-index:850!important}
 .pin.origin i{border-radius:5px; background:var(--ink); width:20px; height:20px; font-size:9px}
 .pin.at1 b{display:block}
-.mpctl{position:absolute; right:8px; top:8px; display:flex; flex-direction:column; gap:5px; z-index:5}
-.mpcompass{position:absolute; left:10px; top:8px; z-index:4; color:color-mix(in srgb,var(--sea) 70%, transparent)}
-.mpscale{position:absolute; left:10px; bottom:8px; z-index:4; font-size:9.5px; color:var(--ink2); font-family:"JetBrains Mono",monospace; display:flex; align-items:center; gap:5px}
+.mpctl{position:absolute; right:8px; top:8px; display:flex; flex-direction:column; gap:5px; z-index:900}
+.mpcompass{position:absolute; left:10px; top:8px; z-index:800; color:color-mix(in srgb,var(--sea) 70%, transparent)}
+.mpscale{position:absolute; left:10px; bottom:8px; z-index:800; font-size:9.5px; color:var(--ink2); font-family:"JetBrains Mono",monospace; display:flex; align-items:center; gap:5px}
 .mpscale i{display:block; height:5px; border:1px solid var(--ink2); border-top:0; width:44px}
 .mpctl button{width:30px; height:30px; border-radius:8px; border:1px solid var(--line2); background:color-mix(in srgb,var(--paper) 90%, transparent); color:var(--ink); font-size:16px; line-height:1; cursor:pointer; padding:0}
 .mplegend{display:flex; gap:10px; flex-wrap:wrap; font-size:11px; color:var(--ink2); margin:8px 0 0}
@@ -340,6 +344,56 @@ dialog.pdlg::backdrop{background:rgba(12,18,20,.55)}
 .origs{display:flex; gap:6px; overflow-x:auto; padding:2px 0; scrollbar-width:none}
 .origs::-webkit-scrollbar{display:none}
 .origs .chip{flex:0 0 auto}
+
+/* map: route lines + ordered pins */
+#mpRoutes{pointer-events:none}
+.mphalo{fill:none; stroke:color-mix(in srgb,var(--paper) 88%, transparent); stroke-linecap:round; stroke-linejoin:round; opacity:.95}
+.mproute{fill:none; stroke:var(--ember); stroke-linecap:round; stroke-linejoin:round; opacity:.95}
+.mpctx{margin:6px 0 0; font-size:12px; line-height:1.5; color:var(--ink); background:color-mix(in srgb,var(--ember) 7%, var(--card)); border:1px solid color-mix(in srgb,var(--ember) 30%, var(--line)); border-radius:9px; padding:5px 9px}
+.mpsel-add{background:var(--ember); border-color:var(--ember); color:#fff; font-weight:600}
+.mpsel-add:hover{border-color:var(--ember); filter:brightness(1.06)}
+.mpsel-on{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.mpsel-on:hover{border-color:var(--ink)}
+.mppick{display:flex; gap:6px; flex-wrap:wrap}
+
+/* map: place chips outside the map */
+.mpgroups{display:grid; gap:7px; margin-top:10px; min-width:0}
+.mpgrp{border:1px solid var(--line); border-radius:11px; background:var(--paper); overflow:hidden; min-width:0}
+.mpgrp > summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; padding:9px 11px; font-size:12.5px; font-weight:600; min-width:0}
+.mpgrp > summary::-webkit-details-marker{display:none}
+.mpgrp > summary .cd{width:8px; height:8px; border-radius:50%; flex:0 0 auto}
+.mpgrp > summary .nm{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.mpgrp > summary .cnt{margin-left:auto; font-size:11px; color:var(--ink2); font-family:"JetBrains Mono",monospace; flex:0 0 auto}
+.mpgrp > summary .cnt b{color:var(--ember)}
+.mpgrp > summary .ar{flex:0 0 auto; font-size:9px; color:var(--ash); transition:transform .2s}
+.mpgrp[open] > summary .ar{transform:rotate(180deg)}
+.mpgrp[open] > summary{border-bottom:1px dashed var(--line)}
+.mpchiprow{display:flex; flex-wrap:wrap; gap:6px; padding:9px 11px 11px; min-width:0}
+.mpchip{display:inline-flex; align-items:center; gap:5px; max-width:100%; min-width:0; border:1px solid var(--line2); background:var(--card); color:var(--ink2); border-radius:999px; padding:4px 10px 4px 5px; font-size:12px; cursor:pointer; line-height:1.5; text-align:left}
+.mpchip .n{display:inline-grid; place-items:center; min-width:16px; height:16px; padding:0 3px; border-radius:999px; background:var(--paper2); color:var(--ash); font-family:"JetBrains Mono",monospace; font-size:10px; flex:0 0 auto}
+.mpchip .nm{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.mpchip:hover{border-color:var(--ember)}
+.mpchip[aria-pressed="true"]{background:var(--ember); border-color:var(--ember); color:#fff}
+.mpchip[aria-pressed="true"] .n{background:#fff; color:var(--ember)}
+.mpchip:focus-visible{outline:2px solid var(--ember); outline-offset:2px}
+
+/* map: per-segment timeline */
+.mpsegs{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px; min-width:0}
+.mpseg{border:1px solid var(--line); border-radius:11px; background:var(--paper); padding:9px 11px; min-width:0}
+.mpseg-h{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; min-width:0}
+.mpseg-h .ix{font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--sea); border:1px solid var(--line2); border-radius:5px; padding:0 5px; flex:0 0 auto}
+.mpseg-h .to{font-weight:600; font-size:13px; min-width:0; overflow-wrap:anywhere}
+.mpseg-b{display:flex; gap:10px; flex-wrap:wrap; font-size:11.5px; color:var(--ink2); margin-top:4px}
+.mpseg-b .km{font-family:"JetBrains Mono",monospace; color:var(--ink)}
+.mpseg-b .cur{color:var(--ember); font-weight:700}
+.mpseg-w{font-size:11px; color:var(--ash); margin-top:3px}
+.mpseg-l{display:flex; gap:6px; margin-top:6px; flex-wrap:wrap}
+.mpseg-l a{font-size:11.5px; padding:3px 8px; border:1px solid var(--line2); border-radius:7px; background:var(--card); border-bottom:1px solid var(--line2)}
+.mpseg-l a:hover{border-color:var(--sea)}
+.mpsegtot{border:1px dashed var(--line2); border-radius:11px; padding:9px 11px; font-size:12px; color:var(--ink2); background:var(--card)}
+.mpsegtot b{color:var(--ink)}
+.mpempty{list-style:none; border:1px dashed var(--line2); border-radius:11px; padding:11px 12px; font-size:12.5px; color:var(--ink2); background:var(--paper)}
+.mpempty b{display:block; color:var(--ink); font-size:13px; margin-bottom:3px}
 
 /* guide */
 .gbar{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px}
@@ -378,8 +432,7 @@ td.n{font-family:"JetBrains Mono",monospace; white-space:nowrap}
 .mpferry{fill:none;stroke:var(--sea);stroke-width:1.3;stroke-dasharray:3 5;opacity:.9;vector-effect:non-scaling-stroke}
 .mplabel{fill:var(--sea);font-family:Hahmlet,serif;letter-spacing:.16em;opacity:.8;pointer-events:none}
 .mpminor{fill:var(--ash);opacity:.9;pointer-events:none}
-.pin.picked i{box-shadow:0 0 0 3px color-mix(in srgb,var(--ember) 45%, transparent)}
-.pin.cluster i{background:var(--ink2); border-radius:50%; width:30px; height:30px; font-size:9.5px; letter-spacing:-.02em; transform:none; border-width:2px; color:var(--paper)}
+.pin.cluster i{background:var(--pc,var(--ink2)); border-radius:50%; width:30px; height:30px; font-size:9.5px; letter-spacing:-.02em; transform:none; border-width:2px; color:#fff}
 .pin.cluster i span{transform:none}
 .pin.cluster b{display:none}
 .pin:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-radius:6px}
@@ -657,7 +710,7 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
 <!-- ================= 05 동선 지도 ================= -->
 <section class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" hidden>
   <div class="panel-h"><span class="num">05</span><h2>동선 지도</h2><span class="note">WGS84 좌표 · 1x~6x</span></div>
-  <p class="lead">출발지를 고르고 핀을 누르면 거리·예상 시간과 길찾기 링크가 나옵니다. 한 손가락으로 끌어 이동하고, 두 손가락 벌리기·마우스 휠·＋/－ 버튼으로 확대합니다. 고른 티켓은 테두리 있는 핀으로 표시됩니다.</p>
+  <p class="lead">두 가지 방식으로 장소를 고릅니다. <b>지도 위</b>에서는 핀을 눌러 열린 카드의 <b>＋ 동선에 추가</b>로, <b>지도 밖</b>에서는 아래 권역별 칩으로 바로 켜고 끕니다. 고른 곳은 출발지 <b>출</b> → <b>1</b> → <b>2</b> 순번 핀과 동선으로 이어지고, 02 티켓·체험·01 경비·04 코스 플래너가 함께 바뀝니다.</p>
 
   <div class="origs" id="mpOrigs" role="group" aria-label="출발지"></div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0">
@@ -694,13 +747,27 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
       <div class="card" style="margin-top:10px">
         <h3>지도 쓰는 법</h3>
         <ul class="small" style="margin:0;padding-left:18px">
-          <li>핀 두 개 이상이 겹치면 <b>묶음 핀</b>(예: 8곳)으로 표시됩니다. 누르면 그 자리로 확대됩니다.</li>
-          <li>출발지를 바꾸면 거리·시간과 길찾기 링크가 그 기준으로 바뀝니다.</li>
-          <li>02에서 고른 곳은 <b>테두리 강조 핀</b>으로 보입니다.</li>
+          <li>작은 점이 <b>아직 안 고른 31곳</b>입니다. 점을 누르면 카드가 열리고 <b>＋ 동선에 추가</b>를 누르면 그 자리에서 선택됩니다.</li>
+          <li>고른 곳은 <b>순번 핀(1·2·3…)</b>으로 바뀌고 출발지에서 이어지는 <b>동선</b>이 그려집니다. 다시 눌러 카드에서 <b>－ 동선에서 빼기</b>를 하면 풀립니다.</li>
+          <li>핀 두 개 이상이 겹치면 <b>묶음 핀</b>(예: 5곳)으로 표시됩니다. 누르면 그 자리로 확대되고, 줌을 올릴수록 점이 하나씩 나뉩니다. 1x로 줄이면 가고시마 본토가 폭으로 다 들어오고, 남쪽 섬(야쿠시마)은 지도를 끌어 내려가면 나옵니다.</li>
+          <li>출발지·이동 수단을 바꾸면 거리·시간과 길찾기 링크가 그 기준으로 다시 계산됩니다.</li>
           <li>거리·시간은 직선거리에 도로 계수 1.3을 곱한 추정치입니다.</li>
         </ul>
       </div>
     </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>지도 밖에서 고르기 <span class="tag">선택 <span id="mpPickCount">0</span>곳</span></h3>
+    <p class="small" style="margin:0">권역을 눌러 펼치고, 장소를 누르면 바로 켜지고 꺼집니다. 켜진 칩은 <b>동선 순번</b>으로 바뀌고 지도 핀·동선, 02 티켓·체험 체크, 01 경비, 04 코스 플래너가 같은 순간에 함께 바뀝니다.</p>
+    <div class="mpgroups" id="mpChips"></div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>구간별 동선 <span class="tag" id="mpSegSum">0구간</span></h3>
+    <p class="small" style="margin:0"><b id="mpSegSub">S → 1 → 2</b> — 출발지에서 가까운 순서로 이은 구간이고, 구간마다 대중교통·자차 시간을 나란히 적었습니다. 현재 고른 수단은 <b>빨간 글씨</b>이고, 길찾기 버튼도 그 수단으로 엽니다.</p>
+    <ol class="mpsegs" id="mpSegs"></ol>
+    <p class="tiny" style="margin:8px 0 0">거리는 직선거리 × 도로 계수 1.3, 시간은 정차·환승·도보를 넣은 추정치입니다. 실제 막차·페리·항공편은 구글맵·애플지도에서 확인하세요.</p>
   </div>
 </section>
 <!-- ================= 06 가이드·FAQ ================= -->
@@ -2021,7 +2088,7 @@ function setSel(id, opt, on){
   renderBudget();
   renderPlanTotals();
   if(customMode) renderCustom();
-  paintPins();
+  mapSyncAll();
 }
 $("#tkList").addEventListener("change", function(e){
   var el = e.target;
@@ -2426,6 +2493,7 @@ function buildMap(){
     var p = prj(l.lat, l.lon);
     parts.push('<text class="mpminor" x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" data-fs="'+(l.s*2.6).toFixed(1)+'" font-size="'+(l.s*2.6).toFixed(1)+'" text-anchor="middle">'+l.t+'</text>');
   });
+  parts.push('<g id="mpRoutes"></g>');
   g.innerHTML = parts.join("");
 }
 
@@ -2462,30 +2530,74 @@ $("#mpOrigs").addEventListener("click", function(e){
   if(!b) return;
   originId = b.getAttribute("data-origin");
   LS.set("kgh.origin", originId);
-  paintOrigins(); paintPins();
+  paintOrigins(); paintPins(); paintChips(); renderSegs();
   var o = origin();
   setCenter((prj(o.lat,o.lon))[0], (prj(o.lat,o.lon))[1], Math.max(mp.s, mp.base*2.6));
   showOriginSheet(o);
 });
+/* ---------- 동선 순서 (출발지에서 가까운 순) ---------- */
+function mapOrder(){
+  var o = origin();
+  var rest = pickedList().slice(), order = [], cur = { lat:o.lat, lon:o.lon };
+  while(rest.length){
+    var bi = 0, bd = Infinity;
+    for(var j=0;j<rest.length;j++){
+      var d = haversine(cur.lat, cur.lon, rest[j].lat, rest[j].lon);
+      if(d < bd){ bd = d; bi = j; }
+    }
+    var t = rest.splice(bi,1)[0];
+    order.push(t); cur = t;
+  }
+  return order;
+}
+function mapPos(){
+  var pos = {};
+  mapOrder().forEach(function(t,i){ pos[t.id] = i+1; });
+  return pos;
+}
+function paintRouteLayer(ord, o){
+  var g = $("#mpRoutes");
+  if(!g) return;
+  if(!ord || !ord.length){ g.innerHTML = ""; return; }
+  var pts = [{ lat:o.lat, lon:o.lon }].concat(ord);
+  var w = 2.6 / mp.s;
+  var dash = (7/mp.s).toFixed(3) + " " + (5.5/mp.s).toFixed(3);
+  var out = "";
+  for(var i=1;i<pts.length;i++){
+    var A = prj(pts[i-1].lat, pts[i-1].lon), B = prj(pts[i].lat, pts[i].lon);
+    var dx = B[0]-A[0], dy = B[1]-A[1], len = Math.sqrt(dx*dx+dy*dy) || 1;
+    var bow = Math.min(len*0.14, 26/mp.s);
+    var cx = (A[0]+B[0])/2 - dy/len*bow, cy = (A[1]+B[1])/2 + dx/len*bow;
+    var d = "M"+A[0].toFixed(2)+" "+A[1].toFixed(2)+" Q"+cx.toFixed(2)+" "+cy.toFixed(2)+" "+B[0].toFixed(2)+" "+B[1].toFixed(2);
+    out += '<path class="mphalo" d="'+d+'" style="stroke-width:'+(w*3).toFixed(3)+'"/>';
+    out += '<path class="mproute'+(moveMode === "drive" ? "" : " dash")+'" d="'+d+'" style="stroke-width:'+w.toFixed(3)+(moveMode === "drive" ? "" : ";stroke-dasharray:"+dash)+'"/>';
+  }
+  g.innerHTML = out;
+}
+
 function paintPins(){
   var box = $("#mpPins");
   if(!box) return;
   var o = origin();
+  var ord = mapOrder(), pos = {};
+  ord.forEach(function(t,i){ pos[t.id] = i+1; });
   var html = "";
-  function pos(px, py){
+  function posPx(px, py){
     return { left:(mp.tx + px*mp.s) / VW * 100, top:(mp.ty + py*mp.s) / VH * 100 };
   }
-  function put(px, py, inner, cls, attrs, zz){
-    var p = pos(px, py);
+  function put(px, py, inner, cls, attrs, zz, pc){
+    var p = posPx(px, py);
     if(p.left < -6 || p.left > 106 || p.top < -6 || p.top > 106) return "";
-    return '<button class="pin '+cls+'" style="left:'+p.left.toFixed(2)+'%;top:'+p.top.toFixed(2)+'%;z-index:'+zz+'" '+attrs+'>'+inner+'</button>';
+    return '<button class="pin '+cls+'" style="left:'+p.left.toFixed(2)+'%;top:'+p.top.toFixed(2)+'%;z-index:'+zz+(pc?';--pc:'+pc:'')+'" '+attrs+'>'+inner+'</button>';
   }
+  paintRouteLayer(ord, o);
   var op = prj(o.lat, o.lon);
   html += put(op[0], op[1], '<i><span>출</span></i><b>'+esc(o.n)+'</b>', 'origin', 'data-oid="'+o.id+'" title="'+esc(o.n)+' (출발지)"', 800);
 
   var stageW = stage ? (stage.getBoundingClientRect().width || 354) : 354;
-  var TH = (34 * 1000 / stageW) / mp.s;   // about 34px on screen, in km
-  var items = TICKETS.map(function(t, i){ var p = prj(t.lat, t.lon); return { t:t, i:i, x:p[0], y:p[1], on:sel[t.id] !== undefined }; });
+  var TH = (22 * 1000 / stageW) / mp.s;   // about 22px on screen, in km
+  var items = TICKETS.filter(function(t){ return sel[t.id] === undefined; })
+    .map(function(t){ var p = prj(t.lat, t.lon); return { t:t, x:p[0], y:p[1] }; });
   var groups = [];
   items.forEach(function(it){
     var g = null;
@@ -2517,19 +2629,24 @@ function paintPins(){
   });
   groups = merged;
   groups.forEach(function(g, gi){
-    var anyOn = g.items.some(function(x){ return x.on; });
     if(g.items.length === 1){
       var x = g.items[0];
-      html += put(x.x, x.y, '<i><span>'+(x.i+1)+'</span></i><b>'+esc(x.t.name)+'</b>',
-        (x.on?'picked':'') + ((mp.s/mp.base) >= 4.2 ? ' at1' : ''),
-        'data-id="'+x.t.id+'" title="'+esc(x.t.name)+'"', (x.on?600:300) + gi);
+      html += put(x.x, x.y, '<i class="u"></i><b>'+esc(x.t.name)+'</b>',
+        ((mp.s/mp.base) >= 4.2 ? 'at1' : ''),
+        'data-id="'+x.t.id+'" title="'+esc(x.t.name)+'"', 300 + gi, CAT[x.t.cat].c);
     } else {
       var names = g.items.map(function(x){ return x.t.name; }).join(', ');
       html += put(g.x, g.y, '<i><span>'+g.items.length+'곳</span></i><b></b>',
-        'cluster' + (anyOn?' picked':''),
+        'cluster',
         'data-cluster="'+g.items.map(function(x){ return x.t.id; }).join('|')+'" data-cx="'+g.x.toFixed(2)+'" data-cy="'+g.y.toFixed(2)+'" title="'+esc(names)+'"',
-        (anyOn?500:100) + gi);
+        100 + gi, CAT[g.cat].c);
     }
+  });
+  ord.forEach(function(t, i){
+    var p = prj(t.lat, t.lon);
+    html += put(p[0], p[1], '<i><span>'+(i+1)+'</span></i><b>'+esc(t.name)+'</b>',
+      'picked' + ((mp.s/mp.base) >= 3.2 ? ' lab' : ''),
+      'data-id="'+t.id+'" title="'+esc(t.name)+'"', 600 + i, CAT[t.cat].c);
   });
   box.innerHTML = html;
 }
@@ -2542,6 +2659,7 @@ function travel(km){
   if(moveMode === "drive") return Math.max(5, Math.round(km / 42 * 60));
   return Math.max(6, Math.round(km / 24 * 60 + 8));
 }
+var mpSheetId = null;
 function showSpot(id){
   var t = spotById(id);
   if(!t) return;
@@ -2549,23 +2667,42 @@ function showSpot(id){
   var km = haversine(o.lat, o.lon, t.lat, t.lon) * 1.3;
   var min = travel(km);
   var modeTxt = moveMode === "drive" ? "자차" : "대중교통";
+  var on = sel[id] !== undefined;
+  var ord = mapOrder(), ix = 0;
+  for(var i=0;i<ord.length;i++){ if(ord[i].id === id){ ix = i+1; break; } }
   var gUrl = "https://www.google.com/maps/dir/?api=1&origin="+o.lat+","+o.lon+"&destination="+t.lat+","+t.lon+"&travelmode="+(moveMode==="drive"?"driving":"transit");
   var aUrl = "https://maps.apple.com/?saddr="+o.lat+","+o.lon+"&daddr="+t.lat+","+t.lon+"&dirflg="+(moveMode==="drive"?"d":"r");
-  $("#mpSheet").innerHTML = '<h4>'+esc(t.name)+' <span class="tiny">'+esc(t.jp)+'</span></h4>'
+  var ctx = "";
+  if(on && ix > 0){
+    var prev = ix > 1 ? ord[ix-2] : { name:o.n, lat:o.lat, lon:o.lon };
+    var segKm = haversine(prev.lat, prev.lon, t.lat, t.lon) * 1.3;
+    ctx = '<div class="mpctx">동선 <b>'+ix+'번째</b> · '+(ix > 1 ? '앞 구간 <b>'+esc(prev.name)+'</b>에서' : '출발지에서')+' 약 '+segKm.toFixed(1)+'km · '+modeTxt+' '+travel(segKm)+'분 <span class="tiny">(추정)</span></div>';
+  }
+  var btn = on
+    ? '<button type="button" class="btn sm mpsel-on" data-mpsel="'+id+'" aria-pressed="true">－ 동선에서 빼기'+(ix?' ('+ix+'번)':'')+'</button>'
+    : '<button type="button" class="btn sm mpsel-add" data-mpsel="'+id+'" aria-pressed="false">＋ 동선에 추가</button>';
+  var sheet = $('#mpSheet');
+  sheet.innerHTML = '<h4>'+esc(t.name)+' <span class="tiny">'+esc(t.jp)+'</span></h4>'
     + '<div class="mpsheet-meta">'+CAT[t.cat].label+' · '+esc(t.hours)+' · '+esc(t.closed)+'</div>'
     + '<div><b>'+(t.fee?yen(t.fee):'무료')+'</b> <span class="small">(성인 1인)</span> · '+esc(o.n)+'에서 약 <b>'+km.toFixed(1)+'km</b>, '+modeTxt+' <b>'+min+'분</b> (추정)</div>'
+    + ctx
     + '<div class="small" style="margin-top:4px">'+esc(t.desc)+'</div>'
+    + '<div class="mprow mppick">'+btn
+    + '<button type="button" class="btn sm" data-pdopen="'+id+'">장소 상세 안내 ›</button></div>'
     + '<div class="mprow"><a href="'+gUrl+'" target="_blank" rel="noopener">구글맵 길찾기</a>'
     + '<a href="'+aUrl+'" target="_blank" rel="noopener">애플지도 길찾기</a>'
     + '<a href="'+t.src[1]+'" target="_blank" rel="noopener">출처</a></div>';
+  sheet.setAttribute("data-sel", id);
+  mpSheetId = id;
   $$(".pin", $("#mpPins")).forEach(function(p){ p.classList.toggle("sel", p.getAttribute("data-id") === id); });
-  var el = $('.pin[data-id="'+id+'"]', $("#mpPins"));
-  if(el) el.classList.add("sel");
 }
 function showOriginSheet(o){
-  $("#mpSheet").innerHTML = '<h4>'+esc(o.n)+'</h4>'
+  var sheet = $("#mpSheet");
+  sheet.innerHTML = '<h4>'+esc(o.n)+'</h4>'
     + '<div class="mpsheet-meta">출발지로 지정했습니다 · '+o.lat.toFixed(4)+', '+o.lon.toFixed(4)+'</div>'
-    + '<div class="small">핀을 누르면 이곳에서의 거리·예상 시간과 길찾기 링크가 나옵니다.</div>';
+    + '<div class="small">핀을 누르면 이곳에서의 거리·예상 시간이 나오고, 카드에서 <b>＋ 동선에 추가</b>로 바로 동선에 넣을 수 있습니다.</div>';
+  sheet.removeAttribute("data-sel");
+  mpSheetId = null;
   $$(".pin", $("#mpPins")).forEach(function(p){ p.classList.remove("sel"); });
 }
 $("#mpPins").addEventListener("click", function(e){
@@ -2581,16 +2718,16 @@ $("#mpPins").addEventListener("click", function(e){
   var id = p.getAttribute("data-id");
   if(id) showSpot(id);
 });
-$("#mpTransit").addEventListener("click", function(){
-  moveMode = "transit"; LS.set("kgh.mode2","transit");
-  $("#mpTransit").setAttribute("aria-pressed","true"); $("#mpDrive").setAttribute("aria-pressed","false");
-  var s = $("#mpSheet").querySelector("h4");
-  if(s && s.parentNode.getAttribute("data-sel")) showSpot(s.parentNode.getAttribute("data-sel"));
-});
-$("#mpDrive").addEventListener("click", function(){
-  moveMode = "drive"; LS.set("kgh.mode2","drive");
-  $("#mpDrive").setAttribute("aria-pressed","true"); $("#mpTransit").setAttribute("aria-pressed","false");
-});
+function setMoveMode(m){
+  moveMode = (m === "drive") ? "drive" : "transit";
+  LS.set("kgh.mode2", moveMode);
+  $("#mpTransit").setAttribute("aria-pressed", moveMode === "transit" ? "true" : "false");
+  $("#mpDrive").setAttribute("aria-pressed", moveMode === "drive" ? "true" : "false");
+  paintPins(); renderSegs();
+  if(mpSheetId && spotById(mpSheetId)) showSpot(mpSheetId);
+}
+$("#mpTransit").addEventListener("click", function(){ setMoveMode("transit"); });
+$("#mpDrive").addEventListener("click", function(){ setMoveMode("drive"); });
 $("#mpIn").addEventListener("click", function(){ zoomAt(VW/2, VH/2, 1.45); });
 $("#mpOut").addEventListener("click", function(){ zoomAt(VW/2, VH/2, 1/1.45); });
 $("#mpFit").addEventListener("click", function(){ setCenter(40, 50, mp.base*2.6); });
@@ -2647,9 +2784,10 @@ window.addEventListener("pointermove", function(e){
     return;
   }
   if(drag){
+    if(!moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) <= 3) return;
+    moved = 1;
     var dx = (e.clientX - drag.x) / stage.getBoundingClientRect().width * VW;
     var dy = (e.clientY - drag.y) / stage.getBoundingClientRect().height * VH;
-    if(Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 3) moved = 1;
     mp.tx = drag.tx + dx; mp.ty = drag.ty + dy;
     clampView(); mpApply();
   }
@@ -2672,6 +2810,114 @@ $("#mpLegend").innerHTML = Object.keys(CAT).map(function(k){
   return '<span><u style="background:'+CAT[k].c+'"></u>'+CAT[k].label+'</span>';
 }).join("") + '<span><u style="background:var(--ink)"></u>출발지</span>';
 
+/* ---------------- 지도 밖: 권역별 선택 칩 ---------------- */
+var MPCATS = ["city","sakura","south","north","island"];
+function renderChips(){
+  var box = $("#mpChips");
+  if(!box) return;
+  box.innerHTML = MPCATS.map(function(cid, ci){
+    var list = TICKETS.filter(function(t){ return t.cat === cid; });
+    return '<details class="mpgrp" data-mpgrp="'+cid+'"'+(ci === 0 ? ' open' : '')+'>'
+      + '<summary><span class="cd" style="background:'+CAT[cid].c+'"></span><span class="nm">'+esc(CAT[cid].label)+'</span>'
+      + '<span class="cnt" data-mpcnt="'+cid+'"><b>0</b>/'+list.length+'</span><span class="ar">▼</span></summary>'
+      + '<div class="mpchiprow">'
+      + list.map(function(t){
+          return '<button type="button" class="mpchip" data-mpchip="'+t.id+'" aria-pressed="false" title="'+esc(t.name)+' · '+esc(t.jp)+'"><span class="n">＋</span><span class="nm">'+esc(t.name)+'</span></button>';
+        }).join("")
+      + '</div></details>';
+  }).join("");
+}
+function paintChips(){
+  var box = $("#mpChips");
+  if(!box) return;
+  var pos = mapPos();
+  $$("[data-mpchip]", box).forEach(function(b){
+    var id = b.getAttribute("data-mpchip"), n = pos[id];
+    b.setAttribute("aria-pressed", n ? "true" : "false");
+    var nn = $(".n", b); if(nn) nn.textContent = n ? String(n) : "＋";
+  });
+  MPCATS.forEach(function(cid){
+    var el = $('[data-mpcnt="'+cid+'"]', box);
+    if(!el) return;
+    var all = TICKETS.filter(function(t){ return t.cat === cid; }).length, on = 0;
+    TICKETS.forEach(function(t){ if(t.cat === cid && pos[t.id]) on++; });
+    el.innerHTML = '<b>'+on+'</b>/'+all;
+  });
+  var pc = $("#mpPickCount");
+  if(pc) pc.textContent = String(pickedList().length);
+}
+$("#mpChips").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-mpchip]") : null;
+  if(!b) return;
+  var id = b.getAttribute("data-mpchip");
+  setSel(id, 0, sel[id] === undefined);
+  if(mpSheetId === id) showSpot(id);
+});
+
+/* ---------------- 지도 밖: 구간별 동선 타임라인 ---------------- */
+function durText(m){
+  m = Math.max(0, Math.round(m));
+  if(m < 60) return m + "분";
+  var h = Math.floor(m/60), r = m%60;
+  return h + "시간" + (r ? " " + r + "분" : "");
+}
+function segKm(a, b){ return haversine(a.lat, a.lon, b.lat, b.lon) * 1.3; }
+function segTransit(km){ return Math.max(6, Math.round(km / 24 * 60 + 8)); }
+function segDrive(km){ return Math.max(5, Math.round(km / 42 * 60)); }
+function renderSegs(){
+  var ol = $("#mpSegs");
+  if(!ol) return;
+  var o = origin(), ord = mapOrder();
+  var sub = $("#mpSegSub"), sum = $("#mpSegSum");
+  if(!ord.length){
+    ol.innerHTML = '<li class="mpempty"><b>아직 고른 장소가 없습니다.</b>아래 권역 칩이나 지도 위 점을 누르고 <b>＋ 동선에 추가</b>를 누르면, 출발지부터 가까운 순서로 구간별 거리·시간이 여기에 나옵니다. 02 티켓·체험·04 코스 플래너의 선택과 같은 값입니다.</li>';
+    if(sub) sub.textContent = "S → 1 → 2";
+    if(sum) sum.textContent = "0구간";
+    return;
+  }
+  var from = { lat:o.lat, lon:o.lon, name:o.n };
+  var rows = [], kmT = 0, trT = 0, drT = 0;
+  ord.forEach(function(t, i){
+    var km = segKm(from, t);
+    var tr = segTransit(km), dr = segDrive(km);
+    kmT += km; trT += tr; drT += dr;
+    var gUrl = "https://www.google.com/maps/dir/?api=1&origin="+from.lat+","+from.lon+"&destination="+t.lat+","+t.lon+"&travelmode="+(moveMode === "drive" ? "driving" : "transit");
+    var aUrl = "https://maps.apple.com/?saddr="+from.lat+","+from.lon+"&daddr="+t.lat+","+t.lon+"&dirflg="+(moveMode === "drive" ? "d" : "r");
+    rows.push('<li class="mpseg">'
+      + '<div class="mpseg-h"><span class="ix">'+(i === 0 ? "S" : String(i))+' → '+(i+1)+'</span><span class="to">'+esc(t.name)+'</span></div>'
+      + '<div class="mpseg-b"><span class="km">약 '+km.toFixed(1)+'km</span>'
+      + '<span class="mt'+(moveMode === "transit" ? " cur" : "")+'">대중교통 '+tr+'분</span>'
+      + '<span class="md'+(moveMode === "drive" ? " cur" : "")+'">자차 '+dr+'분</span></div>'
+      + (km > 60 ? '<div class="mpseg-w">출발지에서 먼 구간입니다 — 페리·항공편 시간표를 함께 확인하세요.</div>' : '')
+      + '<div class="mpseg-l"><a href="'+gUrl+'" target="_blank" rel="noopener">구글맵 길찾기</a>'
+      + '<a href="'+aUrl+'" target="_blank" rel="noopener">애플지도</a></div></li>');
+    from = { lat:t.lat, lon:t.lon, name:t.name };
+  });
+  rows.push('<li class="mpsegtot">합계 <b>'+ord.length+'구간</b> · 약 <b>'+kmT.toFixed(1)+'km</b> · 대중교통 <b>'+durText(trT)+'</b> / 자차 <b>'+durText(drT)+'</b></li>');
+  ol.innerHTML = rows.join("");
+  if(sub) sub.textContent = "S → " + ord.map(function(_, i){ return i+1; }).join(" → ");
+  if(sum) sum.textContent = ord.length + "구간 · 약 " + kmT.toFixed(1) + "km";
+}
+function mapSyncAll(){
+  paintPins();
+  paintChips();
+  renderSegs();
+}
+
+/* 카드의 동선 토글·상세 안내 */
+$("#mpSheet").addEventListener("click", function(e){
+  if(!e.target.closest) return;
+  var tgl = e.target.closest("[data-mpsel]");
+  if(tgl){
+    var id = tgl.getAttribute("data-mpsel");
+    setSel(id, 0, sel[id] === undefined);
+    showSpot(id);
+    return;
+  }
+  var pd = e.target.closest("[data-pdopen]");
+  if(pd) openPlace(pd.getAttribute("data-pdopen"));
+});
+
 /* ---------------- guides ---------------- */
 var gChips = $$("#gChips .chip");
 var guides = $$("#guideList details.guide");
@@ -2693,7 +2939,9 @@ gChips.forEach(function(c){
 /* ---------------- init ---------------- */
 buildMap();
 paintOrigins();
+renderChips();
 setCenter(40, 50, mp.base*2.6);
+mapSyncAll();
 $("#mpTransit").setAttribute("aria-pressed", moveMode === "transit" ? "true" : "false");
 $("#mpDrive").setAttribute("aria-pressed", moveMode === "drive" ? "true" : "false");
 renderBudget();
