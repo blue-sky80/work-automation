@@ -432,7 +432,7 @@ td.n{font-family:"JetBrains Mono",monospace; white-space:nowrap}
 .mpferry{fill:none;stroke:var(--sea);stroke-width:1.3;stroke-dasharray:3 5;opacity:.9;vector-effect:non-scaling-stroke}
 .mplabel{fill:var(--sea);font-family:Hahmlet,serif;letter-spacing:.16em;opacity:.8;pointer-events:none}
 .mpminor{fill:var(--ash);opacity:.9;pointer-events:none}
-.pin.cluster i{background:var(--pc,var(--ink2)); border-radius:50%; width:30px; height:30px; font-size:9.5px; letter-spacing:-.02em; transform:none; border-width:2px; color:#fff}
+.pin.cluster i{background:var(--ink2); border-radius:50%; width:30px; height:30px; font-size:9.5px; letter-spacing:-.02em; transform:none; border-width:2px; color:var(--paper)}
 .pin.cluster i span{transform:none}
 .pin.cluster b{display:none}
 .pin:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-radius:6px}
@@ -2639,7 +2639,7 @@ function paintPins(){
       html += put(g.x, g.y, '<i><span>'+g.items.length+'곳</span></i><b></b>',
         'cluster',
         'data-cluster="'+g.items.map(function(x){ return x.t.id; }).join('|')+'" data-cx="'+g.x.toFixed(2)+'" data-cy="'+g.y.toFixed(2)+'" title="'+esc(names)+'"',
-        100 + gi, CAT[g.cat].c);
+        100 + gi);
     }
   });
   ord.forEach(function(t, i){
