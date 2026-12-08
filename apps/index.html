@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>필드노트 Field Note — 시안·상하이 204곳 · 가고시마 81곳 여행·출장 허브</title>
+<meta name="description" content="시안·상하이 204곳과 가고시마 81곳을 환율·알리페이 수수료·입장권·코스 플래너·번호 핀 동선 지도·현지 가이드 51편으로 정리한 여행·출장 허브입니다. 2026년 12월 현지 기준.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Field Note">
+<meta name="theme-color" content="#f1e8d8">
+<link rel="canonical" href="https://blue-sky80.github.io/work-automation/apps/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="필드노트 Field Note">
+<meta property="og:title" content="필드노트 — 시안·상하이 204곳 · 가고시마 81곳 여행·출장 허브">
+<meta property="og:description" content="환율·알리페이 수수료, 입장권·체험, 코스 플래너, 번호 핀 동선 지도, 현지 가이드 51편. 시안·상하이와 가고시마를 한 화면에서.">
+<meta property="og:url" content="https://blue-sky80.github.io/work-automation/apps/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="필드노트 — 아시아 여행·출장 허브">
+<meta name="twitter:description" content="시안·상하이 204곳 · 가고시마 81곳 · 가이드 51편 · 환율·티켓·코스·동선 도구.">
+<link rel="icon" type="image/svg+xml" href="../apps/china/xian-shanghai/favicon.svg">
+<link rel="apple-touch-icon" href="../apps/china/xian-shanghai/apple-touch-icon.png">
+<style>
+:root{
+  --paper:#f1e8d8; --card:#fbf6ec; --card2:#f5edde; --ink:#231b13; --ink2:#463a2c; --muted:#7c6b55;
+  --line:#d7c6a7; --line2:#e8ddc9; --red:#ad3a2c; --red2:#8b2b20; --gold:#a3781f; --jade:#2b6659;
+  --display:"Do Hyeon","Black Han Sans",-apple-system,sans-serif;
+  --body:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--paper:#161210; --card:#211b16; --card2:#1a1511; --ink:#f0e6d5; --ink2:#cfc3b0; --muted:#9b8a74;
+        --line:#3b3127; --line2:#2c241c; --red:#e0705c; --red2:#f08a76; --gold:#d6a94c; --jade:#62c3a7}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:var(--body); line-height:1.62; font-size:15px;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(1100px 360px at 50% -170px, rgba(173,58,44,.12), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(35,27,19,.035) 0 1px, transparent 1px 28px);
+  overflow-x:hidden;
+}
+a{color:var(--red2); text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:100%; max-width:980px; margin:0 auto; padding:0 16px}
+header.top{padding:30px 0 6px; text-align:center}
+.seal{display:inline-grid; place-items:center; width:58px; height:58px; border-radius:12px; background:var(--red);
+  color:#fff6ea; font-family:var(--display); font-size:15px; line-height:1.05; letter-spacing:.02em;
+  box-shadow:0 10px 22px -14px rgba(173,58,44,.9); transform:rotate(-3deg)}
+h1{font-family:var(--display); font-size:clamp(26px,7vw,40px); margin:12px 0 2px; letter-spacing:.01em}
+.en{font-family:var(--mono); font-size:11px; letter-spacing:.24em; color:var(--muted); text-transform:uppercase}
+.lead{max-width:640px; margin:10px auto 0; color:var(--ink2); font-size:14.5px}
+.lead b{color:var(--red2)}
+main{padding:18px 0 8px}
+.grid{display:grid; gap:14px}
+@media (min-width:820px){ .grid{grid-template-columns:1fr 1fr; align-items:start} }
+.card{
+  position:relative; display:block; padding:16px 16px 14px; border:1px solid var(--line); border-radius:16px; background:var(--card);
+  box-shadow:0 1px 0 rgba(35,27,19,.05), 0 18px 40px -30px rgba(35,27,19,.6); color:inherit;
+  transition:transform .16s, box-shadow .16s, border-color .16s;
+}
+.card:hover{text-decoration:none; border-color:var(--red); transform:translateY(-2px);
+  box-shadow:0 1px 0 rgba(35,27,19,.05), 0 22px 44px -28px rgba(173,58,44,.55)}
+.card .cover{position:absolute; inset:0; z-index:1; border-radius:16px}
+.card .cover:focus-visible{outline:2px solid var(--red); outline-offset:2px}
+.card-top{display:flex; align-items:center; gap:10px; min-width:0}
+.han{flex:none; display:grid; place-items:center; width:46px; height:46px; border-radius:11px; text-align:center;
+  background:var(--card2); border:1px solid var(--line); font-family:var(--display); font-size:13.5px;
+  line-height:1.12; color:var(--red2); letter-spacing:-.02em; overflow:hidden}
+.card h2{margin:0; font-family:var(--display); font-size:20px; line-height:1.25}
+.card .sub{margin:1px 0 0; font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--muted)}
+.nums{display:flex; gap:6px; flex-wrap:wrap; margin:11px 0 0}
+.nums span{font-family:var(--mono); font-size:10.5px; font-weight:700; color:#8b2b20;
+  background:#f7e2db; border:1px solid #e2b8a9; border-radius:999px; padding:2px 8px}
+@media (prefers-color-scheme: dark){ .nums span{color:#f08a76; background:#3a211b; border-color:#6d3a29} }
+.card p.desc{margin:9px 0 0; font-size:13px; color:var(--ink2); line-height:1.6}
+.tags{display:flex; gap:5px; flex-wrap:wrap; margin:10px 0 0}
+.tags i{font-style:normal; font-size:10.5px; font-weight:700; color:var(--muted); border:1px solid var(--line);
+  border-radius:7px; padding:2px 7px; background:var(--card2)}
+.cta{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding-top:10px;
+  border-top:1px dashed var(--line)}
+.cta b{font-size:12px; color:var(--red2)}
+.quick{position:relative; z-index:2; display:flex; gap:5px; flex-wrap:wrap; margin-top:8px}
+.quick a{font-size:11px; font-weight:700; border:1px solid var(--line); border-radius:999px; padding:4px 9px;
+  background:var(--card2); color:var(--ink2)}
+.quick a:hover{border-color:var(--red); color:var(--red2); text-decoration:none}
+section.how{margin-top:22px; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
+section.how h2{margin:0 0 8px; font-family:var(--display); font-size:18px}
+ol.steps{margin:0; padding-left:18px; font-size:13.5px; color:var(--ink2)}
+ol.steps li{margin:5px 0}
+ol.steps b{color:var(--ink)}
+footer{margin-top:22px; padding:16px 0 34px; border-top:1px solid var(--line); color:var(--muted); font-size:12px}
+footer p{margin:4px 0}
+footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2); border:1px solid var(--red);
+  border-radius:6px; padding:1px 5px; font-size:11px; margin-right:6px}
+.note{font-size:11.5px; color:var(--muted); line-height:1.6}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="seal" aria-hidden="true">田<br>帖</span>
+    <h1>필드노트 · Field Note</h1>
+    <p class="en">ASIA FIELD HUB · TRAVEL &amp; BUSINESS</p>
+    <p class="lead">환율·알리페이 수수료부터 입장권, 코스 플래너, 번호 핀 동선 지도까지.
+      <b>시안·상하이 204곳</b>과 <b>가고시마 81곳</b>을 2026년 12월 현지 기준으로 정리했습니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <div class="card">
+      <a class="cover" href="../apps/china/xian-shanghai/" aria-label="시안·상하이 허브 열기"></a>
+      <div class="card-top">
+        <span class="han" aria-hidden="true">西安</span>
+        <div style="min-width:0">
+          <h2>시안 · 상하이 中国</h2>
+          <p class="sub">XI'AN &amp; SHANGHAI · 六 TOOLS</p>
+        </div>
+      </div>
+      <div class="nums"><span>204곳</span><span>가이드 38편</span><span>6가지 도구</span></div>
+      <p class="desc">병마용·성벽·화청궁·화산부터 와이탄·루자쭈이·예원·디즈니·주자자오까지.
+        위안↔원 환산과 알리페이 200위안 초과 3% 수수료, 실명 예약이 필요한 티켓, 휴관일까지 한 화면에서 계산합니다.</p>
+      <div class="tags"><i>환율·수수료</i><i>티켓·체험</i><i>체크리스트</i><i>코스 플래너</i><i>동선 지도</i><i>가이드·FAQ</i></div>
+      <div class="cta"><b>시안·상하이 허브 열기 →</b><span class="en" style="font-size:9.5px">204 SPOTS</span></div>
+      <div class="quick">
+        <a href="../apps/china/xian-shanghai/?t=2">티켓·체험 고르기</a>
+        <a href="../apps/china/xian-shanghai/?t=4">코스 플래너</a>
+        <a href="../apps/china/xian-shanghai/?t=5">동선 지도</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <a class="cover" href="../apps/japan/kagoshima/" aria-label="가고시마 허브 열기"></a>
+      <div class="card-top">
+        <span class="han" aria-hidden="true">鹿児島</span>
+        <div style="min-width:0">
+          <h2>가고시마 日本</h2>
+          <p class="sub">KAGOSHIMA · 六 TOOLS</p>
+        </div>
+      </div>
+      <div class="nums"><span>81곳</span><span>가이드 13편</span><span>6가지 도구</span></div>
+      <p class="desc">사쿠라지마·이부스키 온천·기리시마·사쓰마반도·야쿠시마까지. 렌터카 동선과 페리·버스 시간,
+        규슈 신칸센과 공항 접근을 현지 기준으로 묶었습니다.</p>
+      <div class="tags"><i>환율·엔화</i><i>티켓·패스</i><i>체크리스트</i><i>코스 플래너</i><i>동선 지도</i><i>가이드·FAQ</i></div>
+      <div class="cta"><b>가고시마 허브 열기 →</b><span class="en" style="font-size:9.5px">81 SPOTS</span></div>
+      <div class="quick">
+        <a href="../apps/japan/kagoshima/">장소·코스 보기</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="how">
+    <h2>이렇게 씁니다</h2>
+    <ol class="steps">
+      <li><b>02 티켓·체험</b>에서 갈 곳을 고르면 경비 계산서에 바로 더해집니다. 검색창에 ‘야경’, ‘무료’, ‘박물관’처럼 넣으면 1초 만에 걸러집니다.</li>
+      <li><b>04 코스 플래너</b>에서 여행 1일차 요일을 고르면 휴관일과 겹치는 장소에 ⚠️ 경고가 붙습니다. 만든 일정은 <b>공유 링크</b>나 <b>텍스트 일정표</b>로 카톡에 붙여넣을 수 있습니다.</li>
+      <li><b>05 동선 지도</b>에서 출발지와 이동 수단을 고르면 실제 좌표의 번호 핀과 구간 시간이 나오고, 고덕지도·애플지도 길찾기로 바로 넘어갑니다.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="seal2">田帖</span>필드노트 · 아시아 여행·출장 허브 — 2026년 12월 기준 정리, 마지막 갱신 2026-12-08</p>
+    <p class="note">요금·운영시간·휴관일은 현지 사정으로 바뀝니다. 방문 전 공식 채널에서 한 번 더 확인하세요.
+      잘못된 정보는 각 허브의 <b>💬 의견·오류 제보</b> 버튼으로 알려 주시면 바로 고칩니다.</p>
+    <p class="note">이 사이트의 광고·제휴 자리는 표시(AD)되어 있으며, 제휴 링크를 통한 예약에는 수수료가 붙을 수 있습니다.
+      가격은 공식가 기준으로 정리했습니다. 개인정보는 수집·보관하지 않습니다.</p>
+    <p class="note"><a href="../sitemap.xml">사이트맵</a></p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"필드노트 — 아시아 여행·출장 허브",
+"url":"https://blue-sky80.github.io/work-automation/apps/","inLanguage":"ko-KR",
+"description":"시안·상하이 204곳과 가고시마 81곳의 환율·티켓·코스·동선 도구와 현지 가이드.",
+"hasPart":[
+ {"@type":"WebSite","name":"시안·상하이 여행·출장 허브","url":"https://blue-sky80.github.io/work-automation/apps/china/xian-shanghai/"},
+ {"@type":"WebSite","name":"가고시마 여행·출장 허브","url":"https://blue-sky80.github.io/work-automation/apps/japan/kagoshima/"}]}
+</script>
+</body>
+</html>
