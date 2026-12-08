@@ -2856,6 +2856,11 @@ function renderPd(id){
   h += '<div class="pd-opts">' + t.opts.map(function(o, i){
     var p = d.opt[i] || {}, on = (sel[id] === i);
     var mark = multi ? ["①","②","③","④"][i] : "•";
+    var vsx = p.vs;
+    if(!vsx && multi && i > 0){
+      var d0 = o.f - t.opts[0].f;
+      vsx = "①(" + (t.opts[0].f ? yen(t.opts[0].f) : "무료") + ")와 " + (d0 === 0 ? "같은 값입니다" : yen(Math.abs(d0)) + (d0 > 0 ? " 더 비쌉니다" : " 쌉니다"));
+    }
     return '<div class="pdopt' + (on ? ' on' : '') + '" data-pdopt="' + i + '">'
       + '<label class="pdopt-h"><input type="checkbox" data-mtk="' + id + '" data-mopt="' + i + '"' + (on ? ' checked' : '') + '>'
       + '<span class="pdopt-mark">' + mark + '</span><span class="pdopt-n">' + esc(o.l) + '</span>'
@@ -2863,7 +2868,7 @@ function renderPd(id){
       + '<dl class="pdopt-d">'
       + '<div><dt>포함</dt><dd>' + esc(p.inc || '') + '</dd></div>'
       + '<div><dt>포함 안 됨</dt><dd>' + esc(p.exc || '') + '</dd></div>'
-      + (p.vs ? '<div class="vs"><dt>옵션 차이</dt><dd>' + esc(p.vs) + '</dd></div>' : '')
+      + (vsx ? '<div class="vs"><dt>옵션 차이</dt><dd>' + esc(vsx) + '</dd></div>' : '')
       + '<div><dt>맞는 분</dt><dd>' + esc(p.fit || '') + '</dd></div>'
       + '<div><dt>구매·예약</dt><dd>' + esc(p.buy || '') + '</dd></div>'
       + '</dl></div>';
