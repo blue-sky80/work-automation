@@ -30,7 +30,7 @@ HUBS = {
                  "the Satsuma peninsula and Yakushima — plus a yen budget sheet, course planner, route map and 13 field guides."),
         "out": "en/apps/japan/kagoshima/index.html",
         "ko_out": "apps/japan/kagoshima/index.html",
-        "guide_base": "/apps/japan/kagoshima/guides/",
+        "guide_base": "/en/apps/japan/kagoshima/guides/",
     },
     "china": {
         "url": "/en/apps/china/xian-shanghai/",
@@ -40,7 +40,7 @@ HUBS = {
                  "terracotta tickets and opening hours, a traveler/resident course planner, a numbered-pin route map and 39 field guides."),
         "out": "en/apps/china/xian-shanghai/index.html",
         "ko_out": "apps/china/xian-shanghai/index.html",
-        "guide_base": "/apps/china/xian-shanghai/guides/",
+        "guide_base": "/en/apps/china/xian-shanghai/guides/",
     },
 }
 
