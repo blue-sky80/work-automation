@@ -32,7 +32,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def run(base: str, path: str, places: int, guides: int, screenshots: list[str]) -> list[str]:
+def run(base: str, path: str, places: int, guides: int, screenshots: list[str], term: str = "temple") -> list[str]:
     fails: list[str] = []
     socketserver.TCPServer.allow_reuse_address = True
     httpd = socketserver.ThreadingTCPServer(("127.0.0.1", PORT), functools.partial(Quiet, directory=str(ROOT)))
@@ -63,17 +63,17 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str]) 
                     fails.append(f"view {v} lost cards")
 
             # category filter + search
-            page.click('[data-cat="city"]')
+            page.locator("[data-cat]").nth(1).click()
             page.wait_for_timeout(120)
             n_city = page.locator("#spotList .spot").count()
             if n_city == 0 or n_city == places:
                 fails.append(f"category filter returned {n_city}")
             page.click('[data-cat="all"]')
-            page.fill("#search", "sand bath")
+            page.fill("#search", term)
             page.wait_for_timeout(200)
             n_s = page.locator("#spotList .spot").count()
             if n_s == 0:
-                fails.append("search 'sand bath' returned nothing")
+                fails.append(f"search {term!r} returned nothing")
             page.click("#searchClear")
             page.wait_for_timeout(150)
             if page.locator("#spotList .spot").count() != places:
@@ -186,8 +186,9 @@ def main() -> int:
     ap.add_argument("--places", type=int, required=True)
     ap.add_argument("--guides", type=int, required=True)
     ap.add_argument("--screenshots", nargs="*", default=[])
+    ap.add_argument("--term", default="temple")
     a = ap.parse_args()
-    fails = run("", a.path, a.places, a.guides, a.screenshots)
+    fails = run("", a.path, a.places, a.guides, a.screenshots, a.term)
     if fails:
         print("FAILURES")
         for f in fails:
