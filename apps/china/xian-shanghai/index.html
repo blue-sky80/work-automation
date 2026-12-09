@@ -1727,9 +1727,9 @@ window.XH_ENRICH={"bmy":{"prac":{"open":"동계(11/16~3/15) 08:30~18:00 · 16:30
       <div class="rate-row">
         <label class="field" for="rate">
           <span>적용 환율 (원/위안)</span>
-          <input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="197" aria-describedby="rateHint">
+          <input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="198" aria-describedby="rateHint">
         </label>
-        <div class="rate-note" id="rateHint">1위안 = <b><span id="rateVal">197원</span></b></div>
+        <div class="rate-note" id="rateHint">1위안 = <b><span id="rateVal">198원</span></b></div>
       </div>
       <div class="conv-grid">
         <div class="conv-box">
@@ -1785,11 +1785,11 @@ window.XH_ENRICH={"bmy":{"prac":{"open":"동계(11/16~3/15) 08:30~18:00 · 16:30
       <div class="rt-sum">
         <p class="rt-eyebrow" id="rtEyebrow">RATE TREND · 최근 10영업일</p>
         <h3 class="rt-title" id="rt-h">최근 위안화 환율 추이 <span>CNY→KRW</span></h3>
-        <p class="rt-now"><b id="rtNow">196.96<em>원</em></b><span class="rt-delta dn" id="rtDelta">▼ 0.59원</span></p>
+        <p class="rt-now"><b id="rtNow">198.31<em>원</em></b><span class="rt-delta up" id="rtDelta">▲ 1.35원 (+0.69%)</span></p>
         <dl class="rt-stats">
           <div class="rt-stat"><dt>최저</dt><dd id="rtMin">196.96<em>12/08</em></dd></div>
           <div class="rt-stat"><dt>최고</dt><dd id="rtMax">201.76<em>11/24</em></dd></div>
-          <div class="rt-stat"><dt>기간 변동</dt><dd id="rtRange" class="dn">−4.80<em>−2.38%</em></dd></div>
+          <div class="rt-stat"><dt>기간 변동</dt><dd id="rtRange" class="dn">−3.45<em>−1.71%</em></dd></div>
         </dl>
       </div>
       <div class="rt-plot" id="rtPlot">
@@ -1797,7 +1797,7 @@ window.XH_ENRICH={"bmy":{"prac":{"open":"동계(11/16~3/15) 08:30~18:00 · 16:30
         <div class="rt-tip" id="rtTip" hidden></div>
       </div>
     </div>
-    <p class="rt-foot">한국수출입은행 고시 매매기준율(CNH) · <span id="rtAsOf">2026-12-08</span> 기준. 점에 마우스를 올리거나 눌러 날짜별 환율을 봅니다. 위 적용 환율 칸은 반올림한 197원에서 시작하고, 직접 고쳐 쓸 수 있습니다.</p>
+    <p class="rt-foot">한국수출입은행 고시 매매기준율(CNH) · <span id="rtAsOf">2026-12-08</span> 기준. 점에 마우스를 올리거나 눌러 날짜별 환율을 봅니다. 위 적용 환율 칸은 반올림한 198원에서 시작하고, 직접 고쳐 쓸 수 있습니다.</p>
   </section>
 
   <!-- BUDGET -->
@@ -4144,7 +4144,7 @@ var groupNum = function(n,dec){
   return Number(n).toLocaleString("ko-KR",{maximumFractionDigits: dec?2:0});
 };
 
-var rate = clampNum(LS.get("xh.rate","197"),0.01,10000,197);
+var rate = clampNum(LS.get("xh.rate","198"),0.01,10000,198);
 var RG = LS.get("xh.region","xian") === "sh" ? "sh" : "xian";
 var PACK_READY = false;
 
@@ -8269,6 +8269,8 @@ function installNewSpots(){
     SHMP_AREAS.push({v:"wide", n:a[2], c:[a[0],a[1]], r:[4,3]});
   });
   /* 검증용 읽기 전용 사본 */
+  /* 보기 기준(지역·등급) 그룹핑용 읽기 전용 사본 */
+  window.XH_CPDATA = { xian: XREF.CP, sh: SHCP };
   window.XH_SPOTS = {
     xian: { cp: XREF.CP.map(function(p){ return {id:p.id, cat:p.cat}; }), mp: MP_SPOT },
     sh:   { cp: SHCP.map(function(p){ return {id:p.id, cat:p.cat}; }), mp: SHMP_SPOT }
@@ -9283,7 +9285,8 @@ var RATE_HISTORY = [
   {d:"2026-12-03", r:199.06},
   {d:"2026-12-04", r:198.33},
   {d:"2026-12-07", r:197.55},
-  {d:"2026-12-08", r:196.96}
+  {d:"2026-12-08", r:196.96},
+  {d:"2026-12-09", r:198.31}
 ];
 (function(){
   var host = document.getElementById("rateTrend");
@@ -9988,5 +9991,847 @@ var SPOT_GLAB = {1:"1등급 · 꼭 가야 할 곳", 2:"2등급 · 추천", 3:"3�
   }
 })();
 </script>
+<!-- SPOT-REVIEWS:START 내 추천·별점·한 줄 후기 (양쪽 허브 공통 블록) -->
+<style>
+/* ==== 내 추천 · 별점 · 한 줄 후기 ==== */
+.srv-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 9px;min-width:0}
+.srv-view{margin:0 0 8px;padding:0 0 8px;border-bottom:1px dashed var(--line-soft,var(--line,#d7c6a7))}
+.srv-view button[aria-pressed="true"]{background:var(--ink,#231b13);border-color:var(--ink,#231b13);color:var(--paper,#f6f1e7)}
+.srv-groups{display:block;min-width:0}
+.srv-grp{margin:0 0 6px;min-width:0}
+.srv-grp>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 11px;cursor:pointer;border:1px solid var(--line,var(--line2,#d7c6a7));border-radius:12px;background:var(--card-2,var(--paper2,#f5edde));font-size:12.5px;font-weight:800;color:var(--ink,#231b13)}
+.srv-grp>summary::-webkit-details-marker{display:none}
+.srv-grp>summary .sg-l{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srv-grp>summary .sg-n{margin-left:auto;flex:none;font-family:var(--mono,ui-monospace,monospace);font-size:10px;font-weight:700;color:var(--muted,var(--ash,#6f6b62))}
+.srv-grp>summary .sg-c{flex:none;width:7px;height:7px;border-right:1.6px solid var(--muted,var(--ash,#6f6b62));border-bottom:1.6px solid var(--muted,var(--ash,#6f6b62));transform:rotate(45deg);margin:-3px 2px 0 0}
+.srv-grp[open]>summary{border-radius:12px 12px 0 0;border-bottom-style:dashed}
+.srv-grp[open]>summary .sg-c{transform:rotate(-135deg);margin-top:3px}
+.srv-gbody{display:grid;gap:6px;padding:6px 0 4px;min-width:0}
+.srv-grp[hidden]{display:none}
+.srv-filter .srv-ft{font-family:var(--mono,ui-monospace,monospace);font-size:9.5px;letter-spacing:.1em;color:var(--muted,var(--ash,#6f6b62))}
+.srv-filter button{appearance:none;border:1px solid var(--line,var(--line2,#d7c6a7));background:var(--card,#fffdf7);color:var(--ink-soft,var(--ink2,#463a2c));font:inherit;font-size:11.5px;font-weight:700;line-height:1.2;padding:6px 10px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.srv-filter button b{font-family:var(--mono,ui-monospace,monospace);font-size:10px;font-weight:700;color:inherit;opacity:.7}
+.srv-filter button[aria-pressed="true"]{background:var(--red,var(--ember,#ad3a2c));border-color:var(--red,var(--ember,#ad3a2c));color:#fff}
+.srv-filter button[aria-pressed="true"] b{opacity:.85;color:#fff}
+.tkg.srv-off{display:none !important}
+.srv-sum{display:flex;align-items:center;gap:4px;grid-column:2;grid-row:2;justify-self:end;min-width:0}
+.srv-sum-rec{appearance:none;flex:none;border:1px solid var(--line,var(--line2,#d7c6a7));background:var(--card,#fffdf7);color:var(--ink-soft,var(--ink2,#463a2c));font-size:12px;font-family:inherit;line-height:1;padding:3px 5px;border-radius:999px;cursor:pointer;opacity:.7}
+.srv-sum-rec.on{background:var(--red,var(--ember,#ad3a2c));border-color:var(--red,var(--ember,#ad3a2c));color:#fff;opacity:1}
+.srv-mini{flex:none;font-family:var(--mono,ui-monospace,monospace);font-size:9.5px;font-weight:700;color:var(--gold,#a3781f);white-space:nowrap}
+.srv-mini[hidden]{display:none}
+.srv-block{margin-top:8px;padding:9px 10px 10px;border:1px solid var(--line-soft,var(--line,#d7c6a7));border-radius:12px;background:var(--card-2,var(--paper2,#f5edde));min-width:0}
+.srv-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0 0 7px}
+.srv-hd b{font-size:11.5px;line-height:1.4;color:var(--ink,#231b13);letter-spacing:.01em;font-weight:700}
+.srv-msg{font-size:10.5px;line-height:1.4;color:var(--red,var(--ember,#ad3a2c));text-align:right;font-weight:700}
+.srv-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.srv-rec{appearance:none;border:1px solid var(--line,var(--line2,#d7c6a7));background:var(--card,#fffdf7);color:var(--ink-soft,var(--ink2,#463a2c));font:inherit;font-size:11.5px;font-weight:700;padding:6px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.srv-rec.on{background:var(--red,var(--ember,#ad3a2c));border-color:var(--red,var(--ember,#ad3a2c));color:#fff}
+.srv-stars{display:inline-flex;gap:1px}
+.srv-stars button{appearance:none;border:0;background:transparent;padding:1px 2px;font-size:19px;line-height:1;color:var(--line,var(--line2,#c9bda7));cursor:pointer}
+.srv-stars button.on{color:var(--gold,#a3781f)}
+.srv-val{font-family:var(--mono,ui-monospace,monospace);font-size:10.5px;color:var(--muted,var(--ash,#6f6b62))}
+.srv-ta{display:block;width:100%;min-height:42px;margin-top:7px;padding:7px 9px;border:1px solid var(--line,var(--line2,#d7c6a7));border-radius:9px;background:var(--card,#fffdf7);color:var(--ink,#231b13);font:inherit;font-size:12.5px;line-height:1.5;resize:vertical}
+.srv-ta::placeholder{color:var(--muted,var(--ash,#8a8578));opacity:.85}
+.srv-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.srv-act button{appearance:none;border:1px solid var(--line,var(--line2,#d7c6a7));background:var(--card,#fffdf7);color:var(--ink-soft,var(--ink2,#463a2c));font:inherit;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:9px;cursor:pointer}
+.srv-save{border-color:var(--red,var(--ember,#ad3a2c));color:var(--red,var(--ember,#ad3a2c))}
+.srv-share{color:var(--jade,var(--sea,#2b6659))}
+.srv-del{color:var(--muted,var(--ash,#6f6b62))}
+.srv-del.armed{border-color:var(--red,var(--ember,#ad3a2c));color:var(--red,var(--ember,#ad3a2c));font-weight:800}
+.srv-saved{margin:6px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted,var(--ash,#6f6b62))}
+@media (max-width:380px){ .srv-stars button{font-size:17px} .srv-filter button{font-size:11px;padding:5px 8px} }
+</style>
+<script>
+/* ============================================================
+   내 추천(👍) · 별점(⭐ 1~5) · 한 줄 후기(✍)
+   - 저장: 이 브라우저 localStorage, 장소 1곳당 키 1개
+     중국 허브  xh_spot_review:<장소ID>
+     일본 허브  kg_spot_review:<장소ID>
+   - 카드 요약의 👍 · 카드 본문 · 상세 모달의 같은 UI가 한 값을 공유
+   - 목록 위 [전체 / 👍 내 추천 / ⭐ 내 평가] 필터
+   - 상세의 [이 후기 운영자에게 공유] → 기존 비공개 제보 모달에 초안 채움
+
+   새 장소를 넣을 때(4가지 구분에 자동 반영)
+   - 일본: TICKETS 항목에 {cat:"권역", c2:"카테고리", ...} — c2는 volcano|onsen|history|food|move
+   - 중국: CP/SHCP 또는 XH_NEW 항목에 {cat, area} — area는 CPAREA/SHAREA 키
+   - 등급은 카드의 data-grd(일본)·data-grade(중국), 별점·추천은 이 브라우저 저장값을 읽는다.
+   ============================================================ */
+(function(){
+"use strict";
+var JP = !!document.getElementById("pdDlg");
+var NS = JP ? "kg_spot_review:" : "xh_spot_review:";
+var CARD_SEL = JP ? "#tkList details.tkg" : "#xianTickets details.tkg, #shTickets details.tkg";
+var BODY_SEL = JP ? ".body" : ".tkg-body";
+var ANCHOR_SEL = JP ? ".tkmini" : ".tkg-info";
+var MAXLEN = 120;
+var SCOPES = [
+  {key:"xian", cards:"#xianTickets details.tkg"},
+  {key:"sh",   cards:"#shTickets details.tkg"},
+  {key:"kg",   cards:"#tkList details.tkg"}
+];
+var fMode = "all";
+var drafts = {};
+var armed = {};
+var jpLabelOwned = false;
+
+function $(s){ return document.querySelector(s); }
+function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function esc(t){ return String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function qid(id){ return String(id).replace(/["\\]/g, "\\$&"); }
+
+/* ---------- 저장 ---------- */
+function norm(o){
+  o = o || {};
+  var s = parseInt(o.s, 10); if(!(s >= 0 && s <= 5)) s = 0;
+  return {
+    r: o.r ? 1 : 0,
+    s: s,
+    t: typeof o.t === "string" ? o.t.slice(0, MAXLEN) : "",
+    at: typeof o.at === "string" ? o.at : ""
+  };
+}
+function read(id){
+  try{ var raw = localStorage.getItem(NS + id); return raw ? norm(JSON.parse(raw)) : norm(null); }
+  catch(e){ return norm(null); }
+}
+function has(v){ return !!(v && (v.r || v.s || v.t)); }
+function draftOf(id){ return (id in drafts) ? drafts[id] : read(id).t; }
+function write(id, patch){
+  var v = read(id);
+  if(patch.r != null) v.r = patch.r ? 1 : 0;
+  if(patch.s != null) v.s = Math.max(0, Math.min(5, parseInt(patch.s, 10) || 0));
+  if(patch.t != null) v.t = String(patch.t).slice(0, MAXLEN);
+  v = norm(v);
+  v.at = new Date().toISOString();
+  drafts[id] = v.t;
+  try{
+    if(has(v)) localStorage.setItem(NS + id, JSON.stringify(v));
+    else localStorage.removeItem(NS + id);
+  }catch(e){}
+  return v;
+}
+function wipe(id){
+  try{ localStorage.removeItem(NS + id); }catch(e){}
+  drafts[id] = "";
+  return norm(null);
+}
+function syncDrafts(){
+  $$("[data-srv-text]").forEach(function(el){ drafts[el.getAttribute("data-srv-text")] = el.value; });
+}
+function fmtAt(iso){
+  if(!iso) return "";
+  var d = new Date(iso); if(isNaN(d.getTime())) return "";
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return (d.getMonth() + 1) + "/" + d.getDate() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+/* ---------- 조각 ---------- */
+function miniText(v){
+  if(!v) return "";
+  if(v.s && v.t) return "★" + v.s + " ✍";
+  if(v.s) return "★" + v.s;
+  if(v.t) return "✍";
+  return "";
+}
+function savedLine(v){
+  if(!has(v)) return "이 브라우저에만 저장됩니다 · 새로고침해도 그대로 남아요";
+  var b = [];
+  if(v.r) b.push("👍 추천");
+  if(v.s) b.push("★" + v.s);
+  if(v.t) b.push("✍ 후기");
+  return "저장됨 · " + b.join(" · ") + (v.at ? " · " + fmtAt(v.at) : "");
+}
+function starsHtml(id, s){
+  var h = '<span class="srv-stars" role="group" aria-label="별점 1~5점">';
+  for(var k = 1; k <= 5; k++){
+    h += '<button type="button" class="' + (k <= s ? "on" : "") + '" data-srv-star="' + k + '" data-srv-id="' + esc(id) + '"' +
+      ' aria-label="' + k + '점"' + (k === s ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>★</button>';
+  }
+  return h + '</span>';
+}
+function blockHtml(id){
+  var v = read(id), d = draftOf(id);
+  var h = '<div class="srv-block" data-srv-block="' + esc(id) + '">';
+  h += '<div class="srv-hd"><b>👍 추천 · ⭐ 별점 · ✍ 한 줄 후기</b><span class="srv-msg" data-srv-msg="' + esc(id) + '"></span></div>';
+  h += '<div class="srv-row">';
+  h += '<button type="button" class="srv-rec' + (v.r ? " on" : "") + '" data-srv-rec="' + esc(id) + '" aria-pressed="' + (v.r ? "true" : "false") + '">' + (v.r ? "👍 추천함" : "👍 추천") + '</button>';
+  h += starsHtml(id, v.s);
+  h += '<span class="srv-val">' + (v.s ? v.s + "점" : "별점 없음") + '</span>';
+  h += '</div>';
+  h += '<textarea class="srv-ta" data-srv-text="' + esc(id) + '" maxlength="' + MAXLEN + '" rows="2" aria-label="한 줄 후기" placeholder="한 줄 후기 — 좋았던 점, 아쉬웠던 점을 짧게">' + esc(d) + '</textarea>';
+  h += '<div class="srv-act">';
+  h += '<button type="button" class="srv-save" data-srv-save="' + esc(id) + '">후기 저장</button>';
+  h += '<button type="button" class="srv-del" data-srv-del="' + esc(id) + '">전체 삭제</button>';
+  h += '<button type="button" class="srv-share" data-srv-share="' + esc(id) + '">이 후기 운영자에게 공유</button>';
+  h += '</div>';
+  h += '<p class="srv-saved" data-srv-saved="' + esc(id) + '">' + savedLine(v) + '</p>';
+  return h + '</div>';
+}
+function msg(id, text){
+  $$('[data-srv-msg="' + qid(id) + '"]').forEach(function(el){ el.textContent = text || ""; });
+}
+
+/* ---------- 카드/모달 ---------- */
+function decorate(card){
+  var id = card.getAttribute("data-key");
+  if(!id) return;
+  var sum = card.querySelector("summary");
+  if(sum && !sum.querySelector(".srv-sum-rec")){
+    var v = read(id), mt = miniText(v);
+    var rec = document.createElement("button");
+    rec.type = "button";
+    rec.className = "srv-sum-rec" + (v.r ? " on" : "");
+    rec.setAttribute("data-srv-rec", id);
+    rec.setAttribute("aria-pressed", v.r ? "true" : "false");
+    rec.title = "내 추천";
+    rec.setAttribute("aria-label", "내 추천");
+    rec.textContent = "👍";
+    var mini = document.createElement("span");
+    mini.className = "srv-mini";
+    mini.setAttribute("data-srv-mini", id);
+    mini.textContent = mt;
+    if(!mt) mini.setAttribute("hidden", "");
+    if(JP){
+      /* 요약 2행 2열 칸에 상세 버튼과 나란히 */
+      var tk = sum.querySelector(".tkmini");
+      var wrap = document.createElement("span");
+      wrap.className = "srv-sum";
+      wrap.appendChild(mini);
+      wrap.appendChild(rec);
+      if(tk){ tk.parentNode.insertBefore(wrap, tk); wrap.appendChild(tk); }
+      else sum.appendChild(wrap);
+    } else {
+      var anchor = sum.querySelector(ANCHOR_SEL);
+      if(anchor){
+        anchor.parentNode.insertBefore(rec, anchor);
+        anchor.parentNode.insertBefore(mini, anchor);
+      } else {
+        sum.appendChild(rec);
+        sum.appendChild(mini);
+      }
+    }
+  }
+  var body = card.querySelector(BODY_SEL);
+  if(body && !body.querySelector(".srv-block")) body.insertAdjacentHTML("beforeend", blockHtml(id));
+}
+function paint(id){
+  var v = read(id), mt = miniText(v);
+  $$('.tkg[data-key="' + qid(id) + '"]').forEach(function(card){
+    var r = card.querySelector(".srv-sum-rec");
+    if(r){ r.classList.toggle("on", !!v.r); r.setAttribute("aria-pressed", v.r ? "true" : "false"); }
+    var m = card.querySelector(".srv-mini");
+    if(m){ m.textContent = mt; if(mt) m.removeAttribute("hidden"); else m.setAttribute("hidden", ""); }
+    var b = card.querySelector(".srv-block");
+    if(b) b.outerHTML = blockHtml(id);
+  });
+  var db = document.getElementById(JP ? "pdBody" : "xhInfoBody");
+  if(db){
+    var bb = db.querySelector('.srv-block[data-srv-block="' + qid(id) + '"]');
+    if(bb) bb.outerHTML = blockHtml(id);
+  }
+  paintCounts();
+  if(fMode !== "all"){ applyFilter(); }
+  if(viewMode === "rate"){ queue(); }
+  else syncAllGroups();
+}
+function injectDetail(id){
+  if(!id) return;
+  var host = document.getElementById(JP ? "pdBody" : "xhInfoBody");
+  if(!host) return;
+  var ex = host.querySelector(".srv-block");
+  if(ex) ex.parentNode.removeChild(ex);
+  host.insertAdjacentHTML("beforeend", blockHtml(id));
+}
+
+/* ---------- 필터 ---------- */
+function cardsOf(scope){ return $$(scope.cards); }
+function mountFilters(){
+  SCOPES.forEach(function(s){
+    if(!$(s.cards.split(" ")[0])) return;
+    if($('.srv-filter[data-srv-scope="' + s.key + '"]')) return;
+    var host = $(s.cards.split(" ")[0]);
+    if(!host) return;
+    var vbar = host.querySelector(".srv-view");
+    var bar = document.createElement("div");
+    bar.className = "srv-filter";
+    bar.setAttribute("data-srv-scope", s.key);
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "내 평가 필터");
+    bar.innerHTML = '<span class="srv-ft">내 기록</span>' +
+      '<button type="button" data-srv-filter="all">전체</button>' +
+      '<button type="button" data-srv-filter="rec">👍 내 추천 <b>0</b></button>' +
+      '<button type="button" data-srv-filter="rated">⭐ 내 평가 <b>0</b></button>';
+    if(s.key === "kg"){
+      host.parentNode.insertBefore(bar, host);
+    } else if(vbar && vbar.parentNode){
+      vbar.parentNode.insertBefore(bar, vbar.nextSibling);
+    } else {
+      var gr = host.querySelector(".tkg-grades");
+      if(gr && gr.parentNode) gr.parentNode.insertBefore(bar, gr.nextSibling);
+      else host.insertBefore(bar, host.firstChild);
+    }
+  });
+}
+function paintCounts(){
+  SCOPES.forEach(function(s){
+    var bar = $('.srv-filter[data-srv-scope="' + s.key + '"]');
+    if(!bar) return;
+    var rec = 0, rated = 0;
+    cardsOf(s).forEach(function(c){
+      var v = read(c.getAttribute("data-key"));
+      if(v.r) rec++;
+      if(v.s || v.t) rated++;
+    });
+    var br = bar.querySelector('[data-srv-filter="rec"] b'); if(br) br.textContent = rec;
+    var bt = bar.querySelector('[data-srv-filter="rated"] b'); if(bt) bt.textContent = rated;
+    Array.prototype.forEach.call(bar.querySelectorAll("[data-srv-filter]"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-srv-filter") === fMode ? "true" : "false");
+    });
+  });
+}
+function applyFilter(){
+  SCOPES.forEach(function(s){
+    cardsOf(s).forEach(function(c){
+      var v = read(c.getAttribute("data-key"));
+      var show = fMode === "all" || (fMode === "rec" ? !!v.r : !!(v.s || v.t));
+      c.classList.toggle("srv-off", !show);
+    });
+  });
+  jpLabel();
+}
+function jpLabel(){
+  if(!JP) return;
+  var cards = $$('#tkList details.tkg');
+  var info = document.getElementById("tkFilterInfo"), fi = document.getElementById("tkFindInfo");
+  if(fMode === "all"){
+    if(jpLabelOwned){
+      jpLabelOwned = false;
+      var chip = document.querySelector('#tkChips .chip[aria-pressed="true"]') || document.querySelector('#tkChips .chip[data-cat="all"]');
+      if(chip) chip.click();
+    }
+    return;
+  }
+  var shown = 0;
+  cards.forEach(function(c){ if(c.style.display !== "none" && !c.classList.contains("srv-off")) shown++; });
+  if(info) info.textContent = "내 기록 " + shown + " / " + cards.length + "곳";
+  if(fi) fi.innerHTML = "내 기록 <b>" + shown + "</b>곳 / " + cards.length + "곳";
+  jpLabelOwned = true;
+}
+
+/* ---------- 공유 ---------- */
+function spotName(id){
+  if(JP){
+    var c = document.querySelector('#tkList details.tkg[data-key="' + qid(id) + '"]');
+    if(c){
+      var nm = c.querySelector(".nm");
+      if(nm && nm.firstChild && nm.firstChild.nodeType === 3){
+        var s = nm.firstChild.nodeValue.trim();
+        if(s) return s;
+      }
+      if(nm) return (nm.textContent || "").trim().split(" ")[0];
+    }
+    var ti = document.getElementById("pdTitle");
+    if(ti && ti.textContent) return ti.textContent.trim();
+    return id;
+  }
+  var card = document.querySelector('.tkg[data-key="' + qid(id) + '"]');
+  var dn = card && card.getAttribute("data-name");
+  return dn || id;
+}
+function shareText(id, v){
+  var lines = ["[내 후기] " + spotName(id)];
+  lines.push("👍 추천: " + (v.r ? "추천함" : "표시 안 함"));
+  lines.push("⭐ 별점: " + (v.s ? "★" + v.s + " / 5" : "없음"));
+  if(v.t) lines.push("✍ 후기: " + v.t);
+  lines.push("장소 ID: " + id + " · 기록 시각: " + (v.at ? fmtAt(v.at) : "-"));
+  return lines.join("\n");
+}
+function share(id){
+  syncDrafts();
+  var v = read(id);
+  if(!has(v)){ msg(id, "추천·별점·후기를 먼저 남겨 주세요"); return; }
+  var txt = shareText(id, v), name = spotName(id);
+  if(JP){
+    var openBtn = document.querySelector("[data-fb-open]");
+    if(!openBtn){ msg(id, "제보 창을 열 수 없습니다"); return; }
+    openBtn.click();
+    setTimeout(function(){
+      var kind = document.querySelector('#fbKind button[data-kind="개선 의견"]');
+      if(kind) kind.click();
+      var spot = document.getElementById("fbSpot");
+      if(spot){ try{ spot.value = id; }catch(e){} }
+      var body = document.getElementById("fbBody");
+      if(body){ body.value = txt; body.dispatchEvent(new Event("input", {bubbles:true})); try{ body.focus(); }catch(e){} }
+    }, 90);
+  } else {
+    var fab = document.getElementById("fbFab");
+    if(!fab){ msg(id, "제보 창을 열 수 없습니다"); return; }
+    fab.click();
+    setTimeout(function(){
+      var sel = document.getElementById("fbKind");
+      if(sel && sel.tagName === "SELECT"){
+        var found = false;
+        for(var i = 0; i < sel.options.length; i++){ if(sel.options[i].value === "후기 공유") found = true; }
+        if(!found){
+          var o = document.createElement("option");
+          o.value = "후기 공유"; o.textContent = "✍️ 내 후기 공유";
+          sel.appendChild(o);
+        }
+        sel.value = "후기 공유";
+      }
+      var place = document.getElementById("fbPlace");
+      if(place) place.value = name;
+      var ta = document.getElementById("fbText");
+      if(ta){ ta.value = txt; ta.dispatchEvent(new Event("input", {bubbles:true})); try{ ta.focus(); }catch(e){} }
+      var m = document.getElementById("fbMsg");
+      if(m){ m.hidden = false; m.className = "fb-msg"; m.textContent = "내 추천·별점·후기를 초안으로 채웠습니다. 확인하고 보내 주세요."; }
+    }, 90);
+  }
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener("input", function(e){
+  var el = e.target;
+  if(!el || !el.getAttribute) return;
+  var id = el.getAttribute("data-srv-text");
+  if(id != null) drafts[id] = el.value;
+}, true);
+
+document.addEventListener("click", function(e){
+  var t = e.target;
+  if(!t || !t.closest) return;
+  var el, id, v;
+  if((el = t.closest("[data-srv-view]"))){
+    e.preventDefault();
+    viewMode = el.getAttribute("data-srv-view");
+    paintViewBar();
+    applyView(true);
+    paintCounts();
+    if(fMode !== "all") applyFilter();
+    return;
+  }
+  if((el = t.closest("[data-srv-filter]"))){
+    e.preventDefault();
+    var f = el.getAttribute("data-srv-filter");
+    fMode = (f !== "all" && fMode === f) ? "all" : f;
+    applyFilter(); paintCounts();
+    return;
+  }
+  if((el = t.closest("[data-srv-rec]"))){
+    e.preventDefault(); e.stopPropagation();
+    id = el.getAttribute("data-srv-rec");
+    syncDrafts();
+    v = read(id);
+    write(id, {r: v.r ? 0 : 1, t: draftOf(id)});
+    paint(id);
+    return;
+  }
+  if((el = t.closest("[data-srv-star]"))){
+    e.preventDefault(); e.stopPropagation();
+    id = el.getAttribute("data-srv-id");
+    var k = parseInt(el.getAttribute("data-srv-star"), 10) || 0;
+    syncDrafts();
+    v = read(id);
+    write(id, {s: (v.s === k ? 0 : k), t: draftOf(id)});
+    paint(id);
+    return;
+  }
+  if((el = t.closest("[data-srv-save]"))){
+    e.preventDefault(); e.stopPropagation();
+    id = el.getAttribute("data-srv-save");
+    var box = el.closest(".srv-block");
+    var ta = box && box.querySelector("[data-srv-text]");
+    var val = (ta ? ta.value : draftOf(id));
+    drafts[id] = val;
+    write(id, {t: val});
+    paint(id);
+    msg(id, "저장했습니다");
+    return;
+  }
+  if((el = t.closest("[data-srv-del]"))){
+    e.preventDefault(); e.stopPropagation();
+    id = el.getAttribute("data-srv-del");
+    if(armed[id]){
+      armed[id] = 0;
+      wipe(id);
+      paint(id);
+      msg(id, "삭제했습니다");
+    } else {
+      armed[id] = 1;
+      el.classList.add("armed");
+      el.textContent = "정말 삭제할까요?";
+      setTimeout(function(){
+        if(!armed[id]) return;
+        armed[id] = 0;
+        $$('[data-srv-del="' + qid(id) + '"]').forEach(function(b){ b.classList.remove("armed"); b.textContent = "전체 삭제"; });
+      }, 4000);
+    }
+    return;
+  }
+  if((el = t.closest("[data-srv-share]"))){
+    e.preventDefault(); e.stopPropagation();
+    share(el.getAttribute("data-srv-share"));
+    return;
+  }
+}, true);
+
+/* 상세 모달에 같은 블록 넣기 */
+document.addEventListener("click", function(e){
+  var t = e.target;
+  if(!t || !t.closest) return;
+  var b = t.closest(JP ? "[data-pd],[data-pdopen]" : "[data-info]");
+  if(!b) return;
+  var id = JP ? (b.getAttribute("data-pd") || b.getAttribute("data-pdopen")) : b.getAttribute("data-info");
+  if(!id) return;
+  setTimeout(function(){ injectDetail(id); }, 0);
+}, true);
+
+/* ============================================================
+   보기 기준 (📂 카테고리 · 📍 지역 · 🏅 등급 · ⭐ 별점/추천)
+   - 장소 데이터의 category(cat/c2) · area · tier(grade)를 그대로 읽어 묶는다.
+   - 중국: XP_CPDATA(XREF.CP / SHCP) + XH_NEW.area,  일본: KG_TICKETS.c2/cat + data-grd
+   ============================================================ */
+var VIEWS = [
+  {k:"cat",   ic:"📂", t:"카테고리 구분"},
+  {k:"area",  ic:"📍", t:"지역 구분"},
+  {k:"grade", ic:"🏅", t:"추천등급 구분"},
+  {k:"rate",  ic:"⭐", t:"별점·추천 구분"}
+];
+var KG_CATS = [
+  {k:"volcano", ic:"🌋", t:"화산·자연·절경"},
+  {k:"onsen",   ic:"♨️", t:"온천·휴양"},
+  {k:"history", ic:"🏯", t:"역사·문화·박물관"},
+  {k:"food",    ic:"🍽️", t:"미식·시장·쇼핑"},
+  {k:"move",    ic:"⛴️", t:"교통·관광·체험"},
+  {k:"etc",     ic:"📌", t:"그 밖"}
+];
+var KG_REGIONS = [
+  {k:"city",   ic:"🏙️", t:"시내·긴코만"},
+  {k:"sakura", ic:"🌋", t:"사쿠라지마·오스미"},
+  {k:"south",  ic:"♨️", t:"이부스키·사쓰마반도"},
+  {k:"north",  ic:"⛰️", t:"기리시마·북부·이즈미"},
+  {k:"island", ic:"🏝️", t:"야쿠시마·섬"}
+];
+var GRADE_DEFS = [
+  {k:"1", ic:"🥇", t:"1등급 · 필수"},
+  {k:"2", ic:"🥈", t:"2등급 · 추천"},
+  {k:"3", ic:"🥉", t:"3등급 · 여유"}
+];
+var RATE_DEFS = [
+  {k:"rec",  ic:"👍", t:"내가 추천한 곳"},
+  {k:"s5",   ic:"⭐", t:"★★★★★ 5점"},
+  {k:"s4",   ic:"⭐", t:"★★★★ 4점"},
+  {k:"s3",   ic:"⭐", t:"★★★ 3점"},
+  {k:"s12",  ic:"⭐", t:"★★ 이하"},
+  {k:"none", ic:"✍️", t:"아직 평가 전"}
+];
+var CN_ZONES = {
+  xian: [
+    {k:"z_sung", ic:"🏯", t:"성안·종루"},
+    {k:"z_qu",   ic:"🗼", t:"곡강·대안탑"},
+    {k:"z_east", ic:"🐎", t:"병마용·화청궁·동부"},
+    {k:"z_west", ic:"🏙️", t:"고신·서교·서북"},
+    {k:"z_south",ic:"⛰️", t:"남부·번천·진령"},
+    {k:"z_etc",  ic:"📌", t:"그 밖"}
+  ],
+  sh: [
+    {k:"z_bund",   ic:"🌆", t:"와이탄·예원·도심"},
+    {k:"z_pudong", ic:"🏙️", t:"루자쭈이·푸동"},
+    {k:"z_fr",     ic:"🌳", t:"프랑스조계·징안·서부"},
+    {k:"z_hk",     ic:"🏮", t:"홍커우·양푸·자베이"},
+    {k:"z_near",   ic:"🚗", t:"디즈니·근교 고진"},
+    {k:"z_etc",    ic:"📌", t:"그 밖"}
+  ]
+};
+var CN_A2Z = {
+  xian: {city:"z_sung", north:"z_sung", qujiang:"z_qu", east:"z_east", far:"z_east", dongbei:"z_east", xixian:"z_west", yuan:"z_west", west:"z_west", south:"z_south"},
+  sh: {bund:"z_bund", center:"z_bund", nanpu:"z_bund", pudong:"z_pudong", nanhui:"z_pudong", jingan:"z_fr", xujiahui:"z_fr", changning:"z_fr", west:"z_fr", biz:"z_fr", hongkou:"z_hk", yangpu:"z_hk", zhabei:"z_hk", disney:"z_near", water:"z_near", near:"z_near", minhang:"z_near", qingpu:"z_near", songjiang:"z_near", nanxiang:"z_near", xinchang:"z_near", far:"z_near"}
+};
+var HOSTS = JP
+  ? [{city:"kg", root:"#tkList", cards:"#tkList details.tkg"}]
+  : [{city:"xian", root:"#xianTickets", cards:"#xianTickets details.tkg"},
+     {city:"sh", root:"#shTickets", cards:"#shTickets details.tkg"}];
+var viewMode = "cat";
+var grpOpen = {};
+
+function idOf(c){ return c.getAttribute("data-key") || ""; }
+function metaOf(card, city){
+  var id = card.getAttribute("data-key"), cat = null, area = null, i, arr;
+  if(JP){
+    arr = window.KGTICKETS || window.KG_TICKETS || [];
+    for(i = 0; i < arr.length; i++){ if(arr[i].id === id){ cat = arr[i].c2; area = arr[i].cat; break; } }
+    if(!area) area = card.getAttribute("data-cat");
+  } else {
+    var D = (window.XH_CPDATA && window.XH_CPDATA[city]) || [];
+    for(i = 0; i < D.length; i++){ if(D[i].id === id){ cat = D[i].cat; area = D[i].area; break; } }
+    if(!cat || !area){
+      var N = window.XH_NEW || {};
+      arr = (city === "sh" ? (N.sh || []) : (N.xian || []));
+      for(i = 0; i < arr.length; i++){ if(arr[i].id === id){ cat = cat || arr[i].cat; area = area || arr[i].area; break; } }
+    }
+    if(!cat){
+      var pc = card.closest ? card.closest(".tkg-cat[data-cat]") : null;
+      if(pc) cat = pc.getAttribute("data-cat");
+    }
+  }
+  var g = parseInt(card.getAttribute(JP ? "data-grd" : "data-grade"), 10);
+  if(!(g >= 1 && g <= 3)) g = 3;
+  return {id:id, cat:cat, area:area, grade:g};
+}
+function defsFor(city){
+  if(viewMode === "cat") return JP ? KG_CATS : [];
+  if(viewMode === "area") return JP ? KG_REGIONS : (CN_ZONES[city] || []);
+  if(viewMode === "grade") return GRADE_DEFS;
+  return RATE_DEFS;
+}
+function rateKey(v){
+  if(v.r) return "rec";
+  if(v.s === 5) return "s5";
+  if(v.s === 4) return "s4";
+  if(v.s === 3) return "s3";
+  if(v.s >= 1) return "s12";
+  return "none";
+}
+function groupPlan(city, cards){
+  var groups = [], idx = {};
+  function put(k, c){
+    var g = idx[k];
+    if(!g){ g = {key:k, cards:[]}; idx[k] = g; groups.push(g); }
+    g.cards.push(c);
+  }
+  cards.forEach(function(c){
+    var m = metaOf(c, city);
+    if(viewMode === "cat") put(m.cat || "etc", c);
+    else if(viewMode === "area") put(JP ? (m.area || "etc") : ((CN_A2Z[city] || {})[m.area] || "z_etc"), c);
+    else if(viewMode === "grade") put(String(m.grade), c);
+    else put(rateKey(read(m.id)), c);
+  });
+  var defs = defsFor(city), byKey = {}, def;
+  for(var i = 0; i < defs.length; i++){ def = defs[i]; byKey[def.k] = def; def.__i = i; }
+  groups.sort(function(a, b){
+    var ia = byKey[a.key] ? byKey[a.key].__i : 900, ib = byKey[b.key] ? byKey[b.key].__i : 900;
+    return ia - ib;
+  });
+  groups.forEach(function(g){
+    var d = byKey[g.key] || {ic:"📌", t:"그 밖"};
+    g.ic = d.ic; g.t = d.t;
+    if(viewMode === "rate"){
+      g.cards.sort(function(a, b){
+        var va = read(idOf(a)), vb = read(idOf(b));
+        if(vb.s !== va.s) return vb.s - va.s;
+        return (a.__idx || 0) - (b.__idx || 0);
+      });
+    }
+  });
+  return groups;
+}
+function sigOf(plan){
+  return viewMode + "|" + plan.map(function(g){
+    return g.key + ":" + g.cards.map(idOf).join(",");
+  }).join("|");
+}
+function captureHome(cards){
+  cards.forEach(function(c){
+    if(c.__home) return;
+    var p = c.parentNode;
+    if(!p) return;
+    var sibs = Array.prototype.filter.call(p.children || [], function(x){ return x.classList && x.classList.contains("tkg"); });
+    c.__home = p;
+    c.__idx = sibs.indexOf(c);
+  });
+}
+function cardVisible(c){
+  if(c.classList.contains("srv-off") || c.classList.contains("xf-hide") || c.classList.contains("grade-off")) return false;
+  if(c.style && c.style.display === "none") return false;
+  return true;
+}
+function syncGroups(h){
+  var root = document.querySelector(h.root);
+  if(!root) return;
+  var box = root.querySelector(".srv-groups");
+  if(!box) return;
+  Array.prototype.forEach.call(box.querySelectorAll("details.srv-grp"), function(g){
+    var cards = Array.prototype.slice.call(g.querySelectorAll("details.tkg"));
+    var vis = cards.filter(cardVisible).length;
+    g.hidden = vis === 0;
+    var n = g.querySelector("[data-sg-n]");
+    if(n) n.textContent = (vis === cards.length) ? cards.length + "곳" : vis + "/" + cards.length + "곳";
+  });
+}
+function syncAllGroups(){ HOSTS.forEach(syncGroups); }
+function restoreNative(h){
+  var root = document.querySelector(h.root);
+  if(!root) return;
+  var box = root.querySelector(".srv-groups");
+  var byP = [];
+  $$(h.cards).forEach(function(c){
+    if(!c.__home) return;
+    var rec = null;
+    for(var i = 0; i < byP.length; i++){ if(byP[i].p === c.__home){ rec = byP[i]; break; } }
+    if(!rec){ rec = {p:c.__home, list:[]}; byP.push(rec); }
+    rec.list.push(c);
+  });
+  byP.forEach(function(r){
+    r.list.sort(function(a, b){ return (a.__idx || 0) - (b.__idx || 0); });
+    r.list.forEach(function(c){
+      try{ r.p.appendChild(c); }
+      catch(e){ var tl = root.querySelector(".tk-list") || root; tl.appendChild(c); }
+    });
+  });
+  $$(h.cards).forEach(function(c){ c.__home = null; c.__idx = 0; });
+  if(box && box.parentNode) box.parentNode.removeChild(box);
+  var tl = root.querySelector(".tk-list"); if(tl) tl.style.display = "";
+  var tabs = root.querySelector(".tkc-tabs"); if(tabs) tabs.style.display = "";
+  root.removeAttribute("data-srv-grouped");
+}
+function buildGroups(h, cards, force){
+  var root = document.querySelector(h.root);
+  if(!root) return;
+  var plan = groupPlan(h.city, cards);
+  if(!plan.length) return;
+  var sig = sigOf(plan);
+  var box = root.querySelector(".srv-groups");
+  if(!box){
+    box = document.createElement("div");
+    box.className = "srv-groups";
+    var tl0 = root.querySelector(".tk-list");
+    if(tl0 && tl0.parentNode) tl0.parentNode.insertBefore(box, tl0.nextSibling);
+    else root.appendChild(box);
+  }
+  var tl = root.querySelector(".tk-list"); if(tl) tl.style.display = "none";
+  var tabs = root.querySelector(".tkc-tabs"); if(tabs) tabs.style.display = "none";
+  if(!force && box.__sig === sig){ syncGroups(h); return; }
+  box.innerHTML = "";
+  plan.forEach(function(g){
+    var d = document.createElement("details");
+    d.className = "srv-grp";
+    d.setAttribute("data-grp", g.key);
+    var gk = h.city + "|" + viewMode + "|" + g.key;
+    d.setAttribute("data-srv-gkey", gk);
+    d.open = grpOpen[gk] !== false;
+    var sm = document.createElement("summary");
+    sm.innerHTML = '<span class="sg-ic" aria-hidden="true">' + g.ic + '</span><span class="sg-l">' + esc(g.t) +
+      '</span><span class="sg-n" data-sg-n>' + g.cards.length + '곳</span><span class="sg-c" aria-hidden="true"></span>';
+    d.appendChild(sm);
+    var body = document.createElement("div");
+    body.className = "srv-gbody";
+    g.cards.forEach(function(c){ body.appendChild(c); });
+    d.appendChild(body);
+    box.appendChild(d);
+  });
+  box.__sig = sig;
+  syncGroups(h);
+}
+function applyView(force){
+  HOSTS.forEach(function(h){
+    var root = document.querySelector(h.root);
+    if(!root) return;
+    var cards = $$(h.cards);
+    if(!cards.length) return;
+    if(viewMode === "cat" && !JP){ restoreNative(h); return; }
+    captureHome(cards);
+    buildGroups(h, cards, !!force);
+  });
+}
+function mountView(){
+  HOSTS.forEach(function(h){
+    if(!document.querySelector(h.root)) return;
+    if(document.querySelector('.srv-view[data-srv-host="' + h.city + '"]')) return;
+    var root = document.querySelector(h.root);
+    var bar = document.createElement("div");
+    bar.className = "srv-view srv-filter";
+    bar.setAttribute("data-srv-host", h.city);
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "보기 기준");
+    var html = '<span class="srv-ft">보기</span>';
+    VIEWS.forEach(function(v){ html += '<button type="button" data-srv-view="' + v.k + '">' + v.ic + ' ' + v.t + '</button>'; });
+    bar.innerHTML = html;
+    if(JP){
+      root.parentNode.insertBefore(bar, root);
+    } else {
+      var gr = root.querySelector(".tkg-grades");
+      if(gr && gr.parentNode) gr.parentNode.insertBefore(bar, gr.nextSibling);
+      else root.insertBefore(bar, root.firstChild);
+    }
+    paintViewBar();
+  });
+}
+function paintViewBar(){
+  $$('[data-srv-view]').forEach(function(b){
+    var on = b.getAttribute("data-srv-view") === viewMode;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+/* ---------- 스캔 ---------- */
+var timer = null;
+function queue(){ if(timer) return; timer = setTimeout(function(){ timer = null; scan(); }, 60); }
+function scan(){
+  $$(CARD_SEL).forEach(decorate);
+  mountView();
+  mountFilters();
+  paintCounts();
+  applyView(false);
+  if(fMode !== "all") applyFilter();
+  syncAllGroups();
+}
+function boot(){
+  scan();
+  if(!JP && typeof window.xhOpenSpot === "function"){
+    var _open = window.xhOpenSpot;
+    window.xhOpenSpot = function(id){ _open(id); setTimeout(function(){ injectDetail(id); }, 0); };
+  }
+  var mo = new MutationObserver(function(muts){
+    for(var i = 0; i < muts.length; i++){
+      var ns = muts[i].addedNodes || [];
+      for(var j = 0; j < ns.length; j++){
+        var n = ns[j];
+        if(n.nodeType !== 1) continue;
+        if((n.matches && n.matches("details.tkg")) || (n.querySelector && n.querySelector("details.tkg"))){ queue(); return; }
+      }
+    }
+  });
+  ["#panel-2", "#tkList"].forEach(function(s){
+    var el = document.querySelector(s);
+    if(el) mo.observe(el, {childList:true, subtree:true});
+  });
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest("#rgSwitch") || t.closest("#tkChips") || t.closest("#grdChips") || t.closest("[data-tkcat]")){
+      setTimeout(scan, 120);
+      if(fMode !== "all") setTimeout(applyFilter, 140);
+    }
+  });
+  window.addEventListener("load", function(){ setTimeout(scan, 220); });
+}
+/* 그룹 접힘 상태 기억 */
+document.addEventListener("toggle", function(e){
+  var d = e.target;
+  if(d && d.classList && d.classList.contains("srv-grp")){
+    grpOpen[d.getAttribute("data-srv-gkey")] = d.open;
+  }
+}, true);
+/* 다른 필터(검색·지역·등급)가 바꾼 표시 상태를 그룹 헤더에 반영 */
+document.addEventListener("click", function(){ setTimeout(syncAllGroups, 0); });
+document.addEventListener("input", function(){ setTimeout(syncAllGroups, 0); });
+document.addEventListener("change", function(){ setTimeout(syncAllGroups, 0); });
+
+window.SPOT_REVIEWS = {
+  read: read,
+  clear: wipe,
+  mode: function(){ return fMode; },
+  view: function(){ return viewMode; },
+  setView: function(v){ viewMode = v || "cat"; paintViewBar(); applyView(true); },
+  groups: function(city){ var h = null; HOSTS.forEach(function(x){ if(x.city === city) h = x; }); return h ? groupPlan(city, $$(h.cards)) : []; },
+  setMode: function(m){ fMode = m || "all"; applyFilter(); paintCounts(); },
+  block: blockHtml,
+  refresh: scan
+};
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+})();
+</script>
+<!-- SPOT-REVIEWS:END -->
 </body>
 </html>
