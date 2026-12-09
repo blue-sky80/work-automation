@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Build the English static pages (home is authored directly) — about, privacy.
+
+Reads the Korean about/privacy pages for their CSS and shell, replaces the head
+metadata and the whole body with English copy, adds hreflang pairs and the
+KO/EN language switch. Writes repo/en/about/index.html and repo/en/privacy/index.html.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://opennoteworks.com"
+
+LANG_SWITCH_CSS = """
+.langswitch{display:inline-flex; gap:3px; border:1px solid var(--line); border-radius:999px; padding:3px; background:var(--card2); font-family:var(--mono); font-size:10.5px}
+.langswitch a{padding:3px 8px; border-radius:999px; color:var(--ink2); line-height:1.4}
+.langswitch a.on{background:var(--red); color:#fff6ea; font-weight:700}
+.langswitch a:hover{text-decoration:none; color:var(--red2)}
+.langswitch a.on:hover{color:#fff6ea}
+"""
+
+SWITCH_KO = '<a href="{ko}" hreflang="ko" lang="ko">🇰🇷 한국어</a>'
+SWITCH_EN = '<a href="{en}" hreflang="en" lang="en" class="on" aria-current="page">🇺🇸 English</a>'
+
+
+def head_replace(src: str, *, title: str, desc: str, canonical: str, ko: str, en: str, locale_alt: bool = True) -> str:
+    src = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", src, count=1, flags=re.S)
+    src = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', src, count=1)
+    src = re.sub(r'<html lang="ko">', '<html lang="en">', src, count=1)
+    src = re.sub(r'<link rel="canonical" href="[^"]*">',
+                 f'<link rel="canonical" href="{canonical}">\n'
+                 f'<link rel="alternate" hreflang="ko" href="{ko}">\n'
+                 f'<link rel="alternate" hreflang="en" href="{en}">\n'
+                 f'<link rel="alternate" hreflang="x-default" href="{ko}">', src, count=1)
+    src = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">', src, count=1)
+    src = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', src, count=1)
+    src = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{canonical}">', src, count=1)
+    src = re.sub(r'<meta property="og:site_name" content="[^"]*">', '<meta property="og:site_name" content="Field Note">', src, count=1)
+    src = re.sub(r'<meta property="og:locale" content="[^"]*">',
+                 '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="ko_KR">', src, count=1)
+    src = re.sub(r'<meta name="twitter:title" content="[^"]*">', f'<meta name="twitter:title" content="{title}">', src, count=1)
+    src = re.sub(r'<meta name="twitter:description" content="[^"]*">', f'<meta name="twitter:description" content="{desc}">', src, count=1)
+    src = re.sub(r'<meta name="author" content="[^"]*">', '<meta name="author" content="Field Note">', src, count=1)
+    src = src.replace("</style>", LANG_SWITCH_CSS + "</style>", 1)
+    return src
+
+
+def header_nav(ko_home: str, en_home: str, en_hub_cn: str, en_hub_jp: str, en_guides: str) -> str:
+    return (
+        '<header class="top"><div class="wrap bar">'
+        f'<a class="brand" href="{en_home}"><span class="seal" aria-hidden="true">田<br>帖</span>Field Note</a>'
+        f'<nav class="langswitch" aria-label="Language">{SWITCH_KO.format(ko=ko_home)}{SWITCH_EN.format(en=en_home)}</nav>'
+        f'<nav class="nav" aria-label="Site">'
+        f'<a href="{en_home}">Home</a>'
+        f'<a href="{en_hub_cn}">China hub</a>'
+        f'<a href="{en_hub_jp}">Japan hub</a>'
+        f'<a href="{en_guides}">All guides</a>'
+        "</nav></div></header>"
+    )
+
+
+FOOT = (
+    '<footer class="foot"><div class="wrap">'
+    '<p><span class="seal2">田帖</span>Field Note — field notes for travel and business in Xi\'an, Shanghai and Kagoshima</p>'
+    '<p>Prices, hours, closing days and policies change with local conditions. Check the official channel once more before booking or paying. '
+    'This site organizes information; it does not take bookings or payments.</p>'
+    f'<p class="flinks"><a href="{SITE}/en/about/">About</a><span>·</span><a href="{SITE}/en/privacy/">Privacy</a>'
+    f'<span>·</span><a href="{SITE}/sitemap.xml">Sitemap</a><span>·</span><a href="{SITE}/" hreflang="ko" lang="ko">한국어</a></p>'
+    '<p class="tiny" style="margin-top:9px">Advertorial and affiliate slots are marked AD; bookings through affiliate links may earn a commission. '
+    'Prices follow official rates. © 2026 Field Note</p>'
+    "</div></footer>"
+)
+
+
+ABOUT_BODY = """<body>
+{header}
+<main class="wrap">
+<section class="list-head">
+  <p class="eyebrow">ABOUT · FIELD NOTE</p>
+  <h1>Field Note</h1>
+  <p class="lead">Numbers-first notes for travel and business in Xi'an, Shanghai and Kagoshima — the fares, transfers, fees and closing days
+    you actually check on the ground, calculated on one screen and written out in 52 guides.</p>
+</section>
+
+<article class="note legal">
+  <h4>What this site is</h4>
+  <p>Field Note is built from two regional hubs. The Xi'an &amp; Shanghai hub holds 103 places in Xi'an and 101 in Shanghai —
+    sights, museums, food streets and side trips — with <b>39 field guides</b>. The Kagoshima hub holds 81 places with <b>13 guides</b>.
+    Each hub carries six tools: money &amp; currency (including the 3% Alipay fee above ¥200), tickets, a preparation checklist,
+    a course planner, a numbered-pin route map, and guides with an FAQ.</p>
+  <p>Guides can be read inside a hub, or opened as their own <b>individual page</b> so one address can be shared or found again later.</p>
+
+  <h4>Why it exists</h4>
+  <p>Most travel writing is filled with impressions and photographs while the numbers are missing: what time the last airport train leaves,
+    what the metro costs, whether that museum closes on Mondays, when the card fee applies. Field Note focuses on answering those questions
+    with figures. Tables and lists come first; a sentence or two is added only where judgement is needed.</p>
+
+  <h4>How the information is checked</h4>
+  <ul>
+    <li><b>Official channels first</b> — airport, metro, railway, venue and municipal notices and fare tables are checked before blogs or reviews.</li>
+    <li><b>Checked-on dates</b> — every guide notes its sources and the month it was checked. When a figure changes, it is corrected on the spot.</li>
+    <li><b>Regular refreshes</b> — exchange rates daily, one new guide each day, and a weekly pass over places, fares and policies.</li>
+    <li><b>Reader corrections</b> — if what you saw on site differs, send it through the private feedback box in each hub.
+      We verify and fix it, and record the date of the fix.</li>
+  </ul>
+
+  <h4>Disclaimer</h4>
+  <p>Fares, exchange rates, opening hours, closing days and entry rules change without notice. Every figure on Field Note reflects the moment it was checked;
+    always confirm again with the venue or authority before you visit, book or pay. This site organizes information. It does not act as a booking,
+    payment, insurance or visa service and is not responsible for their outcomes.</p>
+
+  <h4>Advertising and affiliates</h4>
+  <p>The site is supported by Google AdSense advertising and affiliate links to Klook and Trip.com. Ad slots and affiliate links are marked <b>AD</b>.
+    Booking through an affiliate link never changes the price you pay; the site receives a commission. Advertising and affiliates do not affect
+    what a guide says or the order it says it in.</p>
+
+  <h4>Contact</h4>
+  <p>Corrections, suggestions and partnership questions go through the <b>💬 private feedback</b> box at the bottom of each hub.
+    Messages reach only the operator, and are answered when a reply is needed.</p>
+  <div class="box">
+    <p style="margin:0 0 8px"><b>Shortcuts</b></p>
+    <p style="margin:0"><a href="{SITE}/en/apps/china/xian-shanghai/">Xi'an &amp; Shanghai hub</a> ·
+      <a href="{SITE}/en/apps/japan/kagoshima/">Kagoshima hub</a> ·
+      <a href="{SITE}/en/apps/china/xian-shanghai/guides/">39 China guides</a> ·
+      <a href="{SITE}/en/apps/japan/kagoshima/guides/">13 Kagoshima guides</a></p>
+  </div>
+</article>
+</main>{foot}
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"AboutPage","name":"About Field Note","url":"{SITE}/en/about/","description":"Field Note organizes travel and business information for Xi'an, Shanghai and Kagoshima into local, numbers-first notes. What it contains, how it is checked, disclaimer, advertising and contact.","inLanguage":"en","mainEntity":{{"@type":"Organization","name":"Field Note","url":"{SITE}/en/","description":"A site of practical travel and business information and calculators for Xi'an, Shanghai and Kagoshima.","areaServed":["Xi'an","Shanghai","Kagoshima"]}}}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"{SITE}/en/"}},{{"@type":"ListItem","position":2,"name":"About","item":"{SITE}/en/about/"}}]}}</script>
+</body>
+</html>
+"""
+
+PRIVACY_BODY = """<body>
+{header}
+<main class="wrap">
+<section class="list-head">
+  <p class="eyebrow">PRIVACY · FIELD NOTE</p>
+  <h1>Privacy policy</h1>
+  <p class="lead">Field Note (opennoteworks.com) has no accounts and does not send what you type to a server. This page explains what the site
+    stores, where, and how advertising and feedback are handled. Effective 9 December 2026.</p>
+</section>
+
+<article class="note legal">
+  <h4>1. What is stored</h4>
+  <p>The site has <b>no sign-up or login</b> and does not collect names, phone numbers or emails into a server. Checklist ticks, places chosen in the
+    course planner, currency settings and guide filters are kept only in your <b>browser's local storage</b>.</p>
+  <ul>
+    <li>Where: on your device's browser (localStorage). Nothing is sent to a server.</li>
+    <li>How long: until you clear your browser data or delete site data.</li>
+    <li>Syncing: none. Another device or browser starts fresh.</li>
+    <li>Can the operator see it: no. The values stay on your device.</li>
+  </ul>
+  <p>Clearing site data in your browser settings resets checklists, courses and currency settings.</p>
+
+  <h4>2. Google AdSense and cookies</h4>
+  <p>This site serves advertising through Google AdSense. <b>Third-party vendors, including Google, use cookies (such as the DART cookie)</b>
+    to serve ads based on your prior visits to this and other sites.</p>
+  <ul>
+    <li>To opt out of personalized advertising, turn it off in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
+    <li>More on Google's ad technology and cookies is at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>.</li>
+    <li>Third-party cookies can be refused in bulk at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>,
+      or limited with your browser's cookie settings.</li>
+    <li>Blocking cookies leaves the guides and tools fully usable, though ads may become unrelated to your interests.</li>
+  </ul>
+  <p>The site does not separately collect your name or contact details for advertising, or pass them to advertisers. Once you follow an affiliate link
+    (Klook, Trip.com), the destination site's own privacy policy applies.</p>
+
+  <h4>3. Feedback</h4>
+  <p>What you send through the <b>💬 private feedback</b> box at the bottom of each hub (your message and, optionally, contact details) is used
+    <b>only to improve the service and correct errors</b>. It is not sold or given to third parties for any other purpose. Until a receiving endpoint is
+    connected, a message is not delivered and remains only temporarily in your browser. To have a message deleted, write again through the same box.</p>
+
+  <h4>4. External services</h4>
+  <p>Map and directions buttons open Amap, Apple Maps or Google Maps; booking buttons open Klook or Trip.com. On those sites their own policies govern
+    cookies, accounts and payment data, and this site receives none of it.</p>
+
+  <h4>5. Changes and contact</h4>
+  <p>If this policy changes, the change and its effective date will be posted on this page. Questions, access or deletion requests go through the
+    <b>private feedback box</b> in each hub.</p>
+  <div class="box">
+    <p style="margin:0 0 8px"><b>Where to write</b></p>
+    <p style="margin:0"><a href="{SITE}/en/apps/china/xian-shanghai/">Xi'an &amp; Shanghai hub</a>
+      (💬 private feedback at the bottom) ·
+      <a href="{SITE}/en/apps/japan/kagoshima/">Kagoshima hub</a>
+      (💬 private feedback at the bottom)</p>
+    <p style="margin:8px 0 0">Operated by Field Note — <a href="{SITE}/en/">opennoteworks.com</a></p>
+  </div>
+</article>
+</main>{foot}
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"Privacy policy — Field Note","url":"{SITE}/en/privacy/","description":"Field Note privacy policy: no accounts, browser local storage only, Google AdSense cookies and personalized-ad settings, and use of private feedback.","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09"}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"{SITE}/en/"}},{{"@type":"ListItem","position":2,"name":"Privacy","item":"{SITE}/en/privacy/"}}]}}</script>
+</body>
+</html>
+"""
+
+
+def build_page(kind: str) -> None:
+    ko_src = (ROOT / kind / "index.html").read_text(encoding="utf-8")
+    if kind == "about":
+        title = "About — Field Note · travel &amp; business hub for Xi'an, Shanghai and Kagoshima"
+        desc = ("Field Note organizes travel and business information for Xi'an, Shanghai and Kagoshima into numbers-first notes. "
+                "What it contains, how it is checked, disclaimer, advertising and how to reach us.")
+        body = ABOUT_BODY
+    else:
+        title = "Privacy policy — Field Note"
+        desc = ("Field Note privacy policy: no accounts, browser local storage only, Google AdSense cookies and personalized-ad settings, "
+                "and how private feedback is used.")
+        body = PRIVACY_BODY
+    canonical = f"{SITE}/en/{kind}/"
+    src = head_replace(ko_src, title=title, desc=desc, canonical=canonical,
+                       ko=f"{SITE}/{kind}/", en=canonical)
+    header = header_nav(f"{SITE}/", f"{SITE}/en/", f"{SITE}/en/apps/china/xian-shanghai/",
+                        f"{SITE}/en/apps/japan/kagoshima/", f"{SITE}/en/apps/china/xian-shanghai/guides/")
+    shell_head = src[: src.index("<body>")]
+    new = shell_head + body.format(header=header, foot=FOOT, SITE=SITE)
+    out = ROOT / "en" / kind / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(new, encoding="utf-8")
+    print("wrote", out)
+
+
+if __name__ == "__main__":
+    build_page("about")
+    build_page("privacy")

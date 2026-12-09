@@ -10,6 +10,9 @@
 <meta name="author" content="Field Note">
 <meta name="theme-color" content="#f1e8d8">
 <link rel="canonical" href="https://opennoteworks.com/">
+<link rel="alternate" hreflang="ko" href="https://opennoteworks.com/">
+<link rel="alternate" hreflang="en" href="https://opennoteworks.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://opennoteworks.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="필드노트 Field Note">
 <meta property="og:title" content="필드노트 — 시안·상하이 204곳 · 가고시마 81곳 · 가이드 52편">
@@ -142,12 +145,24 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
   border-radius:6px; padding:1px 5px; font-size:11px; margin-right:6px}
 .note{font-size:11.5px; color:var(--muted); line-height:1.6}
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.langbar{display:flex; justify-content:center; margin:0 0 14px}
+.langswitch{display:inline-flex; gap:3px; border:1px solid var(--line); border-radius:999px; padding:3px; background:var(--card2); font-family:var(--mono); font-size:11px}
+.langswitch a{padding:3px 9px; border-radius:999px; color:var(--ink2); line-height:1.4}
+.langswitch a.on{background:var(--red); color:#fff6ea; font-weight:700}
+.langswitch a:hover{text-decoration:none; color:var(--red2)}
+.langswitch a.on:hover{color:#fff6ea}
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6474545957773014" crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
+    <div class="langbar">
+      <nav class="langswitch" aria-label="언어 / Language">
+        <a href="/" hreflang="ko" lang="ko" class="on" aria-current="page">🇰🇷 한국어</a>
+        <a href="/en/" hreflang="en" lang="en">🇺🇸 English</a>
+      </nav>
+    </div>
     <span class="seal" aria-hidden="true">田<br>帖</span>
     <h1>필드노트 · Field Note</h1>
     <p class="en">ASIA FIELD HUB · TRAVEL &amp; BUSINESS</p>
