@@ -4109,6 +4109,7 @@ function renderCourseList(){
   });
 }
 function renderPreset(){
+  if(window.SRV_IS_RESIDENT && window.SRV_IS_RESIDENT() && window.SRV_PRESET_RENDER){ window.SRV_PRESET_RENDER(); return; }
   var p = presetById(curPreset);
   var fee = 0, count = 0, seen = {}, allWarns = [];
   var html = '<div class="card"><h3>'+esc(p.title)+'</h3><p class="small" style="margin:0 0 6px">'+esc(p.meta)+'</p>';
@@ -4309,6 +4310,7 @@ function copyToClipboard(text, okMsg, onDone, fallbackSel){
   } else fallback();
 }
 function planTextModel(){
+  if(!customMode && window.SRV_IS_RESIDENT && window.SRV_IS_RESIDENT() && window.SRV_PLAN_MODEL) return window.SRV_PLAN_MODEL();
   var model = { days:[], modeLabel:"", total:0 };
   if(customMode){
     var m = customShown();
@@ -4337,7 +4339,7 @@ function buildPlanText(){
   var m = planTextModel(), b = budgetTotalJpy();
   var sd = parseYmd(tripStart) || new Date(), ed = addDays(sd, b.nights);
   var lines = [];
-  lines.push("가고시마 여행 일정 · " + b.nights + "박 " + b.days + "일");
+  lines.push((window.SRV_IS_RESIDENT && window.SRV_IS_RESIDENT() ? "[거주자 나들이] " : "") + "가고시마 여행 일정 · " + b.nights + "박 " + b.days + "일");
   lines.push(dateLabel(sd) + " ~ " + dateLabel(ed));
   lines.push("방식 " + m.modeLabel + " · 이동 " + ((typeof moveMode !== "undefined" && moveMode === "drive") ? "자차" : "대중교통") + " · 출발 " + (typeof origin === "function" ? origin().n : "가고시마추오역"));
   lines.push("────────────────────────");
@@ -5305,6 +5307,9 @@ updateShare();
 .srv-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 9px;min-width:0}
 .srv-view{margin:0 0 8px;padding:0 0 8px;border-bottom:1px dashed var(--line-soft,var(--line,#d7c6a7))}
 .srv-view button[aria-pressed="true"]{background:var(--ink,#231b13);border-color:var(--ink,#231b13);color:var(--paper,#f6f1e7)}
+.srv-who{margin:0 0 10px}
+.srv-who .srv-filter{margin:0 0 6px}
+.srv-who-note{margin:0;font-size:11px;line-height:1.55;color:var(--muted,var(--ash,#6f6b62))}
 .srv-groups{display:block;min-width:0}
 .srv-grp{margin:0 0 6px;min-width:0}
 .srv-grp>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 11px;cursor:pointer;border:1px solid var(--line,var(--line2,#d7c6a7));border-radius:12px;background:var(--card-2,var(--paper2,#f5edde));font-size:12.5px;font-weight:800;color:var(--ink,#231b13)}
@@ -5709,6 +5714,14 @@ document.addEventListener("click", function(e){
   var t = e.target;
   if(!t || !t.closest) return;
   var el, id, v;
+  if((el = t.closest("[data-srv-who]"))){
+    e.preventDefault();
+    who = el.getAttribute("data-srv-who") === "resident" ? "resident" : "tourist";
+    try{ localStorage.setItem(WHO_KEY, who); }catch(e2){}
+    paintWho();
+    refreshPlanner();
+    return;
+  }
   if((el = t.closest("[data-srv-view]"))){
     e.preventDefault();
     viewMode = el.getAttribute("data-srv-view");
@@ -6071,11 +6084,252 @@ function paintViewBar(){
   });
 }
 
+/* ============================================================
+   이용자 구분: 🧳 여행자 / 🏠 거주자(현지 체류)
+   - 코스 플래너의 추천 코스를 거주자용 나들이로 바꾼다(공항 동선 없음)
+   - 허브 쪽 패치 훅: SRV_IS_RESIDENT · SRV_COURSE_RENDER · SRV_COURSE_DAYS
+     · SRV_PRESET_RENDER · SRV_PLAN_MODEL — 허브 스크립트가 이 함수들을 부른다
+   ============================================================ */
+var WHO_KEY = JP ? "kgh.who" : "xh.who";
+var who = "tourist";
+try{ if(localStorage.getItem(WHO_KEY) === "resident") who = "resident"; }catch(e){}
+function isResident(){ return who === "resident"; }
+window.SRV_IS_RESIDENT = isResident;
+
+var CN_RES = {
+  xian: {
+    walk: {title:"반나절 · 성안 산책과 카페", meta:"13:00~18:00 · 도보 5km", items:[
+      {t:"13:00", id:"wall", title:"성벽 영녕문 구간", sub:"남문→서문 40분만", move:"도보", fee:54, tip:"한 바퀴 다 돌 필요 없습니다. 서문에서 내려 시창 시장 쪽으로 빠지면 됩니다."},
+      {t:"14:30", id:"shunchengxiang", title:"순청항 돌담길", sub:"영녕문~문창문 1km", move:"도보", free:1, tip:"성벽 아래 찻집에서 20분 쉬어 가기 좋습니다."},
+      {t:"15:30", id:"dachejia", title:"다차자샹 국수 한 그릇", sub:"비앙비앙면", move:"도보", free:1},
+      {t:"16:30", id:"defuxiang", title:"더푸샹 카페 골목", sub:"저녁 전 한 잔", move:"도보", free:1}
+    ]},
+    night: {title:"저녁 · 곡강 산책과 야경", meta:"16:30~21:00 · 지하철 2회", items:[
+      {t:"16:30", id:"qujiangchi", title:"곡강지 호수 산책", sub:"한파각 방향", move:"4호선", free:1, tip:"해질 무렵 한파각이 물에 비치는 시간에 맞추세요."},
+      {t:"17:40", id:"pagoda", title:"대안탑 광장", sub:"탑은 올라가지 않아도 충분", move:"차 10분", fee:50},
+      {t:"18:30", id:"bunye", title:"대당불야성", sub:"1.5km 보행", move:"도보", free:1},
+      {t:"19:40", id:"furong", title:"대당부용원 조명", sub:"정원만 걷기" , move:"차 8분", fee:120}
+    ]},
+    getaway: {title:"하루 · 린퉁 근교 힐링", meta:"09:00~17:30 · 지하철 9호선", items:[
+      {t:"09:00", id:"hq", title:"화청궁 온천 터", sub:"여산 기슭", move:"9호선 화칭츠역", fee:120, tip:"겨울 12월 1~23일은 《장한가》 휴연이라 낮 위주로 보세요."},
+      {t:"12:00", id:"lintong-mus", title:"린퉁박물관", sub:"40분이면 충분", move:"도보 10분", free:1},
+      {t:"14:00", id:"lishan", title:"여산 케이블카", sub:"봉화대까지", move:"도보 15분", fee:45}
+    ]},
+    free: {title:"여유 · 동네 산책과 장보기", meta:"10:00~15:00 · 집 근처", items:[
+      {t:"10:00", id:"", title:"동네 공원·시장 산책", sub:"롄후공원이나 싸진챠오 아침 시장", move:"도보", free:1},
+      {t:"12:00", id:"", title:"점심은 동네 국수집", sub:"1인 ¥20~30", move:"도보", free:1},
+      {t:"13:30", id:"", title:"허마셴성 장보기", sub:"과일·요거트·빵", move:"도보", free:1, tip:"알리페이 ‘扫一扫’로 매장 QR을 찍고 계산합니다."}
+    ]}
+  },
+  sh: {
+    walk: {title:"반나절 · 프랑스조계 산책", meta:"13:00~18:00 · 도보 4km", items:[
+      {t:"13:00", id:"sh-wukang", title:"우캉루 가로수길", sub:"우캉빌딩·갤러리", move:"10호선 상하이도서관역", free:1},
+      {t:"14:30", id:"sh-yuyuanlu", title:"위위안루 주거 골목", sub:"조용한 쪽", move:"도보", free:1},
+      {t:"16:00", id:"sh-tianzifang", title:"톈즈팡 골목", sub:"카페·공예점", move:"차 10분", free:1}
+    ]},
+    night: {title:"저녁 · 와이탄과 강 위 야경", meta:"16:30~21:00 · 지하철 2회", items:[
+      {t:"16:30", id:"sh-waidan", title:"와이탄 강변", sub:"일몰 16:55", move:"2·10호선 난징둥루역", free:1},
+      {t:"18:00", id:"sh-cruise", title:"황푸강 유람선", sub:"45~50분", move:"16부두", fee:120},
+      {t:"19:30", id:"sh-lujiazui", title:"루자쭈이 환형 보행교", sub:"세 초고층 조명", move:"2호선 1정거장", free:1}
+    ]},
+    getaway: {title:"하루 · 수향 고진 나들이", meta:"09:00~18:00 · 지하철 17호선", items:[
+      {t:"09:00", id:"sh-zhujiajiao", title:"주자자오 수향", sub:"36개 돌다리", move:"17호선 직통", free:1, tip:"오전에 가야 단체 관광객 전에 조용합니다."},
+      {t:"13:30", id:"sh-qibao", title:"치바오 고진", sub:"남대가 먹거리", move:"차 30분", free:1},
+      {t:"16:00", id:"sh-panlong", title:"판룽톈디", sub:"운하·돌다리", move:"17호선", free:1}
+    ]},
+    free: {title:"여유 · 동네 산책과 장보기", meta:"10:00~15:00 · 집 근처", items:[
+      {t:"10:00", id:"", title:"동네 공원 산책", sub:"쉬자후이·창닝 근처", move:"도보", free:1},
+      {t:"12:00", id:"", title:"점심은 동네 샤오롱바오", sub:"1인 ¥25", move:"도보", free:1},
+      {t:"13:30", id:"", title:"마트 장보기", sub:"과일·간식", move:"도보", free:1}
+    ]}
+  }
+};
+
+var KG_RES = {
+  walk: {title:"반나절 · 시내 산책과 카페", meta:"13:00~18:00 · 시티뷰", items:[
+    {t:"13:00", id:"shiroyama", title:"시로야마 전망대", sub:"사쿠라지마 조망", move:"시티뷰", fee:0},
+    {t:"14:10", id:"senganen", title:"센간엔 정원 산책", sub:"고텐·쇼코슈세이칸", move:"도보 10분", fee:1600},
+    {t:"16:30", id:"tenmonkan", title:"덴몬칸 카페·간식", sub:"시로쿠마 빙수", move:"시티뷰", fee:0}
+  ]},
+  onsen: {title:"하루 · 사쿠라지마와 온천", meta:"09:30~17:30 · 페리 포함", items:[
+    {t:"09:30", id:"ferry", title:"사쿠라지마 페리", sub:"15분", move:"수도만", fee:250},
+    {t:"10:20", id:"yunohira", title:"유노히라 전망대", sub:"화구 2km 앞", move:"버스 15분", fee:0},
+    {t:"12:30", id:"nagisa", title:"나기사 족욕", sub:"바다 보며 점심", move:"버스", fee:0},
+    {t:"15:00", id:"magma", title:"사쿠라지마 마그마 온천", sub:"노천탕", move:"버스", fee:0}
+  ]},
+  getaway: {title:"하루 · 기리시마 힐링", meta:"09:00~18:00 · 자차 권장", items:[
+    {t:"09:00", id:"jingu", title:"기리시마 신궁", sub:"삼나무 숲 계단", move:"차 60분", fee:0},
+    {t:"11:30", id:"maruo", title:"마루오 폭포", sub:"주차장 옆 5분", move:"차 15분", fee:0},
+    {t:"13:00", id:"kirishima-onsen", title:"기리시마 온천시장 족욕", sub:"온천란·점심", move:"차 10분", fee:0}
+  ]}
+};
+
+function cnCourses(dur, style){
+  var order = style === "night" ? ["night", "walk", "getaway"] : style === "slow" ? ["getaway", "walk", "night"] : ["walk", "night", "getaway"];
+  var n = dur === "half" ? 1 : dur === "d2" ? 2 : 3;
+  var keys = order.slice(0, n);
+  if(dur === "d4") keys.push("free");
+  var city = (typeof RG !== "undefined" && RG === "sh") ? "sh" : "xian";
+  var data = CN_RES[city] || CN_RES.xian;
+  return keys.map(function(k){ return data[k]; }).filter(Boolean);
+}
+function kgCourses(nights){
+  var n = nights <= 0 ? 1 : nights === 1 ? 2 : 3;
+  return [KG_RES.walk, KG_RES.onsen, KG_RES.getaway].slice(0, n);
+}
+function courseFee(courses){
+  var f = 0;
+  courses.forEach(function(d){ (d.items || []).forEach(function(x){ f += (x.fee || 0); }); });
+  return f;
+}
+function cnDays(){
+  var dur = "d3", style = "heritage";
+  var db = document.querySelector("#durSeg button[aria-pressed='true']");
+  if(db) dur = db.getAttribute("data-dur") || dur;
+  var sb = document.querySelector("#styleSeg button[aria-pressed='true']");
+  if(sb) style = sb.getAttribute("data-style") || style;
+  return cnCourses(dur, style).map(function(c){
+    return {
+      title: c.title, meta: c.meta,
+      items: c.items.map(function(x){ return {t:x.t, title:x.title, sub:x.sub, move:x.move, fee:x.fee, free:x.free, tip:x.tip}; }),
+      places: c.items.map(function(x){ return x.id; }).filter(Boolean)
+    };
+  });
+}
+function cnRate(){ var el = document.getElementById("rate"); var r = el ? parseFloat(el.value) : 198; return isFinite(r) && r > 0 ? r : 198; }
+function kgRate(){ var el = document.getElementById("rate"); var r = el ? parseFloat(el.value) : 820.1; return isFinite(r) && r > 0 ? r : 820.1; }
+function money(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function kgNights(){
+  var el = document.querySelector("[data-bd='nights'], #nights");
+  var n = el ? parseInt(el.value, 10) : 2;
+  return isFinite(n) ? Math.max(0, Math.min(30, n)) : 2;
+}
+function kgSpot(id){
+  var arr = window.KGTICKETS || [];
+  for(var i = 0; i < arr.length; i++){ if(arr[i].id === id) return arr[i]; }
+  return {name:id, jp:"", fee:0};
+}
+
+/* 중국: 허브 renderCourse 프리셋 갈래에서 호출 */
+window.SRV_COURSE_DAYS = function(){
+  var days = cnDays();
+  return {days:days, fee:courseFee(days.map(function(d){ return {items:d.items}; })), custom:false};
+};
+window.SRV_COURSE_RENDER = function(){
+  var days = cnDays(), fee = 0;
+  days.forEach(function(d){ d.items.forEach(function(x){ fee += (x.fee || 0); }); });
+  var rate = cnRate();
+  var sum = document.getElementById("courseSummary");
+  if(sum) sum.innerHTML = '<div class="cs-left"><span class="cs-kicker">🏠 거주자 나들이 · ' + days.length + '일</span>' +
+    '<p>공항 이동 없이 집·숙소에서 출발 · 하루 3~4곳 · 산책·카페·로컬 미식 중심</p></div>' +
+    '<div class="cs-right"><span class="lbl">이 코스 입장료 약</span><b>¥' + money(fee) + '</b><small>' + money(fee * rate) + '원</small></div>';
+  var season = document.getElementById("seasonNote");
+  if(season) season.innerHTML = '<b>거주자 모드</b> — 도착·귀국 공항 동선을 넣지 않고, 주말 반나절이나 하루 나들이로 짰습니다. 멀리 나가는 날은 하루에 한 권역만 잡고, 나머지는 집 근처 산책·장보기로 비워 두세요.';
+  var plan = document.getElementById("coursePlan");
+  if(plan){
+    plan.innerHTML = days.map(function(d, di){
+      return '<section class="day"><div class="day-head"><span class="day-no">D' + (di + 1) + '</span><h4>' + d.title +
+        '</h4><span class="day-meta">' + d.meta + '</span></div><ol class="tl">' +
+        d.items.map(function(x){
+          var tags = '';
+          if(x.move || x.fee || x.free){
+            tags = '<div class="tl-tags">' + (x.move ? '<span class="tag">' + x.move + '</span>' : '') +
+              (x.fee ? '<span class="tag fee">입장 ¥' + x.fee + '</span>' : '<span class="tag">무료</span>') + '</div>';
+          }
+          return '<li><span class="tnum">' + (x.t || '') + '</span><span class="dot" aria-hidden="true"></span>' +
+            '<div class="tl-body"><p class="tl-title">' + x.title + '</p>' +
+            (x.sub ? '<p class="tl-sub">' + x.sub + '</p>' : '') + tags +
+            (x.tip ? '<p class="tl-tip"><span>TIP</span> ' + x.tip + '</p>' : '') + '</div></li>';
+        }).join('') + '</ol></section>';
+    }).join('');
+  }
+  var hint = document.getElementById("courseHint");
+  if(hint) hint.textContent = "거주자 모드의 이동 시간은 지하철·도보(근교는 차량) 기준의 어림값입니다. 휴관일은 아래 일정표에서 한 번 더 확인하세요.";
+};
+
+/* 일본: 허브 renderPreset·planTextModel에서 호출 */
+window.SRV_PRESET_RENDER = function(){
+  var nights = kgNights();
+  var courses = kgCourses(nights), fee = 0, count = 0;
+  var html = '<div class="card"><h3>🏠 거주자 나들이 코스</h3>' +
+    '<p class="small" style="margin:0 0 6px">공항 이동 없이 집·숙소에서 출발하는 주말 반나절·하루 나들이입니다. ' + nights + '박 ' + (nights + 1) + '일 기준.</p>';
+  courses.forEach(function(d, di){
+    html += '<div class="daybox"><h4>' + esc(d.title) + ' <span class="dm">D' + (di + 1) + ' · ' + d.items.length + '곳</span></h4>';
+    d.items.forEach(function(it){
+      var s = kgSpot(it.id);
+      fee += s.fee || 0; count++;
+      html += '<div class="stop"><span class="tm">' + it.t + '</span>' +
+        '<span><span class="sn">' + esc(s.name) + '</span><span class="sd">' + esc(s.jp || '') + (it.sub ? ' · ' + esc(it.sub) : '') + '</span></span>' +
+        '<span class="sf">' + (s.fee ? '¥' + money(s.fee) : '무료') + '</span></div>';
+    });
+    html += '</div>';
+  });
+  html += '</div>';
+  var out = document.getElementById("planOut");
+  if(out) out.innerHTML = html;
+  var rate = kgRate();
+  var jp = document.getElementById("planJpy"); if(jp) jp.textContent = '¥' + money(fee);
+  var kr = document.getElementById("planKrw"); if(kr) kr.textContent = money(fee * rate / 100) + '원';
+  var pc = document.getElementById("planCount"); if(pc) pc.textContent = count;
+};
+window.SRV_PLAN_MODEL = function(){
+  var courses = kgCourses(kgNights()), total = 0;
+  var start = null;
+  var el = document.getElementById("tripStartA") || document.getElementById("tripStartB");
+  if(el && /^\d{4}-\d{2}-\d{2}$/.test(el.value)){ var p = el.value.split("-"); start = new Date(+p[0], +p[1] - 1, +p[2]); }
+  if(!start) start = new Date();
+  var days = courses.map(function(d, i){
+    var dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    return {date:dt, title:d.title, area:"", items:d.items.map(function(it){
+      var s = kgSpot(it.id);
+      total += s.fee || 0;
+      return {t:{name:s.name, jp:s.jp || "", fee:s.fee || 0, dwell:60}, time:it.t, dwell:60, fee:s.fee || 0, note:it.sub || "", warn:null};
+    })};
+  });
+  return {days:days, modeLabel:"거주자 나들이 · 주말 코스", total:total};
+};
+
+/* 토글 UI */
+function mountWho(){
+  if(document.querySelector(".srv-who")) return;
+  var anchor = JP ? document.querySelector("#panel-4 .seg") : document.querySelector("#panel-4 .mode-switch");
+  var panel = document.getElementById("panel-4");
+  if(!anchor || !panel) return;
+  var box = document.createElement("div");
+  box.className = "srv-who";
+  box.innerHTML = '<div class="srv-filter" role="group" aria-label="이용자 구분">' +
+    '<span class="srv-ft">이용자</span>' +
+    '<button type="button" data-srv-who="tourist" aria-pressed="' + (who === "tourist" ? "true" : "false") + '">🧳 여행자</button>' +
+    '<button type="button" data-srv-who="resident" aria-pressed="' + (who === "resident" ? "true" : "false") + '">🏠 거주자(현지 체류)</button>' +
+    '</div><p class="srv-who-note" data-srv-who-note></p>';
+  anchor.parentNode.insertBefore(box, anchor);
+  paintWho();
+}
+function paintWho(){
+  $$('[data-srv-who]').forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-srv-who") === who ? "true" : "false"); });
+  var note = document.querySelector("[data-srv-who-note]");
+  if(note) note.textContent = isResident()
+    ? "공항 도착·귀국 없이 집·숙소에서 출발하는 주말 반나절·나들이 코스로 바뀝니다. 직접 고른 장소가 있으면 그곳 중심으로 편성됩니다."
+    : "도착·귀국 공항 동선까지 포함한 1회차 여행 코스입니다. 현지 체류 중이면 거주자로 바꾸세요.";
+  if(JP){
+    var pw = document.querySelector("#presetWrap");
+    if(pw) pw.style.display = isResident() ? "none" : "";
+  }
+}
+function refreshPlanner(){
+  var b = document.getElementById("modePreset") || document.getElementById("modeCustom");
+  var c = document.getElementById("modeCustom");
+  var target = (document.getElementById("modeCustom") && document.getElementById("modeCustom").getAttribute("aria-pressed") === "true") ? c : b;
+  if(target) target.click();
+}
+
 /* ---------- 스캔 ---------- */
 var timer = null;
 function queue(){ if(timer) return; timer = setTimeout(function(){ timer = null; scan(); }, 60); }
 function scan(){
   $$(CARD_SEL).forEach(decorate);
+  mountWho();
+  paintWho();
   mountView();
   mountFilters();
   paintCounts();
@@ -6085,6 +6339,7 @@ function scan(){
 }
 function boot(){
   scan();
+  if(isResident()) setTimeout(function(){ try{ refreshPlanner(); }catch(e){} }, 80);
   if(!JP && typeof window.xhOpenSpot === "function"){
     var _open = window.xhOpenSpot;
     window.xhOpenSpot = function(id){ _open(id); setTimeout(function(){ injectDetail(id); }, 0); };
@@ -6130,6 +6385,8 @@ window.SPOT_REVIEWS = {
   clear: wipe,
   mode: function(){ return fMode; },
   view: function(){ return viewMode; },
+  who: function(){ return who; },
+  setWho: function(v){ who = v === "resident" ? "resident" : "tourist"; try{ localStorage.setItem(WHO_KEY, who); }catch(e){} paintWho(); refreshPlanner(); },
   setView: function(v){ viewMode = v || "cat"; paintViewBar(); applyView(true); },
   groups: function(city){ var h = null; HOSTS.forEach(function(x){ if(x.city === city) h = x; }); return h ? groupPlan(city, $$(h.cards)) : []; },
   setMode: function(m){ fMode = m || "all"; applyFilter(); paintCounts(); },
