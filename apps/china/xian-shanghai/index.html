@@ -4049,6 +4049,7 @@ window.XH_ENRICH={"bmy":{"prac":{"open":"동계(11/16~3/15) 08:30~18:00 · 16:30
       <h4>개인정보·쿠키</h4>
       <p>이 페이지는 회원가입을 받지 않고 이름·연락처를 서버로 보내지 않습니다. 환율·체크리스트 설정은 사용 중인 브라우저(localStorage)에만 저장됩니다. 광고를 게재할 경우 Google을 포함한 제3자 광고 사업자가 쿠키를 사용해 이전 방문 기록에 기반한 광고를 표시할 수 있고, 사용자는 Google 광고 설정에서 맞춤 광고를 해제할 수 있습니다. 광고가 없는 현재 상태에서는 광고 쿠키가 설정되지 않습니다.</p>
     </div>
+    <p class="fn-links"><a href="https://opennoteworks.com/about/">사이트 소개</a> · <a href="https://opennoteworks.com/privacy/">개인정보처리방침</a> · <a href="https://opennoteworks.com/sitemap.xml">사이트맵</a></p>
     <div class="foot-end">
       <span id="footEnd">XI'AN FIELD HUB · XI'AN, SHAANXI</span>
       <span>가이드 25편 · 2026-12-08 기준 <button type="button" class="upd-open foot-upd" aria-haspopup="dialog" aria-controls="updModal">변경 이력 <b class="upd-count">(0)</b></button></span>
@@ -9923,5 +9924,69 @@ var SPOT_GLAB = {1:"1등급 · 꼭 가야 할 곳", 2:"2등급 · 추천", 3:"3�
 })();
 </script>
 
+
+<style>
+/* FIELD NOTE — 가이드 개별 페이지 링크 (허브 기능은 그대로) */
+.g-single{display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:8px 13px;
+  border:1px solid var(--line,#d7c6a7); border-radius:999px;
+  background:var(--card-2, var(--card2, var(--card,#f5edde)));
+  color:var(--red, var(--ember,#ad3a2c)); font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px; font-weight:700; text-decoration:none}
+.g-single:hover{border-color:var(--red, var(--ember,#ad3a2c)); text-decoration:none}
+.g-listlink{margin:14px 2px 4px}
+.g-listlink a{font-family:var(--mono,ui-monospace,monospace); font-size:12px; font-weight:700;
+  color:var(--red, var(--ember,#ad3a2c)); text-decoration:none}
+.g-listlink a:hover{text-decoration:underline}
+.fn-links{margin:11px 0 2px; font-size:12px; color:var(--muted,#7c6b55)}
+.fn-links a{font-weight:700; color:var(--red, var(--ember,#ad3a2c)); text-decoration:none}
+.fn-links a:hover{text-decoration:underline}
+</style>
+<script>
+(function(){
+  var BASE = "https://opennoteworks.com/apps/china/xian-shanghai";
+  /* 미니앱 안에서는 상대 경로가 열리지 않으므로 절대 주소를 쓴다 */
+  function miniMode(){
+    var p = (location.protocol || "").toLowerCase();
+    if(!(p === "http:" || p === "https:" || p === "file:")) return true;
+    try{ if(window.top && window.top !== window.self) return true; }catch(e){ return true; }
+    return false;
+  }
+  function guideHref(id){ return miniMode() ? BASE + "/guides/" + id + "/" : "guides/" + id + "/"; }
+  function addGuideLinks(){
+    var list = document.querySelectorAll("details.guide");
+    Array.prototype.forEach.call(list, function(d){
+      if(!d.id) return;
+      var body = d.querySelector(".guide-body") || d.querySelector(".gbody");
+      if(!body || body.querySelector(".g-single")) return;
+      var a = document.createElement("a");
+      a.className = "g-single";
+      a.href = guideHref(encodeURIComponent(d.id));
+      a.textContent = "개별 페이지로 보기 →";
+      body.appendChild(a);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#guideList, .guide-list"), function(c){
+      var next = c.nextElementSibling;
+      if(next && next.classList && next.classList.contains("g-listlink")) return;
+      var p = document.createElement("p");
+      p.className = "g-listlink";
+      var a = document.createElement("a");
+      a.href = miniMode() ? BASE + "/guides/" : "guides/";
+      a.textContent = "가이드 " + document.querySelectorAll("details.guide").length + "편 전체 목록 보기 →";
+      p.appendChild(a);
+      if(c.parentNode) c.parentNode.insertBefore(p, c.nextSibling);
+    });
+  }
+  function schedule(){
+    if(schedule.t) return;
+    schedule.t = setTimeout(function(){ schedule.t = 0; addGuideLinks(); }, 120);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", addGuideLinks);
+  addGuideLinks();
+  /* 상하이 화면은 지역을 바꿀 때마다 새로 그려지므로 다시 붙인다 */
+  if(window.MutationObserver){
+    new MutationObserver(schedule).observe(document.body, {childList:true, subtree:true});
+  }
+})();
+</script>
 </body>
 </html>
