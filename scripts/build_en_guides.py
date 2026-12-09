@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Build the English guide pages: /en/apps/<hub>/guides/ and each guide.
+
+    python3 scripts/build_en_guides.py            # both hubs
+    python3 scripts/build_en_guides.py china
+
+Each page carries the English title, summary and body, the related places with
+their price and hours from the hub data, and a link to the full Korean guide.
+"""
+from __future__ import annotations
+
+import html
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT.parent / "build" / "en_data"
+SITE = "https://opennoteworks.com"
+ADS = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+       '?client=ca-pub-6474545957773014" crossorigin="anonymous"></script>')
+
+HUBS = {
+    "kagoshima": {
+        "city": "Kagoshima", "local": "鹿児島",
+        "en_base": "/en/apps/japan/kagoshima",
+        "ko_base": "/apps/japan/kagoshima",
+        "meta": "kagoshima_meta.json",
+    },
+    "china": {
+        "city": "Xi'an & Shanghai", "local": "西安 · 上海",
+        "en_base": "/en/apps/china/xian-shanghai",
+        "ko_base": "/apps/china/xian-shanghai",
+        "meta": "china_meta.json",
+    },
+}
+
+
+def esc(t) -> str:
+    return html.escape(str(t or ""), quote=True)
+
+
+def head(title: str, desc: str, canonical: str, ko: str, en: str, city: str) -> str:
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="ko" href="{ko}">
+<link rel="alternate" hreflang="en" href="{en}">
+<link rel="alternate" hreflang="x-default" href="{ko}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Field Note">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<link rel="icon" type="image/svg+xml" href="/apps/china/xian-shanghai/favicon.svg">
+<link rel="stylesheet" href="/en/assets/hub.css">
+<style>
+.guidewrap{{max-width:760px;margin:0 auto;padding:0 15px}}
+.ghero{{padding:26px 0 6px}}
+.ghero .tag{{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}}
+.ghero h1{{font-family:var(--display);font-size:clamp(24px,5.6vw,32px);line-height:1.25;margin:6px 0 6px}}
+.ghero p.lead{{font-size:14.5px;color:var(--ink2);margin:0 0 12px}}
+.gbody{{font-size:15px;line-height:1.72;color:var(--ink2)}}
+.gbody p{{margin:10px 0}}
+.crumb{{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em;padding:10px 0 0}}
+.crumb a{{color:var(--muted)}}
+.gcard{{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;margin-top:8px;box-shadow:var(--shadow)}}
+.gcard b{{display:block;font-size:14px}}
+.gcard small{{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}}
+.gcard .price{{font-family:var(--mono);font-weight:700;color:var(--red2);font-size:12px;float:right}}
+.glist a{{display:block;padding:9px 0;border-top:1px dashed var(--line);font-size:13.5px}}
+.glist a small{{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}}
+</style>
+{ADS}
+</head>
+<body>
+<div class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="/en/"><span class="seal" aria-hidden="true">田<br>帖</span>Field Note</a>
+  <span class="crumb" style="padding:0">EN · {esc(city)}</span>
+  <nav class="langswitch" aria-label="Language">
+    <a href="{ko}" hreflang="ko" lang="ko">🇰🇷 한국어</a>
+    <a href="{en}" hreflang="en" lang="en" class="on" aria-current="page">🇺🇸 English</a>
+  </nav>
+</div></div>
+'''
+
+
+def page(hub: str, cfg: dict, *, title: str, desc: str, canonical: str, ko: str, en: str, body: str, jsonld: dict) -> str:
+    out = head(title, desc, canonical, ko, en, cfg["city"])
+    out += f'<main class="guidewrap">\n{body}\n</main>\n'
+    out += f'''<footer class="sitefoot"><div class="wrap">
+<p><span class="seal2">田帖</span>Field Note — {esc(cfg["city"])} travel &amp; business hub. Figures checked December 2026, last updated 2026-12-09.</p>
+<p>Prices, hours and policies change. Check the official channel before you book or pay.</p>
+<p><a href="{cfg["en_base"]}/">The hub</a> · <a href="{cfg["en_base"]}/guides/">All guides</a> ·
+<a href="{cfg["ko_base"]}/guides/" hreflang="ko" lang="ko">한국어 가이드</a> · <a href="/en/about/">About</a> · <a href="/en/privacy/">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></p>
+</div></footer>
+<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
+</body>
+</html>'''
+    return out
+
+
+def build(hub: str) -> None:
+    cfg = HUBS[hub]
+    meta = json.loads((DATA / cfg["meta"]).read_text(encoding="utf-8"))
+    places = {}
+    for i in range(1, 9):
+        p = DATA / f"{hub}_{i}.json"
+        if p.exists():
+            for row in json.loads(p.read_text(encoding="utf-8")):
+                places[row["id"]] = row
+    cur = meta["currency"]["symbol"]
+    guides = meta["guides"]
+    outdir = ROOT / "en" / "apps" / ("japan/kagoshima" if hub == "kagoshima" else "china/xian-shanghai") / "guides"
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    def place_cards(ids):
+        out = ""
+        for pid in ids:
+            p = places.get(pid)
+            if not p:
+                continue
+            price = f'{cur}{p["price"]:,}' if p.get("price") else "Free"
+            out += (f'<div class="gcard"><span class="price">{esc(price)}</span><b>{esc(p["name"])}</b>'
+                    f'<small>{esc(p.get("local", ""))}{" · " if p.get("local") else ""}{esc(p.get("hours", ""))}</small>'
+                    f'<p style="margin:6px 0 0;font-size:12.6px;color:var(--ink2)">{esc(p.get("desc", ""))}</p></div>')
+        return out
+
+    # one page per guide
+    for g in guides:
+        title = f'{g["title"]} — {cfg["city"]} | Field Note'
+        desc = g["summary"]
+        en_url = f'{SITE}{cfg["en_base"]}/guides/{g["id"]}/'
+        ko_url = f'{SITE}{cfg["ko_base"]}/guides/{g["id"]}/'
+        body = f'''<p class="crumb"><a href="/en/">Field Note</a> / <a href="{cfg["en_base"]}/">{esc(cfg["city"])}</a> / <a href="{cfg["en_base"]}/guides/">Guides</a> / {esc(g.get("tag", ""))}</p>
+<section class="ghero"><span class="tag">{esc(g.get("tag", "Guide"))}</span>
+<h1>{esc(g["title"])}</h1>
+<p class="lead">{esc(g["summary"])}</p></section>
+<article class="card gbody">
+<p>{esc(g.get("body", ""))}</p>
+<p>{esc(g.get("more", ""))}</p>
+</article>
+<h2 style="font-family:var(--display);font-size:19px;margin:18px 0 4px">Places in this guide</h2>
+{place_cards(g.get("places", []))}
+<div class="card" style="margin-top:14px"><p class="tiny" style="margin:0 0 6px">The full guide, with every table and phone number, is also on the Korean page.</p>
+<a class="btn" href="{ko_url}" hreflang="ko" lang="ko">Read the full guide in Korean →</a>
+<a class="btn" href="{cfg["en_base"]}/?t=2">Browse all places →</a></div>
+<div class="glist" style="margin-top:16px"><a href="{cfg["en_base"]}/guides/">← All {len(guides)} guides</a></div>'''
+        jsonld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"],
+                  "description": g["summary"], "inLanguage": "en", "url": en_url,
+                  "datePublished": "2026-12-09", "dateModified": "2026-12-09",
+                  "author": {"@type": "Organization", "name": "Field Note"},
+                  "isPartOf": {"@type": "WebSite", "name": f'{cfg["city"]} hub', "url": SITE + cfg["en_base"] + "/"}}
+        htmlout = page(hub, cfg, title=title, desc=desc, canonical=en_url, ko=ko_url, en=en_url, body=body, jsonld=jsonld)
+        d = outdir / g["id"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(htmlout, encoding="utf-8")
+
+    # index
+    en_url = f'{SITE}{cfg["en_base"]}/guides/'
+    ko_url = f'{SITE}{cfg["ko_base"]}/guides/'
+    items = "".join(
+        f'<a href="{cfg["en_base"]}/guides/{g["id"]}/">{esc(g["title"])}<small>{esc(g["summary"])}</small></a>'
+        for g in guides)
+    body = f'''<p class="crumb"><a href="/en/">Field Note</a> / <a href="{cfg["en_base"]}/">{esc(cfg["city"])}</a> / Guides</p>
+<section class="ghero"><span class="tag">Field guides</span>
+<h1>{len(guides)} guides to {esc(cfg["city"])}</h1>
+<p class="lead">Money, transport, tickets and the practical things that decide a day — each on its own page, with the places it covers and their current prices and hours.</p></section>
+<article class="card glist">{items}</article>
+<div class="card" style="margin-top:14px"><a class="btn" href="{cfg["en_base"]}/">← Back to the hub</a>
+<a class="btn" href="{ko_url}" hreflang="ko" lang="ko">한국어 가이드</a></div>'''
+    jsonld = {"@context": "https://schema.org", "@type": "CollectionPage",
+              "name": f'{len(guides)} guides to {cfg["city"]}', "url": en_url, "inLanguage": "en",
+              "description": f'English field guides to {cfg["city"]}: money, transport, tickets and practical tips.'}
+    (outdir / "index.html").write_text(page(hub, cfg, title=f'{len(guides)} guides to {cfg["city"]} — Field Note',
+                                            desc=f'English field guides to {cfg["city"]}: money, transport, tickets and practical tips, each with the places it covers.',
+                                            canonical=en_url, ko=ko_url, en=en_url, body=body, jsonld=jsonld), encoding="utf-8")
+    print("built", hub, len(guides), "guides →", outdir)
+
+
+if __name__ == "__main__":
+    for h in sys.argv[1:] or ["kagoshima", "china"]:
+        build(h)

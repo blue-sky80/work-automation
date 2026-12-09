@@ -489,6 +489,27 @@ figure{margin:0 0 16px}
 """
 
 
+def hreflang_block(url: str) -> str:
+    """한국어 페이지와 영어 대응 페이지를 상호 연결한다."""
+    pairs = {
+        f"{SITE}/": f"{SITE}/en/",
+        f"{SITE}/apps/": f"{SITE}/en/apps/",
+        f"{SITE}/about/": f"{SITE}/en/about/",
+        f"{SITE}/privacy/": f"{SITE}/en/privacy/",
+        f"{SITE}/apps/china/xian-shanghai/": f"{SITE}/en/apps/china/xian-shanghai/",
+        f"{SITE}/apps/japan/kagoshima/": f"{SITE}/en/apps/japan/kagoshima/",
+    }
+    en = pairs.get(url)
+    if not en:
+        if "/guides/" in url:
+            en = url.replace(f"{SITE}/apps/", f"{SITE}/en/apps/")
+        else:
+            return ""
+    return (f'<link rel="alternate" hreflang="ko" href="{url}">\n'
+            f'<link rel="alternate" hreflang="en" href="{en}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{url}">\n')
+
+
 def head_block(
     title: str,
     description: str,
@@ -510,6 +531,7 @@ def head_block(
         '<meta name="theme-color" content="#f1e8d8" media="(prefers-color-scheme: light)">',
         '<meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">',
         f'<link rel="canonical" href="{esc(canonical)}">',
+        hreflang_block(canonical),
         f'<link rel="icon" type="image/svg+xml" href="{esc(assets)}favicon.svg">',
         f'<link rel="apple-touch-icon" href="{esc(assets)}apple-touch-icon.png">',
         f'<meta property="og:type" content="{esc(og_type)}">',
@@ -546,6 +568,7 @@ def nav_block(current: str = "", guides_href: str = "../") -> str:
         + item(f"{SITE}/apps/china/xian-shanghai/", "중국 허브", "china")
         + item(f"{SITE}/apps/japan/kagoshima/", "일본 허브", "japan")
         + item(guides_href, "가이드 목록", "guides")
+        + f'<a href="{SITE}/en/" hreflang="en" lang="en" style="margin-left:6px">🇺🇸 English</a>'
         + "</nav></div></header>"
     )
 
@@ -1023,7 +1046,7 @@ def build_privacy_page() -> str:
 # 사이트맵
 # ---------------------------------------------------------------------------
 
-def build_sitemap(regions: list[dict], today: str, guide_counts: dict[str, int]) -> str:
+def build_sitemap(regions: list[dict], today: str, guide_counts: dict[str, int], root: Path | None = None) -> str:
     entries: list[tuple[str, str, str, str]] = [
         (f"{SITE}/", today, "weekly", "1.0"),
         (f"{SITE}/apps/", today, "weekly", "0.8"),
@@ -1035,6 +1058,17 @@ def build_sitemap(regions: list[dict], today: str, guide_counts: dict[str, int])
         entries.append((f"{SITE}/{region['dir']}/guides/", today, "daily", "0.8"))
         for g in region["guides"]:
             entries.append((guide_url(region, g["id"]), g["date_published"], "weekly", "0.7"))
+
+    # 영어 페이지 — en/ 아래 모든 index.html (대문·앱·허브·가이드 개별 페이지)
+    en_root = (root or Path(".")) / "en"
+    if en_root.is_dir():
+        for page in sorted(en_root.rglob("index.html")):
+            rel = "/" + page.parent.relative_to(en_root.parent).as_posix()
+            loc = f"{SITE}{rel}/"
+            hub = rel in ("/en/apps/china/xian-shanghai", "/en/apps/japan/kagoshima")
+            freq = "daily" if hub or rel in ("/en", "/en/apps") else "weekly"
+            prio = "0.9" if rel == "/en" else ("0.8" if hub or rel == "/en/apps" else "0.7")
+            entries.append((loc, today, freq, prio))
 
     seen = set()
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1120,7 +1154,7 @@ def main(argv: list[str] | None = None) -> int:
         (root / "about" / "index.html").write_text(build_about_page(counts), encoding="utf-8")
         (root / "privacy").mkdir(parents=True, exist_ok=True)
         (root / "privacy" / "index.html").write_text(build_privacy_page(), encoding="utf-8")
-        (root / "sitemap.xml").write_text(build_sitemap(regions, today, counts), encoding="utf-8")
+        (root / "sitemap.xml").write_text(build_sitemap(regions, today, counts, root), encoding="utf-8")
 
     if not args.quiet:
         print(f"site root: {root}")

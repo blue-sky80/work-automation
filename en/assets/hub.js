@@ -46,7 +46,7 @@
     var c = cities.filter(function (x) { return x.key === cityKey; })[0] || cities[0];
     $$("[data-city-count]").forEach(function (el) {
       var n = H.places.filter(function (p) { return !p.city || p.city === cityKey; }).length;
-      el.textContent = n + " places";
+      el.textContent = String(n);
     });
     $$("[data-city-name]").forEach(function (el) { el.textContent = c.name; });
     var note = $("[data-city-note]");

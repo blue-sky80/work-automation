@@ -187,11 +187,15 @@ def main(argv: list[str] | None = None) -> int:
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [el.text.strip() for el in tree.getroot().findall("sm:url/sm:loc", ns)]
     eq("sitemap 중복 없음", len(locs), len(set(locs)))
-    eq("sitemap URL 집합", set(locs), expected_urls)
+    ko_locs = {u for u in locs if "/en/" not in u}
+    eq("sitemap 한국어 URL 집합", ko_locs, expected_urls)
+    en_locs = [u for u in locs if "/en/" in u]
+    ck("sitemap 영어 URL 포함", len(en_locs) >= 60, str(len(en_locs)))
     ck("sitemap 전부 https", all(u.startswith("https://opennoteworks.com/") for u in locs))
     missing_files = [u for u in locs if web_to_file(u) is None or not (web_to_file(u)).is_file()]
     ck("sitemap 모든 URL의 파일 존재", not missing_files, str(missing_files[:3]))
-    eq("sitemap 가이드 수", len([u for u in locs if "/guides/" in u and not u.endswith("/guides/")]), 52)
+    eq("sitemap 한국어 가이드 수", len([u for u in ko_locs if "/guides/" in u and not u.endswith("/guides/")]), 52)
+    eq("sitemap 영어 가이드 수", len([u for u in en_locs if "/guides/" in u and not u.endswith("/guides/")]), 52)
     bad_lastmod = [
         el.findtext("sm:lastmod", namespaces=ns)
         for el in tree.getroot().findall("sm:url", ns)
