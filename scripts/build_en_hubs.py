@@ -48,10 +48,27 @@ HUBS = {
 def load(hub: str) -> dict:
     meta = json.loads((DATA / f"{hub}_meta.json").read_text(encoding="utf-8"))
     places = []
-    for i in (1, 2, 3):
+    for i in range(1, 9):
         p = DATA / f"{hub}_{i}.json"
         if p.exists():
             places += json.loads(p.read_text(encoding="utf-8"))
+    if hub == "china":
+        raw = json.loads((DATA / "china_raw.json").read_text(encoding="utf-8"))
+        xa_ids = {p["id"] for p in raw["CP"]} | {p["id"] for p in raw["XH_NEW"]["xian"]}
+        coords = {}
+        for key, mp in (("MP", raw["MP"]), ("SHMP", raw["SHMP"])):
+            for pid, v in mp.items():
+                coords[pid] = (v.get("lat"), v.get("lon"))
+        for p in raw["XH_NEW"]["xian"] + raw["XH_NEW"]["sh"]:
+            coords[p["id"]] = (p.get("lat"), p.get("lon"))
+        for p in places:
+            p["city"] = "xian" if p["id"] in xa_ids else "sh"
+            lat, lon = coords.get(p["id"], (None, None))
+            if lat is None and p["id"].startswith("xa-"):
+                p["_area"] = "xixian"
+            p.setdefault("lat", lat)
+            p.setdefault("lon", lon)
+            p["area"] = ("xa-" if p["city"] == "xian" else "sh-") + p.get("area", "city")
     meta["places"] = places
     return meta
 
@@ -230,7 +247,7 @@ def render(hub: str) -> None:
   <div class="panel-h"><span class="num">02 · PLACES</span><h2>Every place, four ways to browse</h2>
     <p><span data-city-count>0</span> places in <span data-city-name>Kagoshima</span>. Group by category, area, grade or your own rating.</p></div>
   <div class="findbar">
-    <div class="findbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search night view, free, sand bath, Yakushima…" aria-label="Search places"><button class="sx" type="button" id="searchClear" aria-label="Clear">✕</button></div>
+    <div class="findbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search night view, free, museum, noodles…" aria-label="Search places"><button class="sx" type="button" id="searchClear" aria-label="Clear">✕</button></div>
     <span class="tiny" id="spotCount"></span>
   </div>
   <div class="chips" style="margin-bottom:8px">
