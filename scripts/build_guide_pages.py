@@ -1059,9 +1059,10 @@ def resolve_root(arg: str | None = None) -> Path:
     if arg:
         return Path(arg).resolve()
     parent = here.parent.parent
+    # 워크스페이스(/workspace/scripts)에서 부르면 배포본인 repo/ 를 대상으로 삼는다
     candidate = parent / "repo"
-    if (candidate / "apps" / "china" / "xian-shanghai" / "index.html").exists() and not (
-        parent / "apps" / "china" / "xian-shanghai" / "index.html"
+    if (candidate / "CNAME").exists() and (
+        candidate / "apps" / "china" / "xian-shanghai" / "index.html"
     ).exists():
         return candidate
     return parent
