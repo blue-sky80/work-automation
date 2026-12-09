@@ -597,15 +597,102 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
 .fnote{max-width:62em}
 
 @media (prefers-reduced-motion: reduce){ *{animation:none!important; transition:none!important; scroll-behavior:auto!important} }
+/* ===== Field Note · 4개 허브 공통 상단 메뉴 (2026-12-09 통일) ===== */
+.fn-top{position:relative;z-index:50;width:100%;background:#fffaf0;border-bottom:1px solid #e2d6bf;color:#231b13;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  font-size:13px;line-height:1.2;letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased}
+.fn-top *{box-sizing:border-box}
+.fn-top a{text-decoration:none;border-bottom:0;color:inherit}
+.fn-top a:hover,.fn-top a:active{text-decoration:none;border-bottom:0}
+.fn-row{width:100%}
+.fn-in{display:flex;align-items:center;gap:10px;width:100%;max-width:1080px;margin:0 auto;padding:0 15px;min-width:0}
+.fn-row-1 .fn-in{min-height:56px;padding-top:10px;padding-bottom:10px;justify-content:space-between}
+.fn-row-2{background:#fbf3e4;border-top:1px solid #efe4d2}
+.fn-row-2 .fn-in{min-height:46px;padding-top:7px;padding-bottom:7px;gap:8px;overflow-x:auto;scrollbar-width:none}
+.fn-row-2 .fn-in::-webkit-scrollbar{display:none}
+.fn-top .fn-brand{display:inline-flex;align-items:center;gap:9px;min-width:0;flex:0 1 auto;color:#231b13}
+.fn-seal{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#ad3a2c;
+  color:#fff6ea;font-size:10px;line-height:1.05;text-align:center;transform:rotate(-3deg)}
+.fn-name{font-size:15px;font-weight:800;white-space:nowrap}
+.fn-sub{font-size:10.5px;font-weight:600;color:#7d6c56;white-space:nowrap}
+.fn-langs,.fn-countries,.fn-cities{display:inline-flex;align-items:center;flex:none}
+.fn-langs{gap:2px;padding:3px;border:1px solid #e0d3ba;border-radius:999px;background:#f6efdf}
+.fn-top .fn-langs a{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;color:#463a2c;white-space:nowrap;line-height:1.1}
+.fn-top .fn-langs a:hover{color:#8b2b20}
+.fn-top .fn-langs a.on{background:#231b13;color:#fff6ea}
+.fn-top .fn-langs a.on:hover{color:#fff6ea}
+.fn-countries{gap:5px}
+.fn-top .fn-country{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:1px solid #e0d3ba;border-radius:999px;
+  background:#fffaf0;font-size:12px;font-weight:700;color:#463a2c;white-space:nowrap;line-height:1.15}
+.fn-top .fn-country:hover{border-color:#b4892b;color:#8b2b20}
+.fn-top .fn-country.on{border-color:#231b13;background:#231b13;color:#fff6ea}
+.fn-top .fn-country.on:hover{color:#fff6ea}
+.fn-sep{flex:none;width:1px;height:18px;background:#ded0b6;margin:0 2px}
+.fn-cities{gap:5px;margin-left:auto}
+.fn-cities button{appearance:none;display:inline-flex;align-items:center;gap:5px;margin:0;padding:6px 12px;
+  border:1px solid #e0d3ba;border-radius:999px;background:#fffaf0;font-family:inherit;font-size:12px;font-weight:700;
+  color:#463a2c;white-space:nowrap;line-height:1.15;cursor:pointer}
+.fn-cities button:hover{border-color:#b4892b;color:#8b2b20}
+.fn-cities button.on,.fn-cities button[aria-pressed="true"]{background:#231b13;border-color:#231b13;color:#fff6ea}
+.fn-cities button.on:hover,.fn-cities button[aria-pressed="true"]:hover{color:#fff6ea}
+.fn-cities .fn-city{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:1px solid #e0d3ba;
+  border-radius:999px;background:#fffaf0;font-size:12px;font-weight:700;color:#463a2c;white-space:nowrap;line-height:1.15}
+.fn-cities .fn-city.on{background:#231b13;border-color:#231b13;color:#fff6ea}
+.fn-top .fn-langs a:focus-visible,.fn-top .fn-country:focus-visible,.fn-cities button:focus-visible{outline:2px solid #9d7520;outline-offset:2px}
+@media (max-width:479px){
+  .fn-sub{display:none}
+}
+@media (prefers-color-scheme: dark){
+  .fn-top{background:#1b1612;border-bottom-color:#362c22;color:#f1e7d6}
+  .fn-row-2{background:#211a15;border-top-color:#362c22}
+  .fn-top .fn-brand{color:#f1e7d6}
+  .fn-seal{background:#e0705c;color:#1b120f}
+  .fn-sub{color:#9d8c76}
+  .fn-langs{background:#2a221c;border-color:#40352a}
+  .fn-top .fn-langs a{color:#cfc3b0}
+  .fn-top .fn-langs a:hover{color:#f08a76}
+  .fn-top .fn-langs a.on{background:#f1e7d6;color:#1b120f}
+  .fn-top .fn-langs a.on:hover{color:#1b120f}
+  .fn-top .fn-country{background:#2a221c;border-color:#40352a;color:#cfc3b0}
+  .fn-top .fn-country:hover{border-color:#a9853d;color:#f08a76}
+  .fn-top .fn-country.on{background:#f1e7d6;border-color:#f1e7d6;color:#1b120f}
+  .fn-top .fn-country.on:hover{color:#1b120f}
+  .fn-sep{background:#40352a}
+  .fn-cities button,.fn-cities .fn-city{background:#2a221c;border-color:#40352a;color:#cfc3b0}
+  .fn-cities button:hover{border-color:#a9853d;color:#f08a76}
+  .fn-cities button.on,.fn-cities button[aria-pressed="true"],.fn-cities .fn-city.on{background:#f1e7d6;border-color:#f1e7d6;color:#1b120f}
+  .fn-cities button.on:hover,.fn-cities button[aria-pressed="true"]:hover{color:#1b120f}
+}
+/* ===== 공통 상단 메뉴 끝 ===== */
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6474545957773014" crossorigin="anonymous"></script>
 </head>
 <body>
-<div class="topbar">
-  <div class="wrap topbar-in">
-    <a class="xlink" href="https://opennoteworks.com/apps/china/xian-shanghai/">← 🇨🇳 중국 (시안·상하이)</a>
-    <span class="xnow">🇯🇵 일본 (가고시마)</span>
-    <a class="xlink" href="https://opennoteworks.com/en/apps/japan/kagoshima/" hreflang="en" lang="en">🇺🇸 English</a>
+<div class="fn-top">
+  <div class="fn-row fn-row-1">
+    <div class="fn-in">
+      <a class="fn-brand" href="https://opennoteworks.com/">
+        <span class="fn-seal" aria-hidden="true">田<br>帖</span>
+        <span class="fn-name">Field Note</span>
+        <span class="fn-sub">여행·출장 허브</span>
+      </a>
+      <nav class="fn-langs" aria-label="언어 / Language">
+        <a class="on" href="https://opennoteworks.com/apps/japan/kagoshima/" hreflang="ko" lang="ko" aria-current="page">🇰🇷 한국어</a>
+        <a href="https://opennoteworks.com/en/apps/japan/kagoshima/" hreflang="en" lang="en">🇺🇸 English</a>
+      </nav>
+    </div>
+  </div>
+  <div class="fn-row fn-row-2">
+    <div class="fn-in">
+      <nav class="fn-countries" aria-label="나라 / Country">
+        <a class="fn-country" href="https://opennoteworks.com/apps/china/xian-shanghai/">🇨🇳 중국</a><span class="fn-country on" aria-current="page">🇯🇵 일본</span>
+      </nav>
+      <span class="fn-sep" aria-hidden="true"></span>
+      <div class="fn-cities" id="rgSwitch" role="group" aria-label="도시 / City">
+        <span class="fn-city on" aria-current="page">🌋 가고시마</span>
+      </div>
+    </div>
   </div>
 </div>
 <div class="wrap">

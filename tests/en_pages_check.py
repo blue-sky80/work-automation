@@ -53,9 +53,9 @@ def check(page, path: str, viewport: str) -> dict:
             w: document.documentElement.scrollWidth, iw: window.innerWidth,
             lang: document.documentElement.lang,
             hreflang: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => l.hreflang + '=' + l.getAttribute('href')),
-            langSwitch: [...document.querySelectorAll('.langswitch a')].map(a => (a.getAttribute('href') || '') + '|' + a.textContent.trim()),
+            langSwitch: [...document.querySelectorAll('.langswitch a, .fn-langs a')].map(a => (a.getAttribute('href') || '') + '|' + a.textContent.trim()),
             title: document.title,
-            hangul: (() => { const c = document.body.cloneNode(true); c.querySelectorAll('.langswitch, [hreflang=ko]').forEach(e => e.remove()); return (c.innerText.match(/[\\uac00-\\ud7a3]/g) || []).length; })()
+            hangul: (() => { const c = document.body.cloneNode(true); c.querySelectorAll('.langswitch, .fn-langs, [hreflang=ko]').forEach(e => e.remove()); return (c.innerText.match(/[\\uac00-\\ud7a3]/g) || []).length; })()
         })"""
     )
     res["path"] = path

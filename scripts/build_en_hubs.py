@@ -28,6 +28,7 @@ HUBS = {
         "title": "Kagoshima Travel & Business Hub — 81 places, tickets, courses, route map and 13 guides",
         "desc": ("Kagoshima in English: 81 places with 2026 prices and hours — Sakurajima, Ibusuki sand baths, Kirishima, "
                  "the Satsuma peninsula and Yakushima — plus a yen budget sheet, course planner, route map and 13 field guides."),
+        "city_chip": "🌋 Kagoshima",
         "out": "en/apps/japan/kagoshima/index.html",
         "ko_out": "apps/japan/kagoshima/index.html",
         "guide_base": "/en/apps/japan/kagoshima/guides/",
@@ -38,6 +39,7 @@ HUBS = {
         "title": "Xi'an & Shanghai Travel & Business Hub — 204 places, tickets, courses, route map and 39 guides",
         "desc": ("Xi'an (103 places) and Shanghai (101) in English: yuan budget sheet with the 3% Alipay fee above ¥200, "
                  "terracotta tickets and opening hours, a traveler/resident course planner, a numbered-pin route map and 39 field guides."),
+        "city_chip": "",
         "out": "en/apps/china/xian-shanghai/index.html",
         "ko_out": "apps/china/xian-shanghai/index.html",
         "guide_base": "/en/apps/china/xian-shanghai/guides/",
@@ -109,11 +111,22 @@ def render(hub: str) -> None:
     meta = load(hub)
     cur = meta["currency"]
     cities = meta.get("cities") or []
-    city_switch = ""
+    # 상단 2행(도시 전환) — 한국어 허브와 같은 폼을 유지한다.
+    CITY_ICON = {"xian": "🏮 ", "sh": "🏙️ "}
+    CITY_LABEL = {"xian": "Xi'an", "sh": "Shanghai"}
     if len(cities) > 1:
-        city_switch = '<nav class="cityswitch" aria-label="City">' + "".join(
-            f'<button type="button" data-city="{esc(c["key"])}">{esc(c["short"] if c.get("short") else c["name"])}</button>' for c in cities
-        ) + "</nav>"
+        city_chips = "".join(
+            f'<button type="button" data-city="{esc(c["key"])}" aria-pressed="{"true" if i == 0 else "false"}">'
+            f'{CITY_ICON.get(c["key"], "")}{esc(CITY_LABEL.get(c["key"]) or c.get("short") or c["name"])}</button>'
+            for i, c in enumerate(cities))
+    else:
+        city_chips = f'<span class="fn-city on" aria-current="page">{esc(cfg["city_chip"])}</span>'
+    if hub == "china":
+        countries = ('<span class="fn-country on" aria-current="page">🇨🇳 China</span>'
+                     f'<a class="fn-country" href="{SITE}/en/apps/japan/kagoshima/">🇯🇵 Japan</a>')
+    else:
+        countries = (f'<a class="fn-country" href="{SITE}/en/apps/china/xian-shanghai/">🇨🇳 China</a>'
+                     '<span class="fn-country on" aria-current="page">🇯🇵 Japan</span>')
     cat_chips = "".join(f'<button type="button" class="chip" data-cat="{esc(c["key"])}">{esc(c["name"])}</button>' for c in meta["cats"])
     grade_chips = "".join(
         f'<button type="button" class="chip" data-grade="{g}">{label}</button>'
@@ -157,15 +170,32 @@ def render(hub: str) -> None:
 {ADS}
 </head>
 <body>
-<div class="topbar"><div class="wrap topbar-in">
-  <a class="brand" href="/en/"><span class="seal" aria-hidden="true">田<br>帖</span>Field Note</a>
-  <span class="crumb">EN · {esc(meta["cityName"])}</span>
-  {city_switch}
-  <nav class="langswitch" aria-label="Language">
-    <a href="{cfg["ko_url"]}" hreflang="ko" lang="ko">🇰🇷 한국어</a>
-    <a href="{cfg["url"]}" hreflang="en" lang="en" class="on" aria-current="page">🇺🇸 English</a>
-  </nav>
-</div></div>
+<div class="fn-top">
+  <div class="fn-row fn-row-1">
+    <div class="fn-in">
+      <a class="fn-brand" href="{SITE}/en/">
+        <span class="fn-seal" aria-hidden="true">田<br>帖</span>
+        <span class="fn-name">Field Note</span>
+        <span class="fn-sub">Travel &amp; Business</span>
+      </a>
+      <nav class="fn-langs" aria-label="언어 / Language">
+        <a href="{SITE}{cfg["ko_url"]}" hreflang="ko" lang="ko">🇰🇷 한국어</a>
+        <a class="on" href="{SITE}{cfg["url"]}" hreflang="en" lang="en" aria-current="page">🇺🇸 English</a>
+      </nav>
+    </div>
+  </div>
+  <div class="fn-row fn-row-2">
+    <div class="fn-in">
+      <nav class="fn-countries" aria-label="나라 / Country">
+        {countries}
+      </nav>
+      <span class="fn-sep" aria-hidden="true"></span>
+      <div class="fn-cities" id="rgSwitch" role="group" aria-label="도시 / City">
+        {city_chips}
+      </div>
+    </div>
+  </div>
+</div>
 
 <header class="hero"><div class="wrap">
   <p class="jp">{esc(meta["local"])} · FIELD NOTE</p>

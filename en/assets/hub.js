@@ -39,7 +39,7 @@
 
   /* ---------------- city ---------------- */
   function paintCity() {
-    $$(".cityswitch button").forEach(function (b) {
+    $$("#rgSwitch button").forEach(function (b) {
       b.classList.toggle("on", b.getAttribute("data-city") === cityKey);
       b.setAttribute("aria-pressed", b.getAttribute("data-city") === cityKey ? "true" : "false");
     });
@@ -52,7 +52,7 @@
     var note = $("[data-city-note]");
     if (note && c.blurb) note.textContent = c.blurb;
   }
-  $$(".cityswitch button").forEach(function (b) {
+  $$("#rgSwitch button").forEach(function (b) {
     b.addEventListener("click", function () {
       cityKey = b.getAttribute("data-city");
       LS.set("city", cityKey);
