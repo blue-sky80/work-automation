@@ -3766,6 +3766,9 @@ tabs.forEach(function(t,i){
 var savedTab = 0;
 try{ savedTab = parseInt(sessionStorage.getItem("kgh.tab") || "0", 10); }catch(e){}
 if(!isFinite(savedTab)) savedTab = 0;
+/* 대문에서 탭으로 바로 들어오는 링크(?t=1~6) */
+var urlTab = /[?&]t=(\d+)/.exec(location.search || "");
+if(urlTab){ var ut = parseInt(urlTab[1], 10); if(ut >= 1 && ut <= tabs.length) savedTab = ut - 1; }
 selectTab(savedTab, false);
 
 document.addEventListener("click", function(e){

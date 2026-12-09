@@ -8745,6 +8745,10 @@ function xfRestore(){
   var o = {};
   q.split("&").forEach(function(kv){ var a = kv.split("="); o[a[0]] = decodeURIComponent((a[1] || "").replace(/\+/g, " ")); });
   if(o.v !== "1"){
+    /* 대문에서 도시로 바로 들어오는 링크(?r=xian / ?r=sh) */
+    if((o.r === "sh" || o.r === "xian") && typeof setRegion === "function"){
+      try{ setRegion(o.r, true); }catch(e){}
+    }
     if(o.t){ var tj = parseInt(o.t, 10); if(tj >= 1 && tj <= 6) selectTab(tj - 1); }
     return false;
   }
