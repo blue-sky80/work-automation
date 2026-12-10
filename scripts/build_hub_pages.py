@@ -170,10 +170,10 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="author" content="Field Note">
 <meta name="theme-color" content="#f4ecdc">
-<link rel="canonical" href="{url}">
+{"" if mini else f"""<link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="ko" href="{SITE + ROUTES[('ko', country)]}">
 <link rel="alternate" hreflang="en" href="{SITE + ROUTES[('en', country)]}">
-<link rel="alternate" hreflang="x-default" href="{SITE + ROUTES[('ko', country)]}">
+<link rel="alternate" hreflang="x-default" href="{SITE + ROUTES[('ko', country)]}">"""}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Field Note">
 <meta property="og:title" content="{html.escape(title)} — {n_places}{' ' if lang == 'en' else ''}{L['places']}, {n_guides}{' ' if lang == 'en' else ''}{L['guides']}">
