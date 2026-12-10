@@ -79,9 +79,15 @@ def web_to_file(url: str) -> Path | None:
     return p
 
 
-def guide_ids(hub_html: str) -> set[str]:
-    ids = set(re.findall(r'<details class="guide[^"]*" id="([a-z0-9][a-z0-9-]*)"', hub_html))
-    ids |= set(re.findall(r'shGuide\("([a-z0-9][a-z0-9-]+)"', hub_html))
+def guide_ids(region: dict) -> set[str]:
+    """The hub now renders its guide list from assets/hub/data, so the ids come
+    from that data file (plus any guide added straight to the folder's guides.json)."""
+    import json as _json
+
+    slug = "cn" if region["key"] == "china" else "jp"
+    data = _json.loads((ROOT / "assets" / "hub" / "data" / f"ko-{slug}.json").read_text(encoding="utf-8"))
+    ids = {g["id"] for g in data["guides"]}
+    ids |= {g["id"] for g in json_guides(region)}
     return ids
 
 
@@ -141,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
     for region in REGIONS:
         base = ROOT / region["dir"]
         hub = read(base / "index.html")
-        ids = guide_ids(hub) | {g["id"] for g in json_guides(region)}
+        ids = guide_ids(region)
         eq(f"{region['key']} 허브 가이드 수", len(ids), region["guides"])
 
         guides_dir = base / "guides"
@@ -166,9 +172,10 @@ def main(argv: list[str] | None = None) -> int:
 
         expected_urls.add(f"{SITE}/{region['dir']}/")
         # 허브에 개별 페이지로 가는 링크가 붙어 있는지
-        ck(f"{region['key']} 허브 개별 링크 스크립트", "개별 페이지로 보기" in hub and "/guides/" in hub)
-        ck(f"{region['key']} 허브 사이트 소개 링크", f'href="{SITE}/about/"' in hub)
-        ck(f"{region['key']} 허브 개인정보 링크", f'href="{SITE}/privacy/"' in hub)
+        ck(f"{region['key']} 허브 가이드 링크", "/guides/" in hub)
+        engine = read(ROOT / "assets" / "hub" / "hub.js")
+        ck(f"{region['key']} 허브 사이트 소개 링크", "/about/" in engine)
+        ck(f"{region['key']} 허브 개인정보 링크", "/privacy/" in engine)
 
     # 소개 · 개인정보
     about = read(ROOT / "about" / "index.html")
