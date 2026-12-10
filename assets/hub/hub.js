@@ -36,7 +36,9 @@
       tabHeads: ["경비·환율 계산기", "티켓·체험 고르기", "출발 전 체크리스트", "코스 플래너", "동선 지도", "가이드·FAQ"],
       tabLeads: {
         money: function (d, c) {
-          return "<b>" + d.meta.currency.code + "</b> 환율과 200위안 기준 결제 수수료, 숙박·식비·고른 티켓을 한 장부에 모았습니다. " +
+          return "<b>" + d.meta.currency.code + "</b> 환율과 " +
+            (d.meta.fee && d.meta.fee.mode === "platform" ? "200위안 기준 결제 수수료" : "카드 해외이용 수수료") +
+            ", 숙박·식비·고른 티켓을 한 장부에 모았습니다. " +
             c.name + " " + d.countPlaces + "곳의 입장료가 02 탭과 그대로 연결됩니다.";
         },
         tickets: function (d, c) {
