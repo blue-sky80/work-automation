@@ -1674,12 +1674,16 @@
       '<textarea class="sharebox mt" id="planShareOut" rows="3" readonly></textarea></div>';
     host.innerHTML = html;
     $("#planShare").addEventListener("click", function () {
-      var u = new URL(location.href);
-      u.searchParams.set("p", planIds().join(","));
-      u.searchParams.set("t", "4");
-      u.searchParams.set("r", state.city);
-      $("#planShareOut").value = u.toString();
-      copyText(u.toString());
+      var link = "";
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set("p", planIds().join(","));
+        u.searchParams.set("t", "4");
+        u.searchParams.set("r", state.city);
+        link = u.toString();
+      } catch (e) { link = ""; }
+      $("#planShareOut").value = link;
+      copyText(link);
       this.textContent = T.planner.copied;
     });
     $("#planText").addEventListener("click", function () {
@@ -2079,10 +2083,12 @@
     $$(".panel").forEach(function (p, i) { p.classList.toggle("on", i === n - 1); });
     state.tab = n; lsSet("tab", String(n));
     if (push !== false) {
-      var u = new URL(location.href);
-      u.searchParams.set("t", String(n));
-      u.searchParams.set("r", state.cities.join(","));
-      history.replaceState(null, "", u.toString());
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set("t", String(n));
+        u.searchParams.set("r", state.cities.join(","));
+        history.replaceState(null, "", u.toString());
+      } catch (e) { /* the app frame has no address bar to update */ }
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -2179,11 +2185,13 @@
     paintRegion(); paintHero(); paintCatChips();
     renderSpots(); renderCheck(); renderPlanner(); renderMap(); renderGuides();
     paintMoney();
-    var u = new URL(location.href);
-    if (state.cities.length > 1) u.searchParams.set("r", state.cities.join(","));
-    else u.searchParams.set("r", state.city);
-    u.searchParams.delete("c");
-    history.replaceState(null, "", u.toString());
+    try {
+      var u = new URL(location.href);
+      if (state.cities.length > 1) u.searchParams.set("r", state.cities.join(","));
+      else u.searchParams.set("r", state.city);
+      u.searchParams.delete("c");
+      history.replaceState(null, "", u.toString());
+    } catch (e) { /* the app frame has no address bar to update */ }
   }
   function toggleCity(k) {
     if (k === "*") { setCities(D.cities.map(function (c) { return c.key; })); return; }
