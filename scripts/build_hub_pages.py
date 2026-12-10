@@ -11,7 +11,7 @@ and the data block differ, so the form is literally identical everywhere.
 
 Run:  python3 scripts/build_hub_pages.py
 """
-import json, os, re, html
+import json, os, re, html, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -41,6 +41,15 @@ LABELS = {
            "places": "places", "guides": "guides", "guidesH": "Field guides", "faq": "Questions",
            "open": "Open the hub", "index": "Full index", "noscript": "Turn JavaScript on for the map, the calculators and the course planner. Below is the full index for this page."},
 }
+
+
+def asset_version():
+    """short fingerprint of the shared engine, so a rebuilt page never serves a cached hub.js"""
+    h = hashlib.sha1()
+    for name in ("hub.js", "hub.css"):
+        with open(os.path.join(ROOT, "assets", "hub", name), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:8]
 
 
 def load(lang, country):
@@ -108,7 +117,8 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
         assets = f"<style>{css}</style>"
         scripts = ""
     else:
-        assets = (f'<link rel="stylesheet" href="/assets/hub/hub.css">\n'
+        v = asset_version()
+        assets = (f'<link rel="stylesheet" href="/assets/hub/hub.css?v={v}">\n'
                   f'<link rel="icon" type="image/svg+xml" href="/assets/hub/favicon.svg">\n'
                   f'<link rel="apple-touch-icon" href="/assets/hub/apple-touch-icon.png">\n'
                   f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS}" crossorigin="anonymous"></script>')
@@ -125,7 +135,7 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
     if mini:
         engine = f"<script>{js}</script>"
     else:
-        engine = '<script src="/assets/hub/hub.js" defer></script>'
+        engine = f'<script src="/assets/hub/hub.js?v={asset_version()}" defer></script>'
     # the pre-flight manual ships with the draft only; hub.js draws it when it is loaded
     manual = '<script src="/assets/hub/manual.js" defer></script>\n' if draft_routes else ""
     scripts = (f'<script id="hub-data" type="application/json">{payload}</script>\n'
