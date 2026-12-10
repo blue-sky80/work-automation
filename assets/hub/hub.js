@@ -1301,8 +1301,11 @@
     var wd = DOW[d.getDay()];
     return (d.getMonth() + 1) + "/" + d.getDate() + (LANG === "en" ? " (" + wd.slice(0, 3) + ")" : " (" + wd + ")");
   }
-  function resizeDays(n) {
-    n = Math.max(1, Math.min(V2 ? MAX_DAYS : 8, n || 1));
+  function resizeDays(n, force) {
+    /* the + button stops at MAX_DAYS; a calendar can still be longer, and then the
+       day count has to follow it — the two may never disagree */
+    var cap = force ? 400 : (V2 ? MAX_DAYS : 8);
+    n = Math.max(1, Math.min(cap, n || 1));
     while (state.planDays.length < n) state.planDays.push([]);
     if (state.planDays.length > n) {
       var dropped = state.planDays.slice(n - 1);
@@ -1337,7 +1340,7 @@
     saveDates();
     markDatesManual();
     var per = tripPeriod();
-    if (per) resizeDays(per.days);
+    if (per) resizeDays(per.days, true);
   }
   function setReturn(v) {
     var b = parseDay(v);
@@ -1349,7 +1352,7 @@
     saveDates();
     markDatesManual();
     var per = tripPeriod();
-    if (per) resizeDays(per.days);
+    if (per) resizeDays(per.days, true);
   }
   /* keep depDate/retDate filled and the day count equal to the calendar span */
   function normalizeTrip() {
@@ -1366,7 +1369,7 @@
     }
     saveDates();
     var per = tripPeriod();
-    if (per) resizeDays(per.days);
+    if (per) resizeDays(per.days, true);
   }
   function airportSelect(id, list, cur, multi) {
     var opt = function (a) {
@@ -2268,7 +2271,7 @@
           else {
             var per = tripPeriod();
             if (per && courseDays.length > per.days) setDays(courseDays.length);
-            else if (per) resizeDays(per.days);
+            else if (per) resizeDays(per.days, true);
           }
         }
         if (V2) addPlanToSel();
