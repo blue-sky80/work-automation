@@ -6540,17 +6540,21 @@ function mpFitBounds(o, order){
   return {lon0:lon0-padLon, lon1:lon1+padLon, lat0:lat0-padLat, lat1:lat1+padLat, label:"자동 맞춤"};
 }
 /* ---- 정적 지도 이미지(타일을 못 받는 환경용) ---- */
-/* wide: '광역 전체' 상자(780×VH)를 여백까지 덮는 배경용. city: 시내 확대용 고해상도 한 장.
-   순서가 곧 겹침 순서라 wide 를 먼저, city 를 뒤에 둔다(둘 다 덮으면 city 가 이긴다). */
+/* wide(광역) → mid(자동 맞춤) → city(시내): 뒤로 갈수록 배율이 높다.
+   화면을 통째로 덮는 이미지 중 가장 뒤(가장 정밀) 것을 쓴다. */
 var MP_GEOIMG = {
   xian: [{file:"map/xian-wide.jpg", lon0:107.49725, lat0:33.73333, lon1:110.36275, lat1:34.84445},
-         {file:"map/xian-city.jpg", lon0:108.84768, lat0:34.18390, lon1:109.03732, lat1:34.31108}],
+         {file:"map/xian-mid.jpg",  lon0:108.53000, lat0:34.03000, lon1:109.36000, lat1:34.47000},
+         {file:"map/xian-city.jpg", lon0:108.79768, lat0:34.14253, lon1:109.08732, lat1:34.35237}],
   sh:   [{file:"map/sh-wide.jpg",   lon0:119.75021, lat0:29.79234, lon1:122.31979, lat1:31.58501},
-         {file:"map/sh-city.jpg",   lon0:121.36154, lat0:31.14914, lon1:121.62346, lat1:31.33083}],
+         {file:"map/sh-mid.jpg",    lon0:121.07000, lat0:31.02000, lon1:121.91000, lat1:31.46000},
+         {file:"map/sh-city.jpg",   lon0:121.31154, lat0:31.10634, lon1:121.67346, lat1:31.37353}],
   qd:   [{file:"map/qd-wide.jpg",   lon0:119.01057, lat0:35.38987, lon1:121.78943, lat1:37.20676},
-         {file:"map/qd-city.jpg",   lon0:120.26118, lat0:36.00697, lon1:120.48882, lat1:36.14301}],
+         {file:"map/qd-mid.jpg",    lon0:119.95500, lat0:35.85500, lon1:120.79500, lat1:36.29500},
+         {file:"map/qd-city.jpg",   lon0:120.21118, lat0:35.96651, lon1:120.53882, lat1:36.18337}],
   yt:   [{file:"map/yt-wide.jpg",   lon0:119.72875, lat0:36.75317, lon1:122.32125, lat1:38.19431},
-         {file:"map/yt-city.jpg",   lon0:121.26445, lat0:37.40308, lon1:121.56555, lat1:37.59688}]
+         {file:"map/yt-mid.jpg",    lon0:120.99500, lat0:37.27500, lon1:121.83500, lat1:37.71500},
+         {file:"map/yt-city.jpg",   lon0:121.21445, lat0:37.36335, lon1:121.61555, lat1:37.63649}]
 };
 function mpGeoImgRect(g, p){
   return {x0:p.x(g.lon0), x1:p.x(g.lon1), y0:p.y(g.lat1), y1:p.y(g.lat0)};
@@ -6558,15 +6562,15 @@ function mpGeoImgRect(g, p){
 function mpGeoImgPick(c, p){
   var list = MP_GEOIMG[RG];
   if(!list || !p) return null;
-  var m = 2, cover = null, best = null, bestA = 0;
+  var full = c.w * c.h, cover = null, best = null, bestA = 0;
   for(var i=0;i<list.length;i++){
     var g = list[i], r = mpGeoImgRect(g, p);
-    /* 카메라를 통째로 덮는 이미지 → 그중 가장 정밀한 것(뒤에 있는 city) */
-    if(c.x >= r.x0 - m && c.x + c.w <= r.x1 + m && c.y >= r.y0 - m && c.y + c.h <= r.y1 + m) cover = g;
-    /* 덮지 못해도 가장 많이 겹치는 이미지를 폴백으로 */
     var ix = Math.min(c.x + c.w, r.x1) - Math.max(c.x, r.x0);
     var iy = Math.min(c.y + c.h, r.y1) - Math.max(c.y, r.y0);
     var a = (ix > 0 && iy > 0) ? ix * iy : 0;
+    /* 카메라를 거의 다(98%) 덮는 이미지 → 그중 가장 정밀한 것(뒤에 있는 city) */
+    if(a >= full * 0.98) cover = g;
+    /* 덮지 못해도 가장 많이 겹치는 이미지를 폴백으로 */
     if(a > bestA){ bestA = a; best = g; }
   }
   return cover || best;
