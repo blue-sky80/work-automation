@@ -425,16 +425,16 @@
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i), v = localStorage.getItem(k);
         if (!k || v !== "1") continue;
-        var pid = null;
-        if (k.indexOf("xh.tk.r.") === 0) pid = optMap[k.slice(9)];
-        else if (k.indexOf("xh.tk.") === 0) pid = optMap[k.slice(6)];
-        else if (k.indexOf("kgh.tk.") === 0 && byId[k.slice(7)]) pid = k.slice(7);
+        var pid = null, okey = null;
+        if (k.indexOf("xh.tk.r.") === 0) { okey = k.slice(9); pid = optMap[okey]; }
+        else if (k.indexOf("xh.tk.") === 0) { okey = k.slice(6); pid = optMap[okey]; }
+        else if (k.indexOf("kgh.tk.") === 0 && byId[k.slice(7)]) { pid = k.slice(7); okey = k.slice(7); }
         if (!pid) continue;
         var place = byId[pid];
         if (!place || place.city !== state.city) continue;
         if (!state.sel[pid]) { state.sel[pid] = true; state.order.push(pid); }
         if (state.opt[pid] == null) state.opt[pid] = {};
-        if (optMap[k.replace(/^kgh\.tk\./, "")] === pid) state.opt[pid][k.replace(/^xh\.tk\.r?\.?/, "")] = true;
+        if (optMap[okey] === pid) state.opt[pid][okey] = true;
         picked.push(pid);
       }
     } catch (e) {}
