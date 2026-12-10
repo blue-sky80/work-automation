@@ -359,6 +359,43 @@ def link_rows(lang, cities):
         })
     return rows
 
+
+# ---------------------------------------------------------------- departure origin
+# The draft is built for a Korean departure (Incheon / Gimpo). The key is here so another
+# origin can be added later without touching the engine.
+ORIGIN = {
+    "key": "ko", "ko": "한국 출발 (인천 ICN · 김포 GMP)", "en": "Departing Korea (ICN Incheon · GMP Gimpo)",
+    "airportCodes": ["ICN", "GMP"],
+}
+ENTRY = {
+    # city -> nonstop flight from ICN, reference block time, and the Trip.com search pair
+    "xian": {"ko": {"arr": "XIY 시안셴양", "h": 2.5, "n": "직항 약 2시간 30분 · 하루 여러 편"},
+             "en": {"arr": "XIY Xianyang", "h": 2.5, "n": "nonstop about 2h30m, several a day"},
+             "url": "seoul-to-xian", "code": "icn-xiy"},
+    "sh": {"ko": {"arr": "PVG 푸동 · SHA 홍차오", "h": 2.1, "n": "직항 약 2시간 · 김포–홍차오도 있습니다"},
+           "en": {"arr": "PVG Pudong · SHA Hongqiao", "h": 2.1, "n": "nonstop about 2h; Gimpo–Hongqiao also flies"},
+           "url": "seoul-to-shanghai", "code": "icn-pvg"},
+    "qd": {"ko": {"arr": "TAO 칭다오자오둥", "h": 1.5, "n": "직항 약 1시간 30분"},
+           "en": {"arr": "TAO Jiaodong", "h": 1.5, "n": "nonstop about 1h30m"},
+           "url": "seoul-to-qingdao", "code": "icn-tao"},
+    "yt": {"ko": {"arr": "YNT 옌타이펑라이", "h": 1.4, "n": "직항 약 1시간 25분"},
+           "en": {"arr": "YNT Penglai", "h": 1.4, "n": "nonstop about 1h25m"},
+           "url": "seoul-to-yantai", "code": "icn-ynt"},
+    "kg": {"ko": {"arr": "KOJ 가고시마", "h": 1.4, "n": "직항 약 1시간 20분"},
+           "en": {"arr": "KOJ Kagoshima", "h": 1.4, "n": "nonstop about 1h20m"},
+           "url": "seoul-to-kagoshima", "code": "icn-koj"},
+}
+
+def entry_rows(lang, cities):
+    out = {}
+    for c in cities:
+        e = ENTRY.get(c["key"])
+        if not e:
+            continue
+        out[c["key"]] = {"arr": e[lang]["arr"], "h": e[lang]["h"], "n": e[lang]["n"],
+                         "url": "https://www.trip.com/flights/%s/tickets-%s/" % (e["url"], e["code"])}
+    return out
+
 def words_min(text):
     n = len(re.findall(r"[가-힣A-Za-z0-9]+", text or ""))
     return max(1, round(n / 260))
@@ -524,6 +561,8 @@ def build_cn(lang):
         "phrases": [],
         "rateHistory": [],
         "links": link_rows(lang, CITY_CN),
+        "origin": {"key": ORIGIN["key"], "label": ORIGIN[lang], "airports": ORIGIN["airportCodes"],
+                   "entry": entry_rows(lang, CITY_CN)},
         "affiliate": {"trip": {"allianceid": "", "sid": "fieldnote-hub"}},
     }
     # checklist
@@ -648,6 +687,10 @@ def build_jp(lang):
         "sos": [],
         "phrases": [],
         "rateHistory": [],
+        "links": link_rows(lang, CITY_JP),
+        "origin": {"key": ORIGIN["key"], "label": ORIGIN[lang], "airports": ORIGIN["airportCodes"],
+                   "entry": entry_rows(lang, CITY_JP)},
+        "affiliate": {"trip": {"allianceid": "", "sid": "fieldnote-hub"}},
     }
     if lang == "ko":
         ck = fk["ck"]
