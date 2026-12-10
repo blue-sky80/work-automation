@@ -601,7 +601,7 @@
     return '<div class="grid g2">' +
       '<section class="card" aria-labelledby="fxH">' +
         '<h3 id="fxH">' + T.money.rateTitle + ' <span class="h3-sub">' + D.meta.currency.code + " ↔ KRW</span></h3>" +
-        '<p class="sub">' + T.money.rateSub + "</p>" +
+        '<p class="sub">' + T.money.rateSub.replace("CNY", D.meta.currency.code) + "</p>" +
         '<div class="field"><span>' + T.money.rateLabel + '</span><input id="rate" type="number" inputmode="decimal" min="0.01" step="0.1"></div>' +
         '<p class="tiny" id="rateHint" style="margin:6px 0 0"></p>' +
         '<div class="conv">' +
