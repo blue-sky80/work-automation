@@ -424,7 +424,9 @@
     lon0 -= dx * pad; lon1 += dx * pad; lat0 -= dy * pad; lat1 += dy * pad;
     var W = 600, Hh = 420;
     var x = function (lon) { return (lon - lon0) / (lon1 - lon0) * W; };
-    var y = function (lat) { return (lat1 - lat) / (lat1 - lat0) * Hh; };
+    var merc = function (lat) { return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)); };
+    var m1 = merc(lat1), m0 = merc(lat0);
+    var y = function (lat) { return (m1 - merc(lat)) / (m1 - m0) * Hh; };
     var grid = "";
     for (var gx = 0; gx <= 6; gx++) grid += '<line x1="' + (gx * W / 6) + '" y1="0" x2="' + (gx * W / 6) + '" y2="' + Hh + '" stroke="rgba(60,80,80,.13)" stroke-width="1"/>';
     for (var gy = 0; gy <= 4; gy++) grid += '<line x1="0" y1="' + (gy * Hh / 4) + '" x2="' + W + '" y2="' + (gy * Hh / 4) + '" stroke="rgba(60,80,80,.13)" stroke-width="1"/>';
@@ -464,6 +466,7 @@
         if (!isSel(id)) toggleSel(id); else openPlace(id);
       });
     });
+    if (window.MPTILES) window.MPTILES.show(lat0, lon0, lat1, lon1);
     renderLegs();
     paintTrans();
   }
@@ -554,6 +557,85 @@
     if (params.get("p")) goTab(4, false);
     var tt = $("#totop"); if (tt) tt.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
+
+  /* ---------------- real road map (Leaflet + OpenStreetMap) ----------------
+     웹에서는 실제 도로·건물·지명 타일을 깔고, 타일·라이브러리를 받을 수 없는
+     환경(앱 미니앱 등)에서는 위 SVG 개략 지도를 그대로 쓴다. */
+  var MPT = (function () {
+    var TILE = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+    var ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+    var LIBS = [
+      ["https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"],
+      ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"]
+    ];
+    var map = null, box = null, pending = null, lastW = 0, lastH = 0;
+
+    function addCss(href) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.crossOrigin = ""; document.head.appendChild(l); }
+    function addJs(src, ok, fail) { var sc = document.createElement("script"); sc.src = src; sc.async = true; sc.onload = ok; sc.onerror = fail; document.head.appendChild(sc); }
+    function tryLib(i) {
+      if (i >= LIBS.length) return;
+      addJs(LIBS[i][0], function () { addCss(LIBS[i][1]); boot(); }, function () { tryLib(i + 1); });
+    }
+    function boot() {
+      if (!window.L || map) return;
+      var stage = $("#mpStage"); if (!stage) return;
+      box = document.createElement("div");
+      box.className = "mp-map";
+      box.id = "mpMap";
+      box.setAttribute("aria-hidden", "true");
+      stage.insertBefore(box, stage.firstChild);
+      try {
+        map = L.map(box, {
+          zoomControl: false, attributionControl: true, zoomSnap: 0, zoomDelta: 0.25,
+          dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false,
+          boxZoom: false, keyboard: false, inertia: false, zoomAnimation: false,
+          fadeAnimation: false, markerZoomAnimation: false, preferCanvas: true, minZoom: 3, maxZoom: 19
+        });
+        if (map.attributionControl) map.attributionControl.setPrefix("");
+        L.tileLayer(TILE, { maxZoom: 19, attribution: ATTR, crossOrigin: true }).addTo(map);
+        if (!document.querySelector(".mp-credit")) {
+          var cr = document.createElement("p");
+          cr.className = "mp-credit";
+          cr.innerHTML = 'Real roads and buildings &middot; map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+          stage.parentNode.insertBefore(cr, stage.nextSibling);
+        }
+        document.documentElement.classList.add("map-live");
+        if (pending) show.apply(null, pending);
+      } catch (e) { map = null; }
+    }
+    function show(lat0, lon0, lat1, lon1) {
+      pending = [lat0, lon0, lat1, lon1];
+      if (!map) return;
+      var svg = $("#mpSvg"), stage = $("#mpStage");
+      if (!svg || !stage) return;
+      var sr = svg.getBoundingClientRect(), pr = stage.getBoundingClientRect();
+      if (!sr.width || !sr.height) return;
+      box.style.left = (sr.left - pr.left) + "px";
+      box.style.top = (sr.top - pr.top) + "px";
+      box.style.width = sr.width + "px";
+      box.style.height = sr.height + "px";
+      if (Math.abs(sr.width - lastW) > 1 || Math.abs(sr.height - lastH) > 1) {
+        lastW = sr.width; lastH = sr.height;
+        map.invalidateSize({ animate: false, pan: false });
+      }
+      if (!(lon1 - lon0 > 1e-6)) return;
+      try { map.fitBounds([[lat0, lon0], [lat1, lon1]], { animate: false, padding: [0, 0] }); } catch (e) {}
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest("#tab-5") && pending) setTimeout(function () { show.apply(null, pending); }, 60);
+    }, true);
+    var rt = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { if (pending) show.apply(null, pending); }, 150);
+    });
+    if (document.readyState === "complete" || document.readyState === "interactive") setTimeout(function () { tryLib(0); }, 30);
+    else document.addEventListener("DOMContentLoaded", function () { setTimeout(function () { tryLib(0); }, 30); });
+    return { show: show, get map() { return map; } };
+  })();
+  window.MPTILES = MPT;
+
   document.addEventListener("DOMContentLoaded", boot);
   if (document.readyState !== "loading") boot();
 })();

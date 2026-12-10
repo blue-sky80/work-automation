@@ -324,3 +324,14 @@ footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);
 
 /* 상단 메뉴가 스크롤과 함께 사라지므로 탭바는 화면 맨 위에 붙는다 (한국어 허브와 동일) */
 nav.tabbar{top:0}
+
+/* ===== real road map (Leaflet · OpenStreetMap) ===== */
+.mp-map{position:absolute;inset:0;z-index:0;background:#e8eef0;opacity:0;transition:opacity .25s}
+html.map-live .mp-map{opacity:1}
+.mp-map .leaflet-container{width:100%;height:100%;background:transparent;font:inherit}
+.mp-map .leaflet-control-attribution{font-size:9.5px;line-height:1.35;background:rgba(255,255,255,.84);color:#3d4440;padding:1px 5px;white-space:nowrap}
+.mp-map .leaflet-control-attribution a{color:#8a3b2f}
+html.map-live #mpSvg{background:transparent}
+html.map-live #mpWorld{display:none}
+.mp-credit{margin:6px 0 0;font-size:10px;color:var(--muted,#7a7367)}
+.mp-credit a{color:inherit;text-decoration:underline}
