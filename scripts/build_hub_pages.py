@@ -115,11 +115,14 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
     payload = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     if mini:
-        # in the app nothing may load from outside: no baked map pictures, and the
-        # schematic SVG map is the fallback there
+        # in the app nothing may load from outside: the baked map pictures live in
+        # the mini-app folder, so their paths point there and load locally
         d = json.loads(json.dumps(d))
         for c in d["cities"]:
-            c["map"] = {"img": []}
+            imgs = ((c.get("map") or {}).get("img") or [])
+            for im in imgs:
+                im["file"] = "map/" + os.path.basename(im["file"])
+            c["map"] = {"img": imgs}
         payload = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         css = open(os.path.join(ROOT, "assets", "hub", "hub.css"), encoding="utf-8").read()
         js = open(os.path.join(ROOT, "assets", "hub", "hub.js"), encoding="utf-8").read()
@@ -139,7 +142,10 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
     od = load(lang, other_country)
     if mini:
         for c in od["cities"]:
-            c["map"] = {"img": []}
+            imgs = ((c.get("map") or {}).get("img") or [])
+            for im in imgs:
+                im["file"] = "map/" + os.path.basename(im["file"])
+            c["map"] = {"img": imgs}
     op = json.dumps(od, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     b = {"lang": lang, "country": country, "city": default_city, "routes": routes, "site": SITE,
          "manual": True, "planner2": True}
