@@ -396,6 +396,101 @@ def entry_rows(lang, cities):
                          "url": "https://www.trip.com/flights/%s/tickets-%s/" % (e["url"], e["code"])}
     return out
 
+
+# ---------------------------------------------------------------- airports and routes
+# The draft planner splits the trip into an outbound leg (home airport -> destination airport)
+# and a return leg (destination airport -> home airport), so the page needs every destination
+# airport per city and the flight that serves each home-airport pair. Durations are references.
+HOME_NAMES = {"ko": {"ICN": "인천", "GMP": "김포"},
+              "en": {"ICN": "Incheon", "GMP": "Gimpo"}}
+DEST = {
+    "cn": {
+        "xian": {
+            "slug": "xian",
+            "airports": [{"code": "XIY", "local": "西安咸阳", "ko": "시안셴양", "en": "Xianyang"}],
+            "routes": {
+                "ICN": {"XIY": {"h": 2.5, "direct": True,
+                                 "ko": "직항 약 2시간 30분 · 하루 여러 편",
+                                 "en": "nonstop about 2h30m, several a day"}},
+                "GMP": {"XIY": {"h": 4.5, "direct": False,
+                                 "ko": "김포 직항 없음 · 인천에서 갈아타 약 4시간 30분",
+                                 "en": "no nonstop from Gimpo — change at Incheon, about 4h30m"}},
+            },
+        },
+        "sh": {
+            "slug": "shanghai",
+            "airports": [{"code": "PVG", "local": "浦东", "ko": "푸동", "en": "Pudong"},
+                         {"code": "SHA", "local": "虹桥", "ko": "홍차오", "en": "Hongqiao"}],
+            "routes": {
+                "ICN": {"PVG": {"h": 2.1, "direct": True,
+                                 "ko": "직항 약 2시간 · 푸동은 자기부상열차·2호선으로 시내 45분",
+                                 "en": "nonstop about 2h; Pudong is 45 min from town by maglev and Line 2"},
+                        "SHA": {"h": 2.0, "direct": True,
+                                "ko": "직항 약 2시간 · 홍차오는 시내까지 20분으로 가장 가깝습니다",
+                                "en": "nonstop about 2h; Hongqiao is the closest to the centre, 20 min"}},
+                "GMP": {"PVG": {"h": 4.5, "direct": False,
+                                 "ko": "김포 직항 없음 · 인천에서 갈아타 약 4시간 30분",
+                                 "en": "no nonstop from Gimpo — change at Incheon, about 4h30m"},
+                        "SHA": {"h": 1.9, "direct": True,
+                                "ko": "김포–홍차오 직항 약 1시간 55분 · 시내 접근이 가장 좋습니다",
+                                "en": "Gimpo–Hongqiao nonstop about 1h55m, the easiest into town"}},
+            },
+        },
+        "qd": {
+            "slug": "qingdao",
+            "airports": [{"code": "TAO", "local": "胶东", "ko": "칭다오자오둥", "en": "Jiaodong"}],
+            "routes": {
+                "ICN": {"TAO": {"h": 1.5, "direct": True,
+                                 "ko": "직항 약 1시간 30분", "en": "nonstop about 1h30m"}},
+                "GMP": {"TAO": {"h": 3.5, "direct": False,
+                                 "ko": "김포 직항 없음 · 인천에서 갈아타 약 3시간 30분",
+                                 "en": "no nonstop from Gimpo — change at Incheon, about 3h30m"}},
+            },
+        },
+        "yt": {
+            "slug": "yantai",
+            "airports": [{"code": "YNT", "local": "蓬莱", "ko": "옌타이펑라이", "en": "Penglai"}],
+            "routes": {
+                "ICN": {"YNT": {"h": 1.4, "direct": True,
+                                 "ko": "직항 약 1시간 25분", "en": "nonstop about 1h25m"}},
+                "GMP": {"YNT": {"h": 3.5, "direct": False,
+                                 "ko": "김포 직항 없음 · 인천에서 갈아타 약 3시간 30분",
+                                 "en": "no nonstop from Gimpo — change at Incheon, about 3h30m"}},
+            },
+        },
+    },
+    "jp": {
+        "kg": {
+            "slug": "kagoshima",
+            "airports": [{"code": "KOJ", "local": "鹿児島", "ko": "가고시마", "en": "Kagoshima"}],
+            "routes": {
+                "ICN": {"KOJ": {"h": 1.4, "direct": True,
+                                 "ko": "직항 약 1시간 20분 · 하루 여러 편",
+                                 "en": "nonstop about 1h20m, several a day"}},
+                "GMP": {"KOJ": {"h": 4.5, "direct": False,
+                                 "ko": "김포 직항 없음 · 인천에서 갈아타 약 4시간 30분",
+                                 "en": "no nonstop from Gimpo — change at Incheon, about 4h30m"}},
+            },
+        },
+    },
+}
+
+
+def dest_rows(lang, country, cities):
+    out = {}
+    for c in cities:
+        d = DEST[country].get(c["key"])
+        if not d:
+            continue
+        out[c["key"]] = {
+            "slug": d["slug"],
+            "airports": [{"code": a["code"], "label": a[lang], "local": a["local"]} for a in d["airports"]],
+            "routes": {home: {code: {"h": r["h"], "direct": r["direct"], "n": r[lang]}
+                              for code, r in by_arr.items()}
+                       for home, by_arr in d["routes"].items()},
+        }
+    return out
+
 def words_min(text):
     n = len(re.findall(r"[가-힣A-Za-z0-9]+", text or ""))
     return max(1, round(n / 260))
@@ -562,7 +657,8 @@ def build_cn(lang):
         "rateHistory": [],
         "links": link_rows(lang, CITY_CN),
         "origin": {"key": ORIGIN["key"], "label": ORIGIN[lang], "airports": ORIGIN["airportCodes"],
-                   "entry": entry_rows(lang, CITY_CN)},
+                   "airportNames": HOME_NAMES[lang],
+                   "entry": entry_rows(lang, CITY_CN), "dest": dest_rows(lang, "cn", CITY_CN)},
         "affiliate": {"trip": {"allianceid": "", "sid": "fieldnote-hub"}},
     }
     # checklist
@@ -689,7 +785,8 @@ def build_jp(lang):
         "rateHistory": [],
         "links": link_rows(lang, CITY_JP),
         "origin": {"key": ORIGIN["key"], "label": ORIGIN[lang], "airports": ORIGIN["airportCodes"],
-                   "entry": entry_rows(lang, CITY_JP)},
+                   "airportNames": HOME_NAMES[lang],
+                   "entry": entry_rows(lang, CITY_JP), "dest": dest_rows(lang, "jp", CITY_JP)},
         "affiliate": {"trip": {"allianceid": "", "sid": "fieldnote-hub"}},
     }
     if lang == "ko":
