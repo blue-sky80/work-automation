@@ -73,6 +73,9 @@
         cities: "지역", allCities: "전체", pickCities: "지역은 여러 곳을 함께 켤 수 있습니다",
         multiNote: function (n, c) { return c + " " + n + "개 지역 통합"; },
         jump: "도시로 바로 가기",
+        startTitle: "여행 시작·끝", startAirport: "출발·귀국 공항", startInclude: "출발 항공 포함",
+        returnInclude: "귀국 항공 포함", departRow: "출발", returnRow: "귀국", arriveNote: "도착 후 시내 이동·체크인",
+        returnNote: "출국 3시간 전 공항 도착 기준", flightLink: "항공권 검색",
         originTitle: "출발·도착 기준", originNote: "이 허브는 한국 출발 기준입니다 — 첫날은 인천(ICN)·김포(GMP) 출발과 현지 도착일, 마지막 날은 출국 3시간 전 공항 도착 기준으로 일정을 짭니다.",
         intoCity: "한국 → 도시", outCity: "도시 → 한국", entryFlight: "입국 항공", book: "트립닷컴",
         linkTitle: "🚄·✈️ 도시 간 이동", linkHint: "선택한 도시 사이를 기차와 비행기로 비교합니다. 요금은 참고값입니다.",
@@ -182,6 +185,9 @@
         cities: "Regions", allCities: "All", pickCities: "Turn on as many regions as you like",
         multiNote: function (n, c) { return n + " regions combined · " + c; },
         jump: "Jump to a city",
+        startTitle: "Trip start & end", startAirport: "Departure / return airport", startInclude: "Include outbound flight",
+        returnInclude: "Include return flight", departRow: "Outbound", returnRow: "Return", arriveNote: "transfer and check-in after landing",
+        returnNote: "be at the airport 3 hours before departure", flightLink: "Find flights",
         originTitle: "Where you fly from", originNote: "This hub assumes a Korean departure — day one counts from an ICN/GMP flight and arrival that day; the last day leaves time to be at the airport three hours before the flight.",
         intoCity: "Korea → city", outCity: "city → Korea", entryFlight: "Inbound flight", book: "Trip.com",
         linkTitle: "🚄·✈️ Getting between cities", linkHint: "Compare rail and air between the regions you picked. Fares are references.",
@@ -318,6 +324,9 @@
     state.q = lsGet("q", "");
     state.trans = lsGet("trans", "transit");
     state.includeLink = lsGet("includeLink", "") === "1";
+    state.depAirport = lsGet("depAirport", (D.origin && D.origin.airports && D.origin.airports[0]) || "ICN");
+    state.depStart = lsGet("depStart", "1") === "1";
+    state.retHome = lsGet("retHome", "1") === "1";
     state.dow = parseInt(lsGet("dow", "1"), 10) || 0;
     var saved = lsJson("planDays", "[]");
     if (!Array.isArray(saved) || !saved.length) {
@@ -1062,7 +1071,7 @@
 
   /* ---------------------------------------------------------------- tab 4 */
   function plannerPanel() {
-    return '<div class="card"><div class="chips" style="justify-content:space-between">' +
+    return startCard() + '<div class="card mt"><div class="chips" style="justify-content:space-between">' +
         '<span class="seg" role="group">' +
           '<button type="button" data-mode="traveler" aria-pressed="' + (state.mode === "traveler") + '">' + T.planner.modeTraveler + "</button>" +
           '<button type="button" data-mode="resident" aria-pressed="' + (state.mode === "resident") + '">' + T.planner.modeResident + "</button>" +
@@ -1079,6 +1088,25 @@
       '<p class="tiny" style="margin:8px 0 0">' + T.planner.addHint + "</p></div>" +
       '<div id="planLinks"></div>' +
       '<div id="planOut"></div>';
+  }
+  function startAirports() {
+    return (D.origin && D.origin.airports) || ["ICN"];
+  }
+  function startCard() {
+    var ap = startAirports();
+    return '<section class="card" id="startCard"><h3>' + T.money.startTitle + '<span class="h3-sub">' + esc((D.origin && D.origin.key || "ko").toUpperCase()) + "</h3>" +
+      '<label class="field" style="margin-top:6px"><span>' + T.money.startAirport + '</span><select id="depAirport">' +
+      ap.map(function (a) {
+        return '<option value="' + a + '"' + (state.depAirport === a ? " selected" : "") + ">" + a + (a === "ICN" ? " 인천" : a === "GMP" ? " 김포" : "") + "</option>";
+      }).join("") + "</select></label>" +
+      '<div class="chips" style="margin-top:8px">' +
+        '<span class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="depStart"' + (state.depStart ? " checked" : "") + '><label for="depStart">' + T.money.startInclude + "</label></span>" +
+        '<span class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="retHome"' + (state.retHome ? " checked" : "") + '><label for="retHome">' + T.money.returnInclude + "</label></span>" +
+      "</div>" +
+      '<p class="tiny" style="margin:8px 0 0">' + esc(D.origin ? D.origin.label : "") + "</p></section>";
+  }
+  function entryOf(cityKey) {
+    return (D.origin && D.origin.entry && D.origin.entry[cityKey]) || null;
   }
   function presetList() {
     return (D.presets || []).filter(function (p) {
@@ -1136,6 +1164,15 @@
       return;
     }
     var html = "", totalTime = 0, entry = 0;
+    var firstCity = state.cities[0], lastCity = state.cities[state.cities.length - 1];
+    var entryInfo = entryOf(firstCity), exitInfo = entryOf(lastCity);
+    if (state.depStart && entryInfo) {
+      html += '<section class="day"><div class="day-h"><h4>' + T.money.departRow + "</h4><small>" +
+        esc(state.depAirport) + " → " + esc(entryInfo.arr) + " · " + hm(entryInfo.h) + "</small></div>" +
+        '<div class="planitem"><span class="no">✈</span><div class="n"><b>' + esc(state.depAirport) + " → " + esc(entryInfo.arr) + "</b><small>" +
+        esc(entryInfo.n) + " · " + T.money.arriveNote + '</small></div><a class="btn sm" href="' + esc(tripUrl(entryInfo.url)) +
+        '" target="_blank" rel="noopener sponsored">' + T.money.flightLink + "</a></div></section>";
+    }
     state.planDays.forEach(function (ids, di) {
       var valid = ids.filter(function (id) { return byId[id]; });
       if (!valid.length) return;
@@ -1157,8 +1194,12 @@
           '<button type="button" class="x" data-plan-x="' + esc(id) + '" aria-label="' + esc(T.planner.remove) + '">✕</button></div>';
       }).join("");
       totalTime += dayMins; entry += dayFee;
+      var isLast = di === state.planDays.length - 1;
+      var ret = (isLast && state.retHome && exitInfo) ? '<div class="planitem"><span class="no">✈</span><div class="n"><b>' + T.money.returnRow + " · " +
+        esc(exitInfo.arr) + " → " + esc(state.depAirport) + "</b><small>" + T.money.returnNote + '</small></div><a class="btn sm" href="' +
+        esc(tripUrl(exitInfo.url)) + '" target="_blank" rel="noopener sponsored">' + T.money.flightLink + "</a></div>" : "";
       html += '<section class="day"><div class="day-h"><h4>' + T.planner.day + " " + (di + 1) + "</h4><small>" +
-        DOW[dow] + " · " + valid.length + " " + T.planner.stops + " · " + HMath(dayMins) + "</small></div>" + rows + "</section>";
+        DOW[dow] + " · " + valid.length + " " + T.planner.stops + " · " + HMath(dayMins) + "</small></div>" + rows + ret + "</section>";
     });
     html += '<div class="card mt"><div class="totalrow"><span>' + T.planner.entryTotal + " (" + planIds().length + " " + T.planner.stops + ')</span><b>' + money(entry) + " · " + krw(entry) + "</b></div>" +
       '<div class="totalrow"><span>' + T.planner.movingTime + "</span><b>" + HMath(totalTime) + "</b></div>" +
@@ -1178,6 +1219,8 @@
     });
     $("#planText").addEventListener("click", function () {
       var lines = ["Field Note — " + state.cityData.name, ""];
+      if (state.depStart && entryInfo) lines.push(T.money.departRow + ": " + state.depAirport + " → " + entryInfo.arr + " (" + hm(entryInfo.h) + ")", "");
+      if (state.retHome && exitInfo) lines.push("");
       state.planDays.forEach(function (ids, di) {
         var valid = ids.filter(function (id) { return byId[id]; });
         if (!valid.length) return;
@@ -1532,12 +1575,18 @@
         toggleCity(b.getAttribute("data-city"));
       });
     });
-    $$("[data-country]").forEach(function (a) {
+    $$(".fn-countries [data-country]").forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
         switchCountry(a.getAttribute("data-country"));
       });
     });
+    var dep = $("#depAirport");
+    if (dep) dep.addEventListener("change", function () { state.depAirport = this.value; lsSet("depAirport", state.depAirport); renderPlan(); });
+    var depStart = $("#depStart");
+    if (depStart) depStart.addEventListener("change", function () { state.depStart = this.checked; lsSet("depStart", this.checked ? "1" : "0"); renderPlan(); });
+    var retHome = $("#retHome");
+    if (retHome) retHome.addEventListener("change", function () { state.retHome = this.checked; lsSet("retHome", this.checked ? "1" : "0"); renderPlan(); });
     var dd = $("#daySelect");
     if (dd) dd.addEventListener("change", function () { state.dow = parseInt(this.value, 10) || 0; lsSet("dow", String(state.dow)); renderPlan(); });
     var dMinus = $("#dayMinus"), dPlus = $("#dayPlus");
