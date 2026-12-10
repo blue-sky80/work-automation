@@ -1478,7 +1478,7 @@
         esc(entryInfo.n) + " · " + T.money.arriveNote + '</small></div><a class="btn sm" href="' + esc(tripUrl(entryInfo.url)) +
         '" target="_blank" rel="noopener sponsored">' + T.money.flightLink + "</a></div></section>";
     }
-    if (!any) {
+    if (!any && !per && state.planDays.length <= 1) {
       host.innerHTML = html + '<div class="emptyhint">' + T.planner.empty + "</div>";
       return;
     }
