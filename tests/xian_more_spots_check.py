@@ -18,7 +18,7 @@ def ck(name, got, want):
 def plain(txt):
     return re.sub(r"\s+", " ", txt).strip()
 
-XCAT = {"xym":"heritage","dmg":"heritage","gr":"heritage","bpo":"heritage","kg":"heritage",
+XCAT = {"xym":"heritage","dmg":"heritage","bpo":"heritage","kg":"heritage",
         "xq":"cafe","hch":"cafe","dxj":"art","qjc":"art","dts":"art"}
 SCAT = {"sh-jingan":"heritage","sh-yufo":"heritage","sh-jufu":"cafe","sh-daxue":"cafe",
         "sh-1933":"art","sh-duolun":"art","sh-artmuseum":"art","sh-qibao":"outer",
@@ -58,8 +58,8 @@ async def run():
             # ---------- 1. 시안 티켓: 33곳 · 카테고리 10/4/6/7/6 ----------
             await page.locator("#tab-2").click()
             await page.wait_for_timeout(250)
-            ck(f"{label} 시안 티켓 53곳", await page.locator("#panel-2 .tkg").count(), 103)
-            for cid, n in [("heritage", 30), ("nature", 17), ("cafe", 17), ("art", 19), ("outer", 20)]:
+            ck(f"{label} 시안 티켓 53곳", await page.locator("#panel-2 .tkg").count(), 98)
+            for cid, n in [("heritage", 29), ("nature", 17), ("cafe", 15), ("art", 17), ("outer", 20)]:
                 ck(f"{label} 시안 {cid} {n}곳", await page.locator(f'#panel-2 .tkg-cat[data-cat="{cid}"] .tkg').count(), n)
             for pid in XCAT:
                 card = page.locator(f'#panel-2 .tkg[data-key="{pid}"]')
@@ -73,17 +73,17 @@ async def run():
             await page.wait_for_timeout(200)
             await page.locator('.mode-switch button[data-mode="custom"]').click()
             await page.wait_for_timeout(350)
-            ck(f"{label} 시안 칩 103", await page.locator(".cp-chip").count(), 103)
+            ck(f"{label} 시안 칩 98", await page.locator(".cp-chip").count(), 98)
             for pid, cid in XCAT.items():
                 await chip(page, pid, cid)
             await page.wait_for_timeout(500)
-            ck(f"{label} 시안 선택 12곳", plain(await page.inner_text("#modeCount")), "12곳")
+            ck(f"{label} 시안 선택 11곳", plain(await page.inner_text("#modeCount")), "11곳")
             for pid in XCAT:
                 ck(f"{label} 시안 칩 눌림 {pid}",
                    await page.locator(f'.cp-chip[data-cp="{pid}"]').get_attribute("aria-pressed"), "true")
             plan = plain(await page.inner_text("#coursePlan"))
             drop = plain(await page.inner_text(".cp-drop")) if await page.locator(".cp-drop").count() else ""
-            XKEY = {"xym":"소안탑", "dmg":"대명궁", "gr":"광런사", "bpo":"반포", "kg":"고고박물관",
+            XKEY = {"xym":"소안탑", "dmg":"대명궁", "bpo":"반포", "kg":"고고박물관",
                     "xq":"싱칭궁", "hch":"한청후", "dxj":"둥신제", "qjc":"취장", "dts":"대당시스"}
             for pid, kw in XKEY.items():
                 ck(f"{label} 시안 일정/제외 {pid}", (kw in plan) or (kw in drop), True)
@@ -94,8 +94,8 @@ async def run():
             # ---------- 3. 시안 지도: 핀 12 · 광역 뷰 안 ----------
             await page.locator("#tab-5").click()
             await page.wait_for_timeout(600)
-            ck(f"{label} 시안 지도 칩 103", await page.locator("#mpChips .mp-chip").count(), 103)
-            ck(f"{label} 시안 핀 12", await page.locator(".mp-badge-bg").count(), 12)
+            ck(f"{label} 시안 지도 칩 98", await page.locator("#mpChips .mp-chip").count(), 98)
+            ck(f"{label} 시안 핀 11", await page.locator(".mp-badge-bg").count(), 11)
             for pid in XCAT:
                 ck(f"{label} 시안 지도칩 {pid}", await page.locator(f'.mp-chip[data-mp-chip="{pid}"]').count(), 1)
             await page.locator('#mpViews button[data-mp-view="wide"]').click()
@@ -104,7 +104,7 @@ async def run():
               const bs=[...document.querySelectorAll('.mp-badge-bg')].map(el=>el.getBoundingClientRect());
               return bs.every(b=>b.left>=r.left-2&&b.right<=r.right+2&&b.top>=r.top-2&&b.bottom<=r.bottom+2);}""")
             ck(f"{label} 시안 광역 핀 안쪽", box, True)
-            ck(f"{label} 시안 구간 12", await page.locator(".mp-seg").count(), 12)
+            ck(f"{label} 시안 구간 11", await page.locator(".mp-seg").count(), 12)
 
             # ---------- 4. 시안 가이드 ----------
             await page.locator("#tab-6").click()
@@ -120,8 +120,8 @@ async def run():
             await page.wait_for_timeout(900)
             await page.locator("#tab-2").click()
             await page.wait_for_timeout(250)
-            ck(f"{label} 상하이 티켓 51곳", await page.locator("#shTickets .tkg").count(), 101)
-            for cid, n in [("heritage", 25), ("theme", 19), ("cafe", 20), ("art", 21), ("outer", 16)]:
+            ck(f"{label} 상하이 티켓 51곳", await page.locator("#shTickets .tkg").count(), 91)
+            for cid, n in [("heritage", 20), ("theme", 19), ("cafe", 19), ("art", 17), ("outer", 16)]:
                 ck(f"{label} 상하이 {cid} {n}곳", await page.locator(f'#shTickets .tkg-cat[data-cat="{cid}"] .tkg').count(), n)
             for pid in SCAT:
                 await open_cat(page, "#shTickets", SCAT[pid])
@@ -134,7 +134,7 @@ async def run():
             await page.wait_for_timeout(200)
             await page.locator('.mode-switch button[data-mode="custom"]').click()
             await page.wait_for_timeout(350)
-            ck(f"{label} 상하이 칩 101", await page.locator(".cp-chip").count(), 101)
+            ck(f"{label} 상하이 칩 91", await page.locator(".cp-chip").count(), 91)
             for pid, cid in SCAT.items():
                 await chip(page, pid, cid)
             await page.wait_for_timeout(500)
@@ -149,7 +149,7 @@ async def run():
 
             await page.locator("#tab-5").click()
             await page.wait_for_timeout(600)
-            ck(f"{label} 상하이 지도 칩 101", await page.locator("#mpChips .mp-chip").count(), 101)
+            ck(f"{label} 상하이 지도 칩 91", await page.locator("#mpChips .mp-chip").count(), 91)
             ck(f"{label} 상하이 핀 10", await page.locator(".mp-badge-bg").count(), 10)
             for pid in SCAT:
                 ck(f"{label} 상하이 지도칩 {pid}", await page.locator(f'.mp-chip[data-mp-chip="{pid}"]').count(), 1)

@@ -36,8 +36,8 @@ HUBS = {
     "china": {
         "url": "/en/apps/china/xian-shanghai/",
         "ko_url": "/apps/china/xian-shanghai/",
-        "title": "China Travel & Business Hub — Xi'an, Shanghai, Qingdao & Yantai: 404 places and 69 guides",
-        "desc": ("Xi'an (103), Shanghai (101), Qingdao (100) and Yantai (100) in English: yuan budget sheet with the 3% Alipay fee above ¥200, "
+        "title": "China Travel & Business Hub — Xi'an, Shanghai, Qingdao & Yantai: 365 places and 69 guides",
+        "desc": ("Xi'an (98), Shanghai (91), Qingdao (87) and Yantai (89) in English: yuan budget sheet with the 3% Alipay fee above ¥200, "
                  "tickets and opening hours, a traveler/resident course planner, a numbered-pin route map and 69 field guides."),
         "city_chip": "",
         "out": "en/apps/china/xian-shanghai/index.html",
