@@ -37,11 +37,11 @@ REGIONS = [
     {
         "key": "china",
         "dir": "apps/china/xian-shanghai",
-        "name": "시안·상하이",
+        "name": "중국",
         "short": "중국",
-        "han": "西安 上海",
-        "hub_title": "시안·상하이 여행·출장 허브",
-        "hub_desc": "환율·알리페이 수수료 계산, 티켓·체험, 체크리스트, 코스 플래너, 번호 핀 동선 지도",
+        "han": "西安 上海 青岛 烟台",
+        "hub_title": "중국 여행·출장 허브",
+        "hub_desc": "시안·상하이·칭다오·옌타이 404곳 — 환율·알리페이 수수료 계산, 티켓·체험, 체크리스트, 코스 플래너, 번호 핀 동선 지도",
         "seal": "西安<br>手帖",
         "seal_text": "西安手帖",
         "source": "static",
@@ -291,6 +291,23 @@ def load_guides(root: Path, region: dict) -> list[dict]:
     src = root / region["dir"] / "index.html"
     page = src.read_text(encoding="utf-8")
     guides = parse_static_guides(page) + parse_js_guides(page)
+    extra = root / region["dir"] / "guides.json"
+    if extra.exists():
+        for g in json.loads(extra.read_text(encoding="utf-8")):
+            guides.append(
+                {
+                    "id": g["id"],
+                    "cat": g["cat"],
+                    "cat_label": g.get("cat_label") or g["cat"],
+                    "title": g["title"],
+                    "teaser": g["teaser"],
+                    "read_min": g.get("read_min"),
+                    "date_label": g.get("date_label") or "2026.12 확인",
+                    "body": g["body_html"],
+                    "meta_text": "",
+                    "date_published": g.get("date_published") or "2026-12-10",
+                }
+            )
     if not guides:
         raise SystemExit(f"가이드를 찾지 못했습니다: {src}")
 
@@ -303,6 +320,8 @@ def load_guides(root: Path, region: dict) -> list[dict]:
         seen.add(g["id"])
         if not g["date_label"]:
             g["date_label"] = "2026.12 확인"
+        if g.get("date_published"):
+            continue
         stamp = re.search(r"확인\s*(20\d\d)-(\d\d)-(\d\d)", g["body"])
         if stamp:
             g["date_published"] = f"{stamp.group(1)}-{stamp.group(2)}-{stamp.group(3)}"
@@ -576,7 +595,7 @@ def nav_block(current: str = "", guides_href: str = "../") -> str:
 def footer_block() -> str:
     return (
         '<footer class="foot"><div class="wrap">'
-        '<p><span class="seal2">田帖</span>필드노트 · Field Note — 시안·상하이·가고시마 실전 여행·출장 노트</p>'
+        '<p><span class="seal2">田帖</span>필드노트 · Field Note — 중국(시안·상하이·칭다오·옌타이)·가고시마 실전 여행·출장 노트</p>'
         '<p>요금·운영시간·휴관일·정책은 현지 사정으로 바뀝니다. 예약·결제 전에 공식 채널에서 한 번 더 확인하세요. '
         "이 사이트는 정보를 정리해 제공할 뿐 예약이나 결제를 대신하지 않습니다.</p>"
         '<p class="flinks">'
@@ -841,14 +860,14 @@ ABOUT_BODY = """
 <section class="list-head">
   <p class="eyebrow">ABOUT · 사이트 소개</p>
   <h1>필드노트 · Field Note</h1>
-  <p class="lead">중국 시안·상하이와 일본 가고시마를 다니며 실제로 쓰는 숫자만 골라 정리한 여행·출장 노트입니다.
-    요금·환승·수수료·휴관일처럼 현지에서 바로 확인해야 하는 것들을 한 화면에서 계산하고, 글 51편으로 풀어 두었습니다.</p>
+  <p class="lead">중국 시안·상하이·칭다오·옌타이와 일본 가고시마를 다니며 실제로 쓰는 숫자만 골라 정리한 여행·출장 노트입니다.
+    요금·환승·수수료·휴관일처럼 현지에서 바로 확인해야 하는 것들을 한 화면에서 계산하고, 글 83편으로 풀어 두었습니다.</p>
 </section>
 
 <article class="note legal">
   <h4>무엇을 하는 곳인가</h4>
-  <p>필드노트는 두 개의 지역 허브로 이루어져 있습니다. 시안·상하이 허브는 시안 103곳·상하이 101곳의
-    명소와 식당, <b>실전 가이드 38편</b>을, 가고시마 허브는 81곳과 <b>가이드 13편</b>을 담고 있습니다.
+  <p>필드노트는 두 개의 지역 허브로 이루어져 있습니다. 중국 허브는 시안 103곳·상하이 101곳·칭다오 100곳·옌타이 100곳의
+    명소와 식당, <b>실전 가이드 70편</b>을, 가고시마 허브는 81곳과 <b>가이드 13편</b>을 담고 있습니다.
     각 허브에는 여섯 가지 도구가 붙어 있습니다 — 경비·환율(알리페이 200위안 초과 3% 수수료 포함),
     티켓·체험, 준비 체크리스트, 코스 플래너, 번호 핀 동선 지도, 가이드·FAQ.</p>
   <p>가이드는 허브 안에서 펼쳐 읽을 수도 있고, 각 글의 <b>개별 페이지</b>로 따로 열 수도 있습니다.
@@ -886,7 +905,7 @@ ABOUT_BODY = """
     경우에만 답을 드립니다.</p>
   <div class="box">
     <p style="margin:0 0 8px"><b>바로 가기</b></p>
-    <p style="margin:0"><a href="https://opennoteworks.com/apps/china/xian-shanghai/">시안·상하이 허브</a> ·
+    <p style="margin:0"><a href="https://opennoteworks.com/apps/china/xian-shanghai/">중국 허브</a> ·
       <a href="https://opennoteworks.com/apps/japan/kagoshima/">가고시마 허브</a> ·
       <a href="https://opennoteworks.com/apps/china/xian-shanghai/guides/">중국 가이드 38편</a> ·
       <a href="https://opennoteworks.com/apps/japan/kagoshima/guides/">가고시마 가이드 13편</a></p>
@@ -949,7 +968,7 @@ PRIVACY_BODY = """
     열람·삭제 요청은 각 허브의 <b>비공개 제보함</b>으로 보내 주세요.</p>
   <div class="box">
     <p style="margin:0 0 8px"><b>문의·제보 창구</b></p>
-    <p style="margin:0"><a href="https://opennoteworks.com/apps/china/xian-shanghai/">시안·상하이 허브</a>
+    <p style="margin:0"><a href="https://opennoteworks.com/apps/china/xian-shanghai/">중국 허브</a>
       (하단 💬 비공개 의견·오류 제보) ·
       <a href="https://opennoteworks.com/apps/japan/kagoshima/">가고시마 허브</a>
       (하단 💬 비공개 의견·오류 제보)</p>
@@ -968,7 +987,7 @@ def build_about_page(guide_counts: dict[str, int]) -> str:
         "중국 가이드 38편", f"중국 가이드 {guide_counts.get('china', 38)}편"
     ).replace("가고시마 가이드 13편", f"가고시마 가이드 {guide_counts.get('japan', 13)}편")
     desc = (
-        "필드노트(Field Note)는 중국 시안·상하이와 일본 가고시마의 여행·출장 정보를 현지 기준 숫자로 정리한 "
+        "필드노트(Field Note)는 중국 시안·상하이·칭다오·옌타이와 일본 가고시마의 여행·출장 정보를 현지 기준 숫자로 정리한 "
         "사이트입니다. 담긴 내용, 정보 검증 원칙, 면책, 광고·제휴, 문의 방법을 안내합니다."
     )
     body = (
@@ -990,7 +1009,7 @@ def build_about_page(guide_counts: dict[str, int]) -> str:
                 "@type": "Organization",
                 "name": "필드노트 Field Note",
                 "url": f"{SITE}/",
-                "description": "시안·상하이와 가고시마의 여행·출장 실전 정보와 계산 도구를 제공하는 사이트.",
+                "description": "중국(시안·상하이·칭다오·옌타이)과 가고시마의 여행·출장 실전 정보와 계산 도구를 제공하는 사이트.",
                 "areaServed": ["Xi'an", "Shanghai", "Kagoshima"],
             },
         },

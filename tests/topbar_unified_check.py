@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PORT = 8795
 
 PAGES = [
-    ("/apps/china/xian-shanghai/", "ko-cn", 2),
+    ("/apps/china/xian-shanghai/", "ko-cn", 4),
     ("/apps/japan/kagoshima/", "ko-jp", 1),
     ("/en/apps/china/xian-shanghai/", "en-cn", 2),
     ("/en/apps/japan/kagoshima/", "en-jp", 1),
@@ -157,7 +157,7 @@ def _main() -> int:
                 page.goto(f"http://127.0.0.1:{PORT}{path}", wait_until="load")
                 page.wait_for_timeout(600)
                 btns = page.locator("#rgSwitch button")
-                if btns.count() != 2:
+                if btns.count() != ncity:
                     fails.append(f"{name} 도시 버튼 {btns.count()}개")
                 else:
                     btns.nth(1).click()
