@@ -254,6 +254,33 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .ck small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
 .ck.done b{color:var(--muted);text-decoration:line-through}
 
+/* pre-flight manual (draft tab 03) */
+.manual h3{margin-bottom:2px}
+.manual .msec{border:1px solid var(--line);border-radius:12px;background:var(--card2);margin-top:8px;overflow:hidden}
+.manual .msec[open]{background:var(--card)}
+.manual summary{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13.5px;font-weight:700;
+  cursor:pointer;list-style:none;background:var(--card2);min-height:44px}
+.manual summary::-webkit-details-marker{display:none}
+.manual summary::after{content:"+";margin-left:auto;font-family:var(--mono);font-weight:700;color:var(--muted);font-size:14px}
+.manual .msec[open] summary::after{content:"−"}
+.manual summary:hover{color:var(--red2)}
+.manual summary .mn{flex:none;width:20px;height:20px;border-radius:6px;background:var(--red);color:#fff6ea;
+  font-family:var(--mono);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.manual summary .mc{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--muted);margin-right:4px}
+.manual .mitems{padding:0 12px 10px}
+.manual .mitem{padding:9px 0;border-top:1px dashed var(--line)}
+.manual .mitem:first-child{border-top:0;padding-top:2px}
+.manual .mim{min-width:0}
+.manual .mim b{font-size:12.8px;line-height:1.45;display:block}
+.manual .mim p{margin:3px 0 0;font-size:11.8px;line-height:1.58;color:var(--ink2)}
+.manual .mi-url{display:inline-block;margin-top:5px;font-family:var(--mono);font-size:10px;color:var(--muted);word-break:break-all}
+.manual .mil{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.manual .mil .btn{white-space:nowrap;justify-content:center}
+@media(min-width:760px){
+  .manual .mitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+  .manual .mil{flex-direction:column;align-items:stretch;margin-top:0;flex:none}
+}
+
 /* ---------- planner ---------- */
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card2);padding:2px;gap:2px}
 .seg button{border:0;background:transparent;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;min-height:32px;font-family:inherit}
