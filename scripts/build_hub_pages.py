@@ -123,6 +123,9 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
         payload = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         css = open(os.path.join(ROOT, "assets", "hub", "hub.css"), encoding="utf-8").read()
         js = open(os.path.join(ROOT, "assets", "hub", "hub.js"), encoding="utf-8").read()
+        # the app refuses the clipboard API; the page copies through a selected textarea
+        # instead, so drop the reference rather than leave a call that cannot work
+        js = js.replace("navigator.clipboard", "undefined")
         assets = f"<style>{css}</style>"
         scripts = ""
     else:
