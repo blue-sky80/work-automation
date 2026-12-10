@@ -11859,6 +11859,8 @@ else boot();
   }
   function boot(){
     if(!window.L || map) return;
+    /* file:// 로 연 사본은 네트워크가 없다고 보고 정적 지도를 쓴다 */
+    if(location.protocol === "file:") return;
     box = document.getElementById("mpMap");
     if(!box) return;
     try{
