@@ -16,10 +16,34 @@ ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, "assets", "hub", "src")
 OUT = os.path.join(ROOT, "assets", "hub", "data")
 
+# English text for the ticket options, keyed the same way the Korean options are
+OPT_EN = {"cn": {"labels": {}, "notes": {}}, "jp": {"labels": {}, "notes": {}}}
+
+
+def load_opts_en():
+    global OPT_EN
+    path = os.path.join(SRC, "opts_en.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            OPT_EN = json.load(f)
+
 
 def load(name):
     with open(os.path.join(SRC, name), encoding="utf-8") as f:
         return json.load(f)
+
+
+def en_opts(opts, tr):
+    """The ticket options were read off the Korean hub pages; the English hub shows
+    the same priced options with their English text from src/opts_en.json."""
+    out = []
+    for o in opts or []:
+        n = dict(o)
+        n["l"] = tr["labels"].get(o.get("l") or "", o.get("l") or "")
+        note = o.get("note") or ""
+        n["note"] = tr["notes"].get(note, note)
+        out.append(n)
+    return out
 
 
 def strip_html(s):
@@ -279,28 +303,29 @@ COMMON_TOPIC = {
     "통신": "phone", "phone": "phone", "esim": "phone",
 }
 
+# a guide's id ends in the subject it covers, and the same subject is spelt with a
+# different category in each language. Mapping by id keeps the two hubs listing the
+# same guides under the same subject.
+GUIDE_TOPIC = {"esim": "phone", "phone": "phone", "pay": "pay", "money": "pay", "safety": "safety"}
+TOPIC_CAT = {"ko": {"phone": "통신", "pay": "결제", "safety": "안전"},
+             "en": {"phone": "phone", "pay": "money", "safety": "safety"}}
+CITY_PREFIX = ("sh-", "qd-", "yt-", "kgh-", "koj-")
 
-def guide_scope(guides, cities):
-    """Country-wide guides (payments, data/phone, safety) exist once per country.
-    A second city's version of the same topic is folded into the first as an 'alt'
-    link, so a multi-city selection never shows the same subject twice."""
-    names = [c["ko"] for c in cities] + [c["en"] for c in cities] + [c["local"] for c in cities]
-    seen = {}
-    out = []
+
+def guide_scope(guides, cities, lang="ko"):
+    """Tag each guide's subject and reach — no card is folded away, so every guide
+    page the site publishes has a card here in both languages. A country-wide
+    subject (payments, data, safety) stays visible whichever city is selected."""
     for g in guides:
-        raw_cat = (g.get("cat") or "").strip().lower()
-        key = COMMON_TOPIC.get(raw_cat)
-        titled_city = any(n and n in g["title"] for n in names)
+        gid = g["id"]
+        topic = GUIDE_TOPIC.get(gid.rsplit("-", 1)[-1])
         g["scope"] = "city"
         g["alts"] = []
-        if key and not titled_city:
-            if key in seen and seen[key]["city"] != g["city"]:
-                seen[key]["alts"].append({"city": g["city"], "title": g["title"], "page": g["page"]})
-                continue
-            seen[key] = g
-            g["scope"] = "country"
-        out.append(g)
-    return out
+        if topic:
+            g["cat"] = TOPIC_CAT[lang][topic]
+            if not gid.startswith(CITY_PREFIX):
+                g["scope"] = "country"
+    return guides
 
 # ---------------------------------------------------------------- city-to-city travel
 # Verified 2026-12-10 against Ctrip/Qunar timetables and gaotie.net fares (2026-12-11 departures).
@@ -631,6 +656,7 @@ def build_cn(lang):
         else:
             base["mins"] = base["mins"] or 0
             base["desc"] = dedupe_sents(base["desc"])
+            base["opts"] = en_opts(opts.get(pid, []), OPT_EN["cn"])
         places.append(base)
     data = {
         "lang": lang, "country": "cn",   # noqa: E501
@@ -650,7 +676,7 @@ def build_cn(lang):
         "quick": QUICK_KO["cn"] if lang == "ko" else en["quick"],
         "checklist": [],
         "presets": [],
-        "guides": guide_scope(build_guides(load("guides.json"), lang, "cn", CITY_CN), CITY_CN),
+        "guides": guide_scope(build_guides(load("guides.json"), lang, "cn", CITY_CN), CITY_CN, lang),
         "faq": [] if lang == "ko" else en["faq"],
         "sos": [],
         "phrases": [],
@@ -756,6 +782,9 @@ def build_jp(lang):
             })
         else:
             base["mins"] = base["mins"] or (t.get("dwell") or 0)
+            base["opts"] = en_opts([{"id": pid + "-" + str(i), "l": o.get("l", ""), "note": "",
+                                     "f": o.get("f", 0), "feeText": ""}
+                                    for i, o in enumerate(t.get("opts") or [])], OPT_EN["jp"])
         places.append(base)
     data = {
         "lang": lang, "country": "jp",
@@ -778,7 +807,7 @@ def build_jp(lang):
         "quick": QUICK_KO["jp"] if lang == "ko" else en["quick"],
         "checklist": [],
         "presets": [],
-        "guides": guide_scope(build_guides(load("guides.json"), lang, "jp", CITY_JP), CITY_JP),
+        "guides": guide_scope(build_guides(load("guides.json"), lang, "jp", CITY_JP), CITY_JP, lang),
         "faq": [],
         "sos": [],
         "phrases": [],
@@ -835,4 +864,5 @@ def main():
 
 
 if __name__ == "__main__":
+    load_opts_en()
     main()

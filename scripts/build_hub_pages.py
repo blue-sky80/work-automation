@@ -26,12 +26,20 @@ ROUTES = {
     ("en", "jp"): "/en/apps/japan/kagoshima/",
 }
 
-TITLES = {
-    ("ko", "cn"): ("중국 여행·출장 허브", "중국 여행·출장 수첩 — 시안·상하이·칭다오·옌타이 365곳의 2026년 12월 요금과 운영시간, 위안 경비 계산(3% 수수료 포함), 티켓·체험, 준비 체크리스트, 코스 플래너, 동선 지도, 실전 가이드 70편."),
-    ("ko", "jp"): ("가고시마 여행·출장 허브", "가고시마 여행·출장 수첩 — 2026년 12월 엔화 환율, 81곳 티켓·체험 요금과 운영시간, 준비 체크리스트, 권역별 코스 플래너, 동선 지도, 실전 가이드 13편."),
-    ("en", "cn"): ("China Travel & Business Hub", "China travel and business hub in English: 365 places across Xi'an, Shanghai, Qingdao and Yantai with December 2026 prices and hours, a yuan budget sheet, tickets, a checklist, course planner, route map and 70 field guides."),
-    ("en", "jp"): ("Kagoshima Travel & Business Hub", "Kagoshima in English: 81 places with 2026 prices and hours — Sakurajima, Ibusuki sand baths, Kirishima and Yakushima — plus a yen budget sheet, course planner, route map and 13 field guides."),
-}
+# titles carry the counts of the data they are built from, so a data rebuild never
+# leaves a stale number in the page head
+def titles(lang, country, n_places, n_guides):
+    if lang == "ko" and country == "cn":
+        return ("중국 여행·출장 허브",
+                f"중국 여행·출장 수첩 — 시안·상하이·칭다오·옌타이 {n_places}곳의 2026년 12월 요금과 운영시간, 위안 경비 계산(3% 수수료 포함), 티켓·체험, 출발 전 준비 매뉴얼, 준비 체크리스트, 코스 플래너, 동선 지도, 실전 가이드 {n_guides}편.")
+    if lang == "ko" and country == "jp":
+        return ("가고시마 여행·출장 허브",
+                f"가고시마 여행·출장 수첩 — 2026년 12월 엔화 환율, {n_places}곳 티켓·체험 요금과 운영시간, 출발 전 준비 매뉴얼, 준비 체크리스트, 권역별 코스 플래너, 동선 지도, 실전 가이드 {n_guides}편.")
+    if lang == "en" and country == "cn":
+        return ("China Travel & Business Hub",
+                f"China travel and business hub in English: {n_places} places across Xi'an, Shanghai, Qingdao and Yantai with December 2026 prices and hours, a yuan budget sheet, tickets, a pre-flight manual, a checklist, course planner, route map and {n_guides} field guides.")
+    return ("Kagoshima Travel & Business Hub",
+            f"Kagoshima in English: {n_places} places with 2026 prices and hours — Sakurajima, Ibusuki sand baths, Kirishima and Yakushima — plus a yen budget sheet, a pre-flight manual, course planner, route map and {n_guides} field guides.")
 
 LABELS = {
     "ko": {"brand": "여행·출장 허브", "menu": "메뉴", "where": "국가·지역", "city": "지역",
@@ -46,7 +54,7 @@ LABELS = {
 def asset_version():
     """short fingerprint of the shared engine, so a rebuilt page never serves a cached hub.js"""
     h = hashlib.sha1()
-    for name in ("hub.js", "hub.css"):
+    for name in ("hub.js", "hub.css", "manual.js"):
         with open(os.path.join(ROOT, "assets", "hub", name), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:8]
@@ -98,10 +106,11 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
     if draft_routes:
         routes = {"ko": {"cn": draft_routes["ko"], "jp": draft_routes["ko"]},
                   "en": {"cn": draft_routes["en"], "jp": draft_routes["en"]}}
-    title, desc = TITLES[(lang, country)]
     url = SITE + ROUTES[(lang, country)]
     n_places = len(d["places"])
     n_guides = len(d["guides"])
+    title, desc = titles(lang, country, n_places, n_guides)
+    # Korean units attach to the number (365곳); English ones stand apart
     default_city = d["cities"][0]["key"]
     payload = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
@@ -129,28 +138,34 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
         for c in od["cities"]:
             c["map"] = {"img": []}
     op = json.dumps(od, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    boot = json.dumps({"lang": lang, "country": country, "city": default_city, "routes": routes,
-                       "site": SITE,
-                       **({"manual": True, "planner2": True} if draft_routes else {})}, ensure_ascii=False)
+    b = {"lang": lang, "country": country, "city": default_city, "routes": routes, "site": SITE,
+         "manual": True, "planner2": True}
     if mini:
-        engine = f"<script>{js}</script>"
+        b["offline"] = True          # no CDN map library inside the app; the drawn map is the map
+    boot = json.dumps(b, ensure_ascii=False)
+    manual_js = open(os.path.join(ROOT, "assets", "hub", "manual.js"), encoding="utf-8").read()
+    if mini:
+        engine = f"<script>{manual_js}</script>\n<script>{js}</script>"
     else:
-        engine = f'<script src="/assets/hub/hub.js?v={asset_version()}" defer></script>'
-    # the pre-flight manual ships with the draft only; hub.js draws it when it is loaded
-    manual = '<script src="/assets/hub/manual.js" defer></script>\n' if draft_routes else ""
+        engine = (f'<script src="/assets/hub/hub.js?v={asset_version()}" defer></script>')
+    # every page now carries the pre-flight manual (tab 03); hub.js draws it when it is loaded
+    manual = f"<script>{manual_js}</script>\n" if mini else '<script src="/assets/hub/manual.js?v=' + asset_version() + '" defer></script>\n'
     scripts = (f'<script id="hub-data" type="application/json">{payload}</script>\n'
                f'<script id="hub-data-2" type="application/json">{op}</script>\n'
                f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + engine)
 
     items = ",".join(json.dumps({"@type": "ListItem", "position": i + 1, "name": p["name"]}, ensure_ascii=False)
                      for i, p in enumerate(d["places"][:60]))
+    # in the app the page's <title> is the mini-app's name in the tab list
+    head_title = (f"{title} — {n_places}곳 · 가이드 {n_guides}편" if mini else
+                  f"{html.escape(title)} — {n_places}{' ' if lang == 'en' else ''}{L['places']} · {n_guides}{' ' if lang == 'en' else ''}{L['guides']} · Field Note")
     head = f"""<!DOCTYPE html>
 <html lang="{lang}" data-country="{country}"{" data-wide" if mini else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>{html.escape(title)} — {n_places} {L['places']} · {n_guides} {L['guides']} · Field Note</title>
+<title>{head_title}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="author" content="Field Note">
@@ -161,7 +176,7 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
 <link rel="alternate" hreflang="x-default" href="{SITE + ROUTES[('ko', country)]}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Field Note">
-<meta property="og:title" content="{html.escape(title)} — {n_places} {L['places']}, {n_guides} {L['guides']}">
+<meta property="og:title" content="{html.escape(title)} — {n_places}{' ' if lang == 'en' else ''}{L['places']}, {n_guides}{' ' if lang == 'en' else ''}{L['guides']}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{'ko_KR' if lang == 'ko' else 'en_US'}">
@@ -186,34 +201,57 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
 DRAFTS = {"ko": "/apps/unified-draft/", "en": "/en/apps/unified-draft/"}
 
 
-def main(draft=False):
+def redirect_page(lang, route, target):
+    """The draft address was the review copy; now it points at the real hub so the
+    two never drift apart and search engines keep one address per page."""
+    home = "/" if lang == "ko" else "/en/"
+    label = "본 사이트로 이동" if lang == "ko" else "Open the live hub"
+    note = ("통합 폼 초안은 본 사이트에 그대로 반영되었습니다."
+            if lang == "ko" else
+            "The unified draft is now the live hub.")
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(note)}</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{SITE + target}">
+<meta http-equiv="refresh" content="0; url={SITE + target}">
+<script>location.replace("{SITE + target}" + location.search + location.hash);</script>
+</head>
+<body style="font-family:sans-serif;padding:24px;line-height:1.6">
+<p>{html.escape(note)}</p>
+<p><a href="{SITE + target}">{label} →</a> · <a href="{home}">Field Note</a></p>
+</body>
+</html>
+"""
+
+
+def main():
     written = []
-    if draft:
-        for lang, route in DRAFTS.items():
-            path = os.path.join(ROOT, route.strip("/"), "index.html")
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            country = "cn"
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(page(lang, country, draft_routes=DRAFTS))
-            written.append((route, os.path.getsize(path)))
-    else:
-        for (lang, country), route in ROUTES.items():
-            path = os.path.join(ROOT, route.strip("/"), "index.html")
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(page(lang, country))
-            written.append((route, os.path.getsize(path)))
-        for country, mini in (("cn", "/workspace/mini-apps/xian-hub"), ("jp", "/workspace/mini-apps/japan-kagoshima")):
-            d = os.path.join(mini, "index.html")
-            if not os.path.isdir(mini):
-                continue
-            with open(d, "w", encoding="utf-8") as f:
-                f.write(page("ko", country, mini=True, inline_other=True))
-            written.append((d, os.path.getsize(d)))
+    for (lang, country), route in ROUTES.items():
+        path = os.path.join(ROOT, route.strip("/"), "index.html")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(page(lang, country))
+        written.append((route, os.path.getsize(path)))
+    for lang, route in DRAFTS.items():
+        path = os.path.join(ROOT, route.strip("/"), "index.html")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(redirect_page(lang, route, ROUTES[(lang, "cn")]))
+        written.append((route, os.path.getsize(path)))
+    for country, mini in (("cn", "/workspace/mini-apps/xian-hub"), ("jp", "/workspace/mini-apps/japan-kagoshima")):
+        d = os.path.join(mini, "index.html")
+        if not os.path.isdir(mini):
+            continue
+        with open(d, "w", encoding="utf-8") as f:
+            f.write(page("ko", country, mini=True, inline_other=True))
+        written.append((d, os.path.getsize(d)))
     for p, n in written:
         print(f"{p}  {n//1024}KB")
 
 
 if __name__ == "__main__":
-    import sys
-    main(draft="--draft" in sys.argv)
+    main()
