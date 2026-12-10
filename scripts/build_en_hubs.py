@@ -36,9 +36,9 @@ HUBS = {
     "china": {
         "url": "/en/apps/china/xian-shanghai/",
         "ko_url": "/apps/china/xian-shanghai/",
-        "title": "Xi'an & Shanghai Travel & Business Hub — 204 places, tickets, courses, route map and 39 guides",
-        "desc": ("Xi'an (103 places) and Shanghai (101) in English: yuan budget sheet with the 3% Alipay fee above ¥200, "
-                 "terracotta tickets and opening hours, a traveler/resident course planner, a numbered-pin route map and 39 field guides."),
+        "title": "China Travel & Business Hub — Xi'an, Shanghai, Qingdao & Yantai: 404 places and 69 guides",
+        "desc": ("Xi'an (103), Shanghai (101), Qingdao (100) and Yantai (100) in English: yuan budget sheet with the 3% Alipay fee above ¥200, "
+                 "tickets and opening hours, a traveler/resident course planner, a numbered-pin route map and 69 field guides."),
         "city_chip": "",
         "out": "en/apps/china/xian-shanghai/index.html",
         "ko_out": "apps/china/xian-shanghai/index.html",
@@ -50,7 +50,7 @@ HUBS = {
 def load(hub: str) -> dict:
     meta = json.loads((DATA / f"{hub}_meta.json").read_text(encoding="utf-8"))
     places = []
-    for i in range(1, 9):
+    for i in range(1, 11):
         p = DATA / f"{hub}_{i}.json"
         if p.exists():
             places += json.loads(p.read_text(encoding="utf-8"))
@@ -64,13 +64,19 @@ def load(hub: str) -> dict:
         for p in raw["XH_NEW"]["xian"] + raw["XH_NEW"]["sh"]:
             coords[p["id"]] = (p.get("lat"), p.get("lon"))
         for p in places:
-            p["city"] = "xian" if p["id"] in xa_ids else "sh"
+            if p["id"].startswith("qd-"):
+                p["city"] = "qd"
+            elif p["id"].startswith("yt-"):
+                p["city"] = "yt"
+            else:
+                p["city"] = "xian" if p["id"] in xa_ids else "sh"
             lat, lon = coords.get(p["id"], (None, None))
             if lat is None and p["id"].startswith("xa-"):
                 p["_area"] = "xixian"
             p.setdefault("lat", lat)
             p.setdefault("lon", lon)
-            p["area"] = ("xa-" if p["city"] == "xian" else "sh-") + p.get("area", "city")
+            pre = {"xian": "xa-", "sh": "sh-", "qd": "qd-", "yt": "yt-"}[p["city"]]
+            p["area"] = pre + p.get("area", "city")
     meta["places"] = places
     return meta
 
@@ -112,8 +118,8 @@ def render(hub: str) -> None:
     cur = meta["currency"]
     cities = meta.get("cities") or []
     # 상단 2행(도시 전환) — 한국어 허브와 같은 폼을 유지한다.
-    CITY_ICON = {"xian": "🏮 ", "sh": "🏙️ "}
-    CITY_LABEL = {"xian": "Xi'an", "sh": "Shanghai"}
+    CITY_ICON = {"xian": "🏮 ", "sh": "🏙️ ", "qd": "🍺 ", "yt": "🍷 "}
+    CITY_LABEL = {"xian": "Xi'an", "sh": "Shanghai", "qd": "Qingdao", "yt": "Yantai"}
     if len(cities) > 1:
         city_chips = "".join(
             f'<button type="button" data-city="{esc(c["key"])}" aria-pressed="{"true" if i == 0 else "false"}">'
