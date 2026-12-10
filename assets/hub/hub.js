@@ -73,6 +73,8 @@
         cities: "지역", allCities: "전체", pickCities: "지역은 여러 곳을 함께 켤 수 있습니다",
         multiNote: function (n, c) { return c + " " + n + "개 지역 통합"; },
         jump: "도시로 바로 가기",
+        originTitle: "출발·도착 기준", originNote: "이 허브는 한국 출발 기준입니다 — 첫날은 인천(ICN)·김포(GMP) 출발과 현지 도착일, 마지막 날은 출국 3시간 전 공항 도착 기준으로 일정을 짭니다.",
+        intoCity: "한국 → 도시", outCity: "도시 → 한국", entryFlight: "입국 항공", book: "트립닷컴",
         linkTitle: "🚄·✈️ 도시 간 이동", linkHint: "선택한 도시 사이를 기차와 비행기로 비교합니다. 요금은 참고값입니다.",
         rail: "고속철", air: "항공", best: "추천", fastest: "최단", fareRef: "2등석 참고",
         flightRef: "편도 참고", book: "트립닷컴 예매", bookRail: "트립닷컴 기차표", bookAir: "트립닷컴 항공권",
@@ -180,6 +182,8 @@
         cities: "Regions", allCities: "All", pickCities: "Turn on as many regions as you like",
         multiNote: function (n, c) { return n + " regions combined · " + c; },
         jump: "Jump to a city",
+        originTitle: "Where you fly from", originNote: "This hub assumes a Korean departure — day one counts from an ICN/GMP flight and arrival that day; the last day leaves time to be at the airport three hours before the flight.",
+        intoCity: "Korea → city", outCity: "city → Korea", entryFlight: "Inbound flight", book: "Trip.com",
         linkTitle: "🚄·✈️ Getting between cities", linkHint: "Compare rail and air between the regions you picked. Fares are references.",
         rail: "High-speed rail", air: "Flight", best: "Best", fastest: "Fastest", fareRef: "2nd class, reference",
         flightRef: "one way, reference", book: "Book on Trip.com", bookRail: "Trip.com trains", bookAir: "Trip.com flights",
@@ -987,13 +991,25 @@
     else html += '<div class="row"><span class="n">' + T.money.air + "<small>" + T.money.noAir + "</small></span><span class=\"v\"></span></div>";
     return html + "</div>";
   }
+  function originCard() {
+    var o = D.origin || {};
+    var rows = Object.keys(o.entry || {}).filter(function (k) { return state.cities.indexOf(k) >= 0; }).map(function (k) {
+      var e = o.entry[k];
+      return '<div class="row"><span class="n"><b>' + T.money.intoCity + "</b> " + esc(o.label || "") + " → " + esc(e.arr) +
+        "<small>" + esc(e.n) + "</small></span><span class=\"v\"><a class=\"btn sm\" href=\"" + esc(tripUrl(e.url)) +
+        '" target="_blank" rel="noopener sponsored">' + T.money.book + "</a></span></div>";
+    }).join("");
+    return '<section class="card mt"><h3>' + T.money.originTitle + '<span class="h3-sub">' + (o.key || "ko").toUpperCase() + '</span></h3>' +
+      '<p class="sub">' + T.money.originNote + "</p>" + rows + "</section>";
+  }
   function renderLinks() {
     var pairs = linkPairs();
     ["#planLinks", "#mapLinks"].forEach(function (sel) {
       var host = $(sel);
       if (!host) return;
-      if (!pairs.length) { host.innerHTML = ""; return; }
-      host.innerHTML = '<section class="card mt"><h3>' + T.linkTitle + '<span class="h3-sub">TRIP.COM</span></h3>' +
+      if (!pairs.length) { host.innerHTML = sel === "#planLinks" ? originCard() : ""; return; }
+      host.innerHTML = (sel === "#planLinks" ? originCard() : "") +
+        '<section class="card mt"><h3>' + T.linkTitle + '<span class="h3-sub">TRIP.COM</span></h3>' +
         '<p class="sub">' + T.linkHint + "</p>" + pairs.map(linkCard).join("") + "</section>";
     });
     paintBudget();
