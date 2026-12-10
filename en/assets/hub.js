@@ -592,14 +592,23 @@
           fadeAnimation: false, markerZoomAnimation: false, preferCanvas: true, minZoom: 3, maxZoom: 19
         });
         if (map.attributionControl) map.attributionControl.setPrefix("");
-        L.tileLayer(TILE, { maxZoom: 19, attribution: ATTR, crossOrigin: true }).addTo(map);
+        var tl = L.tileLayer(TILE, { maxZoom: 19, attribution: ATTR, crossOrigin: true });
+        tl.addTo(map);
+        try {
+          tl.on("tileload", function () { document.documentElement.classList.add("map-live"); });
+          setTimeout(function () {
+            if (!document.documentElement.classList.contains("map-live")) {
+              try { map.remove(); } catch (e2) {}
+              map = null;
+            }
+          }, 3200);
+        } catch (e1) {}
         if (!document.querySelector(".mp-credit")) {
           var cr = document.createElement("p");
           cr.className = "mp-credit";
           cr.innerHTML = 'Real roads and buildings &middot; map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
           stage.parentNode.insertBefore(cr, stage.nextSibling);
         }
-        document.documentElement.classList.add("map-live");
         if (pending) show.apply(null, pending);
       } catch (e) { map = null; }
     }

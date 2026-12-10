@@ -1676,6 +1676,30 @@ html.map-live #mpLayers .mp-dot{fill:#fff; stroke:#8c2f22; stroke-width:calc(2px
 .mp-credit a{color:var(--ink-soft); text-decoration:underline}
 .mp-near-toggle{margin-top:6px}
 @media (max-width:460px){ .mp-credit{font-size:9.5px} }
+
+html.map-img #mpLayers .mp-grid,
+html.map-img #mpLayers .mp-terrain,
+html.map-img #mpLayers .mp-terrain-warm,
+html.map-img #mpLayers .mp-terrain-lab,
+html.map-img #mpLayers .mp-wall,
+html.map-img #mpLayers .mp-wall-in,
+html.map-img #mpLayers .mp-gate,
+html.map-img #mpLayers .mp-metro,
+html.map-img #mpLayers .mp-metro-case,
+html.map-img #mpLayers .mp-river,
+html.map-img #mpLayers .mp-cluster,
+html.map-img #mpLayers .mp-paper{display:none}
+html.map-img #mpLegWall,html.map-img #mpLegLine{display:none}
+html.map-img #mpLayers .mp-geoimg{display:block}
+.mp-geoimg{display:none}
+html.map-live .mp-geoimg{display:none}
+/* 좁은 화면: 도시 전환 칩 네 개가 잘리지 않고 모두 보이도록 */
+.fn-cities button{touch-action:manipulation}
+@media (max-width:560px){
+  .fn-row-2 .fn-in{flex-wrap:wrap; row-gap:6px}
+  .fn-cities{flex:1 1 100%; min-width:0; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin-left:0}
+  .fn-cities button{flex:0 0 auto}
+}
 </style>
 </head>
 <body>
@@ -6164,6 +6188,28 @@ function mpFitBounds(o, order){
   var padLat = (lat1-lat0)*0.12 + 0.004, padLon = (lon1-lon0)*0.12 + 0.004;
   return {lon0:lon0-padLon, lon1:lon1+padLon, lat0:lat0-padLat, lat1:lat1+padLat, label:"자동 맞춤"};
 }
+/* ---- 정적 지도 이미지(타일을 못 받는 환경용) ---- */
+var MP_GEOIMG = {
+  xian: [{file:"map/xian-city.jpg", lon0:108.8526, lat0:34.1824, lon1:109.0324, lat1:34.3126}],
+  sh:   [{file:"map/sh-city.jpg",   lon0:121.3964, lat0:31.1470, lon1:121.5886, lat1:31.3330}],
+  qd:   [{file:"map/qd-city.jpg",   lon0:120.2572, lat0:36.0068, lon1:120.4928, lat1:36.1432}],
+  yt:   [{file:"map/yt-city.jpg",   lon0:121.3096, lat0:37.4008, lon1:121.5204, lat1:37.5992}]
+};
+function mpGeoImgPick(c, p){
+  var list = MP_GEOIMG[RG];
+  if(!list || !p) return null;
+  var m = 6;
+  for(var i=0;i<list.length;i++){
+    var g = list[i];
+    var x0 = p.x(g.lon0), x1 = p.x(g.lon1), y0 = p.y(g.lat1), y1 = p.y(g.lat0);
+    if(c.x >= x0 - m && c.x + c.w <= x1 + m && c.y >= y0 - m && c.y + c.h <= y1 + m) return g;
+  }
+  return null;
+}
+function mpGeoImgSvg(g, p){
+  var x0 = p.x(g.lon0), x1 = p.x(g.lon1), y0 = p.y(g.lat1), y1 = p.y(g.lat0);
+  return '<image class="mp-geoimg" href="' + g.file + '" x="' + x0.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (x1-x0).toFixed(1) + '" height="' + (y1-y0).toFixed(1) + '" preserveAspectRatio="none"></image>';
+}
 function mpMercY(lat){
   var r = lat * Math.PI / 180;
   return Math.log(Math.tan(Math.PI/4 + r/2));
@@ -6301,7 +6347,9 @@ function mpPaintLayers(){
   var pat = document.getElementById("mpDotGrid");
   if(pat) pat.setAttribute("patternTransform", "scale(" + c.k.toFixed(4) + ")");
   var g = $("#mpLayers");
-  if(g) g.innerHTML = mpSvgBg(st.b, st.p, c) + mpSvgRoute(st.o, st.order, st.p, st.b) + mpSvgPins(st.o, st.order, st.p, st.b, c);
+  var gi = document.documentElement.classList.contains("map-live") ? null : mpGeoImgPick(c, st.p);
+  document.documentElement.classList.toggle("map-img", !!gi);
+  if(g) g.innerHTML = (gi ? mpGeoImgSvg(gi, st.p) : "") + mpSvgBg(st.b, st.p, c) + mpSvgRoute(st.o, st.order, st.p, st.b) + mpSvgPins(st.o, st.order, st.p, st.b, c);
   mpPaintZoom(c);
   if(window.MPTILES) window.MPTILES.sync();
 }
@@ -8318,6 +8366,7 @@ function clearShDom(){
   });
 }
 function applyPack(){
+  if((RG === "qd" || RG === "yt") && !(typeof CITY4 !== "undefined" && CITY4 && CITY4[RG])) return;
   if(RG === "qd" || RG === "yt"){ c4ApplyPack(c4P()); CPID = {}; CPNAME = {}; CP.forEach(function(p){ CPID[p.id] = p; CPNAME[p.id] = p.name; }); SHID = CPID; return; }
   if(RG === "sh"){
     PLANS = SHPLANS; CPAREA = SHAREA; CPCAT = SHCAT; CP = SHCP;
@@ -8338,6 +8387,8 @@ function applyPack(){
   SHID = CPID;
 }
 function applyChrome(){
+  /* CITY4(칭다오·옌타이) 팩이 아직 정의되기 전에 RG가 qd/yt로 복원된 경우: 모듈 끝에서 다시 초기화한다 */
+  if((RG === "qd" || RG === "yt") && !(typeof CITY4 !== "undefined" && CITY4 && CITY4[RG])) return;
   if(RG === "qd" || RG === "yt"){
     document.body.classList.remove("rg-sh"); document.body.classList.add("rg-" + RG);
     Array.prototype.forEach.call(document.querySelectorAll(".xian-only"), function(el){ el.classList.toggle("rg-off", true); });
@@ -8419,6 +8470,12 @@ function applyMapPack(){
   mpPaintOrigins(); mpPaintModes();
   if(mpReady) mpRender(true);
 }
+function mpScrollRgBtn(r){
+  try{
+    var b = document.querySelector('#rgSwitch [data-rg="' + r + '"]');
+    if(b && b.scrollIntoView) b.scrollIntoView({inline:"center", block:"nearest"});
+  }catch(e){}
+}
 function setRegion(r, force){
   r = (r === "sh" || r === "qd" || r === "yt") ? r : "xian";
   if(!force && r === RG) return;
@@ -8447,6 +8504,7 @@ function setRegion(r, force){
   renderFee();
   renderQuick();
   applyMapPack();
+  mpScrollRgBtn(r);
   if(mpReady) mpRender(true);
   if(r === "sh"){
     var cat = $(".tkc-tab[data-tkcat=heritage]");
@@ -8586,7 +8644,8 @@ function refreshAll(){
 }
 refreshAll();
 updateCheck();
-setRegion(RG, true);
+/* qd/yt로 복원된 첫 로드에서는 CITY4 모듈이 아직 없어 실패할 수 있으므로 감싸고, 모듈 끝에서 다시 초기화한다 */
+try{ setRegion(RG, true); }catch(_e0){}
 
 /* ============================================================
    장소 검색·빠른 필터 · 휴관일 경고 · 일정 공유/복사 · 비공개 제보 (2026-12-08)
@@ -9224,7 +9283,7 @@ var CITY4 = C4;
 var C4_KEYS = ["qd", "yt"];
 
 function c4Is() { return RG === "qd" || RG === "yt"; }
-function c4P() { return C4[RG]; }
+function c4P() { return (C4 && C4[RG]) || null; }
 function c4Fee(s) {
   if (s.fee != null) return s.fee;
   var m = /¥\s*([0-9][0-9,.]*)/.exec(s.hint || "");
@@ -9601,6 +9660,8 @@ window.__C4 = {
   cpSet: function (id, on) { cpSet(id, on); }
 };
 
+/* CITY4 팩이 준비됐으니, qd/yt로 시작한 경우 지역 화면을 다시 채운다 */
+try{ if((RG === "qd" || RG === "yt") && C4 && C4[RG]) setRegion(RG, true); }catch(_e1){}
 /*CITY4-MODULE-END*/
 })();
 </script>
@@ -11773,7 +11834,7 @@ else boot();
     ["https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"],
     ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"]
   ];
-  var map = null, layer = null, ready = false, box = null, lastW = 0, lastH = 0, loading = false;
+  var map = null, layer = null, ready = false, box = null, lastW = 0, lastH = 0, loading = false, bad = 0;
 
   function addCss(href){
     var l = document.createElement("link");
@@ -11787,9 +11848,14 @@ else boot();
   }
   function tryLib(i){
     if(i >= LIBS.length) return;
-    loading = true;
-    addJs(LIBS[i][0], function(){ loading = false; addCss(LIBS[i][1]); boot(); },
-      function(){ tryLib(i + 1); });
+    try{
+      loading = true;
+      addJs(LIBS[i][0], function(){
+        loading = false;
+        try{ addCss(LIBS[i][1]); }catch(e){}
+        try{ boot(); }catch(e){}
+      }, function(){ tryLib(i + 1); });
+    }catch(e){ /* 외부 스크립트가 막힌 화면(앱 미니앱)에서는 조용히 정적 지도 유지 */ }
   }
   function boot(){
     if(!window.L || map) return;
@@ -11806,7 +11872,17 @@ else boot();
       layer = L.tileLayer(TILE_URL, { maxZoom: 19, attribution: ATTR, crossOrigin: true });
       layer.addTo(map);
       ready = true;
-      document.documentElement.classList.add("map-live");
+      try{
+        layer.on("tileload", function(){ document.documentElement.classList.add("map-live"); });
+        layer.on("tileerror", function(){ bad++; });
+        setTimeout(function(){
+          if(!document.documentElement.classList.contains("map-live")){
+            try{ map.remove(); }catch(e2){}
+            map = null; ready = false;
+            document.documentElement.classList.remove("map-live");
+          }
+        }, 3200);
+      }catch(e1){}
       sync(true);
     }catch(e){ map = null; ready = false; }
   }
