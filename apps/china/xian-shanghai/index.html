@@ -1693,8 +1693,7 @@ html.map-img #mpLayers .mp-gate,
 html.map-img #mpLayers .mp-metro,
 html.map-img #mpLayers .mp-metro-case,
 html.map-img #mpLayers .mp-river,
-html.map-img #mpLayers .mp-cluster,
-html.map-img #mpLayers .mp-paper{display:none}
+html.map-img #mpLayers .mp-cluster{display:none}
 html.map-img #mpLegWall,html.map-img #mpLegLine{display:none}
 html.map-img #mpLayers .mp-geoimg{display:block}
 .mp-geoimg{display:none}
@@ -6541,26 +6540,40 @@ function mpFitBounds(o, order){
   return {lon0:lon0-padLon, lon1:lon1+padLon, lat0:lat0-padLat, lat1:lat1+padLat, label:"자동 맞춤"};
 }
 /* ---- 정적 지도 이미지(타일을 못 받는 환경용) ---- */
+/* wide: '광역 전체' 상자(780×VH)를 여백까지 덮는 배경용. city: 시내 확대용 고해상도 한 장.
+   순서가 곧 겹침 순서라 wide 를 먼저, city 를 뒤에 둔다(둘 다 덮으면 city 가 이긴다). */
 var MP_GEOIMG = {
-  xian: [{file:"map/xian-city.jpg", lon0:108.8526, lat0:34.1824, lon1:109.0324, lat1:34.3126}],
-  sh:   [{file:"map/sh-city.jpg",   lon0:121.3964, lat0:31.1470, lon1:121.5886, lat1:31.3330}],
-  qd:   [{file:"map/qd-city.jpg",   lon0:120.2572, lat0:36.0068, lon1:120.4928, lat1:36.1432}],
-  yt:   [{file:"map/yt-city.jpg",   lon0:121.3096, lat0:37.4008, lon1:121.5204, lat1:37.5992}]
+  xian: [{file:"map/xian-wide.jpg", lon0:107.49725, lat0:33.73333, lon1:110.36275, lat1:34.84445},
+         {file:"map/xian-city.jpg", lon0:108.84768, lat0:34.18390, lon1:109.03732, lat1:34.31108}],
+  sh:   [{file:"map/sh-wide.jpg",   lon0:119.75021, lat0:29.79234, lon1:122.31979, lat1:31.58501},
+         {file:"map/sh-city.jpg",   lon0:121.36154, lat0:31.14914, lon1:121.62346, lat1:31.33083}],
+  qd:   [{file:"map/qd-wide.jpg",   lon0:119.01057, lat0:35.38987, lon1:121.78943, lat1:37.20676},
+         {file:"map/qd-city.jpg",   lon0:120.26118, lat0:36.00697, lon1:120.48882, lat1:36.14301}],
+  yt:   [{file:"map/yt-wide.jpg",   lon0:119.72875, lat0:36.75317, lon1:122.32125, lat1:38.19431},
+         {file:"map/yt-city.jpg",   lon0:121.26445, lat0:37.40308, lon1:121.56555, lat1:37.59688}]
 };
+function mpGeoImgRect(g, p){
+  return {x0:p.x(g.lon0), x1:p.x(g.lon1), y0:p.y(g.lat1), y1:p.y(g.lat0)};
+}
 function mpGeoImgPick(c, p){
   var list = MP_GEOIMG[RG];
   if(!list || !p) return null;
-  var m = 6;
+  var m = 2, cover = null, best = null, bestA = 0;
   for(var i=0;i<list.length;i++){
-    var g = list[i];
-    var x0 = p.x(g.lon0), x1 = p.x(g.lon1), y0 = p.y(g.lat1), y1 = p.y(g.lat0);
-    if(c.x >= x0 - m && c.x + c.w <= x1 + m && c.y >= y0 - m && c.y + c.h <= y1 + m) return g;
+    var g = list[i], r = mpGeoImgRect(g, p);
+    /* 카메라를 통째로 덮는 이미지 → 그중 가장 정밀한 것(뒤에 있는 city) */
+    if(c.x >= r.x0 - m && c.x + c.w <= r.x1 + m && c.y >= r.y0 - m && c.y + c.h <= r.y1 + m) cover = g;
+    /* 덮지 못해도 가장 많이 겹치는 이미지를 폴백으로 */
+    var ix = Math.min(c.x + c.w, r.x1) - Math.max(c.x, r.x0);
+    var iy = Math.min(c.y + c.h, r.y1) - Math.max(c.y, r.y0);
+    var a = (ix > 0 && iy > 0) ? ix * iy : 0;
+    if(a > bestA){ bestA = a; best = g; }
   }
-  return null;
+  return cover || best;
 }
 function mpGeoImgSvg(g, p){
-  var x0 = p.x(g.lon0), x1 = p.x(g.lon1), y0 = p.y(g.lat1), y1 = p.y(g.lat0);
-  return '<image class="mp-geoimg" href="' + g.file + '" x="' + x0.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (x1-x0).toFixed(1) + '" height="' + (y1-y0).toFixed(1) + '" preserveAspectRatio="none"></image>';
+  var r = mpGeoImgRect(g, p);
+  return '<image class="mp-geoimg" href="' + g.file + '" x="' + r.x0.toFixed(1) + '" y="' + r.y0.toFixed(1) + '" width="' + (r.x1-r.x0).toFixed(1) + '" height="' + (r.y1-r.y0).toFixed(1) + '" preserveAspectRatio="none"></image>';
 }
 function mpMercY(lat){
   var r = lat * Math.PI / 180;
@@ -6701,7 +6714,7 @@ function mpPaintLayers(){
   var g = $("#mpLayers");
   var gi = document.documentElement.classList.contains("map-live") ? null : mpGeoImgPick(c, st.p);
   document.documentElement.classList.toggle("map-img", !!gi);
-  if(g) g.innerHTML = (gi ? mpGeoImgSvg(gi, st.p) : "") + mpSvgBg(st.b, st.p, c) + mpSvgRoute(st.o, st.order, st.p, st.b) + mpSvgPins(st.o, st.order, st.p, st.b, c);
+  if(g) g.innerHTML = mpSvgBg(st.b, st.p, c) + (gi ? mpGeoImgSvg(gi, st.p) : "") + mpSvgRoute(st.o, st.order, st.p, st.b) + mpSvgPins(st.o, st.order, st.p, st.b, c);
   mpPaintZoom(c);
   if(window.MPTILES) window.MPTILES.sync();
 }
