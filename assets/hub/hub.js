@@ -1039,7 +1039,7 @@
       M.sections.map(function (s, si) {
         return '<details class="msec"' + (si === 0 ? " open" : "") + '><summary><span class="mn">' +
           esc(s.no || (si + 1)) + "</span>" + esc(s.t) + '<span class="mc">' + s.items.length +
-          (LANG === "en" ? "" : "항목") + "</span></summary>" +
+          (LANG === "en" ? " items" : "항목") + "</span></summary>" +
           '<div class="mitems">' + s.items.map(function (it) {
             var links = (it.links || []).map(function (k) {
               return '<a class="btn sm" href="' + esc(k.u) + '" target="_blank" rel="noopener">' + esc(k.l || openLabel) + "</a>";
