@@ -120,14 +120,16 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
             c["map"] = {"img": []}
     op = json.dumps(od, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     boot = json.dumps({"lang": lang, "country": country, "city": default_city, "routes": routes,
-                       "site": SITE}, ensure_ascii=False)
+                       "site": SITE, **({"manual": True} if draft_routes else {})}, ensure_ascii=False)
     if mini:
         engine = f"<script>{js}</script>"
     else:
         engine = '<script src="/assets/hub/hub.js" defer></script>'
+    # the pre-flight manual ships with the draft only; hub.js draws it when it is loaded
+    manual = '<script src="/assets/hub/manual.js" defer></script>\n' if draft_routes else ""
     scripts = (f'<script id="hub-data" type="application/json">{payload}</script>\n'
                f'<script id="hub-data-2" type="application/json">{op}</script>\n'
-               f'<script>window.HUB_BOOT = {boot};</script>\n' + engine)
+               f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + engine)
 
     items = ",".join(json.dumps({"@type": "ListItem", "position": i + 1, "name": p["name"]}, ensure_ascii=False)
                      for i, p in enumerate(d["places"][:60]))

@@ -1025,8 +1025,34 @@
   }
 
   /* ---------------------------------------------------------------- tab 3 */
+  /* the pre-flight manual: drawn only when assets/hub/manual.js is loaded
+     (draft pages only), so the live hubs keep their tab 03 as it was */
+  function manualCard() {
+    var ALL = window.HUB_MANUAL, M = ALL && ALL[LANG] && ALL[LANG][D.meta.key];
+    if (!M || !M.sections || !M.sections.length) return "";
+    var openLabel = LANG === "en" ? "Open" : "열기";
+    return '<section class="card manual" id="manualCard"><h3>' + esc(M.title) +
+      '<span class="h3-sub">BEFORE YOU FLY</span></h3>' +
+      (M.sub ? '<p class="sub">' + esc(M.sub) + "</p>" : "") +
+      M.sections.map(function (s, si) {
+        return '<details class="msec"' + (si === 0 ? " open" : "") + '><summary><span class="mn">' +
+          esc(s.no || (si + 1)) + "</span>" + esc(s.t) + '<span class="mc">' + s.items.length +
+          (LANG === "en" ? "" : "항목") + "</span></summary>" +
+          '<div class="mitems">' + s.items.map(function (it) {
+            var links = (it.links || []).map(function (k) {
+              return '<a class="btn sm" href="' + esc(k.u) + '" target="_blank" rel="noopener">' + esc(k.l || openLabel) + "</a>";
+            }).join("");
+            return '<div class="mitem"><div class="mim"><b>' + esc(it.t) + "</b>" +
+              (it.d ? "<p>" + esc(it.d) + "</p>" : "") +
+              (it.u ? '<span class="mi-url">' + esc(it.u) + "</span>" : "") +
+              "</div>" + (links ? '<div class="mil">' + links + "</div>" : "") + "</div>";
+          }).join("") + "</div></details>";
+      }).join("") +
+      (M.note ? '<p class="tiny" style="margin:9px 0 0">' + esc(M.note) + "</p>" : "") +
+      "</section>";
+  }
   function checkPanel() {
-    return '<section class="card"><div class="ckprog"><span class="badge" style="font-size:11px">' + T.check.progress + '</span>' +
+    return manualCard() + '<section class="card"><div class="ckprog"><span class="badge" style="font-size:11px">' + T.check.progress + '</span>' +
       '<span class="bar"><i id="ckBar"></i></span><b class="mono" id="ckPct">0%</b></div>' +
       '<p class="tiny" id="ckNext" style="margin:0 0 8px"></p>' +
       '<div class="chips"><button class="btn sm" id="ckReset" type="button">' + T.check.reset + "</button>" +
@@ -1388,7 +1414,7 @@
     /* quick jumps: whole selection, then each city */
     var jumps = $("#mpJumps");
     if (jumps) {
-      jumps.innerHTML = '<span class="tiny" style="flex:none">' + T.places.jump + "</span>" +
+      jumps.innerHTML = '<span class="tiny" style="flex:none">' + T.jump + "</span>" +
         '<button type="button" class="chip" id="mpJumpAll" aria-pressed="' + (mpViewport ? "false" : "true") + '">' + T.allCities + "</button>" +
         D.cities.filter(function (c) { return state.cities.indexOf(c.key) >= 0; }).map(function (c) {
           return '<button type="button" class="chip" data-jump="' + c.key + '" aria-pressed="' +
@@ -1653,9 +1679,13 @@
   }
 
   function switchCountry(k) {
-    if (!kCountry(k) || k === D.meta.key) return;
+    var next = kCountry(k);
+    if (!next || k === D.meta.key) return;
     var keepTab = state.tab;
-    D = kCountry(k);
+    /* keep the country we are leaving, so the toggle works back as well */
+    window.HUB_DATA_OTHER = window.HUB_DATA_OTHER || {};
+    window.HUB_DATA_OTHER[D.meta.key] = D;
+    D = next;
     byId = {};
     D.places.forEach(function (p) { byId[p.id] = p; });
     state = { cities: (lsGet("cities", "") || "").split(",").filter(Boolean) };
