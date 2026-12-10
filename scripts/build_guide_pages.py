@@ -291,6 +291,12 @@ def load_guides(root: Path, region: dict) -> list[dict]:
     src = root / region["dir"] / "index.html"
     page = src.read_text(encoding="utf-8")
     guides = parse_static_guides(page) + parse_js_guides(page)
+    if not guides:
+        # the hub page is now rendered by the shared engine and no longer carries the
+        # guide markup; the guides it used to hold are kept as a source snapshot
+        snap = root / "assets" / "hub" / "src" / f"guide_pages_ko-{region['key']}.json"
+        if snap.exists():
+            guides = json.loads(snap.read_text(encoding="utf-8"))
     extra = root / region["dir"] / "guides.json"
     if extra.exists():
         for g in json.loads(extra.read_text(encoding="utf-8")):
@@ -866,7 +872,7 @@ ABOUT_BODY = """
 
 <article class="note legal">
   <h4>무엇을 하는 곳인가</h4>
-  <p>필드노트는 두 개의 지역 허브로 이루어져 있습니다. 중국 허브는 시안 103곳·상하이 101곳·칭다오 100곳·옌타이 100곳의
+  <p>필드노트는 두 개의 지역 허브로 이루어져 있습니다. 중국 허브는 시안 98곳·상하이 91곳·칭다오 87곳·옌타이 89곳의
     명소와 식당, <b>실전 가이드 70편</b>을, 가고시마 허브는 81곳과 <b>가이드 13편</b>을 담고 있습니다.
     각 허브에는 여섯 가지 도구가 붙어 있습니다 — 경비·환율(알리페이 200위안 초과 3% 수수료 포함),
     티켓·체험, 준비 체크리스트, 코스 플래너, 번호 핀 동선 지도, 가이드·FAQ.</p>
@@ -1083,6 +1089,8 @@ def build_sitemap(regions: list[dict], today: str, guide_counts: dict[str, int],
     if en_root.is_dir():
         for page in sorted(en_root.rglob("index.html")):
             rel = "/" + page.parent.relative_to(en_root.parent).as_posix()
+            if "unified-draft" in rel:
+                continue      # the draft address only redirects to the live hub now
             loc = f"{SITE}{rel}/"
             hub = rel in ("/en/apps/china/xian-shanghai", "/en/apps/japan/kagoshima")
             freq = "daily" if hub or rel in ("/en", "/en/apps") else "weekly"
