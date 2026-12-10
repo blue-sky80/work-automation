@@ -120,7 +120,8 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
             c["map"] = {"img": []}
     op = json.dumps(od, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     boot = json.dumps({"lang": lang, "country": country, "city": default_city, "routes": routes,
-                       "site": SITE, **({"manual": True} if draft_routes else {})}, ensure_ascii=False)
+                       "site": SITE,
+                       **({"manual": True, "planner2": True} if draft_routes else {})}, ensure_ascii=False)
     if mini:
         engine = f"<script>{js}</script>"
     else:
