@@ -1817,9 +1817,9 @@ window.XH_ENRICH={"bmy":{"prac":{"open":"동계(11/16~3/15) 08:30~18:00 · 16:30
       <div class="rate-row">
         <label class="field" for="rate">
           <span>적용 환율 (원/위안)</span>
-          <input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="198" aria-describedby="rateHint">
+          <input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="197" aria-describedby="rateHint">
         </label>
-        <div class="rate-note" id="rateHint">1위안 = <b><span id="rateVal">198원</span></b></div>
+        <div class="rate-note" id="rateHint">1위안 = <b><span id="rateVal">197원</span></b></div>
       </div>
       <div class="conv-grid">
         <div class="conv-box">
@@ -1875,7 +1875,7 @@ window.XH_ENRICH={"bmy":{"prac":{"open":"동계(11/16~3/15) 08:30~18:00 · 16:30
       <div class="rt-sum">
         <p class="rt-eyebrow" id="rtEyebrow">RATE TREND · 최근 10영업일</p>
         <h3 class="rt-title" id="rt-h">최근 위안화 환율 추이 <span>CNY→KRW</span></h3>
-        <p class="rt-now"><b id="rtNow">198.31<em>원</em></b><span class="rt-delta up" id="rtDelta">▲ 1.35원 (+0.69%)</span></p>
+        <p class="rt-now"><b id="rtNow">197.42<em>원</em></b><span class="rt-delta dn" id="rtDelta">▼ 0.89원 (−0.45%)</span></p>
         <dl class="rt-stats">
           <div class="rt-stat"><dt>최저</dt><dd id="rtMin">196.96<em>12/08</em></dd></div>
           <div class="rt-stat"><dt>최고</dt><dd id="rtMax">201.76<em>11/24</em></dd></div>
@@ -1887,7 +1887,7 @@ window.XH_ENRICH={"bmy":{"prac":{"open":"동계(11/16~3/15) 08:30~18:00 · 16:30
         <div class="rt-tip" id="rtTip" hidden></div>
       </div>
     </div>
-    <p class="rt-foot">한국수출입은행 고시 매매기준율(CNH) · <span id="rtAsOf">2026-12-08</span> 기준. 점에 마우스를 올리거나 눌러 날짜별 환율을 봅니다. 위 적용 환율 칸은 반올림한 198원에서 시작하고, 직접 고쳐 쓸 수 있습니다.</p>
+    <p class="rt-foot">한국수출입은행 고시 매매기준율(CNH) · <span id="rtAsOf">2026-12-09</span> 기준. 점에 마우스를 올리거나 눌러 날짜별 환율을 봅니다. 위 적용 환율 칸은 반올림한 197원에서 시작하고, 직접 고쳐 쓸 수 있습니다.</p>
   </section>
 
   <!-- BUDGET -->
@@ -4282,7 +4282,7 @@ var groupNum = function(n,dec){
   return Number(n).toLocaleString("ko-KR",{maximumFractionDigits: dec?2:0});
 };
 
-var rate = clampNum(LS.get("xh.rate","198"),0.01,10000,198);
+var rate = clampNum(LS.get("xh.rate","197"),0.01,10000,197);
 var RG = LS.get("xh.region","xian") === "sh" ? "sh" : "xian";
 var PACK_READY = false;
 
@@ -9431,7 +9431,8 @@ var RATE_HISTORY = [
   {d:"2026-12-04", r:198.33},
   {d:"2026-12-07", r:197.55},
   {d:"2026-12-08", r:196.96},
-  {d:"2026-12-09", r:198.31}
+  {d:"2026-12-09", r:198.31},
+  {d:"2026-12-10", r:197.42}
 ];
 (function(){
   var host = document.getElementById("rateTrend");
@@ -11031,7 +11032,7 @@ function cnDays(){
     };
   });
 }
-function cnRate(){ var el = document.getElementById("rate"); var r = el ? parseFloat(el.value) : 198; return isFinite(r) && r > 0 ? r : 198; }
+function cnRate(){ var el = document.getElementById("rate"); var r = el ? parseFloat(el.value) : 197; return isFinite(r) && r > 0 ? r : 197; }
 function kgRate(){ var el = document.getElementById("rate"); var r = el ? parseFloat(el.value) : 820.1; return isFinite(r) && r > 0 ? r : 820.1; }
 function money(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 function kgNights(){
