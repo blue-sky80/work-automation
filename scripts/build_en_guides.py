@@ -28,7 +28,7 @@ HUBS = {
         "meta": "kagoshima_meta.json",
     },
     "china": {
-        "city": "Xi'an & Shanghai", "local": "西安 · 上海",
+        "city": "China", "local": "西安 · 上海 · 青岛 · 烟台",
         "en_base": "/en/apps/china/xian-shanghai",
         "ko_base": "/apps/china/xian-shanghai",
         "meta": "china_meta.json",

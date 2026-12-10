@@ -51,6 +51,10 @@
     $$("[data-city-name]").forEach(function (el) { el.textContent = c.name; });
     var note = $("[data-city-note]");
     if (note && c.blurb) note.textContent = c.blurb;
+    var active = $("#rgSwitch button.on") || $("#rgSwitch button[aria-pressed='true']");
+    if (active && active.scrollIntoView) {
+      try { active.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
+    }
   }
   $$("#rgSwitch button").forEach(function (b) {
     b.addEventListener("click", function () {
