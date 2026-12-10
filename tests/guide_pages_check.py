@@ -25,7 +25,7 @@ SITE = "https://opennoteworks.com"
 ADS_CLIENT = "ca-pub-6474545957773014"
 
 REGIONS = [
-    {"key": "china", "dir": "apps/china/xian-shanghai", "guides": 40, "name": "시안·상하이"},
+    {"key": "china", "dir": "apps/china/xian-shanghai", "guides": 70, "name": "중국"},
     {"key": "japan", "dir": "apps/japan/kagoshima", "guides": 13, "name": "가고시마"},
 ]
 
@@ -58,6 +58,15 @@ def plain(fragment: str) -> str:
 
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
+
+
+def json_guides(region: dict) -> list[dict]:
+    import json as _json
+
+    p = ROOT / region["dir"] / "guides.json"
+    if not p.exists():
+        return []
+    return _json.loads(p.read_text(encoding="utf-8"))
 
 
 def web_to_file(url: str) -> Path | None:
@@ -132,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     for region in REGIONS:
         base = ROOT / region["dir"]
         hub = read(base / "index.html")
-        ids = guide_ids(hub)
+        ids = guide_ids(hub) | {g["id"] for g in json_guides(region)}
         eq(f"{region['key']} 허브 가이드 수", len(ids), region["guides"])
 
         guides_dir = base / "guides"
@@ -177,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for phrase in ["localStorage", "AdSense", "DART", "비공개", "시행일"]:
         ck(f"privacy 문구 {phrase}", phrase in privacy)
-    for phrase in ["시안", "상하이", "가고시마", "면책", "제보"]:
+    for phrase in ["시안", "상하이", "칭다오", "옌타이", "가고시마", "면책", "제보"]:
         ck(f"about 문구 {phrase}", phrase in about)
 
     # sitemap
@@ -194,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     ck("sitemap 전부 https", all(u.startswith("https://opennoteworks.com/") for u in locs))
     missing_files = [u for u in locs if web_to_file(u) is None or not (web_to_file(u)).is_file()]
     ck("sitemap 모든 URL의 파일 존재", not missing_files, str(missing_files[:3]))
-    eq("sitemap 한국어 가이드 수", len([u for u in ko_locs if "/guides/" in u and not u.endswith("/guides/")]), 53)
+    eq("sitemap 한국어 가이드 수", len([u for u in ko_locs if "/guides/" in u and not u.endswith("/guides/")]), 83)
     eq("sitemap 영어 가이드 수", len([u for u in en_locs if "/guides/" in u and not u.endswith("/guides/")]), 52)
     bad_lastmod = [
         el.findtext("sm:lastmod", namespaces=ns)
