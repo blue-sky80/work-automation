@@ -1754,11 +1754,19 @@
     lsSet("sel", JSON.stringify(state.sel)); lsSet("selOrder", state.order.join(","));
   }
   function copyText(t) {
-    if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {});
-    else {
-      var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select();
-      try { document.execCommand("copy"); } catch (e) {} a.remove();
+    /* in the app the clipboard API is refused, so fall back to a selected textarea
+       and execCommand; the share box keeps the text either way for a long-press copy */
+    var fallback = function () {
+      var a = document.createElement("textarea");
+      a.value = t; a.style.position = "fixed"; a.style.top = "0"; a.style.opacity = "0";
+      document.body.appendChild(a); a.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      a.remove();
+    };
+    if (!OFFLINE && navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(t).then(function () {}, fallback); return; } catch (e) { fallback(); return; }
     }
+    fallback();
   }
 
   /* ---------------------------------------------------------------- tab 5 */
