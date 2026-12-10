@@ -17,6 +17,7 @@
   /* the draft pages split traveller and resident setup, split outbound/return and
      take the dates from a calendar; the live hubs keep the earlier planner */
   var V2 = !!BOOT.planner2;
+  var MAX_DAYS = 30;       /* the calendar decides the length, so the counter follows it up here */
   var LOCALE = LANG === "en" ? "en-US" : "ko-KR";
   var nf = function (n, d) {
     var v = Number(n) || 0;
@@ -116,7 +117,8 @@
         startDay: "첫날 요일", days: "일수", presets: "추천 코스", myPlan: "내 일정",
         addHint: "02 탭에서 ‘＋ 동선에 담기’를 누르면 여기에 쌓입니다.",
         empty: "아직 담은 곳이 없습니다. 위 코스를 고르거나 02 탭에서 장소를 담아 보세요.",
-        stops: "곳", day: "일차", movingTime: "이동 시간", entryTotal: "입장료 합계",
+        stops: "곳", day: "일차", movingTime: "이동 시간", movingDist: "이동 거리", move: "이동", entryTotal: "입장료 합계",
+        interCity: "도시 간 이동", rail: "기차", air: "항공",
         share: "공유 링크 복사", shareText: "텍스트로 복사", clear: "비우기", copied: "복사했습니다",
         closedWarn: function (d, t) { return "⚠ " + d + "요일 휴무 가능 — " + t; },
         remove: "빼기",
@@ -134,6 +136,11 @@
         inTitle: "오는 편 (귀국)", inSub: "도착지 → 귀국지",
         depHomeL: "출발 공항", arrL: "도착 공항", retFromL: "출발 도시 공항", retHomeL: "귀국 공항",
         retOn: "귀국 항공 포함", retOff: "귀국 항공을 뺐습니다 — 마지막 날 일정만 짭니다.",
+        multiOn: "다른 도시·공항에서 귀국 (다구간)",
+        multiHint: "체크하면 오는 편 출발 공항과 귀국 공항을 따로 고를 수 있습니다. 해제하면 가는 편과 같은 공항 왕복으로 돌아갑니다.",
+        rtBadge: "왕복",
+        rtNote: "가는 편과 같은 공항으로 돌아옵니다 — 가는 편을 바꾸면 자동으로 따라갑니다.",
+        daysHint: "일수를 바꾸면 귀국일이 함께 바뀝니다.",
         direct: "직항", transfer: "환승",
         noRoute: "이 조합의 직항 정보가 없습니다. 검색에서 확인하세요.",
         dayTrip: "당일치기", dayTripDay: "당일 일정",
@@ -246,7 +253,8 @@
         startDay: "First day", days: "Days", presets: "Suggested courses", myPlan: "My plan",
         addHint: "Tap ‘＋ Add to route’ in tab 02 and stops gather here.",
         empty: "No stops yet. Pick a course above, or add places from tab 02.",
-        stops: "stops", day: "Day", movingTime: "Moving time", entryTotal: "Entry total",
+        stops: "stops", day: "Day", movingTime: "Moving time", movingDist: "Distance", move: "move", entryTotal: "Entry total",
+        interCity: "between cities", rail: "rail", air: "flight",
         share: "Copy share link", shareText: "Copy as text", clear: "Clear", copied: "Copied",
         closedWarn: function (d, t) { return "⚠ Likely closed on " + d + " — " + t; },
         remove: "Remove",
@@ -264,6 +272,11 @@
         inTitle: "Return", inSub: "destination → home",
         depHomeL: "Departure airport", arrL: "Arrival airport", retFromL: "Return from", retHomeL: "Return airport",
         retOn: "Include the return flight", retOff: "Return flight left out — only the days are planned.",
+        multiOn: "Return from another city or airport (multi-city)",
+        multiHint: "Tick this to choose a different return airport. Untick it and the return locks to the same airport as the outbound.",
+        rtBadge: "Round trip",
+        rtNote: "Comes back through the same airport — it follows the outbound leg.",
+        daysHint: "Changing the days moves the return date with it.",
         direct: "Nonstop", transfer: "1 stop",
         noRoute: "No nonstop data for this pair — check the search.",
         dayTrip: "Day trip", dayTripDay: "Day trip",
@@ -387,14 +400,17 @@
     state.arrAp = lsGet("v2.arrAp", "");
     state.retAp = lsGet("v2.retAp", "");
     state.retOn = lsGet("v2.retOn", "1") === "1";
+    state.multi = lsGet("v2.multi", "0") === "1";
+    state.datesManual = lsGet("v2.datesManual", "0") === "1";
     state.depDate = lsGet("v2.depDate", "");
     state.retDate = lsGet("v2.retDate", "");
     if (V2) {
       var homes = homeList().map(function (h) { return h.code; });
       if (homes.indexOf(state.depHome) < 0) state.depHome = homes[0];
       if (homes.indexOf(state.retHomeAp) < 0) state.retHomeAp = homes[0];
-      var per = tripPeriod();
-      if (per) resizeDays(per.days);
+      /* a round trip is the default: the return leg mirrors the outbound one */
+      if (!state.multi) { state.retAp = state.arrAp; state.retHomeAp = state.depHome; }
+      normalizeTrip();
     }
   }
   function migrateTickets() {
@@ -844,7 +860,7 @@
     return T.places.freePrice;
   }
   function spotCard(p) {
-    var isSel = !!state.sel[p.id];
+    var isSel = V2 ? planIds().indexOf(p.id) >= 0 : !!state.sel[p.id];
     return '<article class="spot" data-id="' + esc(p.id) + '">' +
       '<div class="spot-h"><span class="ic" aria-hidden="true">' + esc(catIcon(p.cat)) + "</span>" +
         '<div class="t"><b>' + esc(p.name) + "</b><small>" + esc(p.local || "") + (p.local ? " · " : "") + esc(areaName(p.area)) + "</small></div>" +
@@ -987,7 +1003,7 @@
         '<button class="btn sm" id="revSave" type="button">' + T.places.revSave + "</button></div></div>";
     var aff = "";   /* affiliate buttons appear once IDs are issued */
     $("#placeDlgFoot").innerHTML =
-      '<button type="button" class="btn primary" data-sel="' + esc(p.id) + '">' + (state.sel[p.id] ? T.places.onRoute : T.places.addRoute) + "</button>" +
+      '<button type="button" class="btn primary" data-sel="' + esc(p.id) + '">' + ((V2 ? planIds().indexOf(p.id) >= 0 : state.sel[p.id]) ? T.places.onRoute : T.places.addRoute) + "</button>" +
       '<a class="btn" href="' + mapLink(p) + '" target="_blank" rel="noopener">' + T.places.openMaps + "</a>" +
       aff +
       '<button type="button" class="btn" data-close>' + T.places.close + "</button>";
@@ -1286,7 +1302,7 @@
     return (d.getMonth() + 1) + "/" + d.getDate() + (LANG === "en" ? " (" + wd.slice(0, 3) + ")" : " (" + wd + ")");
   }
   function resizeDays(n) {
-    n = Math.max(1, Math.min(8, n || 1));
+    n = Math.max(1, Math.min(V2 ? MAX_DAYS : 8, n || 1));
     while (state.planDays.length < n) state.planDays.push([]);
     if (state.planDays.length > n) {
       var dropped = state.planDays.slice(n - 1);
@@ -1298,12 +1314,59 @@
     }
     savePlan();
   }
-  function shiftReturn(delta) {
-    var p = tripPeriod();
-    if (!p) return;
-    var b = new Date(p.dep.getFullYear(), p.dep.getMonth(), p.dep.getDate() + Math.max(0, p.days - 1 + delta));
-    state.retDate = isoDay(b);
-    lsSet("v2.retDate", state.retDate);
+  /* the calendar and the day count are one value: retDate is always depDate + days - 1.
+     Every entry point (days −/+, either date, a suggested course) goes through these. */
+  function saveDates() { lsSet("v2.depDate", state.depDate); lsSet("v2.retDate", state.retDate); }
+  function markDatesManual() { state.datesManual = true; lsSet("v2.datesManual", "1"); }
+  function setDays(n) {
+    n = Math.max(1, Math.min(MAX_DAYS, n || 1));
+    if (!state.depDate) state.depDate = isoDay(new Date());
+    var a = parseDay(state.depDate) || new Date();
+    state.retDate = isoDay(new Date(a.getFullYear(), a.getMonth(), a.getDate() + n - 1));
+    saveDates();
+    resizeDays(n);
+  }
+  function setDeparture(v) {
+    var a = parseDay(v);
+    if (!a) return;
+    var old = parseDay(state.depDate), b = parseDay(state.retDate);
+    var span = (old && b && b.getTime() >= old.getTime()) ? Math.round((b.getTime() - old.getTime()) / 86400000)
+                                                          : Math.max(0, state.planDays.length - 1);
+    state.depDate = v;
+    state.retDate = isoDay(new Date(a.getFullYear(), a.getMonth(), a.getDate() + span));
+    saveDates();
+    markDatesManual();
+    var per = tripPeriod();
+    if (per) resizeDays(per.days);
+  }
+  function setReturn(v) {
+    var b = parseDay(v);
+    if (!b) return;
+    if (!state.depDate) state.depDate = isoDay(b);
+    var a = parseDay(state.depDate);
+    if (a && b.getTime() < a.getTime()) { state.depDate = v; }   /* same day is a day trip, not an error */
+    state.retDate = v;
+    saveDates();
+    markDatesManual();
+    var per = tripPeriod();
+    if (per) resizeDays(per.days);
+  }
+  /* keep depDate/retDate filled and the day count equal to the calendar span */
+  function normalizeTrip() {
+    if (!V2 || state.mode !== "traveler") return;
+    var a = parseDay(state.depDate);
+    if (!a) {
+      state.depDate = isoDay(new Date());
+      if (!state.retDate && state.planDays.length <= 1) setDays(2);   /* a fresh page starts as 1박 2일 */
+      a = parseDay(state.depDate);
+    }
+    var b = parseDay(state.retDate);
+    if (!b || b.getTime() < a.getTime()) {
+      state.retDate = isoDay(new Date(a.getFullYear(), a.getMonth(), a.getDate() + Math.max(0, state.planDays.length - 1)));
+    }
+    saveDates();
+    var per = tripPeriod();
+    if (per) resizeDays(per.days);
   }
   function airportSelect(id, list, cur, multi) {
     var opt = function (a) {
@@ -1330,7 +1393,9 @@
     if (off) return '<div class="fltbox off"><span class="tiny">' + esc(T.planner.retOff) + "</span></div>";
     if (!ap) return "";
     var r = routeOf(homeCode, ap);
-    var head = esc(homeCode) + " → " + esc(ap.code + " " + ap.label) + (ap.local ? ' <span class="loc">' + esc(ap.local) + "</span>" : "");
+    /* the return leg reads in the direction it is flown: SHA 홍차오 → 인천 ICN */
+    var apTxt = esc(ap.code + " " + ap.label) + (ap.local ? ' <span class="loc">' + esc(ap.local) + "</span>" : "");
+    var head = back ? apTxt + " → " + esc(homeCode) : esc(homeCode) + " → " + apTxt;
     var link = '<a class="btn sm" href="' + esc(tripUrl(flightSearch(homeCode, ap, back))) +
       '" target="_blank" rel="noopener sponsored">' + T.money.bookAir + "</a>";
     if (!r) {
@@ -1367,11 +1432,19 @@
       '<hr class="hr">' +
       '<h4 class="leg-h">🛬 ' + esc(T.planner.inTitle) +
         '<label class="ret-on"><input type="checkbox" id="retOn"' + (state.retOn ? " checked" : "") + ">" + esc(T.planner.retOn) + "</label></h4>" +
-      '<div class="airrow">' +
-        '<label class="field"><span>' + esc(T.planner.retFromL) + "</span>" + airportSelect("retAp", list, ret ? ret.key : "", multi) + "</label>" +
-        '<span class="arrow" aria-hidden="true">→</span>' +
-        '<label class="field"><span>' + esc(T.planner.retHomeL) + "</span>" + homeSelect("retHomeAp", state.retHomeAp) + "</label>" +
-      "</div>" + flightBox(state.retHomeAp, ret, true, !state.retOn) +
+      '<label class="multi-on"><input type="checkbox" id="multiCity"' + (state.multi ? " checked" : "") + ">" + esc(T.planner.multiOn) + "</label>" +
+      (state.multi ?
+        '<p class="tiny" style="margin:0 0 7px">' + esc(T.planner.multiHint) + "</p>" +
+        '<div class="airrow">' +
+          '<label class="field"><span>' + esc(T.planner.retFromL) + "</span>" + airportSelect("retAp", list, ret ? ret.key : "", multi) + "</label>" +
+          '<span class="arrow" aria-hidden="true">→</span>' +
+          '<label class="field"><span>' + esc(T.planner.retHomeL) + "</span>" + homeSelect("retHomeAp", state.retHomeAp) + "</label>" +
+        "</div>" :
+        '<div class="rtline"><span class="badge g1">' + esc(T.planner.rtBadge) + "</span>" +
+          '<b>' + esc(ret ? ret.code + " " + ret.label : "—") + "</b>" +
+          '<span aria-hidden="true">→</span><b>' + esc(homeLabel(state.retHomeAp)) + "</b>" +
+          '<span class="tiny" style="flex-basis:100%">' + esc(T.planner.rtNote) + "</span></div>") +
+      flightBox(state.retHomeAp, ret, true, !state.retOn) +
       "</section>";
   }
   function residentCard() {
@@ -1397,11 +1470,14 @@
   function renderPlanner() {
     $$("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === state.mode ? "true" : "false"); });
     if (V2) {
+      normalizeTrip();
       var alist = airportList();
       if (alist.length) {
         var known = function (k) { return alist.some(function (a) { return a.key === k; }); };
         if (!known(state.arrAp)) state.arrAp = alist[0].key;
-        if (!known(state.retAp)) state.retAp = alist[alist.length - 1].key;
+        /* round trip (the default) keeps the return on the outbound airports */
+        if (!state.multi) { state.retAp = state.arrAp; state.retHomeAp = state.depHome; }
+        else if (!known(state.retAp)) state.retAp = state.arrAp;
       }
       var startHost = $("#startHost");
       if (startHost) startHost.innerHTML = state.mode === "resident" ? residentCard() : travelerCard();
@@ -1434,6 +1510,12 @@
     state.planDays.forEach(function (d) { d.forEach(function (id) { if (out.indexOf(id) < 0) out.push(id); }); });
     return out;
   }
+  /* the map and the leg list follow the course; without one they follow the picks */
+  function routeIds() {
+    if (!V2) return state.order.slice();
+    var ids = planIds();
+    return ids.length ? ids : state.order.slice();
+  }
   function haversine(a, b) {
     var R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLon = (b.lon - a.lon) * Math.PI / 180;
     var la1 = a.lat * Math.PI / 180, la2 = b.lat * Math.PI / 180;
@@ -1449,12 +1531,60 @@
     var h = Math.floor(min / 60), m = Math.round(min % 60);
     return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
   }
+  /* ------------------------------------------------------------ one leg
+     A → B inside a day: how far, how long, and by what. A pair in two different
+     cities is a rail/flight hop, so it uses the inter-city numbers instead of
+     the in-town walking speed. */
+  function hText(hours) {
+    var h = Math.floor(hours), m = Math.round((hours - h) * 60);
+    if (LANG === "en") return (h ? h + "h " : "") + (m ? m + "m" : "").trim();
+    return (h ? h + "시간 " : "") + (m ? m + "분" : "").trim();
+  }
+  function linkBetween(a, b) {
+    return (D.links || []).filter(function (x) {
+      return (x.a === a && x.b === b) || (x.a === b && x.b === a);
+    })[0] || null;
+  }
+  function legInfo(a, b) {
+    var km = haversine(a, b);
+    if (a.city !== b.city) {
+      var l = linkBetween(a.city, b.city);
+      var rail = l && l.rail, air = l && l.air;
+      var mins = rail ? Math.round(rail.h[0] * 60)
+               : air ? Math.round(air.h[0] * 60)
+               : Math.max(90, Math.round(km / 200 * 60 + 60));
+      return { km: km, mins: mins, mode: "inter", inter: true,
+               from: cityName(a.city), to: cityName(b.city),
+               rail: rail ? hText(rail.h[0]) + "~" + hText(rail.h[1]) : "",
+               air: air ? hText(air.h[0]) : "" };
+    }
+    return { km: km, mins: legTime(km), mode: state.trans };
+  }
+  function distText(km) {
+    if (km < 1) return Math.round(km * 1000) + " " + T.map.m;
+    return Number(km).toLocaleString(LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " " + T.map.km;
+  }
+  function legIcon(mode) { return mode === "walk" ? "🚶" : mode === "drive" ? "🚕" : mode === "inter" ? "🚄" : "🚇"; }
+  /* the small line that sits between two stops in the day list */
+  function legRow(l) {
+    if (l.inter) {
+      var by = [];
+      if (l.rail) by.push(T.planner.rail + " " + l.rail);
+      if (l.air) by.push(T.planner.air + " " + l.air);
+      return '<div class="legrow inter"><span class="li" aria-hidden="true">🚄</span>' +
+        '<span class="ln"><b>' + esc(l.from) + " → " + esc(l.to) + "</b> · " + esc(T.planner.interCity) + "</span>" +
+        '<b class="lv">' + esc(by.join(" · ")) + "</b></div>";
+    }
+    return '<div class="legrow"><span class="li" aria-hidden="true">' + legIcon(l.mode) + "</span>" +
+      '<span class="ln">' + esc(T.map.trans[l.mode]) + "</span>" +
+      '<b class="lv">' + esc(distText(l.km)) + " · " + l.mins + " " + T.map.min + "</b></div>";
+  }
   function isClosed(p, dow) { return (p.closedDows || []).indexOf(dow) >= 0; }
   function renderPlan() {
     var host = $("#planOut");
     if (!host) return;
     var any = planIds().length;
-    var html = "", totalTime = 0, entry = 0;
+    var html = "", totalTime = 0, totalMove = 0, entry = 0, totalKm = 0;
     var firstCity = state.cities[0], lastCity = state.cities[state.cities.length - 1];
     var entryInfo = entryOf(firstCity), exitInfo = entryOf(lastCity);
     var per = activePeriod();
@@ -1486,10 +1616,14 @@
       var valid = ids.filter(function (id) { return byId[id]; });
       if (!valid.length && !per && !(V2 && state.planDays.length > 1)) return;
       var dow = (dowBase + di) % 7;
-      var clock = 9 * 60, prev = null, dayMins = 0, dayFee = 0;
-      var rows = valid.map(function (id, i) {
+      var clock = 9 * 60, prev = null, dayMins = 0, moveMins = 0, dayFee = 0, dayKm = 0, rows = "";
+      valid.forEach(function (id, i) {
         var p = byId[id];
-        if (prev) { var t = legTime(haversine(prev, p)); clock += t; dayMins += t; }
+        if (prev) {
+          var l = V2 ? legInfo(prev, p) : { km: haversine(prev, p), mins: legTime(haversine(prev, p)), mode: state.trans };
+          clock += l.mins; dayMins += l.mins; moveMins += l.mins; dayKm += l.km;
+          if (V2) rows += legRow(l);           /* A → B: distance, minutes and how you get there */
+        }
         var start = clock;
         clock += (p.mins || 45);
         dayMins += (p.mins || 45);
@@ -1497,12 +1631,12 @@
         dayFee += fee;
         var w = isClosed(p, dow) ? '<span class="warn">' + esc(T.planner.closedWarn(DOW[dow], p.closed || "")) + "</span>" : "";
         prev = p;
-        return '<div class="planitem"><span class="no">' + (i + 1) + '</span><div class="n"><b>' + esc(p.name) + "</b><small>" +
+        rows += '<div class="planitem"><span class="no">' + (i + 1) + '</span><div class="n"><b>' + esc(p.name) + "</b><small>" +
           (state.cities.length > 1 ? esc(cityName(p.city)) + " · " : "") + hhmm(start) + "–" + hhmm(clock) + " · " + esc(catName(p.cat)) +
           (p.mins ? " · " + p.mins + " " + T.places.min : "") + (fee ? " · " + money(fee) : "") + "</small>" + w + "</div>" +
           '<button type="button" class="x" data-plan-x="' + esc(id) + '" aria-label="' + esc(T.planner.remove) + '">✕</button></div>';
-      }).join("");
-      totalTime += dayMins; entry += dayFee;
+      });
+      totalTime += dayMins; totalMove += moveMins; entry += dayFee; totalKm += dayKm;
       if (!valid.length) rows = '<p class="tiny" style="margin:2px 0 0">' + (LANG === "en" ? "Nothing here yet — add stops from tab 02." : "아직 담은 곳이 없습니다 — 02 탭에서 담아 보세요.") + "</p>";
       var isLast = di === state.planDays.length - 1;
       var ret = "";
@@ -1523,10 +1657,13 @@
       }
       var dayNo = (per && per.days === 1) ? T.planner.dayTripDay : T.planner.day + " " + (di + 1);
       html += '<section class="day"><div class="day-h"><h4>' + dayNo + "</h4><small>" +
-        (per ? esc(dayLabel(di)) : DOW[dow]) + " · " + valid.length + " " + T.planner.stops + " · " + HMath(dayMins) + "</small></div>" + rows + ret + "</section>";
+        (per ? esc(dayLabel(di)) : DOW[dow]) + " · " + valid.length + " " + T.planner.stops +
+        (V2 ? (valid.length > 1 ? " · " + esc(T.planner.move) + " " + HMath(moveMins) + (dayKm ? " · " + esc(distText(dayKm)) : "") : "")
+            : " · " + HMath(dayMins)) + "</small></div>" + rows + ret + "</section>";
     });
     html += '<div class="card mt"><div class="totalrow"><span>' + T.planner.entryTotal + " (" + planIds().length + " " + T.planner.stops + ')</span><b>' + money(entry) + " · " + krw(entry) + "</b></div>" +
-      '<div class="totalrow"><span>' + T.planner.movingTime + "</span><b>" + HMath(totalTime) + "</b></div>" +
+      '<div class="totalrow"><span>' + T.planner.movingTime + "</span><b>" + HMath(V2 ? totalMove : totalTime) + "</b></div>" +
+      (V2 && totalKm ? '<div class="totalrow sub"><span>' + T.planner.movingDist + "</span><b>" + esc(distText(totalKm)) + "</b></div>" : "") +
       '<div class="chips" style="margin-top:8px"><button class="btn sm" id="planShare" type="button">' + T.planner.share + "</button>" +
       '<button class="btn sm" id="planText" type="button">' + T.planner.shareText + "</button>" +
       '<button class="btn sm" id="planClear" type="button">' + T.planner.clear + "</button></div>" +
@@ -1559,6 +1696,11 @@
           " (" + (per ? dayLabel(di) : DOW[(dowBase + di) % 7]) + ")");
         valid.forEach(function (id, i) {
           var p = byId[id];
+          if (V2 && i > 0) {
+            var lp = legInfo(byId[valid[i - 1]], p);
+            lines.push("     ↓ " + (lp.inter ? lp.from + " → " + lp.to + (lp.rail ? " · " + T.planner.rail + " " + lp.rail : "")
+                                               : T.map.trans[lp.mode] + " " + lp.mins + " " + T.map.min + " · " + distText(lp.km)));
+          }
           lines.push("  " + (i + 1) + ". " + p.name + (p.price ? " — " + money(p.price) : ""));
         });
         lines.push("");
@@ -1587,6 +1729,21 @@
   function removeFromPlan(id) {
     state.planDays = state.planDays.map(function (d) { return d.filter(function (x) { return x !== id; }); });
     savePlan(); renderPlan();
+  }
+  /* the draft keeps one list: a place that is on the course is also the picked one,
+     so the map, the legs, the budget and tab 02 all say the same thing */
+  function togglePlan(id) {
+    if (planIds().indexOf(id) >= 0) {
+      removeFromPlan(id);
+      if (state.sel[id]) toggleSel(id);
+    } else addToPlan(id);
+    paintPlannerCount();
+  }
+  function addPlanToSel() {
+    planIds().forEach(function (id) {
+      if (!state.sel[id]) { state.sel[id] = true; state.order.push(id); }
+    });
+    lsSet("sel", JSON.stringify(state.sel)); lsSet("selOrder", state.order.join(","));
   }
   function copyText(t) {
     if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {});
@@ -1658,7 +1815,8 @@
     if (!stage) return;
     var list = state.places.filter(function (p) { return p.lat && p.lon; });
     if (!list.length) return;
-    var sel = state.order.map(function (id) { return byId[id]; }).filter(Boolean)
+    var order = routeIds();
+    var sel = order.map(function (id) { return byId[id]; }).filter(Boolean)
       .filter(function (p) { return p.lat && p.lon; });
     var vb;
     if (mpViewport) vb = mpViewport;
@@ -1701,7 +1859,7 @@
     $$(".pin", stage).forEach(function (p) { p.remove(); });
     list.forEach(function (p) {
       var b = document.createElement("button");
-      var idx = state.order.indexOf(p.id);
+      var idx = order.indexOf(p.id);
       b.type = "button";
       b.className = "pin" + (idx < 0 ? " unnumbered" : "");
       b.setAttribute("data-grade", p.grade || 3);
@@ -1712,7 +1870,8 @@
       b.style.left = (X(p.lon) / W * 100) + "%";
       b.style.top = (Y(p.lat) / H * 100) + "%";
       b.addEventListener("click", function () {
-        if (!state.sel[p.id]) toggleSel(p.id);
+        if (V2) { if (planIds().indexOf(p.id) < 0) togglePlan(p.id); }
+        else if (!state.sel[p.id]) toggleSel(p.id);
         openPlace(p.id);
       });
       stage.appendChild(b);
@@ -1790,16 +1949,57 @@
   function renderLegs() {
     var host = $("#mpLegs");
     if (!host) return;
-    var stops = state.order.map(function (id) { return byId[id]; }).filter(Boolean);
+    var order = routeIds();
+    var stops = order.map(function (id) { return byId[id]; }).filter(Boolean);
     if (stops.length < 2) { host.innerHTML = '<p class="tiny">' + T.map.addTwo + "</p>"; return; }
-    var html = "", total = 0;
-    for (var i = 1; i < stops.length; i++) {
-      var km = haversine(stops[i - 1], stops[i]), t = legTime(km);
-      total += t;
-      html += '<div class="row"><span class="n">' + i + " → " + (i + 1) + " <small>" + esc(stops[i - 1].name) + " → " + esc(stops[i].name) +
-        '</small></span><span class="v">' + (km < 1 ? Math.round(km * 1000) + " " + T.map.m : km.toFixed(1) + " " + T.map.km) + " · " + t + " " + T.map.min + "</span></div>";
+    var html = "", total = 0, totalKm = 0, rowsOut = 0;
+    if (V2 && planIds().length) {
+      /* one block per day, each hop with its distance, minutes and transport */
+      var per = activePeriod();
+      state.planDays.forEach(function (ids, di) {
+        var day = ids.map(function (id) { return byId[id]; }).filter(function (p) { return p && p.lat && p.lon; });
+        if (day.length < 2) return;
+        html += '<div class="legday"><b>' + ((per && per.days === 1) ? T.planner.dayTripDay : T.planner.day + " " + (di + 1)) + "</b>" +
+          '<span class="tiny">' + (per ? esc(dayLabel(di)) : "") + " · " + day.length + " " + T.planner.stops + "</span></div>";
+        var prev = null;
+        day.forEach(function (p, i) {
+          if (prev) {
+            var l = legInfo(prev, p);
+            total += l.mins; totalKm += l.km;
+            rowsOut++;
+            html += '<div class="row"><span class="n">' + i + " → " + (i + 1) + " <small>" + esc(prev.name) + " → " + esc(p.name) +
+              '</small></span><span class="v">' + (l.inter
+                ? "🚄 " + esc(l.rail ? T.planner.rail + " " + l.rail : T.planner.air + " " + l.air)
+                : legIcon(l.mode) + " " + l.mins + " " + T.map.min + " · " + esc(distText(l.km))) + "</span></div>";
+          }
+          prev = p;
+        });
+      });
+    } else {
+      for (var i = 1; i < stops.length; i++) {
+        var l2 = V2 ? legInfo(stops[i - 1], stops[i])
+                    : { km: haversine(stops[i - 1], stops[i]), mins: legTime(haversine(stops[i - 1], stops[i])), mode: state.trans };
+        total += l2.mins; totalKm += l2.km;
+        html += '<div class="row"><span class="n">' + i + " → " + (i + 1) + " <small>" + esc(stops[i - 1].name) + " → " + esc(stops[i].name) +
+          '</small></span><span class="v">' + (V2 ? legIcon(l2.mode) + " " + l2.mins + " " + T.map.min + " · " + esc(distText(l2.km))
+            : esc(distText(l2.km)) + " · " + l2.mins + " " + T.map.min) + "</span></div>";
+        rowsOut++;
+      }
+    }
+    if (!rowsOut && V2) {
+      /* the stops sit on different days, so there is no next stop in the same day:
+         still list the hops between the last stop of one day and the first of the next */
+      for (var j = 1; j < stops.length; j++) {
+        var l3 = legInfo(stops[j - 1], stops[j]);
+        total += l3.mins; totalKm += l3.km;
+        html += '<div class="row"><span class="n">' + j + " → " + (j + 1) + " <small>" + esc(stops[j - 1].name) + " → " + esc(stops[j].name) +
+          '</small></span><span class="v">' + (l3.inter ? "🚄 " + esc(l3.from) + " → " + esc(l3.to)
+            : legIcon(l3.mode) + " " + l3.mins + " " + T.map.min + " · " + esc(distText(l3.km))) + "</span></div>";
+        rowsOut++;
+      }
     }
     html += '<div class="totalrow"><span>' + T.map.totalMove + "</span><b>" + HMath(total) + "</b></div>";
+    if (V2) html += '<p class="tiny" style="margin:4px 0 0">' + esc(distText(totalKm)) + " · " + esc(T.map.trans[state.trans]) + "</p>";
     host.innerHTML = html;
   }
 
@@ -1924,14 +2124,14 @@
     var dMinus = $("#dayMinus"), dPlus = $("#dayPlus");
     if (dMinus) dMinus.addEventListener("click", function () {
       if (state.planDays.length <= 1) return;
-      state.planDays.pop(); savePlan();
-      if (V2) shiftReturn(-1);      /* the dates are the single source of truth */
+      if (V2) setDays(state.planDays.length - 1);      /* the dates move with the day count */
+      else { state.planDays.pop(); savePlan(); }
       renderPlanner();
     });
     if (dPlus) dPlus.addEventListener("click", function () {
-      if (state.planDays.length >= 8) return;
-      state.planDays.push([]); savePlan();
-      if (V2) shiftReturn(1);
+      if (state.planDays.length >= (V2 ? MAX_DAYS : 8)) return;
+      if (V2) setDays(state.planDays.length + 1);
+      else { state.planDays.push([]); savePlan(); }
       renderPlanner();
     });
     var sosBtn = $("#sosOpen"); if (sosBtn) sosBtn.addEventListener("click", openSos);
@@ -2032,7 +2232,12 @@
       if (t.hasAttribute("data-view")) { state.view = t.getAttribute("data-view"); lsSet("view", state.view); paintCatChips(); renderSpots(); renderMap(); return; }
       if (t.hasAttribute("data-cat")) { state.cat = t.getAttribute("data-cat"); lsSet("cat", state.cat); paintCatChips(); renderSpots(); return; }
       if (t.hasAttribute("data-grade")) { state.grade = t.getAttribute("data-grade"); lsSet("grade", state.grade); paintCatChips(); renderSpots(); return; }
-      if (t.hasAttribute("data-sel")) { toggleSel(t.getAttribute("data-sel")); if (t.closest("#placeDlg")) { openPlace(t.getAttribute("data-sel")); } return; }
+      if (t.hasAttribute("data-sel")) {
+        var sid = t.getAttribute("data-sel");
+        if (V2) togglePlan(sid); else toggleSel(sid);
+        if (t.closest("#placeDlg")) { openPlace(sid); }
+        return;
+      }
       if (t.hasAttribute("data-rec")) { var rid = t.getAttribute("data-rec"); state.rec[rid] = !state.rec[rid]; lsSet("rec", JSON.stringify(state.rec)); renderSpots(); return; }
       if (t.hasAttribute("data-open")) { openPlace(t.getAttribute("data-open")); return; }
       if (t.hasAttribute("data-star")) {
@@ -2043,39 +2248,45 @@
         return;
       }
       if (t.hasAttribute("data-close")) { closeDlg(t.closest("dialog")); return; }
-      if (t.hasAttribute("data-plan-x")) { removeFromPlan(t.getAttribute("data-plan-x")); return; }
+      if (t.hasAttribute("data-plan-x")) {
+        var xid = t.getAttribute("data-plan-x");
+        if (V2) togglePlan(xid); else removeFromPlan(xid);
+        return;
+      }
       if (t.hasAttribute("data-course")) {
         var pid = t.getAttribute("data-course");
         var preset = (D.presets || []).filter(function (p) { return p.id === pid; })[0];
         if (!preset) return;
-        state.planDays = preset.days.map(function (d) { return d.items.filter(function (id) { return byId[id]; }); });
-        state.days = state.planDays.length;
-        if (V2) {
-          /* the dates the traveller chose stay; only widen them when the course needs more days */
-          var per = tripPeriod();
-          if (per && state.planDays.length > per.days) {
-            var b = new Date(per.dep.getFullYear(), per.dep.getMonth(), per.dep.getDate() + state.planDays.length - 1);
-            state.retDate = isoDay(b); lsSet("v2.retDate", state.retDate);
-          } else if (per && state.planDays.length < per.days) {
-            resizeDays(per.days);
+        var courseDays = preset.days.map(function (d) { return d.items.filter(function (id) { return byId[id]; }); });
+        state.planDays = courseDays;
+        state.days = courseDays.length;
+        if (V2 && state.mode === "traveler") {
+          /* until the traveller edits a date, a course sets the length and the calendar follows it;
+             after that the calendar stays, and the course is fitted into it — a course that needs
+             more days than the calendar has widens the return date rather than bunching the stops */
+          if (!state.datesManual) setDays(courseDays.length);
+          else {
+            var per = tripPeriod();
+            if (per && courseDays.length > per.days) setDays(courseDays.length);
+            else if (per) resizeDays(per.days);
           }
         }
+        if (V2) addPlanToSel();
         savePlan(); renderPlanner(); renderMap();
+        if (V2) paintBudget();
         var po = $("#planOut"); if (po) po.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
       if (t.hasAttribute("data-mode")) {
         state.mode = t.getAttribute("data-mode"); lsSet("mode", state.mode);
-        if (V2 && state.mode === "traveler") {
-          var per = tripPeriod();          /* back to the calendar: its dates set the length */
-          if (per) resizeDays(per.days);
-        }
+        if (V2 && state.mode === "traveler") normalizeTrip();   /* back to the calendar: its dates set the length */
         renderPlanner(); return;
       }
       if (t.hasAttribute("data-gcat")) { gCat = t.getAttribute("data-gcat"); renderGuides(); return; }
       if (t.hasAttribute("data-pin-chip")) {
         var cid = t.getAttribute("data-pin-chip");
-        if (!state.sel[cid]) toggleSel(cid); else openPlace(cid);
+        if (V2) { if (planIds().indexOf(cid) >= 0) openPlace(cid); else togglePlan(cid); }
+        else if (!state.sel[cid]) toggleSel(cid); else openPlace(cid);
         return;
       }
       if (t.hasAttribute("data-trans")) { state.trans = t.getAttribute("data-trans"); lsSet("trans", state.trans); renderMap(); return; }
@@ -2085,21 +2296,27 @@
       var el = e.target;
       if (V2 && (el.id === "depDate" || el.id === "retDate")) {
         var v = el.value || "";
-        if (el.id === "depDate") {
-          state.depDate = v; lsSet("v2.depDate", v);
-          if (v && state.retDate && state.retDate < v) { state.retDate = v; lsSet("v2.retDate", v); }
-        } else {
-          state.retDate = v; lsSet("v2.retDate", v);
-          if (v && state.depDate && v < state.depDate) { state.depDate = v; lsSet("v2.depDate", v); }
-        }
-        var per = tripPeriod();
-        if (per) resizeDays(per.days);
+        if (!v) { renderPlanner(); return; }   /* the traveller mode always keeps a calendar */
+        if (el.id === "depDate") setDeparture(v); else setReturn(v);
         renderPlanner();
         return;
       }
       if (V2 && (el.id === "depHome" || el.id === "arrAp" || el.id === "retAp" || el.id === "retHomeAp")) {
         var key = { depHome: "v2.depHome", arrAp: "v2.arrAp", retAp: "v2.retAp", retHomeAp: "v2.retHomeAp" }[el.id];
         state[el.id] = el.value; lsSet(key, el.value);
+        if (!state.multi) {             /* round trip: the return follows the outbound */
+          state.retAp = state.arrAp; state.retHomeAp = state.depHome;
+          lsSet("v2.retAp", state.retAp); lsSet("v2.retHomeAp", state.retHomeAp);
+        }
+        renderPlanner();
+        return;
+      }
+      if (V2 && el.id === "multiCity") {
+        state.multi = el.checked; lsSet("v2.multi", el.checked ? "1" : "0");
+        if (!state.multi) {             /* back to the round trip */
+          state.retAp = state.arrAp; state.retHomeAp = state.depHome;
+          lsSet("v2.retAp", state.retAp); lsSet("v2.retHomeAp", state.retHomeAp);
+        }
         renderPlanner();
         return;
       }
