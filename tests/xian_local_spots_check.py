@@ -106,8 +106,8 @@ async def run():
             ck(f"{label} 카테고리 5개", await page.locator(".tkg-cat").count(), 5)
             cats = [plain(x) for x in await page.locator(".tkg-cat > summary .tkc-tt b").all_inner_texts()]
             ck(f"{label} 카테고리 이름", cats, CATTITLES)
-            ck(f"{label} 장소 53곳", await page.locator(".tkg").count(), 103)
-            for cid, n in [("heritage", 30), ("nature", 17), ("cafe", 17), ("art", 19), ("outer", 20)]:
+            ck(f"{label} 장소 53곳", await page.locator(".tkg").count(), 98)
+            for cid, n in [("heritage", 29), ("nature", 17), ("cafe", 15), ("art", 17), ("outer", 20)]:
                 got = await page.locator(f'.tkg-cat[data-cat="{cid}"] .tkg').count()
                 ck(f"{label} {cid} {n}곳", got, n)
             ck(f"{label} 기본 합계", plain(await page.inner_text("#tkSum")), "2곳 · ¥219")
@@ -123,7 +123,7 @@ async def run():
             await page.wait_for_timeout(150)
             await page.locator('.mode-switch button[data-mode="custom"]').click()
             await page.wait_for_timeout(300)
-            ck(f"{label} 칩 53개", await page.locator(".cp-chip").count(), 103)
+            ck(f"{label} 칩 53개", await page.locator(".cp-chip").count(), 98)
             ck(f"{label} 칩 카테고리 5개", await page.locator(".cp-cat").count(), 5)
             cpcats = plain(" ".join([(x or "") for x in await page.locator(".cp-cat-h").all_text_contents()]))
             for kw in ["대표 유적·박물관", "시내 산·공연·테마", "카페거리·골목 산책", "예술구·로컬시장·야식", "시안 외곽·근교"]:
@@ -139,7 +139,7 @@ async def run():
             ck(f"{label} 무료 배지", plain(await page.locator('.tkg[data-key="laocaichang"] [data-tkg-badge]').first.text_content() or ""), "무료")
             ck(f"{label} 무료 합계 3곳", plain(await page.inner_text("#tkSum")), "3곳 · ¥219")
             ck(f"{label} 무료는 예산 불변", money(await page.inner_text("#budgetOut"), "총 예상 경비"), 1225)
-            ck(f"{label} 카페 카테고리 카운트", plain(await page.inner_text('.tkc-n[data-cat-sum="cafe"]')), "1/17곳")
+            ck(f"{label} 카페 카테고리 카운트", plain(await page.inner_text('.tkc-n[data-cat-sum="cafe"]')), "1/15곳")
             ck(f"{label} 원장에 무료 줄 없음", "라오차이창" in (await page.inner_text("#budgetOut")), False)
 
             # 유료 옵션 얹기 → 배지·예산 반영

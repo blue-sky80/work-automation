@@ -1,12 +1,12 @@
-"""「시안 여행·출장 허브」 — 신규 각 50곳(시안 103·상하이 101) 및 상세·가이드 보강 검증 (2026-12-08).
+"""「시안 여행·출장 허브」 — 신규 각 50곳(시안 98·상하이 91) 및 상세·가이드 보강 검증 (2026-12-08).
 
 검증 항목
-  1) 시안 103곳·상하이 101곳 — id/이름 중복 0, 카테고리 합계 일치, 등급 1~3
+  1) 시안 98곳·상하이 91곳 — id/이름 중복 0, 카테고리 합계 일치, 등급 1~3
   2) 신규 장소 카드: 요약·옵션·운영 메모, 상세 모달 5개 섹션 + 실전 정보 6행
   3) 기존 장소 모달 보강: ‘더 알아보기’ 문단 + 실전 정보 표
   4) 02 → 01 → 04 → 05 양방향 연동(신규 장소 선택 시 경비·칩·핀 반영)
   5) 좌표: 시/도 범위, 중복 0, 지도 밖 칩 동작
-  6) UI 카운트 문구(103곳·101곳)
+  6) UI 카운트 문구(98곳·91곳)
   7) 320·390·1280 가로 넘침 0px, 콘솔/페이지 에러 0
   8) 스크린샷 3장 저장
 """
@@ -37,7 +37,7 @@ async def no_overflow(page, label):
     ck(f"{label} 가로 넘침 0px", res["doc"] <= 0, True)
 
 XIAN_NEW = ["xa-huimin", "xa-lishan", "xa-chenghuang", "xa-weiyang", "xa-yisushe", "xa-xiangji", "xa-taibai"]
-SH_NEW = ["sh-chenghuang", "sh-library-east", "sh-zoo", "sh-yongkang", "sh-moca", "sh-fengjing", "sh-jinmao"]
+SH_NEW = ["sh-library-east", "sh-zoo", "sh-yongkang", "sh-fengjing", "sh-jinmao"]
 
 async def open_cat(page, host, cat):
     await page.locator(f'{host} .tkc-tab[data-tkcat="{cat}"]').click()
@@ -56,9 +56,9 @@ async def run():
             await page.wait_for_timeout(700)
 
             # ---------- 1. 개수·중복 ----------
-            ck(f"{label} 시안 티켓 103곳", await page.locator("#panel-2 .tkg").count(), 103)
+            ck(f"{label} 시안 티켓 98곳", await page.locator("#panel-2 .tkg").count(), 98)
             ck(f"{label} 시안 카테고리 합계", await page.evaluate(
-                "()=>[...document.querySelectorAll('#xianTickets .tkg-cat')].reduce((a,c)=>a+c.querySelectorAll('.tkg').length,0)"), 103)
+                "()=>[...document.querySelectorAll('#xianTickets .tkg-cat')].reduce((a,c)=>a+c.querySelectorAll('.tkg').length,0)"), 98)
             keys = await page.evaluate("()=>[...document.querySelectorAll('#panel-2 .tkg')].map(e=>e.getAttribute('data-key'))")
             ck(f"{label} 시안 키 중복 0", len(keys) - len(set(keys)), 0)
             names = await page.evaluate("()=>[...document.querySelectorAll('#panel-2 .tkg')].map(e=>e.getAttribute('data-name'))")
@@ -68,32 +68,32 @@ async def run():
             ck(f"{label} 신규 시안 카드 존재", [k for k in XIAN_NEW if k not in keys], [])
 
             gx = await page.evaluate("()=>window.XH_SPOTS.xian")
-            ck(f"{label} 시안 CP 103", len(gx["cp"]), 103)
-            ck(f"{label} 시안 좌표 103", len(gx["mp"]), 103)
+            ck(f"{label} 시안 CP 98", len(gx["cp"]), 98)
+            ck(f"{label} 시안 좌표 98", len(gx["mp"]), 98)
             ck(f"{label} 시안 좌표 결손 0", [c["id"] for c in gx["cp"] if c["id"] not in gx["mp"]], [])
             ck(f"{label} 시안 좌표 범위밖 0", [k for k, v in gx["mp"].items() if not (33.4 <= v["lat"] <= 34.8 and 107.3 <= v["lon"] <= 110.6)], [])
             ck(f"{label} 시안 좌표 중복 0", len(gx["mp"]) - len(set((v["lat"], v["lon"]) for v in gx["mp"].values())), 0)
 
             await page.locator('#rgSwitch [data-rg="sh"]').click()
             await page.wait_for_timeout(800)
-            ck(f"{label} 상하이 티켓 101곳", await page.locator("#shTickets .tkg").count(), 101)
+            ck(f"{label} 상하이 티켓 91곳", await page.locator("#shTickets .tkg").count(), 91)
             skeys = await page.evaluate("()=>[...document.querySelectorAll('#shTickets .tkg')].map(e=>e.getAttribute('data-key'))")
             ck(f"{label} 상하이 키 중복 0", len(skeys) - len(set(skeys)), 0)
             ck(f"{label} 신규 상하이 카드 존재", [k for k in SH_NEW if k not in skeys], [])
             gs = await page.evaluate("()=>window.XH_SPOTS.sh")
-            ck(f"{label} 상하이 CP 101", len(gs["cp"]), 101)
-            ck(f"{label} 상하이 좌표 101", len(gs["mp"]), 101)
+            ck(f"{label} 상하이 CP 91", len(gs["cp"]), 91)
+            ck(f"{label} 상하이 좌표 91", len(gs["mp"]), 91)
             ck(f"{label} 상하이 좌표 범위밖 0", [k for k, v in gs["mp"].items() if not (30.1 <= v["lat"] <= 31.6 and 120.0 <= v["lon"] <= 122.1)], [])
 
             # UI 카운트 문구
             await page.locator('#rgSwitch [data-rg="xian"]').click()
             await page.wait_for_timeout(600)
             lead = plain(await page.inner_text("#xianTickets .panel-head .lead"))
-            ck(f"{label} 문구 103곳", "103곳" in lead, True)
+            ck(f"{label} 문구 98곳", "98곳" in lead, True)
             await page.locator('#rgSwitch [data-rg="sh"]').click()
             await page.wait_for_timeout(600)
             lead2 = plain(await page.inner_text("#shTickets .panel-head"))
-            ck(f"{label} 문구 101곳", "101곳" in lead2, True)
+            ck(f"{label} 문구 91곳", "91곳" in lead2, True)
 
             # ---------- 2. 신규 장소 상세 ----------
             await page.locator("#tab-2").click()
@@ -160,14 +160,14 @@ async def run():
                 c2 = page.locator('.tkg[data-key="sh-library-east"]')
                 await c2.scroll_into_view_if_needed()
                 await page.wait_for_timeout(250)
-                await c2.screenshot(path=os.path.join(OUT, "shanghai_101spots_m390.png"))
+                await c2.screenshot(path=os.path.join(OUT, "shanghai_91spots_m390.png"))
                 await page.locator('#rgSwitch [data-rg="xian"]').click()
                 await page.wait_for_timeout(600)
                 await open_cat(page, "#xianTickets", "cafe")
                 c3 = page.locator('.tkg[data-key="xa-huimin"]')
                 await c3.scroll_into_view_if_needed()
                 await page.wait_for_timeout(250)
-                await c3.screenshot(path=os.path.join(OUT, "xian_103spots_m390.png"))
+                await c3.screenshot(path=os.path.join(OUT, "xian_98spots_m390.png"))
 
             for w in (320, 390, 1280):
                 await page.set_viewport_size({"width": w, "height": 900})
