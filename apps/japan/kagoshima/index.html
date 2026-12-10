@@ -689,6 +689,18 @@ html.near-off .pins .pin:not(.sel):not(.origin){display:none}
 .mp-credit{margin:6px 0 0; text-align:center; font-size:10px; color:var(--ink2); letter-spacing:.01em}
 .mp-credit a{color:var(--ink); text-decoration:underline}
 @media (max-width:460px){ .mp-credit{font-size:9.5px} }
+html.map-img #mpWorld .mpsea,
+html.map-img #mpWorld .mpland,
+html.map-img #mpWorld .mpcoast,
+html.map-img #mpWorld .mpgrid,
+html.map-img #mpWorld .mprail,
+html.map-img #mpWorld .mproad,
+html.map-img #mpWorld .mpferry,
+html.map-img #mpWorld .mplabel,
+html.map-img #mpWorld .mpminor{display:none}
+html.map-img #mpLegend{display:none}
+.mp-geoimg{pointer-events:none}
+html.map-live .mp-geoimg{display:none}
 </style>
 </head>
 <body>
@@ -4833,6 +4845,11 @@ function zoomAt(vx, vy, factor){
 function buildMap(){
   var g = $("#mpWorld");
   var parts = [];
+  /* 정적 OSM 지도(타일을 못 받는 앱 화면용) */
+  var GI = {lon0:129.9752, lat0:29.9448, lon1:131.2648, lat1:32.3752, file:"map/kagoshima-all.jpg"};
+  var ga = prj(GI.lat1, GI.lon0), gb = prj(GI.lat0, GI.lon1);
+  parts.push('<image class="mp-geoimg" href="' + GI.file + '" x="' + ga[0].toFixed(1) + '" y="' + ga[1].toFixed(1) + '" width="' + (gb[0]-ga[0]).toFixed(1) + '" height="' + (gb[1]-ga[1]).toFixed(1) + '" preserveAspectRatio="none"/>');
+  document.documentElement.classList.add("map-img");
   parts.push('<rect x="-500" y="-500" width="'+(WW+1000).toFixed(1)+'" height="'+(HH+1000).toFixed(1)+'" class="mpsea"/>');
   var lon, lat, a, b;
   for(lon = 130.2; lon < 131.05; lon += 0.2){
@@ -6552,7 +6569,12 @@ else boot();
   function addJs(src, ok, fail){ var sc=document.createElement("script"); sc.src=src; sc.async=true; sc.onload=ok; sc.onerror=fail; document.head.appendChild(sc); }
   function tryLib(i){
     if(i >= LIBS.length) return;
-    addJs(LIBS[i][0], function(){ addCss(LIBS[i][1]); boot(); }, function(){ tryLib(i + 1); });
+    try{
+      addJs(LIBS[i][0], function(){
+        try{ addCss(LIBS[i][1]); }catch(e){}
+        try{ boot(); }catch(e){}
+      }, function(){ tryLib(i + 1); });
+    }catch(e){ /* 외부 스크립트가 막힌 화면에서는 정적 지도 유지 */ }
   }
   function boot(){
     if(!window.L || map) return;
@@ -6569,7 +6591,15 @@ else boot();
       layer = L.tileLayer(TILE_URL, { maxZoom: 19, attribution: ATTR, crossOrigin: true });
       layer.addTo(map);
       ready = true;
-      document.documentElement.classList.add("map-live");
+      try{
+        layer.on("tileload", function(){ document.documentElement.classList.add("map-live"); });
+        setTimeout(function(){
+          if(!document.documentElement.classList.contains("map-live")){
+            try{ map.remove(); }catch(e2){}
+            map = null; ready = false;
+          }
+        }, 3200);
+      }catch(e1){}
       sync(true);
     }catch(e){ map = null; ready = false; }
   }
