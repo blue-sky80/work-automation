@@ -1,0 +1,698 @@
+#!/usr/bin/env python3
+"""Build the unified Field Note hub data files.
+
+Reads the raw extracts in assets/hub/src/ (taken from the four original hub
+pages before the rebuild) and writes one data file per language and country:
+
+    assets/hub/data/ko-cn.json  en-cn.json  ko-jp.json  en-jp.json
+
+The single engine (assets/hub/hub.js) renders every page from these files, so
+all countries, cities and languages share exactly one form.
+"""
+import json, os, re, html
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SRC = os.path.join(ROOT, "assets", "hub", "src")
+OUT = os.path.join(ROOT, "assets", "hub", "data")
+
+
+def load(name):
+    with open(os.path.join(SRC, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def strip_html(s):
+    if not s:
+        return ""
+    s = re.sub(r"<br\s*/?>", " ", s)
+    s = re.sub(r"<[^>]+>", "", s)
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def dedupe_sents(s):
+    """drop sentences that repeat earlier ones (some source records repeat the lead)."""
+    if not s:
+        return ""
+    parts = re.split(r"(?<=[.!?。])\s+", s)
+    seen, out = set(), []
+    for p in parts:
+        k = p.strip()
+        if not k or [x for x in seen if x == k]:
+            continue
+        seen.add(k)
+        out.append(k)
+    return " ".join(out)
+
+
+# ---------------------------------------------------------------- authoring
+AREA_KO = {
+    "xa-city": "시안 · 성안", "xa-qujiang": "시안 · 곡강", "xa-north": "시안 · 성북·대명궁",
+    "xa-east": "시안 · 동부·린퉁", "xa-south": "시안 · 남부·친링", "xa-west": "시안 · 서부·후시안",
+    "xa-yuan": "시안 · 서북", "xa-dongbei": "시안 · 동북", "xa-xixian": "시안 · 웨이허·시셴",
+    "xa-far": "시안 · 원거리(화산·타이바이)",
+    "sh-bund": "상하이 · 와이탄·예원", "sh-center": "상하이 · 인민광장·프랑스조계",
+    "sh-pudong": "상하이 · 루자쭈이·푸동", "sh-west": "상하이 · 웨스트번드",
+    "sh-disney": "상하이 · 디즈니", "sh-water": "상하이 · 수향마을", "sh-near": "상하이 · 근교 도시",
+    "sh-biz": "상하이 · 훙차오·비즈니스", "sh-far2": "상하이 · 링강", "sh-jingan": "상하이 · 징안",
+    "sh-hongkou": "상하이 · 훙커우·둬룬로", "sh-yangpu": "상하이 · 양푸",
+    "sh-minhang": "상하이 · 민항·치바오", "sh-qingpu": "상하이 · 칭푸·판룽",
+    "sh-songjiang": "상하이 · 쑹장", "sh-zhabei": "상하이 · 자베이·쑤저우허",
+    "sh-xujiahui": "상하이 · 쉬자후이", "sh-changning": "상하이 · 창닝",
+    "sh-nanpu": "상하이 · 남황푸", "sh-nanhui": "상하이 · 푸동 남부",
+    "sh-nanxiang": "상하이 · 난샹", "sh-xinchang": "상하이 · 신창",
+    "qd-oldtown": "칭다오 · 노성", "qd-badaguan": "칭다오 · 팔대관", "qd-east": "칭다오 · 5·4광장",
+    "qd-laoshan": "칭다오 · 라오산", "qd-sibei": "칭다오 · 스베이·북부", "qd-huangdao": "칭다오 · 황다오",
+    "yt-zhifu": "옌타이 · 즈푸", "yt-laishan": "옌타이 · 라이산", "yt-kaifa": "옌타이 · 개발구",
+    "yt-mouping": "옌타이 · 무핑", "yt-penglai": "옌타이 · 펑라이", "yt-changdao": "옌타이 · 창다오",
+    "yt-qixia": "옌타이 · 치샤", "yt-longkou": "옌타이 · 룽커우", "yt-zhaoyuan": "옌타이 · 자오위안",
+    "yt-laizhou": "옌타이 · 라이저우", "yt-haiyang": "옌타이 · 하이양",
+    "city": "시내·긴코만", "sakura": "사쿠라지마·오스미", "south": "이부스키·사쓰마반도",
+    "north": "기리시마·북부·이즈미", "island": "야쿠시마·섬",
+}
+
+CAT_CN = [
+    ("heritage", "유적·박물관", "Heritage & museums", "🏛"),
+    ("nature", "산·공원·공연", "Mountains, parks & shows", "⛰"),
+    ("cafe", "카페·골목", "Cafés & lanes", "☕"),
+    ("art", "예술·시장", "Art & markets", "🎨"),
+    ("outer", "외곽·근교·출장", "Day trips & business", "🚄"),
+    ("theme", "테마파크·가족", "Theme parks & family", "🎡"),
+]
+CAT_JP = [
+    ("volcano", "화산·자연·절경", "Volcanoes & nature", "🌋"),
+    ("onsen", "온천·휴양", "Onsen & hot springs", "♨"),
+    ("history", "역사·문화·박물관", "History & museums", "🏯"),
+    ("food", "미식·시장·쇼핑", "Food & markets", "🍽"),
+    ("move", "교통·관광·체험", "Transport & experiences", "⛴"),
+    ("etc", "그 밖", "Other", "📌"),
+]
+
+CITY_CN = [
+    {"key": "xian", "ko": "시안", "en": "Xi'an", "local": "西安", "chip_ko": "🏮 시안", "chip_en": "🏮 Xi'an",
+     "blurb_ko": "성벽 안쪽, 곡강, 린퉁과 친링 기슭.",
+     "blurb_en": "Inside the wall, Qujiang, Lintong and the Qinling foothills."},
+    {"key": "sh", "ko": "상하이", "en": "Shanghai", "local": "上海", "chip_ko": "🏙️ 상하이", "chip_en": "🏙️ Shanghai",
+     "blurb_ko": "와이탄, 루자쭈이, 프랑스조계와 수향마을.",
+     "blurb_en": "The Bund, Lujiazui, the French Concession and the water towns."},
+    {"key": "qd", "ko": "칭다오", "en": "Qingdao", "local": "青岛", "chip_ko": "🍺 칭다오", "chip_en": "🍺 Qingdao",
+     "blurb_ko": "노성과 잔교, 팔대관, 라오산과 황다오 해변.",
+     "blurb_en": "The old town and pier, Badaguan, Laoshan and the Huangdao beaches."},
+    {"key": "yt", "ko": "옌타이", "en": "Yantai", "local": "烟台", "chip_ko": "🍷 옌타이", "chip_en": "🍷 Yantai",
+     "blurb_ko": "옌타이산, 펑라이각, 와이너리, 양마도와 창다오.",
+     "blurb_en": "Yantai Hill, Penglai Pavilion, wineries, Yangma Island and Changdao."},
+]
+CITY_JP = [
+    {"key": "kg", "ko": "가고시마", "en": "Kagoshima", "local": "鹿児島", "chip_ko": "🌋 가고시마", "chip_en": "🌋 Kagoshima",
+     "blurb_ko": "긴코만 건너 사쿠라지마, 이부스키·사쓰마반도, 기리시마와 야쿠시마.",
+     "blurb_en": "Sakurajima across Kinko Bay, Ibusuki and the Satsuma peninsula, Kirishima and Yakushima."},
+]
+
+# per-city budget options (taken from the original Korean pages, 2026-12 prices)
+BUDGET = {
+    "xian": {"hotel": [[150, "이코노미·게스트하우스"], [300, "3성·비즈니스"], [450, "4성"], [750, "5성·럭셔리"]],
+             "food": [[50, "간단하게"], [100, "현지식당 보통"], [180, "한 끼는 제대로"]],
+             "move": 30, "airport": [[16, "지하철 14호선"], [300, "택시·디디"]], "nights": 2},
+    "sh": {"hotel": [[250, "이코노미·게스트하우스"], [450, "3성·비즈니스"], [600, "4성"], [900, "5성·럭셔리"]],
+           "food": [[120, "간단하게"], [180, "현지식당 보통"], [260, "한 끼는 제대로"]],
+           "move": 40, "airport": [[16, "2호선 지하철"], [100, "자기부상+지하철"]], "nights": 2},
+    "qd": {"hotel": [[220, "이코노미·게스트하우스"], [360, "3성·비즈니스"], [520, "4성"], [800, "5성·해변 리조트"]],
+           "food": [[100, "간단하게"], [160, "현지식당 보통"], [240, "해산물 한 상"]],
+           "move": 30, "airport": [[7, "지하철 8호선"], [260, "택시·디디"]], "nights": 2},
+    "yt": {"hotel": [[200, "이코노미·게스트하우스"], [320, "3성·비즈니스"], [480, "4성"], [760, "5성·해변 리조트"]],
+           "food": [[100, "간단하게"], [150, "현지식당 보통"], [230, "해산물 한 상"]],
+           "move": 35, "airport": [[20, "공항버스"], [250, "택시·디디"]], "nights": 2},
+    "kg": {"hotel": [[9000, "비즈니스 호텔"], [14000, "3~4성"], [22000, "온천 료칸"], [35000, "프리미엄 료칸"]],
+           "food": [[2500, "간단하게"], [4000, "현지식당 보통"], [7000, "한 끼는 제대로"]],
+           "move": 1500, "airport": [[1300, "공항 리무진"], [12000, "택시"]], "nights": 2},
+}
+
+MAP_BOUNDS_CN = {
+    "xian": [("map/xian-wide.jpg", 107.49725, 33.73333, 110.36275, 34.84445),
+             ("map/xian-mid.jpg", 108.53000, 34.03000, 109.36000, 34.47000),
+             ("map/xian-city.jpg", 108.79768, 34.14253, 109.08732, 34.35237)],
+    "sh": [("map/sh-wide.jpg", 119.75021, 29.79234, 122.31979, 31.58501),
+           ("map/sh-mid.jpg", 121.07000, 31.02000, 121.91000, 31.46000),
+           ("map/sh-city.jpg", 121.31154, 31.10634, 121.67346, 31.37353)],
+    "qd": [("map/qd-wide.jpg", 119.01057, 35.38987, 121.78943, 37.20676),
+           ("map/qd-mid.jpg", 119.95500, 35.85500, 120.79500, 36.29500),
+           ("map/qd-city.jpg", 120.21118, 35.96651, 120.53882, 36.18337)],
+    "yt": [("map/yt-wide.jpg", 119.72875, 36.75317, 122.32125, 38.19431),
+           ("map/yt-mid.jpg", 120.99500, 37.27500, 121.83500, 37.71500),
+           ("map/yt-city.jpg", 121.21445, 37.36335, 121.61555, 37.63649)],
+}
+MAP_BOUNDS_JP = {"kg": [("map/kagoshima-all.jpg", 129.9752, 29.9448, 131.2648, 32.3752)]}
+
+PRESET_KO = {
+    "xa-2d": ("시안 1박 2일", "성벽과 회민거리, 다음 날 병마용", ["성안", "린퉁"]),
+    "xa-3d": ("시안 2박 3일", "섬서역사박물관과 화산까지", ["성벽과 시내", "린퉁", "화산"]),
+    "sh-2d": ("상하이 1박 2일", "와이탄·푸동, 다음 날 옛 조계", ["와이탄·푸동", "옛 도심"]),
+    "sh-3d": ("상하이 2박 3일", "수향마을과 웨스트번드 미술관까지", ["와이탄", "조계", "수향마을"]),
+    "xa-wk": ("주말 · 조용한 시안", "사찰과 골목, 대당 야경", ["성안"]),
+    "sh-wk": ("주말 · 프랑스조계", "커피와 골목, 웨스트번드", ["조계와 강변"]),
+    "qd-2d": ("칭다오 1박 2일", "노성과 맥주박물관, 다음 날 해변", ["노성", "팔대관과 맥주"]),
+    "qd-3d": ("칭다오 2박 3일", "시내, 라오산, 해안", ["노성", "라오산", "동부 해안"]),
+    "yt-2d": ("옌타이 1박 2일", "즈푸, 다음 날 펑라이", ["즈푸", "펑라이"]),
+    "yt-3d": ("옌타이 2박 3일", "시내, 펑라이, 양마도", ["즈푸", "펑라이", "양마도"]),
+    "kg-1d": ("가고시마 당일치기", "시내·정원·사쿠라지마를 순환버스와 페리로", ["시내·사쿠라지마"]),
+    "kg-2d": ("1박 2일 · 시내와 화산", "첫날은 역사와 미식, 둘째 날은 섬", ["성하마을", "사쿠라지마"]),
+    "kg-3d": ("2박 3일 · 이부스키까지", "셋째 날 모래찜질과 가이몬다케, 지란", ["시내", "사쿠라지마", "이부스키·지란"]),
+    "kg-wk": ("주말 · 기리시마 온천", "신궁과 폭포, 긴 온천 한 번", ["기리시마"]),
+    "kg-drive": ("주말 드라이브 · 남부 해안", "가이몬다케와 지란, 노마의 노을", ["사쓰마반도"]),
+}
+
+QUICK_KO = {
+    "cn": [["종루행 공항버스", 25], ["병마용 입장권", 120], ["성벽 + 자전거", 99],
+           ["3성 호텔 1박", 300], ["지하철 1회", 3], ["대안탑", 50]],
+    "jp": [["사쿠라지마 페리(편도)", 250], ["아일랜드뷰 1일권", 500], ["시티뷰 1일권", 700],
+           ["사라쿠 모래찜질", 1500], ["흑돼지 정식", 2000], ["쇼추 한 잔", 500]],
+}
+
+PHRASE_KO = {
+    "cn": ["안녕하세요", "이거 얼마예요?", "안 맵게 해주세요", "지하철역이 어디예요?", "도와주세요"],
+    "jp": ["실례합니다", "이거 얼마예요?", "이거 주세요", "영어 메뉴 있어요?", "도와주세요"],
+}
+
+SOS_KO = {
+    "cn": [("110", "경찰", "영어 지원이 제한적입니다. 호텔에 통역을 부탁하세요."),
+           ("120", "구급차", "응급 의료는 ‘jijiu(急救)’라고 말하면 통합니다."),
+           ("119", "소방·구조", "구조 요청도 119로 받습니다."),
+           ("12308", "중국 영사보호 핫라인", "여권 분실·사건사고 때 24시간 한국어 상담.")],
+    "jp": [("110", "경찰", "영어 지원이 제한적입니다. 관광 안내소에 통역을 부탁하세요."),
+           ("119", "구급·소방", "구급차는 ‘큐큐(救急)’라고 말하면 됩니다."),
+           ("118", "해상보안청", "바다·페리에서 생긴 사고."),
+           ("050-3816-2787", "재팬 비지터 핫라인(JNTO)", "24시간 · 영어·중국어·한국어.")],
+}
+
+FAQ_KO = {
+    "cn": [
+        ("시안과 상하이는 며칠씩 필요하나요?",
+         "시안은 시내·린퉁·산악 일정으로 3일, 상하이는 와이탄·푸동·조계로 2~3일입니다. 두 도시는 고속철로 5~6시간 거리입니다."),
+        ("비자가 필요한가요?",
+         "한국 여권은 관광·비즈니스 목적이면 30일까지 무비자입니다. 제도가 바뀌니 예약 전에 꼭 확인하세요."),
+        ("알리페이 3% 수수료는 정말 붙나요?",
+         "건당 200위안을 넘는 금액에만 붙습니다. 300위안이면 3위안, 150위안이면 0원입니다."),
+        ("병마용은 당일 예약 없이 갈 수 있나요?",
+         "그날 표가 남아 있을 때만 가능합니다. 여권으로 시간대 예약을 며칠 전에 잡으세요. 연휴에는 조기 매진됩니다."),
+        ("중국에서 구글 지도를 쓸 수 있나요?",
+         "거의 안 됩니다. 고덕지도(Amap)나 애플 지도를 쓰고 오프라인 지도를 저장하세요. 해외 eSIM이면 구글도 열립니다."),
+        ("12월은 얼마나 추운가요?",
+         "시안은 0~8도로 건조하고, 상하이는 5~12도로 습합니다. 두 도시 모두 두꺼운 외투가 필요하고, 시안 화산은 장갑까지 챙기세요."),
+        ("어느 도시를 먼저 가는 게 좋나요?",
+         "시안에 들어가 고속철로 상하이에서 나오는 편이 돌아오는 구간을 줄이고 여정이 자연스럽습니다."),
+        ("수돗물을 마셔도 되나요?",
+         "식수로는 안 됩니다. 호텔 생수를 쓰고, 편의점에서 2~3위안에 살 수 있습니다."),
+        ("칭다오와 옌타이는 며칠씩 필요하나요?",
+         "각각 2~3일입니다. 칭다오는 노성·라오산·황다오 해변, 옌타이는 즈푸·펑라이각, 1박을 더하면 창다오까지입니다."),
+        ("칭다오와 옌타이에 지하철이 있나요?",
+         "칭다오는 1·2·3·4·8·11·13호선이 있습니다. 옌타이는 지하철이 없어 버스와 디디를 씁니다."),
+    ],
+    "jp": [
+        ("가고시마는 2일이 좋은가요, 3일이 좋은가요?",
+         "2일이면 시내와 사쿠라지마를 넉넉히 봅니다. 이부스키·지란을 넣거나 야쿠시마를 가려면 하루를 더하세요."),
+        ("렌터카가 필요한가요?",
+         "시내와 사쿠라지마는 필요 없습니다. 사타곶, 오가와 폭포, 구로카미 도리이, 이즈미, 다네가시마는 차가 있어야 편합니다."),
+        ("사쿠라지마는 안전한가요?",
+         "경보 레벨 1~2(평상시)면 안전합니다. 레벨 3이면 분화구 2km 구역이 통제되고 페리와 마을은 정상 운영됩니다. 매일 아침 항구에서 레벨을 확인하세요."),
+        ("겨울에도 모래찜질을 할 수 있나요?",
+         "할 수 있고 오히려 겨울이 좋습니다. 모래가 따뜻하고 해변이 한산합니다. 사라쿠는 12/14~12/18 정비 휴무입니다."),
+        ("야쿠시마는 어떻게 가나요?",
+         "가고시마항에서 고속선 2.5시간(왕복 약 1만 엔) 또는 40분 비행기입니다. 연휴에는 배를 미리 예약하세요."),
+        ("꼭 봐야 할 것은 무엇인가요?",
+         "노을 질 때 시로야마, 센간엔, 사쿠라지마행 페리, 모래찜질 한 번입니다. 나머지는 시간이 정합니다."),
+        ("영어가 통하나요?",
+         "호텔과 주요 관광지에서는 대체로 통합니다. 그 밖에는 적습니다. 오프라인 지도와 번역 앱을 준비하세요."),
+        ("숙소는 어디가 좋나요?",
+         "미식과 노면전차는 덴몬칸, 이동은 가고시마추오, 온천 1박은 이부스키나 기리시마입니다."),
+    ],
+}
+
+
+# ---------------------------------------------------------------- helpers
+def cn_ko_records(ko):
+    """id -> korean record for the four Chinese cities."""
+    rec = {}
+    for city, lst in ko["XH_CPDATA"].items():
+        for p in lst:
+            rec[p["id"]] = dict(p, city=city)
+    for p in ko["XH_NEW"].get("xian", []) + ko["XH_NEW"].get("sh", []):
+        base = rec.setdefault(p["id"], {})
+        base.update({k: v for k, v in p.items() if v not in (None, "")})
+    for city in ("qd", "yt"):
+        c4 = ko["XH4"][city]
+        for p in c4["spots"]:
+            base = rec.setdefault(p["id"], {})
+            base.update({k: v for k, v in p.items() if v not in (None, "")})
+            base["city"] = city
+    return rec
+
+
+def parse_opts(dom):
+    """ticket option blocks -> {placeId: [ {id,label,note,fee} ]}"""
+    out = {}
+    for city, blocks in dom.items():
+        for pid, block in (blocks or {}).items():
+            if pid in out:
+                continue
+            opts = []
+            for m in re.finditer(
+                    r'<input[^>]*data-tk="([^"]+)"[^>]*data-fee="([^"]*)"[^>]*>'
+                    r'<span class="box"></span><span class="opt-txt"><b>(.*?)</b>(?:<small>(.*?)</small>)?</span>'
+                    r'<span class="opt-fee">(.*?)</span>', block, re.S):
+                opt_id, fee, label, note, fee_txt = m.groups()
+                opts.append({
+                    "id": opt_id,
+                    "l": strip_html(label),
+                    "note": strip_html(note or ""),
+                    "f": float(fee) if fee else 0,
+                    "feeText": strip_html(fee_txt or ""),
+                })
+            if opts:
+                out[pid] = opts
+    return out
+
+
+
+COMMON_TOPIC = {
+    "결제": "pay", "pay": "pay", "money": "pay",
+    "안전": "safety", "safety": "safety",
+    "통신": "phone", "phone": "phone", "esim": "phone",
+}
+
+
+def guide_scope(guides, cities):
+    """Country-wide guides (payments, data/phone, safety) exist once per country.
+    A second city's version of the same topic is folded into the first as an 'alt'
+    link, so a multi-city selection never shows the same subject twice."""
+    names = [c["ko"] for c in cities] + [c["en"] for c in cities] + [c["local"] for c in cities]
+    seen = {}
+    out = []
+    for g in guides:
+        raw_cat = (g.get("cat") or "").strip().lower()
+        key = COMMON_TOPIC.get(raw_cat)
+        titled_city = any(n and n in g["title"] for n in names)
+        g["scope"] = "city"
+        g["alts"] = []
+        if key and not titled_city:
+            if key in seen and seen[key]["city"] != g["city"]:
+                seen[key]["alts"].append({"city": g["city"], "title": g["title"], "page": g["page"]})
+                continue
+            seen[key] = g
+            g["scope"] = "country"
+        out.append(g)
+    return out
+
+# ---------------------------------------------------------------- city-to-city travel
+# Verified 2026-12-10 against Ctrip/Qunar timetables and gaotie.net fares (2026-12-11 departures).
+# Hours are fastest-typical ranges; fares are second class one way. Flights: airport codes,
+# typical block time, and a reference fare band — confirm on Trip.com for the travel date.
+LINKS = [
+    {"a": "xian", "b": "sh",
+     "rail": {"ko": {"dep": "시안북역", "arr": "상하이홍차오역", "h": [5.8, 8.5], "fare": [750, 890], "n": "하루 35편 · G96 5시간50분이 최단"},
+              "en": {"dep": "Xi'an North", "arr": "Shanghai Hongqiao", "h": [5.8, 8.5], "fare": [750, 890], "n": "35 a day · G96 is fastest at 5h50m"}},
+     "air": {"ko": {"dep": "XIY 시안셴양", "arr": "SHA 홍차오 · PVG 푸동", "h": [2.0, 2.3], "fare": [450, 1300], "n": "직항 약 2시간 · 공항 이동 왕복 4시간을 더 잡으세요"},
+             "en": {"dep": "XIY Xianyang", "arr": "SHA Hongqiao · PVG Pudong", "h": [2.0, 2.3], "fare": [450, 1300], "n": "about 2h in the air; add 4h for the two airport transfers"}},
+     "url": {"rail": "xian-to-shanghai-hongqiao", "air": "xian-to-shanghai", "code": "xiy-sha"}},
+    {"a": "xian", "b": "qd",
+     "rail": {"ko": {"dep": "시안북역", "arr": "칭다오역·칭다오북역", "h": [5.5, 8.2], "fare": [630, 760], "n": "하루 20편 · 최단 5시간28분(칭다오서)"},
+              "en": {"dep": "Xi'an North", "arr": "Qingdao / Qingdao North", "h": [5.5, 8.2], "fare": [630, 760], "n": "20 a day · fastest 5h28m to Qingdao West"}},
+     "air": {"ko": {"dep": "XIY 시안셴양", "arr": "TAO 칭다오자오둥", "h": [2.0, 2.2], "fare": [450, 1200], "n": "직항 약 2시간 · 자오둥공항은 8호선으로 시내 50분"},
+             "en": {"dep": "XIY Xianyang", "arr": "TAO Jiaodong", "h": [2.0, 2.2], "fare": [450, 1200], "n": "about 2h; Jiaodong airport is 50 min from town on Line 8"}},
+     "url": {"rail": "xian-to-qingdao", "air": "xian-to-qingdao", "code": "xiy-tao"}},
+    {"a": "xian", "b": "yt",
+     "rail": {"ko": {"dep": "시안북역", "arr": "옌타이역", "h": [8.4, 10.7], "fare": [550, 750], "n": "하루 6편뿐 · 최단 8시간24분"},
+              "en": {"dep": "Xi'an North", "arr": "Yantai", "h": [8.4, 10.7], "fare": [550, 750], "n": "only 6 a day · fastest 8h24m"}},
+     "air": {"ko": {"dep": "XIY 시안셴양", "arr": "YNT 옌타이펑라이", "h": [2.1, 2.4], "fare": [500, 1300], "n": "직항 약 2시간 20분 · 기차보다 반나절을 아낍니다"},
+             "en": {"dep": "XIY Xianyang", "arr": "YNT Penglai", "h": [2.1, 2.4], "fare": [500, 1300], "n": "about 2h20m — saves half a day over the train"}},
+     "url": {"rail": "xian-to-yantai", "air": "xian-to-yantai", "code": "xiy-ynt"}},
+    {"a": "sh", "b": "qd",
+     "rail": {"ko": {"dep": "상하이홍차오역", "arr": "칭다오북역·칭다오서역", "h": [4.3, 6.5], "fare": [280, 590], "n": "하루 28편 · 최단 4시간16분(칭다오서)"},
+              "en": {"dep": "Shanghai Hongqiao", "arr": "Qingdao North / West", "h": [4.3, 6.5], "fare": [280, 590], "n": "28 a day · fastest 4h16m to Qingdao West"}},
+     "air": {"ko": {"dep": "SHA 홍차오 · PVG 푸동", "arr": "TAO 칭다오자오둥", "h": [1.6, 1.9], "fare": [400, 1100], "n": "직항 약 1시간 40분 · 기차와 비슷한 문에서 문까지"},
+             "en": {"dep": "SHA Hongqiao · PVG Pudong", "arr": "TAO Jiaodong", "h": [1.6, 1.9], "fare": [400, 1100], "n": "about 1h40m — door to door it ties with the train"}},
+     "url": {"rail": "shanghai-hongqiao-to-qingdao", "air": "shanghai-to-qingdao", "code": "sha-tao"}},
+    {"a": "sh", "b": "yt",
+     "rail": {"ko": {"dep": "상하이홍차오역", "arr": "옌타이역", "h": [6.5, 7.5], "fare": [360, 430], "n": "하루 4편 · 최단 6시간32분"},
+              "en": {"dep": "Shanghai Hongqiao", "arr": "Yantai", "h": [6.5, 7.5], "fare": [360, 430], "n": "4 a day · fastest 6h32m"}},
+     "air": {"ko": {"dep": "SHA 홍차오 · PVG 푸동", "arr": "YNT 옌타이펑라이", "h": [1.7, 2.0], "fare": [450, 1200], "n": "직항 약 1시간 50분"},
+             "en": {"dep": "SHA Hongqiao · PVG Pudong", "arr": "YNT Penglai", "h": [1.7, 2.0], "fare": [450, 1200], "n": "about 1h50m"}},
+     "url": {"rail": "shanghai-hongqiao-to-yantai", "air": "shanghai-to-yantai", "code": "sha-ynt"}},
+    {"a": "qd", "b": "yt",
+     "rail": {"ko": {"dep": "칭다오북역", "arr": "옌타이역·즈푸역", "h": [1.0, 1.9], "fare": [62, 130], "n": "하루 38편 · 최단 1시간1분 · 기차가 압도적으로 편합니다"},
+              "en": {"dep": "Qingdao North", "arr": "Yantai / Zhifu", "h": [1.0, 1.9], "fare": [62, 130], "n": "38 a day · fastest 1h01m — the train wins outright"}},
+     "air": None, "url": {"rail": "qingdao-to-yantai", "air": "", "code": ""}},
+]
+
+def link_rows(lang, cities):
+    rows = []
+    for L in LINKS:
+        rail = L["rail"][lang] if L.get("rail") else None
+        air = (L["air"][lang] if L.get("air") else None)
+        rows.append({
+            "a": L["a"], "b": L["b"],
+            "rail": rail,
+            "air": air,
+            "url": {
+                "rail": ("https://www.trip.com/trains/china/route/%s/" % L["url"]["rail"]) if L["url"]["rail"] else "",
+                "air": ("https://www.trip.com/flights/%s/tickets-%s/" % (L["url"]["air"], L["url"]["code"])) if L["url"].get("air") else "",
+            },
+        })
+    return rows
+
+def words_min(text):
+    n = len(re.findall(r"[가-힣A-Za-z0-9]+", text or ""))
+    return max(1, round(n / 260))
+
+
+def build_guides(raw, lang, country, cities):
+    """guide entries with city attribution and category label."""
+    items = raw.get(f"{lang}-{country}", [])
+    en_items = {g["id"]: g for g in raw.get(f"en-{country}", [])}
+    ko_items = {g["id"]: g for g in raw.get(f"ko-{country}", [])}
+    city_names_en = {c["en"].split()[0].lower(): c["key"] for c in cities}
+    out = []
+    for g in items:
+        gid = g["id"]
+        city = None
+        tag_en = (en_items.get(gid) or {}).get("tag", "")
+        for k, key in city_names_en.items():
+            if tag_en.lower().startswith(k):
+                city = key
+        if not city:
+            if gid.startswith("sh-"):
+                city = "sh"
+            elif gid.startswith("g-qd") or gid.startswith("qd-"):
+                city = "qd"
+            elif gid.startswith("g-yt") or gid.startswith("yt-"):
+                city = "yt"
+            else:
+                city = cities[0]["key"]
+        tag = g.get("tag", "")
+        cat = ""
+        if "·" in tag:
+            cat = tag.split("·")[-1].strip()
+        elif tag:
+            cat = tag.strip()
+        body = " ".join(g.get("paras") or [])[:700]
+        title = re.sub(r"\s+[—-]\s+(China|Japan|Kagoshima)\s*$", "", g["title"])
+        summary = g["desc"] or (g.get("paras") or [""])[0][:160]
+        summary = re.sub(r"\s*(중국|일본|가고시마|시안|상하이|칭다오|옌타이)?\s*실전 가이드\s*·.*$", "", summary).strip()
+        summary = re.sub(r"\s*(China|Japan|Kagoshima) guide\s*·.*$", "", summary).strip()
+        out.append({
+            "id": gid,
+            "city": city,
+            "cat": cat,
+            "title": title,
+            "summary": summary,
+            "body": body,
+            "page": "/" + g["page"].replace("index.html", ""),
+            "date": (g.get("published") or "")[:7].replace("-", "."),
+            "read": words_min(g["desc"] + " " + body),
+        })
+    return out
+
+
+def city_map(city, bounds, root):
+    return {"img": [
+        {"file": "/" + root + "/" + b[0], "lon0": b[1], "lat0": b[2], "lon1": b[3], "lat1": b[4]}
+        for b in bounds
+    ]}
+
+
+def build_cn(lang):
+    en = load("en_cn.json")
+    ko = load("ko_cn.json")
+    xh = ko.get("XH_INFO", {}).get("info", {})
+    enr = ko.get("XH_ENRICH", {})
+    grade = ko.get("SPOT_GRADE", {})
+    dom = load("opts_dom.json") if os.path.exists(os.path.join(SRC, "opts_dom.json")) else {}
+    opts = parse_opts(dom)
+    rec = cn_ko_records(ko)
+    hero = load("hero_cn.json")
+    fk = load("ko_faq_ck.json")["cn"]
+    cities = []
+    for c in CITY_CN:
+        b = BUDGET[c["key"]]
+        faq_items = []
+        if lang == "ko":
+            seen = set()
+            for r in ("xian", "sh", "qd", "yt"):
+                for f in fk.get(r, {}).get("faqs", []):
+                    q = strip_html(f["q"])
+                    if q in seen:
+                        continue
+                    seen.add(q)
+                    faq_items.append({"q": q, "a": f["a"]})
+        cities.append({
+            "key": c["key"],
+            "name": c[lang],
+            "local": c["local"],
+            "chip": c["chip_" + lang],
+            "blurb": c["blurb_" + lang],
+            "hero": hero.get(c["key"], ""),
+            "map": city_map(c["key"], MAP_BOUNDS_CN[c["key"]], "apps/china/xian-shanghai"),
+            "budget": {"hotel": b["hotel"], "food": b["food"], "move": b["move"],
+                       "airport": b["airport"], "nights": b["nights"]},
+            "faq": [],
+        })
+    prefix = {"xian": "xa-", "sh": "sh-", "qd": "qd-", "yt": "yt-"}
+    places = []
+    for p in en["places"]:
+        pid = p["id"]
+        kr = rec.get(pid, {})
+        city_key = kr.get("city") or p.get("city") or "xian"
+        area_key = (prefix[city_key] + kr["area"]) if kr.get("area") else (p.get("area") or "")
+        base = {
+            "id": pid, "city": city_key,
+            "cat": p["cat"], "area": area_key, "grade": p.get("grade", 3),
+            "price": p.get("price") or 0, "priceNote": "",
+            "hours": p.get("hours", ""), "closed": p.get("closed", ""),
+            "access": p.get("access", ""), "mins": p.get("mins") or 0,
+            "desc": p.get("desc", ""), "tip": p.get("tip", ""), "view": [],
+            "best": "", "booking": "", "note": "",
+            "tags": p.get("tags") or [], "lat": p.get("lat"), "lon": p.get("lon"),
+            "closedDows": p.get("closedDows") or [], "opts": [],
+            "name": p["name"], "local": p.get("local", ""),
+        }
+        if lang == "ko":
+            r = rec.get(pid, {})
+            info = xh.get(pid) or {}
+            e = enr.get(pid) or {}
+            prac = r.get("prac") or e.get("prac") or {}
+            sub = r.get("sub") or ""
+            mm = re.search(r"(\d+)분", sub)
+            base.update({
+                "name": r.get("name") or base["name"],
+                "grade": r.get("grade") or grade.get(pid) or base["grade"],
+                "priceNote": r.get("hint") or "",
+                "hours": prac.get("open") or r.get("hours") or "",
+                "closed": prac.get("closed") or r.get("closed") or "",
+                "access": prac.get("exit") or r.get("access") or r.get("walk") or "",
+                "best": prac.get("best") or "",
+                "booking": prac.get("book") or "",
+                "desc": dedupe_sents(r.get("see") or info.get("see") or ""),
+                "tip": dedupe_sents(r.get("tip") or info.get("tip") or ""),
+                "note": dedupe_sents(strip_html(r.get("note") or "")),
+                "mins": int(mm.group(1)) if mm else (base["mins"] or 0),
+                "opts": opts.get(pid, []),
+            })
+        else:
+            base["mins"] = base["mins"] or 0
+            base["desc"] = dedupe_sents(base["desc"])
+        places.append(base)
+    data = {
+        "lang": lang, "country": "cn",   # noqa: E501
+        "meta": {"key": "cn", "flag": "🇨🇳", "name": "중국" if lang == "ko" else "China",
+                 "currency": {"code": "CNY", "symbol": "¥", "rate": 197.4, "label": "위안" if lang == "ko" else "yuan"},
+                 "fee": {"mode": "platform", "threshold": 200, "rate": 0.03},
+                 "title": "중국 여행·출장 허브" if lang == "ko" else "China Travel & Business Hub",
+                 "local": "西安 · 上海 · 青岛 · 烟台 旅帖"},
+        "cities": cities,
+        "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic} for k, n, en_, ic in CAT_CN],
+        "areas": [{"key": a["key"], "name": AREA_KO.get(a["key"], a["name"]) if lang == "ko" else a["name"]}
+                  for a in en["areas"]],
+        "grades": {"1": "1등급 · 꼭 가야 할 곳" if lang == "ko" else "Grade 1 · must see",
+                   "2": "2등급 · 추천" if lang == "ko" else "Grade 2 · recommended",
+                   "3": "3등급 · 여유·취향" if lang == "ko" else "Grade 3 · spare time"},
+        "places": places,
+        "quick": QUICK_KO["cn"] if lang == "ko" else en["quick"],
+        "checklist": [],
+        "presets": [],
+        "guides": guide_scope(build_guides(load("guides.json"), lang, "cn", CITY_CN), CITY_CN),
+        "faq": [] if lang == "ko" else en["faq"],
+        "sos": [],
+        "phrases": [],
+        "rateHistory": [],
+        "links": link_rows(lang, CITY_CN),
+        "affiliate": {"trip": {"allianceid": "", "sid": "fieldnote-hub"}},
+    }
+    # checklist
+    if lang == "ko":
+        groups = []
+        ck = fk["xian"]["ck"]
+        names = ["출발 전 D-7 ~ D-1", "공항·입국 D-DAY", "도착 후 D+0 ~ D+1"]
+        per = {0: (0, 15), 1: (15, 20), 2: (20, 25)}
+        for gi, nm in enumerate(names):
+            a, b = per[gi]
+            items = [{"id": it["id"], "label": strip_html(it["label"]), "note": strip_html(it["note"])}
+                     for it in ck[a:b]]
+            groups.append({"group": nm, "items": items})
+        data["checklist"] = groups
+        data["sos"] = [{"number": n, "label": l, "note": nt} for n, l, nt in SOS_KO["cn"]]
+        data["phrases"] = [{"local": p["local"], "say": p["say"], "meaning": QUICK_KO and PHRASE_KO["cn"][i]}
+                           for i, p in enumerate(en["phrases"])]
+        data["faq"] = [{"q": q, "a": a} for q, a in FAQ_KO["cn"]]
+        data["rateHistory"] = [{"d": r["d"], "r": r["r"]} for r in ko["RATE_HISTORY"]]
+    else:
+        data["checklist"] = en["checklist"]
+        data["sos"] = en["sos"]
+        data["phrases"] = [{"local": p["local"], "say": p["say"], "meaning": p["en"]} for p in en["phrases"]]
+        data["faq"] = en["faq"]
+        data["rateHistory"] = [{"d": r["d"], "r": r["r"]} for r in ko["RATE_HISTORY"]]
+    # presets
+    for p in en["presets"]:
+        if lang == "ko":
+            t, sub, days = PRESET_KO[p["id"]]
+            data["presets"].append({
+                "id": p["id"], "mode": p["mode"], "city": p.get("city"),
+                "title": t, "sub": sub,
+                "days": [{"title": days[i] if i < len(days) else d["title"], "items": d["items"]}
+                         for i, d in enumerate(p["days"])],
+            })
+        else:
+            data["presets"].append(p)
+    return data
+
+
+def build_jp(lang):
+    en = load("en_jp.json")
+    ko = load("ko_jp.json")
+    tickets = {t["id"]: t for t in ko["KGTICKETS"]}
+    pd = ko.get("KGPD", {})
+    pdv = ko.get("KGPDV", {})
+    grade = ko.get("KGGRADE", {})
+    hero = load("hero_jp.json")
+    fk = load("ko_faq_ck.json")["jp"]["main"]
+    c = CITY_JP[0]
+    b = BUDGET["kg"]
+    city = {
+        "key": "kg", "name": c[lang], "local": c["local"], "chip": c["chip_" + lang],
+        "blurb": c["blurb_" + lang], "hero": hero.get("kg", ""),
+        "map": city_map("kg", MAP_BOUNDS_JP["kg"], "apps/japan/kagoshima"),
+        "budget": {"hotel": b["hotel"], "food": b["food"], "move": b["move"],
+                   "airport": b["airport"], "nights": b["nights"]},
+        "faq": [],
+    }
+    places = []
+    for p in en["places"]:
+        pid = p["id"]
+        t = tickets.get(pid, {})
+        base = {
+            "id": pid, "city": "kg",
+            "cat": (t.get("c2") or "etc"), "area": p.get("cat", "city"), "grade": p.get("grade", 3),
+            "price": p.get("price") or 0, "priceNote": "",
+            "hours": p.get("hours", ""), "closed": p.get("closed", ""), "access": p.get("access", ""),
+            "mins": p.get("mins") or 0, "desc": p.get("desc", ""), "tip": p.get("tip", ""),
+            "view": [], "best": "", "booking": "", "note": "",
+            "tags": p.get("tags") or [], "lat": p.get("lat"), "lon": p.get("lon"),
+            "closedDows": p.get("closedDows") or [], "opts": [],
+            "name": p["name"], "local": p.get("local", ""),
+        }
+        if pid in grade:
+            base["grade"] = grade[pid][0]
+        if lang == "ko":
+            d = pd.get(pid, {})
+            v = pdv.get(pid, {})
+            base.update({
+                "name": t.get("name") or base["name"],
+                "priceNote": "무료" if not (t.get("fee") or base["price"]) else "",
+                "hours": t.get("hours") or base["hours"],
+                "closed": t.get("closed") or base["closed"],
+                "access": t.get("access") or base["access"],
+                "desc": t.get("desc") or base["desc"],
+                "tip": d.get("tip") or base["tip"],
+                "view": d.get("view") or [],
+                "best": v.get("t") or "",
+                "booking": v.get("b") or "",
+                "note": d.get("watch") or "",
+                "mins": t.get("dwell") or base["mins"],
+                "opts": [{"id": pid + "-" + str(i), "l": o.get("l", ""), "note": "", "f": o.get("f", 0),
+                          "feeText": ""} for i, o in enumerate(t.get("opts") or [])],
+            })
+        else:
+            base["mins"] = base["mins"] or (t.get("dwell") or 0)
+        places.append(base)
+    data = {
+        "lang": lang, "country": "jp",
+        "meta": {"key": "jp", "flag": "🇯🇵", "name": "일본" if lang == "ko" else "Japan",
+                 "currency": {"code": "JPY", "symbol": "¥", "rate": 8.35, "label": "엔" if lang == "ko" else "yen"},
+                 "fee": {"mode": "card", "threshold": 0, "rate": 0.015},
+                 "title": "일본 여행·출장 허브" if lang == "ko" else "Japan Travel & Business Hub",
+                 "local": "鹿児島 旅帖"},
+        "cities": [city],
+        "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic} for k, n, en_, ic in CAT_JP],
+        "areas": [{"key": a, "name": AREA_KO[a]} for a in ("city", "sakura", "south", "north", "island")]
+                 if lang == "ko" else
+                 [{"key": a, "name": n} for a, n in (("city", "City & Kinko Bay"), ("sakura", "Sakurajima & Osumi"),
+                                                     ("south", "Ibusuki & Satsuma peninsula"), ("north", "Kirishima & the north"),
+                                                     ("island", "Yakushima & the islands"))],
+        "grades": {"1": "1등급 · 꼭 가야 할 곳" if lang == "ko" else "Grade 1 · must see",
+                   "2": "2등급 · 추천" if lang == "ko" else "Grade 2 · recommended",
+                   "3": "3등급 · 여유·취향" if lang == "ko" else "Grade 3 · spare time"},
+        "places": places,
+        "quick": QUICK_KO["jp"] if lang == "ko" else en["quick"],
+        "checklist": [],
+        "presets": [],
+        "guides": guide_scope(build_guides(load("guides.json"), lang, "jp", CITY_JP), CITY_JP),
+        "faq": [],
+        "sos": [],
+        "phrases": [],
+        "rateHistory": [],
+    }
+    if lang == "ko":
+        ck = fk["ck"]
+        half = len(ck) // 2
+        data["checklist"] = [
+            {"group": "출발 전", "items": [{"id": i["id"], "label": strip_html(i["label"]), "note": strip_html(i["note"])} for i in ck[:22]]},
+            {"group": "도착 후", "items": [{"id": i["id"], "label": strip_html(i["label"]), "note": strip_html(i["note"])} for i in ck[22:]]},
+        ]
+        data["sos"] = [{"number": n, "label": l, "note": nt} for n, l, nt in SOS_KO["jp"]]
+        data["phrases"] = [{"local": p["local"], "say": p["say"], "meaning": PHRASE_KO["jp"][i]}
+                           for i, p in enumerate(en["phrases"])]
+        data["faq"] = [{"q": q, "a": a} for q, a in FAQ_KO["jp"]]
+        data["rateHistory"] = []
+    else:
+        data["checklist"] = en["checklist"]
+        data["sos"] = en["sos"]
+        data["phrases"] = [{"local": p["local"], "say": p["say"], "meaning": p["en"]} for p in en["phrases"]]
+        data["faq"] = en["faq"]
+    for p in en["presets"]:
+        if lang == "ko":
+            t, sub, days = PRESET_KO[p["id"]]
+            data["presets"].append({
+                "id": p["id"], "mode": p["mode"], "city": None, "title": t, "sub": sub,
+                "days": [{"title": days[i] if i < len(days) else d["title"], "items": d["items"]}
+                         for i, d in enumerate(p["days"])],
+            })
+        else:
+            data["presets"].append(p)
+    return data
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for lang in ("ko", "en"):
+        for country, fn in (("cn", build_cn), ("jp", build_jp)):
+            data = fn(lang)
+            path = os.path.join(OUT, f"{lang}-{country}.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+            n_places = len(data["places"])
+            n_guides = len(data["guides"])
+            print(f"{lang}-{country}: {n_places} places, {n_guides} guides, "
+                  f"{len(data['checklist'])} checklist groups, {len(data['presets'])} presets, "
+                  f"{os.path.getsize(path)//1024}KB")
+
+
+if __name__ == "__main__":
+    main()
