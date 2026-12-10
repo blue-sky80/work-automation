@@ -17,6 +17,7 @@
   /* the draft pages split traveller and resident setup, split outbound/return and
      take the dates from a calendar; the live hubs keep the earlier planner */
   var V2 = !!BOOT.planner2;
+  var OFFLINE = !!BOOT.offline;   /* in the app nothing outside the page loads: skip the CDN map */
   var MAX_DAYS = 30;       /* the calendar decides the length, so the counter follows it up here */
   var LOCALE = LANG === "en" ? "en-US" : "ko-KR";
   var nf = function (n, d) {
@@ -568,7 +569,7 @@
     $$("svg", art).forEach(function (s, i) { s.classList.toggle("on", i === D.cities.findIndex(function (x) { return x.key === state.city; })); });
     $$("#regionbar").forEach(function (r) {
       var active = $('#rgSwitch button[aria-pressed="true"]');
-      if (active && active.scrollIntoView) { try { active.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {} }
+      if (active && active.scrollIntoView) { try { active.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {} }
     });
   }
 
@@ -2436,7 +2437,7 @@
       clearTimeout(rt);
       rt = setTimeout(function () { if (map) map.invalidateSize({ animate: false, pan: false }); if (pending) show(pending); }, 160);
     });
-    function start() { setTimeout(function () { tryLib(0); }, 40); }
+    function start() { if (OFFLINE) return; setTimeout(function () { tryLib(0); }, 40); }
     if (document.readyState === "complete" || document.readyState === "interactive") start();
     else document.addEventListener("DOMContentLoaded", start);
     return { show: show, get map() { return map; } };
