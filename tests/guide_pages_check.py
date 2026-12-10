@@ -25,7 +25,7 @@ SITE = "https://opennoteworks.com"
 ADS_CLIENT = "ca-pub-6474545957773014"
 
 REGIONS = [
-    {"key": "china", "dir": "apps/china/xian-shanghai", "guides": 39, "name": "시안·상하이"},
+    {"key": "china", "dir": "apps/china/xian-shanghai", "guides": 40, "name": "시안·상하이"},
     {"key": "japan", "dir": "apps/japan/kagoshima", "guides": 13, "name": "가고시마"},
 ]
 
@@ -194,7 +194,7 @@ def main(argv: list[str] | None = None) -> int:
     ck("sitemap 전부 https", all(u.startswith("https://opennoteworks.com/") for u in locs))
     missing_files = [u for u in locs if web_to_file(u) is None or not (web_to_file(u)).is_file()]
     ck("sitemap 모든 URL의 파일 존재", not missing_files, str(missing_files[:3]))
-    eq("sitemap 한국어 가이드 수", len([u for u in ko_locs if "/guides/" in u and not u.endswith("/guides/")]), 52)
+    eq("sitemap 한국어 가이드 수", len([u for u in ko_locs if "/guides/" in u and not u.endswith("/guides/")]), 53)
     eq("sitemap 영어 가이드 수", len([u for u in en_locs if "/guides/" in u and not u.endswith("/guides/")]), 52)
     bad_lastmod = [
         el.findtext("sm:lastmod", namespaces=ns)
