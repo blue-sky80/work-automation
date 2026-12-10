@@ -309,7 +309,7 @@
   var startDow = parseInt(LS.get("dow", "1"), 10);
   var days = parseInt(LS.get("days", "2"), 10);
   var DOW = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  function presetList() { return (H.presets || []).filter(function (p) { return p.mode === mode; }); }
+  function presetList() { return (H.presets || []).filter(function (p) { return p.mode === mode && (!p.city || p.city === cityKey); }); }
   function renderPlanner() {
     paintModeChips();
     var host = $("#courseList");
@@ -338,7 +338,7 @@
   document.addEventListener("click", function (e) {
     var c = e.target.closest && e.target.closest("[data-course]");
     if (!c) return;
-    var p = (H.presets || []).filter(function (x) { return x.id === c.getAttribute("data-course"); })[0];
+    var p = (H.presets || []).filter(function (x) { return x.id === c.getAttribute("data-course") && (!x.city || x.city === cityKey); })[0];
     if (!p) return;
     plan = [];
     p.days.forEach(function (d) { d.items.forEach(function (id) { plan.push(id); }); });
