@@ -658,10 +658,14 @@ def build_cn(lang):
             base["desc"] = dedupe_sents(base["desc"])
             base["opts"] = en_opts(opts.get(pid, []), OPT_EN["cn"])
         places.append(base)
+    # the daily rate job only appends to RATE_HISTORY; the hub's rate follows its
+    # latest point, so no number has to be edited here by hand
+    rh = ko.get("RATE_HISTORY") or []
+    cny_rate = round(float(rh[-1]["r"]), 1) if rh else 197.4
     data = {
         "lang": lang, "country": "cn",   # noqa: E501
         "meta": {"key": "cn", "flag": "🇨🇳", "name": "중국" if lang == "ko" else "China",
-                 "currency": {"code": "CNY", "symbol": "¥", "rate": 197.4, "label": "위안" if lang == "ko" else "yuan"},
+                 "currency": {"code": "CNY", "symbol": "¥", "rate": cny_rate, "label": "위안" if lang == "ko" else "yuan"},
                  "fee": {"mode": "platform", "threshold": 200, "rate": 0.03},
                  "title": "중국 여행·출장 허브" if lang == "ko" else "China Travel & Business Hub",
                  "local": "西安 · 上海 · 青岛 · 烟台 旅帖"},
