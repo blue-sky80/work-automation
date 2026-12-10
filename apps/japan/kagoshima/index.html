@@ -667,6 +667,29 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
 /* ===== 공통 상단 메뉴 끝 ===== */
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6474545957773014" crossorigin="anonymous"></script>
+
+<style id="mptiles-css">
+/* ===== 실제 도로 지도(Leaflet · OpenStreetMap) ===== */
+.mp-map{position:absolute; inset:0; z-index:0; background:#e7eef0; opacity:0; transition:opacity .25s}
+html.map-live .mp-map{opacity:1}
+.mp-map .leaflet-container{width:100%; height:100%; background:transparent; font:inherit}
+.mp-map .leaflet-control-attribution{font-size:9.5px; line-height:1.35; background:rgba(255,255,255,.84); color:#3d4440; padding:1px 5px; white-space:nowrap}
+.mp-map .leaflet-control-attribution a{color:#8a3b2f}
+#mpSvg{position:relative; z-index:1; background:transparent}
+html.map-live #mpWorld .mpsea,
+html.map-live #mpWorld .mpland,
+html.map-live #mpWorld .mpcoast,
+html.map-live #mpWorld .mpgrid,
+html.map-live #mpWorld .mprail,
+html.map-live #mpWorld .mproad,
+html.map-live #mpWorld .mpferry,
+html.map-live #mpWorld .mplabel,
+html.map-live #mpWorld .mpminor{display:none}
+html.near-off .pins .pin:not(.sel):not(.origin){display:none}
+.mp-credit{margin:6px 0 0; text-align:center; font-size:10px; color:var(--ink2); letter-spacing:.01em}
+.mp-credit a{color:var(--ink); text-decoration:underline}
+@media (max-width:460px){ .mp-credit{font-size:9.5px} }
+</style>
 </head>
 <body>
 <div class="fn-top">
@@ -1015,12 +1038,14 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
       <button id="mpDrive" aria-pressed="false">자차</button>
     </div>
     <button class="btn sm" id="mpGeo">현재 위치</button>
+    <button class="btn sm" id="mpNear" aria-pressed="true">주변 장소 보기</button>
     <span class="small" id="mpZoomLabel">1.0x</span>
   </div>
 
   <div class="mplayout">
     <div class="mpcol">
       <div class="mpstage" id="mpStage">
+        <div class="mp-map" id="mpMap" aria-hidden="true"></div>
         <svg id="mpSvg" viewBox="0 0 1000 1250" role="img" aria-label="가고시마·사쿠라지마·이부스키·기리시마·야쿠시마 좌표 지도">
           <g id="mpWorld"></g>
         </svg>
@@ -1033,6 +1058,7 @@ footer .seal{display:inline-flex; align-items:center; gap:8px; font-family:Hahml
           <button id="mpFit" aria-label="처음 위치로" style="font-size:11px">1x</button>
         </div>
       </div>
+      <p class="mp-credit">실제 도로·건물·철도 지도 · 지도 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p>
       <div class="mplegend" id="mpLegend"></div>
     </div>
     <div class="mpside">
@@ -4679,10 +4705,21 @@ var MB = { lon0:130.12, lon1:131.12, lat0:30.20, lat1:32.12 };
 try{ window.KGMB = MB; }catch(e){}
 var KKM = 111.0;
 var COSLAT = Math.cos(31.15 * Math.PI / 180);
-var WW = (MB.lon1 - MB.lon0) * KKM * COSLAT;   // km
-var HH = (MB.lat1 - MB.lat0) * KKM;             // km
+function mercDeg(lat){                       /* 위도 → 머케이터 y(도 단위) */
+  var r = lat * Math.PI / 180;
+  return Math.log(Math.tan(Math.PI/4 + r/2)) * 180 / Math.PI;
+}
+function invMercDeg(v){
+  return (2 * Math.atan(Math.exp(v * Math.PI / 180)) - Math.PI/2) * 180 / Math.PI;
+}
+var WW = (MB.lon1 - MB.lon0) * KKM * COSLAT;              // km (경도 폭)
+var HH = (mercDeg(MB.lat1) - mercDeg(MB.lat0)) * KKM * COSLAT;  // km (머케이터 세로)
 function prj(lat, lon){
-  return [ (lon - MB.lon0) * KKM * COSLAT, (MB.lat1 - lat) * KKM ];
+  return [ (lon - MB.lon0) * KKM * COSLAT, (mercDeg(MB.lat1) - mercDeg(lat)) * KKM * COSLAT ];
+}
+function invPrj(x, y){
+  return { lon: MB.lon0 + x / (KKM * COSLAT),
+           lat: invMercDeg(mercDeg(MB.lat1) - y / (KKM * COSLAT)) };
 }
 function pathFrom(coords, close){
   return coords.map(function(c,i){
@@ -4742,6 +4779,11 @@ mp.base = Math.min(VW / WW, VH / HH);
 mp.zmin = mp.base;
 mp.zmax = mp.base * 6;
 
+window.MPCORE = {
+  view: function(){ return { tx: mp.tx, ty: mp.ty, s: mp.s }; },
+  size: function(){ return { VW: VW, VH: VH }; },
+  inv: invPrj
+};
 function mpApply(){
   var w = $("#mpWorld");
   if(w) w.setAttribute("transform", "translate(" + mp.tx.toFixed(2) + "," + mp.ty.toFixed(2) + ") scale(" + mp.s.toFixed(4) + ")");
@@ -4751,6 +4793,7 @@ function mpApply(){
     if(fs) t.setAttribute("font-size", (fs * f).toFixed(2));
   });
   paintPins();
+  if(window.MPTILES) window.MPTILES.sync();
   var lab = $("#mpZoomLabel");
   if(lab) lab.textContent = (mp.s / mp.base).toFixed(1) + "x";
   var sc = $("#mpScale");
@@ -6492,5 +6535,110 @@ else boot();
 })();
 </script>
 <!-- SPOT-REVIEWS:END -->
+
+<script id="mptiles-js">
+/* ===== 실제 도로·주변 정보 지도 (Leaflet + OpenStreetMap) =====
+   웹에서는 실제 타일을 깔고, 타일·라이브러리를 받을 수 없는 환경(앱 미니앱 등)에서는 기존 SVG 지도를 그대로 쓴다. */
+(function(){
+  var TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  var ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+  var LIBS = [
+    ["https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"],
+    ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"]
+  ];
+  var map = null, layer = null, ready = false, box = null, lastW = 0, lastH = 0;
+
+  function addCss(href){ var l=document.createElement("link"); l.rel="stylesheet"; l.href=href; l.crossOrigin=""; document.head.appendChild(l); }
+  function addJs(src, ok, fail){ var sc=document.createElement("script"); sc.src=src; sc.async=true; sc.onload=ok; sc.onerror=fail; document.head.appendChild(sc); }
+  function tryLib(i){
+    if(i >= LIBS.length) return;
+    addJs(LIBS[i][0], function(){ addCss(LIBS[i][1]); boot(); }, function(){ tryLib(i + 1); });
+  }
+  function boot(){
+    if(!window.L || map) return;
+    box = document.getElementById("mpMap");
+    if(!box) return;
+    try{
+      map = L.map(box, {
+        zoomControl: false, attributionControl: true, zoomSnap: 0, zoomDelta: 0.25,
+        dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false,
+        boxZoom: false, keyboard: false, inertia: false, zoomAnimation: false, fadeAnimation: false,
+        markerZoomAnimation: false, preferCanvas: true, minZoom: 3, maxZoom: 19
+      });
+      if(map.attributionControl) map.attributionControl.setPrefix("");
+      layer = L.tileLayer(TILE_URL, { maxZoom: 19, attribution: ATTR, crossOrigin: true });
+      layer.addTo(map);
+      ready = true;
+      document.documentElement.classList.add("map-live");
+      sync(true);
+    }catch(e){ map = null; ready = false; }
+  }
+  function camGeo(){
+    var C = window.MPCORE; if(!C) return null;
+    var v = C.view(), sz = C.size();
+    if(!v || !sz || !v.s) return null;
+    var svg = document.getElementById("mpSvg");
+    if(!svg) return null;
+    var r = svg.getBoundingClientRect();
+    if(!r.width || !r.height) return null;
+    var wx0 = (0 - v.tx) / v.s, wx1 = (sz.VW - v.tx) / v.s;
+    var wy0 = (0 - v.ty) / v.s, wy1 = (sz.VH - v.ty) / v.s;
+    var a = C.inv(wx0, wy0), b = C.inv(wx1, wy1);
+    return { lat0: Math.min(a.lat, b.lat), lat1: Math.max(a.lat, b.lat),
+             lon0: Math.min(a.lon, b.lon), lon1: Math.max(a.lon, b.lon) };
+  }
+  function fitBox(){
+    if(!map || !box) return;
+    var svg = document.getElementById("mpSvg"), stage = svg && svg.parentNode;
+    if(!svg || !stage) return;
+    var sr = svg.getBoundingClientRect(), pr = stage.getBoundingClientRect();
+    if(!sr.width || !sr.height) return;
+    box.style.left = (sr.left - pr.left) + "px";
+    box.style.top = (sr.top - pr.top) + "px";
+    box.style.width = sr.width + "px";
+    box.style.height = sr.height + "px";
+    if(Math.abs(sr.width - lastW) > 1 || Math.abs(sr.height - lastH) > 1){
+      lastW = sr.width; lastH = sr.height;
+      map.invalidateSize({ animate: false, pan: false });
+    }
+  }
+  function sync(force){
+    if(!ready || !map) return;
+    var g = camGeo(); if(!g) return;
+    fitBox();
+    if(!(g.lon1 - g.lon0 > 1e-6)) return;
+    try{ map.fitBounds([[g.lat0, g.lon0], [g.lat1, g.lon1]], { animate: false, padding: [0, 0] }); }catch(e){}
+  }
+  window.MPTILES = { sync: sync, get map(){ return map; } };
+
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest("#tab-5")) setTimeout(function(){ sync(true); }, 60);
+  }, true);
+  var rt = 0;
+  window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ sync(true); }, 150); });
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) sync(true); });
+
+  var near = document.getElementById("mpNear");
+  if(near){
+    var on = true;
+    try{ on = localStorage.getItem("kg.map.near") !== "0"; }catch(err){}
+    document.documentElement.classList.toggle("near-off", !on);
+    near.setAttribute("aria-pressed", on ? "true" : "false");
+    near.addEventListener("click", function(){
+      var now = !(near.getAttribute("aria-pressed") === "true");
+      near.setAttribute("aria-pressed", now ? "true" : "false");
+      document.documentElement.classList.toggle("near-off", !now);
+      try{ localStorage.setItem("kg.map.near", now ? "1" : "0"); }catch(err){}
+    });
+  }
+
+  if(document.readyState === "complete" || document.readyState === "interactive"){
+    setTimeout(function(){ tryLib(0); }, 30);
+  } else {
+    document.addEventListener("DOMContentLoaded", function(){ setTimeout(function(){ tryLib(0); }, 30); });
+  }
+})();
+</script>
 </body>
 </html>
