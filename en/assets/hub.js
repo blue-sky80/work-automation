@@ -39,6 +39,7 @@
 
   /* ---------------- city ---------------- */
   function paintCity() {
+    document.body.setAttribute("data-city", cityKey);
     $$("#rgSwitch button").forEach(function (b) {
       b.classList.toggle("on", b.getAttribute("data-city") === cityKey);
       b.setAttribute("aria-pressed", b.getAttribute("data-city") === cityKey ? "true" : "false");

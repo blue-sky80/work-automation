@@ -140,6 +140,11 @@ def render(hub: str) -> None:
     static_cards = "\n".join(card(p, meta) for p in meta["places"])
     static_guides = "\n".join(guide_item(g, meta, cfg["guide_base"]) for g in meta["guides"])
     static_faq = "\n".join(f'<details class="faq"><summary>{esc(f["q"])}</summary><div class="a">{esc(f["a"])}</div></details>' for f in meta["faq"])
+    hero_art = ""
+    if hub == "china":
+        art_file = DATA / "china_hero_art.html"
+        if art_file.exists():
+            hero_art = art_file.read_text(encoding="utf-8").strip()
     hero_pills = "".join(
         f'<span class="pill">{p}</span>' for p in meta.get("heroPills", [])
     )
@@ -214,7 +219,9 @@ def render(hub: str) -> None:
     <span class="pill">prices &amp; hours · Dec 2026</span>
     {hero_pills}
   </div>
-</div></header>
+</div>
+{hero_art}
+</header>
 
 <nav class="tabbar" aria-label="Tools"><div class="wrap tabbar-inner">
   <button class="tab" id="tab-1" role="tab" aria-selected="true"><span class="tn">01</span> Money</button>

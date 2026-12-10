@@ -65,6 +65,25 @@ header.hero{padding:22px 0 6px;text-align:center}
 .hero-meta .pill{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--card2);color:var(--ink2)}
 .hero-meta .pill b{color:var(--red2)}
 
+/* ---------- hero art (city illustration band) ---------- */
+.hero-art{position:relative;height:124px;margin-top:16px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line);overflow:hidden}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%;display:none;animation:heroFade .45s ease both}
+.hero-art svg.ha-xian{display:block}
+body[data-city="sh"] .hero-art svg.ha-xian,
+body[data-city="qd"] .hero-art svg.ha-xian,
+body[data-city="yt"] .hero-art svg.ha-xian{display:none}
+body[data-city="sh"] .hero-art svg.ha-sh{display:block}
+body[data-city="qd"] .hero-art svg.ha-qd{display:block}
+body[data-city="yt"] .hero-art svg.ha-yt{display:block}
+@keyframes heroFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-art svg{animation:none}}
+@media (max-width:520px){.hero-art{height:104px}}
+@media (prefers-color-scheme:dark){
+  body[data-city="sh"] .hero-art svg.ha-sh{filter:brightness(1.95) saturate(.95)}
+  body[data-city="qd"] .hero-art svg.ha-qd,
+  body[data-city="yt"] .hero-art svg.ha-yt{filter:brightness(1.45) saturate(1.05);opacity:.62}
+}
+
 /* ---------- tabs ---------- */
 nav.tabbar{position:sticky;top:48px;z-index:35;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(8px);margin-top:14px}
