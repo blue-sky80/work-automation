@@ -112,6 +112,15 @@ def page(hub: str, cfg: dict, *, title: str, desc: str, canonical: str, ko: str,
     return out
 
 
+def paras(text: str) -> str:
+    """One <p> per blank-line-separated block; an empty field keeps its empty <p>
+    so a short guide still renders exactly as it did before."""
+    blocks = [b.strip() for b in (text or "").split("\n\n") if b.strip()]
+    if not blocks:
+        return "<p></p>"
+    return "".join(f"<p>{esc(b)}</p>" for b in blocks)
+
+
 def build(hub: str) -> None:
     cfg = HUBS[hub]
     meta = json.loads((DATA / cfg["meta"]).read_text(encoding="utf-8"))
@@ -149,8 +158,8 @@ def build(hub: str) -> None:
 <h1>{esc(g["title"])}</h1>
 <p class="lead">{esc(g["summary"])}</p></section>
 <article class="card gbody">
-<p>{esc(g.get("body", ""))}</p>
-<p>{esc(g.get("more", ""))}</p>
+{paras(g.get("body", ""))}
+{paras(g.get("more", ""))}
 </article>
 <h2 style="font-family:var(--display);font-size:19px;margin:18px 0 4px">Places in this guide</h2>
 {place_cards(g.get("places", []))}

@@ -211,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
     missing_files = [u for u in locs if web_to_file(u) is None or not (web_to_file(u)).is_file()]
     ck("sitemap 모든 URL의 파일 존재", not missing_files, str(missing_files[:3]))
     eq("sitemap 한국어 가이드 수", len([u for u in ko_locs if "/guides/" in u and not u.endswith("/guides/")]), 83)
-    eq("sitemap 영어 가이드 수", len([u for u in en_locs if "/guides/" in u and not u.endswith("/guides/")]), 82)
+    eq("sitemap 영어 가이드 수", len([u for u in en_locs if "/guides/" in u and not u.endswith("/guides/")]), 83)
     bad_lastmod = [
         el.findtext("sm:lastmod", namespaces=ns)
         for el in tree.getroot().findall("sm:url", ns)
