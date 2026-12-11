@@ -45,3 +45,7 @@ Thumbs.db
 # --- 판촉물 견적관리 앱 데이터 ---
 apps/promo-quote/data/
 *.db
+
+# --- 팀원 관리 앱 데이터 (인사정보: 커밋 금지) ---
+apps/team-manager/data/
+apps/team-manager/output/
