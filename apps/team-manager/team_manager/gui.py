@@ -107,6 +107,29 @@ TAB_TITLES = (
     "⑥ 특이사항",
 )
 
+# --- 디자인 토큰 -------------------------------------------------------------
+# 화면 전체가 이 값만 씁니다. 새 크기·새 간격을 만들지 마세요.
+#
+# 글자 4단계
+FONT_TITLE_PT = 15     # 화면 제목 · 팀원 이름 · 모달 제목 (Bold)
+FONT_SECTION_PT = 11   # 섹션 제목 · 요약 문구 · 칩 값 (Bold)
+FONT_BODY_PT = 10      # 본문 · 표 내용 · 버튼 · 입력칸 (표 헤더는 Bold)
+FONT_SMALL_PT = 9      # 라벨 · 보조 설명 · 힌트
+#
+# 간격(px, 96dpi 기준 — DPI 배율만큼 자동으로 커집니다)
+ROW_HEIGHT = 32        # 모든 표의 행 높이
+PAD_SECTION = 14       # 카드(섹션) 안쪽 여백
+GAP_SECTION = 12       # 섹션과 섹션 사이
+GAP_GRID = 8           # 같은 섹션 안 위젯 사이
+GAP_PAGE = 18          # 탭·화면 바깥 여백
+BUTTON_PAD = (14, 7)   # 모든 버튼의 안쪽 여백
+FIELD_MIN = 92         # 입력칸 라벨 열의 최소 폭
+FIELD_PAD_Y = 3        # 입력칸 위아래 여백
+FIELD_CHARS = 24       # 입력칸 기본 글자 폭
+TOOLBAR_HEIGHT = 38    # 상단 툴바(요약 + 버튼) 높이 — 6개 탭 공통
+
+# 표 정렬 규칙: 글자=w(왼쪽) · 숫자=e(오른쪽) · 날짜/등급/상태=center
+
 
 # --- 화면 없이도 쓸 수 있는 도우미 -------------------------------------------
 
@@ -357,7 +380,11 @@ def open_path(path: str | Path) -> bool:
 
 
 def _enable_windows_dpi() -> None:
-    """윈도우 고해상도 화면에서 글자가 흐려지지 않게."""
+    """윈도우 고해상도 화면에서 글자가 흐려지지 않게 (Tk 창 생성 전에 호출).
+
+    배율 자체는 창을 만든 뒤 ``TeamManagerApp._setup_scale()`` 이 읽어서
+    글자와 행 높이·여백에 똑같이 적용합니다.
+    """
     if platform.system() != "Windows":
         return
     try:  # pragma: no cover - Windows 전용
@@ -444,6 +471,9 @@ class FieldDialog(_DialogBase):
         data = FieldDialog.show(self, "팀원 추가", fields)
         if data is None:      # 취소
             ...
+
+    라벨 폭·입력칸 폭·힌트 위치·버튼 배치는 모든 모달에서 같습니다.
+    항목이 많아 화면 높이를 넘으면 입력 영역만 스크롤되고, 창 밖으로 잘리지 않습니다.
     """
 
     def __init__(
@@ -453,36 +483,68 @@ class FieldDialog(_DialogBase):
         fields: Sequence[dict[str, Any]],
         intro: str = "",
         ok_text: str = "저장",
-        width: int = 520,
+        width: int = 600,
     ) -> None:
         super().__init__(master)
         self.result: dict[str, str] | None = None
         self._fields = list(fields)
         self._vars: dict[str, Any] = {}
         self._texts: dict[str, Any] = {}
+        self._font_body = (self._pick_family(), FONT_BODY_PT)
+        try:
+            self._scale = max(1.0, min(3.0, float(self.winfo_fpixels("1i")) / 96.0))
+        except Exception:  # pragma: no cover
+            self._scale = 1.0
 
         self.title(title)
         self.configure(background=CARD)
         self.resizable(False, False)
         self.transient(master)
-        body = ttk.Frame(self, style="Card.TFrame", padding=(22, 18))
+
+        pad = self.px(22)
+        body = ttk.Frame(
+            self, style="Card.TFrame",
+            padding=(pad, pad, pad, pad - self.px(4)),
+        )
         body.pack(fill="both", expand=True)
 
-        ttk.Label(body, text=title, style="H2.TLabel").pack(anchor="w")
+        ttk.Label(body, text=title, style="H1.TLabel").pack(anchor="w")
         if intro:
             ttk.Label(
                 body,
                 text=intro,
                 style="MutedOnCard.TLabel",
                 justify="left",
-                wraplength=width - 60,
-            ).pack(anchor="w", pady=(4, 10))
+                wraplength=self.px(560),
+            ).pack(anchor="w", pady=(self.px(6), self.px(12)))
         else:
-            ttk.Frame(body, style="Card.TFrame", height=8).pack()
+            ttk.Frame(body, style="Card.TFrame", height=self.px(10)).pack()
 
-        form = ttk.Frame(body, style="Card.TFrame")
-        form.pack(fill="both", expand=True)
-        form.grid_columnconfigure(0, minsize=96)
+        holder = ttk.Frame(body, style="Card.TFrame")
+        holder.pack(fill="both", expand=True)
+        holder.grid_columnconfigure(0, weight=1)
+        holder.grid_rowconfigure(0, weight=1)
+
+        self._canvas = tk.Canvas(
+            holder, background=CARD, highlightthickness=0, borderwidth=0, height=self.px(20)
+        )
+        self._vbar = ttk.Scrollbar(holder, orient="vertical", command=self._canvas.yview)
+        self._canvas.configure(yscrollcommand=self._vbar.set)
+        self._canvas.grid(row=0, column=0, sticky="nsew")
+
+        form = ttk.Frame(self._canvas, style="Card.TFrame")
+        self._form = form
+        self._window = self._canvas.create_window((0, 0), window=form, anchor="nw")
+        form.bind(
+            "<Configure>",
+            lambda _event: self._canvas.configure(scrollregion=self._canvas.bbox("all")),
+        )
+        self._canvas.bind(
+            "<Configure>", lambda event: self._canvas.itemconfigure(self._window, width=event.width)
+        )
+
+        form.grid_columnconfigure(0, minsize=self.px(116))
+        form.grid_columnconfigure(1, minsize=self.px(260))
 
         first_entry: Any = None
         for row, spec in enumerate(self._fields):
@@ -493,24 +555,27 @@ class FieldDialog(_DialogBase):
                 form,
                 text=label + (" *" if spec.get("required") else ""),
                 style="FieldLabel.TLabel",
-            ).grid(row=row, column=0, sticky="nw", padx=(0, 12), pady=(6, 6))
+            ).grid(
+                row=row, column=0, sticky="nw" if kind == "text" else "w",
+                padx=(0, self.px(12)), pady=(self.px(7), self.px(7)),
+            )
             default = str(spec.get("default", ""))
-            width_px = int(spec.get("width", 30))
             if kind == "text":
                 widget = tk.Text(
                     form,
                     height=int(spec.get("height", 3)),
-                    width=width_px,
+                    width=34,
                     wrap="word",
-                    font=(str(spec.get("font_family", "Malgun Gothic")), 10),
+                    font=self._body_font(),
                     background="#FFFFFF",
                     foreground=INK,
                     relief="flat",
                     highlightthickness=1,
                     highlightbackground=LINE,
                     highlightcolor=ACCENT,
-                    padx=8,
-                    pady=6,
+                    insertbackground=INK,
+                    padx=self.px(10),
+                    pady=self.px(8),
                 )
                 widget.insert("1.0", default)
                 self._texts[key] = widget
@@ -521,52 +586,125 @@ class FieldDialog(_DialogBase):
                     textvariable=var,
                     values=[str(v) for v in spec.get("values", [])],
                     state="readonly" if spec.get("readonly", True) else "normal",
-                    width=width_px,
+                    width=30,
+                    font=self._body_font(),
                 )
                 self._vars[key] = var
                 if first_entry is None:
                     first_entry = widget
             else:
                 var = tk.StringVar(value=default)
-                widget = ttk.Entry(form, textvariable=var, width=width_px)
+                widget = ttk.Entry(form, textvariable=var, width=30, font=self._body_font())
                 self._vars[key] = var
                 if first_entry is None:
                     first_entry = widget
 
-            widget.grid(row=row, column=1, sticky="w", pady=(6, 6))
+            widget.grid(
+                row=row, column=1, sticky="ew", pady=(self.px(7), self.px(7))
+            )
             hint = str(spec.get("hint", ""))
             if hint:
                 ttk.Label(
-                    form, text=hint, style="Hint.TLabel", justify="left", wraplength=180
-                ).grid(row=row, column=2, sticky="w", padx=(10, 0))
+                    form, text=hint, style="Hint.TLabel", justify="left",
+                    wraplength=self.px(200),
+                ).grid(
+                    row=row, column=2, sticky="nw" if kind == "text" else "w",
+                    padx=(self.px(12), 0),
+                )
 
         buttons = ttk.Frame(body, style="Card.TFrame")
-        buttons.pack(fill="x", pady=(16, 0))
+        buttons.pack(fill="x", pady=(self.px(14), 0))
         ttk.Button(buttons, text="취소", command=self._cancel, style="Ghost.TButton").pack(
             side="right"
         )
         ttk.Button(buttons, text=ok_text, command=self._ok, style="Primary.TButton").pack(
-            side="right", padx=(0, 8)
+            side="right", padx=(0, self.px(8))
         )
 
         self.protocol("WM_DELETE_WINDOW", self._cancel)
         self.bind("<Escape>", lambda _event: self._cancel())
-        self._center(master, width)
+        self._fit(master, width)
+        for widget in self._wheel_targets(self._form):
+            for sequence in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+                widget.bind(sequence, self._on_wheel, add="+")
         if first_entry is not None:
             first_entry.focus_set()
         self.grab_set()
 
     # --- 내부 -------------------------------------------------------------
 
-    def _center(self, master: Any, width: int) -> None:
-        self.update_idletasks()
+    def px(self, value: float) -> int:
+        """96dpi 기준 픽셀 값을 이 창의 DPI 배율로 환산합니다."""
+        return int(round(value * getattr(self, "_scale", 1.0)))
+
+    def _pick_family(self) -> str:
         try:
-            height = max(self.winfo_reqheight(), 200)
-            x = master.winfo_rootx() + max(0, (master.winfo_width() - width) // 2)
-            y = master.winfo_rooty() + max(0, (master.winfo_height() - height) // 3)
-            self.geometry(f"{width}x{height}+{x}+{y}")
+            available = set(tkfont.families(self))
+        except Exception:  # pragma: no cover
+            available = set()
+        for name in (
+            "Malgun Gothic", "맑은 고딕", "Segoe UI", "Apple SD Gothic Neo",
+            "Noto Sans CJK KR", "NanumGothic", "DejaVu Sans",
+        ):
+            if name in available:
+                return name
+        return "TkDefaultFont"
+
+    def _body_font(self) -> tuple[str, int]:
+        return self._font_body
+
+    @staticmethod
+    def _wheel_targets(widget: Any):  # pragma: no cover - 화면 위젯 순회
+        yield widget
+        for child in widget.winfo_children():
+            yield from FieldDialog._wheel_targets(child)
+
+    def _on_wheel(self, event: Any) -> str:
+        if self._vbar.winfo_ismapped():
+            number = getattr(event, "num", None)
+            if number == 4:
+                step = -1
+            elif number == 5:
+                step = 1
+            else:
+                step = -1 if getattr(event, "delta", 0) > 0 else 1
+            self._canvas.yview_scroll(step, "units")
+        return "break"
+
+    def _fit(self, master: Any, preferred_width: int) -> None:
+        """내용에 맞춰 창 크기를 정합니다. 힌트가 잘리거나 버튼이 가려지지 않게."""
+        self.update_idletasks()
+        form_width = self._form.winfo_reqwidth()
+        form_height = self._form.winfo_reqheight()
+        other_height = self.winfo_reqheight() - self._canvas.winfo_reqheight()
+
+        try:
+            screen_height = self.winfo_screenheight()
+            screen_width = self.winfo_screenwidth()
+        except Exception:  # pragma: no cover - 화면 정보가 없는 환경
+            screen_height, screen_width = 900, 1400
+        max_height = screen_height - 140
+        need_height = other_height + form_height
+        scroll = need_height > max_height
+        canvas_height = max(160, max_height - other_height) if scroll else form_height
+
+        if scroll:
+            self._vbar.grid(row=0, column=1, sticky="ns")
+        self._canvas.configure(width=form_width, height=canvas_height)
+        self._canvas.itemconfigure(self._window, width=form_width)
+        self.update_idletasks()
+
+        final_width = max(preferred_width, self.winfo_reqwidth())
+        final_height = other_height + canvas_height
+
+        try:
+            x = master.winfo_rootx() + max(0, (master.winfo_width() - final_width) // 2)
+            y = master.winfo_rooty() + max(0, (master.winfo_height() - final_height) // 3)
         except Exception:
-            self.geometry(f"{width}x400")
+            x = y = 80
+        x = max(10, min(x, screen_width - final_width - 10))
+        y = max(10, min(y, screen_height - final_height - 40))
+        self.geometry(f"{final_width}x{final_height}+{x}+{y}")
 
     def _collect(self) -> dict[str, str]:
         data: dict[str, str] = {}
@@ -603,7 +741,7 @@ class FieldDialog(_DialogBase):
         fields: Sequence[dict[str, Any]],
         intro: str = "",
         ok_text: str = "저장",
-        width: int = 520,
+        width: int = 600,
     ) -> dict[str, str] | None:
         dialog = cls(master, title, fields, intro=intro, ok_text=ok_text, width=width)
         master.wait_window(dialog)
@@ -632,6 +770,7 @@ class TeamManagerApp(_AppBase):
         self.search_var = tk.StringVar()
         self.part_var = tk.StringVar(value=PART_ALL)
 
+        self._setup_scale()
         self._setup_fonts()
         self._setup_style()
         self._build_window()
@@ -644,6 +783,28 @@ class TeamManagerApp(_AppBase):
             self.after(120, self._first_run_prompt)
 
     # --- 초기 설정 --------------------------------------------------------
+
+    def _setup_scale(self) -> None:
+        """DPI 배율을 읽어 픽셀 토큰을 같은 비율로 키웁니다.
+
+        글자는 pt 단위라 tk scaling이 알아서 키우고, 행 높이·여백처럼 px로 적은
+        값은 ``px()``로 배율을 곱해 써서 글자와 행 높이가 어긋나지 않게 합니다.
+        """
+        try:
+            dpi = float(self.winfo_fpixels("1i"))
+        except Exception:
+            dpi = 96.0
+        if dpi <= 0:
+            dpi = 96.0
+        self.dpi_scale = max(1.0, min(3.0, dpi / 96.0))
+        try:
+            self.tk.call("tk", "scaling", dpi / 72.0)
+        except Exception:
+            pass
+
+    def px(self, value: float) -> int:
+        """96dpi 기준 픽셀 값을 현재 DPI 배율로 환산합니다."""
+        return int(round(value * getattr(self, "dpi_scale", 1.0)))
 
     def _setup_fonts(self) -> None:
         available = set(tkfont.families(self))
@@ -661,12 +822,16 @@ class TeamManagerApp(_AppBase):
                 chosen = name
                 break
         self.family = chosen
-        self.font_title = (chosen, 17, "bold")
-        self.font_h1 = (chosen, 16, "bold")
-        self.font_h2 = (chosen, 12, "bold")
-        self.font_body = (chosen, 10)
-        self.font_small = (chosen, 9)
-        self.font_tiny = (chosen, 8)
+        # 글자 크기는 이 4단계만 씁니다.
+        self.font_title = (chosen, FONT_TITLE_PT, "bold")
+        self.font_section = (chosen, FONT_SECTION_PT, "bold")
+        self.font_body = (chosen, FONT_BODY_PT)
+        self.font_body_bold = (chosen, FONT_BODY_PT, "bold")
+        self.font_small = (chosen, FONT_SMALL_PT)
+        # 예전 이름을 쓰는 곳을 위해 같은 값을 그대로 둡니다.
+        self.font_h1 = self.font_title
+        self.font_h2 = self.font_section
+        self.font_tiny = self.font_small
 
     def _setup_style(self) -> None:
         style = ttk.Style(self)
@@ -675,131 +840,128 @@ class TeamManagerApp(_AppBase):
         except tk.TclError:  # pragma: no cover
             pass
 
-        family = self.family
+        row_height = self.px(ROW_HEIGHT)
         style.configure(".", font=self.font_body)
         style.configure("TFrame", background=SLATE)
-        style.configure("TLabel", background=SLATE, foreground=INK)
+        style.configure("TLabel", background=SLATE, foreground=INK, font=self.font_body)
 
+        # 카드(흰 바탕) 위의 글자
         style.configure("Card.TFrame", background=CARD)
-        style.configure("Card.TLabel", background=CARD, foreground=INK)
-        style.configure("H1.TLabel", background=CARD, foreground=NAVY, font=self.font_h1)
-        style.configure("H2.TLabel", background=CARD, foreground=NAVY, font=self.font_h2)
+        style.configure("Card.TLabel", background=CARD, foreground=INK, font=self.font_body)
+        style.configure("H1.TLabel", background=CARD, foreground=NAVY, font=self.font_title)
+        style.configure("H2.TLabel", background=CARD, foreground=NAVY, font=self.font_section)
+        style.configure("Section.TLabel", background=CARD, foreground=NAVY, font=self.font_section)
         style.configure("MutedOnCard.TLabel", background=CARD, foreground=MUTED, font=self.font_small)
         style.configure("FieldLabel.TLabel", background=CARD, foreground="#41546F", font=self.font_small)
-        style.configure("Hint.TLabel", background=CARD, foreground=MUTED, font=self.font_tiny)
-        style.configure("Section.TLabel", background=CARD, foreground=NAVY, font=self.font_h2)
-        style.configure("Status.TLabel", background=SLATE, foreground=MUTED, font=self.font_tiny)
+        style.configure("Hint.TLabel", background=CARD, foreground=MUTED, font=self.font_small)
+        style.configure("Status.TLabel", background=SLATE, foreground=MUTED, font=self.font_small)
 
+        # 상단 요약 칩
         style.configure("Chip.TFrame", background="#EEF3FA")
-        style.configure("ChipValue.TLabel", background="#EEF3FA", foreground=NAVY, font=(family, 13, "bold"))
-        style.configure("ChipLabel.TLabel", background="#EEF3FA", foreground=MUTED, font=self.font_tiny)
+        style.configure("ChipValue.TLabel", background="#EEF3FA", foreground=NAVY, font=self.font_section)
+        style.configure("ChipLabel.TLabel", background="#EEF3FA", foreground=MUTED, font=self.font_small)
 
+        # 왼쪽 사이드바
         style.configure("Sidebar.TFrame", background=NAVY)
-        style.configure("Sidebar.TLabel", background=NAVY, foreground="#E9EFF8")
+        style.configure("Sidebar.TLabel", background=NAVY, foreground="#E9EFF8", font=self.font_body)
         style.configure("SidebarTitle.TLabel", background=NAVY, foreground="#FFFFFF", font=self.font_title)
         style.configure("SidebarHint.TLabel", background=NAVY, foreground="#9DB1CC", font=self.font_small)
-        style.configure("SidebarCount.TLabel", background=NAVY, foreground="#C7D5E8", font=self.font_tiny)
+        style.configure("SidebarCount.TLabel", background=NAVY, foreground="#C7D5E8", font=self.font_small)
 
-        style.configure(
-            "Side.TButton",
-            background=NAVY_SOFT,
-            foreground="#FFFFFF",
-            bordercolor=NAVY_SOFT,
-            focuscolor=NAVY_SOFT,
-            padding=(12, 9),
-            relief="flat",
-            font=self.font_body,
-        )
+        # 버튼 — 크기(padding)와 글자 크기는 모든 버튼이 같습니다.
+        button_pad = (self.px(BUTTON_PAD[0]), self.px(BUTTON_PAD[1]))
+        for name, background, foreground, bordercolor, focuscolor, font in (
+            ("Side.TButton", NAVY_SOFT, "#FFFFFF", NAVY_SOFT, NAVY_SOFT, self.font_body),
+            ("SidePrimary.TButton", ACCENT, "#FFFFFF", ACCENT, ACCENT, self.font_body_bold),
+            ("Primary.TButton", NAVY, "#FFFFFF", NAVY, NAVY, self.font_body_bold),
+            ("Ghost.TButton", "#EDF1F7", "#33445C", "#C9D4E3", "#EDF1F7", self.font_body),
+            ("Soft.TButton", "#EEF3FA", NAVY, LINE, "#EEF3FA", self.font_body),
+            ("Danger.TButton", "#FBEEED", DANGER, "#F3D3D1", "#FBEEED", self.font_body),
+        ):
+            style.configure(
+                name,
+                background=background,
+                foreground=foreground,
+                bordercolor=bordercolor,
+                focuscolor=focuscolor,
+                padding=button_pad,
+                relief="flat",
+                font=font,
+                anchor="center",
+            )
         style.map(
             "Side.TButton",
             background=[("active", "#3E668F"), ("pressed", NAVY_MID), ("disabled", "#31465F")],
             foreground=[("disabled", "#8FA2B8")],
         )
-        style.configure(
-            "SidePrimary.TButton",
-            background=ACCENT,
-            foreground="#FFFFFF",
-            bordercolor=ACCENT,
-            focuscolor=ACCENT,
-            padding=(12, 10),
-            relief="flat",
-            font=(family, 10, "bold"),
-        )
         style.map(
             "SidePrimary.TButton",
             background=[("active", "#4A84FF"), ("pressed", "#245BD0"), ("disabled", "#43607F")],
-        )
-        style.configure(
-            "Primary.TButton",
-            background=NAVY,
-            foreground="#FFFFFF",
-            bordercolor=NAVY,
-            focuscolor=NAVY,
-            padding=(16, 8),
-            relief="flat",
-            font=(family, 10, "bold"),
+            foreground=[("disabled", "#DCE7F5")],
         )
         style.map(
             "Primary.TButton",
             background=[("active", NAVY_MID), ("pressed", NAVY_DEEP), ("disabled", "#9AA7B8")],
             foreground=[("disabled", "#E7ECF3")],
         )
-        style.configure(
-            "Ghost.TButton",
-            background="#EDF1F7",
-            foreground="#33445C",
-            bordercolor=LINE,
-            focuscolor="#EDF1F7",
-            padding=(14, 8),
-            relief="flat",
-            font=self.font_body,
-        )
         style.map("Ghost.TButton", background=[("active", "#E1E8F2"), ("pressed", "#D6DFEC")])
-        style.configure(
-            "Soft.TButton",
-            background="#EEF3FA",
-            foreground=NAVY,
-            bordercolor=LINE,
-            focuscolor="#EEF3FA",
-            padding=(12, 7),
-            relief="flat",
-            font=self.font_small,
-        )
         style.map("Soft.TButton", background=[("active", "#E0E9F6"), ("pressed", "#D3DEEC")])
-        style.configure(
-            "Danger.TButton",
-            background="#FBEEED",
-            foreground=DANGER,
-            bordercolor="#F3D3D1",
-            focuscolor="#FBEEED",
-            padding=(12, 7),
-            relief="flat",
-            font=self.font_small,
-        )
-        style.map("Danger.TButton", background=[("active", "#F6DDDB")])
+        style.map("Danger.TButton", background=[("active", "#F6DDDB"), ("pressed", "#EFCFCC")])
 
+        # 입력칸 — Entry·Combobox 높이와 여백을 같게
+        style.configure(
+            "TEntry",
+            padding=(self.px(8), self.px(4)),
+            font=self.font_body,
+            fieldbackground="#FFFFFF",
+            bordercolor=LINE,
+            lightcolor=LINE,
+            darkcolor=LINE,
+        )
+        style.configure(
+            "TCombobox",
+            padding=(self.px(8), self.px(4)),
+            font=self.font_body,
+            fieldbackground="#FFFFFF",
+            bordercolor=LINE,
+            lightcolor=LINE,
+            darkcolor=LINE,
+            arrowsize=self.px(14),
+        )
+        style.map(
+            "TCombobox",
+            fieldbackground=[("readonly", "#FFFFFF"), ("disabled", "#F2F4F8")],
+            foreground=[("readonly", INK), ("disabled", MUTED)],
+            selectbackground=[("readonly", "#FFFFFF")],
+            selectforeground=[("readonly", INK)],
+        )
+
+        # 표 — 행 높이·본문·헤더 글자를 모든 표에서 같게
         style.configure(
             "Treeview",
             background=CARD,
             fieldbackground=CARD,
             foreground=INK,
             borderwidth=0,
-            rowheight=28,
+            relief="flat",
+            rowheight=row_height,
             font=self.font_body,
         )
         style.configure(
             "Treeview.Heading",
             background="#E9EEF6",
             foreground="#33445C",
-            font=(family, 9, "bold"),
+            font=self.font_body_bold,
             relief="flat",
-            padding=(6, 7),
+            borderwidth=0,
+            padding=(self.px(GAP_GRID), self.px(6)),
         )
         style.map(
             "Treeview",
             background=[("selected", "#D9E6F8")],
             foreground=[("selected", NAVY)],
         )
+        style.map("Treeview.Heading", background=[("active", "#DFE7F2")])
 
         style.configure(
             "Side.Treeview",
@@ -807,30 +969,33 @@ class TeamManagerApp(_AppBase):
             fieldbackground=NAVY_MID,
             foreground="#EAF0F8",
             borderwidth=0,
-            rowheight=30,
+            relief="flat",
+            rowheight=row_height,
             font=self.font_body,
         )
         style.configure(
             "Side.Treeview.Heading",
             background=NAVY_MID,
             foreground="#9DB1CC",
-            font=(family, 8, "bold"),
+            font=self.font_body_bold,
             relief="flat",
-            padding=(4, 5),
+            borderwidth=0,
+            padding=(self.px(GAP_GRID), self.px(6)),
         )
         style.map(
             "Side.Treeview",
             background=[("selected", ACCENT)],
             foreground=[("selected", "#FFFFFF")],
         )
+        style.layout("Side.Treeview", [(element, opts) for element, opts in style.layout("Treeview")])
 
-        style.configure("TNotebook", background=SLATE, borderwidth=0, tabmargins=(0, 4, 0, 0))
+        style.configure("TNotebook", background=SLATE, borderwidth=0, tabmargins=(0, self.px(4), 0, 0))
         style.configure(
             "TNotebook.Tab",
             background="#E4EAF3",
             foreground="#41546F",
-            padding=(18, 9),
-            font=(family, 9, "bold"),
+            padding=(self.px(18), self.px(9)),
+            font=self.font_body_bold,
             borderwidth=0,
         )
         style.map(
@@ -847,13 +1012,20 @@ class TeamManagerApp(_AppBase):
         )
         style.configure(
             "TLabelframe.Label", background=CARD, foreground=NAVY,
-            font=(family, 10, "bold"),
+            font=self.font_section,
         )
 
     def _build_window(self) -> None:
         self.title(f"팀원 관리 — {TEAM_NAME}")
-        self.geometry("1300x900")
-        self.minsize(1120, 720)
+        try:
+            screen_width = self.winfo_screenwidth()
+            screen_height = self.winfo_screenheight()
+        except Exception:  # pragma: no cover - 화면 정보가 없는 환경
+            screen_width, screen_height = self.px(1400), self.px(950)
+        width = min(self.px(1300), screen_width - self.px(40))
+        height = min(self.px(900), screen_height - self.px(50))
+        self.geometry(f"{width}x{height}")
+        self.minsize(min(self.px(1120), width), min(self.px(720), height))
         self.configure(background=SLATE)
         self.grid_columnconfigure(0, weight=0)
         self.grid_columnconfigure(1, weight=1)
@@ -862,21 +1034,29 @@ class TeamManagerApp(_AppBase):
     # --- 사이드바 ---------------------------------------------------------
 
     def _build_sidebar(self) -> None:
-        side = ttk.Frame(self, style="Sidebar.TFrame", width=338)
+        side = ttk.Frame(self, style="Sidebar.TFrame", width=self.px(340))
         side.grid(row=0, column=0, sticky="nsew")
         side.grid_propagate(False)
         self.sidebar = side
 
-        head = ttk.Frame(side, style="Sidebar.TFrame", padding=(20, 20, 20, 12))
+        head = ttk.Frame(
+            side,
+            style="Sidebar.TFrame",
+            padding=(self.px(GAP_PAGE), self.px(20), self.px(GAP_PAGE), self.px(8)),
+        )
         head.pack(fill="x")
         ttk.Label(head, text="팀원 관리", style="SidebarTitle.TLabel").pack(anchor="w")
         ttk.Label(
             head,
             text=f"{TEAM_NAME} · 관리자 {MANAGER}",
             style="SidebarHint.TLabel",
-        ).pack(anchor="w", pady=(4, 0))
+        ).pack(anchor="w", pady=(self.px(6), 0))
 
-        filters = ttk.Frame(side, style="Sidebar.TFrame", padding=(18, 6, 18, 6))
+        filters = ttk.Frame(
+            side,
+            style="Sidebar.TFrame",
+            padding=(self.px(GAP_PAGE), self.px(4), self.px(GAP_PAGE), self.px(8)),
+        )
         filters.pack(fill="x")
         ttk.Label(filters, text="파트", style="SidebarHint.TLabel").pack(anchor="w")
         self.part_box = ttk.Combobox(
@@ -886,14 +1066,18 @@ class TeamManagerApp(_AppBase):
             state="readonly",
             font=self.font_body,
         )
-        self.part_box.pack(fill="x", pady=(3, 10))
+        self.part_box.pack(fill="x", pady=(self.px(4), self.px(GAP_SECTION)))
         self.part_box.bind("<<ComboboxSelected>>", lambda _event: self.refresh_sidebar())
 
         ttk.Label(filters, text="검색 (이름 · 사번 · 업무)", style="SidebarHint.TLabel").pack(anchor="w")
         self.search_entry = ttk.Entry(filters, textvariable=self.search_var, font=self.font_body)
-        self.search_entry.pack(fill="x", pady=(3, 2))
+        self.search_entry.pack(fill="x", pady=(self.px(4), 0))
 
-        buttons = ttk.Frame(side, style="Sidebar.TFrame", padding=(18, 8, 18, 10))
+        buttons = ttk.Frame(
+            side,
+            style="Sidebar.TFrame",
+            padding=(self.px(GAP_PAGE), self.px(GAP_GRID), self.px(GAP_PAGE), self.px(GAP_SECTION)),
+        )
         buttons.pack(side="bottom", fill="x")
         for label, command, style_name in (
             ("+  팀원 추가", self.add_employee, "SidePrimary.TButton"),
@@ -902,13 +1086,17 @@ class TeamManagerApp(_AppBase):
             ("예시 데이터 불러오기", self.load_sample_data, "Side.TButton"),
         ):
             ttk.Button(buttons, text=label, command=command, style=style_name).pack(
-                fill="x", pady=3
+                fill="x", pady=(0, self.px(6))
             )
 
         self.count_label = ttk.Label(side, text="", style="SidebarCount.TLabel")
-        self.count_label.pack(side="bottom", fill="x", padx=20, pady=(0, 10))
+        self.count_label.pack(side="bottom", fill="x", padx=self.px(GAP_PAGE), pady=(0, self.px(4)))
 
-        list_area = ttk.Frame(side, style="Sidebar.TFrame", padding=(14, 2, 14, 4))
+        list_area = ttk.Frame(
+            side,
+            style="Sidebar.TFrame",
+            padding=(self.px(PAD_SECTION), self.px(4), self.px(PAD_SECTION), self.px(6)),
+        )
         list_area.pack(fill="both", expand=True)
         self.employee_tree = ttk.Treeview(
             list_area,
@@ -921,9 +1109,9 @@ class TeamManagerApp(_AppBase):
         self.employee_tree.heading("name", text="팀원", anchor="w")
         self.employee_tree.heading("meta", text="파트 · 직급", anchor="w")
         self.employee_tree.heading("kpi", text="KPI", anchor="e")
-        self.employee_tree.column("name", width=82, anchor="w", stretch=False)
-        self.employee_tree.column("meta", width=142, anchor="w", stretch=True)
-        self.employee_tree.column("kpi", width=52, anchor="e", stretch=False)
+        self.employee_tree.column("name", width=self.px(84), minwidth=self.px(60), anchor="w", stretch=False)
+        self.employee_tree.column("meta", width=self.px(150), minwidth=self.px(90), anchor="w", stretch=True)
+        self.employee_tree.column("kpi", width=self.px(56), minwidth=self.px(44), anchor="e", stretch=False)
         scroll = ttk.Scrollbar(list_area, orient="vertical", command=self.employee_tree.yview)
         self.employee_tree.configure(yscrollcommand=scroll.set)
         self.employee_tree.pack(side="left", fill="both", expand=True)
@@ -941,16 +1129,28 @@ class TeamManagerApp(_AppBase):
         main.grid_rowconfigure(1, weight=1)
         self.main = main
 
-        header = ttk.Frame(main, style="Card.TFrame", padding=(22, 13, 22, 12))
-        header.grid(row=0, column=0, sticky="ew", padx=(18, 18), pady=(16, 10))
+        header = ttk.Frame(
+            main,
+            style="Card.TFrame",
+            padding=(self.px(22), self.px(PAD_SECTION), self.px(22), self.px(PAD_SECTION)),
+        )
+        header.grid(
+            row=0, column=0, sticky="ew", padx=(self.px(GAP_PAGE), self.px(GAP_PAGE)),
+            pady=(self.px(16), self.px(GAP_SECTION)),
+        )
         header.grid_columnconfigure(0, weight=1)
         self.name_label = ttk.Label(header, text="팀원을 선택해 주세요", style="H1.TLabel")
         self.name_label.grid(row=0, column=0, sticky="w")
         self.meta_label = ttk.Label(header, text="", style="MutedOnCard.TLabel")
-        self.meta_label.grid(row=1, column=0, sticky="w", pady=(3, 0))
+        self.meta_label.grid(row=1, column=0, sticky="w", pady=(self.px(4), 0))
+
+        self.header = header
+        self._meta_wrap = 0
+        header.bind("<Configure>", self._fit_meta_wrap)
 
         chips = ttk.Frame(header, style="Card.TFrame")
         chips.grid(row=0, column=1, rowspan=2, sticky="e")
+        self.chips = chips
         for index, (key, caption) in enumerate(
             (
                 ("kpi", "KPI 달성률"),
@@ -959,37 +1159,47 @@ class TeamManagerApp(_AppBase):
                 ("leave", "연차 잔여"),
             )
         ):
-            chip = ttk.Frame(chips, style="Chip.TFrame", padding=(14, 7))
-            chip.grid(row=0, column=index, padx=(8, 0))
+            chip = ttk.Frame(chips, style="Chip.TFrame", padding=(self.px(PAD_SECTION), self.px(GAP_GRID)))
+            chip.grid(row=0, column=index, padx=(self.px(GAP_GRID), 0))
             value = ttk.Label(chip, text="—", style="ChipValue.TLabel")
             value.pack(anchor="center")
-            ttk.Label(chip, text=caption, style="ChipLabel.TLabel").pack(anchor="center")
+            ttk.Label(chip, text=caption, style="ChipLabel.TLabel").pack(
+                anchor="center", pady=(self.px(2), 0)
+            )
             self._chip_values[key] = value
 
         self.notebook = ttk.Notebook(main)
-        self.notebook.grid(row=1, column=0, sticky="nsew", padx=(18, 18), pady=(0, 6))
+        self.notebook.grid(
+            row=1, column=0, sticky="nsew", padx=(self.px(GAP_PAGE), self.px(GAP_PAGE)),
+            pady=(0, self.px(6)),
+        )
 
-        self.empty = ttk.Frame(main, style="Card.TFrame", padding=(40, 40))
-        self.empty.grid(row=1, column=0, sticky="nsew", padx=(18, 18), pady=(0, 6))
+        self.empty = ttk.Frame(main, style="Card.TFrame", padding=(self.px(40), self.px(40)))
+        self.empty.grid(
+            row=1, column=0, sticky="nsew", padx=(self.px(GAP_PAGE), self.px(GAP_PAGE)),
+            pady=(0, self.px(6)),
+        )
         self.empty.grid_remove()
-        ttk.Label(self.empty, text="등록된 팀원이 없습니다", style="H1.TLabel").pack(pady=(30, 6))
+        ttk.Label(self.empty, text="등록된 팀원이 없습니다", style="H1.TLabel").pack(pady=(self.px(30), self.px(8)))
         ttk.Label(
             self.empty,
             text="예시 팀원 3명을 불러와서 화면을 먼저 둘러보거나,\n아래 버튼으로 실제 팀원을 추가하세요. (예시는 모두 가상 인물입니다)",
             style="MutedOnCard.TLabel",
             justify="center",
-        ).pack(pady=(0, 20))
+        ).pack(pady=(0, self.px(20)))
         row = ttk.Frame(self.empty, style="Card.TFrame")
         row.pack()
         ttk.Button(
             row, text="예시 데이터 3명 불러오기", command=self.load_sample_data, style="Primary.TButton"
-        ).pack(side="left", padx=6)
+        ).pack(side="left", padx=self.px(6))
         ttk.Button(
             row, text="+  팀원 추가", command=self.add_employee, style="Ghost.TButton"
-        ).pack(side="left", padx=6)
+        ).pack(side="left", padx=self.px(6))
 
         status_row = ttk.Frame(main, style="TFrame")
-        status_row.grid(row=2, column=0, sticky="ew", padx=20, pady=(0, 10))
+        status_row.grid(
+            row=2, column=0, sticky="ew", padx=self.px(GAP_PAGE + 2), pady=(0, self.px(GAP_GRID))
+        )
         status_row.grid_columnconfigure(0, weight=1)
         self.status_label = ttk.Label(status_row, text="", style="Status.TLabel", anchor="w")
         self.status_label.grid(row=0, column=0, sticky="w")
@@ -1019,10 +1229,11 @@ class TeamManagerApp(_AppBase):
             highlightthickness=1,
             highlightbackground=LINE,
             highlightcolor=ACCENT,
-            padx=8,
-            pady=6,
-            spacing1=2,
-            spacing3=2,
+            insertbackground=INK,
+            padx=self.px(10),
+            pady=self.px(8),
+            spacing1=self.px(2),
+            spacing3=self.px(2),
             undo=True,
         )
 
@@ -1053,7 +1264,13 @@ class TeamManagerApp(_AppBase):
         )
         for key, title, width, anchor in columns:
             tree.heading(key, text=title, anchor=anchor)
-            tree.column(key, width=width, anchor=anchor, stretch=(key not in ("kind", "date")))
+            tree.column(
+                key,
+                width=self.px(width),
+                minwidth=self.px(48),
+                anchor=anchor,
+                stretch=anchor == "w",
+            )
         return tree
 
     def _table_with_scroll(self, master: Any, tree: Any) -> None:
@@ -1062,28 +1279,88 @@ class TeamManagerApp(_AppBase):
         tree.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
 
+    def _make_page(self, index: int, padding: tuple[int, int] | None = None) -> Any:
+        """탭 페이지 — 6개 탭 모두 같은 안쪽 여백을 씁니다."""
+        pad = padding or (self.px(GAP_PAGE), self.px(PAD_SECTION))
+        page = ttk.Frame(self.notebook, style="Card.TFrame", padding=pad)
+        page.grid_columnconfigure(0, weight=1)
+        self.notebook.add(page, text=TAB_TITLES[index])
+        return page
+
+    def _make_toolbar(self, page: Any, columnspan: int = 1) -> Any:
+        """모든 탭 공통 상단 툴바: 요약 문구(왼쪽) + 액션 버튼(오른쪽).
+
+        높이와 위치를 6개 탭에서 똑같이 맞추려고 행 최소 높이를 고정합니다.
+        """
+        bar = ttk.Frame(page, style="Card.TFrame")
+        bar.grid(
+            row=0, column=0, columnspan=columnspan, sticky="ew", pady=(0, self.px(GAP_SECTION))
+        )
+        bar.grid_columnconfigure(0, weight=1)
+        bar.grid_rowconfigure(0, minsize=self.px(TOOLBAR_HEIGHT))
+        return bar
+
+    def _toolbar_summary(self, bar: Any, text: str = "") -> Any:
+        label = ttk.Label(bar, text=text, style="H2.TLabel")
+        label.grid(row=0, column=0, sticky="w")
+        return label
+
+    def _toolbar_button(
+        self, bar: Any, column: int, text: str, command: Any, style_name: str
+    ) -> Any:
+        button = ttk.Button(bar, text=text, command=command, style=style_name)
+        button.grid(row=0, column=column, sticky="e", padx=(self.px(GAP_GRID), 0))
+        return button
+
+    def _section(self, master: Any, title: str, row: int, column: int = 0, **grid: Any) -> Any:
+        """카드(LabelFrame) — 안쪽 여백을 통일하고 격자 간격을 맞춥니다."""
+        frame = ttk.LabelFrame(
+            master, text=title, padding=(self.px(PAD_SECTION), self.px(PAD_SECTION - 4))
+        )
+        options = {"sticky": "nsew", "padx": 0, "pady": 0}
+        options.update(grid)
+        frame.grid(row=row, column=column, **options)
+        return frame
+
     # --- 탭 ① 기본정보 & R&R ----------------------------------------------
 
     def _build_tab_basic(self) -> None:
-        page = ttk.Frame(self.notebook, style="Card.TFrame", padding=(18, 14))
-        page.grid_columnconfigure(0, weight=1)
-        page.grid_rowconfigure(0, weight=1)
-        self.notebook.add(page, text=TAB_TITLES[0])
+        page = self._make_page(0)
+        page.grid_rowconfigure(1, weight=1)
         self.tabs["basic"] = page
 
+        bar = self._make_toolbar(page)
+        self.basic_summary_label = self._toolbar_summary(
+            bar, "기본정보 · R&R · 업무 성향 (고친 뒤 오른쪽 저장)"
+        )
+        self.basic_note = ttk.Label(bar, text="", style="Hint.TLabel")
+        self.basic_note.grid(row=0, column=1, sticky="w", padx=(self.px(GAP_SECTION), 0))
+        self._toolbar_button(bar, 2, "저장", self.save_basic, "Primary.TButton")
+        self._toolbar_button(bar, 3, "되돌리기", self._revert_basic, "Ghost.TButton")
+
         area = ScrollArea(page, background=CARD)
-        area.grid(row=0, column=0, sticky="nsew")
-        body = area.inner
+        area.grid(row=1, column=0, sticky="nsew")
+        body = ttk.Frame(
+            area.inner,
+            style="Card.TFrame",
+            padding=(0, 0, self.px(GAP_GRID), self.px(GAP_SECTION)),
+        )
+        body.pack(fill="both", expand=True)
         body.grid_columnconfigure(0, weight=1)
 
-        info = ttk.LabelFrame(
-            body, text=" 인적사항  (날짜는 2026-12-11 형식으로 적으면 근속·나이가 자동 계산) ",
-            padding=(13, 8),
-        )
-        info.grid(row=0, column=0, sticky="ew")
-        info.grid_columnconfigure(1, weight=1)
-        info.grid_columnconfigure(3, weight=1)
-        info.grid_columnconfigure(5, weight=1)
+        # ① 인적사항 ------------------------------------------------------
+        info = self._section(body, " 인적사항 ", row=0)
+        info.grid_columnconfigure(0, minsize=self.px(FIELD_MIN))
+        info.grid_columnconfigure(2, minsize=self.px(FIELD_MIN))
+        info.grid_columnconfigure(4, minsize=self.px(FIELD_MIN))
+        for column in (1, 3, 5):
+            info.grid_columnconfigure(column, weight=1, uniform="field")
+
+        ttk.Label(
+            info,
+            text="날짜는 2026-12-11 형식으로 적으면 근속·나이가 자동 계산됩니다.",
+            style="Hint.TLabel",
+        ).grid(row=0, column=0, columnspan=6, sticky="w", pady=(0, self.px(4)))
 
         specs = (
             ("emp_id", "사번", "entry"),
@@ -1103,8 +1380,10 @@ class TeamManagerApp(_AppBase):
         )
         for index, (key, label, kind) in enumerate(specs):
             row, column = divmod(index, 3)
+            row += 1
             ttk.Label(info, text=label, style="FieldLabel.TLabel").grid(
-                row=row, column=column * 2, sticky="w", padx=(0, 8), pady=2
+                row=row, column=column * 2, sticky="w",
+                padx=(0, self.px(GAP_GRID)), pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
             )
             var = tk.StringVar()
             self._basic_vars[key] = var
@@ -1116,7 +1395,7 @@ class TeamManagerApp(_AppBase):
                     values=list(values),
                     state="readonly",
                     font=self.font_body,
-                    width=18,
+                    width=FIELD_CHARS,
                 )
             elif kind == "combo_free":
                 widget = ttk.Combobox(
@@ -1125,35 +1404,40 @@ class TeamManagerApp(_AppBase):
                     values=list(POSITIONS),
                     state="normal",
                     font=self.font_body,
-                    width=18,
+                    width=FIELD_CHARS,
                 )
             else:
-                widget = ttk.Entry(info, textvariable=var, font=self.font_body, width=20)
-            widget.grid(row=row, column=column * 2 + 1, sticky="ew", padx=(0, 20), pady=2)
+                widget = ttk.Entry(info, textvariable=var, font=self.font_body, width=FIELD_CHARS)
+            widget.grid(
+                row=row, column=column * 2 + 1, sticky="ew",
+                padx=(0, self.px(GAP_SECTION) if column < 2 else 0),
+                pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
+            )
             self._basic_widgets[key] = widget
 
-        roles = ttk.LabelFrame(body, text=" 담당 업무 (주담당 · 백업) ", padding=(13, 8))
-        roles.grid(row=1, column=0, sticky="ew", pady=(10, 0))
+        # ② 담당 업무 -----------------------------------------------------
+        roles = self._section(body, " 담당 업무 (주담당 · 백업) ", row=1, pady=(self.px(GAP_SECTION), 0))
         roles.grid_columnconfigure(0, weight=1)
         role_bar = ttk.Frame(roles, style="Card.TFrame")
-        role_bar.grid(row=0, column=0, sticky="ew", pady=(0, 6))
-        ttk.Label(role_bar, text="업무 공백을 막으려면 백업 담당까지 적어 두세요.", style="Hint.TLabel").pack(
-            side="left"
-        )
+        role_bar.grid(row=0, column=0, sticky="ew", pady=(0, self.px(GAP_GRID)))
+        role_bar.grid_columnconfigure(0, weight=1)
+        ttk.Label(
+            role_bar, text="업무 공백을 막으려면 백업 담당까지 적어 두세요.", style="Hint.TLabel"
+        ).grid(row=0, column=0, sticky="w")
         ttk.Button(
             role_bar, text="+ 업무 추가", command=self.add_role, style="Soft.TButton"
-        ).pack(side="right")
+        ).grid(row=0, column=1, sticky="e", padx=(self.px(GAP_GRID), 0))
         ttk.Button(
             role_bar, text="선택 삭제", command=self.remove_role, style="Danger.TButton"
-        ).pack(side="right", padx=(0, 6))
+        ).grid(row=0, column=2, sticky="e", padx=(self.px(GAP_GRID), 0))
 
         role_holder = ttk.Frame(roles, style="Card.TFrame")
         role_holder.grid(row=1, column=0, sticky="nsew")
         self.role_tree = self._make_table(
             role_holder,
             (
-                ("kind", "구분", 70, "w"),
-                ("area", "업무 영역", 160, "w"),
+                ("kind", "구분", 76, "center"),
+                ("area", "업무 영역", 170, "w"),
                 ("detail", "내용", 420, "w"),
                 ("backup", "대체 대상", 150, "w"),
             ),
@@ -1161,8 +1445,10 @@ class TeamManagerApp(_AppBase):
         )
         self._table_with_scroll(role_holder, self.role_tree)
 
-        tendency = ttk.LabelFrame(body, text=" 업무 성향 · 동기부여 포인트 ", padding=(13, 8))
-        tendency.grid(row=2, column=0, sticky="ew", pady=(10, 0))
+        # ③ 업무 성향 -----------------------------------------------------
+        tendency = self._section(
+            body, " 업무 성향 · 동기부여 포인트 ", row=2, pady=(self.px(GAP_SECTION), 0)
+        )
         labels = (
             ("strengths", "강점"),
             ("preferred_style", "선호하는 지시·업무 방식"),
@@ -1172,20 +1458,14 @@ class TeamManagerApp(_AppBase):
         for column, (key, label) in enumerate(labels):
             tendency.grid_columnconfigure(column, weight=1, uniform="tendency")
             box = ttk.Frame(tendency, style="Card.TFrame")
-            box.grid(row=0, column=column, sticky="nsew", padx=(0, 10) if column < 3 else (0, 0))
+            box.grid(
+                row=0, column=column, sticky="nsew",
+                padx=(0, self.px(GAP_GRID) if column < len(labels) - 1 else 0),
+            )
             ttk.Label(box, text=label, style="FieldLabel.TLabel").pack(anchor="w")
             text = self._make_text(box, height=4, width=22)
-            text.pack(fill="x", pady=(3, 0))
+            text.pack(fill="both", expand=True, pady=(self.px(4), 0))
             self._basic_texts[key] = text
-
-        bar = ttk.Frame(page, style="Card.TFrame")
-        bar.grid(row=1, column=0, sticky="ew", pady=(10, 0))
-        ttk.Button(bar, text="저장", command=self.save_basic, style="Primary.TButton").pack(side="left")
-        ttk.Button(bar, text="되돌리기", command=self._revert_basic, style="Ghost.TButton").pack(
-            side="left", padx=(8, 0)
-        )
-        self.basic_note = ttk.Label(bar, text="", style="Hint.TLabel")
-        self.basic_note.pack(side="left", padx=(12, 0))
 
     def _load_basic(self, emp: Employee) -> None:
         values = {
@@ -1309,38 +1589,27 @@ class TeamManagerApp(_AppBase):
     # --- 탭 ② KPI & 성과 ---------------------------------------------------
 
     def _build_tab_kpi(self) -> None:
-        page = ttk.Frame(self.notebook, style="Card.TFrame", padding=(18, 14))
-        page.grid_columnconfigure(0, weight=1)
+        page = self._make_page(1)
         page.grid_rowconfigure(1, weight=1)
-        self.notebook.add(page, text=TAB_TITLES[1])
         self.tabs["kpi"] = page
 
-        top = ttk.Frame(page, style="Card.TFrame")
-        top.grid(row=0, column=0, sticky="ew", pady=(0, 8))
-        top.grid_columnconfigure(0, weight=1)
-        self.kpi_summary_label = ttk.Label(top, text="", style="H2.TLabel")
-        self.kpi_summary_label.grid(row=0, column=0, sticky="w")
-        ttk.Button(top, text="+ KPI 추가", command=self.add_kpi, style="Primary.TButton").grid(
-            row=0, column=1, padx=(8, 0)
-        )
-        ttk.Button(
-            top, text="실적 업데이트", command=self.update_kpi, style="Ghost.TButton"
-        ).grid(row=0, column=2, padx=(8, 0))
-        ttk.Button(top, text="선택 삭제", command=self.remove_kpi, style="Danger.TButton").grid(
-            row=0, column=3, padx=(8, 0)
-        )
+        bar = self._make_toolbar(page)
+        self.kpi_summary_label = self._toolbar_summary(bar, "KPI 요약")
+        self._toolbar_button(bar, 1, "+ KPI 추가", self.add_kpi, "Primary.TButton")
+        self._toolbar_button(bar, 2, "실적 업데이트", self.update_kpi, "Ghost.TButton")
+        self._toolbar_button(bar, 3, "선택 삭제", self.remove_kpi, "Danger.TButton")
 
         holder = ttk.Frame(page, style="Card.TFrame")
         holder.grid(row=1, column=0, sticky="nsew")
         self.kpi_tree = self._make_table(
             holder,
             (
-                ("name", "KPI", 260, "w"),
-                ("weight", "가중치", 80, "center"),
-                ("target", "목표", 130, "center"),
-                ("actual", "실적", 130, "center"),
-                ("ach", "달성률", 110, "center"),
-                ("grade", "등급", 70, "center"),
+                ("name", "KPI", 280, "w"),
+                ("weight", "가중치", 90, "e"),
+                ("target", "목표", 140, "e"),
+                ("actual", "실적", 140, "e"),
+                ("ach", "달성률", 110, "e"),
+                ("grade", "등급", 80, "center"),
             ),
             height=9,
         )
@@ -1351,16 +1620,16 @@ class TeamManagerApp(_AppBase):
         self.kpi_tree.tag_configure("warn", foreground=WARN)
 
         detail = ttk.Frame(page, style="Card.TFrame")
-        detail.grid(row=2, column=0, sticky="ew", pady=(8, 0))
+        detail.grid(row=2, column=0, sticky="ew", pady=(self.px(GAP_SECTION), 0))
         detail.grid_columnconfigure(0, weight=1)
         ttk.Label(detail, text="선택한 KPI의 기간 · 피드백", style="FieldLabel.TLabel").grid(
             row=0, column=0, sticky="w"
         )
         self.kpi_detail = ttk.Label(
             detail, text="KPI를 선택하면 기간과 피드백이 보입니다.", style="MutedOnCard.TLabel",
-            justify="left", wraplength=900,
+            justify="left", wraplength=self.px(960),
         )
-        self.kpi_detail.grid(row=1, column=0, sticky="w", pady=(2, 0))
+        self.kpi_detail.grid(row=1, column=0, sticky="w", pady=(self.px(4), 0))
 
     def _load_kpi(self, emp: Employee) -> None:
         self.kpi_tree.delete(*self.kpi_tree.get_children())
@@ -1511,35 +1780,27 @@ class TeamManagerApp(_AppBase):
     # --- 탭 ③ 1on1 --------------------------------------------------------
 
     def _build_tab_one_on_one(self) -> None:
-        page = ttk.Frame(self.notebook, style="Card.TFrame", padding=(18, 14))
-        page.grid_columnconfigure(0, weight=0)
-        page.grid_columnconfigure(1, weight=1)
+        page = self._make_page(2)
+        page.grid_columnconfigure(0, weight=1, uniform="half")
+        page.grid_columnconfigure(1, weight=1, uniform="half")
         page.grid_rowconfigure(1, weight=1)
-        self.notebook.add(page, text=TAB_TITLES[2])
         self.tabs["one_on_one"] = page
 
-        top = ttk.Frame(page, style="Card.TFrame")
-        top.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 8))
-        top.grid_columnconfigure(0, weight=1)
-        self.ononeone_summary_label = ttk.Label(top, text="", style="H2.TLabel")
-        self.ononeone_summary_label.grid(row=0, column=0, sticky="w")
-        ttk.Button(
-            top, text="+ 1on1 기록 추가", command=self.add_one_on_one, style="Primary.TButton"
-        ).grid(row=0, column=1, padx=(8, 0))
-        ttk.Button(top, text="선택 삭제", command=self.remove_one_on_one, style="Danger.TButton").grid(
-            row=0, column=2, padx=(8, 0)
-        )
+        bar = self._make_toolbar(page, columnspan=2)
+        self.ononeone_summary_label = self._toolbar_summary(bar, "1on1 요약")
+        self._toolbar_button(bar, 1, "+ 1on1 기록 추가", self.add_one_on_one, "Primary.TButton")
+        self._toolbar_button(bar, 2, "선택 삭제", self.remove_one_on_one, "Danger.TButton")
 
         left = ttk.Frame(page, style="Card.TFrame")
-        left.grid(row=1, column=0, sticky="nsew", padx=(0, 14))
+        left.grid(row=1, column=0, sticky="nsew", padx=(0, self.px(GAP_SECTION)))
         left.grid_rowconfigure(0, weight=1)
         left.grid_columnconfigure(0, weight=1)
         self.ononeone_tree = self._make_table(
             left,
             (
-                ("date", "면담일", 96, "w"),
-                ("kind", "유형", 96, "w"),
-                ("topic", "주제", 190, "w"),
+                ("date", "면담일", 96, "center"),
+                ("kind", "유형", 88, "center"),
+                ("topic", "주제", 236, "w"),
             ),
             height=12,
         )
@@ -1549,12 +1810,13 @@ class TeamManagerApp(_AppBase):
         right = ttk.Frame(page, style="Card.TFrame")
         right.grid(row=1, column=1, sticky="nsew")
         right.grid_columnconfigure(0, weight=1)
-        right.grid_rowconfigure(3, weight=1)
+        right.grid_rowconfigure(2, weight=3)
+        right.grid_rowconfigure(3, weight=2)
 
         self.ononeone_title = ttk.Label(right, text="면담을 선택해 주세요", style="H2.TLabel")
         self.ononeone_title.grid(row=0, column=0, sticky="w")
         self.ononeone_meta = ttk.Label(right, text="", style="MutedOnCard.TLabel")
-        self.ononeone_meta.grid(row=1, column=0, sticky="w", pady=(2, 8))
+        self.ononeone_meta.grid(row=1, column=0, sticky="w", pady=(self.px(4), self.px(GAP_GRID)))
 
         body = ttk.Frame(right, style="Card.TFrame")
         body.grid(row=2, column=0, sticky="nsew")
@@ -1563,33 +1825,34 @@ class TeamManagerApp(_AppBase):
         body.grid_rowconfigure(1, weight=1)
 
         concerns_box = ttk.Frame(body, style="Card.TFrame")
-        concerns_box.grid(row=0, column=0, sticky="nsew", pady=(0, 8))
+        concerns_box.grid(row=0, column=0, sticky="nsew", pady=(0, self.px(GAP_GRID)))
         ttk.Label(concerns_box, text="팀원 고민 · 의견", style="FieldLabel.TLabel").pack(anchor="w")
         self.ononeone_concerns = self._make_text(concerns_box, height=4, width=52)
-        self.ononeone_concerns.pack(fill="both", expand=True, pady=(3, 0))
+        self.ononeone_concerns.pack(fill="both", expand=True, pady=(self.px(4), 0))
         self.ononeone_concerns.configure(state="disabled")
 
         advice_box = ttk.Frame(body, style="Card.TFrame")
         advice_box.grid(row=1, column=0, sticky="nsew")
         ttk.Label(advice_box, text="팀장 조언 · 합의 사항", style="FieldLabel.TLabel").pack(anchor="w")
         self.ononeone_advice = self._make_text(advice_box, height=4, width=52)
-        self.ononeone_advice.pack(fill="both", expand=True, pady=(3, 0))
+        self.ononeone_advice.pack(fill="both", expand=True, pady=(self.px(4), 0))
         self.ononeone_advice.configure(state="disabled")
 
         actions_box = ttk.Frame(right, style="Card.TFrame")
-        actions_box.grid(row=3, column=0, sticky="nsew", pady=(10, 0))
+        actions_box.grid(row=3, column=0, sticky="nsew", pady=(self.px(GAP_SECTION), 0))
         actions_box.grid_columnconfigure(0, weight=1)
+        actions_box.grid_rowconfigure(1, weight=1)
         ttk.Label(actions_box, text="Action Items", style="FieldLabel.TLabel").grid(
-            row=0, column=0, sticky="w", pady=(0, 4)
+            row=0, column=0, sticky="w", pady=(0, self.px(4))
         )
         holder = ttk.Frame(actions_box, style="Card.TFrame")
         holder.grid(row=1, column=0, sticky="nsew")
         self.action_tree = self._make_table(
             holder,
             (
-                ("text", "할 일", 300, "w"),
+                ("text", "할 일", 250, "w"),
                 ("due", "기한", 96, "center"),
-                ("status", "상태", 66, "center"),
+                ("status", "상태", 72, "center"),
             ),
             height=4,
         )
@@ -1725,77 +1988,67 @@ class TeamManagerApp(_AppBase):
     # --- 탭 ④ 스킬 & 역량 --------------------------------------------------
 
     def _build_tab_skills(self) -> None:
-        page = ttk.Frame(self.notebook, style="Card.TFrame", padding=(18, 14))
-        page.grid_columnconfigure(0, weight=3)
-        page.grid_columnconfigure(1, weight=2)
+        page = self._make_page(3)
         page.grid_rowconfigure(1, weight=1)
-        self.notebook.add(page, text=TAB_TITLES[3])
         self.tabs["skills"] = page
 
-        top = ttk.Frame(page, style="Card.TFrame")
-        top.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 8))
-        top.grid_columnconfigure(0, weight=1)
-        self.skill_summary_label = ttk.Label(top, text="", style="H2.TLabel")
-        self.skill_summary_label.grid(row=0, column=0, sticky="w")
-        ttk.Button(top, text="+ 역량 추가", command=self.add_skill, style="Primary.TButton").grid(
-            row=0, column=1, padx=(8, 0)
-        )
-        ttk.Button(top, text="선택 삭제", command=self.remove_skill, style="Danger.TButton").grid(
-            row=0, column=2, padx=(8, 0)
-        )
+        bar = self._make_toolbar(page)
+        self.skill_summary_label = self._toolbar_summary(bar, "역량 요약")
+        self._toolbar_button(bar, 1, "자격·교육 저장", self.save_education, "Ghost.TButton")
+        self._toolbar_button(bar, 2, "+ 역량 추가", self.add_skill, "Primary.TButton")
+        self._toolbar_button(bar, 3, "선택 삭제", self.remove_skill, "Danger.TButton")
 
-        left = ttk.Frame(page, style="Card.TFrame")
-        left.grid(row=1, column=0, sticky="nsew", padx=(0, 14))
-        left.grid_rowconfigure(0, weight=1)
-        left.grid_columnconfigure(0, weight=1)
+        holder = ttk.Frame(page, style="Card.TFrame")
+        holder.grid(row=1, column=0, sticky="nsew")
         self.skill_tree = self._make_table(
-            left,
+            holder,
             (
-                ("category", "구분", 70, "w"),
-                ("name", "역량", 180, "w"),
-                ("level", "숙련도", 160, "w"),
-                ("note", "비고", 240, "w"),
+                ("category", "구분", 76, "center"),
+                ("name", "역량", 230, "w"),
+                ("level", "숙련도", 210, "w"),
+                ("note", "비고", 330, "w"),
             ),
-            height=12,
+            height=8,
         )
-        self._table_with_scroll(left, self.skill_tree)
+        self._table_with_scroll(holder, self.skill_tree)
         self.skill_tree.tag_configure("lvl5", foreground=OK)
         self.skill_tree.tag_configure("lvl1", foreground=WARN)
 
-        right = ttk.Frame(page, style="Card.TFrame")
-        right.grid(row=1, column=1, sticky="nsew")
-        right.grid_columnconfigure(0, weight=1)
-        right.grid_rowconfigure(1, weight=1)
-        right.grid_rowconfigure(3, weight=1)
-        right.grid_rowconfigure(5, weight=1)
+        ttk.Label(
+            page,
+            text="숙련도 등급: 1 기초 ~ 5 전문가 · 오른쪽 아래 자격·교육 이력을 고친 뒤 위의 ‘자격·교육 저장’을 누르세요.",
+            style="Hint.TLabel",
+        ).grid(row=2, column=0, sticky="w", pady=(self.px(GAP_GRID), 0))
 
-        for row, (key, label, hint) in enumerate(
+        education = self._section(
+            page, " 자격 · 교육 이력  (한 줄에 하나씩 적으면 목록으로 저장) ", row=3,
+            pady=(self.px(GAP_SECTION), 0),
+        )
+        for column in range(3):
+            education.grid_columnconfigure(column, weight=1, uniform="edu")
+        for column, (key, label) in enumerate(
             (
-                ("certificates", "자격 · 면허", "한 줄에 하나씩 (예: 산업안전기사(2021))"),
-                ("trainings_recent", "최근 교육 이력", "한 줄에 하나씩"),
-                ("trainings_planned", "추천 · 계획 교육", "한 줄에 하나씩"),
+                ("certificates", "자격 · 면허"),
+                ("trainings_recent", "최근 교육 이력"),
+                ("trainings_planned", "추천 · 계획 교육"),
             )
         ):
-            ttk.Label(right, text=label, style="FieldLabel.TLabel").grid(
-                row=row * 2, column=0, sticky="w"
+            box = ttk.Frame(education, style="Card.TFrame")
+            box.grid(
+                row=0, column=column, sticky="nsew",
+                padx=(0, self.px(GAP_GRID) if column < 2 else 0),
             )
-            box = self._make_text(right, height=3, width=34)
-            box.grid(row=row * 2 + 1, column=0, sticky="nsew", pady=(3, 8))
+            ttk.Label(box, text=label, style="FieldLabel.TLabel").grid(row=0, column=0, sticky="w")
+            text = self._make_text(box, height=3, width=28)
+            text.grid(row=1, column=0, sticky="nsew", pady=(self.px(4), 0))
+            box.grid_columnconfigure(0, weight=1)
+            box.grid_rowconfigure(1, weight=1)
             if key == "certificates":
-                self.cert_text = box
+                self.cert_text = text
             elif key == "trainings_recent":
-                self.training_text = box
+                self.training_text = text
             else:
-                self.training_plan_text = box
-
-        bottom = ttk.Frame(page, style="Card.TFrame")
-        bottom.grid(row=2, column=1, sticky="ew", pady=(6, 0))
-        ttk.Button(bottom, text="저장", command=self.save_education, style="Primary.TButton").pack(
-            side="left"
-        )
-        ttk.Label(bottom, text="등급: 1 기초 ~ 5 전문가", style="Hint.TLabel").pack(
-            side="left", padx=(10, 0)
-        )
+                self.training_plan_text = text
 
     def _load_skills(self, emp: Employee) -> None:
         self.skill_tree.delete(*self.skill_tree.get_children())
@@ -1890,19 +2143,28 @@ class TeamManagerApp(_AppBase):
     # --- 탭 ⑤ 근태 & 건강 --------------------------------------------------
 
     def _build_tab_attendance(self) -> None:
-        page = ttk.Frame(self.notebook, style="Card.TFrame", padding=(18, 14))
-        page.grid_columnconfigure(0, weight=1)
-        page.grid_columnconfigure(1, weight=1)
-        page.grid_rowconfigure(0, weight=1)
-        self.notebook.add(page, text=TAB_TITLES[4])
+        page = self._make_page(4)
+        page.grid_columnconfigure(0, weight=1, uniform="half")
+        page.grid_columnconfigure(1, weight=1, uniform="half")
+        page.grid_rowconfigure(1, weight=1)
         self.tabs["attendance"] = page
 
-        left = ttk.LabelFrame(page, text=" 근태 ", padding=(14, 12))
-        left.grid(row=0, column=0, sticky="nsew", padx=(0, 14))
-        left.grid_columnconfigure(1, weight=1)
-        left.grid_columnconfigure(3, weight=1)
+        bar = self._make_toolbar(page, columnspan=2)
+        self.attendance_summary_label = self._toolbar_summary(
+            bar, "근태 · 건강 (연차 잔여는 자동 계산)"
+        )
+        self._toolbar_button(bar, 1, "근태 저장", self.save_attendance, "Primary.TButton")
+        self._toolbar_button(bar, 2, "건강 유의사항 저장", self.save_health, "Ghost.TButton")
 
-        ttk.Label(left, text="기간", style="FieldLabel.TLabel").grid(row=0, column=0, sticky="w", pady=5)
+        left = self._section(page, " 근태 ", row=1, column=0, padx=(0, self.px(GAP_SECTION)))
+        left.grid_columnconfigure(0, minsize=self.px(FIELD_MIN))
+        left.grid_columnconfigure(2, minsize=self.px(FIELD_MIN))
+        left.grid_columnconfigure(1, weight=1, uniform="att")
+        left.grid_columnconfigure(3, weight=1, uniform="att")
+
+        ttk.Label(left, text="기간", style="FieldLabel.TLabel").grid(
+            row=0, column=0, sticky="w", padx=(0, self.px(GAP_GRID)), pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y))
+        )
         self.period_var = tk.StringVar()
         self.period_box = ttk.Combobox(
             left,
@@ -1911,8 +2173,12 @@ class TeamManagerApp(_AppBase):
             state="normal",
             font=self.font_body,
             width=12,
+            justify="right",
         )
-        self.period_box.grid(row=0, column=1, sticky="w", padx=(8, 20), pady=5)
+        self.period_box.grid(
+            row=0, column=1, sticky="ew", padx=(0, self.px(GAP_SECTION)),
+            pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
+        )
         self.period_box.bind("<<ComboboxSelected>>", lambda _event: self._load_period())
         self.period_box.bind("<Return>", lambda _event: self._load_period())
 
@@ -1926,51 +2192,53 @@ class TeamManagerApp(_AppBase):
         self.attendance_vars: dict[str, Any] = {}
         for index, (key, label) in enumerate(fields):
             row, column = divmod(index, 2)
+            row += 1
             ttk.Label(left, text=label, style="FieldLabel.TLabel").grid(
-                row=row + 1, column=column * 2, sticky="w", pady=5
+                row=row, column=column * 2, sticky="w",
+                padx=(0, self.px(GAP_GRID)), pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
             )
             var = tk.StringVar()
             self.attendance_vars[key] = var
-            ttk.Entry(left, textvariable=var, font=self.font_body, width=12).grid(
-                row=row + 1, column=column * 2 + 1, sticky="w", padx=(8, 20), pady=5
+            entry = ttk.Entry(left, textvariable=var, font=self.font_body, width=10)
+            entry.configure(justify="right")
+            entry.grid(
+                row=row, column=column * 2 + 1, sticky="ew",
+                padx=(0, self.px(GAP_SECTION) if column == 0 else 0),
+                pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
             )
 
-        ttk.Label(left, text="연차 잔여", style="FieldLabel.TLabel").grid(row=4, column=0, sticky="w", pady=5)
+        ttk.Label(left, text="연차 잔여", style="FieldLabel.TLabel").grid(
+            row=4, column=0, sticky="w", padx=(0, self.px(GAP_GRID)), pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y))
+        )
         self.leave_label = ttk.Label(left, text="—", style="H2.TLabel")
-        self.leave_label.grid(row=4, column=1, sticky="w", padx=(8, 0))
+        self.leave_label.grid(row=4, column=1, sticky="w", pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)))
 
-        ttk.Label(left, text="비고", style="FieldLabel.TLabel").grid(row=5, column=0, sticky="nw", pady=5)
-        self.attendance_note = self._make_text(left, height=3, width=28)
-        self.attendance_note.grid(row=5, column=1, columnspan=3, sticky="ew", padx=(8, 0), pady=5)
-
-        bar = ttk.Frame(left, style="Card.TFrame")
-        bar.grid(row=6, column=0, columnspan=4, sticky="ew", pady=(10, 0))
-        ttk.Button(bar, text="근태 저장", command=self.save_attendance, style="Primary.TButton").pack(
-            side="left"
+        ttk.Label(left, text="비고", style="FieldLabel.TLabel").grid(
+            row=5, column=0, sticky="nw", padx=(0, self.px(GAP_GRID)),
+            pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
         )
-        ttk.Label(bar, text="연차 잔여는 발생 − 사용으로 자동 계산됩니다.", style="Hint.TLabel").pack(
-            side="left", padx=(10, 0)
+        self.attendance_note = self._make_text(left, height=4, width=28)
+        self.attendance_note.grid(
+            row=5, column=1, columnspan=3, sticky="nsew", pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y))
         )
+        left.grid_rowconfigure(5, weight=1)
 
-        right = ttk.LabelFrame(page, text=" 건강 · 컨디션 ", padding=(14, 12))
-        right.grid(row=0, column=1, sticky="nsew")
+        right = self._section(page, " 건강 · 컨디션 ", row=1, column=1)
         right.grid_columnconfigure(0, weight=1)
         right.grid_rowconfigure(1, weight=1)
         ttk.Label(right, text="건강 유의사항 (업무 조정에 필요한 최소한만)", style="FieldLabel.TLabel").grid(
             row=0, column=0, sticky="w"
         )
         self.health_text = self._make_text(right, height=6, width=40)
-        self.health_text.grid(row=1, column=0, sticky="nsew", pady=(4, 8))
-        ttk.Button(
-            right, text="건강 유의사항 저장", command=self.save_health, style="Primary.TButton"
-        ).grid(row=2, column=0, sticky="w")
+        self.health_text.grid(row=1, column=0, sticky="nsew", pady=(self.px(4), self.px(GAP_SECTION)))
         ttk.Label(right, text="최근 컨디션 기록", style="FieldLabel.TLabel").grid(
-            row=3, column=0, sticky="w", pady=(14, 2)
+            row=2, column=0, sticky="w", pady=(0, self.px(4))
         )
         self.condition_label = ttk.Label(
-            right, text="—", style="MutedOnCard.TLabel", justify="left", wraplength=460
+            right, text="—", style="MutedOnCard.TLabel", justify="left",
+            wraplength=self.px(460),
         )
-        self.condition_label.grid(row=4, column=0, sticky="w")
+        self.condition_label.grid(row=3, column=0, sticky="w")
 
     def _load_attendance(self, emp: Employee) -> None:
         periods = attendance_periods(emp)
@@ -2039,34 +2307,25 @@ class TeamManagerApp(_AppBase):
     # --- 탭 ⑥ 특이사항 -----------------------------------------------------
 
     def _build_tab_timeline(self) -> None:
-        page = ttk.Frame(self.notebook, style="Card.TFrame", padding=(18, 14))
-        page.grid_columnconfigure(0, weight=1)
+        page = self._make_page(5)
         page.grid_rowconfigure(1, weight=3)
         page.grid_rowconfigure(3, weight=2)
-        self.notebook.add(page, text=TAB_TITLES[5])
         self.tabs["timeline"] = page
 
-        top = ttk.Frame(page, style="Card.TFrame")
-        top.grid(row=0, column=0, sticky="ew", pady=(0, 8))
-        top.grid_columnconfigure(0, weight=1)
-        self.timeline_summary_label = ttk.Label(top, text="", style="H2.TLabel")
-        self.timeline_summary_label.grid(row=0, column=0, sticky="w")
-        ttk.Button(
-            top, text="+ 특이사항 추가", command=self.add_timeline_note, style="Primary.TButton"
-        ).grid(row=0, column=1, padx=(8, 0))
-        ttk.Button(top, text="선택 삭제", command=self.remove_timeline_note, style="Danger.TButton").grid(
-            row=0, column=2, padx=(8, 0)
-        )
+        bar = self._make_toolbar(page)
+        self.timeline_summary_label = self._toolbar_summary(bar, "특이사항 요약")
+        self._toolbar_button(bar, 1, "+ 특이사항 추가", self.add_timeline_note, "Primary.TButton")
+        self._toolbar_button(bar, 2, "선택 삭제", self.remove_timeline_note, "Danger.TButton")
 
         holder = ttk.Frame(page, style="Card.TFrame")
         holder.grid(row=1, column=0, sticky="nsew")
         self.timeline_tree = self._make_table(
             holder,
             (
-                ("date", "날짜", 100, "w"),
-                ("category", "구분", 80, "w"),
-                ("title", "제목", 320, "w"),
-                ("follow", "후속 조치", 300, "w"),
+                ("date", "날짜", 110, "center"),
+                ("category", "구분", 90, "center"),
+                ("title", "제목", 330, "w"),
+                ("follow", "후속 조치", 320, "w"),
             ),
             height=8,
         )
@@ -2079,7 +2338,7 @@ class TeamManagerApp(_AppBase):
         self.timeline_tree.tag_configure("기타", foreground=MUTED)
 
         ttk.Label(page, text="선택한 기록의 내용", style="FieldLabel.TLabel").grid(
-            row=2, column=0, sticky="w", pady=(10, 2)
+            row=2, column=0, sticky="w", pady=(self.px(GAP_SECTION), self.px(4))
         )
         self.timeline_detail = self._make_text(page, height=5, width=80)
         self.timeline_detail.grid(row=3, column=0, sticky="nsew")
@@ -2420,6 +2679,18 @@ class TeamManagerApp(_AppBase):
             "danger": DANGER,
             "muted": MUTED,
         }.get(tone, NAVY)
+
+    def _fit_meta_wrap(self, _event: Any = None) -> None:
+        """머리글 요약줄이 칩에 가려 잘리지 않도록 남는 폭만큼 줄바꿈합니다."""
+        if not hasattr(self, "chips"):
+            return
+        available = (
+            self.header.winfo_width() - self.chips.winfo_reqwidth() - self.px(56)
+        )
+        available = max(self.px(160), available)
+        if abs(available - self._meta_wrap) > self.px(2):
+            self._meta_wrap = available
+            self.meta_label.configure(wraplength=available)
 
     def _show_empty(self) -> None:
         self.notebook.grid_remove()
