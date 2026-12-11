@@ -52,7 +52,11 @@ from .i18n import (
 )
 from .models import (
     ACTION_STATUSES,
+    DEFAULT_EVAL_PERIOD,
+    EVAL_PERIODS,
+    EVAL_PERIOD_ORDER,
     GRADES,
+    KPI_CALC_MODES,
     LEAVE_KINDS,
     LEAVE_STATUSES,
     NOTE_CATEGORIES,
@@ -64,11 +68,14 @@ from .models import (
     Employee,
     KPIItem,
     LeaveRecord,
+    MonthlyKPI,
     OneOnOneLog,
     RoleAssignment,
     SkillItem,
     TimelineNote,
     compute_leave_days,
+    grade_of,
+    period_months,
     to_date,
 )
 from .sample_data import build_sample_employees
@@ -222,9 +229,9 @@ def leave_remaining_text(emp: Employee) -> str:
     return tf("{n}일", n=f"{remaining:g}")
 
 
-def stat_chips(emp: Employee) -> list[tuple[str, str, str]]:
-    """상단 요약 칩: (제목, 값, 색) 목록."""
-    score = emp.kpi_score
+def stat_chips(emp: Employee, period: str | None = None) -> list[tuple[str, str, str]]:
+    """상단 요약 칩: (제목, 값, 색) 목록. period 를 주면 그 기간 기준 KPI 달성률."""
+    score = emp.kpi_score_for(period) if period else emp.kpi_score
     chips = [
         (tr("KPI 달성률"), "—" if score is None else f"{score:.1f}%", tone_of(score)),
         (tr("최근 1on1"), one_on_one_gap_text(emp), "ink"),
@@ -266,6 +273,154 @@ def kpi_rows(emp: Employee) -> list[tuple[str, str, str, str, str, str]]:
             )
         )
     return rows
+
+
+# --- KPI 평가 기간(분기·반기·연간) 도우미 -----------------------------------
+
+PERIOD_CARD_BG = "#F6F8FC"      # 기간 카드 바탕
+PERIOD_CARD_ON = "#E8F0FF"      # 선택한 기간 카드 바탕
+PERIOD_TINT = "#EEF3FA"         # 월별 표에서 선택 기간의 달 바탕
+
+
+def period_label(period: str) -> str:
+    """'연간 (1~12월)' 처럼 기간 이름과 개월 범위를 함께 보여 줍니다."""
+    months = period_months(period)
+    return tf("{name} ({start}~{end}월)", name=tr(period), start=months[0], end=months[-1])
+
+
+def period_choices() -> list[str]:
+    """평가 기간 콤보·카드에 쓰는 표시 이름 목록(분기 → 반기 → 연간)."""
+    return [period_label(period) for period in EVAL_PERIOD_ORDER]
+
+
+def period_from_label(label: str) -> str:
+    """화면에 보이는 기간 이름을 저장값(한국어)으로."""
+    text = str(label or "")
+    for period in EVAL_PERIOD_ORDER:
+        if text == period or text.startswith(tr(period)):
+            return period
+    return DEFAULT_EVAL_PERIOD
+
+
+def mode_text(kpi: KPIItem) -> str:
+    """측정 방식 — 선택 사항(낮을수록 좋은 지표)까지 한 칸에."""
+    label = tr(kpi.calc_mode)
+    if kpi.lower_is_better:
+        return tf("{mode} · 낮을수록 좋음", mode=label)
+    return label
+
+
+def mode_column_text(kpi: KPIItem) -> str:
+    """표의 좁은 칸용 — 낮을수록 좋은 지표는 ↓ 로 표시."""
+    return f"{tr(kpi.calc_mode)} ↓" if kpi.lower_is_better else tr(kpi.calc_mode)
+
+
+def delta_text(delta: float | None, compact: bool = False) -> str:
+    """직전 기간 대비 변동 — '▲ +4.2%p' / '▼ -3.5%p' / '-'.
+
+    ``compact=True`` 는 좁은 칸(월별 표)용으로 '▲+4.2' 처럼 짧게 씁니다.
+    """
+    if delta is None:
+        return "—"
+    value = round(delta, 1)
+    if value == 0:
+        return "-"
+    arrow = "▲" if value > 0 else "▼"
+    if compact:
+        return f"{arrow}{value:+.1f}"
+    return f"{arrow} {value:+.1f}%p"
+
+
+def delta_tone(delta: float | None) -> str:
+    """변동 색 — 상승 up, 하락 down, 변화 없음·자료 없음 flat."""
+    if delta is None or round(delta, 1) == 0:
+        return "flat"
+    return "up" if delta > 0 else "down"
+
+
+def period_target_text(kpi: KPIItem, period: str) -> str:
+    """표의 '목표' 칸 — 수량산출은 기간 목표 합계를 보여 줍니다."""
+    stats = kpi.period_stats(period)
+    if stats["source"] == "monthly" and kpi.calc_mode == "수량산출" and stats["target_sum"]:
+        return f"{stats['target_sum']:g}{kpi.unit}"
+    return value_text(kpi.target, kpi.target_value, kpi.unit)
+
+
+def period_actual_text(kpi: KPIItem, period: str) -> str:
+    """표의 '실적(기간 집계)' 칸 — 측정 방식에 따라 보여 주는 값이 다릅니다."""
+    stats = kpi.period_stats(period)
+    if stats["source"] == "monthly":
+        if kpi.calc_mode == "수량산출" and stats["target_sum"]:
+            return f"{stats['actual_sum']:g} / {stats['target_sum']:g}{kpi.unit}"
+        if kpi.calc_mode == "진척률" and stats["last_month"]:
+            return tf("{month}월 누적 {rate}%", month=stats["last_month"], rate=f"{stats['last_rate']:.1f}")
+        return tf("{count}개월 평균", count=stats["count"])
+    return value_text(kpi.actual, kpi.actual_value, kpi.unit)
+
+
+def kpi_rows_for(emp: Employee, period: str = DEFAULT_EVAL_PERIOD) -> list[tuple[str, ...]]:
+    """선택 기간 기준 KPI 표 한 줄: KPI / 측정 방식 / 가중치 / 목표 / 실적 / 달성률 / 등급."""
+    rows: list[tuple[str, ...]] = []
+    for kpi in emp.kpis:
+        rate = kpi.period_achievement(period)
+        rows.append(
+            (
+                kpi.name or tr("(이름 없음)"),
+                mode_column_text(kpi),
+                number_text(kpi.weight, "%") if kpi.weight else "—",
+                period_target_text(kpi, period),
+                period_actual_text(kpi, period),
+                "—" if rate is None else f"{rate:.1f}%",
+                kpi.period_grade(period) or "—",
+            )
+        )
+    return rows
+
+
+def kpi_period_summary(emp: Employee, period: str = DEFAULT_EVAL_PERIOD) -> dict[str, Any]:
+    """상단 요약 — 선택 기간의 가중 평균·종합 등급."""
+    score = emp.kpi_score_for(period)
+    return {
+        "period": period,
+        "score": score,
+        "score_text": "—" if score is None else f"{score:.1f}%",
+        "grade": grade_of(score) or "—",
+        "count": len(emp.kpis),
+        "weight_sum": sum(kpi.weight for kpi in emp.kpis),
+    }
+
+
+def monthly_trend(kpi: KPIItem) -> list[dict[str, Any]]:
+    """1~12월 추이 — 달성률과 전월 대비 변동."""
+    rates = kpi.monthly_rates()
+    rows: list[dict[str, Any]] = []
+    previous: float | None = None
+    for month in range(1, 13):
+        rate = rates.get(month)
+        row = kpi.month_of(month)
+        delta = round(rate - previous, 1) if rate is not None and previous is not None else None
+        rows.append(
+            {
+                "month": month,
+                "target": None if row is None else row.target,
+                "actual": None if row is None else row.actual,
+                "rate": rate,
+                "delta": delta,
+                "note": "" if row is None else row.note,
+            }
+        )
+        if rate is not None:
+            previous = rate
+    return rows
+
+
+def period_rule_text(kpi: KPIItem) -> str:
+    """측정 방식별 계산 규칙 한 줄(화면 안내)."""
+    if kpi.calc_mode == "진척률":
+        return tr("선택 기간에서 마지막으로 입력한 달의 누적 진척률이 달성률입니다.")
+    if kpi.calc_mode == "수량산출":
+        return tr("선택 기간의 목표 합계 대비 실적 합계로 달성률을 계산합니다.")
+    return tr("선택 기간에 입력한 달들의 평균 달성률입니다.")
 
 
 def kpi_summary(emp: Employee) -> dict[str, Any]:
@@ -667,6 +822,17 @@ class FieldDialog(_DialogBase):
                 self._vars[key] = var
                 if first_entry is None:
                     first_entry = widget
+            elif kind == "check":
+                var = tk.BooleanVar(
+                    value=str(default).strip().lower() in ("true", "1", "yes", "y", "예")
+                )
+                widget = ttk.Checkbutton(
+                    form,
+                    variable=var,
+                    text=tr(str(spec.get("caption", ""))),
+                    style="Card.TCheckbutton",
+                )
+                self._vars[key] = var
             else:
                 var = tk.StringVar(value=default)
                 widget = ttk.Entry(form, textvariable=var, width=30, font=self._body_font())
@@ -675,7 +841,8 @@ class FieldDialog(_DialogBase):
                     first_entry = widget
 
             widget.grid(
-                row=row, column=1, sticky="ew", pady=(self.px(7), self.px(7))
+                row=row, column=1, sticky="w" if kind == "check" else "ew",
+                pady=(self.px(7), self.px(7)),
             )
             hint = str(spec.get("hint", ""))
             if hint:
@@ -867,6 +1034,302 @@ class FieldDialog(_DialogBase):
         return dialog.result
 
 
+# --- 월별 성과 입력창 ---------------------------------------------------------
+
+
+class MonthlyKpiDialog(_DialogBase):
+    """한 KPI의 1~12월 성과를 한 화면에서 입력하는 창.
+
+    `result` 는 ``{"monthly": [...], "calc_mode": "수량산출", "lower_is_better": False}``
+    형태이고, 취소하면 None 입니다. 입력하는 동안 달성률·기간 집계가 바로 계산됩니다.
+    """
+
+    def __init__(
+        self,
+        master: Any,
+        employee_name: str,
+        kpi: KPIItem,
+        period: str,
+    ) -> None:
+        super().__init__(master)
+        self.result: dict[str, Any] | None = None
+        self.kpi = kpi
+        self.period = period
+        self._targets: dict[int, Any] = {}
+        self._actuals: dict[int, Any] = {}
+        self._rates: dict[int, Any] = {}
+        self._notes: dict[int, Any] = {}
+        self._auto: dict[int, Any] = {}
+        try:
+            self._scale = max(1.0, min(3.0, float(self.winfo_fpixels("1i")) / 96.0))
+        except Exception:  # pragma: no cover
+            self._scale = 1.0
+        family = "TkDefaultFont"
+        for name in (
+            "Malgun Gothic", "맑은 고딕", "Microsoft YaHei", "微软雅黑", "PingFang SC",
+            "Segoe UI", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans CJK SC",
+            "Noto Sans SC", "NanumGothic", "DejaVu Sans",
+        ):
+            if name in set(tkfont.families(self)):
+                family = name
+                break
+        self.family = family
+        self.font_title = (family, FONT_TITLE_PT, "bold")
+        self.font_body = (family, FONT_BODY_PT)
+        self.font_small = (family, FONT_SMALL_PT)
+
+        self.title(tr("월별 성과 입력"))
+        self.configure(background=CARD)
+        self.resizable(False, False)
+        self.transient(master)
+
+        pad = self.px(20)
+        body = ttk.Frame(self, style="Card.TFrame", padding=(pad, pad, pad, pad))
+        body.pack(fill="both", expand=True)
+
+        ttk.Label(body, text=tr("월별 성과 입력"), style="H1.TLabel").pack(anchor="w")
+        ttk.Label(
+            body,
+            text=f"{employee_name}   ·   {kpi.name}",
+            style="MutedOnCard.TLabel",
+        ).pack(anchor="w", pady=(self.px(4), self.px(10)))
+
+        mode_row = ttk.Frame(body, style="Card.TFrame")
+        mode_row.pack(fill="x", pady=(0, self.px(10)))
+        ttk.Label(mode_row, text=tr("측정 방식"), style="FieldLabel.TLabel").pack(side="left")
+        self._mode_map = {tr(mode): mode for mode in KPI_CALC_MODES}
+        self._mode_var = tk.StringVar(value=tr(kpi.calc_mode))
+        mode_box = ttk.Combobox(
+            mode_row,
+            textvariable=self._mode_var,
+            values=[tr(mode) for mode in KPI_CALC_MODES],
+            state="readonly",
+            width=13,
+            font=self.font_body,
+        )
+        mode_box.pack(side="left", padx=(self.px(8), self.px(16)))
+        mode_box.bind("<<ComboboxSelected>>", lambda _event: self._sync())
+        self._lower_var = tk.BooleanVar(value=bool(kpi.lower_is_better))
+        ttk.Checkbutton(
+            mode_row,
+            variable=self._lower_var,
+            text=tr("낮을수록 좋은 지표"),
+            style="Card.TCheckbutton",
+            command=self._sync,
+        ).pack(side="left")
+
+        buttons = ttk.Frame(body, style="Card.TFrame")
+        buttons.pack(side="bottom", fill="x", pady=(self.px(10), 0))
+        ttk.Button(buttons, text=tr("취소"), command=self._cancel, style="Ghost.TButton").pack(
+            side="right"
+        )
+        ttk.Button(buttons, text=tr("저장"), command=self._ok, style="Primary.TButton").pack(
+            side="right", padx=(0, self.px(8))
+        )
+
+        ttk.Label(
+            body,
+            text=tr("달성률은 비워 두면 목표·실적으로 자동 계산됩니다. 진척률은 누적 진척률(%)을 넣으세요."),
+            style="Hint.TLabel",
+        ).pack(side="bottom", anchor="w")
+        self.summary = ttk.Label(
+            body, text="", style="MutedOnCard.TLabel", justify="left", wraplength=self.px(600)
+        )
+        self.summary.pack(side="bottom", anchor="w", pady=(self.px(6), self.px(4)))
+
+        holder = ttk.Frame(body, style="Card.TFrame")
+        holder.pack(fill="both", expand=True)
+        self._canvas = tk.Canvas(
+            holder, background=CARD, highlightthickness=0, borderwidth=0
+        )
+        self._vbar = ttk.Scrollbar(holder, orient="vertical", command=self._canvas.yview)
+        self._canvas.configure(yscrollcommand=self._vbar.set)
+        self._canvas.pack(side="left", fill="both", expand=True)
+        table = tk.Frame(self._canvas, background=CARD)
+        self._window = self._canvas.create_window((0, 0), window=table, anchor="nw")
+        table.bind(
+            "<Configure>",
+            lambda _event: self._canvas.configure(scrollregion=self._canvas.bbox("all")),
+        )
+        self._canvas.bind(
+            "<Configure>",
+            lambda event: self._canvas.itemconfigure(self._window, width=event.width),
+        )
+        headers = ("월", "목표", "실적", "달성률(%)", "자동 계산", "비고")
+        for column, text in enumerate(headers):
+            tk.Label(
+                table,
+                text=tr(text),
+                background=CARD,
+                foreground=MUTED,
+                font=self.font_small,
+                anchor="center",
+            ).grid(row=0, column=column, sticky="ew", padx=self.px(2), pady=(0, self.px(4)))
+
+        months = set(period_months(period))
+        for month in range(1, 13):
+            background = PERIOD_TINT if month in months else CARD
+            tk.Label(
+                table,
+                text=tf("{month}월", month=month),
+                background=background,
+                foreground=ACCENT if month in months else INK,
+                font=self.font_small,
+                width=5,
+                anchor="center",
+            ).grid(row=month, column=0, sticky="ew", padx=self.px(2))
+            row = kpi.month_of(month)
+            for column, (store, value) in enumerate(
+                (
+                    (self._targets, None if row is None else row.target),
+                    (self._actuals, None if row is None else row.actual),
+                    (self._rates, None if row is None else row.rate),
+                ),
+                start=1,
+            ):
+                entry = ttk.Entry(table, width=9, font=self.font_body, justify="center")
+                if value is not None:
+                    entry.insert(0, f"{value:g}")
+                entry.grid(row=month, column=column, padx=self.px(2))
+                entry.bind("<KeyRelease>", lambda _event: self._sync())
+                entry.bind("<FocusOut>", lambda _event: self._sync())
+                store[month] = entry
+            auto = tk.Label(
+                table,
+                text="—",
+                background=background,
+                foreground=MUTED,
+                font=self.font_small,
+                width=8,
+                anchor="center",
+            )
+            auto.grid(row=month, column=4, padx=self.px(2))
+            self._auto[month] = auto
+            note = ttk.Entry(table, width=22, font=self.font_body)
+            if row is not None and row.note:
+                note.insert(0, row.note)
+            note.grid(row=month, column=5, padx=self.px(2))
+            self._notes[month] = note
+        table.grid_columnconfigure(5, weight=0)
+        self._table = table
+        self.update_idletasks()
+        self._canvas.configure(width=table.winfo_reqwidth(), height=table.winfo_reqheight())
+
+        self._sync()
+        self.protocol("WM_DELETE_WINDOW", self._cancel)
+        self.bind("<Escape>", lambda _event: self._cancel())
+        self._place(master)
+        self.grab_set()
+
+    # --- 내부 -------------------------------------------------------------
+
+    def px(self, value: float) -> int:
+        return int(round(value * getattr(self, "_scale", 1.0)))
+
+    def _mode(self) -> str:
+        return self._mode_map.get(self._mode_var.get(), self.kpi.calc_mode)
+
+    def _rows(self) -> list[MonthlyKPI]:
+        rows: list[MonthlyKPI] = []
+        for month in range(1, 13):
+            row = MonthlyKPI(
+                month=month,
+                target=to_number(self._targets[month].get()),
+                actual=to_number(self._actuals[month].get()),
+                rate=to_number(self._rates[month].get()),
+                note=self._notes[month].get().strip(),
+            )
+            if row.has_data:
+                rows.append(row)
+        return rows
+
+    def _preview(self) -> dict[str, Any]:
+        """지금 입력한 값으로 기간 집계를 미리 계산합니다."""
+        payload = self.kpi.to_dict()
+        payload.update(
+            calc_mode=self._mode(),
+            lower_is_better=bool(self._lower_var.get()),
+            monthly=[row.to_dict() for row in self._rows()],
+        )
+        return KPIItem.from_dict(payload).period_stats(self.period)
+
+    def _sync(self) -> None:
+        for month in range(1, 13):
+            row = MonthlyKPI(
+                month=month,
+                target=to_number(self._targets[month].get()),
+                actual=to_number(self._actuals[month].get()),
+                rate=to_number(self._rates[month].get()),
+            )
+            rate = row.achievement(bool(self._lower_var.get()))
+            self._auto[month].configure(
+                text="—" if rate is None else f"{rate:.1f}%",
+                foreground=self._auto_color(rate),
+            )
+        stats = self._preview()
+        parts = [tf("{period} 집계", period=tr(self.period))]
+        if stats["rate"] is None:
+            parts.append(tr("입력된 값이 없습니다"))
+        else:
+            parts.append(tf("달성률 {value}", value=f"{stats['rate']:.1f}%"))
+            parts.append(tf("등급 {value}", value=grade_of(stats["rate"]) or "—"))
+            if stats["target_sum"] is not None:
+                parts.append(tf("목표 합 {value}", value=f"{stats['target_sum']:g}"))
+            if stats["actual_sum"] is not None:
+                parts.append(tf("실적 합 {value}", value=f"{stats['actual_sum']:g}"))
+        self.summary.configure(text="   ·   ".join(parts))
+
+    @staticmethod
+    def _auto_color(rate: float | None) -> str:
+        if rate is None:
+            return MUTED
+        if rate >= 100:
+            return OK
+        if rate < 80:
+            return DANGER
+        return WARN
+
+    def _place(self, master: Any) -> None:
+        self.update_idletasks()
+        width = self.winfo_reqwidth()
+        height = self.winfo_reqheight()
+        try:
+            screen_width = self.winfo_screenwidth()
+            screen_height = self.winfo_screenheight()
+        except Exception:  # pragma: no cover
+            screen_width, screen_height = 1400, 900
+        max_height = screen_height - 80
+        if height > max_height:
+            # 화면이 작으면 표 영역만 스크롤되고 저장·취소 버튼은 항상 보입니다.
+            extra = height - self._canvas.winfo_reqheight()
+            self._vbar.pack(side="right", fill="y")
+            self._canvas.configure(height=max(self.px(180), max_height - extra))
+            self.update_idletasks()
+            height = self.winfo_reqheight()
+        width = min(width, screen_width - 60)
+        height = min(height, max_height)
+        try:
+            x = master.winfo_rootx() + max(0, (master.winfo_width() - width) // 2)
+            y = master.winfo_rooty() + max(0, (master.winfo_height() - height) // 3)
+        except Exception:
+            x = y = 60
+        x = max(10, min(x, screen_width - width - 10))
+        y = max(10, min(y, screen_height - height - 40))
+        self.geometry(f"{width}x{height}+{x}+{y}")
+
+    def _ok(self) -> None:
+        self.result = {
+            "monthly": self._rows(),
+            "calc_mode": self._mode(),
+            "lower_is_better": bool(self._lower_var.get()),
+        }
+        self.destroy()
+
+    def _cancel(self) -> None:
+        self.result = None
+        self.destroy()
+
+
 # --- 메인 앱 -----------------------------------------------------------------
 
 
@@ -898,8 +1361,11 @@ class TeamManagerApp(_AppBase):
         self._basic_editing = False
         self._education_editing = False
         self._attendance_editing = False
+        self._kpi_selected_index: int | None = None
+        self.kpi_period: str = DEFAULT_EVAL_PERIOD
         self.search_var = tk.StringVar()
         self.part_var = tk.StringVar(value=tr(PART_ALL))
+        self.kpi_period_var = tk.StringVar(value=period_label(DEFAULT_EVAL_PERIOD))
 
         self._setup_scale()
         self._setup_fonts()
@@ -1014,6 +1480,8 @@ class TeamManagerApp(_AppBase):
         # 카드(흰 바탕) 위의 글자
         style.configure("Card.TFrame", background=CARD)
         style.configure("Card.TLabel", background=CARD, foreground=INK, font=self.font_body)
+        style.configure("Card.TCheckbutton", background=CARD, foreground=INK, font=self.font_body)
+        style.map("Card.TCheckbutton", background=[("active", CARD)], foreground=[("active", INK)])
         style.configure("H1.TLabel", background=CARD, foreground=NAVY, font=self.font_title)
         style.configure("H2.TLabel", background=CARD, foreground=NAVY, font=self.font_section)
         style.configure("Section.TLabel", background=CARD, foreground=NAVY, font=self.font_section)
@@ -1903,56 +2371,331 @@ class TeamManagerApp(_AppBase):
         self._toolbar_button(bar, 2, tr("실적 업데이트"), self.update_kpi, "Ghost.TButton")
         self._toolbar_button(bar, 3, tr("선택 삭제"), self.remove_kpi, "Danger.TButton")
 
-        holder = ttk.Frame(page, style="Card.TFrame")
-        holder.grid(row=1, column=0, sticky="nsew")
+        # 창이 작을 때(720px 높이 등)는 내용이 세로로 스크롤됩니다.
+        area = ScrollArea(page, background=CARD)
+        area.grid(row=1, column=0, sticky="nsew")
+        content = ttk.Frame(area.inner, style="Card.TFrame")
+        content.pack(fill="both", expand=True)
+        content.grid_columnconfigure(0, weight=1)
+        self.kpi_content = content
+
+        self._build_period_band(content, 0)
+
+        holder = ttk.Frame(content, style="Card.TFrame")
+        holder.grid(row=1, column=0, sticky="ew")
         self.kpi_tree = self._make_table(
             holder,
             (
-                ("name", "KPI", 280, "w"),
-                ("weight", tr("가중치"), 90, "e"),
-                ("target", tr("목표"), 140, "e"),
-                ("actual", tr("실적"), 140, "e"),
-                ("ach", tr("달성률"), 110, "e"),
-                ("grade", tr("등급"), 80, "center"),
+                ("name", tr("KPI명"), 230, "w"),
+                ("mode", tr("측정 방식"), 104, "center"),
+                ("weight", tr("가중치"), 62, "e"),
+                ("target", tr("목표"), 124, "e"),
+                ("actual", tr("실적(기간 집계)"), 140, "e"),
+                ("ach", tr("달성률"), 84, "e"),
+                ("grade", tr("등급"), 52, "center"),
             ),
-            height=9,
+            height=4,
         )
         self._table_with_scroll(holder, self.kpi_tree)
         self.kpi_tree.bind("<<TreeviewSelect>>", lambda _event: self._show_kpi_detail())
+        self.kpi_tree.bind("<Double-1>", lambda _event: self.edit_kpi_monthly())
         self.kpi_tree.tag_configure("good", foreground=OK)
         self.kpi_tree.tag_configure("danger", foreground=DANGER)
         self.kpi_tree.tag_configure("warn", foreground=WARN)
+        self.kpi_tree.tag_configure("muted", foreground=MUTED)
 
-        detail = ttk.Frame(page, style="Card.TFrame")
-        detail.grid(row=2, column=0, sticky="ew", pady=(self.px(GAP_SECTION), 0))
+        self._build_month_panel(content, 2)
+
+        detail = ttk.Frame(content, style="Card.TFrame")
+        detail.grid(row=3, column=0, sticky="ew", pady=(self.px(6), 0))
         detail.grid_columnconfigure(0, weight=1)
-        ttk.Label(detail, text=tr("선택한 KPI의 기간 · 피드백"), style="FieldLabel.TLabel").grid(
-            row=0, column=0, sticky="w"
-        )
         self.kpi_detail = ttk.Label(
             detail, text=tr("KPI를 선택하면 기간과 피드백이 보입니다."), style="MutedOnCard.TLabel",
-            justify="left", wraplength=self.px(960),
+            justify="left", wraplength=self.px(880),
         )
-        self.kpi_detail.grid(row=1, column=0, sticky="w", pady=(self.px(4), 0))
+        self.kpi_detail.grid(row=0, column=0, sticky="w")
+
+    # --- 기간 선택 · 기간별 평가 변동 ---------------------------------------
+
+    def _build_period_band(self, page: Any, row: int) -> None:
+        """평가 기간 선택 콤보 + 1분기~연간 변동 카드."""
+        band = ttk.LabelFrame(
+            page,
+            text=tr("기간별 평가 변동"),
+            padding=(self.px(PAD_SECTION), self.px(2), self.px(PAD_SECTION), self.px(4)),
+        )
+        band.grid(row=row, column=0, sticky="ew", pady=(0, self.px(6)))
+        band.grid_columnconfigure(0, weight=1)
+        self.period_band = band
+
+        head = ttk.Frame(band, style="Card.TFrame")
+        head.grid(row=0, column=0, sticky="ew")
+        ttk.Label(head, text=tr("평가 기간"), style="FieldLabel.TLabel").pack(side="left")
+        self._period_map = {period_label(period): period for period in EVAL_PERIOD_ORDER}
+        self.kpi_period_var.set(period_label(self.kpi_period))
+        self.kpi_period_box = ttk.Combobox(
+            head,
+            textvariable=self.kpi_period_var,
+            values=period_choices(),
+            state="readonly",
+            width=16,
+            font=self.font_body,
+        )
+        self.kpi_period_box.pack(side="left", padx=(self.px(8), self.px(12)))
+        self.kpi_period_box.bind("<<ComboboxSelected>>", self._on_kpi_period_change)
+        ttk.Label(
+            head, text=tr("카드를 눌러도 그 기간으로 바뀝니다."), style="MutedOnCard.TLabel"
+        ).pack(side="left")
+
+        cards = ttk.Frame(band, style="Card.TFrame")
+        cards.grid(row=1, column=0, sticky="ew", pady=(self.px(6), 0))
+        self._period_cards: dict[str, dict[str, Any]] = {}
+        for index, period in enumerate(EVAL_PERIOD_ORDER):
+            cards.grid_columnconfigure(index, weight=1, uniform="period")
+            card = tk.Frame(
+                cards,
+                background=PERIOD_CARD_BG,
+                highlightthickness=1,
+                highlightbackground=LINE,
+                padx=self.px(6),
+                pady=self.px(2),
+            )
+            card.grid(
+                row=0, column=index, sticky="nsew", padx=(0 if index == 0 else self.px(6), 0)
+            )
+            name = tk.Label(
+                card, text=tr(period), background=PERIOD_CARD_BG, foreground=MUTED,
+                font=self.font_small,
+            )
+            name.pack(anchor="center")
+            line = tk.Frame(card, background=PERIOD_CARD_BG)
+            line.pack(anchor="center")
+            rate = tk.Label(
+                line, text="—", background=PERIOD_CARD_BG, foreground=NAVY,
+                font=self.font_section,
+            )
+            rate.pack(side="left")
+            grade = tk.Label(
+                line, text="", background=PERIOD_CARD_BG, foreground=MUTED,
+                font=self.font_small,
+            )
+            grade.pack(side="left", padx=(self.px(4), 0))
+            delta = tk.Label(
+                card, text="—", background=PERIOD_CARD_BG, foreground=MUTED,
+                font=self.font_small,
+            )
+            delta.pack(anchor="center")
+            for widget in (card, name, line, rate, grade, delta):
+                widget.bind(
+                    "<Button-1>", lambda _event, value=period: self._select_kpi_period(value)
+                )
+            self._period_cards[period] = {
+                "frame": card, "name": name, "line": line, "rate": rate,
+                "grade": grade, "delta": delta,
+            }
+
+    def _on_kpi_period_change(self, _event: Any = None) -> None:
+        period = self._period_map.get(self.kpi_period_var.get(), DEFAULT_EVAL_PERIOD)
+        self._select_kpi_period(period)
+
+    def _select_kpi_period(self, period: str) -> None:
+        """평가 기간을 바꾸면 KPI 표·기간 카드·요약 칩이 그 기간 기준으로 즉시 다시 계산."""
+        if period not in EVAL_PERIODS:
+            return
+        self.kpi_period = period
+        if hasattr(self, "kpi_period_box"):
+            self.kpi_period_var.set(period_label(period))
+        emp = self._current_employee()
+        if emp is None:
+            return
+        self._load_kpi(emp)
+        self._refresh_chips(emp)
+
+    def _refresh_period_cards(self, emp: Employee) -> None:
+        """1분기~연간 가중 평균·등급·직전 기간 대비 변동을 카드에 채웁니다."""
+        if not getattr(self, "_period_cards", None):
+            return
+        for evaluation in emp.period_evaluations():
+            card = self._period_cards.get(evaluation["period"])
+            if not card:
+                continue
+            selected = evaluation["period"] == self.kpi_period
+            background = PERIOD_CARD_ON if selected else PERIOD_CARD_BG
+            card["frame"].configure(
+                background=background,
+                highlightbackground=ACCENT if selected else LINE,
+                highlightcolor=ACCENT if selected else LINE,
+            )
+            card["line"].configure(background=background)
+            card["name"].configure(
+                background=background, foreground=ACCENT if selected else MUTED
+            )
+            card["rate"].configure(
+                background=background,
+                text="—" if evaluation["score"] is None else f"{evaluation['score']:.1f}%",
+                foreground=self._tone_color(tone_of(evaluation["score"])),
+            )
+            card["grade"].configure(
+                background=background,
+                text=evaluation["grade"] or "—",
+                foreground=NAVY if evaluation["grade"] else MUTED,
+            )
+            card["delta"].configure(
+                background=background,
+                text=delta_text(evaluation["delta"]),
+                foreground=self._delta_color(evaluation["delta"]),
+            )
+
+    @staticmethod
+    def _delta_color(delta: float | None) -> str:
+        return {"up": OK, "down": DANGER}.get(delta_tone(delta), MUTED)
+
+    # --- 월별 추이 ---------------------------------------------------------
+
+    def _build_month_panel(self, page: Any, row: int) -> None:
+        """선택한 KPI의 1~12월 미니 표(선택 기간 달 강조)."""
+        panel = ttk.LabelFrame(
+            page,
+            text=tr("선택한 KPI의 월별 추이"),
+            padding=(self.px(PAD_SECTION), self.px(2), self.px(PAD_SECTION), self.px(4)),
+        )
+        panel.grid(row=row, column=0, sticky="ew", pady=(self.px(6), 0))
+        panel.grid_columnconfigure(0, weight=1)
+        self.month_panel = panel
+
+        head = ttk.Frame(panel, style="Card.TFrame")
+        head.grid(row=0, column=0, sticky="ew")
+        self.month_caption = ttk.Label(
+            head, text=tr("KPI를 선택하면 1~12월 월별 추이가 보입니다."),
+            style="MutedOnCard.TLabel",
+        )
+        self.month_caption.pack(side="left")
+        self.month_edit_button = ttk.Button(
+            head, text=tr("월별 성과 입력"), command=self.edit_kpi_monthly, style="Ghost.TButton"
+        )
+        self.month_edit_button.pack(side="right")
+
+        grid = tk.Frame(panel, background=CARD)
+        grid.grid(row=1, column=0, sticky="ew", pady=(self.px(4), 0))
+        grid.grid_columnconfigure(0, minsize=self.px(56))
+        for month in range(1, 13):
+            grid.grid_columnconfigure(month, weight=1, uniform="month")
+        self._month_cells: dict[str, list[Any]] = {
+            "head": [], "target": [], "actual": [], "rate": [], "delta": [],
+        }
+        rows = (
+            ("head", ""),
+            ("target", "목표"),
+            ("actual", "실적"),
+            ("rate", "달성률"),
+            ("delta", "전월 대비(%p)"),
+        )
+        for position, (key, title) in enumerate(rows):
+            tk.Label(
+                grid,
+                text=tr(title) if title else "",
+                background=CARD,
+                foreground=MUTED if key != "head" else NAVY,
+                font=self.font_small,
+                anchor="w",
+            ).grid(row=position, column=0, sticky="w", pady=self.px(1))
+            for month in range(1, 13):
+                cell = tk.Label(
+                    grid,
+                    text="—" if key != "head" else tf("{month}월", month=month),
+                    background=CARD,
+                    foreground=MUTED if key == "head" else INK,
+                    font=self.font_small,
+                    anchor="center",
+                    padx=self.px(1),
+                )
+                cell.grid(row=position, column=month, sticky="nsew", padx=self.px(1))
+                self._month_cells[key].append(cell)
+
+    def _refresh_month_panel(self, kpi: KPIItem | None) -> None:
+        """선택 KPI의 1~12월 목표·실적·달성률·전월 대비를 다시 그립니다."""
+        if not getattr(self, "_month_cells", None):
+            return
+        months = set(period_months(self.kpi_period))
+        trend = monthly_trend(kpi) if kpi is not None else []
+        for position, item in enumerate(trend):
+            month = item["month"]
+            in_period = month in months
+            background = PERIOD_TINT if in_period else CARD
+            head = self._month_cells["head"][position]
+            head.configure(
+                background=background,
+                foreground=ACCENT if in_period else MUTED,
+            )
+            target = self._month_cells["target"][position]
+            target.configure(
+                background=background,
+                text="—" if item["target"] is None else f"{item['target']:g}",
+                foreground=INK if item["target"] is not None else MUTED,
+            )
+            actual = self._month_cells["actual"][position]
+            actual.configure(
+                background=background,
+                text="—" if item["actual"] is None else f"{item['actual']:g}",
+                foreground=INK if item["actual"] is not None else MUTED,
+            )
+            rate_cell = self._month_cells["rate"][position]
+            rate_cell.configure(
+                background=background,
+                text="—" if item["rate"] is None else f"{item['rate']:.1f}%",
+                foreground=self._tone_color(tone_of(item["rate"])),
+            )
+            delta_cell = self._month_cells["delta"][position]
+            delta_cell.configure(
+                background=background,
+                text=delta_text(item["delta"], compact=True),
+                foreground=self._delta_color(item["delta"]),
+            )
+        self._refresh_month_caption(kpi)
+
+    def _refresh_month_caption(self, kpi: KPIItem | None) -> None:
+        if kpi is None:
+            self.month_caption.configure(text=tr("KPI를 선택하면 1~12월 월별 추이가 보입니다."))
+            return
+        self.month_caption.configure(
+            text=f"{kpi.name}   ·   {mode_text(kpi)}   ·   {period_rule_text(kpi)}"
+        )
+
+    # --- KPI 표 ------------------------------------------------------------
 
     def _load_kpi(self, emp: Employee) -> None:
         self.kpi_tree.delete(*self.kpi_tree.get_children())
-        for index, row in enumerate(kpi_rows(emp)):
-            achievement = emp.kpis[index].achievement
+        for index, row in enumerate(kpi_rows_for(emp, self.kpi_period)):
+            achievement = emp.kpis[index].period_achievement(self.kpi_period)
             tag = ""
             if achievement is not None:
                 tag = "good" if achievement >= 100 else ("danger" if achievement < 80 else "warn")
             self.kpi_tree.insert("", "end", iid=str(index), values=row, tags=_tags(tag))
-        summary = kpi_summary(emp)
+        summary = kpi_period_summary(emp, self.kpi_period)
         self.kpi_summary_label.configure(
             text=tf(
-                "가중 평균 달성률 {score}   ·   KPI {count}건   ·   가중치 합 {weight}%",
+                "{period} 기준 · 가중 평균 {score} · 종합 {grade} · KPI {count}건",
+                period=tr(self.kpi_period),
                 score=summary["score_text"],
+                grade=summary["grade"],
                 count=summary["count"],
-                weight=f"{summary['weight_sum']:g}",
             )
         )
-        self.kpi_detail.configure(text=tr("KPI를 선택하면 기간과 피드백이 보입니다."))
+        self._refresh_period_cards(emp)
+        index = self._kpi_selected_index
+        if index is None or not 0 <= index < len(emp.kpis):
+            index = 0 if emp.kpis else None
+        if index is None:
+            self._kpi_selected_index = None
+            self._refresh_month_panel(None)
+            self.kpi_detail.configure(text=tr("KPI를 선택하면 기간과 피드백이 보입니다."))
+            return
+        self._kpi_selected_index = index
+        iid = str(index)
+        if self.kpi_tree.exists(iid):
+            self.kpi_tree.selection_set(iid)
+            self.kpi_tree.see(iid)
+        self._show_kpi_detail()
 
     def _show_kpi_detail(self) -> None:
         emp = self._current_employee()
@@ -1962,16 +2705,27 @@ class TeamManagerApp(_AppBase):
         index = int(selection[0])
         if not 0 <= index < len(emp.kpis):
             return
+        self._kpi_selected_index = index
         kpi = emp.kpis[index]
-        parts = [tf("기간 {value}", value=kpi.period or "—")]
-        if kpi.achievement is not None:
-            parts.append(tf("달성률 {value}", value=f"{kpi.achievement:.1f}%"))
+        rate = kpi.period_achievement(self.kpi_period)
+        parts = [tf("기간 {value}", value=tr(self.kpi_period))]
+        if rate is not None:
+            parts.append(tf("달성률 {value}", value=f"{rate:.1f}%"))
         if kpi.target_value is not None:
             parts.append(tf("목표 {value}", value=f"{kpi.target_value:g}{kpi.unit}"))
         if kpi.actual_value is not None:
             parts.append(tf("실적 {value}", value=f"{kpi.actual_value:g}{kpi.unit}"))
         parts.append(tf("피드백: {value}", value=kpi.feedback or "—"))
         self.kpi_detail.configure(text="   ·   ".join(parts))
+        self._refresh_month_panel(kpi)
+
+    def _selected_kpi_index(self) -> int | None:
+        emp = self._current_employee()
+        selection = self.kpi_tree.selection() if hasattr(self, "kpi_tree") else ()
+        if emp is None or not selection:
+            return None
+        index = int(selection[0])
+        return index if 0 <= index < len(emp.kpis) else None
 
     def add_kpi(self) -> None:
         emp = self._current_employee()
@@ -1983,6 +2737,11 @@ class TeamManagerApp(_AppBase):
             [
                 {"key": "name", "label": "KPI 이름", "kind": "entry", "required": True,
                  "hint": "예: 설비 가동률"},
+                {"key": "calc_mode", "label": "측정 방식", "kind": "combo",
+                 "values": [(tr(mode), mode) for mode in KPI_CALC_MODES],
+                 "default": "월별달성률"},
+                {"key": "lower_is_better", "label": "낮을수록 좋은 지표", "kind": "check",
+                 "default": "False"},
                 {"key": "weight", "label": "가중치(%)", "kind": "number", "default": "0"},
                 {"key": "target", "label": "목표", "kind": "entry", "hint": "예: 95% 이상"},
                 {"key": "target_value", "label": "목표 숫자", "kind": "number", "hint": "달성률 자동 계산용"},
@@ -1993,8 +2752,8 @@ class TeamManagerApp(_AppBase):
                  "default": ""},
                 {"key": "feedback", "label": "피드백", "kind": "text", "height": 3},
             ],
-            intro="목표 숫자와 실적 숫자를 넣으면 달성률이 자동으로 계산됩니다.",
-            width=540,
+            intro="KPI를 추가한 뒤 ‘월별 성과 입력’에서 1~12월 실적을 채우면 기간별 평가가 자동 계산됩니다.",
+            width=560,
         )
         if not data:
             return
@@ -2009,8 +2768,11 @@ class TeamManagerApp(_AppBase):
             period=data.get("period", ""),
             grade=data.get("grade", ""),
             feedback=data.get("feedback", ""),
+            calc_mode=data.get("calc_mode", "월별달성률"),
+            lower_is_better=data.get("lower_is_better", "False") == "True",
         )
         self.store.add_kpi(emp.emp_id, kpi)
+        self._kpi_selected_index = len(emp.kpis) - 1
         self.refresh_all()
         self._flash_status(tr("KPI를 추가했습니다."))
 
@@ -2032,38 +2794,71 @@ class TeamManagerApp(_AppBase):
             [
                 {"key": "name", "label": "KPI 이름", "kind": "entry", "default": kpi.name,
                  "required": True},
+                {"key": "calc_mode", "label": "측정 방식", "kind": "combo",
+                 "values": [(tr(mode), mode) for mode in KPI_CALC_MODES],
+                 "default": kpi.calc_mode},
+                {"key": "lower_is_better", "label": "낮을수록 좋은 지표", "kind": "check",
+                 "default": "True" if kpi.lower_is_better else "False"},
                 {"key": "target_value", "label": "목표 숫자", "kind": "number",
                  "default": number_text(kpi.target_value, "", "")},
                 {"key": "actual_value", "label": "실적 숫자", "kind": "number",
                  "default": number_text(kpi.actual_value, "", "")},
                 {"key": "achievement_pct", "label": "달성률 직접 입력", "kind": "number",
                  "default": number_text(kpi.achievement_pct, "", ""),
-                 "hint": "낮을수록 좋은 지표는 여기에 입력"},
+                 "hint": "월별 자료가 없을 때만 사용"},
                 {"key": "grade", "label": "등급", "kind": "combo",
                  "values": list(GRADE_CHOICES), "default": kpi.grade},
                 {"key": "feedback", "label": "피드백", "kind": "text", "height": 4,
                  "default": kpi.feedback},
             ],
             intro=tf("{name} · {period}", name=emp.name, period=kpi.period or tr("기간 미지정")),
-            width=520,
+            width=540,
         )
         if not data:
             return
-        payload = kpi.to_dict()
-        payload.update(
-            {
-                "name": data.get("name", kpi.name),
-                "target_value": to_number(data.get("target_value")),
-                "actual_value": to_number(data.get("actual_value")),
-                "achievement_pct": to_number(data.get("achievement_pct")),
-                "grade": data.get("grade", ""),
-                "feedback": data.get("feedback", ""),
-            }
+        self.store.update_kpi(
+            emp.emp_id,
+            index,
+            name=data.get("name", kpi.name),
+            calc_mode=data.get("calc_mode", kpi.calc_mode),
+            lower_is_better=data.get("lower_is_better", "False") == "True",
+            target_value=to_number(data.get("target_value")),
+            actual_value=to_number(data.get("actual_value")),
+            achievement_pct=to_number(data.get("achievement_pct")),
+            grade=data.get("grade", ""),
+            feedback=data.get("feedback", ""),
         )
-        emp.kpis[index] = KPIItem.from_dict(payload)
-        self.store.save()
+        self._kpi_selected_index = index
         self.refresh_all()
         self._flash_status(tr("KPI 실적을 업데이트했습니다."))
+
+    def edit_kpi_monthly(self) -> None:
+        """1~12월 성과 입력창을 열어 저장합니다."""
+        emp = self._current_employee()
+        if emp is None:
+            return
+        index = self._selected_kpi_index()
+        if index is None:
+            messagebox.showinfo(
+                tr("안내"), tr("월별 성과를 입력할 KPI를 먼저 선택해 주세요."), parent=self
+            )
+            return
+        kpi = emp.kpis[index]
+        dialog = MonthlyKpiDialog(self, emp.name, kpi, self.kpi_period)
+        self.wait_window(dialog)
+        data = dialog.result
+        if not data:
+            return
+        self.store.set_kpi_monthly(
+            emp.emp_id,
+            index,
+            data["monthly"],
+            calc_mode=data["calc_mode"],
+            lower_is_better=data["lower_is_better"],
+        )
+        self._kpi_selected_index = index
+        self.refresh_all()
+        self._flash_status(tr("월별 성과를 저장했습니다."))
 
     def remove_kpi(self) -> None:
         emp = self._current_employee()
@@ -3344,12 +4139,7 @@ class TeamManagerApp(_AppBase):
         if emp.visa_status and emp.visa_status != "해당 없음(내국인)":
             extras.append(tf("체류 {value}", value=emp.visa_status))
         self.meta_label.configure(text=line + ("   ·   " + "   ·   ".join(extras) if extras else ""))
-        for (caption, value, tone), key in zip(
-            stat_chips(emp), ("kpi", "ononone", "action", "leave")
-        ):
-            widget = self._chip_values.get(key)
-            if widget is not None:
-                widget.configure(text=value, foreground=self._tone_color(tone))
+        self._refresh_chips(emp)
         if not self._basic_editing:
             self._load_basic(emp)
         self._load_kpi(emp)
@@ -3365,6 +4155,15 @@ class TeamManagerApp(_AppBase):
             "danger": DANGER,
             "muted": MUTED,
         }.get(tone, NAVY)
+
+    def _refresh_chips(self, emp: Employee) -> None:
+        """상단 요약 칩을 선택 기간 기준으로 다시 채웁니다."""
+        for key, (_caption, value, tone) in zip(
+            ("kpi", "ononone", "action", "leave"), stat_chips(emp, self.kpi_period)
+        ):
+            widget = self._chip_values.get(key)
+            if widget is not None:
+                widget.configure(text=value, foreground=self._tone_color(tone))
 
     def _fit_meta_wrap(self, _event: Any = None) -> None:
         """머리글 요약줄이 칩에 가려 잘리지 않도록 남는 폭만큼 줄바꿈합니다."""

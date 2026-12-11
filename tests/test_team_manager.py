@@ -84,9 +84,18 @@ def test_kpi_without_numbers_has_no_achievement():
 
 def test_weighted_kpi_score(samples):
     jang = next(e for e in samples if e.name == "김도현")
-    # (101.5*35 + 97.4*35 + 100*15 + 150*15) / 100
-    expected = round((101.5 * 35 + 97.4 * 35 + 100 * 15 + 150 * 15) / 100, 1)
-    assert jang.kpi_score == expected == 107.1
+    rows = [k for k in jang.kpis if k.achievement is not None and k.weight > 0]
+    expected = round(sum(k.achievement * k.weight for k in rows) / sum(k.weight for k in rows), 1)
+    assert jang.kpi_score == expected
+
+    # 가중치가 다르면 단순 평균과 달라져야 합니다.
+    weighted = make_employee(
+        kpis=[
+            KPIItem(name="A", weight=90, target_value=100, actual_value=110),
+            KPIItem(name="B", weight=10, target_value=100, actual_value=90),
+        ]
+    )
+    assert weighted.kpi_score == 108.0
 
 
 def test_attendance_remaining():
@@ -407,8 +416,9 @@ def test_html_card_escapes_input():
 
 
 def test_html_card_shows_actions_and_kpi(samples):
-    html = render_employee_card(samples[0], as_of=date(2026, 12, 11))
-    assert "107.1%" in html
+    emp = samples[0]
+    html = render_employee_card(emp, as_of=date(2026, 12, 11))
+    assert f"{emp.kpi_score:.1f}%" in html
     assert "설비 정지시간 로그" in html
 
 
@@ -1274,3 +1284,572 @@ def test_excel_contains_leave_records(tmp_path, samples):
     assert "연차 사용 내역" in text
     assert "승인 내역" in text
     assert "연말 휴가" in text
+
+
+# --- KPI 측정 방식 3종 · 평가 기간(분기·반기·연간) ----------------------------
+
+
+from team_manager.models import (  # noqa: E402
+    EVAL_PERIOD_ORDER,
+    EVAL_PERIODS,
+    MonthlyKPI,
+    grade_of,
+    period_months,
+)
+
+
+def test_kpi_calc_mode_monthly_average():
+    kpi = KPIItem(
+        name="가동률",
+        weight=100,
+        calc_mode="월별달성률",
+        monthly=[
+            {"month": 1, "target": 100, "actual": 90},
+            {"month": 2, "target": 100, "actual": 110},
+            {"month": 7, "rate": 80},
+        ],
+    )
+    assert kpi.period_rate("1분기") == 100.0          # (90% + 110%) / 2
+    assert kpi.period_rate("3분기") == 80.0           # 직접 입력한 달성률
+    assert kpi.period_rate("2분기") is None           # 자료 없음
+    assert kpi.period_rate("하반기") == 80.0
+    # 월별 자료가 없는 기간은 기존 달성률로 폴백
+    assert kpi.period_achievement("2분기") is None
+
+
+def test_kpi_calc_mode_quantity_sums_targets_and_actuals():
+    kpi = KPIItem(
+        name="통역 건수",
+        calc_mode="수량산출",
+        monthly=[
+            {"month": 7, "target": 10, "actual": 8},
+            {"month": 8, "target": 10, "actual": 12},
+        ],
+    )
+    assert kpi.period_rate("3분기") == 100.0
+    stats = kpi.period_stats("3분기")
+    assert stats["target_sum"] == 20 and stats["actual_sum"] == 20
+    assert stats["last_month"] == 8 and stats["count"] == 2
+    # 입력하지 않은 달은 목표·실적 합계에서 빠집니다
+    assert kpi.period_stats("하반기")["target_sum"] == 20
+
+
+def test_kpi_calc_mode_quantity_lower_is_better():
+    kpi = KPIItem(
+        name="설비 고장 정지시간",
+        calc_mode="수량산출",
+        lower_is_better=True,
+        monthly=[
+            {"month": 10, "target": 12, "actual": 18},
+            {"month": 11, "target": 12, "actual": 6},
+        ],
+    )
+    assert kpi.period_rate("4분기") == 100.0          # 목표 24 ÷ 실적 24
+    assert kpi.monthly_rates()[10] == 66.7            # 12 ÷ 18
+    assert kpi.monthly_rates()[11] == 200.0           # 12 ÷ 6
+
+
+def test_kpi_calc_mode_progress_uses_last_month_of_period():
+    kpi = KPIItem(
+        name="개선 과제 진척률",
+        calc_mode="진척률",
+        monthly=[
+            {"month": 1, "rate": 20},
+            {"month": 3, "rate": 70},
+            {"month": 4, "rate": 80},
+            {"month": 12, "rate": 100},
+        ],
+    )
+    assert kpi.period_rate("1분기") == 70.0
+    assert kpi.period_rate("2분기") == 80.0
+    assert kpi.period_rate("상반기") == 80.0
+    assert kpi.period_rate("연간") == 100.0
+    stats = kpi.period_stats("1분기")
+    assert stats["last_month"] == 3 and stats["last_rate"] == 70.0
+
+
+def test_kpi_period_grade_thresholds():
+    assert grade_of(120) == "S"
+    assert grade_of(119.9) == "A"
+    assert grade_of(100) == "A"
+    assert grade_of(90) == "B"
+    assert grade_of(80) == "C"
+    assert grade_of(79.9) == "D"
+    assert grade_of(None) == ""
+    kpi = KPIItem(name="가동률", monthly=[{"month": 1, "target": 100, "actual": 95}])
+    assert kpi.period_grade("1분기") == "B"
+
+
+def test_employee_weighted_score_per_period():
+    emp = make_employee(
+        kpis=[
+            KPIItem(name="A", weight=60, calc_mode="수량산출",
+                    monthly=[{"month": 1, "target": 100, "actual": 120}]),
+            KPIItem(name="B", weight=40, calc_mode="월별달성률",
+                    monthly=[{"month": 1, "target": 100, "actual": 80}]),
+        ]
+    )
+    assert emp.kpi_score_for("1분기") == 104.0        # (120*60 + 80*40) / 100
+    assert emp.kpi_grade_for("1분기") == "A"
+    # 자료가 없는 기간은 기존 달성률(없으면 None)
+    assert emp.kpi_score_for("4분기") is None
+
+
+def test_period_evaluations_show_change_against_previous_period():
+    emp = make_employee(
+        kpis=[
+            KPIItem(
+                name="가동률",
+                weight=100,
+                calc_mode="월별달성률",
+                monthly=[
+                    {"month": 1, "target": 100, "actual": 90},
+                    {"month": 2, "target": 100, "actual": 94},
+                    {"month": 3, "target": 100, "actual": 96},
+                    {"month": 4, "target": 100, "actual": 88},
+                ],
+            )
+        ]
+    )
+    rows = {row["period"]: row for row in emp.period_evaluations()}
+    assert [row["period"] for row in emp.period_evaluations()] == list(EVAL_PERIOD_ORDER)
+    assert rows["1분기"]["score"] == 93.3 and rows["1분기"]["delta"] is None
+    assert rows["2분기"]["score"] == 88.0
+    assert rows["2분기"]["delta"] == -5.3
+    assert rows["상반기"]["previous"] == "1분기"
+    assert rows["하반기"]["previous"] == "상반기"
+    assert rows["연간"]["previous"] == "하반기"
+    assert rows["4분기"]["delta"] is None              # 4분기 자료 없음
+
+
+def test_kpi_legacy_json_loads_with_defaults():
+    kpi = KPIItem.from_dict(
+        {"name": "가동률", "weight": "50", "target_value": 90, "actual_value": 99}
+    )
+    assert kpi.calc_mode == "월별달성률"
+    assert kpi.lower_is_better is False
+    assert kpi.monthly == []
+    assert kpi.period_achievement("1분기") == 110.0    # 예전 값 그대로
+    # 저장 → 다시 읽기
+    again = KPIItem.from_dict(kpi.to_dict())
+    assert again.to_dict() == kpi.to_dict()
+    # 알 수 없는 측정 방식은 기본값으로
+    assert KPIItem.from_dict({"name": "x", "calc_mode": "??"}).calc_mode == "월별달성률"
+    # 문자열 true 도 받아들인다
+    assert KPIItem.from_dict({"name": "x", "lower_is_better": "true"}).lower_is_better is True
+
+
+def test_kpi_monthly_roundtrip_sorts_and_dedupes():
+    kpi = KPIItem(
+        name="x",
+        monthly=[
+            {"month": 3, "actual": 5},
+            {"month": 1, "actual": 2},
+            {"month": 3, "actual": 7, "note": "수정"},
+        ],
+    )
+    assert [row.month for row in kpi.monthly] == [1, 3]
+    assert kpi.month_of(3).actual == 7.0
+    assert kpi.month_of(3).note == "수정"
+    again = KPIItem.from_dict(kpi.to_dict())
+    assert [row.month for row in again.monthly] == [1, 3]
+    assert again.month_of(1).actual == 2.0
+
+
+def test_kpi_set_month_and_replace_monthly():
+    kpi = KPIItem(name="x")
+    kpi.set_month(2, target=10, actual=9)
+    kpi.set_month(5, rate=88)
+    assert [row.month for row in kpi.monthly] == [2, 5]
+    kpi.set_month(2)  # 값이 모두 비면 그 달은 빠진다
+    assert [row.month for row in kpi.monthly] == [5]
+    kpi.replace_monthly([MonthlyKPI(month=1, target=1, actual=1), MonthlyKPI(month=9, rate=99)])
+    assert [row.month for row in kpi.monthly] == [1, 9]
+
+
+def test_period_months_cover_all_seven_periods():
+    assert period_months("1분기") == (1, 2, 3)
+    assert period_months("4분기") == (10, 11, 12)
+    assert period_months("상반기") == (1, 2, 3, 4, 5, 6)
+    assert period_months("하반기") == (7, 8, 9, 10, 11, 12)
+    assert period_months("연간") == tuple(range(1, 13))
+    assert set(EVAL_PERIODS) == set(EVAL_PERIOD_ORDER)
+
+
+def test_sample_data_covers_three_calc_modes(samples):
+    modes = {kpi.calc_mode for emp in samples for kpi in emp.kpis}
+    assert modes == {"진척률", "월별달성률", "수량산출"}
+    assert any(kpi.lower_is_better for emp in samples for kpi in emp.kpis)
+    for emp in samples:
+        for kpi in emp.kpis:
+            assert len(kpi.monthly) == 12, kpi.name
+    # 기간을 바꾸면 값이 달라진다
+    jang = next(e for e in samples if e.name == "김도현")
+    scores = {period: jang.kpi_score_for(period) for period in EVAL_PERIOD_ORDER}
+    assert len(set(scores.values())) >= 5
+
+
+def test_store_set_kpi_monthly_and_update_kpi(store):
+    kpi = store.set_kpi_monthly(
+        "PS-1904",
+        0,
+        [MonthlyKPI(month=1, target=100, actual=90), {"month": 2, "target": 100, "actual": 95}],
+        calc_mode="수량산출",
+        lower_is_better=False,
+    )
+    assert kpi.calc_mode == "수량산출" and len(kpi.monthly) == 2
+    reloaded = EmployeeStore(store.path).load().get("PS-1904")
+    assert reloaded.kpis[0].calc_mode == "수량산출"
+    assert reloaded.kpis[0].month_of(1).actual == 90
+    assert reloaded.kpis[0].period_rate("1분기") == 92.5
+
+    updated = store.update_kpi("PS-1904", 0, calc_mode="진척률", lower_is_better=True)
+    assert updated.calc_mode == "진척률" and updated.lower_is_better is True
+    assert updated.monthly and updated.month_of(2).actual == 95
+    with pytest.raises(IndexError):
+        store.set_kpi_monthly("PS-1904", 99, [])
+
+
+def test_store_reads_legacy_json_without_kpi_monthly(tmp_path):
+    legacy = {
+        "format": "team-manager/1",
+        "employees": [
+            {
+                "emp_id": "OLD-1",
+                "name": "예전 팀원",
+                "kpis": [
+                    {"name": "가동률", "weight": 100, "target_value": 90, "actual_value": 94.5}
+                ],
+            }
+        ],
+    }
+    path = tmp_path / "legacy.json"
+    path.write_text(json.dumps(legacy, ensure_ascii=False), encoding="utf-8")
+    employee = EmployeeStore(path).load().get("OLD-1")
+    kpi = employee.kpis[0]
+    assert kpi.calc_mode == "월별달성률" and kpi.monthly == []
+    assert employee.kpi_score_for("연간") == 105.0
+    assert employee.kpi_grade_for("연간") == "A"
+
+
+# --- GUI: KPI 평가 기간 도우미 -------------------------------------------------
+
+
+def test_gui_period_labels_and_choices():
+    labels = gui_module.period_choices()
+    assert len(labels) == 7
+    assert labels[0].startswith("1분기") and "1~3월" in labels[0]
+    assert labels[-1].startswith("연간") and "1~12월" in labels[-1]
+    assert gui_module.period_from_label(labels[-1]) == "연간"
+    assert gui_module.period_from_label(labels[3]) == "4분기"
+    assert gui_module.period_from_label("알 수 없는 값") == "연간"
+
+
+def test_gui_delta_text_and_tone():
+    assert gui_module.delta_text(4.2) == "▲ +4.2%p"
+    assert gui_module.delta_text(-3.5) == "▼ -3.5%p"
+    assert gui_module.delta_text(0) == "-"
+    assert gui_module.delta_text(None) == "—"
+    assert gui_module.delta_tone(4.2) == "up"
+    assert gui_module.delta_tone(-1) == "down"
+    assert gui_module.delta_tone(0) == "flat"
+    assert gui_module.delta_tone(None) == "flat"
+
+
+def test_gui_kpi_rows_for_period(samples):
+    jang = next(e for e in samples if e.name == "김도현")
+    rows = gui_module.kpi_rows_for(jang, "하반기")
+    assert len(rows) == len(jang.kpis)
+    assert all(len(row) == 7 for row in rows)
+    names = [row[0] for row in rows]
+    assert "재공(WIP) 적정 보유율" in names
+    # 측정 방식 칸과 기간 집계 실적
+    kpi = jang.kpis[0]
+    row = next(r for r in rows if r[0] == kpi.name)
+    assert row[1] == "월별달성률"
+    assert row[5] == f"{kpi.period_achievement('하반기'):.1f}%"
+    assert row[6] in ("S", "A", "B", "C", "D")
+    # 낮을수록 좋은 지표는 ↓ 로 표시
+    park = next(e for e in samples if e.name == "박세준")
+    park_rows = gui_module.kpi_rows_for(park, "하반기")
+    assert any(row[1].endswith("↓") for row in park_rows)
+
+
+def test_gui_period_target_and_actual_text(samples):
+    park = next(e for e in samples if e.name == "박세준")
+    kpi = park.kpis[0]                     # 수량산출 · 낮을수록 좋음
+    assert gui_module.period_target_text(kpi, "3분기").endswith("시간")
+    assert "/" in gui_module.period_actual_text(kpi, "3분기")
+    progress = next(k for k in park.kpis if k.calc_mode == "진척률")
+    assert "월 누적" in gui_module.period_actual_text(progress, "3분기")
+    avg = next(k for k in park.kpis if k.calc_mode == "월별달성률")
+    assert "개월 평균" in gui_module.period_actual_text(avg, "3분기")
+
+
+def test_gui_kpi_period_summary_and_chips(samples):
+    jang = next(e for e in samples if e.name == "김도현")
+    summary = gui_module.kpi_period_summary(jang, "1분기")
+    assert summary["period"] == "1분기"
+    assert summary["score_text"].endswith("%")
+    assert summary["grade"] in ("S", "A", "B", "C", "D")
+    chip = gui_module.stat_chips(jang, "1분기")[0]
+    assert chip[1] == summary["score_text"]
+    assert gui_module.stat_chips(jang)[0][1] != chip[1] or jang.kpi_score == summary["score"]
+
+
+def test_gui_monthly_trend(samples):
+    park = next(e for e in samples if e.name == "박세준")
+    trend = gui_module.monthly_trend(park.kpis[0])
+    assert len(trend) == 12
+    assert trend[0]["month"] == 1 and trend[-1]["month"] == 12
+    assert trend[0]["delta"] is None
+    assert any(row["delta"] not in (None, 0) for row in trend)
+    assert all(row["rate"] is not None for row in trend)
+
+
+# --- 엑셀: 기간별 평가 변동 · 월별 추이 ---------------------------------------
+
+
+def test_excel_kpi_sheet_has_period_and_monthly_sections(workbook_path):
+    ws = load_workbook(workbook_path)[SHEET_NAMES[2]]
+    text = " ".join(str(c.value) for row in ws.iter_rows() for c in row if c.value is not None)
+    for keyword in (
+        "기간별 평가 변동",
+        "달성률(등급)",
+        "직전 대비",
+        "측정 방식",
+        "수량산출",
+        "월별달성률",
+        "진척률",
+        "월별 추이",
+        "1월",
+        "12월",
+        "연간 달성률",
+        "1분기",
+        "하반기",
+    ):
+        assert keyword in text, keyword
+    values = [c.value for row in ws.iter_rows() for c in row if c.value is not None]
+    assert any(isinstance(value, str) and value.startswith("▲") for value in values)
+    assert any(isinstance(value, str) and value.startswith("▼") for value in values)
+    assert any(isinstance(value, str) and "% (" in value for value in values)
+    # 달성률 셀은 숫자 + 퍼센트 서식
+    assert any(
+        isinstance(c.value, (int, float)) and c.number_format.startswith("0.0")
+        for row in ws.iter_rows()
+        for c in row
+    )
+
+
+def test_excel_kpi_sheet_still_has_grade_criteria(workbook_path):
+    ws = load_workbook(workbook_path)[SHEET_NAMES[2]]
+    text = " ".join(str(c.value) for row in ws.iter_rows() for c in row if c.value is not None)
+    assert "평가 등급 기준" in text
+    assert "120% 이상" in text
+    assert "80% 미만" in text
+
+
+def test_i18n_has_kpi_period_and_mode_words():
+    for key in (
+        "측정 방식", "진척률", "월별달성률", "수량산출", "연간", "상반기", "하반기",
+        "1분기", "2분기", "3분기", "4분기", "월별 성과 입력", "기간별 평가 변동",
+        "전월 대비", "낮을수록 좋은 지표", "자동 계산", "{month}월",
+    ):
+        assert key in i18n.ZH, key
+        assert i18n.ZH[key] != key
+
+
+# --- GUI: 평가 기간 전환 · 월별 성과 입력창 (화면이 있는 환경에서만) ----------
+
+
+@needs_display
+def test_gui_kpi_period_switch_recalculates_everything(tmp_path):
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    try:
+        app.update()
+        app.notebook.select(1)
+        app.update()
+        emp = app_store.get(app.current_id)
+        assert app.kpi_period == "연간"
+        assert app._period_cards["연간"]["frame"].cget("highlightbackground") == gui_module.ACCENT
+        assert app._period_cards["연간"]["rate"].cget("text") == f"{emp.kpi_score_for('연간'):.1f}%"
+        assert app._period_cards["1분기"]["delta"].cget("text") == "—"
+
+        app._select_kpi_period("3분기")
+        app.update()
+        assert app.kpi_period_box.get().startswith("3분기")
+        assert app.kpi_summary_label.cget("text").startswith("3분기")
+        assert app._period_cards["3분기"]["frame"].cget("highlightbackground") == gui_module.ACCENT
+        assert app._period_cards["연간"]["frame"].cget("highlightbackground") == gui_module.LINE
+        first = emp.kpis[0]
+        assert app.kpi_tree.item("0", "values")[5] == f"{first.period_achievement('3분기'):.1f}%"
+        # 선택한 기간(7~9월)의 달만 강조
+        assert app._month_cells["head"][6].cget("foreground") == gui_module.ACCENT
+        assert app._month_cells["head"][5].cget("background") == gui_module.CARD
+
+        # 카드를 눌러도 기간이 바뀐다 (4분기)
+        app._select_kpi_period("4분기")
+        app.update()
+        assert app.kpi_period_box.get().startswith("4분기")
+        assert app._chip_values["kpi"].cget("text") == f"{emp.kpi_score_for('4분기'):.1f}%"
+    finally:
+        app.destroy()
+
+
+@needs_display
+def test_gui_monthly_dialog_previews_and_saves(tmp_path):
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    dialog = None
+    try:
+        app.update()
+        app.notebook.select(1)
+        app.update()
+        emp = app_store.get(app.current_id)
+        kpi = emp.kpis[0]
+        dialog = gui_module.MonthlyKpiDialog(app, emp.name, kpi, "하반기")
+        dialog.update()
+        assert dialog.title().endswith("월별 성과 입력")
+        assert dialog._targets[1].get() != ""
+        before = dialog.summary.cget("text")
+        assert before.startswith("하반기")
+
+        dialog._actuals[12].delete(0, "end")
+        dialog._actuals[12].insert(0, "10")
+        dialog._sync()
+        dialog.update()
+        assert dialog.summary.cget("text") != before
+        assert dialog._auto[12].cget("text").endswith("%")
+
+        dialog._mode_var.set(gui_module.tr("월별달성률"))
+        dialog._lower_var.set(False)
+        dialog._sync()
+        assert "달성률" in dialog.summary.cget("text")
+
+        dialog._ok()
+        result = dialog.result
+        assert result is not None
+        assert len(result["monthly"]) == 12
+        assert all(isinstance(row, MonthlyKPI) for row in result["monthly"])
+
+        app_store.set_kpi_monthly(
+            emp.emp_id,
+            0,
+            result["monthly"],
+            calc_mode=result["calc_mode"],
+            lower_is_better=result["lower_is_better"],
+        )
+        reloaded = EmployeeStore(data).load().get(emp.emp_id)
+        assert reloaded.kpis[0].calc_mode == "월별달성률"
+        assert reloaded.kpis[0].month_of(12).actual == 10.0
+    finally:
+        if dialog is not None and dialog.winfo_exists():
+            dialog.destroy()
+        app.destroy()
+
+
+@needs_display
+def test_gui_kpi_tab_translates_period_area(tmp_path):
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    dialog = None
+    try:
+        app.update()
+        app.set_language("zh")
+        app.update()
+        app.notebook.select(1)
+        app.update()
+        assert app.kpi_period_box.get().startswith("全年")
+        assert app.period_band.cget("text") == "各期评价变化"
+        assert app._period_cards["3분기"]["name"].cget("text") == "第三季度"
+        assert app.kpi_tree.heading("mode")["text"] == "衡量方式"
+        assert app.month_caption.cget("text").startswith("설비") or "数量核算" in app.month_caption.cget("text")
+        assert app.month_panel.cget("text") == "所选 KPI 的月度趋势"
+
+        emp = app_store.get(app.current_id)
+        dialog = gui_module.MonthlyKpiDialog(app, emp.name, emp.kpis[0], app.kpi_period)
+        dialog.update()
+        assert dialog.title().endswith("录入月度绩效")
+        assert dialog.summary.cget("text").startswith("全年")
+    finally:
+        if dialog is not None and dialog.winfo_exists():
+            dialog.destroy()
+        app.destroy()
+        i18n.set_language(i18n.LANG_KO)
+
+
+@needs_display
+def test_field_dialog_supports_checkbox(tmp_path):
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    dialog = None
+    try:
+        app.update()
+        dialog = gui_module.FieldDialog(
+            app,
+            "KPI 추가",
+            [
+                {"key": "calc_mode", "label": "측정 방식", "kind": "combo",
+                 "values": [(i18n.tr(mode), mode) for mode in gui_module.KPI_CALC_MODES],
+                 "default": "월별달성률"},
+                {"key": "lower_is_better", "label": "낮을수록 좋은 지표", "kind": "check",
+                 "default": "False"},
+            ],
+        )
+        dialog.update()
+        assert dialog.snapshot()["lower_is_better"] == "False"
+        assert dialog.snapshot()["calc_mode"] == "월별달성률"
+        dialog._vars["calc_mode"].set(i18n.tr("수량산출"))
+        dialog._vars["lower_is_better"].set(True)
+        assert dialog.snapshot()["calc_mode"] == "수량산출"
+        assert dialog.snapshot()["lower_is_better"] == "True"
+    finally:
+        if dialog is not None and dialog.winfo_exists():
+            dialog.destroy()
+        app.destroy()
+
+
+@needs_display
+def test_gui_edit_kpi_monthly_saves_through_app(tmp_path, monkeypatch):
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    try:
+        app.update()
+        app.notebook.select(1)
+        app.update()
+
+        class FakeDialog(gui_module.tk.Toplevel):
+            def __init__(self, master, employee_name, kpi, period):
+                super().__init__(master)
+                self.withdraw()
+                self.result = {
+                    "monthly": [MonthlyKPI(month=1, target=100, actual=50)],
+                    "calc_mode": "수량산출",
+                    "lower_is_better": False,
+                }
+                self.after(1, self.destroy)
+
+        monkeypatch.setattr(gui_module, "MonthlyKpiDialog", FakeDialog)
+        app.kpi_tree.selection_set("0")
+        app.edit_kpi_monthly()
+        app.update()
+        emp = app_store.get(app.current_id)
+        assert emp.kpis[0].calc_mode == "수량산출"
+        assert emp.kpis[0].month_of(1).actual == 50.0
+        assert emp.kpis[0].period_achievement("1분기") == 50.0
+        assert app.status_note.cget("text").endswith("월별 성과를 저장했습니다.")
+        reloaded = EmployeeStore(data).load().get(app.current_id)
+        assert reloaded.kpis[0].month_of(1).actual == 50.0
+    finally:
+        app.destroy()

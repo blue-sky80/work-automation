@@ -16,11 +16,35 @@ from .models import (
     Employee,
     KPIItem,
     LeaveRecord,
+    MonthlyKPI,
     OneOnOneLog,
     RoleAssignment,
     SkillItem,
     TimelineNote,
 )
+
+
+def _months(
+    values: list[float | None],
+    target: float | None = None,
+    mode: str = "수량산출",
+    notes: dict[int, str] | None = None,
+) -> list[MonthlyKPI]:
+    """1~12월 값 목록을 월별 성과로 만듭니다(예시 데이터용).
+
+    ``mode='진척률'`` 이면 값을 누적 진척률(%)로, 나머지는 월 실적으로 넣고
+    목표는 ``target`` 고정값을 씁니다. None 인 달은 비웁니다.
+    """
+    rows: list[MonthlyKPI] = []
+    for month, value in enumerate(values, start=1):
+        if value is None:
+            continue
+        note = (notes or {}).get(month, "")
+        if mode == "진척률":
+            rows.append(MonthlyKPI(month=month, rate=value, note=note))
+        else:
+            rows.append(MonthlyKPI(month=month, target=target, actual=value, note=note))
+    return rows
 
 
 def build_sample_employees() -> list[Employee]:
@@ -88,6 +112,11 @@ def build_sample_employees() -> list[Employee]:
                 period="2026 하반기",
                 grade="A",
                 feedback="3분기 WIP 급증 구간에서 우선순위 조정으로 기준선을 지켜 냄.",
+                calc_mode="월별달성률",
+                monthly=_months(
+                    [93.5, 94.2, 95.8, 96.5, 94.0, 95.2, 96.8, 95.6, 96.2, 94.8, 96.0, 97.2],
+                    target=95,
+                ),
             ),
             KPIItem(
                 name="설비 가동률",
@@ -99,6 +128,12 @@ def build_sample_employees() -> list[Employee]:
                 period="2026 하반기",
                 grade="B",
                 feedback="10월 노후 설비 정지가 발목. 기술파트와 예방점검 주기 단축 합의.",
+                calc_mode="월별달성률",
+                monthly=_months(
+                    [92.5, 91.0, 93.4, 93.8, 92.6, 91.8, 91.2, 90.0, 88.4, 87.2, 90.2, 92.0],
+                    target=92,
+                    notes={10: "노후 설비 연속 정지"},
+                ),
             ),
             KPIItem(
                 name="생산일보 정시 제출률",
@@ -109,18 +144,29 @@ def build_sample_employees() -> list[Employee]:
                 actual_value=100,
                 period="2026 하반기",
                 grade="S",
+                calc_mode="월별달성률",
+                monthly=_months(
+                    [100, 100, 100, 100, 100, 100, 100, 96.8, 100, 100, 100, 100],
+                    target=100,
+                    notes={8: "설비 대응으로 1회 지연"},
+                ),
             ),
             KPIItem(
-                name="개선 제안 채택",
+                name="개선 제안 채택 진척률",
                 weight=15,
-                target="2건",
-                actual="3건",
-                target_value=2,
-                actual_value=3,
-                unit="건",
+                target="3건 · 누적 진척 100%",
+                actual="3건 (100%)",
+                unit="%",
                 period="2026 하반기",
                 grade="S",
                 feedback="WIP 표시판 개선, 자재 대기 구역 분리 등 3건 채택.",
+                calc_mode="진척률",
+                lower_is_better=False,
+                monthly=_months(
+                    [8, 17, 25, 42, 50, 58, 67, 75, 83, 92, 100, 100],
+                    mode="진척률",
+                    notes={12: "3건 채택 완료"},
+                ),
             ),
         ],
         one_on_ones=[
@@ -282,6 +328,12 @@ def build_sample_employees() -> list[Employee]:
                 actual_value=100,
                 period="2026 하반기",
                 grade="S",
+                calc_mode="월별달성률",
+                monthly=_months(
+                    [100, 100, 100, 100, 100, 100, 100, 100, 50, 100, 100, 100],
+                    target=100,
+                    notes={9: "글로벌 회의 2차 준비로 1회 지연"},
+                ),
             ),
             KPIItem(
                 name="글로벌 회의 자료 만족도",
@@ -294,18 +346,28 @@ def build_sample_employees() -> list[Employee]:
                 period="2026 하반기",
                 grade="A",
                 feedback="해외 법인 요청으로 영문 요약본을 추가해 만족도 상승.",
+                calc_mode="월별달성률",
+                monthly=_months(
+                    [4.1, 4.3, 4.0, 4.2, 4.4, 4.3, 4.4, 4.5, 4.3, 4.6, 4.6, 4.7],
+                    target=4.2,
+                ),
             ),
             KPIItem(
                 name="통역·번역 지원 건수",
                 weight=30,
-                target="12건",
-                actual="9건",
-                target_value=12,
+                target="월 2건",
+                actual="9건 (7~12월)",
+                target_value=2,
                 actual_value=9,
                 unit="건",
                 period="2026 하반기",
                 grade="C",
                 feedback="4분기 요청이 줄었으나, 대기 시간 단축으로 기여도는 유지.",
+                calc_mode="수량산출",
+                monthly=_months(
+                    [2, 2, 3, 2, 2, 2, 2, 1, 2, 1, 1, 2],
+                    target=2,
+                ),
             ),
         ],
         one_on_ones=[
@@ -444,37 +506,52 @@ def build_sample_employees() -> list[Employee]:
                 name="설비 고장 정지시간",
                 weight=45,
                 target="월 12시간 이하",
-                actual="월 15.4시간",
+                actual="월 15.1시간",
                 target_value=12,
-                actual_value=15.4,
-                achievement_pct=78.0,  # 낮을수록 좋은 지표라 목표/실적으로 직접 입력
+                actual_value=15.1,
                 unit="시간",
                 period="2026 하반기",
                 grade="C",
                 feedback="9~10월 노후 설비 연속 정지. 예방점검 주기 단축(2주→1주)으로 11월 이후 감소.",
+                calc_mode="수량산출",
+                lower_is_better=True,
+                monthly=_months(
+                    [10.5, 11.2, 12.4, 13.8, 11.6, 10.9, 14.2, 16.8, 18.4, 16.2, 13.2, 12.0],
+                    target=12,
+                    notes={10: "노후 설비 제어반 고장"},
+                ),
             ),
             KPIItem(
                 name="예방점검 계획 준수율",
                 weight=30,
                 target="95%",
-                actual="92%",
+                actual="93.3%",
                 target_value=95,
-                actual_value=92,
+                actual_value=93.3,
                 period="2026 하반기",
                 grade="B",
                 feedback="긴급 대응이 겹친 2개월 미준수. 점검 일정에 예비일 확보 필요.",
+                calc_mode="월별달성률",
+                monthly=_months(
+                    [95, 100, 95, 90, 95, 100, 100, 95, 90, 85, 95, 95],
+                    target=95,
+                    notes={10: "긴급 대응으로 2건 순연"},
+                ),
             ),
             KPIItem(
-                name="설비 개선 과제 완료",
+                name="설비 개선 과제 진척률",
                 weight=25,
-                target="3건",
-                actual="2건",
-                target_value=3,
-                actual_value=2,
-                unit="건",
+                target="3건 · 연말 100%",
+                actual="92%",
+                unit="%",
                 period="2026 하반기",
                 grade="C",
                 feedback="자동화 설비 셋업 표준화 1건은 12월 완료 예정.",
+                calc_mode="진척률",
+                monthly=_months(
+                    [0, 8, 17, 25, 33, 42, 50, 58, 67, 75, 83, 92],
+                    mode="진척률",
+                ),
             ),
         ],
         one_on_ones=[

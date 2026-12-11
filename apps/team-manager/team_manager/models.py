@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta
-from typing import Any
+from typing import Any, Iterable
 
 # --- 선택지 상수 (엑셀·CLI에서 같은 값을 씁니다) -------------------------------
 
@@ -25,6 +25,68 @@ ONEOONE_KINDS = ("정기 1on1", "업무 고충", "커리어 상담", "평가 피
 NOTE_CATEGORIES = ("칭찬", "지도", "경조사", "컨디션", "기타")
 ACTION_STATUSES = ("진행", "완료", "보류")
 GRADES = ("S", "A", "B", "C", "D")
+
+# --- KPI 측정 방식 · 평가 기간 ----------------------------------------------
+# 화면에 보이는 이름과 저장되는 값을 같게 두어 JSON을 직접 봐도 읽힙니다.
+KPI_CALC_MODES = ("진척률", "월별달성률", "수량산출")
+DEFAULT_CALC_MODE = "월별달성률"
+
+# 평가 기간 7종 — 기간 이름 → 집계할 월(1~12)
+EVAL_PERIODS: dict[str, tuple[int, ...]] = {
+    "연간": (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
+    "상반기": (1, 2, 3, 4, 5, 6),
+    "하반기": (7, 8, 9, 10, 11, 12),
+    "1분기": (1, 2, 3),
+    "2분기": (4, 5, 6),
+    "3분기": (7, 8, 9),
+    "4분기": (10, 11, 12),
+}
+# 화면·보고서에 보여 주는 순서(분기 → 반기 → 연간)
+EVAL_PERIOD_ORDER = ("1분기", "2분기", "3분기", "4분기", "상반기", "하반기", "연간")
+# '직전 기간' — 변동폭을 계산할 때 비교하는 기간
+PERIOD_PREVIOUS: dict[str, str] = {
+    "1분기": "",
+    "2분기": "1분기",
+    "3분기": "2분기",
+    "4분기": "3분기",
+    "상반기": "1분기",
+    "하반기": "상반기",
+    "연간": "하반기",
+}
+DEFAULT_EVAL_PERIOD = "연간"
+
+
+def period_months(period: str) -> tuple[int, ...]:
+    """평가 기간 이름을 집계할 월 목록으로. 모르는 이름이면 연간."""
+    return EVAL_PERIODS.get(str(period or "").strip(), EVAL_PERIODS[DEFAULT_EVAL_PERIOD])
+
+
+def grade_of(score: float | None) -> str:
+    """가중 달성률(%) → 종합 등급(S/A/B/C/D). 엑셀 등급 기준 표와 같은 기준."""
+    if score is None:
+        return ""
+    if score >= 120:
+        return "S"
+    if score >= 100:
+        return "A"
+    if score >= 90:
+        return "B"
+    if score >= 80:
+        return "C"
+    return "D"
+
+
+def _as_bool(value: Any, default: bool = False) -> bool:
+    if value is None or value == "":
+        return default
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    if text in ("true", "1", "yes", "y", "예", "맞음", "on"):
+        return True
+    if text in ("false", "0", "no", "n", "아니오", "아니요", "off"):
+        return False
+    return default
 
 # 연차 사용 내역
 LEAVE_KINDS = ("연차", "오전반차", "오후반차", "병가", "공가·경조사")
@@ -212,8 +274,71 @@ class SkillItem:
 
 
 @dataclass
+class MonthlyKPI:
+    """한 KPI의 한 달 성과 — 목표·실적·달성률·비고.
+
+    ``rate`` 는 직접 입력한 달성률(%)입니다. 비워 두면 목표·실적으로
+    계산합니다(낮을수록 좋은 지표는 목표÷실적).
+    """
+
+    month: int = 1
+    target: float | None = None
+    actual: float | None = None
+    rate: float | None = None
+    note: str = ""
+
+    def __post_init__(self) -> None:
+        number = _as_float(self.month, 1)
+        self.month = max(1, min(12, int(round(number or 1))))
+        self.target = _as_float(self.target)
+        self.actual = _as_float(self.actual)
+        self.rate = _as_float(self.rate)
+        self.note = str(self.note or "").strip()
+
+    @property
+    def has_data(self) -> bool:
+        return bool(self.target is not None or self.actual is not None or self.rate is not None or self.note)
+
+    @property
+    def has_number(self) -> bool:
+        return self.target is not None or self.actual is not None or self.rate is not None
+
+    def achievement(self, lower_is_better: bool = False) -> float | None:
+        """이 달의 달성률(%). 입력한 달성률이 있으면 우선합니다."""
+        if self.rate is not None:
+            return round(self.rate, 1)
+        if self.target is None or self.actual is None:
+            return None
+        if lower_is_better:
+            if self.actual == 0:
+                return 100.0 if self.target == 0 else None
+            return round(self.target / self.actual * 100, 1)
+        if self.target == 0:
+            return None
+        return round(self.actual / self.target * 100, 1)
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "MonthlyKPI":
+        return cls(
+            month=data.get("month", 1),
+            target=data.get("target"),
+            actual=data.get("actual"),
+            rate=data.get("rate"),
+            note=data.get("note", ""),
+        )
+
+
+@dataclass
 class KPIItem:
-    """개인 KPI 한 건. 목표/실적을 숫자로 넣으면 달성률이 자동 계산됩니다."""
+    """개인 KPI 한 건. 목표/실적을 숫자로 넣으면 달성률이 자동 계산됩니다.
+
+    월별 성과(``monthly``)를 넣으면 선택한 평가 기간(분기·반기·연간)에 맞춰
+    달성률이 자동 집계됩니다. 월별 자료가 없는 기존 KPI는 예전처럼
+    ``achievement``(목표·실적 또는 직접 입력) 값을 씁니다.
+    """
 
     name: str
     weight: float = 0.0  # 가중치(%)
@@ -226,6 +351,10 @@ class KPIItem:
     period: str = "2026 하반기"
     grade: str = ""
     feedback: str = ""
+    # --- 월별 성과 · 측정 방식 ---
+    calc_mode: str = DEFAULT_CALC_MODE  # 진척률 | 월별달성률 | 수량산출
+    lower_is_better: bool = False  # 정지시간·불량률처럼 낮을수록 좋은 지표
+    monthly: list[MonthlyKPI] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.weight = _as_float(self.weight, 0.0) or 0.0
@@ -234,6 +363,59 @@ class KPIItem:
         self.achievement_pct = _as_float(self.achievement_pct)
         if self.grade and self.grade.upper() in GRADES:
             self.grade = self.grade.upper()
+        if self.calc_mode not in KPI_CALC_MODES:
+            self.calc_mode = DEFAULT_CALC_MODE
+        self.lower_is_better = _as_bool(self.lower_is_better)
+        rows: dict[int, MonthlyKPI] = {}
+        for item in self.monthly or []:
+            monthly = item if isinstance(item, MonthlyKPI) else MonthlyKPI.from_dict(item)
+            rows[monthly.month] = monthly  # 같은 달이 여러 번 오면 마지막 것을 씁니다
+        self.monthly = [rows[month] for month in sorted(rows)]
+
+    # --- 월별 성과 -------------------------------------------------------
+
+    @property
+    def monthly_map(self) -> dict[int, MonthlyKPI]:
+        return {item.month: item for item in self.monthly}
+
+    def month_of(self, month: int) -> MonthlyKPI | None:
+        return self.monthly_map.get(int(month))
+
+    def set_month(
+        self,
+        month: int,
+        target: float | None = None,
+        actual: float | None = None,
+        rate: float | None = None,
+        note: str = "",
+    ) -> MonthlyKPI:
+        """한 달 성과를 넣거나 바꿉니다(저장은 호출한 쪽에서)."""
+        row = MonthlyKPI(month=month, target=target, actual=actual, rate=rate, note=note)
+        rows = self.monthly_map
+        if row.has_data:
+            rows[row.month] = row
+        else:
+            rows.pop(row.month, None)
+        self.monthly = [rows[key] for key in sorted(rows)]
+        return row
+
+    def replace_monthly(self, rows: Iterable[Any]) -> None:
+        """월별 성과를 통째로 바꿉니다(빈 달은 빠집니다)."""
+        items = [item if isinstance(item, MonthlyKPI) else MonthlyKPI.from_dict(item) for item in rows]
+        self.monthly = []
+        for item in items:
+            if item.has_data:
+                self.set_month(item.month, item.target, item.actual, item.rate, item.note)
+
+    def monthly_rates(self) -> dict[int, float | None]:
+        """1~12월 달성률(자료가 없는 달은 None)."""
+        rows = self.monthly_map
+        return {
+            month: (rows[month].achievement(self.lower_is_better) if month in rows else None)
+            for month in range(1, 13)
+        }
+
+    # --- 달성률 -----------------------------------------------------------
 
     @property
     def achievement(self) -> float | None:
@@ -241,11 +423,91 @@ class KPIItem:
         if self.achievement_pct is not None:
             return round(self.achievement_pct, 1)
         if self.target_value and self.actual_value is not None and self.target_value != 0:
+            if self.lower_is_better:
+                if self.actual_value == 0:
+                    return None
+                return round(self.target_value / self.actual_value * 100, 1)
             return round(self.actual_value / self.target_value * 100, 1)
         return None
 
+    # --- 평가 기간 집계 ---------------------------------------------------
+
+    def period_entries(self, period: str) -> list[tuple[int, MonthlyKPI]]:
+        """선택 기간에 속하면서 값이 입력된 (월, 성과) 목록."""
+        rows = self.monthly_map
+        return [
+            (month, rows[month])
+            for month in period_months(period)
+            if month in rows and rows[month].has_number
+        ]
+
+    def period_rate(self, period: str) -> float | None:
+        """선택 기간의 달성률(%). 월별 자료가 없으면 None(→ achievement 로 폴백).
+
+        - 진척률   : 기간 안에서 마지막으로 입력한 달의 누적 진척률
+        - 월별달성률: 기간 안에 입력된 달들의 평균 달성률
+        - 수량산출 : 목표 합계 대비 실적 합계(낮을수록 좋은 지표는 목표÷실적)
+        """
+        entries = self.period_entries(period)
+        if not entries:
+            return None
+        if self.calc_mode == "진척률":
+            for _month, row in reversed(entries):
+                rate = row.achievement(self.lower_is_better)
+                if rate is not None:
+                    return rate
+            return None
+        if self.calc_mode == "수량산출":
+            target_sum = sum(row.target for _m, row in entries if row.target is not None)
+            actual_sum = sum((row.actual or 0.0) for _m, row in entries if row.target is not None)
+            if target_sum:
+                if self.lower_is_better:
+                    return round(target_sum / actual_sum * 100, 1) if actual_sum else None
+                return round(actual_sum / target_sum * 100, 1)
+            rates = [row.achievement(self.lower_is_better) for _m, row in entries]
+            rates = [rate for rate in rates if rate is not None]
+            return round(sum(rates) / len(rates), 1) if rates else None
+        rates = [row.achievement(self.lower_is_better) for _m, row in entries]
+        rates = [rate for rate in rates if rate is not None]
+        return round(sum(rates) / len(rates), 1) if rates else None
+
+    def period_achievement(self, period: str) -> float | None:
+        """기간 달성률 — 월별 자료가 없으면 기존 달성률(하위 호환)."""
+        rate = self.period_rate(period)
+        return rate if rate is not None else self.achievement
+
+    def period_grade(self, period: str) -> str:
+        """기간 달성률로 계산한 등급. 자료가 없으면 직접 입력한 등급."""
+        rate = self.period_achievement(period)
+        if rate is not None:
+            return grade_of(rate)
+        return self.grade
+
+    def period_stats(self, period: str) -> dict[str, Any]:
+        """표·카드에 쓰는 기간 집계 값 묶음."""
+        entries = self.period_entries(period)
+        rate = self.period_rate(period)
+        target_sum = sum(row.target for _m, row in entries if row.target is not None)
+        actual_sum = sum((row.actual or 0.0) for _m, row in entries if row.target is not None)
+        last_month = entries[-1][0] if entries else None
+        return {
+            "period": period,
+            "months": period_months(period),
+            "mode": self.calc_mode,
+            "entry_months": [month for month, _row in entries],
+            "count": len(entries),
+            "last_month": last_month,
+            "last_rate": (entries[-1][1].achievement(self.lower_is_better) if entries else None),
+            "target_sum": target_sum if any(row.target is not None for _m, row in entries) else None,
+            "actual_sum": actual_sum if any(row.target is not None for _m, row in entries) else None,
+            "rate": rate if rate is not None else self.achievement,
+            "source": "monthly" if rate is not None else ("legacy" if self.achievement is not None else "none"),
+        }
+
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        data = asdict(self)
+        data["monthly"] = [row.to_dict() for row in self.monthly]
+        return data
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "KPIItem":
@@ -261,6 +523,9 @@ class KPIItem:
             period=str(data.get("period", "")),
             grade=str(data.get("grade", "")),
             feedback=str(data.get("feedback", "")),
+            calc_mode=data.get("calc_mode", DEFAULT_CALC_MODE),
+            lower_is_better=data.get("lower_is_better", False),
+            monthly=data.get("monthly", []) or [],
         )
 
 
@@ -576,6 +841,63 @@ class Employee:
         if rows:
             return round(sum(k.achievement or 0 for k in rows) / len(rows), 1)
         return None
+
+    # --- 평가 기간(분기·반기·연간) 집계 ----------------------------------
+
+    def kpi_score_for(self, period: str = DEFAULT_EVAL_PERIOD) -> float | None:
+        """선택한 평가 기간 기준 가중 평균 달성률(%).
+
+        해당 기간의 월별 자료가 있는 KPI는 그 기간 집계값을, 없는 KPI는
+        기존 달성률(``achievement``)을 씁니다.
+        """
+        rows = [
+            (kpi, kpi.achievement if period not in EVAL_PERIODS else kpi.period_achievement(period))
+            for kpi in self.kpis
+        ]
+        known = [(kpi, rate) for kpi, rate in rows if rate is not None]
+        jika = [(kpi, rate) for kpi, rate in known if kpi.weight > 0]
+        if jika and sum(kpi.weight for kpi, _rate in jika) > 0:
+            total_weight = sum(kpi.weight for kpi, _rate in jika)
+            return round(sum(rate * kpi.weight for kpi, rate in jika) / total_weight, 1)
+        if known:
+            return round(sum(rate for _kpi, rate in known) / len(known), 1)
+        return None
+
+    def kpi_grade_for(self, period: str = DEFAULT_EVAL_PERIOD) -> str:
+        """선택한 평가 기간의 종합 등급(S/A/B/C/D)."""
+        return grade_of(self.kpi_score_for(period))
+
+    def period_evaluation(self, period: str) -> dict[str, Any]:
+        """한 평가 기간의 가중 평균·등급·직전 기간 대비 변동."""
+        score = self.kpi_score_for(period)
+        previous = PERIOD_PREVIOUS.get(period, "")
+        previous_score = self.kpi_score_for(previous) if previous else None
+        delta: float | None = None
+        if score is not None and previous_score is not None:
+            delta = round(score - previous_score, 1)
+        months = period_months(period)
+        return {
+            "period": period,
+            "score": score,
+            "grade": grade_of(score),
+            "previous": previous,
+            "previous_score": previous_score,
+            "delta": delta,
+            "start_month": months[0],
+            "end_month": months[-1],
+        }
+
+    def period_evaluations(self) -> list[dict[str, Any]]:
+        """1분기 → 4분기 → 반기 → 연간 순서의 평가 변동 요약."""
+        return [self.period_evaluation(period) for period in EVAL_PERIOD_ORDER]
+
+    def kpi_period_rows(self, period: str = DEFAULT_EVAL_PERIOD) -> list[dict[str, Any]]:
+        """KPI별로 선택 기간의 집계 값을 담은 목록(표·엑셀용)."""
+        rows = []
+        for kpi in self.kpis:
+            stats = kpi.period_stats(period)
+            rows.append({**stats, "kpi": kpi, "grade": kpi.period_grade(period)})
+        return rows
 
     @property
     def current_attendance(self) -> AttendanceRecord | None:

@@ -28,7 +28,14 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.properties import PageSetupProperties
 from openpyxl.worksheet.worksheet import Worksheet
 
-from .models import SKILL_LEVELS, Employee, to_date
+from .models import (
+    EVAL_PERIOD_ORDER,
+    KPI_CALC_MODES,
+    SKILL_LEVELS,
+    Employee,
+    grade_of,
+    to_date,
+)
 
 # --- 팔레트 -----------------------------------------------------------------
 
@@ -148,18 +155,8 @@ def _action_summary(employee: Employee, today: date) -> str:
 
 
 def grade_for(score: float | None) -> str:
-    """가중 달성률을 종합 등급으로 바꿉니다(등급 기준 표와 동일)."""
-    if score is None:
-        return ""
-    if score >= 120:
-        return "S"
-    if score >= 100:
-        return "A"
-    if score >= 90:
-        return "B"
-    if score >= 80:
-        return "C"
-    return "D"
+    """가중 달성률을 종합 등급으로 바꿉니다(모델과 같은 기준)."""
+    return grade_of(score)
 
 
 @dataclass
@@ -757,88 +754,276 @@ def _build_basic_info(wb: Workbook, employees: Sequence[Employee], opt: ExportOp
 # --- ③ KPI -----------------------------------------------------------------
 
 
+def _kpi_mode_text(kpi: Any) -> str:
+    """측정 방식 — 낮을수록 좋은 지표는 ↓ 로 표시."""
+    text = str(getattr(kpi, "calc_mode", "") or "")
+    return f"{text} ↓" if getattr(kpi, "lower_is_better", False) else text
+
+
+def _kpi_target_text(kpi: Any, period: str) -> str:
+    stats = kpi.period_stats(period)
+    if stats["source"] == "monthly" and kpi.calc_mode == "수량산출" and stats["target_sum"]:
+        return f"{stats['target_sum']:g}{kpi.unit}"
+    if kpi.target:
+        return kpi.target
+    if kpi.target_value is not None:
+        return f"{kpi.target_value:g}{kpi.unit}"
+    return "—"
+
+
+def _kpi_actual_text(kpi: Any, period: str) -> str:
+    stats = kpi.period_stats(period)
+    if stats["source"] == "monthly":
+        if kpi.calc_mode == "수량산출" and stats["target_sum"]:
+            return f"{stats['actual_sum']:g} / {stats['target_sum']:g}{kpi.unit}"
+        if kpi.calc_mode == "진척률" and stats["last_month"]:
+            return f"{stats['last_month']}월 누적 {stats['last_rate']:.1f}%"
+        return f"{stats['count']}개월 평균"
+    if kpi.actual:
+        return kpi.actual
+    if kpi.actual_value is not None:
+        return f"{kpi.actual_value:g}{kpi.unit}"
+    return "—"
+
+
+def _delta_text(value: float | None) -> str:
+    if value is None:
+        return "—"
+    number = round(value, 1)
+    if number == 0:
+        return "-"
+    return f"{'▲' if number > 0 else '▼'} {number:+.1f}%p"
+
+
+def _rate_cell(rate: float | None) -> dict[str, Any]:
+    """달성률 셀 — 100% 이상 초록, 80% 미만 빨강."""
+    cell: dict[str, Any] = {"v": "—" if rate is None else rate, "fmt": '0.0"%"', "align": "center"}
+    if rate is not None:
+        if rate >= 100:
+            cell.update(color=GREEN, bold=True, fill=GREEN_BG)
+        elif rate < 80:
+            cell.update(color=RED, bold=True, fill=RED_BG)
+    return cell
+
+
+def _delta_cell(value: float | None) -> dict[str, Any]:
+    cell: dict[str, Any] = {"v": _delta_text(value), "align": "center", "bold": bool(value)}
+    if value is not None and round(value, 1) != 0:
+        cell.update(color=GREEN if value > 0 else RED)
+    else:
+        cell.update(color=GRAY)
+    return cell
+
+
 def _build_kpi(wb: Workbook, employees: Sequence[Employee], opt: ExportOptions) -> None:
-    widths = [12, 14, 30, 9, 14, 14, 11, 8, 46]
+    widths = [11, 12] + [10] * 12 + [12]
     ws = wb.create_sheet(SHEET_NAMES[2])
     w = SheetWriter(ws, widths)
     today = opt.today
 
     w.title(
         "KPI · 성과평가",
-        f"{opt.team_name}  |  기준일 {today.isoformat()}  |  가중치 합 100% 기준, 달성률은 실적÷목표로 자동 계산",
+        f"{opt.team_name}  |  기준일 {today.isoformat()}  |  월별 실적 → 분기·반기·연간 자동 집계 (가중치 합 100% 기준)",
     )
 
-    w.section("① 팀 요약")
-    w.header(
-        ["이름", "파트", "평가 기간", "KPI 수", "가중치 합", "가중 달성률", "평가 등급", "코멘트", ""],
-        height=24,
+    # --- ① 팀 요약 --------------------------------------------------------
+    w.section("① 팀 요약", "‘가중 달성률’은 연간(1~12월) 기준입니다. 기간별 값은 ② 표를 보세요.")
+    w.spanned_header(
+        [
+            (1, 1, "이름"),
+            (2, 2, "파트"),
+            (3, 4, "평가 기간"),
+            (5, 5, "KPI 수"),
+            (6, 6, "가중치 합"),
+            (7, 7, "가중 달성률"),
+            (8, 8, "종합 등급"),
+            (9, 15, "코멘트"),
+        ]
     )
-    w.merge(w.row - 1, 8, 9)
     for index, emp in enumerate(employees, start=1):
         periods = sorted({k.period for k in emp.kpis if k.period})
         weight_sum = sum(k.weight for k in emp.kpis)
-        score = emp.kpi_score
+        score = emp.kpi_score_for("연간")
         grade = grade_for(score)
         comment = "가중 달성률 기준" if score is not None else "KPI 미등록"
         if score is not None and score < 80:
             comment = "목표 미달 — 원인 분석·개선 과제 필요"
-        w.data_row(
+        w.spanned_row(
             [
-                emp.name,
-                emp.part or "—",
-                _join(periods, ", ") or "—",
-                len(emp.kpis),
-                {"v": weight_sum, "fmt": '0"%"'},
-                {"v": "—" if score is None else score, "fmt": '0.0"%"'},
-                {
-                    "v": grade or "—",
-                    "bold": True,
-                    "color": NAVY if grade in ("S", "A") else (RED if grade in ("C", "D") else INK),
-                },
-                comment,
-                "",
+                (1, 1, {"v": emp.name, "align": "center"}, "center"),
+                (2, 2, {"v": emp.part or "—", "align": "center"}, "center"),
+                (3, 4, {"v": _join(periods, ", ") or "—", "align": "center"}, "center"),
+                (5, 5, {"v": len(emp.kpis), "align": "center"}, "center"),
+                (6, 6, {"v": weight_sum, "fmt": '0"%"', "align": "center"}, "center"),
+                (
+                    7,
+                    7,
+                    {
+                        "v": "—" if score is None else score,
+                        "fmt": '0.0"%"',
+                        "align": "center",
+                    },
+                    "center",
+                ),
+                (
+                    8,
+                    8,
+                    {
+                        "v": grade or "—",
+                        "bold": True,
+                        "align": "center",
+                        "color": NAVY if grade in ("S", "A") else (RED if grade in ("C", "D") else INK),
+                    },
+                    "center",
+                ),
+                (9, 15, comment, "left"),
             ],
-            aligns={1: "center", 2: "center", 3: "center", 4: "center", 5: "center", 6: "center", 7: "center", 8: "left"},
             zebra=index % 2 == 0,
         )
-        w.merge(w.row - 1, 8, 9)
 
+    # --- ② 기간별 평가 변동 ------------------------------------------------
     w.blank(10)
     w.section(
-        "② KPI 상세",
-        "달성률 100% 이상은 초록, 80% 미만은 빨강으로 표시됩니다. 낮을수록 좋은 지표(정지시간 등)는 달성률을 직접 입력하세요.",
+        "② 기간별 평가 변동 (분기 · 반기 · 연간)",
+        "각 칸은 가중 평균 달성률(등급), 아래 줄은 직전 기간 대비 변동입니다. 1분기는 비교 대상이 없습니다.",
     )
-    w.header(["이름", "구분", "KPI", "가중치", "목표", "실적", "달성률", "등급", "팀장 피드백"])
+    period_spans = [(1, 1, "이름"), (2, 2, "구분")]
+    for position, period in enumerate(EVAL_PERIOD_ORDER):
+        column = 3 + position
+        period_spans.append((column, column, period))
+    period_spans.append((3 + len(EVAL_PERIOD_ORDER), 15, "비고"))
+    w.spanned_header(period_spans)
+    period_start = 3
+    for index, emp in enumerate(employees, start=1):
+        evaluations = emp.period_evaluations()
+        rate_spans: list[tuple[int, int, Any, str]] = [
+            (1, 1, {"v": emp.name, "align": "center", "bold": True}, "center"),
+            (2, 2, "달성률(등급)", "center"),
+        ]
+        delta_spans: list[tuple[int, int, Any, str]] = [
+            (1, 1, "", "center"),
+            (2, 2, "직전 대비", "center"),
+        ]
+        best = max((e for e in evaluations if e["score"] is not None), key=lambda e: e["score"], default=None)
+        worst = min((e for e in evaluations if e["score"] is not None), key=lambda e: e["score"], default=None)
+        for position, evaluation in enumerate(evaluations):
+            column = period_start + position
+            score = evaluation["score"]
+            grade = evaluation["grade"]
+            cell = _rate_cell(score)
+            cell["v"] = "—" if score is None else f"{score:.1f}% ({grade})"
+            cell.pop("fmt", None)
+            rate_spans.append((column, column, cell, "center"))
+            delta_spans.append((column, column, _delta_cell(evaluation["delta"]), "center"))
+        note = "—"
+        if best and worst and best["period"] != worst["period"]:
+            note = (
+                f"최고 {best['period']} {best['score']:.1f}% · "
+                f"최저 {worst['period']} {worst['score']:.1f}%"
+            )
+        rate_spans.append((3 + len(EVAL_PERIOD_ORDER), 15, note, "left"))
+        delta_spans.append((3 + len(EVAL_PERIOD_ORDER), 15, "", "left"))
+        w.spanned_row(rate_spans, zebra=index % 2 == 1)
+        w.spanned_row(delta_spans, zebra=index % 2 == 1)
+
+    # --- ③ KPI 상세 -------------------------------------------------------
+    w.blank(10)
+    w.section(
+        "③ KPI 상세 (연간 기준)",
+        "달성률 100% 이상은 초록, 80% 미만은 빨강. ↓ 는 낮을수록 좋은 지표(정지시간·불량률 등)입니다.",
+    )
+    w.spanned_header(
+        [
+            (1, 1, "이름"),
+            (2, 2, "측정 방식"),
+            (3, 5, "KPI"),
+            (6, 6, "가중치"),
+            (7, 7, "목표"),
+            (8, 8, "실적"),
+            (9, 9, "달성률"),
+            (10, 10, "등급"),
+            (11, 15, "팀장 피드백"),
+        ]
+    )
     for emp in employees:
         if not emp.kpis:
-            w.data_row([emp.name, "—", "등록된 KPI가 없습니다.", "", "", "", "", "", ""], aligns={1: "center", 2: "center"})
+            w.spanned_row(
+                [
+                    (1, 1, {"v": emp.name, "align": "center"}, "center"),
+                    (2, 2, "—", "center"),
+                    (3, 5, "등록된 KPI가 없습니다.", "left"),
+                    (6, 6, "", "center"),
+                    (7, 7, "", "center"),
+                    (8, 8, "", "center"),
+                    (9, 9, "", "center"),
+                    (10, 10, "", "center"),
+                    (11, 15, "", "left"),
+                ]
+            )
             continue
         for kpi in emp.kpis:
-            achieve = kpi.achievement
-            cell: dict[str, Any] = {"v": "—" if achieve is None else achieve, "fmt": '0.0"%"'}
-            if achieve is not None:
-                if achieve >= 100:
-                    cell.update(color=GREEN, bold=True, fill=GREEN_BG)
-                elif achieve < 80:
-                    cell.update(color=RED, bold=True, fill=RED_BG)
-            w.data_row(
+            achieve = kpi.period_achievement("연간")
+            w.spanned_row(
                 [
-                    emp.name,
-                    kpi.period or "—",
-                    kpi.name,
-                    {"v": kpi.weight, "fmt": '0"%"'},
-                    kpi.target or (f"{kpi.target_value:g}{kpi.unit}" if kpi.target_value is not None else "—"),
-                    kpi.actual or (f"{kpi.actual_value:g}{kpi.unit}" if kpi.actual_value is not None else "—"),
-                    cell,
-                    {"v": kpi.grade or "—", "bold": bool(kpi.grade)},
-                    kpi.feedback or "",
-                ],
-                aligns={1: "center", 2: "center", 4: "center", 5: "center", 6: "center", 7: "center", 8: "center"},
+                    (1, 1, {"v": emp.name, "align": "center"}, "center"),
+                    (2, 2, {"v": _kpi_mode_text(kpi), "align": "center"}, "center"),
+                    (3, 5, kpi.name, "left"),
+                    (6, 6, {"v": kpi.weight, "fmt": '0"%"', "align": "center"}, "center"),
+                    (7, 7, {"v": _kpi_target_text(kpi, "연간"), "align": "center"}, "center"),
+                    (8, 8, {"v": _kpi_actual_text(kpi, "연간"), "align": "center"}, "center"),
+                    (9, 9, _rate_cell(achieve), "center"),
+                    (
+                        10,
+                        10,
+                        {
+                            "v": kpi.period_grade("연간") or "—",
+                            "bold": True,
+                            "align": "center",
+                        },
+                        "center",
+                    ),
+                    (11, 15, kpi.feedback or "", "left"),
+                ]
             )
 
+    # --- ④ 월별 추이 -------------------------------------------------------
+    w.blank(10)
+    w.section(
+        "④ 월별 추이 (1~12월)",
+        "KPI마다 두 줄 — 위는 월 실적(진척률은 누적 진척률), 아래는 그 달의 달성률입니다.",
+    )
+    month_spans = [(1, 2, "팀원 · KPI"), (15, 15, "연간 달성률")]
+    for month in range(1, 13):
+        month_spans.insert(month, (2 + month, 2 + month, f"{month}월"))
+    w.spanned_header(month_spans)
+    for index, emp in enumerate(employees, start=1):
+        for kpi in emp.kpis:
+            rates = kpi.monthly_rates()
+            if not any(rate is not None for rate in rates.values()):
+                continue
+            actual_spans: list[tuple[int, int, Any, str]] = [
+                (1, 2, {"v": f"{emp.name} · {kpi.name}", "bold": True}, "left")
+            ]
+            rate_spans = [(1, 2, {"v": "   달성률", "color": GRAY}, "left")]
+            for month in range(1, 13):
+                row = kpi.month_of(month)
+                value: Any = None
+                if row is not None:
+                    value = row.rate if kpi.calc_mode == "진척률" else row.actual
+                actual_spans.append(
+                    (2 + month, 2 + month, {"v": "" if value is None else value, "align": "center"}, "center")
+                )
+                rate_spans.append((2 + month, 2 + month, _rate_cell(rates.get(month)), "center"))
+            annual = kpi.period_achievement("연간")
+            actual_spans.append((15, 15, {"v": "", "align": "center"}, "center"))
+            rate_spans.append((15, 15, _rate_cell(annual), "center"))
+            w.spanned_row(actual_spans, zebra=index % 2 == 1)
+            w.spanned_row(rate_spans, zebra=index % 2 == 1)
+
+    # --- ⑤ 등급 기준 -------------------------------------------------------
     w.blank(8)
-    w.section("③ 평가 등급 기준 (사내 규정에 맞게 수정해 사용하세요)")
-    w.spanned_header([(1, 1, "등급"), (2, 3, "기준(예시)"), (4, 5, "가중 달성률"), (6, 9, "비고")])
+    w.section("⑤ 평가 등급 기준 (사내 규정에 맞게 수정해 사용하세요)")
+    w.spanned_header([(1, 1, "등급"), (2, 4, "기준(예시)"), (5, 6, "가중 달성률"), (7, 15, "비고")])
     grade_rows = [
         ("S", "목표를 크게 초과, 팀 성과에 기여", "120% 이상", "우수자 추천 대상"),
         ("A", "목표 달성 또는 소폭 초과", "100 ~ 119%", ""),
@@ -850,14 +1035,18 @@ def _build_kpi(wb: Workbook, employees: Sequence[Employee], opt: ExportOptions) 
         w.spanned_row(
             [
                 (1, 1, {"v": grade, "bold": True}, "center"),
-                (2, 3, criteria, "left"),
-                (4, 5, percent, "center"),
-                (6, 9, note, "left"),
+                (2, 4, criteria, "left"),
+                (5, 6, percent, "center"),
+                (7, 15, note, "left"),
             ],
             zebra=index % 2 == 1,
         )
 
-    w.footnote("※ 평가 등급은 참고용 예시이며, 실제 인사평가 규정·점수표와 다를 수 있습니다.")
+    w.footnote(
+        "※ 측정 방식 — 진척률: 기간 내 마지막 입력 달의 누적 진척률 / "
+        "월별달성률: 입력한 달들의 평균 / 수량산출: 목표 합계 대비 실적 합계(↓ 지표는 목표÷실적). "
+        "월별 자료가 없는 KPI는 기존 달성률(목표·실적)을 그대로 사용합니다."
+    )
     w.autofit_rows()
     w.print_setup()
 

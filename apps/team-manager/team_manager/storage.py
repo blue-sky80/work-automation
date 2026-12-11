@@ -20,6 +20,7 @@ from .models import (
     Employee,
     KPIItem,
     LeaveRecord,
+    MonthlyKPI,
     OneOnOneLog,
     RoleAssignment,
     SkillItem,
@@ -242,6 +243,44 @@ class EmployeeStore:
         employee.kpis.append(kpi)
         self.save()
         return kpi
+
+    def update_kpi(self, emp_id: str, index: int, **changes: Any) -> KPIItem:
+        """KPI 한 건을 고칩니다(측정 방식·목표·피드백 등)."""
+        employee = self.get(emp_id)
+        if not 0 <= index < len(employee.kpis):
+            raise IndexError(f"KPI 번호 {index} 가 범위를 벗어났습니다.")
+        payload = employee.kpis[index].to_dict()
+        for key, value in changes.items():
+            if key in payload:
+                payload[key] = value
+        updated = KPIItem.from_dict(payload)
+        employee.kpis[index] = updated
+        self.save()
+        return updated
+
+    def set_kpi_monthly(
+        self,
+        emp_id: str,
+        index: int,
+        monthly: Sequence[MonthlyKPI | dict[str, Any]],
+        **changes: Any,
+    ) -> KPIItem:
+        """KPI 한 건의 1~12월 성과를 통째로 저장합니다(측정 방식도 함께)."""
+        employee = self.get(emp_id)
+        if not 0 <= index < len(employee.kpis):
+            raise IndexError(f"KPI 번호 {index} 가 범위를 벗어났습니다.")
+        payload = employee.kpis[index].to_dict()
+        for key, value in changes.items():
+            if key in payload:
+                payload[key] = value
+        payload["monthly"] = [
+            row.to_dict() if isinstance(row, MonthlyKPI) else MonthlyKPI.from_dict(row).to_dict()
+            for row in monthly
+        ]
+        updated = KPIItem.from_dict(payload)
+        employee.kpis[index] = updated
+        self.save()
+        return updated
 
     def add_skill(self, emp_id: str, skill: SkillItem) -> SkillItem:
         """같은 이름·구분의 역량이 있으면 등급만 갱신합니다."""
