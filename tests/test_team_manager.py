@@ -772,3 +772,505 @@ def test_gui_app_empty_state(tmp_path):
         assert len(app.employee_tree.get_children()) == 0
     finally:
         app.destroy()
+
+
+# --- 연차 사용 내역 ---------------------------------------------------------
+
+from team_manager import LeaveRecord  # noqa: E402
+from team_manager import i18n  # noqa: E402
+from team_manager.models import LEAVE_KINDS, LEAVE_STATUSES, compute_leave_days  # noqa: E402
+
+
+def test_leave_days_half_day():
+    assert compute_leave_days("오전반차", "2026-12-11", "2026-12-11") == 0.5
+    assert compute_leave_days("오후반차", "2026-12-11") == 0.5
+
+
+def test_leave_days_counts_weekdays_only():
+    # 2026-12-11(금) ~ 12-15(화) → 금·월·화 = 3일 (주말 제외)
+    assert compute_leave_days("연차", "2026-12-11", "2026-12-15") == 3.0
+    # 하루짜리 연차
+    assert compute_leave_days("연차", "2026-12-11") == 1.0
+
+
+def test_leave_record_defaults_and_roundtrip():
+    record = LeaveRecord(start_date="2026.12.11", kind="연차", status="승인")
+    assert record.end_date == "2026-12-11"
+    assert record.days == 1.0
+    assert record.period_text == "2026-12-11"
+    assert record.counts_against_annual is True
+    clone = LeaveRecord.from_dict(record.to_dict())
+    assert clone.to_dict() == record.to_dict()
+    assert LeaveRecord(start_date="2026-12-11", kind="이상한값").kind == "연차"
+    assert LeaveRecord(start_date="2026-12-11", status="이상한값").status == "신청"
+
+
+def test_leave_record_multiday_text():
+    record = LeaveRecord(start_date="2026-12-11", end_date="2026-12-15", kind="연차")
+    assert record.period_text == "2026-12-11 ~ 2026-12-15"
+    assert record.is_multiday is True
+
+
+def test_only_approved_annual_leaves_are_deducted():
+    emp = make_employee(
+        attendance=[AttendanceRecord(period="2026", annual_granted=15, annual_used=5)],
+        leave_records=[
+            LeaveRecord(start_date="2026-03-02", kind="연차", status="승인"),          # 1
+            LeaveRecord(start_date="2026-04-06", end_date="2026-04-07", kind="연차", status="승인"),  # 2
+            LeaveRecord(start_date="2026-05-04", kind="오후반차", status="승인"),      # 0.5
+            LeaveRecord(start_date="2026-06-01", kind="연차", status="신청"),          # 미반영
+            LeaveRecord(start_date="2026-07-01", kind="병가", status="승인"),          # 미반영
+        ],
+    )
+    assert emp.approved_leave_days("2026") == 3.5
+    record = emp.current_attendance
+    assert emp.attendance_used_total(record) == 8.5
+    assert emp.attendance_remaining_total(record) == 6.5
+    assert emp.current_annual_remaining == 6.5
+
+
+def test_leave_days_are_scoped_to_period():
+    emp = make_employee(
+        attendance=[AttendanceRecord(period="2027", annual_granted=15, annual_used=0)],
+        leave_records=[LeaveRecord(start_date="2026-12-30", kind="연차", status="승인")],
+    )
+    assert emp.approved_leave_days("2027") == 0
+    assert emp.approved_leave_days("2026") == 1
+    assert emp.current_annual_remaining == 15
+
+
+def test_store_add_leave_assigns_id_and_saves(store):
+    record = store.add_leave(
+        "PS-1904",
+        LeaveRecord(start_date="2026-12-21", end_date="2026-12-22", kind="연차", reason="휴가"),
+    )
+    assert record.id.startswith("LV-")
+    assert record.created_at
+    reloaded = EmployeeStore(store.path)
+    assert any(r.id == record.id for r in reloaded.get("PS-1904").leave_records)
+
+
+def test_store_leave_requires_start_date(store):
+    with pytest.raises(ValueError):
+        store.add_leave("PS-1904", LeaveRecord(start_date="", kind="연차"))
+
+
+def test_store_leave_status_and_remove(store):
+    before = store.get("PS-1904")
+    attendance = before.current_attendance
+    base_remaining = before.attendance_remaining_total(attendance)
+
+    record = store.add_leave(
+        "PS-1904",
+        LeaveRecord(start_date="2026-12-21", kind="연차", status="신청"),
+    )
+    assert store.get("PS-1904").attendance_remaining_total(attendance) == base_remaining
+
+    store.set_leave_status("PS-1904", record.id, "승인")
+    assert store.get("PS-1904").attendance_remaining_total(attendance) == round(base_remaining - 1, 1)
+
+    store.set_leave_status("PS-1904", record.id, "반려")
+    assert store.get("PS-1904").attendance_remaining_total(attendance) == base_remaining
+
+    store.remove_leave("PS-1904", record.id)
+    assert all(r.id != record.id for r in store.get("PS-1904").leave_records)
+
+    with pytest.raises(KeyError):
+        store.remove_leave("PS-1904", record.id)
+
+
+def test_store_reads_legacy_json_without_leave_records(tmp_path):
+    path = tmp_path / "legacy.json"
+    path.write_text(
+        json.dumps(
+            {
+                "format": "team-manager/1",
+                "employees": [
+                    {
+                        "emp_id": "OLD-1",
+                        "name": "옛 데이터",
+                        "attendance": [
+                            {"period": "2026", "annual_granted": 15, "annual_used": 10}
+                        ],
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    store = EmployeeStore(path)
+    emp = store.get("OLD-1")
+    assert emp.leave_records == []
+    assert emp.current_annual_remaining == 5.0
+
+
+def test_gui_leave_helpers(samples):
+    emp = samples[0]
+    rows = gui_module.leave_table_rows(emp)
+    assert len(rows) == len(emp.leave_records)
+    assert all(len(row) == 5 for row in rows)
+    ids = gui_module.leave_id_rows(emp)
+    assert [r.id for r in ids] == [r.id for r in emp.leaves_in_period("2026")]
+    summary = gui_module.leave_summary(emp, "2026")
+    assert summary["count"] == len(emp.leaves_in_period("2026"))
+    assert summary["approved"] == emp.approved_leave_days("2026")
+    period_rows = gui_module.leave_table_rows(emp, "2026")
+    assert len(period_rows) == len(emp.leaves_in_period("2026"))
+
+
+def test_gui_chips_reflect_leave_records(samples):
+    emp = samples[0]
+    chips = dict((caption, value) for caption, value, _tone in gui_module.stat_chips(emp))
+    remaining = emp.current_annual_remaining
+    assert chips[gui_module.tr("연차 잔여")] == gui_module.tf("{n}일", n=f"{remaining:g}")
+
+
+# --- 중국어 전환 ------------------------------------------------------------
+
+
+def test_i18n_dictionary_is_complete():
+    assert i18n.ZH
+    for key, value in i18n.ZH.items():
+        assert isinstance(key, str) and key.strip()
+        assert isinstance(value, str) and value.strip()
+        if any("가" <= ch <= "힣" for ch in key) and key != "한국어":
+            assert value != key, f"번역이 비어 있음: {key}"
+    # 핵심 화면 문구는 반드시 중국어가 있어야 합니다.
+    for key in (
+        "팀원 관리", "수정", "저장", "취소", "편집 중 · 저장하거나 취소를 누르세요",
+        "연차 사용 등록", "⑤ 근태 & 건강", "+ 연차 사용 등록", "한국어",
+        "기본정보 · R&R · 업무 성향", "연차 잔여",
+    ):
+        assert key in i18n.ZH, key
+
+
+def test_i18n_tr_and_tf_switch():
+    original = i18n.get_language()
+    try:
+        i18n.set_language(i18n.LANG_ZH)
+        assert i18n.tr("저장") == "保存"
+        assert i18n.tf("팀원 {n}명", n=3) == "员工 3 名"
+        assert i18n.tr("번역에 없는 문장") == "번역에 없는 문장"
+        i18n.set_language(i18n.LANG_KO)
+        assert i18n.tr("저장") == "저장"
+        assert i18n.tf("팀원 {n}명", n=3) == "팀원 3명"
+    finally:
+        i18n.set_language(original)
+
+
+def _gui_source_ast():
+    import ast
+
+    source = (APP_DIR / "team_manager" / "gui.py").read_text(encoding="utf-8")
+    return ast.parse(source)
+
+
+def _has_hangul(text: str) -> bool:
+    return any("가" <= ch <= "힣" for ch in text)
+
+
+def test_gui_translation_keys_all_exist():
+    """gui.py 가 tr/tf 로 찾는 한국어 문구가 모두 사전에 있어야 합니다."""
+    import ast
+
+    keys: set[str] = set()
+    for node in ast.walk(_gui_source_ast()):
+        if isinstance(node, ast.Call):
+            name = node.func.id if isinstance(node.func, ast.Name) else ""
+            if name in ("tr", "tf") and node.args:
+                first = node.args[0]
+                if isinstance(first, ast.Constant) and isinstance(first.value, str):
+                    keys.add(first.value)
+    assert keys, "번역 함수 호출을 찾지 못했습니다"
+    missing = sorted(key for key in keys if _has_hangul(key) and key not in i18n.ZH)
+    assert missing == []
+
+
+def test_gui_has_no_untranslated_ui_literals():
+    """화면에 그대로 나가는 text=/title= 문구는 tr·tf 를 거쳐야 합니다."""
+    import ast
+
+    offenders: list[tuple[int, str]] = []
+    for node in ast.walk(_gui_source_ast()):
+        if not isinstance(node, ast.Call):
+            continue
+        name = node.func.attr if isinstance(node.func, ast.Attribute) else (
+            node.func.id if isinstance(node.func, ast.Name) else ""
+        )
+        for keyword in node.keywords:
+            if keyword.arg in ("text", "title") and isinstance(keyword.value, ast.Constant):
+                value = keyword.value.value
+                if isinstance(value, str) and _has_hangul(value):
+                    offenders.append((node.lineno, value))
+        if name in ("showinfo", "showwarning", "showerror", "askyesno"):
+            for arg in node.args[:2]:
+                if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+                    if _has_hangul(arg.value):
+                        offenders.append((node.lineno, arg.value))
+    assert offenders == [], offenders
+
+
+# --- GUI 잠금/편집 모드 · 중국어 화면 ---------------------------------------
+
+
+@needs_display
+def test_gui_language_switch_updates_whole_screen(tmp_path):
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False, language="ko")
+    try:
+        app.update()
+        assert app.notebook.tab(4, "text") == "⑤ 근태 & 건강"
+        app.set_language("zh")
+        app.update()
+        assert i18n.get_language() == "zh"
+        assert app.notebook.tab(4, "text") == "⑤ 考勤 & 健康"
+        assert "员工管理" in app.title()
+        assert app.basic_edit_button.cget("text") == "修改"
+        assert app.leave_tree.heading("status")["text"] == "状态"
+        assert app.leave_summary_label.cget("text").startswith("登记")
+        # 원래 팀원·탭이 그대로 유지된다
+        assert app.current_id in app.employee_tree.get_children()
+        app.notebook.select(4)
+        app.update()
+        assert len(app.leave_tree.get_children()) >= 1
+        app.set_language("ko")
+        app.update()
+        assert app.notebook.tab(4, "text") == "⑤ 근태 & 건강"
+    finally:
+        app.destroy()
+        i18n.set_language(i18n.LANG_KO)
+
+
+@needs_display
+def test_gui_basic_fields_are_locked_until_edit(tmp_path):
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    try:
+        app.update()
+        name_widget = app._basic_widgets["name"]
+        assert str(name_widget.cget("state")) == "disabled"
+        assert str(app._basic_widgets["part"].cget("state")) == "disabled"
+        assert str(app._basic_texts["strengths"].cget("state")) == "disabled"
+        assert app.basic_edit_button.winfo_ismapped()
+        assert not app.basic_save_button.winfo_ismapped()
+
+        app._start_basic_edit()
+        app.update()
+        assert str(name_widget.cget("state")) == "normal"
+        assert str(app._basic_widgets["part"].cget("state")) == "readonly"
+        assert str(app._basic_texts["strengths"].cget("state")) == "normal"
+        assert not app.basic_edit_button.winfo_ismapped()
+        assert app.basic_save_button.winfo_ismapped()
+
+        # 저장하면 다시 잠긴다
+        app.save_basic()
+        app.update()
+        assert str(name_widget.cget("state")) == "disabled"
+
+        # 다시 편집했다가 취소하면 값이 되돌아가고 잠긴다
+        original_name = app_store.get(app.current_id).name
+        app._start_basic_edit()
+        app._basic_vars["name"].set("바뀐 이름")
+        app._revert_basic()
+        app.update()
+        assert app._basic_vars["name"].get() == original_name
+        assert str(name_widget.cget("state")) == "disabled"
+    finally:
+        app.destroy()
+
+
+@needs_display
+def test_field_dialog_keeps_korean_values_when_showing_chinese(tmp_path):
+    """중국어로 보이는 콤보도 저장은 한국어 원문으로 돌아와야 합니다."""
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    dialog = None
+    try:
+        app.update()
+        i18n.set_language(i18n.LANG_ZH)
+        try:
+            dialog = gui_module.FieldDialog(
+                app,
+                "연차 사용 등록",
+                [
+                    {"key": "kind", "label": "유형", "kind": "combo",
+                     "values": [(i18n.tr(kind), kind) for kind in LEAVE_KINDS],
+                     "default": i18n.tr("연차")},
+                ],
+                on_change=None,
+            )
+            dialog.update()
+            assert dialog.snapshot()["kind"] == "연차"
+            dialog._vars["kind"].set(i18n.tr("병가"))
+            assert dialog.snapshot()["kind"] == "병가"
+        finally:
+            i18n.set_language(i18n.LANG_KO)
+            app.set_language("ko")
+    finally:
+        if dialog is not None:
+            dialog.destroy()
+        app.destroy()
+
+
+@needs_display
+def test_leave_form_calculates_days_automatically(tmp_path):
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    dialog = None
+    try:
+        app.update()
+        dialog = gui_module.FieldDialog(
+            app,
+            "연차 사용 등록",
+            app._leave_fields(),
+            on_change=app._sync_leave_days,
+        )
+        dialog.update()
+        dialog._vars["start_date"].set("2026-12-21")
+        dialog._vars["end_date"].set("2026-12-23")
+        dialog.update()
+        assert dialog._vars["days"].get() == "3"
+        dialog._vars["kind"].set(i18n.tr("오후반차"))
+        dialog.update()
+        assert dialog._vars["days"].get() == "0.5"
+        assert dialog.snapshot()["kind"] == "오후반차"
+    finally:
+        if dialog is not None:
+            dialog.destroy()
+        app.destroy()
+
+
+@needs_display
+def test_gui_locked_text_boxes_still_show_saved_values(tmp_path):
+    """잠긴(disabled) Text 위젯에도 저장된 내용이 보여야 합니다."""
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    try:
+        app.update()
+        emp = app_store.get(app.current_id)
+        assert str(app._basic_texts["strengths"].cget("state")) == "disabled"
+        assert app._basic_texts["strengths"].get("1.0", "end-1c") == emp.strengths
+        assert app._basic_texts["motivation"].get("1.0", "end-1c") == emp.motivation
+        assert app.health_text.get("1.0", "end-1c") == emp.health_notes
+        assert app.cert_text.get("1.0", "end-1c") == "\n".join(emp.certificates)
+        assert app.attendance_note.get("1.0", "end-1c") == emp.current_attendance.note
+    finally:
+        app.destroy()
+
+
+@needs_display
+def test_gui_education_and_attendance_fields_lock(tmp_path):
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    try:
+        app.update()
+        assert str(app.cert_text.cget("state")) == "disabled"
+        assert str(app.attendance_vars["annual_granted"] and app._attendance_widgets[0].cget("state")) == "disabled"
+        app._start_education_edit()
+        app.update()
+        assert str(app.cert_text.cget("state")) == "normal"
+        app._cancel_education_edit()
+        app.update()
+        assert str(app.cert_text.cget("state")) == "disabled"
+
+        app._start_attendance_edit()
+        app.update()
+        assert str(app._attendance_widgets[0].cget("state")) == "normal"
+        assert str(app.health_text.cget("state")) == "normal"
+        app._cancel_attendance_edit()
+        app.update()
+        assert str(app._attendance_widgets[0].cget("state")) == "disabled"
+        assert str(app.health_text.cget("state")) == "disabled"
+    finally:
+        app.destroy()
+
+
+@needs_display
+def test_gui_leave_registration_updates_remaining(tmp_path):
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    try:
+        app.update()
+        emp = app_store.get(app.current_id)
+        attendance = emp.current_attendance
+        before = emp.attendance_remaining_total(attendance)
+        app_store.add_leave(
+            emp.emp_id,
+            LeaveRecord(start_date="2026-12-21", kind="연차", status="승인"),
+        )
+        app.refresh_all()
+        app.notebook.select(4)
+        app.period_var.set(attendance.period)
+        app._load_period()
+        app.update()
+        emp = app_store.get(app.current_id)
+        assert emp.attendance_remaining_total(attendance) == round(before - 1, 1)
+        assert app.leave_label.cget("text") == f"{round(before - 1, 1):g}일"
+        assert any("연차" in str(app.leave_tree.item(iid, "values")) for iid in app.leave_tree.get_children())
+    finally:
+        app.destroy()
+
+
+# --- CLI 연차 ---------------------------------------------------------------
+
+
+def test_cli_add_list_and_status_leave(tmp_path):
+    data = tmp_path / "data.json"
+    run_cli("init-sample", data=data)
+    added = run_cli(
+        "add-leave", "PS-1904", "--start", "2026-12-21", "--end", "2026-12-22",
+        "--kind", "연차", "--reason", "연말 휴가", "--status", "신청", data=data,
+    )
+    assert added.returncode == 0, added.stderr
+    assert "연차 사용 등록" in added.stdout
+
+    listed = run_cli("leaves", "PS-1904", data=data)
+    assert listed.returncode == 0
+    assert "연말 휴가" in listed.stdout
+    assert "잔여" in listed.stdout
+
+    view = run_cli("view", "PS-1904", data=data)
+    assert "[연차 사용 내역]" in view.stdout
+
+    status = run_cli("leave-status", "PS-1904", "LV-001", "--status", "승인", data=data)
+    assert status.returncode == 0
+    assert "승인" in status.stdout
+
+    removed = run_cli("remove-leave", "PS-1904", "LV-001", data=data)
+    assert removed.returncode == 0
+    assert "삭제" in removed.stdout
+
+
+def test_cli_leave_days_are_auto_calculated(tmp_path):
+    data = tmp_path / "data.json"
+    run_cli("init-sample", data=data)
+    result = run_cli(
+        "add-leave", "PS-2201", "--start", "2026-12-14", "--end", "2026-12-18",
+        "--kind", "연차", data=data,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "5일" in result.stdout  # 월~금 5일
+
+
+def test_excel_contains_leave_records(tmp_path, samples):
+    path = export_workbook(samples, tmp_path / "leave.xlsx")
+    ws = load_workbook(path)[SHEET_NAMES[1]]
+    text = "\n".join(str(c.value) for row in ws.iter_rows() for c in row if c.value is not None)
+    assert "연차 사용 내역" in text
+    assert "승인 내역" in text
+    assert "연말 휴가" in text

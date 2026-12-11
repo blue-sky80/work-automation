@@ -15,6 +15,7 @@ from .models import (
     AttendanceRecord,
     Employee,
     KPIItem,
+    LeaveRecord,
     OneOnOneLog,
     RoleAssignment,
     SkillItem,
@@ -166,8 +167,22 @@ def build_sample_employees() -> list[Employee]:
                 overtime_hours=42.5,
                 holiday_work_days=3,
                 business_trips=1,
-                note="연말 잔여 연차 3.5일 — 12월 내 소진 계획 필요",
+                note="연말 연차 소진 계획 필요 (연차 내역 포함 잔여 1일)",
             )
+        ],
+        leave_records=[
+            LeaveRecord(
+                id="LV-001", start_date="2026-10-05", end_date="2026-10-06", kind="연차",
+                reason="가족 행사", status="승인", created_at="2026-09-28T09:10:00",
+            ),
+            LeaveRecord(
+                id="LV-002", start_date="2026-11-20", kind="오후반차",
+                reason="병원 진료", status="승인", created_at="2026-11-18T14:30:00",
+            ),
+            LeaveRecord(
+                id="LV-003", start_date="2026-12-24", kind="연차",
+                reason="연말 휴가", status="신청", created_at="2026-12-09T10:02:00",
+            ),
         ],
         timeline=[
             TimelineNote(
@@ -327,8 +342,22 @@ def build_sample_employees() -> list[Employee]:
                 overtime_hours=18,
                 holiday_work_days=1,
                 business_trips=2,
-                note="잔여 연차 8일 — 12월~1월 분산 사용 권장",
+                note="잔여 연차 6일 — 12월~1월 분산 사용 권장",
             )
+        ],
+        leave_records=[
+            LeaveRecord(
+                id="LV-001", start_date="2026-11-26", end_date="2026-11-27", kind="연차",
+                reason="귀국 일정", status="승인", created_at="2026-11-19T16:20:00",
+            ),
+            LeaveRecord(
+                id="LV-002", start_date="2026-12-03", kind="병가",
+                reason="독감", status="승인", created_at="2026-12-02T08:40:00",
+            ),
+            LeaveRecord(
+                id="LV-003", start_date="2026-12-29", kind="연차",
+                reason="연말 휴가", status="신청", created_at="2026-12-10T11:15:00",
+            ),
         ],
         timeline=[
             TimelineNote(
@@ -481,8 +510,18 @@ def build_sample_employees() -> list[Employee]:
                 overtime_hours=31,
                 holiday_work_days=2,
                 business_trips=0,
-                note="잔여 연차 1일 — 연말 소진 필요",
+                note="잔여 연차 0.5일 — 연말 소진 필요",
             )
+        ],
+        leave_records=[
+            LeaveRecord(
+                id="LV-001", start_date="2026-12-04", kind="오전반차",
+                reason="관공서 방문", status="승인", created_at="2026-12-02T13:05:00",
+            ),
+            LeaveRecord(
+                id="LV-002", start_date="2026-12-30", kind="연차",
+                reason="연말 휴가", status="신청", created_at="2026-12-10T17:40:00",
+            ),
         ],
         timeline=[
             TimelineNote(

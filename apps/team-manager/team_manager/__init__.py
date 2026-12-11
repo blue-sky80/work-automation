@@ -7,6 +7,7 @@
 - models        : 데이터 모델(dataclass)
 - storage       : JSON 파일 저장소(CRUD·검색·요약)
 - sample_data   : 실무 예시 데이터(가상 인물)
+- i18n          : 한국어 ↔ 중국어(간체) 화면 문구
 - exporter_excel: 엑셀 관리 문서 생성(6개 시트)
 - exporter_html : 직원별 관리 카드 HTML 생성
 - cli           : 커맨드라인 인터페이스
@@ -17,6 +18,7 @@ from .models import (
     AttendanceRecord,
     Employee,
     KPIItem,
+    LeaveRecord,
     OneOnOneLog,
     RoleAssignment,
     SkillItem,
@@ -30,6 +32,7 @@ __all__ = [
     "Employee",
     "EmployeeStore",
     "KPIItem",
+    "LeaveRecord",
     "OneOnOneLog",
     "RoleAssignment",
     "SkillItem",

@@ -20,6 +20,8 @@ from .exporter_excel import export_workbook
 from .exporter_html import export_cards
 from .models import (
     ACTION_STATUSES,
+    LEAVE_KINDS,
+    LEAVE_STATUSES,
     NOTE_CATEGORIES,
     ONEOONE_KINDS,
     ROLE_KINDS,
@@ -28,10 +30,12 @@ from .models import (
     AttendanceRecord,
     Employee,
     KPIItem,
+    LeaveRecord,
     OneOnOneLog,
     RoleAssignment,
     SkillItem,
     TimelineNote,
+    compute_leave_days,
 )
 from .sample_data import build_sample_employees
 from .storage import DEFAULT_DATA_PATH, EmployeeStore
@@ -171,9 +175,26 @@ def cmd_view(args: argparse.Namespace) -> int:
     attendance = emp.current_attendance
     if attendance:
         print(
-            f"\n[근태 {attendance.period}] 연차 {attendance.annual_granted:g}일 중 {attendance.annual_used:g}일 사용 "
-            f"(잔여 {attendance.annual_remaining:g}일) · 야근 {attendance.overtime_hours:g}h · 휴일근무 {attendance.holiday_work_days:g}일"
+            f"\n[근태 {attendance.period}] 연차 {attendance.annual_granted:g}일 중 "
+            f"{emp.attendance_used_total(attendance):g}일 사용 "
+            f"(직접 입력 {attendance.annual_used:g}일 + 내역 {emp.approved_leave_days(attendance.period):g}일, "
+            f"잔여 {emp.attendance_remaining_total(attendance):g}일) · 야근 {attendance.overtime_hours:g}h · "
+            f"휴일근무 {attendance.holiday_work_days:g}일"
         )
+
+    if emp.leave_records:
+        print("\n[연차 사용 내역]")
+        for record in sorted(emp.leave_records, key=lambda r: r.start_date, reverse=True):
+            mark = "" if record.counts_against_annual else (" (연차 차감 없음)" if record.status == "승인" else "")
+            print(
+                f"  · {record.id}  {record.period_text}  {record.kind} {record.days:g}일  "
+                f"[{record.status}]  {record.reason or '—'}{mark}"
+            )
+        if attendance:
+            print(
+                f"  → 승인 반영 {emp.approved_leave_days(attendance.period):g}일 · "
+                f"잔여 {emp.attendance_remaining_total(attendance):g}일"
+            )
     print()
     return 0
 
@@ -313,10 +334,86 @@ def cmd_attendance(args: argparse.Namespace) -> int:
         note=args.note or "",
     )
     store.set_attendance(args.emp_id, record)
+    employee = store.get(args.emp_id)
     print(
-        f"근태 저장: {store.get(args.emp_id).name} · {record.period} "
-        f"연차 잔여 {record.annual_remaining:g}일 / 야근 {record.overtime_hours:g}h"
+        f"근태 저장: {employee.name} · {record.period} "
+        f"연차 잔여 {employee.attendance_remaining_total(record):g}일 / 야근 {record.overtime_hours:g}h"
     )
+    return 0
+
+
+def cmd_add_leave(args: argparse.Namespace) -> int:
+    store = _store(args)
+    days = args.days if args.days is not None else compute_leave_days(args.kind, args.start, args.end)
+    record = LeaveRecord(
+        start_date=args.start,
+        end_date=args.end or args.start,
+        kind=args.kind,
+        days=days,
+        reason=args.reason or "",
+        status=args.status,
+    )
+    saved = store.add_leave(args.emp_id, record)
+    employee = store.get(args.emp_id)
+    print(
+        f"연차 사용 등록: {employee.name} · {saved.period_text} · {saved.kind} {saved.days:g}일 "
+        f"[{saved.status}] ({saved.id})"
+    )
+    attendance = employee.current_attendance
+    if attendance:
+        print(
+            f"  {attendance.period} 연차: 발생 {attendance.annual_granted:g}일 · "
+            f"사용 {employee.attendance_used_total(attendance):g}일 · "
+            f"잔여 {employee.attendance_remaining_total(attendance):g}일"
+        )
+    return 0
+
+
+def cmd_leaves(args: argparse.Namespace) -> int:
+    store = _store(args)
+    employee = store.get(args.emp_id)
+    records = employee.leave_records
+    if args.period:
+        records = employee.leaves_in_period(args.period)
+    if not records:
+        print(f"{employee.name} 의 연차 사용 내역이 없습니다.")
+        return 0
+    rows = [
+        [r.id, r.period_text, r.kind, f"{r.days:g}", r.status, r.reason or "—"]
+        for r in sorted(records, key=lambda r: r.start_date, reverse=True)
+    ]
+    print(f"\n{employee.name} ({employee.emp_id}) 연차 사용 내역 {len(rows)}건\n")
+    _print_table(["번호", "기간", "유형", "일수", "상태", "사유"], rows)
+    attendance = employee.current_attendance
+    if attendance:
+        print(
+            f"\n{attendance.period} 연차: 발생 {attendance.annual_granted:g}일 · "
+            f"직접 입력 {attendance.annual_used:g}일 · 승인 내역 {employee.approved_leave_days(attendance.period):g}일 · "
+            f"잔여 {employee.attendance_remaining_total(attendance):g}일"
+        )
+    print()
+    return 0
+
+
+def cmd_leave_status(args: argparse.Namespace) -> int:
+    store = _store(args)
+    record = store.set_leave_status(args.emp_id, args.leave_id, args.status)
+    employee = store.get(args.emp_id)
+    print(f"연차 상태 변경: {employee.name} · {record.id} {record.kind} {record.days:g}일 → {record.status}")
+    attendance = employee.current_attendance
+    if attendance:
+        print(f"  잔여 연차 {employee.attendance_remaining_total(attendance):g}일")
+    return 0
+
+
+def cmd_remove_leave(args: argparse.Namespace) -> int:
+    store = _store(args)
+    removed = store.remove_leave(args.emp_id, args.leave_id)
+    employee = store.get(args.emp_id)
+    print(f"연차 내역 삭제: {employee.name} · {removed.id} {removed.period_text} {removed.kind}")
+    attendance = employee.current_attendance
+    if attendance:
+        print(f"  잔여 연차 {employee.attendance_remaining_total(attendance):g}일")
     return 0
 
 
@@ -389,6 +486,7 @@ def build_parser() -> argparse.ArgumentParser:
             "예시:\n"
             "  python -m team_manager.cli init-sample\n"
             "  python -m team_manager.cli list\n"
+            "  python -m team_manager.cli add-leave PS-1904 --start 2026-12-24 --reason '연말 휴가'\n"
             "  python -m team_manager.cli export-excel -o reports/팀원_종합_관리문서.xlsx\n"
         ),
     )
@@ -472,12 +570,38 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("emp_id")
     p.add_argument("--period", default=str(date.today().year))
     p.add_argument("--granted", type=float, default=0, help="연차 발생일수")
-    p.add_argument("--used", type=float, default=0, help="연차 사용일수")
+    p.add_argument("--used", type=float, default=0, help="연차 사용일수(직접 입력)")
     p.add_argument("--overtime", type=float, default=0, help="야근 시간")
     p.add_argument("--holiday", type=float, default=0, help="휴일근무 일수")
     p.add_argument("--trips", type=int, default=0, help="출장 횟수")
     p.add_argument("--note")
     p.set_defaults(func=cmd_attendance)
+
+    p = sub.add_parser("add-leave", help="연차 사용 내역 등록")
+    p.add_argument("emp_id")
+    p.add_argument("--start", default=date.today().isoformat(), help="시작일 YYYY-MM-DD (기본: 오늘)")
+    p.add_argument("--end", help="마지막 날 YYYY-MM-DD (반차·하루는 생략)")
+    p.add_argument("--kind", choices=list(LEAVE_KINDS), default="연차")
+    p.add_argument("--days", type=float, help="일수 (생략하면 유형·기간으로 자동 계산)")
+    p.add_argument("--reason", help="사유")
+    p.add_argument("--status", choices=list(LEAVE_STATUSES), default="신청")
+    p.set_defaults(func=cmd_add_leave)
+
+    p = sub.add_parser("leaves", help="연차 사용 내역 보기")
+    p.add_argument("emp_id")
+    p.add_argument("--period", help="연도 필터 (예: 2026)")
+    p.set_defaults(func=cmd_leaves)
+
+    p = sub.add_parser("leave-status", help="연차 내역 상태 변경 (신청·승인·반려)")
+    p.add_argument("emp_id")
+    p.add_argument("leave_id", help="연차 내역 번호 (예: LV-001)")
+    p.add_argument("--status", choices=list(LEAVE_STATUSES), default="승인")
+    p.set_defaults(func=cmd_leave_status)
+
+    p = sub.add_parser("remove-leave", help="연차 내역 삭제")
+    p.add_argument("emp_id")
+    p.add_argument("leave_id")
+    p.set_defaults(func=cmd_remove_leave)
 
     p = sub.add_parser("export-excel", help="엑셀 관리 문서 생성")
     p.add_argument("-o", "--out", help="저장 경로 (기본: output/팀원_종합_관리문서.xlsx)")

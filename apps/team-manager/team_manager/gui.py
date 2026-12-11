@@ -41,9 +41,20 @@ except Exception as _tk_error:  # pragma: no cover - tkinter 없는 환경
     TK_AVAILABLE = False
     TK_IMPORT_ERROR = str(_tk_error)
 
+from .i18n import (
+    LANGUAGE_LABELS,
+    LANG_KO,
+    LANG_ZH,
+    get_language,
+    set_language,
+    tr,
+    tf,
+)
 from .models import (
     ACTION_STATUSES,
     GRADES,
+    LEAVE_KINDS,
+    LEAVE_STATUSES,
     NOTE_CATEGORIES,
     ONEOONE_KINDS,
     ROLE_KINDS,
@@ -52,10 +63,12 @@ from .models import (
     AttendanceRecord,
     Employee,
     KPIItem,
+    LeaveRecord,
     OneOnOneLog,
     RoleAssignment,
     SkillItem,
     TimelineNote,
+    compute_leave_days,
     to_date,
 )
 from .sample_data import build_sample_employees
@@ -188,7 +201,7 @@ def part_choices(store: EmployeeStore) -> list[str]:
 
 def employee_row_values(emp: Employee) -> tuple[str, str, str]:
     """사이드바 목록 한 줄: (이름, 파트·직급, KPI)."""
-    meta = " · ".join(part for part in (emp.part, emp.position) if part)
+    meta = " · ".join(tr(part) for part in (emp.part, emp.position) if part)
     score = emp.kpi_score
     return (emp.name or emp.emp_id, meta or "—", "—" if score is None else f"{score:.0f}%")
 
@@ -196,27 +209,27 @@ def employee_row_values(emp: Employee) -> tuple[str, str, str]:
 def one_on_one_gap_text(emp: Employee) -> str:
     gap = emp.days_since_one_on_one
     if gap is None:
-        return "기록 없음"
+        return tr("기록 없음")
     if gap <= 0:
-        return "오늘"
-    return f"{gap}일 전"
+        return tr("오늘")
+    return tf("{n}일 전", n=gap)
 
 
 def leave_remaining_text(emp: Employee) -> str:
-    record = emp.current_attendance
-    if record is None:
+    remaining = emp.current_annual_remaining
+    if remaining is None:
         return "—"
-    return f"{record.annual_remaining:g}일"
+    return tf("{n}일", n=f"{remaining:g}")
 
 
 def stat_chips(emp: Employee) -> list[tuple[str, str, str]]:
     """상단 요약 칩: (제목, 값, 색) 목록."""
     score = emp.kpi_score
     chips = [
-        ("KPI 달성률", "—" if score is None else f"{score:.1f}%", tone_of(score)),
-        ("최근 1on1", one_on_one_gap_text(emp), "ink"),
-        ("미완료 Action", f"{len(emp.open_actions)}건", "ink"),
-        ("연차 잔여", leave_remaining_text(emp), "ink"),
+        (tr("KPI 달성률"), "—" if score is None else f"{score:.1f}%", tone_of(score)),
+        (tr("최근 1on1"), one_on_one_gap_text(emp), "ink"),
+        (tr("미완료 Action"), tf("{n}건", n=len(emp.open_actions)), "ink"),
+        (tr("연차 잔여"), leave_remaining_text(emp), "ink"),
     ]
     return chips
 
@@ -244,7 +257,7 @@ def kpi_rows(emp: Employee) -> list[tuple[str, str, str, str, str, str]]:
         achievement = kpi.achievement
         rows.append(
             (
-                kpi.name or "(이름 없음)",
+                kpi.name or tr("(이름 없음)"),
                 number_text(kpi.weight, "%") if kpi.weight else "—",
                 value_text(kpi.target, kpi.target_value, kpi.unit),
                 value_text(kpi.actual, kpi.actual_value, kpi.unit),
@@ -268,7 +281,7 @@ def kpi_summary(emp: Employee) -> dict[str, Any]:
 def role_rows(emp: Employee) -> list[tuple[str, str, str, str]]:
     """R&R 표 한 줄씩: 구분 / 업무 영역 / 내용 / 대체 대상."""
     return [
-        (role.kind, role.area or "—", role.detail or "", role.backup_for or "")
+        (tr(role.kind), role.area or "—", role.detail or "", role.backup_for or "")
         for role in emp.roles
     ]
 
@@ -281,13 +294,13 @@ def one_on_one_rows(emp: Employee) -> list[tuple[int, str, str, str]]:
         reverse=True,
     )
     return [
-        (index, log.date or "—", log.kind or "—", log.topic or "(주제 없음)")
+        (index, log.date or "—", tr(log.kind) or "—", log.topic or tr("(주제 없음)"))
         for index, log in ordered
     ]
 
 
 def action_rows(log: OneOnOneLog) -> list[tuple[str, str, str]]:
-    return [(item.text, item.due or "—", item.status) for item in log.action_items]
+    return [(item.text, item.due or "—", tr(item.status)) for item in log.action_items]
 
 
 def skill_rows(emp: Employee) -> list[tuple[str, str, str, str]]:
@@ -296,9 +309,13 @@ def skill_rows(emp: Employee) -> list[tuple[str, str, str, str]]:
     for skill in emp.skills:
         rows.append(
             (
-                skill.category,
+                tr(skill.category),
                 skill.name or "—",
-                f"{skill.level}단계 · {SKILL_LEVELS.get(skill.level, '')}",
+                tf(
+                    "{level}단계 · {label}",
+                    level=skill.level,
+                    label=tr(SKILL_LEVELS.get(skill.level, "")),
+                ),
                 skill.note or "",
             )
         )
@@ -313,7 +330,7 @@ def timeline_rows(emp: Employee) -> list[tuple[int, str, str, str, str]]:
         reverse=True,
     )
     return [
-        (index, note.date or "—", note.category, note.title or "—", note.follow_up or "")
+        (index, note.date or "—", tr(note.category), note.title or "—", note.follow_up or "")
         for index, note in ordered
     ]
 
@@ -353,6 +370,52 @@ def condition_notes(emp: Employee, limit: int = 3) -> list[tuple[str, str]]:
     rows = [note for note in emp.timeline if note.category == "컨디션"]
     rows.sort(key=lambda note: to_date(note.date) or date.min, reverse=True)
     return [(note.date or "—", note.title or note.detail[:30]) for note in rows[:limit]]
+
+
+# --- 연차 사용 내역 도우미 ---------------------------------------------------
+
+
+def leave_table_rows(emp: Employee, period: str | None = None) -> list[tuple[str, str, str, str, str]]:
+    """연차 사용 내역 표: (기간, 유형, 일수, 사유, 상태)."""
+    records = (
+        emp.leaves_in_period(period)
+        if period
+        else sorted(emp.leave_records, key=lambda r: r.start_date, reverse=True)
+    )
+    return [
+        (record.period_text or "—", tr(record.kind), f"{record.days:g}", record.reason or "", tr(record.status))
+        for record in records
+    ]
+
+
+def leave_id_rows(emp: Employee, period: str | None = None) -> list[LeaveRecord]:
+    """표의 행 순서와 같은 연차 내역 목록(선택한 행의 실제 기록)."""
+    records = (
+        emp.leaves_in_period(period)
+        if period
+        else sorted(emp.leave_records, key=lambda r: r.start_date, reverse=True)
+    )
+    return records
+
+
+def leave_summary(emp: Employee, period: str) -> dict[str, Any]:
+    """연차 내역 합계(승인 반영·사용 합계·잔여)."""
+    record = next((item for item in emp.attendance if item.period == period), None)
+    records = emp.leaves_in_period(period)
+    approved = emp.approved_leave_days(period)
+    return {
+        "count": len(records),
+        "approved": approved,
+        "granted": record.annual_granted if record else 0.0,
+        "used": emp.attendance_used_total(record) if record else approved,
+        "remaining": emp.attendance_remaining_total(record) if record else -approved,
+        "has_record": record is not None,
+    }
+
+
+def period_default() -> str:
+    """KPI 평가 기간 기본값 (예: 2026 하반기)."""
+    return tf("{year} 하반기", year=date.today().year)
 
 
 def default_excel_path() -> Path:
@@ -482,21 +545,27 @@ class FieldDialog(_DialogBase):
         title: str,
         fields: Sequence[dict[str, Any]],
         intro: str = "",
-        ok_text: str = "저장",
+        ok_text: str = "",
         width: int = 600,
+        on_change: Any = None,
     ) -> None:
         super().__init__(master)
         self.result: dict[str, str] | None = None
         self._fields = list(fields)
         self._vars: dict[str, Any] = {}
         self._texts: dict[str, Any] = {}
+        self._aliases: dict[str, dict[str, str]] = {}
+        self._on_change = on_change
+        self._silent = False
         self._font_body = (self._pick_family(), FONT_BODY_PT)
+        if not ok_text:
+            ok_text = tr("저장")
         try:
             self._scale = max(1.0, min(3.0, float(self.winfo_fpixels("1i")) / 96.0))
         except Exception:  # pragma: no cover
             self._scale = 1.0
 
-        self.title(title)
+        self.title(tr(title))
         self.configure(background=CARD)
         self.resizable(False, False)
         self.transient(master)
@@ -508,11 +577,11 @@ class FieldDialog(_DialogBase):
         )
         body.pack(fill="both", expand=True)
 
-        ttk.Label(body, text=title, style="H1.TLabel").pack(anchor="w")
+        ttk.Label(body, text=tr(title), style="H1.TLabel").pack(anchor="w")
         if intro:
             ttk.Label(
                 body,
-                text=intro,
+                text=tr(intro),
                 style="MutedOnCard.TLabel",
                 justify="left",
                 wraplength=self.px(560),
@@ -550,7 +619,7 @@ class FieldDialog(_DialogBase):
         for row, spec in enumerate(self._fields):
             key = str(spec["key"])
             kind = str(spec.get("kind", "entry"))
-            label = str(spec.get("label", key))
+            label = tr(str(spec.get("label", key)))
             ttk.Label(
                 form,
                 text=label + (" *" if spec.get("required") else ""),
@@ -580,11 +649,17 @@ class FieldDialog(_DialogBase):
                 widget.insert("1.0", default)
                 self._texts[key] = widget
             elif kind in ("combo", "select"):
+                options = [self._option_pair(value) for value in spec.get("values", [])]
+                displays = [display for display, _canonical in options]
+                self._aliases[key] = {display: canonical for display, canonical in options}
+                if default and default not in displays:
+                    matched = next((d for d, c in options if c == default), "")
+                    default = matched or tr(default)
                 var = tk.StringVar(value=default)
                 widget = ttk.Combobox(
                     form,
                     textvariable=var,
-                    values=[str(v) for v in spec.get("values", [])],
+                    values=displays,
                     state="readonly" if spec.get("readonly", True) else "normal",
                     width=30,
                     font=self._body_font(),
@@ -605,7 +680,7 @@ class FieldDialog(_DialogBase):
             hint = str(spec.get("hint", ""))
             if hint:
                 ttk.Label(
-                    form, text=hint, style="Hint.TLabel", justify="left",
+                    form, text=tr(hint), style="Hint.TLabel", justify="left",
                     wraplength=self.px(200),
                 ).grid(
                     row=row, column=2, sticky="nw" if kind == "text" else "w",
@@ -614,12 +689,20 @@ class FieldDialog(_DialogBase):
 
         buttons = ttk.Frame(body, style="Card.TFrame")
         buttons.pack(fill="x", pady=(self.px(14), 0))
-        ttk.Button(buttons, text="취소", command=self._cancel, style="Ghost.TButton").pack(
+        ttk.Button(buttons, text=tr("취소"), command=self._cancel, style="Ghost.TButton").pack(
             side="right"
         )
         ttk.Button(buttons, text=ok_text, command=self._ok, style="Primary.TButton").pack(
             side="right", padx=(0, self.px(8))
         )
+
+        if self._on_change is not None:
+            for var in self._vars.values():
+                var.trace_add("write", lambda *_args: self._notify())
+            try:
+                self._on_change(self)
+            except Exception:  # pragma: no cover - 자동 계산 실패가 창을 막지 않게
+                pass
 
         self.protocol("WM_DELETE_WINDOW", self._cancel)
         self.bind("<Escape>", lambda _event: self._cancel())
@@ -633,6 +716,37 @@ class FieldDialog(_DialogBase):
 
     # --- 내부 -------------------------------------------------------------
 
+    @staticmethod
+    def _option_pair(value: Any) -> tuple[str, str]:
+        """콤보 값 — (보이는 글자, 저장할 값). 문자열만 주면 둘이 같습니다."""
+        if isinstance(value, (tuple, list)) and len(value) == 2:
+            return str(value[0]), str(value[1])
+        return str(value), str(value)
+
+    def snapshot(self) -> dict[str, str]:
+        """지금 입력된 값(저장할 값 기준)."""
+        return self._collect()
+
+    def set_value(self, key: str, value: str) -> None:
+        """값을 프로그램으로 채웁니다(자동 계산용 — 변경 콜백은 다시 부르지 않음)."""
+        self._silent = True
+        try:
+            if key in self._vars:
+                self._vars[key].set(value)
+            elif key in self._texts:
+                self._texts[key].delete("1.0", "end")
+                self._texts[key].insert("1.0", value)
+        finally:
+            self._silent = False
+
+    def _notify(self) -> None:
+        if self._silent or self._on_change is None:
+            return
+        try:
+            self._on_change(self)
+        except Exception:  # pragma: no cover - 자동 계산 실패가 저장을 막지 않게
+            pass
+
     def px(self, value: float) -> int:
         """96dpi 기준 픽셀 값을 이 창의 DPI 배율로 환산합니다."""
         return int(round(value * getattr(self, "_scale", 1.0)))
@@ -643,8 +757,9 @@ class FieldDialog(_DialogBase):
         except Exception:  # pragma: no cover
             available = set()
         for name in (
-            "Malgun Gothic", "맑은 고딕", "Segoe UI", "Apple SD Gothic Neo",
-            "Noto Sans CJK KR", "NanumGothic", "DejaVu Sans",
+            "Malgun Gothic", "맑은 고딕", "Microsoft YaHei", "微软雅黑", "PingFang SC",
+            "Segoe UI", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans CJK SC",
+            "Noto Sans SC", "NanumGothic", "DejaVu Sans",
         ):
             if name in available:
                 return name
@@ -709,7 +824,8 @@ class FieldDialog(_DialogBase):
     def _collect(self) -> dict[str, str]:
         data: dict[str, str] = {}
         for key, var in self._vars.items():
-            data[key] = str(var.get()).strip()
+            value = str(var.get()).strip()
+            data[key] = self._aliases.get(key, {}).get(value, value)
         for key, widget in self._texts.items():
             data[key] = widget.get("1.0", "end-1c").strip()
         return data
@@ -717,13 +833,13 @@ class FieldDialog(_DialogBase):
     def _ok(self) -> None:
         data = self._collect()
         missing = [
-            str(spec.get("label", spec["key"]))
+            tr(str(spec.get("label", spec["key"])))
             for spec in self._fields
             if spec.get("required") and not data.get(str(spec["key"]))
         ]
         if missing:
             messagebox.showwarning(
-                "확인", "다음 항목을 입력해 주세요: " + ", ".join(missing), parent=self
+                tr("확인"), tr("다음 항목을 입력해 주세요: ") + ", ".join(missing), parent=self
             )
             return
         self.result = data
@@ -740,10 +856,13 @@ class FieldDialog(_DialogBase):
         title: str,
         fields: Sequence[dict[str, Any]],
         intro: str = "",
-        ok_text: str = "저장",
+        ok_text: str = "",
         width: int = 600,
+        on_change: Any = None,
     ) -> dict[str, str] | None:
-        dialog = cls(master, title, fields, intro=intro, ok_text=ok_text, width=width)
+        dialog = cls(
+            master, title, fields, intro=intro, ok_text=ok_text, width=width, on_change=on_change
+        )
         master.wait_window(dialog)
         return dialog.result
 
@@ -754,10 +873,17 @@ class FieldDialog(_DialogBase):
 class TeamManagerApp(_AppBase):
     """팀원 관리 데스크톱 앱의 메인 윈도우."""
 
-    def __init__(self, store: EmployeeStore | None = None, auto_prompt: bool = True) -> None:
+    def __init__(
+        self,
+        store: EmployeeStore | None = None,
+        auto_prompt: bool = True,
+        language: str | None = None,
+    ) -> None:
         if not TK_AVAILABLE:  # pragma: no cover - tkinter 없는 환경
             raise RuntimeError(f"이 환경에는 tkinter가 없습니다: {TK_IMPORT_ERROR}")
         super().__init__()
+        if language:
+            set_language(language)
         self.store = store if store is not None else EmployeeStore(DEFAULT_DATA_PATH)
         self.store.load()
         self.current_id: str | None = None
@@ -766,21 +892,56 @@ class TeamManagerApp(_AppBase):
         self._basic_vars: dict[str, Any] = {}
         self._basic_widgets: dict[str, Any] = {}
         self._basic_texts: dict[str, Any] = {}
+        self._basic_combo_options: dict[str, list[str]] = {}
         self._chip_values: dict[str, Any] = {}
+        self._part_map: dict[str, str] = {}
+        self._basic_editing = False
+        self._education_editing = False
+        self._attendance_editing = False
         self.search_var = tk.StringVar()
-        self.part_var = tk.StringVar(value=PART_ALL)
+        self.part_var = tk.StringVar(value=tr(PART_ALL))
 
         self._setup_scale()
         self._setup_fonts()
         self._setup_style()
         self._build_window()
-        self._build_sidebar()
-        self._build_main()
+        self._build_ui()
         self._bind_keys()
         self.refresh_all(select_first=True)
+        self.search_var.trace_add("write", lambda *_args: self.refresh_sidebar())
 
         if auto_prompt:
             self.after(120, self._first_run_prompt)
+
+    # --- 언어 전환 ---------------------------------------------------------
+
+    def set_language(self, lang: str) -> None:
+        """화면 언어를 바꿉니다 — 화면을 같은 배치로 다시 그립니다."""
+        if lang not in (LANG_KO, LANG_ZH) or lang == get_language():
+            return
+        part = self._canonical_part(self.part_var.get())
+        query = self.search_var.get()
+        current = self.current_id
+        geometry = self.geometry()
+        set_language(lang)
+        self._basic_editing = False
+        self._education_editing = False
+        self._attendance_editing = False
+        for widget in (getattr(self, "sidebar", None), getattr(self, "main", None)):
+            if widget is not None:
+                widget.destroy()
+        self._build_window()
+        self.geometry(geometry)
+        self._build_ui()
+        self.current_id = current
+        self.search_var.set(query)
+        self._refresh_part_values()
+        self.part_var.set(tr(part))
+        self.refresh_all()
+
+    def _build_ui(self) -> None:
+        self._build_sidebar()
+        self._build_main()
 
     # --- 초기 설정 --------------------------------------------------------
 
@@ -812,9 +973,14 @@ class TeamManagerApp(_AppBase):
         for name in (
             "Malgun Gothic",
             "맑은 고딕",
+            "Microsoft YaHei",
+            "微软雅黑",
+            "PingFang SC",
             "Segoe UI",
             "Apple SD Gothic Neo",
             "Noto Sans CJK KR",
+            "Noto Sans CJK SC",
+            "Noto Sans SC",
             "NanumGothic",
             "DejaVu Sans",
         ):
@@ -936,6 +1102,39 @@ class TeamManagerApp(_AppBase):
             selectforeground=[("readonly", INK)],
         )
 
+        # 잠금 상태(조회 모드) 입력칸 — 편집만 막고 글자는 선명하게 유지
+        style.configure(
+            "Locked.TEntry",
+            padding=(self.px(8), self.px(4)),
+            font=self.font_body,
+            fieldbackground="#F5F7FB",
+            foreground=INK,
+            bordercolor=LINE,
+            lightcolor=LINE,
+            darkcolor=LINE,
+        )
+        style.map(
+            "Locked.TEntry",
+            fieldbackground=[("disabled", "#F5F7FB"), ("readonly", "#F5F7FB")],
+            foreground=[("disabled", INK), ("readonly", INK)],
+        )
+        style.configure(
+            "Locked.TCombobox",
+            padding=(self.px(8), self.px(4)),
+            font=self.font_body,
+            fieldbackground="#F5F7FB",
+            foreground=INK,
+            bordercolor=LINE,
+            lightcolor=LINE,
+            darkcolor=LINE,
+            arrowsize=self.px(14),
+        )
+        style.map(
+            "Locked.TCombobox",
+            fieldbackground=[("disabled", "#F5F7FB"), ("readonly", "#F5F7FB")],
+            foreground=[("disabled", INK), ("readonly", INK)],
+        )
+
         # 표 — 행 높이·본문·헤더 글자를 모든 표에서 같게
         style.configure(
             "Treeview",
@@ -1016,7 +1215,7 @@ class TeamManagerApp(_AppBase):
         )
 
     def _build_window(self) -> None:
-        self.title(f"팀원 관리 — {TEAM_NAME}")
+        self.title(tf("팀원 관리 — {team}", team=tr(TEAM_NAME)))
         try:
             screen_width = self.winfo_screenwidth()
             screen_height = self.winfo_screenheight()
@@ -1045,12 +1244,28 @@ class TeamManagerApp(_AppBase):
             padding=(self.px(GAP_PAGE), self.px(20), self.px(GAP_PAGE), self.px(8)),
         )
         head.pack(fill="x")
-        ttk.Label(head, text="팀원 관리", style="SidebarTitle.TLabel").pack(anchor="w")
+        ttk.Label(head, text=tr("팀원 관리"), style="SidebarTitle.TLabel").pack(anchor="w")
         ttk.Label(
             head,
-            text=f"{TEAM_NAME} · 관리자 {MANAGER}",
+            text=tf("{team} · 관리자 {manager}", team=tr(TEAM_NAME), manager=MANAGER),
             style="SidebarHint.TLabel",
         ).pack(anchor="w", pady=(self.px(6), 0))
+
+        # 언어 전환 — 한국어 / 中文
+        lang_row = ttk.Frame(head, style="Sidebar.TFrame")
+        lang_row.pack(anchor="w", pady=(self.px(10), 0))
+        self.lang_buttons: dict[str, Any] = {}
+        for index, code in enumerate((LANG_KO, LANG_ZH)):
+            active = get_language() == code
+            button = ttk.Button(
+                lang_row,
+                text=LANGUAGE_LABELS[code],
+                width=7,
+                command=lambda selected=code: self.set_language(selected),
+                style="SidePrimary.TButton" if active else "Side.TButton",
+            )
+            button.pack(side="left", padx=(0 if index == 0 else self.px(6), 0))
+            self.lang_buttons[code] = button
 
         filters = ttk.Frame(
             side,
@@ -1058,18 +1273,22 @@ class TeamManagerApp(_AppBase):
             padding=(self.px(GAP_PAGE), self.px(4), self.px(GAP_PAGE), self.px(8)),
         )
         filters.pack(fill="x")
-        ttk.Label(filters, text="파트", style="SidebarHint.TLabel").pack(anchor="w")
+        ttk.Label(filters, text=tr("파트"), style="SidebarHint.TLabel").pack(anchor="w")
+        part_values = part_filter_values(self.store)
+        self._part_map = {tr(value): value for value in part_values}
         self.part_box = ttk.Combobox(
             filters,
             textvariable=self.part_var,
-            values=[PART_ALL],
+            values=[tr(value) for value in part_values],
             state="readonly",
             font=self.font_body,
         )
         self.part_box.pack(fill="x", pady=(self.px(4), self.px(GAP_SECTION)))
         self.part_box.bind("<<ComboboxSelected>>", lambda _event: self.refresh_sidebar())
 
-        ttk.Label(filters, text="검색 (이름 · 사번 · 업무)", style="SidebarHint.TLabel").pack(anchor="w")
+        ttk.Label(
+            filters, text=tr("검색 (이름 · 사번 · 업무)"), style="SidebarHint.TLabel"
+        ).pack(anchor="w")
         self.search_entry = ttk.Entry(filters, textvariable=self.search_var, font=self.font_body)
         self.search_entry.pack(fill="x", pady=(self.px(4), 0))
 
@@ -1080,10 +1299,10 @@ class TeamManagerApp(_AppBase):
         )
         buttons.pack(side="bottom", fill="x")
         for label, command, style_name in (
-            ("+  팀원 추가", self.add_employee, "SidePrimary.TButton"),
-            ("엑셀 문서 만들기", self.export_excel, "Side.TButton"),
-            ("HTML 카드 만들기", self.export_cards_html, "Side.TButton"),
-            ("예시 데이터 불러오기", self.load_sample_data, "Side.TButton"),
+            (tr("+  팀원 추가"), self.add_employee, "SidePrimary.TButton"),
+            (tr("엑셀 문서 만들기"), self.export_excel, "Side.TButton"),
+            (tr("HTML 카드 만들기"), self.export_cards_html, "Side.TButton"),
+            (tr("예시 데이터 불러오기"), self.load_sample_data, "Side.TButton"),
         ):
             ttk.Button(buttons, text=label, command=command, style=style_name).pack(
                 fill="x", pady=(0, self.px(6))
@@ -1106,8 +1325,8 @@ class TeamManagerApp(_AppBase):
             selectmode="browse",
             height=14,
         )
-        self.employee_tree.heading("name", text="팀원", anchor="w")
-        self.employee_tree.heading("meta", text="파트 · 직급", anchor="w")
+        self.employee_tree.heading("name", text=tr("팀원"), anchor="w")
+        self.employee_tree.heading("meta", text=tr("파트 · 직급"), anchor="w")
         self.employee_tree.heading("kpi", text="KPI", anchor="e")
         self.employee_tree.column("name", width=self.px(84), minwidth=self.px(60), anchor="w", stretch=False)
         self.employee_tree.column("meta", width=self.px(150), minwidth=self.px(90), anchor="w", stretch=True)
@@ -1117,8 +1336,6 @@ class TeamManagerApp(_AppBase):
         self.employee_tree.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
         self.employee_tree.bind("<<TreeviewSelect>>", self._on_select_employee)
-
-        self.search_var.trace_add("write", lambda *_args: self.refresh_sidebar())
 
     # --- 메인 패널 ---------------------------------------------------------
 
@@ -1139,7 +1356,7 @@ class TeamManagerApp(_AppBase):
             pady=(self.px(16), self.px(GAP_SECTION)),
         )
         header.grid_columnconfigure(0, weight=1)
-        self.name_label = ttk.Label(header, text="팀원을 선택해 주세요", style="H1.TLabel")
+        self.name_label = ttk.Label(header, text=tr("팀원을 선택해 주세요"), style="H1.TLabel")
         self.name_label.grid(row=0, column=0, sticky="w")
         self.meta_label = ttk.Label(header, text="", style="MutedOnCard.TLabel")
         self.meta_label.grid(row=1, column=0, sticky="w", pady=(self.px(4), 0))
@@ -1153,10 +1370,10 @@ class TeamManagerApp(_AppBase):
         self.chips = chips
         for index, (key, caption) in enumerate(
             (
-                ("kpi", "KPI 달성률"),
-                ("ononone", "최근 1on1"),
-                ("action", "미완료 Action"),
-                ("leave", "연차 잔여"),
+                ("kpi", tr("KPI 달성률")),
+                ("ononone", tr("최근 1on1")),
+                ("action", tr("미완료 Action")),
+                ("leave", tr("연차 잔여")),
             )
         ):
             chip = ttk.Frame(chips, style="Chip.TFrame", padding=(self.px(PAD_SECTION), self.px(GAP_GRID)))
@@ -1180,20 +1397,23 @@ class TeamManagerApp(_AppBase):
             pady=(0, self.px(6)),
         )
         self.empty.grid_remove()
-        ttk.Label(self.empty, text="등록된 팀원이 없습니다", style="H1.TLabel").pack(pady=(self.px(30), self.px(8)))
+        ttk.Label(self.empty, text=tr("등록된 팀원이 없습니다"), style="H1.TLabel").pack(pady=(self.px(30), self.px(8)))
         ttk.Label(
             self.empty,
-            text="예시 팀원 3명을 불러와서 화면을 먼저 둘러보거나,\n아래 버튼으로 실제 팀원을 추가하세요. (예시는 모두 가상 인물입니다)",
+            text=tr(
+                "예시 팀원 3명을 불러와서 화면을 먼저 둘러보거나,\n"
+                "아래 버튼으로 실제 팀원을 추가하세요. (예시는 모두 가상 인물입니다)"
+            ),
             style="MutedOnCard.TLabel",
             justify="center",
         ).pack(pady=(0, self.px(20)))
         row = ttk.Frame(self.empty, style="Card.TFrame")
         row.pack()
         ttk.Button(
-            row, text="예시 데이터 3명 불러오기", command=self.load_sample_data, style="Primary.TButton"
+            row, text=tr("예시 데이터 3명 불러오기"), command=self.load_sample_data, style="Primary.TButton"
         ).pack(side="left", padx=self.px(6))
         ttk.Button(
-            row, text="+  팀원 추가", command=self.add_employee, style="Ghost.TButton"
+            row, text=tr("+  팀원 추가"), command=self.add_employee, style="Ghost.TButton"
         ).pack(side="left", padx=self.px(6))
 
         status_row = ttk.Frame(main, style="TFrame")
@@ -1239,9 +1459,19 @@ class TeamManagerApp(_AppBase):
 
     @staticmethod
     def _set_text(widget: Any, value: str) -> None:
+        """Text 위젯에 값을 채웁니다 — 잠긴(disabled) 위젯도 잠시 열어 채웁니다."""
+        locked = False
+        try:
+            locked = str(widget.cget("state")) == "disabled"
+        except Exception:  # pragma: no cover - state 옵션이 없는 위젯
+            locked = False
+        if locked:
+            widget.configure(state="normal")
         widget.delete("1.0", "end")
         if value:
             widget.insert("1.0", value)
+        if locked:
+            widget.configure(state="disabled")
 
     @staticmethod
     def _get_text(widget: Any) -> str:
@@ -1284,7 +1514,7 @@ class TeamManagerApp(_AppBase):
         pad = padding or (self.px(GAP_PAGE), self.px(PAD_SECTION))
         page = ttk.Frame(self.notebook, style="Card.TFrame", padding=pad)
         page.grid_columnconfigure(0, weight=1)
-        self.notebook.add(page, text=TAB_TITLES[index])
+        self.notebook.add(page, text=tr(TAB_TITLES[index]))
         return page
 
     def _make_toolbar(self, page: Any, columnspan: int = 1) -> Any:
@@ -1333,13 +1563,21 @@ class TeamManagerApp(_AppBase):
         head = ttk.Frame(bar, style="Card.TFrame")
         head.grid(row=0, column=0, sticky="w")
         self.basic_summary_label = ttk.Label(
-            head, text="기본정보 · R&R · 업무 성향 (고친 뒤 오른쪽 저장)", style="H2.TLabel"
+            head, text=tr("기본정보 · R&R · 업무 성향"), style="H2.TLabel"
         )
         self.basic_summary_label.pack(side="left")
         self.basic_note = ttk.Label(head, text="", style="Hint.TLabel")
         self.basic_note.pack(side="left", padx=(self.px(GAP_SECTION), 0))
-        self._toolbar_button(bar, 2, "저장", self.save_basic, "Primary.TButton")
-        self._toolbar_button(bar, 3, "되돌리기", self._revert_basic, "Ghost.TButton")
+        # 평소에는 수정만 보이고, 수정을 누르면 저장·취소가 나타납니다.
+        self.basic_edit_button = self._toolbar_button(
+            bar, 2, tr("수정"), self._start_basic_edit, "Primary.TButton"
+        )
+        self.basic_save_button = self._toolbar_button(
+            bar, 3, tr("저장"), self.save_basic, "Primary.TButton"
+        )
+        self.basic_cancel_button = self._toolbar_button(
+            bar, 4, tr("취소"), self._revert_basic, "Ghost.TButton"
+        )
 
         area = ScrollArea(page, background=CARD)
         area.grid(row=1, column=0, sticky="nsew")
@@ -1352,7 +1590,7 @@ class TeamManagerApp(_AppBase):
         body.grid_columnconfigure(0, weight=1)
 
         # ① 인적사항 ------------------------------------------------------
-        info = self._section(body, " 인적사항 ", row=0)
+        info = self._section(body, tr(" 인적사항 "), row=0)
         info.grid_columnconfigure(0, minsize=self.px(FIELD_MIN))
         info.grid_columnconfigure(2, minsize=self.px(FIELD_MIN))
         info.grid_columnconfigure(4, minsize=self.px(FIELD_MIN))
@@ -1361,7 +1599,7 @@ class TeamManagerApp(_AppBase):
 
         ttk.Label(
             info,
-            text="날짜는 2026-12-11 형식으로 적으면 근속·나이가 자동 계산됩니다.",
+            text=tr("날짜는 2026-12-11 형식으로 적으면 근속·나이가 자동 계산됩니다."),
             style="Hint.TLabel",
         ).grid(row=0, column=0, columnspan=6, sticky="w", pady=(0, self.px(4)))
 
@@ -1384,33 +1622,31 @@ class TeamManagerApp(_AppBase):
         for index, (key, label, kind) in enumerate(specs):
             row, column = divmod(index, 3)
             row += 1
-            ttk.Label(info, text=label, style="FieldLabel.TLabel").grid(
+            ttk.Label(info, text=tr(label), style="FieldLabel.TLabel").grid(
                 row=row, column=column * 2, sticky="w",
                 padx=(0, self.px(GAP_GRID)), pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
             )
             var = tk.StringVar()
             self._basic_vars[key] = var
-            if kind == "combo":
-                values = EMPLOYMENT_TYPES if key == "employment_type" else part_choices(self.store)
+            if kind in ("combo", "combo_free"):
+                options = EMPLOYMENT_TYPES if key == "employment_type" else part_choices(self.store)
+                if kind == "combo_free":
+                    options = POSITIONS
+                self._basic_combo_options[key] = list(options)
                 widget = ttk.Combobox(
                     info,
                     textvariable=var,
-                    values=list(values),
-                    state="readonly",
+                    values=[tr(option) for option in options],
+                    state="readonly" if kind == "combo" else "normal",
                     font=self.font_body,
                     width=FIELD_CHARS,
-                )
-            elif kind == "combo_free":
-                widget = ttk.Combobox(
-                    info,
-                    textvariable=var,
-                    values=list(POSITIONS),
-                    state="normal",
-                    font=self.font_body,
-                    width=FIELD_CHARS,
+                    style="Locked.TCombobox",
                 )
             else:
-                widget = ttk.Entry(info, textvariable=var, font=self.font_body, width=FIELD_CHARS)
+                widget = ttk.Entry(
+                    info, textvariable=var, font=self.font_body, width=FIELD_CHARS,
+                    style="Locked.TEntry",
+                )
             widget.grid(
                 row=row, column=column * 2 + 1, sticky="ew",
                 padx=(0, self.px(GAP_SECTION) if column < 2 else 0),
@@ -1419,19 +1655,23 @@ class TeamManagerApp(_AppBase):
             self._basic_widgets[key] = widget
 
         # ② 담당 업무 -----------------------------------------------------
-        roles = self._section(body, " 담당 업무 (주담당 · 백업) ", row=1, pady=(self.px(GAP_SECTION), 0))
+        roles = self._section(
+            body, tr(" 담당 업무 (주담당 · 백업) "), row=1, pady=(self.px(GAP_SECTION), 0)
+        )
         roles.grid_columnconfigure(0, weight=1)
         role_bar = ttk.Frame(roles, style="Card.TFrame")
         role_bar.grid(row=0, column=0, sticky="ew", pady=(0, self.px(GAP_GRID)))
         role_bar.grid_columnconfigure(0, weight=1)
         ttk.Label(
-            role_bar, text="업무 공백을 막으려면 백업 담당까지 적어 두세요.", style="Hint.TLabel"
+            role_bar,
+            text=tr("업무 공백을 막으려면 백업 담당까지 적어 두세요."),
+            style="Hint.TLabel",
         ).grid(row=0, column=0, sticky="w")
         ttk.Button(
-            role_bar, text="+ 업무 추가", command=self.add_role, style="Soft.TButton"
+            role_bar, text=tr("+ 업무 추가"), command=self.add_role, style="Soft.TButton"
         ).grid(row=0, column=1, sticky="e", padx=(self.px(GAP_GRID), 0))
         ttk.Button(
-            role_bar, text="선택 삭제", command=self.remove_role, style="Danger.TButton"
+            role_bar, text=tr("선택 삭제"), command=self.remove_role, style="Danger.TButton"
         ).grid(row=0, column=2, sticky="e", padx=(self.px(GAP_GRID), 0))
 
         role_holder = ttk.Frame(roles, style="Card.TFrame")
@@ -1439,10 +1679,10 @@ class TeamManagerApp(_AppBase):
         self.role_tree = self._make_table(
             role_holder,
             (
-                ("kind", "구분", 76, "center"),
-                ("area", "업무 영역", 170, "w"),
-                ("detail", "내용", 420, "w"),
-                ("backup", "대체 대상", 150, "w"),
+                ("kind", tr("구분"), 76, "center"),
+                ("area", tr("업무 영역"), 170, "w"),
+                ("detail", tr("내용"), 420, "w"),
+                ("backup", tr("대체 대상"), 150, "w"),
             ),
             height=4,
         )
@@ -1450,7 +1690,7 @@ class TeamManagerApp(_AppBase):
 
         # ③ 업무 성향 -----------------------------------------------------
         tendency = self._section(
-            body, " 업무 성향 · 동기부여 포인트 ", row=2, pady=(self.px(GAP_SECTION), 0)
+            body, tr(" 업무 성향 · 동기부여 포인트 "), row=2, pady=(self.px(GAP_SECTION), 0)
         )
         labels = (
             ("strengths", "강점"),
@@ -1465,10 +1705,63 @@ class TeamManagerApp(_AppBase):
                 row=0, column=column, sticky="nsew",
                 padx=(0, self.px(GAP_GRID) if column < len(labels) - 1 else 0),
             )
-            ttk.Label(box, text=label, style="FieldLabel.TLabel").pack(anchor="w")
+            ttk.Label(box, text=tr(label), style="FieldLabel.TLabel").pack(anchor="w")
             text = self._make_text(box, height=4, width=22)
             text.pack(fill="both", expand=True, pady=(self.px(4), 0))
             self._basic_texts[key] = text
+
+        self._set_basic_mode(False)
+
+    # --- 잠금(조회) / 편집 모드 -------------------------------------------
+
+    def _set_basic_mode(self, editing: bool) -> None:
+        """인적사항·업무 성향 입력칸을 읽기 전용으로 고정하거나 풉니다."""
+        self._basic_editing = bool(editing)
+        for key, widget in self._basic_widgets.items():
+            if isinstance(widget, ttk.Combobox):
+                if not editing:
+                    widget.configure(state="disabled")
+                else:
+                    widget.configure(state="normal" if key == "position" else "readonly")
+            else:
+                widget.configure(state="normal" if editing else "disabled")
+        for widget in self._basic_texts.values():
+            widget.configure(state="normal" if editing else "disabled")
+        if not hasattr(self, "basic_edit_button"):
+            return
+        if editing:
+            self.basic_edit_button.grid_remove()
+            self.basic_save_button.grid()
+            self.basic_cancel_button.grid()
+            self.basic_note.configure(text=tr("편집 중 · 저장하거나 취소를 누르세요"))
+        else:
+            self.basic_save_button.grid_remove()
+            self.basic_cancel_button.grid_remove()
+            self.basic_edit_button.grid()
+            if self.basic_note.cget("text") not in (
+                tr("✓ 저장했습니다"),
+                tr("되돌렸습니다"),
+            ):
+                self.basic_note.configure(text="")
+
+    def _start_basic_edit(self) -> None:
+        if self._current_employee() is None:
+            return
+        self._set_basic_mode(True)
+        widget = self._basic_widgets.get("name")
+        if widget is not None:
+            widget.focus_set()
+
+    def _basic_value(self, key: str) -> str:
+        """화면에 보이는 글자를 저장할 값(한국어 원문)으로 되돌립니다."""
+        value = self._basic_vars[key].get().strip()
+        options = self._basic_combo_options.get(key)
+        if not options:
+            return value
+        for option in options:
+            if option == value or tr(option) == value:
+                return option
+        return value
 
     def _load_basic(self, emp: Employee) -> None:
         values = {
@@ -1488,10 +1781,13 @@ class TeamManagerApp(_AppBase):
             "emergency_contact": emp.emergency_contact,
         }
         for key, var in self._basic_vars.items():
-            var.set(values.get(key, ""))
+            value = values.get(key, "")
+            var.set(tr(value) if key in self._basic_combo_options else value)
         part_widget = self._basic_widgets.get("part")
         if part_widget is not None:
-            part_widget.configure(values=part_choices(self.store))
+            options = part_choices(self.store)
+            self._basic_combo_options["part"] = list(options)
+            part_widget.configure(values=[tr(option) for option in options])
         self._set_text(self._basic_texts["strengths"], emp.strengths)
         self._set_text(self._basic_texts["preferred_style"], emp.preferred_style)
         self._set_text(self._basic_texts["motivation"], emp.motivation)
@@ -1502,7 +1798,7 @@ class TeamManagerApp(_AppBase):
     def _load_roles(self, emp: Employee) -> None:
         self.role_tree.delete(*self.role_tree.get_children())
         for index, row in enumerate(role_rows(emp)):
-            tag = "main" if row[0] == "주담당" else "backup"
+            tag = "main" if emp.roles[index].kind == "주담당" else "backup"
             self.role_tree.insert("", "end", iid=str(index), values=row, tags=_tags(tag))
         self.role_tree.tag_configure("main", foreground=NAVY)
         self.role_tree.tag_configure("backup", foreground=MUTED)
@@ -1511,31 +1807,33 @@ class TeamManagerApp(_AppBase):
         emp = self._current_employee()
         if emp is None:
             return
-        payload: dict[str, Any] = {key: var.get().strip() for key, var in self._basic_vars.items()}
+        payload: dict[str, Any] = {key: self._basic_value(key) for key in self._basic_vars}
         for key, widget in self._basic_texts.items():
             payload[key] = self._get_text(widget)
         if not payload.get("emp_id") or not payload.get("name"):
-            messagebox.showwarning("확인", "사번과 이름은 비울 수 없습니다.", parent=self)
+            messagebox.showwarning(tr("확인"), tr("사번과 이름은 비울 수 없습니다."), parent=self)
             return
         try:
             updated = self.store.update(emp.emp_id, **payload)
         except DuplicateEmployee as error:
-            messagebox.showerror("사번 중복", str(error), parent=self)
+            messagebox.showerror(tr("사번 중복"), str(error), parent=self)
             return
         except ValueError as error:
-            messagebox.showerror("저장 실패", str(error), parent=self)
+            messagebox.showerror(tr("저장 실패"), str(error), parent=self)
             return
         self.current_id = updated.emp_id
         self.refresh_all()
-        self.basic_note.configure(text="✓ 저장했습니다")
-        self._flash_status("기본정보를 저장했습니다.")
+        self._set_basic_mode(False)
+        self.basic_note.configure(text=tr("✓ 저장했습니다"))
+        self._flash_status(tr("기본정보를 저장했습니다."))
 
     def _revert_basic(self) -> None:
         emp = self._current_employee()
         if emp is None:
             return
         self._load_basic(emp)
-        self.basic_note.configure(text="되돌렸습니다")
+        self._set_basic_mode(False)
+        self.basic_note.configure(text=tr("되돌렸습니다"))
 
     def add_role(self) -> None:
         emp = self._current_employee()
@@ -1545,8 +1843,9 @@ class TeamManagerApp(_AppBase):
             self,
             "담당 업무 추가",
             [
-                {"key": "kind", "label": "구분", "kind": "combo", "values": list(ROLE_KINDS),
-                 "default": "주담당"},
+                {"key": "kind", "label": "구분", "kind": "combo",
+                 "values": [(tr(kind), kind) for kind in ROLE_KINDS],
+                 "default": tr("주담당")},
                 {"key": "area", "label": "업무 영역", "kind": "entry", "required": True,
                  "default": "", "hint": "예: 공정·WIP 관리"},
                 {"key": "detail", "label": "내용", "kind": "text", "height": 3,
@@ -1568,7 +1867,7 @@ class TeamManagerApp(_AppBase):
             ),
         )
         self.refresh_all()
-        self._flash_status("담당 업무를 추가했습니다.")
+        self._flash_status(tr("담당 업무를 추가했습니다."))
 
     def remove_role(self) -> None:
         emp = self._current_employee()
@@ -1576,18 +1875,20 @@ class TeamManagerApp(_AppBase):
             return
         selection = self.role_tree.selection()
         if not selection:
-            messagebox.showinfo("안내", "삭제할 업무를 먼저 선택해 주세요.", parent=self)
+            messagebox.showinfo(tr("안내"), tr("삭제할 업무를 먼저 선택해 주세요."), parent=self)
             return
         index = int(selection[0])
         if not 0 <= index < len(emp.roles):
             return
         role = emp.roles[index]
-        if not messagebox.askyesno("삭제", f"'{role.area}' 업무를 삭제할까요?", parent=self):
+        if not messagebox.askyesno(
+            tr("삭제"), tf("'{name}' 업무를 삭제할까요?", name=role.area), parent=self
+        ):
             return
         emp.roles.pop(index)
         self.store.save()
         self.refresh_all()
-        self._flash_status("담당 업무를 삭제했습니다.")
+        self._flash_status(tr("담당 업무를 삭제했습니다."))
 
     # --- 탭 ② KPI & 성과 ---------------------------------------------------
 
@@ -1597,10 +1898,10 @@ class TeamManagerApp(_AppBase):
         self.tabs["kpi"] = page
 
         bar = self._make_toolbar(page)
-        self.kpi_summary_label = self._toolbar_summary(bar, "KPI 요약")
-        self._toolbar_button(bar, 1, "+ KPI 추가", self.add_kpi, "Primary.TButton")
-        self._toolbar_button(bar, 2, "실적 업데이트", self.update_kpi, "Ghost.TButton")
-        self._toolbar_button(bar, 3, "선택 삭제", self.remove_kpi, "Danger.TButton")
+        self.kpi_summary_label = self._toolbar_summary(bar, tr("KPI 요약"))
+        self._toolbar_button(bar, 1, tr("+ KPI 추가"), self.add_kpi, "Primary.TButton")
+        self._toolbar_button(bar, 2, tr("실적 업데이트"), self.update_kpi, "Ghost.TButton")
+        self._toolbar_button(bar, 3, tr("선택 삭제"), self.remove_kpi, "Danger.TButton")
 
         holder = ttk.Frame(page, style="Card.TFrame")
         holder.grid(row=1, column=0, sticky="nsew")
@@ -1608,11 +1909,11 @@ class TeamManagerApp(_AppBase):
             holder,
             (
                 ("name", "KPI", 280, "w"),
-                ("weight", "가중치", 90, "e"),
-                ("target", "목표", 140, "e"),
-                ("actual", "실적", 140, "e"),
-                ("ach", "달성률", 110, "e"),
-                ("grade", "등급", 80, "center"),
+                ("weight", tr("가중치"), 90, "e"),
+                ("target", tr("목표"), 140, "e"),
+                ("actual", tr("실적"), 140, "e"),
+                ("ach", tr("달성률"), 110, "e"),
+                ("grade", tr("등급"), 80, "center"),
             ),
             height=9,
         )
@@ -1625,11 +1926,11 @@ class TeamManagerApp(_AppBase):
         detail = ttk.Frame(page, style="Card.TFrame")
         detail.grid(row=2, column=0, sticky="ew", pady=(self.px(GAP_SECTION), 0))
         detail.grid_columnconfigure(0, weight=1)
-        ttk.Label(detail, text="선택한 KPI의 기간 · 피드백", style="FieldLabel.TLabel").grid(
+        ttk.Label(detail, text=tr("선택한 KPI의 기간 · 피드백"), style="FieldLabel.TLabel").grid(
             row=0, column=0, sticky="w"
         )
         self.kpi_detail = ttk.Label(
-            detail, text="KPI를 선택하면 기간과 피드백이 보입니다.", style="MutedOnCard.TLabel",
+            detail, text=tr("KPI를 선택하면 기간과 피드백이 보입니다."), style="MutedOnCard.TLabel",
             justify="left", wraplength=self.px(960),
         )
         self.kpi_detail.grid(row=1, column=0, sticky="w", pady=(self.px(4), 0))
@@ -1644,12 +1945,14 @@ class TeamManagerApp(_AppBase):
             self.kpi_tree.insert("", "end", iid=str(index), values=row, tags=_tags(tag))
         summary = kpi_summary(emp)
         self.kpi_summary_label.configure(
-            text=(
-                f"가중 평균 달성률 {summary['score_text']}   ·   "
-                f"KPI {summary['count']}건   ·   가중치 합 {summary['weight_sum']:g}%"
+            text=tf(
+                "가중 평균 달성률 {score}   ·   KPI {count}건   ·   가중치 합 {weight}%",
+                score=summary["score_text"],
+                count=summary["count"],
+                weight=f"{summary['weight_sum']:g}",
             )
         )
-        self.kpi_detail.configure(text="KPI를 선택하면 기간과 피드백이 보입니다.")
+        self.kpi_detail.configure(text=tr("KPI를 선택하면 기간과 피드백이 보입니다."))
 
     def _show_kpi_detail(self) -> None:
         emp = self._current_employee()
@@ -1660,14 +1963,14 @@ class TeamManagerApp(_AppBase):
         if not 0 <= index < len(emp.kpis):
             return
         kpi = emp.kpis[index]
-        parts = [f"기간 {kpi.period or '—'}"]
+        parts = [tf("기간 {value}", value=kpi.period or "—")]
         if kpi.achievement is not None:
-            parts.append(f"달성률 {kpi.achievement:.1f}%")
+            parts.append(tf("달성률 {value}", value=f"{kpi.achievement:.1f}%"))
         if kpi.target_value is not None:
-            parts.append(f"목표 {kpi.target_value:g}{kpi.unit}")
+            parts.append(tf("목표 {value}", value=f"{kpi.target_value:g}{kpi.unit}"))
         if kpi.actual_value is not None:
-            parts.append(f"실적 {kpi.actual_value:g}{kpi.unit}")
-        parts.append("피드백: " + (kpi.feedback or "—"))
+            parts.append(tf("실적 {value}", value=f"{kpi.actual_value:g}{kpi.unit}"))
+        parts.append(tf("피드백: {value}", value=kpi.feedback or "—"))
         self.kpi_detail.configure(text="   ·   ".join(parts))
 
     def add_kpi(self) -> None:
@@ -1685,7 +1988,7 @@ class TeamManagerApp(_AppBase):
                 {"key": "target_value", "label": "목표 숫자", "kind": "number", "hint": "달성률 자동 계산용"},
                 {"key": "actual_value", "label": "실적 숫자", "kind": "number"},
                 {"key": "unit", "label": "단위", "kind": "entry", "default": "%"},
-                {"key": "period", "label": "평가 기간", "kind": "entry", "default": str(date.today().year) + " 하반기"},
+                {"key": "period", "label": "평가 기간", "kind": "entry", "default": period_default()},
                 {"key": "grade", "label": "등급", "kind": "combo", "values": list(GRADE_CHOICES),
                  "default": ""},
                 {"key": "feedback", "label": "피드백", "kind": "text", "height": 3},
@@ -1709,7 +2012,7 @@ class TeamManagerApp(_AppBase):
         )
         self.store.add_kpi(emp.emp_id, kpi)
         self.refresh_all()
-        self._flash_status("KPI를 추가했습니다.")
+        self._flash_status(tr("KPI를 추가했습니다."))
 
     def update_kpi(self) -> None:
         emp = self._current_employee()
@@ -1717,7 +2020,7 @@ class TeamManagerApp(_AppBase):
             return
         selection = self.kpi_tree.selection()
         if not selection:
-            messagebox.showinfo("안내", "실적을 바꿀 KPI를 먼저 선택해 주세요.", parent=self)
+            messagebox.showinfo(tr("안내"), tr("실적을 바꿀 KPI를 먼저 선택해 주세요."), parent=self)
             return
         index = int(selection[0])
         if not 0 <= index < len(emp.kpis):
@@ -1741,7 +2044,7 @@ class TeamManagerApp(_AppBase):
                 {"key": "feedback", "label": "피드백", "kind": "text", "height": 4,
                  "default": kpi.feedback},
             ],
-            intro=f"{emp.name} · {kpi.period or '기간 미지정'}",
+            intro=tf("{name} · {period}", name=emp.name, period=kpi.period or tr("기간 미지정")),
             width=520,
         )
         if not data:
@@ -1760,7 +2063,7 @@ class TeamManagerApp(_AppBase):
         emp.kpis[index] = KPIItem.from_dict(payload)
         self.store.save()
         self.refresh_all()
-        self._flash_status("KPI 실적을 업데이트했습니다.")
+        self._flash_status(tr("KPI 실적을 업데이트했습니다."))
 
     def remove_kpi(self) -> None:
         emp = self._current_employee()
@@ -1768,17 +2071,19 @@ class TeamManagerApp(_AppBase):
             return
         selection = self.kpi_tree.selection()
         if not selection:
-            messagebox.showinfo("안내", "삭제할 KPI를 먼저 선택해 주세요.", parent=self)
+            messagebox.showinfo(tr("안내"), tr("삭제할 KPI를 먼저 선택해 주세요."), parent=self)
             return
         index = int(selection[0])
         if not 0 <= index < len(emp.kpis):
             return
-        if not messagebox.askyesno("삭제", f"'{emp.kpis[index].name}' KPI를 삭제할까요?", parent=self):
+        if not messagebox.askyesno(
+            tr("삭제"), tf("'{name}' KPI를 삭제할까요?", name=emp.kpis[index].name), parent=self
+        ):
             return
         emp.kpis.pop(index)
         self.store.save()
         self.refresh_all()
-        self._flash_status("KPI를 삭제했습니다.")
+        self._flash_status(tr("KPI를 삭제했습니다."))
 
     # --- 탭 ③ 1on1 --------------------------------------------------------
 
@@ -1790,9 +2095,9 @@ class TeamManagerApp(_AppBase):
         self.tabs["one_on_one"] = page
 
         bar = self._make_toolbar(page, columnspan=2)
-        self.ononeone_summary_label = self._toolbar_summary(bar, "1on1 요약")
-        self._toolbar_button(bar, 1, "+ 1on1 기록 추가", self.add_one_on_one, "Primary.TButton")
-        self._toolbar_button(bar, 2, "선택 삭제", self.remove_one_on_one, "Danger.TButton")
+        self.ononeone_summary_label = self._toolbar_summary(bar, tr("1on1 요약"))
+        self._toolbar_button(bar, 1, tr("+ 1on1 기록 추가"), self.add_one_on_one, "Primary.TButton")
+        self._toolbar_button(bar, 2, tr("선택 삭제"), self.remove_one_on_one, "Danger.TButton")
 
         left = ttk.Frame(page, style="Card.TFrame")
         left.grid(row=1, column=0, sticky="nsew", padx=(0, self.px(GAP_SECTION)))
@@ -1801,9 +2106,9 @@ class TeamManagerApp(_AppBase):
         self.ononeone_tree = self._make_table(
             left,
             (
-                ("date", "면담일", 96, "center"),
-                ("kind", "유형", 88, "center"),
-                ("topic", "주제", 236, "w"),
+                ("date", tr("면담일"), 96, "center"),
+                ("kind", tr("유형"), 88, "center"),
+                ("topic", tr("주제"), 236, "w"),
             ),
             height=12,
         )
@@ -1816,7 +2121,7 @@ class TeamManagerApp(_AppBase):
         right.grid_rowconfigure(2, weight=3)
         right.grid_rowconfigure(3, weight=2)
 
-        self.ononeone_title = ttk.Label(right, text="면담을 선택해 주세요", style="H2.TLabel")
+        self.ononeone_title = ttk.Label(right, text=tr("면담을 선택해 주세요"), style="H2.TLabel")
         self.ononeone_title.grid(row=0, column=0, sticky="w")
         self.ononeone_meta = ttk.Label(right, text="", style="MutedOnCard.TLabel")
         self.ononeone_meta.grid(row=1, column=0, sticky="w", pady=(self.px(4), self.px(GAP_GRID)))
@@ -1829,14 +2134,14 @@ class TeamManagerApp(_AppBase):
 
         concerns_box = ttk.Frame(body, style="Card.TFrame")
         concerns_box.grid(row=0, column=0, sticky="nsew", pady=(0, self.px(GAP_GRID)))
-        ttk.Label(concerns_box, text="팀원 고민 · 의견", style="FieldLabel.TLabel").pack(anchor="w")
+        ttk.Label(concerns_box, text=tr("팀원 고민 · 의견"), style="FieldLabel.TLabel").pack(anchor="w")
         self.ononeone_concerns = self._make_text(concerns_box, height=4, width=52)
         self.ononeone_concerns.pack(fill="both", expand=True, pady=(self.px(4), 0))
         self.ononeone_concerns.configure(state="disabled")
 
         advice_box = ttk.Frame(body, style="Card.TFrame")
         advice_box.grid(row=1, column=0, sticky="nsew")
-        ttk.Label(advice_box, text="팀장 조언 · 합의 사항", style="FieldLabel.TLabel").pack(anchor="w")
+        ttk.Label(advice_box, text=tr("팀장 조언 · 합의 사항"), style="FieldLabel.TLabel").pack(anchor="w")
         self.ononeone_advice = self._make_text(advice_box, height=4, width=52)
         self.ononeone_advice.pack(fill="both", expand=True, pady=(self.px(4), 0))
         self.ononeone_advice.configure(state="disabled")
@@ -1845,7 +2150,7 @@ class TeamManagerApp(_AppBase):
         actions_box.grid(row=3, column=0, sticky="nsew", pady=(self.px(GAP_SECTION), 0))
         actions_box.grid_columnconfigure(0, weight=1)
         actions_box.grid_rowconfigure(1, weight=1)
-        ttk.Label(actions_box, text="Action Items", style="FieldLabel.TLabel").grid(
+        ttk.Label(actions_box, text=tr("Action Items"), style="FieldLabel.TLabel").grid(
             row=0, column=0, sticky="w", pady=(0, self.px(4))
         )
         holder = ttk.Frame(actions_box, style="Card.TFrame")
@@ -1853,9 +2158,9 @@ class TeamManagerApp(_AppBase):
         self.action_tree = self._make_table(
             holder,
             (
-                ("text", "할 일", 250, "w"),
-                ("due", "기한", 96, "center"),
-                ("status", "상태", 72, "center"),
+                ("text", tr("할 일"), 250, "w"),
+                ("due", tr("기한"), 96, "center"),
+                ("status", tr("상태"), 72, "center"),
             ),
             height=4,
         )
@@ -1869,12 +2174,15 @@ class TeamManagerApp(_AppBase):
             self.ononeone_tree.insert("", "end", iid=str(index), values=(row_date, kind, topic))
         latest = emp.latest_one_on_one
         if latest is None:
-            self.ononeone_summary_label.configure(text="아직 1on1 기록이 없습니다")
+            self.ononeone_summary_label.configure(text=tr("아직 1on1 기록이 없습니다"))
         else:
             self.ononeone_summary_label.configure(
-                text=(
-                    f"최근 면담 {latest.date} ({one_on_one_gap_text(emp)})   ·   "
-                    f"총 {len(emp.one_on_ones)}회   ·   미완료 Action {len(emp.open_actions)}건"
+                text=tf(
+                    "최근 면담 {date} ({gap})   ·   총 {count}회   ·   미완료 Action {open}건",
+                    date=latest.date,
+                    gap=one_on_one_gap_text(emp),
+                    count=len(emp.one_on_ones),
+                    open=len(emp.open_actions),
                 )
             )
         rows = self.ononeone_tree.get_children()
@@ -1887,7 +2195,7 @@ class TeamManagerApp(_AppBase):
         selection = self.ononeone_tree.selection()
         self.action_tree.delete(*self.action_tree.get_children())
         if emp is None or not selection:
-            self.ononeone_title.configure(text="면담을 선택해 주세요")
+            self.ononeone_title.configure(text=tr("면담을 선택해 주세요"))
             self.ononeone_meta.configure(text="")
             self._set_readonly_text(self.ononeone_concerns, "")
             self._set_readonly_text(self.ononeone_advice, "")
@@ -1896,12 +2204,12 @@ class TeamManagerApp(_AppBase):
         if not 0 <= index < len(emp.one_on_ones):
             return
         log = emp.one_on_ones[index]
-        self.ononeone_title.configure(text=log.topic or log.kind or "1on1")
-        meta = [log.date or "날짜 없음", log.kind]
+        self.ononeone_title.configure(text=log.topic or tr(log.kind) or "1on1")
+        meta = [log.date or tr("날짜 없음"), tr(log.kind)]
         if log.manager:
-            meta.append(f"진행 {log.manager}")
+            meta.append(tf("진행 {manager}", manager=log.manager))
         open_count = len(log.open_actions)
-        meta.append(f"미완료 Action {open_count}건")
+        meta.append(tf("미완료 Action {count}건", count=open_count))
         self.ononeone_meta.configure(text="   ·   ".join(part for part in meta if part))
         self._set_readonly_text(self.ononeone_concerns, log.concerns or "—")
         self._set_readonly_text(self.ononeone_advice, log.advice or "—")
@@ -1911,7 +2219,7 @@ class TeamManagerApp(_AppBase):
                 "",
                 "end",
                 iid=str(action_index),
-                values=(item.text, item.due or "—", item.status),
+                values=(item.text, item.due or "—", tr(item.status)),
                 tags=_tags(tag),
             )
 
@@ -1931,7 +2239,8 @@ class TeamManagerApp(_AppBase):
                 {"key": "date", "label": "면담일", "kind": "entry",
                  "default": date.today().isoformat(), "required": True},
                 {"key": "kind", "label": "유형", "kind": "combo",
-                 "values": list(ONEOONE_KINDS), "default": ONEOONE_KINDS[0]},
+                 "values": [(tr(kind), kind) for kind in ONEOONE_KINDS],
+                 "default": tr(ONEOONE_KINDS[0])},
                 {"key": "topic", "label": "주제", "kind": "entry", "hint": "예: 연말 물량과 컨디션"},
                 {"key": "concerns", "label": "팀원 고민·의견", "kind": "text", "height": 4},
                 {"key": "advice", "label": "팀장 조언·합의", "kind": "text", "height": 4},
@@ -1939,7 +2248,8 @@ class TeamManagerApp(_AppBase):
                  "hint": "약속한 일이 있으면 적고 기한을 넣으세요"},
                 {"key": "action_due", "label": "Action 기한", "kind": "entry"},
                 {"key": "action_status", "label": "Action 상태", "kind": "combo",
-                 "values": list(ACTION_STATUSES), "default": "진행"},
+                 "values": [(tr(status), status) for status in ACTION_STATUSES],
+                 "default": tr("진행")},
                 {"key": "manager", "label": "진행자", "kind": "entry", "default": MANAGER},
             ],
             intro="팀원이 한 말과 팀장이 한 약속을 구분해서 적어 두면 다음 면담이 이어집니다.",
@@ -1965,7 +2275,7 @@ class TeamManagerApp(_AppBase):
             )
         self.store.add_one_on_one(emp.emp_id, log)
         self.refresh_all()
-        self._flash_status("1on1 기록을 저장했습니다.")
+        self._flash_status(tr("1on1 기록을 저장했습니다."))
 
     def remove_one_on_one(self) -> None:
         emp = self._current_employee()
@@ -1973,20 +2283,26 @@ class TeamManagerApp(_AppBase):
             return
         selection = self.ononeone_tree.selection()
         if not selection:
-            messagebox.showinfo("안내", "삭제할 면담을 먼저 선택해 주세요.", parent=self)
+            messagebox.showinfo(tr("안내"), tr("삭제할 면담을 먼저 선택해 주세요."), parent=self)
             return
         index = int(selection[0])
         if not 0 <= index < len(emp.one_on_ones):
             return
         log = emp.one_on_ones[index]
         if not messagebox.askyesno(
-            "삭제", f"{log.date} '{log.topic or log.kind}' 기록을 삭제할까요?", parent=self
+            tr("삭제"),
+            tf(
+                "{date} '{topic}' 기록을 삭제할까요?",
+                date=log.date,
+                topic=log.topic or log.kind,
+            ),
+            parent=self,
         ):
             return
         emp.one_on_ones.pop(index)
         self.store.save()
         self.refresh_all()
-        self._flash_status("1on1 기록을 삭제했습니다.")
+        self._flash_status(tr("1on1 기록을 삭제했습니다."))
 
     # --- 탭 ④ 스킬 & 역량 --------------------------------------------------
 
@@ -1996,20 +2312,28 @@ class TeamManagerApp(_AppBase):
         self.tabs["skills"] = page
 
         bar = self._make_toolbar(page)
-        self.skill_summary_label = self._toolbar_summary(bar, "역량 요약")
-        self._toolbar_button(bar, 1, "자격·교육 저장", self.save_education, "Ghost.TButton")
-        self._toolbar_button(bar, 2, "+ 역량 추가", self.add_skill, "Primary.TButton")
-        self._toolbar_button(bar, 3, "선택 삭제", self.remove_skill, "Danger.TButton")
+        self.skill_summary_label = self._toolbar_summary(bar, tr("역량 요약"))
+        self.skill_edit_button = self._toolbar_button(
+            bar, 1, tr("수정"), self._start_education_edit, "Soft.TButton"
+        )
+        self.skill_save_button = self._toolbar_button(
+            bar, 2, tr("저장"), self.save_education, "Primary.TButton"
+        )
+        self.skill_cancel_button = self._toolbar_button(
+            bar, 3, tr("취소"), self._cancel_education_edit, "Ghost.TButton"
+        )
+        self._toolbar_button(bar, 4, tr("+ 역량 추가"), self.add_skill, "Primary.TButton")
+        self._toolbar_button(bar, 5, tr("선택 삭제"), self.remove_skill, "Danger.TButton")
 
         holder = ttk.Frame(page, style="Card.TFrame")
         holder.grid(row=1, column=0, sticky="nsew")
         self.skill_tree = self._make_table(
             holder,
             (
-                ("category", "구분", 76, "center"),
-                ("name", "역량", 230, "w"),
-                ("level", "숙련도", 210, "w"),
-                ("note", "비고", 330, "w"),
+                ("category", tr("구분"), 76, "center"),
+                ("name", tr("역량"), 230, "w"),
+                ("level", tr("숙련도"), 210, "w"),
+                ("note", tr("비고"), 330, "w"),
             ),
             height=8,
         )
@@ -2019,12 +2343,16 @@ class TeamManagerApp(_AppBase):
 
         ttk.Label(
             page,
-            text="숙련도 등급: 1 기초 ~ 5 전문가 · 오른쪽 아래 자격·교육 이력을 고친 뒤 위의 ‘자격·교육 저장’을 누르세요.",
+            text=tr(
+                "숙련도 등급: 1 기초 ~ 5 전문가 · ‘수정’을 눌러 자격·교육 이력을 고친 뒤 저장하세요."
+            ),
             style="Hint.TLabel",
         ).grid(row=2, column=0, sticky="w", pady=(self.px(GAP_GRID), 0))
 
         education = self._section(
-            page, " 자격 · 교육 이력  (한 줄에 하나씩 적으면 목록으로 저장) ", row=3,
+            page,
+            tr(" 자격 · 교육 이력  (한 줄에 하나씩 적으면 목록으로 저장) "),
+            row=3,
             pady=(self.px(GAP_SECTION), 0),
         )
         for column in range(3):
@@ -2041,7 +2369,7 @@ class TeamManagerApp(_AppBase):
                 row=0, column=column, sticky="nsew",
                 padx=(0, self.px(GAP_GRID) if column < 2 else 0),
             )
-            ttk.Label(box, text=label, style="FieldLabel.TLabel").grid(row=0, column=0, sticky="w")
+            ttk.Label(box, text=tr(label), style="FieldLabel.TLabel").grid(row=0, column=0, sticky="w")
             text = self._make_text(box, height=3, width=28)
             text.grid(row=1, column=0, sticky="nsew", pady=(self.px(4), 0))
             box.grid_columnconfigure(0, weight=1)
@@ -2053,6 +2381,37 @@ class TeamManagerApp(_AppBase):
             else:
                 self.training_plan_text = text
 
+        self._set_education_mode(False)
+
+    # --- 자격·교육 잠금 / 편집 -------------------------------------------
+
+    def _set_education_mode(self, editing: bool) -> None:
+        self._education_editing = bool(editing)
+        for widget in (self.cert_text, self.training_text, self.training_plan_text):
+            widget.configure(state="normal" if editing else "disabled")
+        if not hasattr(self, "skill_edit_button"):
+            return
+        if editing:
+            self.skill_edit_button.grid_remove()
+            self.skill_save_button.grid()
+            self.skill_cancel_button.grid()
+        else:
+            self.skill_save_button.grid_remove()
+            self.skill_cancel_button.grid_remove()
+            self.skill_edit_button.grid()
+
+    def _start_education_edit(self) -> None:
+        if self._current_employee() is None:
+            return
+        self._set_education_mode(True)
+        self.cert_text.focus_set()
+
+    def _cancel_education_edit(self) -> None:
+        emp = self._current_employee()
+        if emp is not None:
+            self._load_skills(emp)
+        self._set_education_mode(False)
+
     def _load_skills(self, emp: Employee) -> None:
         self.skill_tree.delete(*self.skill_tree.get_children())
         for index, row in enumerate(skill_rows(emp)):
@@ -2061,11 +2420,16 @@ class TeamManagerApp(_AppBase):
             self.skill_tree.insert("", "end", iid=str(index), values=row, tags=_tags(tag))
         high = sum(1 for skill in emp.skills if skill.level >= 4)
         self.skill_summary_label.configure(
-            text=(
-                f"역량 {len(emp.skills)}개   ·   숙련(4~5단계) {high}개   ·   "
-                f"자격 {len(emp.certificates)}건   ·   교육 {len(emp.trainings_recent)}건"
+            text=tf(
+                "역량 {count}개   ·   숙련(4~5단계) {high}개   ·   자격 {cert}건   ·   교육 {training}건",
+                count=len(emp.skills),
+                high=high,
+                cert=len(emp.certificates),
+                training=len(emp.trainings_recent),
             )
         )
+        if self._education_editing:
+            return
         self._set_text(self.cert_text, "\n".join(emp.certificates))
         self._set_text(self.training_text, "\n".join(emp.trainings_recent))
         self._set_text(self.training_plan_text, "\n".join(emp.trainings_planned))
@@ -2081,8 +2445,10 @@ class TeamManagerApp(_AppBase):
             trainings_planned=self._lines(self.training_plan_text),
         )
         self.current_id = updated.emp_id
+        self._education_editing = False
         self.refresh_all()
-        self._flash_status("자격·교육 이력을 저장했습니다.")
+        self._set_education_mode(False)
+        self._flash_status(tr("자격·교육 이력을 저장했습니다."))
 
     @staticmethod
     def _lines(widget: Any) -> list[str]:
@@ -2093,17 +2459,21 @@ class TeamManagerApp(_AppBase):
         emp = self._current_employee()
         if emp is None:
             return
+        level_choices = [
+            (tf("{level}단계 · {label}", level=level, label=tr(label)), str(level))
+            for level, label in SKILL_LEVELS.items()
+        ]
         data = FieldDialog.show(
             self,
             "역량 추가",
             [
                 {"key": "category", "label": "구분", "kind": "combo",
-                 "values": list(SKILL_CATEGORIES), "default": "직무"},
+                 "values": [(tr(kind), kind) for kind in SKILL_CATEGORIES], "default": tr("직무")},
                 {"key": "name", "label": "역량 이름", "kind": "entry", "required": True,
                  "hint": "예: PLC, S3ERP, 중국어"},
                 {"key": "level", "label": "숙련도", "kind": "combo",
-                 "values": [f"{level}단계 · {label}" for level, label in SKILL_LEVELS.items()],
-                 "default": "3단계 · 독립 수행"},
+                 "values": level_choices,
+                 "default": tf("{level}단계 · {label}", level=3, label=tr(SKILL_LEVELS[3]))},
                 {"key": "note", "label": "비고", "kind": "entry",
                  "hint": "인증일, 교육 이수 등"},
             ],
@@ -2111,8 +2481,7 @@ class TeamManagerApp(_AppBase):
         )
         if not data:
             return
-        level_text = data.get("level", "3단계")
-        level = int(to_number(level_text.split("단계")[0]) or 3)
+        level = int(to_number(data.get("level", "3")) or 3)
         self.store.add_skill(
             emp.emp_id,
             SkillItem(
@@ -2123,7 +2492,7 @@ class TeamManagerApp(_AppBase):
             ),
         )
         self.refresh_all()
-        self._flash_status("역량을 저장했습니다.")
+        self._flash_status(tr("역량을 저장했습니다."))
 
     def remove_skill(self) -> None:
         emp = self._current_employee()
@@ -2131,17 +2500,19 @@ class TeamManagerApp(_AppBase):
             return
         selection = self.skill_tree.selection()
         if not selection:
-            messagebox.showinfo("안내", "삭제할 역량을 먼저 선택해 주세요.", parent=self)
+            messagebox.showinfo(tr("안내"), tr("삭제할 역량을 먼저 선택해 주세요."), parent=self)
             return
         index = int(selection[0])
         if not 0 <= index < len(emp.skills):
             return
-        if not messagebox.askyesno("삭제", f"'{emp.skills[index].name}' 역량을 삭제할까요?", parent=self):
+        if not messagebox.askyesno(
+            tr("삭제"), tf("'{name}' 역량을 삭제할까요?", name=emp.skills[index].name), parent=self
+        ):
             return
         emp.skills.pop(index)
         self.store.save()
         self.refresh_all()
-        self._flash_status("역량을 삭제했습니다.")
+        self._flash_status(tr("역량을 삭제했습니다."))
 
     # --- 탭 ⑤ 근태 & 건강 --------------------------------------------------
 
@@ -2149,23 +2520,31 @@ class TeamManagerApp(_AppBase):
         page = self._make_page(4)
         page.grid_columnconfigure(0, weight=1, uniform="half")
         page.grid_columnconfigure(1, weight=1, uniform="half")
-        page.grid_rowconfigure(1, weight=1)
+        page.grid_rowconfigure(1, weight=2)
+        page.grid_rowconfigure(2, weight=3)
         self.tabs["attendance"] = page
 
         bar = self._make_toolbar(page, columnspan=2)
         self.attendance_summary_label = self._toolbar_summary(
-            bar, "근태 · 건강 (연차 잔여는 자동 계산)"
+            bar, tr("근태 · 건강 (연차 잔여는 자동 계산)")
         )
-        self._toolbar_button(bar, 1, "근태 저장", self.save_attendance, "Primary.TButton")
-        self._toolbar_button(bar, 2, "건강 유의사항 저장", self.save_health, "Ghost.TButton")
+        self.attendance_edit_button = self._toolbar_button(
+            bar, 1, tr("수정"), self._start_attendance_edit, "Soft.TButton"
+        )
+        self.attendance_save_button = self._toolbar_button(
+            bar, 2, tr("저장"), self._save_attendance_edit, "Primary.TButton"
+        )
+        self.attendance_cancel_button = self._toolbar_button(
+            bar, 3, tr("취소"), self._cancel_attendance_edit, "Ghost.TButton"
+        )
 
-        left = self._section(page, " 근태 ", row=1, column=0, padx=(0, self.px(GAP_SECTION)))
+        left = self._section(page, tr(" 근태 "), row=1, column=0, padx=(0, self.px(GAP_SECTION)))
         left.grid_columnconfigure(0, minsize=self.px(FIELD_MIN))
         left.grid_columnconfigure(2, minsize=self.px(FIELD_MIN))
         left.grid_columnconfigure(1, weight=1, uniform="att")
         left.grid_columnconfigure(3, weight=1, uniform="att")
 
-        ttk.Label(left, text="기간", style="FieldLabel.TLabel").grid(
+        ttk.Label(left, text=tr("기간"), style="FieldLabel.TLabel").grid(
             row=0, column=0, sticky="w", padx=(0, self.px(GAP_GRID)), pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y))
         )
         self.period_var = tk.StringVar()
@@ -2173,13 +2552,13 @@ class TeamManagerApp(_AppBase):
             left,
             textvariable=self.period_var,
             values=[str(date.today().year)],
-            state="normal",
             font=self.font_body,
             width=12,
             justify="right",
+            style="Locked.TCombobox",
         )
         self.period_box.grid(
-            row=0, column=1, sticky="ew", padx=(0, self.px(GAP_SECTION)),
+            row=0, column=1, columnspan=3, sticky="ew",
             pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
         )
         self.period_box.bind("<<ComboboxSelected>>", lambda _event: self._load_period())
@@ -2193,48 +2572,67 @@ class TeamManagerApp(_AppBase):
             ("business_trips", "출장(회)"),
         )
         self.attendance_vars: dict[str, Any] = {}
+        self._attendance_widgets: list[Any] = []
         for index, (key, label) in enumerate(fields):
             row, column = divmod(index, 2)
             row += 1
-            ttk.Label(left, text=label, style="FieldLabel.TLabel").grid(
+            ttk.Label(left, text=tr(label), style="FieldLabel.TLabel").grid(
                 row=row, column=column * 2, sticky="w",
                 padx=(0, self.px(GAP_GRID)), pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
             )
             var = tk.StringVar()
             self.attendance_vars[key] = var
-            entry = ttk.Entry(left, textvariable=var, font=self.font_body, width=10)
+            entry = ttk.Entry(
+                left, textvariable=var, font=self.font_body, width=10, style="Locked.TEntry"
+            )
             entry.configure(justify="right")
             entry.grid(
                 row=row, column=column * 2 + 1, sticky="ew",
                 padx=(0, self.px(GAP_SECTION) if column == 0 else 0),
                 pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
             )
+            self._attendance_widgets.append(entry)
 
-        ttk.Label(left, text="연차 잔여", style="FieldLabel.TLabel").grid(
-            row=4, column=0, sticky="w", padx=(0, self.px(GAP_GRID)), pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y))
-        )
-        self.leave_label = ttk.Label(left, text="—", style="H2.TLabel")
-        self.leave_label.grid(row=4, column=1, sticky="w", pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)))
-
-        ttk.Label(left, text="비고", style="FieldLabel.TLabel").grid(
-            row=5, column=0, sticky="nw", padx=(0, self.px(GAP_GRID)),
+        # 연차 사용 내역에서 자동으로 합산된 일수
+        ttk.Label(left, text=tr("연차 내역 합계"), style="FieldLabel.TLabel").grid(
+            row=4, column=0, sticky="w", padx=(0, self.px(GAP_GRID)),
             pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
         )
-        self.attendance_note = self._make_text(left, height=4, width=28)
-        self.attendance_note.grid(
-            row=5, column=1, columnspan=3, sticky="nsew", pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y))
+        self.leave_auto_label = ttk.Label(left, text="—", style="H2.TLabel")
+        self.leave_auto_label.grid(
+            row=4, column=1, columnspan=3, sticky="w",
+            pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
         )
-        left.grid_rowconfigure(5, weight=1)
 
-        right = self._section(page, " 건강 · 컨디션 ", row=1, column=1)
+        ttk.Label(left, text=tr("연차 잔여"), style="FieldLabel.TLabel").grid(
+            row=5, column=0, sticky="w", padx=(0, self.px(GAP_GRID)),
+            pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
+        )
+        self.leave_label = ttk.Label(left, text="—", style="H2.TLabel")
+        self.leave_label.grid(
+            row=5, column=1, columnspan=3, sticky="w",
+            pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
+        )
+
+        ttk.Label(left, text=tr("비고"), style="FieldLabel.TLabel").grid(
+            row=6, column=0, sticky="nw", padx=(0, self.px(GAP_GRID)),
+            pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y)),
+        )
+        self.attendance_note = self._make_text(left, height=3, width=28)
+        self.attendance_note.grid(
+            row=6, column=1, columnspan=3, sticky="nsew", pady=(self.px(FIELD_PAD_Y), self.px(FIELD_PAD_Y))
+        )
+        left.grid_rowconfigure(6, weight=1)
+
+        right = self._section(page, tr(" 건강 · 컨디션 "), row=1, column=1)
         right.grid_columnconfigure(0, weight=1)
         right.grid_rowconfigure(1, weight=1)
-        ttk.Label(right, text="건강 유의사항 (업무 조정에 필요한 최소한만)", style="FieldLabel.TLabel").grid(
-            row=0, column=0, sticky="w"
-        )
+        ttk.Label(
+            right, text=tr("건강 유의사항 (업무 조정에 필요한 최소한만)"), style="FieldLabel.TLabel"
+        ).grid(row=0, column=0, sticky="w")
         self.health_text = self._make_text(right, height=6, width=40)
         self.health_text.grid(row=1, column=0, sticky="nsew", pady=(self.px(4), self.px(GAP_SECTION)))
-        ttk.Label(right, text="최근 컨디션 기록", style="FieldLabel.TLabel").grid(
+        ttk.Label(right, text=tr("최근 컨디션 기록"), style="FieldLabel.TLabel").grid(
             row=2, column=0, sticky="w", pady=(0, self.px(4))
         )
         self.condition_label = ttk.Label(
@@ -2243,30 +2641,123 @@ class TeamManagerApp(_AppBase):
         )
         self.condition_label.grid(row=3, column=0, sticky="w")
 
+        # 연차 사용 내역 — 표 + 등록/상태 변경/삭제
+        leave = self._section(
+            page, tr(" 연차 사용 내역 "), row=2, column=0, columnspan=2,
+            pady=(self.px(GAP_SECTION), 0),
+        )
+        leave.grid_columnconfigure(0, weight=1)
+        leave.grid_rowconfigure(1, weight=1)
+        leave_bar = ttk.Frame(leave, style="Card.TFrame")
+        leave_bar.grid(row=0, column=0, sticky="ew", pady=(0, self.px(GAP_GRID)))
+        leave_bar.grid_columnconfigure(0, weight=1)
+        self.leave_summary_label = ttk.Label(leave_bar, text="", style="Hint.TLabel")
+        self.leave_summary_label.grid(row=0, column=0, sticky="w")
+        ttk.Button(
+            leave_bar, text=tr("+ 연차 사용 등록"), command=self.add_leave, style="Primary.TButton"
+        ).grid(row=0, column=1, sticky="e", padx=(self.px(GAP_GRID), 0))
+        ttk.Button(
+            leave_bar, text=tr("상태 변경"), command=self.change_leave_status, style="Soft.TButton"
+        ).grid(row=0, column=2, sticky="e", padx=(self.px(GAP_GRID), 0))
+        ttk.Button(
+            leave_bar, text=tr("선택 삭제"), command=self.remove_leave, style="Danger.TButton"
+        ).grid(row=0, column=3, sticky="e", padx=(self.px(GAP_GRID), 0))
+
+        holder = ttk.Frame(leave, style="Card.TFrame")
+        holder.grid(row=1, column=0, sticky="nsew")
+        self.leave_tree = self._make_table(
+            holder,
+            (
+                ("period", tr("기간"), 196, "center"),
+                ("kind", tr("유형"), 110, "center"),
+                ("days", tr("일수"), 70, "e"),
+                ("reason", tr("사유"), 330, "w"),
+                ("status", tr("상태"), 92, "center"),
+            ),
+            height=4,
+        )
+        self._table_with_scroll(holder, self.leave_tree)
+        self.leave_tree.tag_configure("approved", foreground=OK)
+        self.leave_tree.tag_configure("rejected", foreground=MUTED)
+        self._leave_rows: list[LeaveRecord] = []
+
+        self._set_attendance_mode(False)
+
+    # --- 근태 잠금 / 편집 -------------------------------------------------
+
+    def _set_attendance_mode(self, editing: bool) -> None:
+        self._attendance_editing = bool(editing)
+        for widget in getattr(self, "_attendance_widgets", []):
+            widget.configure(state="normal" if editing else "disabled")
+        if hasattr(self, "period_box"):
+            self.period_box.configure(state="normal" if editing else "disabled")
+        for widget in (getattr(self, "attendance_note", None), getattr(self, "health_text", None)):
+            if widget is not None:
+                widget.configure(state="normal" if editing else "disabled")
+        if not hasattr(self, "attendance_edit_button"):
+            return
+        if editing:
+            self.attendance_edit_button.grid_remove()
+            self.attendance_save_button.grid()
+            self.attendance_cancel_button.grid()
+        else:
+            self.attendance_save_button.grid_remove()
+            self.attendance_cancel_button.grid_remove()
+            self.attendance_edit_button.grid()
+
+    def _start_attendance_edit(self) -> None:
+        if self._current_employee() is None:
+            return
+        self._set_attendance_mode(True)
+        if self._attendance_widgets:
+            self._attendance_widgets[0].focus_set()
+
+    def _cancel_attendance_edit(self) -> None:
+        emp = self._current_employee()
+        self._attendance_editing = False
+        if emp is not None:
+            self._load_attendance(emp)
+        self._set_attendance_mode(False)
+
     def _load_attendance(self, emp: Employee) -> None:
         periods = attendance_periods(emp)
         self.period_box.configure(values=periods)
         record = emp.current_attendance
-        self.period_var.set(record.period if record else periods[0])
-        self._fill_attendance(record)
-        self._set_text(self.health_text, emp.health_notes)
+        if not self._attendance_editing:
+            self.period_var.set(record.period if record else periods[0])
+            self._fill_attendance(record, emp)
+            self._set_text(self.health_text, emp.health_notes)
         conditions = condition_notes(emp)
         if conditions:
             self.condition_label.configure(
                 text="\n".join(f"{when} · {title}" for when, title in conditions)
             )
         else:
-            self.condition_label.configure(text="최근 3개월 컨디션 기록이 없습니다.")
+            self.condition_label.configure(text=tr("최근 3개월 컨디션 기록이 없습니다."))
+        self._load_leaves(emp, self.period_var.get().strip() or None)
 
-    def _fill_attendance(self, record: AttendanceRecord | None) -> None:
+    def _fill_attendance(self, record: AttendanceRecord | None, emp: Employee | None = None) -> None:
         values = attendance_values(record)
         for key, var in self.attendance_vars.items():
             var.set(values.get(key, ""))
         self._set_text(self.attendance_note, values.get("note", ""))
-        if record is None:
+        if record is None or emp is None:
             self.leave_label.configure(text="—")
-        else:
-            self.leave_label.configure(text=f"{record.annual_remaining:g}일")
+            self.leave_auto_label.configure(text="—")
+            return
+        approved_count = len(
+            [r for r in emp.leaves_in_period(record.period) if r.counts_against_annual]
+        )
+        self.leave_auto_label.configure(
+            text=tf(
+                "승인 {days}일 ({count}건)",
+                days=f"{emp.approved_leave_days(record.period):g}",
+                count=approved_count,
+            )
+        )
+        self.leave_label.configure(
+            text=tf("{n}일", n=f"{emp.attendance_remaining_total(record):g}")
+        )
 
     def _load_period(self) -> None:
         emp = self._current_employee()
@@ -2274,11 +2765,155 @@ class TeamManagerApp(_AppBase):
             return
         period = self.period_var.get().strip()
         record = next((item for item in emp.attendance if item.period == period), None)
-        self._fill_attendance(record)
+        self._fill_attendance(record, emp)
+        self._load_leaves(emp, period or None)
         if record is None:
             self.leave_label.configure(text="—")
+            self.leave_auto_label.configure(text="—")
 
-    def save_attendance(self) -> None:
+    def _load_leaves(self, emp: Employee, period: str | None = None) -> None:
+        period = period or (self.period_var.get().strip() if hasattr(self, "period_var") else "")
+        rows = leave_table_rows(emp, period or None)
+        self._leave_rows = leave_id_rows(emp, period or None)
+        self.leave_tree.delete(*self.leave_tree.get_children())
+        for index, (record, row) in enumerate(zip(self._leave_rows, rows)):
+            tag = "approved" if record.status == "승인" else ("rejected" if record.status == "반려" else "")
+            self.leave_tree.insert("", "end", iid=str(index), values=row, tags=_tags(tag))
+        summary = leave_summary(emp, period or str(date.today().year))
+        self.leave_summary_label.configure(
+            text=tf(
+                "등록 {count}건   ·   승인 반영 {days}일   ·   사용 합계 {total}일   ·   잔여 {remaining}일",
+                count=summary["count"],
+                days=f"{summary['approved']:g}",
+                total=f"{summary['used']:g}",
+                remaining=f"{summary['remaining']:g}",
+            )
+        )
+
+    def _selected_leave(self) -> LeaveRecord | None:
+        selection = self.leave_tree.selection()
+        if not selection:
+            return None
+        try:
+            index = int(selection[0])
+        except ValueError:
+            return None
+        rows = getattr(self, "_leave_rows", [])
+        return rows[index] if 0 <= index < len(rows) else None
+
+    def _leave_fields(self) -> list[dict[str, Any]]:
+        """연차 사용 등록 폼의 입력 항목(모든 값은 저장할 한국어 원문)."""
+        return [
+            {"key": "start_date", "label": "시작일", "kind": "entry",
+             "default": date.today().isoformat(), "required": True},
+            {"key": "end_date", "label": "마지막 날", "kind": "entry",
+             "default": date.today().isoformat()},
+            {"key": "kind", "label": "유형", "kind": "combo",
+             "values": [(tr(kind), kind) for kind in LEAVE_KINDS], "default": tr("연차")},
+            {"key": "days", "label": "일수", "kind": "number", "default": "1",
+             "hint": "일수는 유형·기간으로 자동 계산됩니다"},
+            {"key": "reason", "label": "사유", "kind": "entry"},
+            {"key": "status", "label": "상태", "kind": "combo",
+             "values": [(tr(status), status) for status in LEAVE_STATUSES],
+             "default": tr("신청")},
+        ]
+
+    @staticmethod
+    def _sync_leave_days(dialog: Any) -> None:
+        """유형·기간이 바뀌면 일수를 자동으로 다시 계산합니다."""
+        data = dialog.snapshot()
+        days = compute_leave_days(
+            data.get("kind", "연차"), data.get("start_date", ""), data.get("end_date", "")
+        )
+        dialog.set_value("days", f"{days:g}")
+
+    def add_leave(self) -> None:
+        emp = self._current_employee()
+        if emp is None:
+            return
+
+        data = FieldDialog.show(
+            self,
+            "연차 사용 등록",
+            self._leave_fields(),
+            intro="등록한 내역이 승인되면 연차 사용·잔여가 자동으로 다시 계산됩니다.",
+            width=520,
+            on_change=self._sync_leave_days,
+        )
+        if not data:
+            return
+        days = to_number(data.get("days"))
+        if days is None or days <= 0:
+            days = compute_leave_days(
+                data.get("kind", "연차"), data.get("start_date", ""), data.get("end_date", "")
+            )
+        record = self.store.add_leave(
+            emp.emp_id,
+            LeaveRecord(
+                start_date=data.get("start_date", ""),
+                end_date=data.get("end_date", ""),
+                kind=data.get("kind", "연차"),
+                days=days,
+                reason=data.get("reason", ""),
+                status=data.get("status", "신청"),
+            ),
+        )
+        self.refresh_all()
+        record_year = record.start_date[:4]
+        if record_year and record_year != self.period_var.get().strip():
+            self.period_var.set(record_year)
+            self._load_period()
+        self._flash_status(tr("연차 사용 내역을 등록했습니다."))
+
+    def change_leave_status(self) -> None:
+        emp = self._current_employee()
+        record = self._selected_leave() if emp is not None else None
+        if emp is None or record is None:
+            messagebox.showinfo(
+                tr("안내"), tr("상태를 바꿀 연차 내역을 먼저 선택해 주세요."), parent=self
+            )
+            return
+        data = FieldDialog.show(
+            self,
+            "연차 내역 상태 변경",
+            [
+                {"key": "status", "label": "새 상태", "kind": "combo",
+                 "values": [(tr(status), status) for status in LEAVE_STATUSES],
+                 "default": tr(record.status)},
+            ],
+            intro="선택한 내역의 상태를 바꿉니다. 승인 건만 연차 사용일수에 합산됩니다.",
+            width=440,
+        )
+        if not data:
+            return
+        self.store.set_leave_status(emp.emp_id, record.id, data.get("status", "신청"))
+        self.refresh_all()
+        self._flash_status(tr("연차 내역 상태를 변경했습니다."))
+
+    def remove_leave(self) -> None:
+        emp = self._current_employee()
+        record = self._selected_leave() if emp is not None else None
+        if emp is None or record is None:
+            messagebox.showinfo(
+                tr("안내"), tr("삭제할 연차 내역을 먼저 선택해 주세요."), parent=self
+            )
+            return
+        if not messagebox.askyesno(
+            tr("삭제"),
+            tf(
+                "{period} {kind} {days}일 내역을 삭제할까요?",
+                period=record.period_text,
+                kind=tr(record.kind),
+                days=f"{record.days:g}",
+            ),
+            parent=self,
+        ):
+            return
+        self.store.remove_leave(emp.emp_id, record.id)
+        self.refresh_all()
+        self._flash_status(tr("연차 내역을 삭제했습니다."))
+
+    def _save_attendance_edit(self) -> None:
         emp = self._current_employee()
         if emp is None:
             return
@@ -2293,10 +2928,17 @@ class TeamManagerApp(_AppBase):
             note=self._get_text(self.attendance_note),
         )
         self.store.set_attendance(emp.emp_id, record)
+        self.store.update(emp.emp_id, health_notes=self._get_text(self.health_text))
+        self._attendance_editing = False
         self.refresh_all()
         self.period_var.set(period)
         self._load_period()
-        self._flash_status(f"{period} 근태를 저장했습니다.")
+        self._set_attendance_mode(False)
+        self._flash_status(tf("{period} 근태를 저장했습니다.", period=period))
+
+    def save_attendance(self) -> None:
+        """(예전 이름) 근태 저장 — 수정 모드의 저장과 같습니다."""
+        self._save_attendance_edit()
 
     def save_health(self) -> None:
         emp = self._current_employee()
@@ -2305,7 +2947,7 @@ class TeamManagerApp(_AppBase):
         updated = self.store.update(emp.emp_id, health_notes=self._get_text(self.health_text))
         self.current_id = updated.emp_id
         self.refresh_all()
-        self._flash_status("건강 유의사항을 저장했습니다.")
+        self._flash_status(tr("건강 유의사항을 저장했습니다."))
 
     # --- 탭 ⑥ 특이사항 -----------------------------------------------------
 
@@ -2316,19 +2958,19 @@ class TeamManagerApp(_AppBase):
         self.tabs["timeline"] = page
 
         bar = self._make_toolbar(page)
-        self.timeline_summary_label = self._toolbar_summary(bar, "특이사항 요약")
-        self._toolbar_button(bar, 1, "+ 특이사항 추가", self.add_timeline_note, "Primary.TButton")
-        self._toolbar_button(bar, 2, "선택 삭제", self.remove_timeline_note, "Danger.TButton")
+        self.timeline_summary_label = self._toolbar_summary(bar, tr("특이사항 요약"))
+        self._toolbar_button(bar, 1, tr("+ 특이사항 추가"), self.add_timeline_note, "Primary.TButton")
+        self._toolbar_button(bar, 2, tr("선택 삭제"), self.remove_timeline_note, "Danger.TButton")
 
         holder = ttk.Frame(page, style="Card.TFrame")
         holder.grid(row=1, column=0, sticky="nsew")
         self.timeline_tree = self._make_table(
             holder,
             (
-                ("date", "날짜", 110, "center"),
-                ("category", "구분", 90, "center"),
-                ("title", "제목", 330, "w"),
-                ("follow", "후속 조치", 320, "w"),
+                ("date", tr("날짜"), 110, "center"),
+                ("category", tr("구분"), 90, "center"),
+                ("title", tr("제목"), 330, "w"),
+                ("follow", tr("후속 조치"), 320, "w"),
             ),
             height=8,
         )
@@ -2340,7 +2982,7 @@ class TeamManagerApp(_AppBase):
         self.timeline_tree.tag_configure("컨디션", foreground=DANGER)
         self.timeline_tree.tag_configure("기타", foreground=MUTED)
 
-        ttk.Label(page, text="선택한 기록의 내용", style="FieldLabel.TLabel").grid(
+        ttk.Label(page, text=tr("선택한 기록의 내용"), style="FieldLabel.TLabel").grid(
             row=2, column=0, sticky="w", pady=(self.px(GAP_SECTION), self.px(4))
         )
         self.timeline_detail = self._make_text(page, height=5, width=80)
@@ -2357,9 +2999,13 @@ class TeamManagerApp(_AppBase):
         counts: dict[str, int] = {}
         for note in emp.timeline:
             counts[note.category] = counts.get(note.category, 0) + 1
-        summary = "   ·   ".join(f"{name} {counts[name]}건" for name in NOTE_CATEGORIES if counts.get(name))
+        summary = "   ·   ".join(
+            tf("{name} {count}건", name=tr(name), count=counts[name])
+            for name in NOTE_CATEGORIES
+            if counts.get(name)
+        )
         self.timeline_summary_label.configure(
-            text=f"기록 {len(emp.timeline)}건" + (f"   ·   {summary}" if summary else "")
+            text=tf("기록 {count}건", count=len(emp.timeline)) + (f"   ·   {summary}" if summary else "")
         )
         rows = self.timeline_tree.get_children()
         if rows:
@@ -2376,13 +3022,13 @@ class TeamManagerApp(_AppBase):
         if not 0 <= index < len(emp.timeline):
             return
         note = emp.timeline[index]
-        lines = [f"[{note.category}] {note.title}   ({note.date})"]
+        lines = [f"[{tr(note.category)}] {note.title}   ({note.date})"]
         if note.detail:
             lines.append("")
             lines.append(note.detail)
         if note.follow_up:
             lines.append("")
-            lines.append(f"후속 조치: {note.follow_up}")
+            lines.append(tf("후속 조치: {value}", value=note.follow_up))
         self._set_readonly_text(self.timeline_detail, "\n".join(lines))
 
     def add_timeline_note(self) -> None:
@@ -2396,7 +3042,8 @@ class TeamManagerApp(_AppBase):
                 {"key": "date", "label": "날짜", "kind": "entry",
                  "default": date.today().isoformat(), "required": True},
                 {"key": "category", "label": "구분", "kind": "combo",
-                 "values": list(NOTE_CATEGORIES), "default": "칭찬"},
+                 "values": [(tr(category), category) for category in NOTE_CATEGORIES],
+                 "default": tr("칭찬")},
                 {"key": "title", "label": "제목", "kind": "entry", "required": True,
                  "hint": "한 줄 요약"},
                 {"key": "detail", "label": "내용", "kind": "text", "height": 4},
@@ -2418,7 +3065,7 @@ class TeamManagerApp(_AppBase):
             ),
         )
         self.refresh_all()
-        self._flash_status("특이사항을 저장했습니다.")
+        self._flash_status(tr("특이사항을 저장했습니다."))
 
     def remove_timeline_note(self) -> None:
         emp = self._current_employee()
@@ -2426,18 +3073,20 @@ class TeamManagerApp(_AppBase):
             return
         selection = self.timeline_tree.selection()
         if not selection:
-            messagebox.showinfo("안내", "삭제할 기록을 먼저 선택해 주세요.", parent=self)
+            messagebox.showinfo(tr("안내"), tr("삭제할 기록을 먼저 선택해 주세요."), parent=self)
             return
         index = int(selection[0])
         if not 0 <= index < len(emp.timeline):
             return
         note = emp.timeline[index]
-        if not messagebox.askyesno("삭제", f"{note.date} '{note.title}' 기록을 삭제할까요?", parent=self):
+        if not messagebox.askyesno(
+            tr("삭제"), tf("{date} '{title}' 기록을 삭제할까요?", date=note.date, title=note.title), parent=self
+        ):
             return
         emp.timeline.pop(index)
         self.store.save()
         self.refresh_all()
-        self._flash_status("특이사항을 삭제했습니다.")
+        self._flash_status(tr("특이사항을 삭제했습니다."))
 
     # --- 팀원 추가 · 예시 데이터 -------------------------------------------
 
@@ -2450,10 +3099,11 @@ class TeamManagerApp(_AppBase):
                  "hint": "예: PS-2301"},
                 {"key": "name", "label": "이름", "kind": "entry", "required": True},
                 {"key": "part", "label": "파트", "kind": "combo",
-                 "values": part_choices(self.store), "default": "생산관리파트",
-                 "readonly": False},
-                {"key": "position", "label": "직급", "kind": "combo", "values": list(POSITIONS),
-                 "default": "사원", "readonly": False},
+                 "values": [(tr(choice), choice) for choice in part_choices(self.store)],
+                 "default": tr("생산관리파트"), "readonly": False},
+                {"key": "position", "label": "직급", "kind": "combo",
+                 "values": [(tr(choice), choice) for choice in POSITIONS],
+                 "default": tr("사원"), "readonly": False},
                 {"key": "title", "label": "직책", "kind": "entry", "hint": "없으면 비워 두세요"},
                 {"key": "hire_date", "label": "입사일", "kind": "entry",
                  "default": date.today().isoformat()},
@@ -2462,7 +3112,8 @@ class TeamManagerApp(_AppBase):
                 {"key": "email", "label": "이메일", "kind": "entry"},
                 {"key": "emergency_contact", "label": "비상연락처", "kind": "entry"},
                 {"key": "employment_type", "label": "고용형태", "kind": "combo",
-                 "values": list(EMPLOYMENT_TYPES), "default": "정규"},
+                 "values": [(tr(kind), kind) for kind in EMPLOYMENT_TYPES],
+                 "default": tr("정규")},
                 {"key": "visa_status", "label": "체류자격", "kind": "entry",
                  "hint": "외국인만 (예: E-9, 2027-03-31 만료)"},
             ],
@@ -2488,42 +3139,46 @@ class TeamManagerApp(_AppBase):
         try:
             saved = self.store.add(employee)
         except DuplicateEmployee as error:
-            messagebox.showerror("사번 중복", str(error), parent=self)
+            messagebox.showerror(tr("사번 중복"), str(error), parent=self)
             return
         except ValueError as error:
-            messagebox.showerror("추가 실패", str(error), parent=self)
+            messagebox.showerror(tr("추가 실패"), str(error), parent=self)
             return
         self.current_id = saved.emp_id
         self.refresh_all()
-        self._flash_status(f"{saved.name} 팀원을 추가했습니다.")
+        self._flash_status(tf("{name} 팀원을 추가했습니다.", name=saved.name))
 
     def load_sample_data(self) -> None:
         if len(self.store) and not messagebox.askyesno(
-            "예시 데이터",
-            "이미 등록된 팀원이 있습니다.\n예시 데이터 3명으로 덮어쓸까요?\n\n"
-            "(지금 데이터는 사라집니다. 먼저 엑셀로 백업해 두는 것을 권합니다.)",
+            tr("예시 데이터"),
+            tr(
+                "이미 등록된 팀원이 있습니다.\n예시 데이터 3명으로 덮어쓸까요?\n\n"
+                "(지금 데이터는 사라집니다. 먼저 엑셀로 백업해 두는 것을 권합니다.)"
+            ),
             parent=self,
         ):
             return
         count = self.store.seed(build_sample_employees(), overwrite=True)
         self.current_id = None
         self.refresh_all(select_first=True)
-        self._flash_status(f"예시 팀원 {count}명을 불러왔습니다. (모두 가상 인물)")
+        self._flash_status(tf("예시 팀원 {count}명을 불러왔습니다. (모두 가상 인물)", count=count))
 
     # --- 내보내기 ---------------------------------------------------------
 
     def export_excel(self) -> None:
         if len(self.store) == 0:
-            messagebox.showinfo("안내", "팀원 데이터가 없습니다. 먼저 팀원을 추가해 주세요.", parent=self)
+            messagebox.showinfo(
+                tr("안내"), tr("팀원 데이터가 없습니다. 먼저 팀원을 추가해 주세요."), parent=self
+            )
             return
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         target = filedialog.asksaveasfilename(
             parent=self,
-            title="엑셀 관리 문서 저장",
+            title=tr("엑셀 관리 문서 저장"),
             initialdir=str(OUTPUT_DIR),
             initialfile=default_excel_path().name,
             defaultextension=".xlsx",
-            filetypes=[("엑셀 통합 문서", "*.xlsx")],
+            filetypes=[(tr("엑셀 통합 문서"), "*.xlsx")],
         )
         if not target:
             return
@@ -2531,40 +3186,48 @@ class TeamManagerApp(_AppBase):
             from .exporter_excel import export_workbook  # openpyxl이 없으면 여기서 안내
         except Exception as error:  # pragma: no cover - openpyxl 미설치
             messagebox.showerror(
-                "openpyxl 필요",
-                "엑셀 파일을 만들려면 openpyxl 이 필요합니다.\n\n"
-                "실행하기.bat 을 다시 더블클릭하면 자동으로 설치합니다.\n"
-                "또는 명령 창에서:  pip install openpyxl\n\n"
-                f"({error})",
+                tr("openpyxl 필요"),
+                tr(
+                    "엑셀 파일을 만들려면 openpyxl 이 필요합니다.\n\n"
+                    "실행하기.bat 을 다시 더블클릭하면 자동으로 설치합니다.\n"
+                    "또는 명령 창에서:  pip install openpyxl\n\n"
+                    "({error})"
+                ).format(error=error),
                 parent=self,
             )
             return
         try:
             saved = export_workbook(self.store.all(), target, team_name=TEAM_NAME, manager=MANAGER)
         except OSError as error:
-            messagebox.showerror("저장 실패", f"파일을 저장하지 못했습니다.\n{error}", parent=self)
+            messagebox.showerror(
+                tr("저장 실패"), tf("파일을 저장하지 못했습니다.\n{error}", error=error), parent=self
+            )
             return
         except Exception as error:  # pragma: no cover - 예상 밖 오류
-            messagebox.showerror("저장 실패", str(error), parent=self)
+            messagebox.showerror(tr("저장 실패"), str(error), parent=self)
             return
-        self._flash_status(f"엑셀 문서를 만들었습니다: {saved}")
+        self._flash_status(tf("엑셀 문서를 만들었습니다: {path}", path=saved))
         if messagebox.askyesno(
-            "엑셀 문서 완성",
-            f"엑셀 관리 문서를 만들었습니다.\n\n{saved}\n\n지금 열어 볼까요?",
+            tr("엑셀 문서 완성"),
+            tf("엑셀 관리 문서를 만들었습니다.\n\n{path}\n\n지금 열어 볼까요?", path=saved),
             parent=self,
         ):
             if not open_path(saved):
-                messagebox.showinfo("안내", f"파일을 직접 열어 주세요:\n{saved}", parent=self)
+                messagebox.showinfo(
+                    tr("안내"), tf("파일을 직접 열어 주세요:\n{path}", path=saved), parent=self
+                )
 
     def export_cards_html(self) -> None:
         if len(self.store) == 0:
-            messagebox.showinfo("안내", "팀원 데이터가 없습니다. 먼저 팀원을 추가해 주세요.", parent=self)
+            messagebox.showinfo(
+                tr("안내"), tr("팀원 데이터가 없습니다. 먼저 팀원을 추가해 주세요."), parent=self
+            )
             return
         default_dir = default_card_dir()
         default_dir.mkdir(parents=True, exist_ok=True)
         target_dir = filedialog.askdirectory(
             parent=self,
-            title="HTML 카드 저장 폴더",
+            title=tr("HTML 카드 저장 폴더"),
             initialdir=str(default_dir),
         )
         if not target_dir:
@@ -2572,24 +3235,34 @@ class TeamManagerApp(_AppBase):
         try:
             from .exporter_html import export_cards
         except Exception as error:  # pragma: no cover
-            messagebox.showerror("생성 실패", str(error), parent=self)
+            messagebox.showerror(tr("생성 실패"), str(error), parent=self)
             return
         try:
             paths = export_cards(
                 self.store.all(), target_dir, team_name=TEAM_NAME, manager=MANAGER
             )
         except OSError as error:
-            messagebox.showerror("저장 실패", f"폴더에 저장하지 못했습니다.\n{error}", parent=self)
+            messagebox.showerror(
+                tr("저장 실패"), tf("폴더에 저장하지 못했습니다.\n{error}", error=error), parent=self
+            )
             return
         index = Path(target_dir) / "index.html"
-        self._flash_status(f"HTML 카드 {len(paths)}개를 만들었습니다: {target_dir}")
+        self._flash_status(
+            tf("HTML 카드 {count}개를 만들었습니다: {path}", count=len(paths), path=target_dir)
+        )
         if messagebox.askyesno(
-            "HTML 카드 완성",
-            f"카드 {len(paths)}개와 목록(index.html)을 만들었습니다.\n\n{target_dir}\n\n지금 열어 볼까요?",
+            tr("HTML 카드 완성"),
+            tf(
+                "카드 {count}개와 목록(index.html)을 만들었습니다.\n\n{path}\n\n지금 열어 볼까요?",
+                count=len(paths),
+                path=target_dir,
+            ),
             parent=self,
         ):
             if not open_path(index):
-                messagebox.showinfo("안내", f"파일을 직접 열어 주세요:\n{index}", parent=self)
+                messagebox.showinfo(
+                    tr("안내"), tf("파일을 직접 열어 주세요:\n{path}", path=index), parent=self
+                )
 
     # --- 상태 · 새로고침 ---------------------------------------------------
 
@@ -2600,12 +3273,16 @@ class TeamManagerApp(_AppBase):
 
     def _refresh_part_values(self) -> None:
         values = part_filter_values(self.store)
-        self.part_box.configure(values=values)
-        if self.part_var.get() not in values:
-            self.part_var.set(PART_ALL)
+        self._part_map = {tr(value): value for value in values}
+        self.part_box.configure(values=[tr(value) for value in values])
+        if self.part_var.get() not in self._part_map:
+            self.part_var.set(tr(PART_ALL))
+
+    def _canonical_part(self, display: str) -> str:
+        return self._part_map.get(display, display)
 
     def _filtered_employees(self) -> list[Employee]:
-        part = self.part_var.get()
+        part = self._canonical_part(self.part_var.get())
         query = self.search_var.get().strip()
         return self.store.list(part=None if part == PART_ALL else part, query=query or None)
 
@@ -2627,9 +3304,11 @@ class TeamManagerApp(_AppBase):
             self._suspend_select = False
         total = len(self.store)
         if len(rows) == total:
-            self.count_label.configure(text=f"팀원 {total}명")
+            self.count_label.configure(text=tf("팀원 {n}명", n=total))
         else:
-            self.count_label.configure(text=f"검색 결과 {len(rows)}명 / 전체 {total}명")
+            self.count_label.configure(
+                text=tf("검색 결과 {n}명 / 전체 {total}명", n=len(rows), total=total)
+            )
 
     def refresh_all(self, select_first: bool = False) -> None:
         self._refresh_part_values()
@@ -2648,19 +3327,22 @@ class TeamManagerApp(_AppBase):
         self.empty.grid_remove()
         self.notebook.grid()
         self.name_label.configure(text=emp.name or emp.emp_id)
-        meta = [emp.emp_id, emp.part, emp.position]
+        meta = [emp.emp_id, tr(emp.part), tr(emp.position)]
         if emp.title:
-            meta.append(emp.title)
+            meta.append(tr(emp.title))
         meta = [item for item in meta if item]
         line = "   ·   ".join(meta)
         extras = []
         if emp.hire_date:
             tenure = emp.tenure_years
-            extras.append(f"입사 {emp.hire_date}" + (f" (근속 {tenure:g}년)" if tenure is not None else ""))
+            extras.append(
+                tf("입사 {date}", date=emp.hire_date)
+                + (tf("(근속 {years}년)", years=f"{tenure:g}") if tenure is not None else "")
+            )
         if emp.employment_type:
-            extras.append(emp.employment_type)
+            extras.append(tr(emp.employment_type))
         if emp.visa_status and emp.visa_status != "해당 없음(내국인)":
-            extras.append(f"체류 {emp.visa_status}")
+            extras.append(tf("체류 {value}", value=emp.visa_status))
         self.meta_label.configure(text=line + ("   ·   " + "   ·   ".join(extras) if extras else ""))
         for (caption, value, tone), key in zip(
             stat_chips(emp), ("kpi", "ononone", "action", "leave")
@@ -2668,7 +3350,8 @@ class TeamManagerApp(_AppBase):
             widget = self._chip_values.get(key)
             if widget is not None:
                 widget.configure(text=value, foreground=self._tone_color(tone))
-        self._load_basic(emp)
+        if not self._basic_editing:
+            self._load_basic(emp)
         self._load_kpi(emp)
         self._load_one_on_one(emp)
         self._load_skills(emp)
@@ -2698,8 +3381,8 @@ class TeamManagerApp(_AppBase):
     def _show_empty(self) -> None:
         self.notebook.grid_remove()
         self.empty.grid()
-        self.name_label.configure(text="팀원을 추가해 주세요")
-        self.meta_label.configure(text="아직 등록된 팀원이 없습니다.")
+        self.name_label.configure(text=tr("팀원을 추가해 주세요"))
+        self.meta_label.configure(text=tr("아직 등록된 팀원이 없습니다."))
         for widget in self._chip_values.values():
             widget.configure(text="—", foreground=NAVY)
 
@@ -2708,7 +3391,12 @@ class TeamManagerApp(_AppBase):
         if "T" in updated:
             updated = updated.replace("T", " ")[:16]
         self.status_label.configure(
-            text=f"데이터  {self.store.path}   ·   마지막 저장 {updated}   ·   팀원 {len(self.store)}명"
+            text=tf(
+                "데이터  {path}   ·   마지막 저장 {updated}   ·   팀원 {n}명",
+                path=self.store.path,
+                updated=updated,
+                n=len(self.store),
+            )
         )
 
     def _flash_status(self, message: str) -> None:
@@ -2744,13 +3432,22 @@ class TeamManagerApp(_AppBase):
             self._refresh_status()
             return
         self.current_id = emp.emp_id
+        self._set_basic_mode(False)
+        self._set_education_mode(False)
+        self._set_attendance_mode(False)
         self._load_employee(emp)
         self._refresh_status()
 
     def _bind_keys(self) -> None:
         self.bind("<Control-f>", lambda _event: self._focus_search())
-        self.bind("<Control-s>", lambda _event: self.save_basic())
+        self.bind("<Control-s>", lambda _event: self._save_shortcut())
         self.bind("<F5>", lambda _event: self.refresh_all())
+
+    def _save_shortcut(self) -> str:
+        """Ctrl+S — 편집 중일 때만 저장합니다(잠긴 화면은 그대로)."""
+        if self._basic_editing:
+            self.save_basic()
+        return "break"
 
     def _focus_search(self) -> str:
         self.search_entry.focus_set()
@@ -2762,15 +3459,17 @@ class TeamManagerApp(_AppBase):
             return
         self.update_idletasks()
         if messagebox.askyesno(
-            "처음 실행",
-            "등록된 팀원이 없습니다.\n\n예시 팀원 3명 데이터를 불러올까요?\n"
-            "(모두 가상 인물이라 그대로 화면을 둘러볼 수 있습니다. 나중에 지우고 실제 팀원을 넣으면 됩니다.)",
+            tr("처음 실행"),
+            tr(
+                "등록된 팀원이 없습니다.\n\n예시 팀원 3명 데이터를 불러올까요?\n"
+                "(모두 가상 인물이라 그대로 화면을 둘러볼 수 있습니다. 나중에 지우고 실제 팀원을 넣으면 됩니다.)"
+            ),
             parent=self,
         ):
             count = self.store.seed(build_sample_employees(), overwrite=True)
             self.current_id = None
             self.refresh_all(select_first=True)
-            self._flash_status(f"예시 팀원 {count}명을 불러왔습니다.")
+            self._flash_status(tf("예시 팀원 {count}명을 불러왔습니다.", count=count))
         else:
             self._show_empty()
 

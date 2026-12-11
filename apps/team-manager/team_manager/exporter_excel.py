@@ -711,6 +711,42 @@ def _build_basic_info(wb: Workbook, employees: Sequence[Employee], opt: ExportOp
         w.put(w.row, 2, "\n".join(edu) or "—", size=9, align="left")
         w.row += 1
 
+        # 연차 사용 내역 (승인 건은 연차 사용일수에 자동 합산)
+        w.blank(3)
+        w.merge(w.row, 1, 6)
+        w.put(w.row, 1, "▸ 연차 사용 내역", size=9.5, bold=True, color=NAVY, fill=LIGHT_2, indent=1, border=False)
+        w.row += 1
+        attendance = emp.current_attendance
+        if attendance:
+            w.merge(w.row, 1, 6)
+            w.put(
+                w.row,
+                1,
+                f"연차 발생 {attendance.annual_granted:g}일 · 직접 입력 {attendance.annual_used:g}일 · "
+                f"승인 내역 {emp.approved_leave_days(attendance.period):g}일 · "
+                f"사용 합계 {emp.attendance_used_total(attendance):g}일 · "
+                f"잔여 {emp.attendance_remaining_total(attendance):g}일",
+                size=9,
+                color=GRAY,
+                align="left",
+            )
+            w.row += 1
+        if emp.leave_records:
+            w.header(["기간", "유형", "일수", "상태", "사유", ""], height=20)
+            w.merge(w.row - 1, 5, 6)
+            for leave in sorted(emp.leave_records, key=lambda r: r.start_date, reverse=True):
+                w.put(w.row, 1, leave.period_text or "—", size=9, align="center")
+                w.put(w.row, 2, leave.kind, size=9, align="center")
+                w.put(w.row, 3, f"{leave.days:g}", size=9, align="center")
+                w.put(w.row, 4, leave.status, size=9, align="center")
+                w.merge(w.row, 5, 6)
+                w.put(w.row, 5, leave.reason or "—", size=9, align="left")
+                w.row += 1
+        else:
+            w.merge(w.row, 1, 6)
+            w.put(w.row, 1, "등록된 연차 사용 내역이 없습니다.", size=9, color=GRAY)
+            w.row += 1
+
         w.blank(14)
 
     w.footnote("※ 외국인 직원의 체류자격 만료일은 인사팀 규정에 따라 최소 3개월 전 확인을 권장합니다.")

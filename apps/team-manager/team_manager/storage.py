@@ -19,6 +19,7 @@ from .models import (
     AttendanceRecord,
     Employee,
     KPIItem,
+    LeaveRecord,
     OneOnOneLog,
     RoleAssignment,
     SkillItem,
@@ -40,6 +41,15 @@ class DuplicateEmployee(ValueError):
 
 def _now() -> str:
     return datetime.now().isoformat(timespec="seconds")
+
+
+def _new_leave_id(existing: Iterable[LeaveRecord]) -> str:
+    """저장소 안에서 겹치지 않는 연차 내역 번호."""
+    used = {r.id for r in existing if r.id}
+    index = len(used) + 1
+    while f"LV-{index:03d}" in used:
+        index += 1
+    return f"LV-{index:03d}"
 
 
 class EmployeeStore:
@@ -260,6 +270,48 @@ class EmployeeStore:
                 self.save()
                 return record
         employee.attendance.append(record)
+        self.save()
+        return record
+
+    # --- 연차 사용 내역 ---------------------------------------------------
+
+    def add_leave(self, emp_id: str, record: LeaveRecord) -> LeaveRecord:
+        """연차 사용 내역 한 건을 추가합니다. 번호·등록시각은 저장소가 붙입니다."""
+        employee = self.get(emp_id)
+        if not record.start_date:
+            raise ValueError("연차 사용 시작일이 필요합니다.")
+        if not record.end_date:
+            record.end_date = record.start_date
+        if not record.id:
+            record.id = _new_leave_id(employee.leave_records)
+        if not record.created_at:
+            record.created_at = _now()
+        employee.leave_records.append(record)
+        self.save()
+        return record
+
+    def find_leave(self, emp_id: str, leave_id: str) -> LeaveRecord | None:
+        employee = self.get(emp_id)
+        key = str(leave_id).strip()
+        return next((r for r in employee.leave_records if r.id == key), None)
+
+    def set_leave_status(self, emp_id: str, leave_id: str, status: str) -> LeaveRecord:
+        employee = self.get(emp_id)
+        record = self.find_leave(emp_id, leave_id)
+        if record is None:
+            raise KeyError(f"연차 내역 '{leave_id}' 을(를) 찾을 수 없습니다.")
+        updated = LeaveRecord.from_dict({**record.to_dict(), "status": status})
+        index = employee.leave_records.index(record)
+        employee.leave_records[index] = updated
+        self.save()
+        return updated
+
+    def remove_leave(self, emp_id: str, leave_id: str) -> LeaveRecord:
+        employee = self.get(emp_id)
+        record = self.find_leave(emp_id, leave_id)
+        if record is None:
+            raise KeyError(f"연차 내역 '{leave_id}' 을(를) 찾을 수 없습니다.")
+        employee.leave_records.remove(record)
         self.save()
         return record
 

@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 
 # --- 선택지 상수 (엑셀·CLI에서 같은 값을 씁니다) -------------------------------
@@ -25,6 +25,13 @@ ONEOONE_KINDS = ("정기 1on1", "업무 고충", "커리어 상담", "평가 피
 NOTE_CATEGORIES = ("칭찬", "지도", "경조사", "컨디션", "기타")
 ACTION_STATUSES = ("진행", "완료", "보류")
 GRADES = ("S", "A", "B", "C", "D")
+
+# 연차 사용 내역
+LEAVE_KINDS = ("연차", "오전반차", "오후반차", "병가", "공가·경조사")
+LEAVE_STATUSES = ("신청", "승인", "반려")
+LEAVE_HALF_DAY_KINDS = ("오전반차", "오후반차")
+# 연차(발생 일수)에서 차감되는 유형 — 병가·공가는 별도 관리
+LEAVE_ANNUAL_KINDS = ("연차", "오전반차", "오후반차")
 
 
 # --- 날짜/숫자 도우미 ---------------------------------------------------------
@@ -63,6 +70,37 @@ def _as_float(value: Any, default: float | None = None) -> float | None:
         return float(str(value).replace(",", "").replace("%", "").strip())
     except (TypeError, ValueError):
         return default
+
+
+def business_days(start: Any, end: Any = None) -> int:
+    """두 날짜 사이의 평일(월~금) 일수. 주말은 세지 않습니다."""
+    first = to_date(start)
+    if first is None:
+        return 0
+    last = to_date(end) or first
+    if last < first:
+        first, last = last, first
+    counted = 0
+    cursor = first
+    while cursor <= last:
+        if cursor.weekday() < 5:
+            counted += 1
+        cursor = cursor + timedelta(days=1)
+    return counted
+
+
+def compute_leave_days(kind: str, start: Any, end: Any = None) -> float:
+    """유형·기간으로 연차 사용 일수를 자동 계산합니다.
+
+    반차는 0.5일, 나머지는 기간 안의 평일 수(주말·공휴일 제외)입니다.
+    기간이 주말뿐이면 1일로 봅니다.
+    """
+    if kind in LEAVE_HALF_DAY_KINDS:
+        return 0.5
+    counted = business_days(start, end)
+    if counted > 0:
+        return float(counted)
+    return 1.0 if to_date(start) else 0.0
 
 
 def _clamp_level(value: Any) -> int:
@@ -290,6 +328,7 @@ class AttendanceRecord:
 
     @property
     def annual_remaining(self) -> float:
+        """직접 입력한 사용일만 반영한 잔여(연차 내역은 Employee가 합산)."""
         return round(self.annual_granted - self.annual_used, 1)
 
     def to_dict(self) -> dict[str, Any]:
@@ -305,6 +344,75 @@ class AttendanceRecord:
             holiday_work_days=data.get("holiday_work_days", 0),
             business_trips=data.get("business_trips", 0),
             note=str(data.get("note", "")),
+        )
+
+
+@dataclass
+@dataclass
+class LeaveRecord:
+    """연차 사용 내역 한 건(연차·반차·병가·공가).
+
+    ``id`` 는 저장소가 붙이는 고유 번호이고, ``days`` 는 유형·기간으로 자동
+    계산되지만 직접 고칠 수도 있습니다. 승인된 연차·반차만 연차 사용일수에
+    합산됩니다(``counts_against_annual``).
+    """
+
+    id: str = ""
+    start_date: str = ""
+    end_date: str = ""
+    kind: str = "연차"
+    days: float = 0.0
+    reason: str = ""
+    status: str = "신청"
+    created_at: str = ""
+
+    def __post_init__(self) -> None:
+        self.id = str(self.id or "").strip()
+        self.start_date = to_iso(self.start_date)
+        self.end_date = to_iso(self.end_date) or self.start_date
+        if self.kind not in LEAVE_KINDS:
+            self.kind = "연차"
+        if self.status not in LEAVE_STATUSES:
+            self.status = "신청"
+        self.days = round(_as_float(self.days, 0.0) or 0.0, 2)
+        if self.days <= 0:
+            self.days = compute_leave_days(self.kind, self.start_date, self.end_date)
+
+    @property
+    def period_year(self) -> str:
+        return self.start_date[:4]
+
+    @property
+    def is_multiday(self) -> bool:
+        return bool(self.end_date and self.end_date != self.start_date)
+
+    @property
+    def period_text(self) -> str:
+        if not self.start_date:
+            return ""
+        if self.is_multiday:
+            return f"{self.start_date} ~ {self.end_date}"
+        return self.start_date
+
+    @property
+    def counts_against_annual(self) -> bool:
+        """연차 발생일수에서 차감되는가 — 승인된 연차·반차만 해당."""
+        return self.status == "승인" and self.kind in LEAVE_ANNUAL_KINDS
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "LeaveRecord":
+        return cls(
+            id=str(data.get("id", "")),
+            start_date=data.get("start_date", data.get("date", "")),
+            end_date=data.get("end_date", ""),
+            kind=str(data.get("kind", "연차")),
+            days=data.get("days", 0),
+            reason=str(data.get("reason", "")),
+            status=str(data.get("status", "신청")),
+            created_at=str(data.get("created_at", "")),
         )
 
 
@@ -375,6 +483,7 @@ class Employee:
     kpis: list[KPIItem] = field(default_factory=list)
     one_on_ones: list[OneOnOneLog] = field(default_factory=list)
     attendance: list[AttendanceRecord] = field(default_factory=list)
+    leave_records: list[LeaveRecord] = field(default_factory=list)
     timeline: list[TimelineNote] = field(default_factory=list)
 
     def __post_init__(self) -> None:
@@ -396,6 +505,10 @@ class Employee:
         self.attendance = [
             a if isinstance(a, AttendanceRecord) else AttendanceRecord.from_dict(a)
             for a in self.attendance
+        ]
+        self.leave_records = [
+            r if isinstance(r, LeaveRecord) else LeaveRecord.from_dict(r)
+            for r in self.leave_records
         ]
         self.timeline = [
             t if isinstance(t, TimelineNote) else TimelineNote.from_dict(t) for t in self.timeline
@@ -470,6 +583,34 @@ class Employee:
             return None
         return max(self.attendance, key=lambda a: a.period)
 
+    # --- 연차 사용 내역 연동 -------------------------------------------------
+
+    def leaves_in_period(self, period: str) -> list[LeaveRecord]:
+        """해당 기간(연도)에 시작하는 연차 사용 내역."""
+        year = str(period or "")[:4]
+        rows = [r for r in self.leave_records if r.period_year == year]
+        return sorted(rows, key=lambda r: (r.start_date, r.id), reverse=True)
+
+    def approved_leave_days(self, period: str) -> float:
+        """승인된 연차·반차 일수 합계(병가·공가 제외)."""
+        return round(
+            sum(r.days for r in self.leaves_in_period(period) if r.counts_against_annual), 1
+        )
+
+    def attendance_used_total(self, record: AttendanceRecord) -> float:
+        """직접 입력한 사용일 + 승인된 연차 내역 = 연차 사용 합계."""
+        return round(record.annual_used + self.approved_leave_days(record.period), 1)
+
+    def attendance_remaining_total(self, record: AttendanceRecord) -> float:
+        return round(record.annual_granted - self.attendance_used_total(record), 1)
+
+    @property
+    def current_annual_remaining(self) -> float | None:
+        record = self.current_attendance
+        if record is None:
+            return None
+        return self.attendance_remaining_total(record)
+
     @property
     def latest_note(self) -> TimelineNote | None:
         dated = [t for t in self.timeline if to_date(t.date)]
@@ -496,8 +637,10 @@ class Employee:
         if overdue:
             reasons.append(f"기한 지난 Action {len(overdue)}건")
         leave = self.current_attendance
-        if leave and leave.annual_remaining <= 3 and today.month >= 11:
-            reasons.append(f"연차 잔여 {leave.annual_remaining:g}일 (연말 소진 필요)")
+        if leave:
+            remaining = self.attendance_remaining_total(leave)
+            if remaining <= 3 and today.month >= 11:
+                reasons.append(f"연차 잔여 {remaining:g}일 (연말 소진 필요)")
         recent_health = [
             t
             for t in self.timeline
@@ -540,6 +683,7 @@ class Employee:
             "kpis": [k.to_dict() for k in self.kpis],
             "one_on_ones": [o.to_dict() for o in self.one_on_ones],
             "attendance": [a.to_dict() for a in self.attendance],
+            "leave_records": [r.to_dict() for r in self.leave_records],
             "timeline": [t.to_dict() for t in self.timeline],
         }
 
@@ -573,5 +717,6 @@ class Employee:
             kpis=data.get("kpis", []),
             one_on_ones=data.get("one_on_ones", []),
             attendance=data.get("attendance", []),
+            leave_records=data.get("leave_records", []),
             timeline=data.get("timeline", []),
         )
