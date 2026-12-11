@@ -121,6 +121,18 @@
         recOpen: "상세 보기",
         affiliatePending: "제휴 링크는 준비 중입니다."
       },
+      /* 제휴(어필리에이트) 고지 — 표시광고법상 경제적 이해관계를 링크 옆에 밝힌다 */
+      aff: {
+        label: "AD",
+        note: "이 페이지의 제휴 링크를 통해 예약하시면 일정액의 수수료를 제공받을 수 있습니다. 예약 가격은 같습니다.",
+        klookTitle: "클룩에서 티켓·투어 예매",
+        klookSub: function (c, n) {
+          return c + " " + n + "곳 가운데 입장권·투어·패스가 있는 곳은 클룩에서 예약합니다. 도시를 고르거나, 아래 장소 목록에서 ‘상세’를 열어 ‘클룩에서 찾기’를 누르세요.";
+        },
+        klookCity: function (c) { return "클룩 " + c; },
+        klookFind: "클룩에서 찾기",
+        klookHint: "장소 이름으로 클룩 검색 결과가 열립니다. 요금·재고·일정은 클룩에서 확인하세요."
+      },
       check: {
         progress: "진행률", next: "다음 할 일", allDone: "모두 완료 — 여권과 결제 수단만 다시 확인하세요.",
         reset: "체크 초기화", resetAsk: "체크를 모두 지울까요?", resetAsk2: "한 번 더 누르면 지웁니다", done: "완료"
@@ -260,6 +272,18 @@
         recAdd: "+ Add", recAdded: "✓ Added",
         recOpen: "Details",
         affiliatePending: "Affiliate links are being set up."
+      },
+      /* affiliate notice — the commission has to be stated next to the link */
+      aff: {
+        label: "AD",
+        note: "We may earn a commission from bookings made through affiliate links on this page. You pay the same price.",
+        klookTitle: "Tickets and tours on Klook",
+        klookSub: function (c, n) {
+          return "Of the " + n + " places in " + c + ", the ones with tickets, tours and passes are booked on Klook. Pick a city here, or open a place below and use “Find on Klook”.";
+        },
+        klookCity: function (c) { return "Klook " + c; },
+        klookFind: "Find on Klook",
+        klookHint: "Opens Klook's search results for this place. Prices, availability and schedules are confirmed on Klook."
       },
       check: {
         progress: "Progress", next: "Next", allDone: "All done — check your passport and payment once more.",
@@ -473,6 +497,44 @@
   function krw(n) { return nf(Math.round(n * rate())) + " " + (LANG === "en" ? "KRW" : "원"); }
   function rate() { return state.rate; }
 
+  /* ---------------------------------------------------------------- affiliate */
+  /* Klook partner: Fieldnote holds Affiliate ID 147698 for opennoteworks.com, and
+     Klook credits a booking from the `aid` parameter on any klook.com URL, so every
+     booking link built here carries it. Trip.com gets its Alliance ID the same way
+     once the partner account is approved. */
+  function affKlook() { return (D.affiliate && D.affiliate.klook) || {}; }
+  function affTrip() { return (D.affiliate && D.affiliate.trip) || {}; }
+  function withAid(url, aid) {
+    if (!url) return "";
+    if (!aid) return url;
+    return url + (url.indexOf("?") >= 0 ? "&" : "?") + "aid=" + encodeURIComponent(aid);
+  }
+  function klookReady() { var a = affKlook(); return !!(a.aid && a.search); }
+  function klookCityUrl(key) {
+    var a = affKlook();
+    var url = (a.city || {})[key] || (a.search ? a.search + encodeURIComponent(cityName(key)) : "");
+    return withAid(url, a.aid);
+  }
+  /* a place opens Klook's search for its name: the local name on the Korean hub
+     (秦始皇兵马俑 finds the Korean-titled tickets), the English name on the English one.
+     The partner portal's text-link tool makes the same kind of link without an activity page */
+  function klookPlaceUrl(p) {
+    var a = affKlook();
+    if (!a.search) return "";
+    var q = LANG === "en" ? (p.name || p.local || "") : (p.local || p.name || "");
+    return withAid(a.search + encodeURIComponent(q), a.aid);
+  }
+  function affNote() { return '<p class="tiny aff-note">' + esc(T.aff.note) + "</p>"; }
+  /* one place, one Klook link: the search for its local name, carrying aid=147698 */
+  function klookPlaceBlock(p) {
+    var url = klookPlaceUrl(p);
+    if (!url) return "";
+    return '<div class="aff-box"><h4>' + esc(T.aff.klookTitle) + ' <span class="h3-sub">KLOOK · ' + esc(T.aff.label) + '</span></h4>' +
+      '<a class="btn sm" href="' + esc(url) + '" target="_blank" rel="noopener sponsored">' +
+        esc(T.aff.klookFind) + ' ↗</a>' +
+      '<p class="tiny" style="margin:6px 0 0">' + esc(T.aff.klookHint) + '</p>' + affNote() + "</div>";
+  }
+
   /* ---------------------------------------------------------------- shell */
   function renderShell() {
     var m = D.meta;
@@ -511,6 +573,7 @@
       '<footer class="sitefoot"><div class="wrap">' +
         "<p><span class=\"seal2\">田帖</span>" + esc(T.foot.line1) + "</p>" +
         "<p>" + esc(T.foot.line2) + "</p>" +
+        (klookReady() ? "<p>" + esc(T.aff.note) + "</p>" : "") +
         '<p><a href="' + (LANG === "en" ? "/en/privacy/" : "/privacy/") + '">' + (LANG === "en" ? "Privacy" : "개인정보 처리방침") + "</a> · " +
         '<a href="' + (LANG === "en" ? "/en/about/" : "/about/") + '">' + (LANG === "en" ? "About" : "소개") + "</a></p>" +
       "</div></footer>" +
@@ -828,12 +891,37 @@
   }
 
   /* ---------------------------------------------------------------- tab 2 */
+  /* The ticket tab is where a booking starts, so the Klook partner card and its
+     commission notice sit at its top: city search links (aid=147698) plus the line
+     표시광고법 asks for. The same notice is repeated in the place dialog and the footer. */
+  function klookCard() {
+    if (!klookReady()) return "";
+    return '<section class="card mt" id="klookCard" aria-labelledby="klookH">' +
+      '<h3 id="klookH">' + esc(T.aff.klookTitle) + ' <span class="h3-sub">KLOOK · ' + esc(T.aff.label) + '</span></h3>' +
+      '<div id="klookCardBody"></div></section>';
+  }
+  /* the card follows the cities switched on, so it is painted again whenever they change */
+  function paintKlook() {
+    var host = $("#klookCardBody");
+    if (!host) return;
+    var cities = D.cities.filter(function (c) { return state.cities.indexOf(c.key) >= 0; });
+    if (!cities.length || !klookReady()) { host.innerHTML = ""; return; }
+    var names = cities.map(function (c) { return c.name; }).join("·");
+    host.innerHTML = '<p class="sub">' + esc(T.aff.klookSub(names, state.places.length)) + '</p>' +
+      '<div class="chips">' + cities.map(function (c) {
+        return '<a class="chip" href="' + esc(klookCityUrl(c.key)) + '" target="_blank" rel="noopener sponsored">' +
+          esc(T.aff.klookCity(c.name)) + ' ↗</a>';
+      }).join("") + '</div>' +
+      affNote();
+  }
+
   function ticketsPanel() {
     return '<div class="findbar">' +
         '<div class="findbox"><span class="mag" aria-hidden="true">⌕</span>' +
         '<input type="search" id="search" autocomplete="off" placeholder="' + esc(T.places.search) + '" aria-label="' + esc(T.places.search) + '">' +
         '<button type="button" class="sx" id="searchClear" aria-label="' + esc(T.places.clear) + '">✕</button></div>' +
       "</div>" +
+      klookCard() +
       '<div class="chips" id="viewChips" role="group" aria-label="' + (LANG === "en" ? "Group by" : "보기 기준") + '">' +
         ["cat", "area", "grade", "rate"].map(function (k) {
           return '<button type="button" class="chip" data-view="' + k + '" aria-pressed="false">' + T.places.views[k] + "</button>";
@@ -1044,11 +1132,12 @@
             "<span><b>" + esc(op.l) + "</b>" + (op.note ? "<small>" + esc(op.note) + "</small>" : "") + "</span>" +
             '<span class="fee">' + (Number(op.f) ? money(op.f) : T.places.freePrice) + "</span></label>";
         }).join("") : "") +
+      klookPlaceBlock(p) +
       '<div class="rev"><h4>' + T.places.revTitle + "</h4>" + stars(p.id) +
         '<div class="chips" style="margin-top:6px"><input id="revBox" type="text" maxlength="120" placeholder="' + esc(T.places.revPh) + '" value="' + esc(state.note[p.id] || "") + '">' +
         '<button class="btn sm" id="revSave" type="button">' + T.places.revSave + "</button></div></div>" +
       recsBlock(p);
-    var aff = "";   /* affiliate buttons appear once IDs are issued */
+    var aff = "";   /* the ticket link sits in the body (klookPlaceBlock), not in this row */
     $("#placeDlgFoot").innerHTML =
       '<button type="button" class="btn primary" data-sel="' + esc(p.id) + '">' + ((V2 ? planIds().indexOf(p.id) >= 0 : state.sel[p.id]) ? T.places.onRoute : T.places.addRoute) + "</button>" +
       '<a class="btn" href="' + mapLink(p) + '" target="_blank" rel="noopener">' + T.places.openMaps + "</a>" +
@@ -1141,8 +1230,10 @@
       if (!host) return;
       if (!pairs.length) { host.innerHTML = sel === "#planLinks" ? originCard() : ""; return; }
       host.innerHTML = (sel === "#planLinks" ? originCard() : "") +
-        '<section class="card mt"><h3>' + T.linkTitle + '<span class="h3-sub">TRIP.COM</span></h3>' +
-        '<p class="sub">' + T.linkHint + "</p>" + pairs.map(linkCard).join("") + "</section>";
+        '<section class="card mt"><h3>' + T.linkTitle + '<span class="h3-sub">TRIP.COM' +
+          (affTrip().allianceid ? ' · ' + esc(T.aff.label) : "") + '</span></h3>' +
+        '<p class="sub">' + T.linkHint + "</p>" + (affTrip().allianceid ? affNote() : "") +
+        pairs.map(linkCard).join("") + "</section>";
     });
     paintBudget();
   }
@@ -2239,7 +2330,7 @@
     lsSet("city", state.city);
     state.cityData = D.cities.filter(function (c) { return c.key === state.city; })[0] || D.cities[0];
     state.places = D.places.filter(function (p) { return state.cities.indexOf(p.city) >= 0; });
-    paintRegion(); paintHero(); paintCatChips();
+    paintRegion(); paintHero(); paintCatChips(); paintKlook();
     renderSpots(); renderCheck(); renderPlanner(); renderMap(); renderGuides();
     paintMoney();
     try {
@@ -2277,7 +2368,7 @@
       history.replaceState(null, "", u.toString());
     } catch (e) {}
     renderShell();
-    paintCatChips();
+    paintCatChips(); paintKlook();
     renderSpots(); renderCheck(); renderPlanner(); renderMap(); renderGuides();
     paintMoney();
     goTab(keepTab, false);
@@ -2546,7 +2637,7 @@
     }
     bindDoc();
     renderShell();
-    paintCatChips();
+    paintCatChips(); paintKlook();
     renderSpots(); renderCheck(); renderPlanner(); renderMap(); renderGuides();
     paintMoney();
     goTab(state.tab, false);
