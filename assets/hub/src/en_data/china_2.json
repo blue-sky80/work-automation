@@ -1,0 +1,2085 @@
+[
+ {
+  "id": "sh-waidan",
+  "name": "The Bund",
+  "local": "外滩",
+  "cat": "heritage",
+  "area": "bund",
+  "grade": 1,
+  "price": 0,
+  "hours": "24 hours (lights 17:30–22:00)",
+  "closed": "None",
+  "access": "Metro Line 2/10, Nanjing East Road, 10 min walk",
+  "desc": "1.5 km of 1920s banks, consulates and hotels along the west bank of the Huangpu, facing the towers of Lujiazui across the water. Yuanmingyuan Road at the north end is an option on this card.",
+  "tip": "December sunset is 16:55 and the lights come on around 17:30 — arrive at 17:10 for both.",
+  "tags": [
+   "waterfront",
+   "night view",
+   "architecture",
+   "must-see"
+  ],
+  "lat": 31.24,
+  "lon": 121.486
+ },
+ {
+  "id": "sh-pearl",
+  "name": "Oriental Pearl Tower",
+  "local": "东方明珠",
+  "cat": "heritage",
+  "area": "pudong",
+  "grade": 1,
+  "price": 199,
+  "hours": "09:00–21:00 (last entry 20:00)",
+  "closed": "None",
+  "access": "Metro Line 2/14, Lujiazui Exit 2, 5 min walk",
+  "desc": "The 468 m tower of 1994, Lujiazui's first landmark, with a glass-floor deck at 263 m, a corridor at 259 m and a history hall at ground level on one ticket.",
+  "tip": "Long queues — go before 17:00. The night view is better from the circular walkway below than from the deck.",
+  "tags": [
+   "tower",
+   "view",
+   "night",
+   "landmark"
+  ],
+  "lat": 31.2417,
+  "lon": 121.49525
+ },
+ {
+  "id": "sh-tower",
+  "name": "Shanghai Tower",
+  "local": "上海中心",
+  "cat": "heritage",
+  "area": "pudong",
+  "grade": 1,
+  "price": 180,
+  "hours": "08:30–22:00 (last entry 21:30)",
+  "closed": "None",
+  "access": "Metro Line 2/14, Lujiazui Exit 6, 5 min walk",
+  "desc": "At 632 m the tallest in China, with a lift to the 118th-floor deck in 55 seconds and the tuned mass damper on display below. The 100th-floor observatory of the SWFC, four minutes away, is an option on this card.",
+  "tip": "Go up 30 minutes before sunset for daylight, afterglow and night in one visit.",
+  "tags": [
+   "tower",
+   "view",
+   "sunset",
+   "landmark"
+  ],
+  "lat": 31.23562,
+  "lon": 121.50117
+ },
+ {
+  "id": "sh-yuyuan",
+  "name": "Yu Garden",
+  "local": "豫园",
+  "cat": "heritage",
+  "area": "bund",
+  "grade": 1,
+  "price": 30,
+  "hours": "09:00–16:30 (last entry 16:00)",
+  "closed": "Mondays (except holidays)",
+  "access": "Metro Line 10/14, Yuyuan Exit 1, 5 min walk",
+  "desc": "A Ming official's private garden of 1559, 20,000 sq m of pavilions, ponds and rockeries. The bazaar and the zigzag bridge outside are free. The City God Temple inside the Yuyuan bazaar is an option on this card.",
+  "tip": "¥30 in winter, last entry 16:00, closed Mondays; buy at the gate.",
+  "tags": [
+   "garden",
+   "ming",
+   "history",
+   "must-see"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.22898,
+  "lon": 121.48752
+ },
+ {
+  "id": "sh-museum",
+  "name": "Shanghai Museum",
+  "local": "上海博物馆",
+  "cat": "heritage",
+  "area": "center",
+  "grade": 2,
+  "price": 0,
+  "hours": "Main 09:00–17:00 · East 10:00–18:00",
+  "closed": "Main Mondays, East Tuesdays",
+  "access": "Metro Line 1/2/8, People's Square Exit 1, 8 min walk",
+  "desc": "Two buildings now: the People's Square original, which charges only for special exhibitions, and the Pudong East building opened in 2024, free with no reservation. The Museum of Contemporary Art in People's Park, three minutes away, is an option on this card.",
+  "tip": "The East building is closed Tuesdays and the main one Mondays — easy to mix up. East needs no booking.",
+  "tags": [
+   "museum",
+   "free",
+   "bronze",
+   "indoor"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.23222,
+  "lon": 121.46605
+ },
+ {
+  "id": "sh-disney",
+  "name": "Shanghai Disneyland",
+  "local": "上海迪士尼",
+  "cat": "theme",
+  "area": "disney",
+  "grade": 1,
+  "price": 475,
+  "hours": "08:30–21:30 (varies by date)",
+  "closed": "None",
+  "access": "Metro Line 11, Disney Resort, 5 min walk",
+  "desc": "The first Disney park in mainland China, opened in 2016, with the castle, TRON and Pirates. December weekends and the Christmas season are peak price.",
+  "tip": "Opening time changes daily — check the official calendar. Line 11 drops you five minutes from the gate.",
+  "tags": [
+   "theme park",
+   "family",
+   "disney",
+   "day"
+  ],
+  "lat": 31.14559,
+  "lon": 121.65275
+ },
+ {
+  "id": "sh-cruise",
+  "name": "Huangpu River Cruise",
+  "local": "黄浦江游船",
+  "cat": "theme",
+  "area": "bund",
+  "grade": 2,
+  "price": 100,
+  "hours": "11:00–21:30 (by sailing)",
+  "closed": "None",
+  "access": "Metro Line 10, Yuyuan, 12 min walk to Pier 16",
+  "desc": "A 45–50 minute loop between the Bund and Lujiazui, the one place to see both banks lit at once.",
+  "tip": "Night sailings crowd after 18:30; Pier 16 has shorter queues than the Bund piers.",
+  "tags": [
+   "cruise",
+   "night view",
+   "river",
+   "family"
+  ],
+  "lat": 31.232,
+  "lon": 121.49555
+ },
+ {
+  "id": "sh-era",
+  "name": "ERA Circus",
+  "local": "ERA时空之旅",
+  "cat": "theme",
+  "area": "center",
+  "grade": 3,
+  "price": 280,
+  "hours": "19:30 show (days vary)",
+  "closed": "Often dark Mondays",
+  "access": "Metro Line 1, Shanghai Circus City Exit 3, 5 min walk",
+  "desc": "Acrobatics and martial arts at Shanghai Circus City: 90 minutes of trapeze, motorbike globes and stagecraft, priced by seat class.",
+  "tip": "Monday is usually dark; check the day before booking.",
+  "tags": [
+   "show",
+   "family",
+   "acrobatics",
+   "night"
+  ],
+  "lat": 31.25288,
+  "lon": 121.45442
+ },
+ {
+  "id": "sh-zhujiajiao",
+  "name": "Zhujiajiao",
+  "local": "朱家角",
+  "cat": "theme",
+  "area": "water",
+  "grade": 2,
+  "price": 0,
+  "hours": "08:30–16:30 (streets 24 hours)",
+  "closed": "None",
+  "access": "Metro Line 17, Zhujiajiao, 15 min walk",
+  "desc": "A Ming and Qing water town with 36 stone bridges and narrow canals, the closest to the city on Line 17.",
+  "tip": "Streets free, boats and gardens ticketed; arrive in the morning before the tour groups.",
+  "tags": [
+   "water town",
+   "day trip",
+   "canal",
+   "family"
+  ],
+  "lat": 31.11295,
+  "lon": 121.05146
+ },
+ {
+  "id": "sh-xintiandi",
+  "name": "Xintiandi",
+  "local": "新天地",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 2,
+  "price": 0,
+  "hours": "Shops 10:00–22:00 · streets 24 hours",
+  "closed": "None",
+  "access": "Metro Line 10/13, Xintiandi Exit 6",
+  "desc": "1920s shikumen lanes turned into restaurants and cafés, with the site of the First Party Congress next door. The Shikumen Open House Museum inside the block is an option on this card.",
+  "tip": "Best after the evening lights; the metro exit opens straight into it.",
+  "tags": [
+   "cafe",
+   "architecture",
+   "night",
+   "shopping"
+  ],
+  "lat": 31.22174,
+  "lon": 121.47047
+ },
+ {
+  "id": "sh-tianzifang",
+  "name": "Tianzifang",
+  "local": "田子坊",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 2,
+  "price": 0,
+  "hours": "10:00–22:00",
+  "closed": "None",
+  "access": "Metro Line 9, Dapuqiao Exit 1, 5 min walk",
+  "desc": "1930s workshops and houses kept as a maze of lanes filled with cafés, craft shops and galleries.",
+  "tip": "Weekend afternoons are packed; weekday mornings are walkable.",
+  "tags": [
+   "lane",
+   "craft",
+   "cafe",
+   "shopping"
+  ],
+  "lat": 31.21193,
+  "lon": 121.46545
+ },
+ {
+  "id": "sh-wukang",
+  "name": "Wukang Road & Anfu Road",
+  "local": "武康路·安福路",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 2,
+  "price": 0,
+  "hours": "24 hours (shops 10:00–21:00)",
+  "closed": "None",
+  "access": "Metro Line 10, Shanghai Library, 8 min walk",
+  "desc": "Plane-tree streets of the old French Concession: the flat-iron Wukang Mansion, small galleries and cafés, with Anfu Road's theatres and bookshops beside it. Ba Jin's former residence, down a side lane, is an option on this card.",
+  "tip": "The queue for the Wukang Mansion photo spot is long — weekday mornings or rain are quiet.",
+  "tags": [
+   "walk",
+   "architecture",
+   "cafe",
+   "photo"
+  ],
+  "lat": 31.20687,
+  "lon": 121.43237
+ },
+ {
+  "id": "sh-yuyuanlu",
+  "name": "Yuyuan Road & Sinan Mansions",
+  "local": "愚园路·思南公馆",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 2,
+  "price": 0,
+  "hours": "24 hours (Sinan 09:00–16:30)",
+  "closed": "Sinan mansions on Mondays",
+  "access": "Metro Line 10, Shanghai Library, 6 min walk",
+  "desc": "A quiet residential lane of the French Concession with the red-brick Sinan villas, small bookshops and cafés, and few tourists.",
+  "tip": "Sinan mixes free courtyards with reservation restaurants; the lane itself is the walk.",
+  "tags": [
+   "walk",
+   "villa",
+   "cafe",
+   "quiet"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.22187,
+  "lon": 121.43939
+ },
+ {
+  "id": "sh-westbund",
+  "name": "West Bund",
+  "local": "西岸",
+  "cat": "art",
+  "area": "west",
+  "grade": 2,
+  "price": 0,
+  "hours": "Riverside 24 hours · museums 10:00–18:00",
+  "closed": "Museums on Mondays",
+  "access": "Metro Line 11, Yun jin Road, 10 min walk",
+  "desc": "The old industrial riverfront turned into museums, galleries and an 8 km promenade with lawns — a different pace from downtown. The West Bund Museum inside the district is an option on this card.",
+  "tip": "Pick one or two museums and walk between them rather than trying to cover the strip.",
+  "tags": [
+   "art",
+   "river",
+   "walk",
+   "museum"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.18493,
+  "lon": 121.46044
+ },
+ {
+  "id": "sh-m50",
+  "name": "M50 Art District",
+  "local": "M50创意园",
+  "cat": "art",
+  "area": "west",
+  "grade": 2,
+  "price": 0,
+  "hours": "10:00–18:00 (galleries vary)",
+  "closed": "Many galleries on Mondays",
+  "access": "Metro Line 1/3/4, Shanghai Railway Station, 15 min walk",
+  "desc": "A 1930s textile mill still used as an art district, with fifty galleries and studios among the red brick.",
+  "tip": "Weekdays the artists' studios are open; the walk from the station takes 15 minutes.",
+  "tags": [
+   "art",
+   "gallery",
+   "industrial",
+   "free"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.24686,
+  "lon": 121.43938
+ },
+ {
+  "id": "sh-nanjinglu",
+  "name": "Nanjing Road & North Bund",
+  "local": "南京东路·北外滩",
+  "cat": "art",
+  "area": "bund",
+  "grade": 1,
+  "price": 0,
+  "hours": "24 hours (shops 10:00–22:00)",
+  "closed": "None",
+  "access": "Metro Line 2/10, Nanjing East Road",
+  "desc": "The pedestrian shopping street from the Bund to People's Square, with the North Bund, 1933 Laochangfang and Suzhou Creek branching off toward the river.",
+  "tip": "Walk from People's Square toward the Bund so you end at the water; the lights come on after dark.",
+  "tags": [
+   "shopping",
+   "street",
+   "night",
+   "walk"
+  ],
+  "lat": 31.23993,
+  "lon": 121.47047
+ },
+ {
+  "id": "sh-planetarium",
+  "name": "Shanghai Astronomy Museum",
+  "local": "上海天文馆",
+  "cat": "art",
+  "area": "far",
+  "grade": 2,
+  "price": 30,
+  "hours": "09:30–17:00 (last entry 16:00)",
+  "closed": "Mondays",
+  "access": "Metro Line 16, Dishui Lake, 15 min walk",
+  "desc": "One of the largest astronomy museums in the world, beside Dishui Lake in Lingang, with a dome theatre, a space station mock-up and planetary exhibits.",
+  "tip": "Reservation required and closed Mondays; it is a long ride out on Line 16.",
+  "tags": [
+   "museum",
+   "space",
+   "family",
+   "reservation"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.05728,
+  "lon": 121.92091
+ },
+ {
+  "id": "sh-suzhou",
+  "name": "Suzhou",
+  "local": "苏州",
+  "cat": "outer",
+  "area": "near",
+  "grade": 2,
+  "price": 150,
+  "hours": "Gardens 07:30–17:30",
+  "closed": "None",
+  "access": "High-speed train from Shanghai, 25 min",
+  "desc": "The canal city 25 minutes away by train: the Humble Administrator's Garden, the Lion Grove and the Pingtan Road lanes.",
+  "tip": "For a day trip, the Humble Administrator's Garden plus Pingtan Road is enough; book the return on 12306.",
+  "tags": [
+   "day trip",
+   "garden",
+   "canal",
+   "train"
+  ],
+  "lat": 31.32516,
+  "lon": 120.62482
+ },
+ {
+  "id": "sh-hangzhou",
+  "name": "Hangzhou",
+  "local": "杭州",
+  "cat": "outer",
+  "area": "near",
+  "grade": 2,
+  "price": 220,
+  "hours": "West Lake 24 hours · Lingyin Temple 07:00–18:15",
+  "closed": "None",
+  "access": "High-speed train 45–60 min",
+  "desc": "West Lake and its temples, 45–60 minutes by train: the lakeside walk, Lingyin Temple and the Longjing tea villages.",
+  "tip": "The lake is free and only the temple charges; weekend trains sell out, so book ahead.",
+  "tags": [
+   "day trip",
+   "lake",
+   "temple",
+   "train"
+  ],
+  "lat": 30.24731,
+  "lon": 120.14528
+ },
+ {
+  "id": "sh-hongqiao",
+  "name": "National Exhibition Center (NECC)",
+  "local": "国家会展中心",
+  "cat": "outer",
+  "area": "biz",
+  "grade": 2,
+  "price": 0,
+  "hours": "By exhibition schedule",
+  "closed": "None",
+  "access": "Metro Line 2, East Xujing, 8 min walk",
+  "desc": "Shanghai's largest exhibition venue in Hongqiao, which empties or fills the surrounding hotels depending on the show.",
+  "tip": "Hotel rates double during major fairs; Line 2 is the reliable way in.",
+  "tags": [
+   "business",
+   "expo",
+   "hongqiao",
+   "hotel"
+  ],
+  "lat": 31.19599,
+  "lon": 121.30052
+ },
+ {
+  "id": "sh-lujiazui",
+  "name": "Lujiazui & Zhangjiang",
+  "local": "陆家嘴·张江",
+  "cat": "outer",
+  "area": "pudong",
+  "grade": 1,
+  "price": 0,
+  "hours": "24 hours",
+  "closed": "None",
+  "access": "Metro Line 2/14, Lujiazui, 5 min walk",
+  "desc": "The financial district east of the river, where the circular walkway frames three supertalls and the Bund; Zhangjiang is 20 minutes on Line 2. The Aurora Museum beside the Oriental Pearl is an option on this card.",
+  "tip": "If your business is in Zhangjiang, Line 2 runs direct; in the evening, watch the Bund lights from the walkway.",
+  "tags": [
+   "business",
+   "skyline",
+   "walk",
+   "night"
+  ],
+  "lat": 31.2405,
+  "lon": 121.49656
+ },
+ {
+  "id": "sh-jingan",
+  "name": "Jing'an Temple",
+  "local": "静安寺",
+  "cat": "heritage",
+  "area": "jingan",
+  "grade": 2,
+  "price": 50,
+  "hours": "07:30–17:00 (last entry 16:30)",
+  "closed": "None",
+  "access": "Metro Line 2/7/14, Jing'an Temple, at the exit",
+  "desc": "A golden temple in the middle of the city, with three halls and a jade Buddha; the ticket includes incense.",
+  "tip": "Free on the first and fifteenth of the lunar month but packed; the metro exit is beside the wall.",
+  "tags": [
+   "temple",
+   "gold",
+   "city",
+   "incense"
+  ],
+  "lat": 31.22706,
+  "lon": 121.43618
+ },
+ {
+  "id": "sh-yufo",
+  "name": "Jade Buddha Temple",
+  "local": "玉佛寺",
+  "cat": "heritage",
+  "area": "jingan",
+  "grade": 3,
+  "price": 0,
+  "hours": "08:00–16:30",
+  "closed": "None",
+  "access": "Metro Line 13, Jiangning Road Exit 3, 5 min walk",
+  "desc": "A Zen temple founded in 1882 holding two jade Buddhas, free since 2023 when the incense ticket was dropped.",
+  "tip": "The temple's noodle shop is famous locally; five minutes from the metro.",
+  "tags": [
+   "temple",
+   "free",
+   "buddha",
+   "food"
+  ],
+  "lat": 31.24555,
+  "lon": 121.43518
+ },
+ {
+  "id": "sh-jufu",
+  "name": "Jufu Court",
+  "local": "巨富长",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 3,
+  "price": 0,
+  "hours": "10:00–22:00",
+  "closed": "None",
+  "access": "Metro Line 1/10/12, South Shaanxi Road Exit 2",
+  "desc": "1930s French Concession housing revived as a block of small cafés, bakeries and design shops under red roofs.",
+  "tip": "Quiet in the afternoon; the metro exit opens onto it.",
+  "tags": [
+   "cafe",
+   "design",
+   "lane",
+   "quiet"
+  ],
+  "lat": 31.22137,
+  "lon": 121.44239
+ },
+ {
+  "id": "sh-daxue",
+  "name": "Daxue Road",
+  "local": "大学路",
+  "cat": "cafe",
+  "area": "yangpu",
+  "grade": 3,
+  "price": 0,
+  "hours": "10:00–22:00",
+  "closed": "None",
+  "access": "Metro Line 10, Jiangwan Stadium, 5 min walk",
+  "desc": "A university neighbourhood street by Wujiaochang in Yangpu, where 1920s houses sit beside cafés and bookshops.",
+  "tip": "Five minutes from the metro, softly lit in the evening.",
+  "tags": [
+   "cafe",
+   "bookshop",
+   "local",
+   "walk"
+  ],
+  "lat": 31.3065,
+  "lon": 121.50408
+ },
+ {
+  "id": "sh-1933",
+  "name": "1933 Laochangfang",
+  "local": "1933老场坊",
+  "cat": "art",
+  "area": "hongkou",
+  "grade": 2,
+  "price": 0,
+  "hours": "09:00–22:00",
+  "closed": "None",
+  "access": "Metro Line 4/10, Hailun Road, 8–10 min walk",
+  "desc": "A 1933 slaughterhouse kept as a shopping and events complex, with concrete ramps and narrow stairs like a well.",
+  "tip": "Free, and heavily photographed — weekday mornings are empty.",
+  "tags": [
+   "architecture",
+   "photo",
+   "free",
+   "design"
+  ],
+  "lat": 31.25496,
+  "lon": 121.48401
+ },
+ {
+  "id": "sh-duolun",
+  "name": "Duolun Road & Tian'ai Road",
+  "local": "多伦路·甜爱路",
+  "cat": "art",
+  "area": "hongkou",
+  "grade": 3,
+  "price": 0,
+  "hours": "24 hours (memorial 09:00–16:00)",
+  "closed": "Memorial on Mondays",
+  "access": "Metro Line 3/8, Hongkou Stadium Exit 6, 560 m",
+  "desc": "The street where writers lived in the 1920s and 30s, with the Lu Xun Memorial and old publishing houses, next to the quieter Tian'ai Road.",
+  "tip": "Walk it together with Lu Xun Park; the memorial is free and closed Mondays.",
+  "tags": [
+   "literature",
+   "history",
+   "walk",
+   "free"
+  ],
+  "lat": 31.26632,
+  "lon": 121.47267
+ },
+ {
+  "id": "sh-artmuseum",
+  "name": "China Art Museum",
+  "local": "中华艺术宫",
+  "cat": "art",
+  "area": "pudong",
+  "grade": 3,
+  "price": 0,
+  "hours": "10:00–18:00 (last entry 17:00)",
+  "closed": "Mondays",
+  "access": "Metro Line 8, China Art Museum Exit 3, 100 m",
+  "desc": "The 2010 Expo China Pavilion turned into a museum, its red crown housing large free exhibitions of Chinese art.",
+  "tip": "Free, 100 m from the metro, closed Mondays.",
+  "tags": [
+   "art",
+   "museum",
+   "free",
+   "indoor"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.1885,
+  "lon": 121.48542
+ },
+ {
+  "id": "sh-qibao",
+  "name": "Qibao Old Town",
+  "local": "七宝古镇",
+  "cat": "outer",
+  "area": "minhang",
+  "grade": 3,
+  "price": 0,
+  "hours": "08:00–22:00 (streets 24 hours)",
+  "closed": "None",
+  "access": "Metro Line 9, Qibao Exit 2, 600 m",
+  "desc": "The closest water town on the metro: a food street on South Street, crafts and antiques on North Street, and a temple and pagoda at the east end.",
+  "tip": "Streets free, temple and pagoda ¥5; mornings beat weekend afternoons.",
+  "tags": [
+   "water town",
+   "street food",
+   "free",
+   "family"
+  ],
+  "lat": 31.15812,
+  "lon": 121.34872
+ },
+ {
+  "id": "sh-panlong",
+  "name": "Panlong Tiandi",
+  "local": "蟠龙天地",
+  "cat": "outer",
+  "area": "qingpu",
+  "grade": 3,
+  "price": 0,
+  "hours": "10:00–22:00",
+  "closed": "None",
+  "access": "Metro Line 17, Panlong Road Exit 3, 390 m",
+  "desc": "A Qing water town revived as a commercial quarter, with the canals and stone bridges kept and cafés and restaurants filling the lanes.",
+  "tip": "Four stops from Hongqiao station — easy before or after a flight.",
+  "tags": [
+   "water town",
+   "cafe",
+   "design",
+   "family"
+  ],
+  "lat": 31.19303,
+  "lon": 121.26717
+ },
+ {
+  "id": "sh-guangfulin",
+  "name": "Guangfulin Heritage Site",
+  "local": "广富林",
+  "cat": "outer",
+  "area": "songjiang",
+  "grade": 3,
+  "price": 40,
+  "hours": "09:00–17:00 (last entry 16:30)",
+  "closed": "None",
+  "access": "Metro Line 9 to Songjiang University Town, then bus (30 min)",
+  "desc": "An underwater exhibition hall over a drowned ancient village and its finds, with the park and outdoor ruins free.",
+  "tip": "90 minutes from the centre; the last entry is 16:30.",
+  "tags": [
+   "archaeology",
+   "museum",
+   "park",
+   "day trip"
+  ],
+  "lat": 31.06655,
+  "lon": 121.18963
+ },
+ {
+  "id": "sh-histmus",
+  "name": "Shanghai History Museum",
+  "local": "上海历史博物馆",
+  "cat": "heritage",
+  "area": "center",
+  "grade": 2,
+  "price": 0,
+  "hours": "09:00–17:00 (last entry 16:00)",
+  "closed": "Mondays",
+  "access": "Metro Line 1/2/8, People's Square Exit 11, 150 m",
+  "desc": "The city's history from the treaty port to now, in the old Jockey Club building — the building is half the exhibit.",
+  "tip": "Free with a real-name reservation; closed Mondays.",
+  "tags": [
+   "museum",
+   "free",
+   "history",
+   "indoor"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.23292,
+  "lon": 121.46635
+ },
+ {
+  "id": "sh-sihang",
+  "name": "Sihang Warehouse Memorial",
+  "local": "四行仓库抗战纪念馆",
+  "cat": "heritage",
+  "area": "zhabei",
+  "grade": 3,
+  "price": 0,
+  "hours": "09:00–16:30 (last entry 16:00)",
+  "closed": "Mondays",
+  "access": "Metro Line 8/12, Qufu Road, 8 min walk",
+  "desc": "The warehouse held by 800 defenders in 1937, its west wall still scarred by shellfire, each floor telling the battle.",
+  "tip": "Free but reservation required, closed Mondays.",
+  "tags": [
+   "museum",
+   "history",
+   "free",
+   "war"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.24411,
+  "lon": 121.46174
+ },
+ {
+  "id": "sh-post",
+  "name": "Shanghai Postal Museum",
+  "local": "上海邮政博物馆",
+  "cat": "heritage",
+  "area": "zhabei",
+  "grade": 3,
+  "price": 0,
+  "hours": "Wed/Thu/Sat/Sun 09:00–16:00",
+  "closed": "Mon, Tue, Fri",
+  "access": "Metro Line 10/12, Tiantong Road, 5 min walk",
+  "desc": "The 1924 general post office, still a working post office on the ground floor, with a roof garden looking over Suzhou Creek to the Bund.",
+  "tip": "Only open Wednesday, Thursday, Saturday and Sunday — check the day before going.",
+  "tags": [
+   "museum",
+   "architecture",
+   "free",
+   "post"
+  ],
+  "lat": 31.24834,
+  "lon": 121.47578
+ },
+ {
+  "id": "sh-xujiahui",
+  "name": "St. Ignatius Cathedral",
+  "local": "徐家汇天主堂",
+  "cat": "heritage",
+  "area": "xujiahui",
+  "grade": 3,
+  "price": 0,
+  "hours": "Tue–Fri 09:00–12:00, 13:00–16:00 · Sat mornings",
+  "closed": "Sun and Mon",
+  "access": "Metro Line 1/9/11, Xujiahui Exit 8, 170 m",
+  "desc": "A red-brick Gothic cathedral of 1910 with twin spires and stained glass, beside the Xu Guangqi memorial and the old library.",
+  "tip": "Free, no booking; closed Sunday and Monday, Saturday mornings only.",
+  "tags": [
+   "church",
+   "architecture",
+   "free",
+   "history"
+  ],
+  "lat": 31.19487,
+  "lon": 121.42687
+ },
+ {
+  "id": "sh-longhua",
+  "name": "Longhua Temple",
+  "local": "龙华寺",
+  "cat": "heritage",
+  "area": "xujiahui",
+  "grade": 2,
+  "price": 0,
+  "hours": "07:00–16:30",
+  "closed": "None",
+  "access": "Metro Line 11/12, Longhua Exit 5, at the gate",
+  "desc": "Shanghai's largest old temple, said to date from the 3rd century, with a five-storey octagonal pagoda and a hall of arhats.",
+  "tip": "Free (incense optional) and famous for its noodle shop.",
+  "tags": [
+   "temple",
+   "free",
+   "pagoda",
+   "food"
+  ],
+  "lat": 31.17461,
+  "lon": 121.44671
+ },
+ {
+  "id": "sh-nathis",
+  "name": "Shanghai Natural History Museum",
+  "local": "上海自然博物馆",
+  "cat": "heritage",
+  "area": "center",
+  "grade": 3,
+  "price": 30,
+  "hours": "09:00–17:00 (last entry 16:00)",
+  "closed": "Tuesdays",
+  "access": "Metro Line 13, Natural History Museum Exit 1",
+  "desc": "Inside Jing'an Sculpture Park, with dinosaur skeletons, the Shanghai strata and a thousand specimens, plus a 4D theatre.",
+  "tip": "Closed Tuesdays since March 2026; ¥30, real-name reservation.",
+  "tags": [
+   "museum",
+   "family",
+   "dinosaurs",
+   "indoor"
+  ],
+  "closedDows": [
+   2
+  ],
+  "lat": 31.23879,
+  "lon": 121.45372
+ },
+ {
+  "id": "sh-wildzoo",
+  "name": "Shanghai Wild Animal Park",
+  "local": "上海野生动物园",
+  "cat": "theme",
+  "area": "nanhui",
+  "grade": 3,
+  "price": 190,
+  "hours": "08:00–17:00 (last entry 16:00)",
+  "closed": "None",
+  "access": "Metro Line 16, Wild Animal Park, 5 min walk",
+  "desc": "A drive-through and walking zoo: a bus through the carnivore enclosures, then pandas and giraffes on foot.",
+  "tip": "¥190 since March 2026; gates close 16:30 in December, so go in the morning.",
+  "tags": [
+   "zoo",
+   "family",
+   "day trip",
+   "bus"
+  ],
+  "lat": 31.05963,
+  "lon": 121.71306
+ },
+ {
+  "id": "sh-century",
+  "name": "Century Park",
+  "local": "世纪公园",
+  "cat": "theme",
+  "area": "pudong",
+  "grade": 3,
+  "price": 10,
+  "hours": "06:00–18:00",
+  "closed": "None",
+  "access": "Metro Line 2, Century Park Exit 5",
+  "desc": "Shanghai's largest city park, with a 12-hectare lake and wide lawns. Two stops from Lujiazui, so it works as a morning run.",
+  "tip": "¥10, and some gates shut at 17:00 in winter.",
+  "tags": [
+   "park",
+   "family",
+   "running",
+   "cheap"
+  ],
+  "lat": 31.22004,
+  "lon": 121.54402
+ },
+ {
+  "id": "sh-gongqing",
+  "name": "Gongqing Forest Park",
+  "local": "共青森林公园",
+  "cat": "theme",
+  "area": "yangpu",
+  "grade": 3,
+  "price": 0,
+  "hours": "06:00–17:00",
+  "closed": "None",
+  "access": "Metro Line 8, Shiguang Road, then bus 10 min",
+  "desc": "Yangpu's forest park, dense enough to feel like woods, with a winter daffodil display.",
+  "tip": "Free since 2021 but needs a WeChat reservation.",
+  "tags": [
+   "park",
+   "forest",
+   "free",
+   "family"
+  ],
+  "lat": 31.3239,
+  "lon": 121.5415
+ },
+ {
+  "id": "sh-columbia",
+  "name": "Columbia Circle",
+  "local": "上生新所",
+  "cat": "cafe",
+  "area": "changning",
+  "grade": 2,
+  "price": 0,
+  "hours": "24 hours (shops 10:00–22:00)",
+  "closed": "None",
+  "access": "Metro Line 3/4, West Yan'an Road, 10 min walk",
+  "desc": "The 1924 Columbia Country Club and Sun Ke's villa kept as a compound around a blue pool, with cafés and a bookshop in white buildings. The Liu Haisu Art Museum inside the compound is an option on this card.",
+  "tip": "Free to walk; the pool side is the photograph, quietest on weekday mornings.",
+  "tags": [
+   "architecture",
+   "cafe",
+   "pool",
+   "free"
+  ],
+  "lat": 31.21195,
+  "lon": 121.41846
+ },
+ {
+  "id": "sh-zhangyuan",
+  "name": "Zhangyuan & Fengshengli",
+  "local": "张园·丰盛里",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 2,
+  "price": 0,
+  "hours": "10:00–22:00",
+  "closed": "None",
+  "access": "Metro Line 2/12/13, West Nanjing Road Exit 4, 8 min walk",
+  "desc": "43 shikumen houses of 1882 kept as a block of cafés, boutiques and exhibitions, joined to Fengshengli next door.",
+  "tip": "The open lanes are free; go mid-afternoon when the courtyards are quiet.",
+  "tags": [
+   "shikumen",
+   "cafe",
+   "shopping",
+   "walk"
+  ],
+  "lat": 31.23388,
+  "lon": 121.4459
+ },
+ {
+  "id": "sh-jinchao",
+  "name": "Jinchao Lane 8",
+  "local": "今潮8弄",
+  "cat": "cafe",
+  "area": "hongkou",
+  "grade": 3,
+  "price": 0,
+  "hours": "10:00–22:00",
+  "closed": "None",
+  "access": "Metro Line 10, North Sichuan Road, at the exit",
+  "desc": "Eight 1920s lanes revived in December 2024 as a block of cafés, restaurants and exhibitions in brick alleys.",
+  "tip": "Free; ten minutes from Lu Xun Park.",
+  "tags": [
+   "cafe",
+   "heritage",
+   "free",
+   "design"
+  ],
+  "lat": 31.25473,
+  "lon": 121.47488
+ },
+ {
+  "id": "sh-1192",
+  "name": "1192 Long Lane",
+  "local": "1192弄",
+  "cat": "cafe",
+  "area": "pudong",
+  "grade": 3,
+  "price": 0,
+  "hours": "10:00–22:00",
+  "closed": "None",
+  "access": "Metro Line 2/4/6/9, Century Avenue, underground link",
+  "desc": "An indoor recreation of old Shanghai on the second basement of the Century Avenue mall, with shikumen fronts, a tram and old shop signs.",
+  "tip": "Free and open late; it connects straight to the metro concourse.",
+  "tags": [
+   "indoor",
+   "shanghai",
+   "free",
+   "family"
+  ],
+  "lat": 31.23167,
+  "lon": 121.51853
+ },
+ {
+  "id": "sh-map",
+  "name": "Museum of Art Pudong (MAP)",
+  "local": "浦东美术馆",
+  "cat": "art",
+  "area": "pudong",
+  "grade": 2,
+  "price": 100,
+  "hours": "10:00–21:00 (last entry 20:00)",
+  "closed": "None",
+  "access": "Metro Line 2/14, Lujiazui, 10 min walk",
+  "desc": "Jean Nouvel's white stone box on the river, with two mirror rooms framing the Bund like paintings.",
+  "tip": "Closed until 15 December; Hirst's Make|Believe opens 16 December until August 2027.",
+  "tags": [
+   "art",
+   "museum",
+   "river",
+   "photo"
+  ],
+  "lat": 31.24218,
+  "lon": 121.48732
+ },
+ {
+  "id": "sh-psa",
+  "name": "Power Station of Art (PSA)",
+  "local": "上海当代艺术博物馆",
+  "cat": "art",
+  "area": "nanpu",
+  "grade": 3,
+  "price": 0,
+  "hours": "11:00–19:00 (last entry 18:00)",
+  "closed": "Mondays",
+  "access": "Metro Line 4/8, Xizang South Road, 12 min walk",
+  "desc": "A 1897 power station kept as a contemporary art museum, its 165 m chimney and turbine hall turned into galleries with a roof deck.",
+  "tip": "Free for the permanent shows, and Tuesdays are free for special exhibitions too.",
+  "tags": [
+   "art",
+   "museum",
+   "free",
+   "industrial"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.20301,
+  "lon": 121.49345
+ },
+ {
+  "id": "sh-tank",
+  "name": "Tank Shanghai",
+  "local": "油罐艺术中心",
+  "cat": "art",
+  "area": "west",
+  "grade": 3,
+  "price": 0,
+  "hours": "Tue–Fri 12:00–18:00 · weekends from 10:00",
+  "closed": "Mondays",
+  "access": "Metro Line 11, Yun jin Road Exit 5, 600 m",
+  "desc": "Five aviation fuel tanks kept as galleries, with sound and light installations inside the curved walls and lawns down to the river.",
+  "tip": "Outdoor areas are free; check which tanks have a show before paying.",
+  "tags": [
+   "art",
+   "gallery",
+   "free",
+   "outdoor"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.16873,
+  "lon": 121.45513
+ },
+ {
+  "id": "sh-long",
+  "name": "Long Museum West Bund",
+  "local": "龙美术馆西岸馆",
+  "cat": "art",
+  "area": "west",
+  "grade": 3,
+  "price": 140,
+  "hours": "Tue–Thu 10:00–17:30 · Fri–Sun to 20:00",
+  "closed": "Mondays",
+  "access": "Metro Line 11, Yun jin Road, 8 min walk",
+  "desc": "The umbrella-vaulted concrete museum on the West Bund, with large modern Chinese painting shows and sculpture in the plaza.",
+  "tip": "¥140 Tuesday–Thursday, ¥200 Friday–Sunday; closed Mondays.",
+  "tags": [
+   "art",
+   "museum",
+   "architecture",
+   "west bund"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.18782,
+  "lon": 121.45563
+ },
+ {
+  "id": "sh-film",
+  "name": "Shanghai Film Museum",
+  "local": "上海电影博物馆",
+  "cat": "art",
+  "area": "xujiahui",
+  "grade": 3,
+  "price": 60,
+  "hours": "09:30–16:30 (weekends to 17:00)",
+  "closed": "Mondays",
+  "access": "Metro Line 1/4, Shanghai Indoor Stadium Exit 1, 450 m",
+  "desc": "Four floors on a century of Shanghai cinema, on the site of the old studio, with voice-over and editing booths on the top floor.",
+  "tip": "¥60; weekday hours end at 16:30, closed Mondays.",
+  "tags": [
+   "museum",
+   "film",
+   "indoor",
+   "xujiahui"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.19007,
+  "lon": 121.42927
+ },
+ {
+  "id": "sh-nanxiang",
+  "name": "Nanxiang Old Town",
+  "local": "南翔古镇",
+  "cat": "outer",
+  "area": "nanxiang",
+  "grade": 3,
+  "price": 0,
+  "hours": "08:00–17:00 (streets 24 hours)",
+  "closed": "None",
+  "access": "Metro Line 11, Nanxiang, 10 min walk",
+  "desc": "A 1,500-year-old canal town and the home of xiaolongbao, with the Liaojiao stone bridge, Yunxiang Temple and narrow waterways.",
+  "tip": "Streets free, gardens and temple ticketed; queue at the dumpling hall before 10:00.",
+  "tags": [
+   "water town",
+   "food",
+   "free",
+   "day trip"
+  ],
+  "lat": 31.29783,
+  "lon": 121.31139
+ },
+ {
+  "id": "sh-xinchang",
+  "name": "Xinchang Old Town",
+  "local": "新场古镇",
+  "cat": "outer",
+  "area": "xinchang",
+  "grade": 3,
+  "price": 0,
+  "hours": "08:00–17:00 (streets 24 hours)",
+  "closed": "None",
+  "access": "Metro Line 16, Xinchang, 15 min walk",
+  "desc": "A Southern Song water town used as a location for Lust, Caution, with old shops and stone bridges along Haiquan Street.",
+  "tip": "Streets free and open all night; only the boats charge.",
+  "tags": [
+   "water town",
+   "film",
+   "free",
+   "day trip"
+  ],
+  "lat": 31.02938,
+  "lon": 121.63829
+ },
+ {
+  "id": "sh-yida",
+  "name": "Site of the First Party Congress",
+  "local": "中共一大会址",
+  "cat": "heritage",
+  "area": "center",
+  "grade": 2,
+  "price": 0,
+  "hours": "09:00–17:00 (last entry 16:30)",
+  "closed": "Mondays",
+  "access": "Metro Line 10/13, Xintiandi Exit 6, 5 min walk",
+  "desc": "The shikumen house where the Chinese Communist Party was founded in 1921, kept with the meeting room exactly as it was, plus a 2021 exhibition hall of a thousand documents.",
+  "tip": "Reserve a day ahead — weekends fill fast. Passport needed and bags go in the ground-floor lockers.",
+  "tags": [
+   "museum",
+   "history",
+   "free",
+   "xintiandi"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.222924056952444,
+  "lon": 121.46545165336437
+ },
+ {
+  "id": "sh-sunzhongshan",
+  "name": "Sun Yat-sen's Former Residence",
+  "local": "孙中山故居",
+  "cat": "heritage",
+  "area": "center",
+  "grade": 3,
+  "price": 20,
+  "hours": "09:00–16:30 (last entry 16:00)",
+  "closed": "Mondays",
+  "access": "Metro Line 13, Middle Huaihai Road, 10 min walk",
+  "desc": "The grey-brick villa where Sun Yat-sen lived from 1918 to 1924 and wrote his plan for national reconstruction, with the furniture, desk and library intact.",
+  "tip": "Shoe covers at the door; afternoon light through the garden windows is better for photographs.",
+  "tags": [
+   "museum",
+   "history",
+   "villa",
+   "cheap"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.21561639261059,
+  "lon": 121.46093900004811
+ },
+ {
+  "id": "sh-songqingling",
+  "name": "Soong Ching-ling's Former Residence",
+  "local": "宋庆龄故居",
+  "cat": "heritage",
+  "area": "center",
+  "grade": 3,
+  "price": 20,
+  "hours": "09:00–16:30 (last entry 16:00)",
+  "closed": "Mondays",
+  "access": "Metro Line 10, Shanghai Library, 5 min walk",
+  "desc": "The white house with a red roof where Soong Ching-ling lived from 1948 to 1963, with her furniture, piano and photographs, and a garden of magnolias.",
+  "tip": "The garden is free to walk; the house needs a ticket, and March magnolias are the season.",
+  "tags": [
+   "museum",
+   "history",
+   "villa",
+   "garden"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.208372878710474,
+  "lon": 121.43738346990465
+ },
+ {
+  "id": "sh-luxun-guju",
+  "name": "Lu Xun's Former Residence",
+  "local": "鲁迅故居",
+  "cat": "heritage",
+  "area": "hongkou",
+  "grade": 3,
+  "price": 8,
+  "hours": "09:00–16:00",
+  "closed": "Mondays",
+  "access": "Metro Line 3/8, Hongkou Stadium, 10 min walk",
+  "desc": "The three-storey house where Lu Xun lived from 1933 until his death in 1936, with his desk, bed and manuscripts, in a 1930s red-brick lane.",
+  "tip": "The lane entrance is small and easy to walk past; bring ID, and pair it with the free memorial in the park.",
+  "tags": [
+   "museum",
+   "literature",
+   "lane",
+   "cheap"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.270925057687023,
+  "lon": 121.47397435184315
+ },
+ {
+  "id": "sh-waibaidu",
+  "name": "Waibaidu Bridge",
+  "local": "外白渡桥",
+  "cat": "heritage",
+  "area": "bund",
+  "grade": 2,
+  "price": 0,
+  "hours": "24 hours",
+  "closed": "None",
+  "access": "Metro Line 2/10, Nanjing East Road, 10 min walk",
+  "desc": "The city's first steel truss bridge, built in 1907 where Suzhou Creek meets the Huangpu, with the Bund on one side and Lujiazui on the other.",
+  "tip": "Stand at the south railing with Lujiazui behind you and shoot north for the Bund facades; lights on around 18:00.",
+  "tags": [
+   "bridge",
+   "photo",
+   "night",
+   "free"
+  ],
+  "lat": 31.24716809715939,
+  "lon": 121.48551555581612
+ },
+ {
+  "id": "sh-beiwaitan",
+  "name": "North Bund",
+  "local": "北外滩",
+  "cat": "heritage",
+  "area": "bund",
+  "grade": 2,
+  "price": 0,
+  "hours": "24 hours",
+  "closed": "None",
+  "access": "Metro Line 12, International Cruise Terminal Exit 1, 5 min walk",
+  "desc": "2.5 km of riverside deck north of the Bund where the Huangpu meets Suzhou Creek, facing the Lujiazui towers with far fewer people.",
+  "tip": "The North Bund loop walkway frames the towers; the ¥2 ferry across the river is worth the ride.",
+  "tags": [
+   "waterfront",
+   "view",
+   "free",
+   "photo"
+  ],
+  "lat": 31.25199572405098,
+  "lon": 121.49555085875623
+ },
+ {
+  "id": "sh-jinmao",
+  "name": "Jin Mao Tower 88th Floor",
+  "local": "金茂大厦88层",
+  "cat": "heritage",
+  "area": "pudong",
+  "grade": 2,
+  "price": 120,
+  "hours": "08:30–21:30 (last entry 21:15)",
+  "closed": "None",
+  "access": "Metro Line 2, Lujiazui Exit 3, 5 min walk",
+  "desc": "The observation deck of the 420.5 m tower of 1999, at 340 m looking level at the three supertalls of Lujiazui and across to the Bund. The Duoyun Bookstore on the 52nd floor of Shanghai Tower is an option on this card.",
+  "tip": "Go at dusk for day, sunset and night; press the lens to the glass to kill reflections.",
+  "tags": [
+   "tower",
+   "view",
+   "night",
+   "sunset"
+  ],
+  "lat": 31.23850629433065,
+  "lon": 121.49705743940966
+ },
+ {
+  "id": "sh-zoo",
+  "name": "Shanghai Zoo",
+  "local": "上海动物园",
+  "cat": "theme",
+  "area": "minhang",
+  "grade": 2,
+  "price": 40,
+  "hours": "07:30–17:00 (last entry 16:00)",
+  "closed": "None",
+  "access": "Metro Line 10, Shanghai Zoo Exit 1, at the gate",
+  "desc": "One of China's oldest zoos, opened in 1954, with pandas, golden monkeys, elephants and giraffes across 74 hectares, and 1950s animal houses under old plane trees.",
+  "tip": "Pandas are liveliest 9:00–10:00; work from the gate to pandas, big animals, then the west exit.",
+  "tags": [
+   "zoo",
+   "family",
+   "panda",
+   "cheap"
+  ],
+  "lat": 31.19889668719727,
+  "lon": 121.35290574320955
+ },
+ {
+  "id": "sh-aquarium",
+  "name": "Shanghai Ocean Aquarium",
+  "local": "上海海洋水族馆",
+  "cat": "theme",
+  "area": "pudong",
+  "grade": 2,
+  "price": 160,
+  "hours": "09:00–18:00 (last entry 17:30)",
+  "closed": "None",
+  "access": "Metro Line 2, Lujiazui Exit 2, 3 min walk",
+  "desc": "A large aquarium in the middle of Lujiazui whose 155 m underwater tunnel is the centrepiece, with sharks, rays, penguins and Yangtze sturgeon.",
+  "tip": "Go straight down to the tunnel when you enter; turn the flash off at the glass.",
+  "tags": [
+   "aquarium",
+   "family",
+   "indoor",
+   "rainy day"
+  ],
+  "lat": 31.242001696413126,
+  "lon": 121.49605352124662
+ },
+ {
+  "id": "sh-science",
+  "name": "Shanghai Science and Technology Museum",
+  "local": "上海科技馆",
+  "cat": "theme",
+  "area": "pudong",
+  "grade": 3,
+  "price": 60,
+  "hours": "09:00–17:00 (last entry 16:00)",
+  "closed": "Mondays",
+  "access": "Metro Line 2, Shanghai Science and Technology Museum Exit 5, 5 min walk",
+  "desc": "One of China's largest science museums, with animal, earth, robot and space halls and an IMAX, reopened in 2025 after refurbishment.",
+  "tip": "Book the robot and space slots at the ground-floor kiosk as soon as you enter; winter weekday afternoons are quietest.",
+  "tags": [
+   "museum",
+   "family",
+   "science",
+   "indoor"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.227628668980508,
+  "lon": 121.5387005285035
+ },
+ {
+  "id": "sh-botanic",
+  "name": "Shanghai Botanical Garden",
+  "local": "上海植物园",
+  "cat": "theme",
+  "area": "xujiahui",
+  "grade": 3,
+  "price": 15,
+  "hours": "07:00–17:00 (last entry 16:30)",
+  "closed": "None",
+  "access": "Metro Line 3, Shilong Road, 15 min walk",
+  "desc": "81 hectares planted in 1954, with tropical, desert and orchid glasshouses open even in winter, and a century-old cherry avenue.",
+  "tip": "The three glasshouses cost an extra ¥30 and make a two-hour indoor visit in winter.",
+  "tags": [
+   "garden",
+   "family",
+   "glasshouse",
+   "cheap"
+  ],
+  "lat": 31.1538972844757,
+  "lon": 121.43538459627813
+ },
+ {
+  "id": "sh-chenshan",
+  "name": "Chenshan Botanical Garden",
+  "local": "辰山植物园",
+  "cat": "theme",
+  "area": "songjiang",
+  "grade": 3,
+  "price": 60,
+  "hours": "08:00–17:00 (last entry 16:30)",
+  "closed": "None",
+  "access": "Metro Line 9, Dongjing, then 15 min by taxi",
+  "desc": "207 hectares at the foot of Sheshan with three huge glasshouses — tropical, desert and aquatic — and paths through valleys and lawns.",
+  "tip": "The glasshouses are the point; a shuttle inside costs ¥20 and saves a lot of walking.",
+  "tags": [
+   "garden",
+   "glasshouse",
+   "family",
+   "day trip"
+  ],
+  "lat": 31.07802115816958,
+  "lon": 121.17850254526778
+ },
+ {
+  "id": "sh-sheshan",
+  "name": "Sheshan",
+  "local": "佘山",
+  "cat": "theme",
+  "area": "songjiang",
+  "grade": 3,
+  "price": 0,
+  "hours": "08:00–16:30",
+  "closed": "Basilica and observatory on Mondays",
+  "access": "Metro Line 9, Dongjing, then 15 min by taxi",
+  "desc": "Shanghai's highest hill at 98 m, with the 1863 observatory and the 1935 Sheshan Basilica, a red-brick Romanesque church with twin towers.",
+  "tip": "The basilica is viewable outside Mass; 20 minutes of steps to the observatory, empty in winter.",
+  "tags": [
+   "hill",
+   "church",
+   "walk",
+   "free"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.09802646116287,
+  "lon": 121.18751876643783
+ },
+ {
+  "id": "sh-lvzhou",
+  "name": "Oriental Land",
+  "local": "东方绿舟",
+  "cat": "theme",
+  "area": "qingpu",
+  "grade": 3,
+  "price": 50,
+  "hours": "08:30–16:30 (last entry 16:00)",
+  "closed": "None",
+  "access": "Metro Line 17, Zhujiajiao, then 15 min by taxi",
+  "desc": "A 5.6 sq km activity park on Dianshan Lake with a full-size aircraft carrier model, a submarine, national gardens and kayaks, climbing and zip lines.",
+  "tip": "The carrier and the lakefront are the draw; much of the activity kit shuts in winter.",
+  "tags": [
+   "park",
+   "family",
+   "lake",
+   "day trip"
+  ],
+  "lat": 31.118973564335114,
+  "lon": 121.03849279694502
+ },
+ {
+  "id": "sh-happyvalley",
+  "name": "Shanghai Happy Valley",
+  "local": "上海欢乐谷",
+  "cat": "theme",
+  "area": "songjiang",
+  "grade": 3,
+  "price": 299,
+  "hours": "09:30–20:00 (seasonal)",
+  "closed": "None",
+  "access": "Metro Line 9 to Sheshan, then shuttle 10 min",
+  "desc": "A large amusement park opened in 2019 with a wooden coaster, a 60 m drop tower and water shows — cheaper and shorter-queued than Disney.",
+  "tip": "Ride the wooden coaster at opening; queues triple by afternoon.",
+  "tags": [
+   "theme park",
+   "family",
+   "coaster",
+   "day"
+  ],
+  "lat": 31.095091758690586,
+  "lon": 121.25458463522267
+ },
+ {
+  "id": "sh-haichang",
+  "name": "Haichang Ocean Park",
+  "local": "海昌海洋公园",
+  "cat": "theme",
+  "area": "nanhui",
+  "grade": 3,
+  "price": 299,
+  "hours": "09:00–20:00 (seasonal)",
+  "closed": "None",
+  "access": "Metro Line 16, Dishui Lake, then bus 15 min",
+  "desc": "A marine theme park at Lingang with orca and dolphin shows, an underwater tunnel and a water park, the only place in Shanghai with orcas.",
+  "tip": "Shows run two or three times a day — photograph the timetable at the gate; the water zone closes in winter.",
+  "tags": [
+   "theme park",
+   "family",
+   "marine",
+   "day"
+  ],
+  "lat": 30.91137498595854,
+  "lon": 121.89891762365029
+ },
+ {
+  "id": "sh-bjsforest",
+  "name": "Binjiang Forest Park",
+  "local": "滨江森林公园",
+  "cat": "theme",
+  "area": "pudong",
+  "grade": 3,
+  "price": 20,
+  "hours": "06:00–17:00 (last entry 16:30)",
+  "closed": "None",
+  "access": "Metro Line 6, Gangcheng Road, then bus 15 min",
+  "desc": "Three square kilometres of forest where the Yangtze meets the Huangpu: 100,000 trees, wetlands and a riverside path.",
+  "tip": "Rent a bike to see it all; the river path with ships passing is the reason to come.",
+  "tags": [
+   "park",
+   "forest",
+   "river",
+   "cheap"
+  ],
+  "lat": 31.392077793620697,
+  "lon": 121.54370111725478
+ },
+ {
+  "id": "sh-paotaiwan",
+  "name": "Wusong Fort Wetland Park",
+  "local": "吴淞炮台湾湿地公园",
+  "cat": "theme",
+  "area": "zhabei",
+  "grade": 3,
+  "price": 0,
+  "hours": "06:00–17:00",
+  "closed": "None",
+  "access": "Metro Line 3, Songbin Road, then bus 15 min",
+  "desc": "A park around the Qing-dynasty Wusong fort at the mouth of the Yangtze, with traces of the 1842 Opium War and 1937 battle, and a deck over the river mouth.",
+  "tip": "See the fort and the riverside deck first; the inner wetland if time allows. Windy — bring a coat.",
+  "tags": [
+   "park",
+   "history",
+   "river",
+   "free"
+  ],
+  "lat": 31.397969676670588,
+  "lon": 121.50457102591623
+ },
+ {
+  "id": "sh-daning",
+  "name": "Daning Lingshi Park",
+  "local": "大宁灵石公园",
+  "cat": "theme",
+  "area": "jingan",
+  "grade": 3,
+  "price": 10,
+  "hours": "06:00–18:00 (last entry 17:30)",
+  "closed": "None",
+  "access": "Metro Line 1, Shanghai Circus World, 5 min walk",
+  "desc": "A city park with a lake, lawns and an artificial waterfall, next to the circus and a mall.",
+  "tip": "From the east lake bridge the waterfall lines up with the towers; pairs with an ERA show.",
+  "tags": [
+   "park",
+   "family",
+   "cheap",
+   "circus"
+  ],
+  "lat": 31.280859834407227,
+  "lon": 121.44840045227225
+ },
+ {
+  "id": "sh-yongkang",
+  "name": "Yongkang Road",
+  "local": "永康路",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 2,
+  "price": 0,
+  "hours": "24 hours (cafés 08:00–22:00)",
+  "closed": "None",
+  "access": "Metro Line 1/10/12, South Shaanxi Road, 10 min walk",
+  "desc": "A 400 m lane in the French Concession that became the centre of Shanghai café culture, ground floors turned into terraces that run the length of the street.",
+  "tip": "Terraces are free 9:00–11:00 and queue after 15:00; walk east to west and take whichever looks right.",
+  "tags": [
+   "cafe",
+   "walk",
+   "terrace",
+   "local"
+  ],
+  "lat": 31.213902243033935,
+  "lon": 121.45442126475795
+ },
+ {
+  "id": "sh-hengshan",
+  "name": "Hengshan Road",
+  "local": "衡山路",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 3,
+  "price": 0,
+  "hours": "24 hours",
+  "closed": "None",
+  "access": "Metro Line 1, Hengshan Road Exit 3, at the street",
+  "desc": "The oldest plane-tree avenue of the French Concession, planted in 1922, with 1920s villas, a church and a school along it and bars lighting up at night.",
+  "tip": "14:00–16:00 the light comes through the branches; walk east from the metro.",
+  "tags": [
+   "walk",
+   "architecture",
+   "bars",
+   "free"
+  ],
+  "lat": 31.206881853713785,
+  "lon": 121.44239347626852
+ },
+ {
+  "id": "sh-julu",
+  "name": "Julu Road & Changle Road",
+  "local": "巨鹿路·长乐路",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 3,
+  "price": 0,
+  "hours": "24 hours (shops 11:00–22:00)",
+  "closed": "None",
+  "access": "Metro Line 1/10/12, South Shaanxi Road, 8 min walk",
+  "desc": "Quiet residential lanes where design and vintage shops and cafés have moved into ground floors — the city's 'quiet consumption' district.",
+  "tip": "14:00–16:00 is quietest; look at the small galleries at the west end of Julu Road.",
+  "tags": [
+   "cafe",
+   "vintage",
+   "shopping",
+   "quiet"
+  ],
+  "lat": 31.219886858473618,
+  "lon": 121.4484057518551
+ },
+ {
+  "id": "sh-xinhua",
+  "name": "Xinhua Road",
+  "local": "新华路",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 3,
+  "price": 0,
+  "hours": "24 hours (cafés from 11:00)",
+  "closed": "None",
+  "access": "Metro Line 3/4, West Yan'an Road, 8 min walk",
+  "desc": "A plane-tree street on the west side of the French Concession, the quietest of the old villa lanes, with 1920s houses and cafés that keep their signs small.",
+  "tip": "Before 10:00 it is almost empty; walk Xinhua to Anfu in about 40 minutes.",
+  "tags": [
+   "walk",
+   "villa",
+   "cafe",
+   "quiet"
+  ],
+  "lat": 31.202858065499633,
+  "lon": 121.42336298498587
+ },
+ {
+  "id": "sh-jianguoxi",
+  "name": "Jianguo West Road",
+  "local": "建国西路",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 3,
+  "price": 0,
+  "hours": "24 hours (shops 08:00–21:00)",
+  "closed": "None",
+  "access": "Metro Line 9, Jiashan Road, 5 min walk",
+  "desc": "A residential lane west of the Concession with small cafés, bakeries and florists, quieter and slightly cheaper than Yongkang Road.",
+  "tip": "Fresh bread comes out 8:00–10:00; there is a small park mid-lane to sit in.",
+  "tags": [
+   "cafe",
+   "local",
+   "walk",
+   "bakery"
+  ],
+  "lat": 31.208896134429022,
+  "lon": 121.45041153301914
+ },
+ {
+  "id": "sh-wuyuan",
+  "name": "Wuyuan Road",
+  "local": "五原路",
+  "cat": "cafe",
+  "area": "center",
+  "grade": 3,
+  "price": 0,
+  "hours": "24 hours",
+  "closed": "None",
+  "access": "Metro Line 10, Shanghai Library, 10 min walk",
+  "desc": "A short lane inside the Concession mixing 1930s lane houses and small cafés, quieter than Wukang Road and better for seeing how the city lives.",
+  "tip": "After 15:00 the light reaches into the lane; the little flower shop at the end is the photograph.",
+  "tags": [
+   "walk",
+   "cafe",
+   "local",
+   "quiet"
+  ],
+  "lat": 31.21237413859159,
+  "lon": 121.43938692748814
+ },
+ {
+  "id": "sh-library-east",
+  "name": "Shanghai Library East",
+  "local": "上海图书馆东馆",
+  "cat": "cafe",
+  "area": "pudong",
+  "grade": 2,
+  "price": 0,
+  "hours": "Mon 13:30–20:30 · Tue–Sun 09:00–20:30",
+  "closed": "Monday mornings",
+  "access": "Metro Line 2, Shanghai Science and Technology Museum Exit 3, 5 min walk",
+  "desc": "China's largest single library building, opened in 2022, with 6,000 reading seats, seven open floors of shelving and a vast central atrium.",
+  "tip": "Weekday mornings are quietest; the seventh-floor window frames Century Park and Lujiazui.",
+  "tags": [
+   "library",
+   "free",
+   "indoor",
+   "architecture"
+  ],
+  "lat": 31.230139195964302,
+  "lon": 121.5437147145565
+ },
+ {
+  "id": "sh-qiantan",
+  "name": "Qiantan Taikoo Li",
+  "local": "前滩太古里",
+  "cat": "cafe",
+  "area": "pudong",
+  "grade": 3,
+  "price": 0,
+  "hours": "10:00–22:00",
+  "closed": "None",
+  "access": "Metro Line 6/8/11, Oriental Sports Center, 10 min walk",
+  "desc": "An open-air retail district opened in 2021 on the south bank at Qiantan: low buildings, stepped plazas and roof gardens linked to the riverside deck.",
+  "tip": "At dusk shoot the river and bridge from the roof garden; weekday evenings are empty.",
+  "tags": [
+   "shopping",
+   "design",
+   "river",
+   "free"
+  ],
+  "lat": 31.15700319393269,
+  "lon": 121.48251282948951
+ },
+ {
+  "id": "sh-suhewan",
+  "name": "Suzhou Creek Wanxiang Tiandi",
+  "local": "苏州河万象天地",
+  "cat": "cafe",
+  "area": "zhabei",
+  "grade": 3,
+  "price": 0,
+  "hours": "10:00–22:00",
+  "closed": "None",
+  "access": "Metro Line 8/12, Qufu Road, 8 min walk",
+  "desc": "Warehouses on the north bank of Suzhou Creek turned into an open shopping district, mixing 1920s cotton sheds with new low buildings.",
+  "tip": "Walk west along the creek to Sihang Warehouse in 20 minutes; best when the lights come on.",
+  "tags": [
+   "shopping",
+   "river",
+   "heritage",
+   "free"
+  ],
+  "lat": 31.249899422408824,
+  "lon": 121.46043459948622
+ },
+ {
+  "id": "sh-chengshifa",
+  "name": "Cheng Shifa Art Museum",
+  "local": "程十发美术馆",
+  "cat": "art",
+  "area": "center",
+  "grade": 3,
+  "price": 0,
+  "hours": "09:30–17:00 (last entry 16:30)",
+  "closed": "Mondays",
+  "access": "Metro Line 10, Yili Road, 8 min walk",
+  "desc": "A museum for the Shanghai painter Cheng Shifa, with his figure paintings and illustration originals and modern Chinese ink work, in a quiet garden building.",
+  "tip": "Free and rarely busy; tea is served in the garden.",
+  "tags": [
+   "art",
+   "museum",
+   "free",
+   "quiet"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.212843762578473,
+  "lon": 121.40635057470043
+ },
+ {
+  "id": "sh-how",
+  "name": "HOW Art Museum",
+  "local": "昊美术馆",
+  "cat": "art",
+  "area": "pudong",
+  "grade": 3,
+  "price": 120,
+  "hours": "10:00–18:00 (last entry 17:30)",
+  "closed": "Mondays",
+  "access": "Metro Line 2, Guanglan Road, 10 min walk",
+  "desc": "A private museum in Zhangjiang known for large retrospectives and installations, in a wide white box with good light.",
+  "tip": "Nothing to see between shows — check WeChat first.",
+  "tags": [
+   "art",
+   "museum",
+   "zhangjiang",
+   "indoor"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.23712906354954,
+  "lon": 121.54070559697237
+ },
+ {
+  "id": "sh-yicang",
+  "name": "Yicang Art Museum",
+  "local": "艺仓美术馆",
+  "cat": "art",
+  "area": "pudong",
+  "grade": 3,
+  "price": 60,
+  "hours": "11:00–19:00 (last entry 18:30)",
+  "closed": "Mondays",
+  "access": "Metro Line 4, Tangqiao, 12 min walk",
+  "desc": "An old coal warehouse on the east bank turned into a museum, keeping the concrete structure and spiral stairs, with a roof terrace facing the Bund.",
+  "tip": "The roof terrace is sometimes open without a ticket; aim for sunset.",
+  "tags": [
+   "art",
+   "museum",
+   "river",
+   "photo"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.232049829576482,
+  "lon": 121.51060683303338
+ },
+ {
+  "id": "sh-expo-mus",
+  "name": "Expo Museum",
+  "local": "世博会博物馆",
+  "cat": "art",
+  "area": "nanpu",
+  "grade": 3,
+  "price": 0,
+  "hours": "09:00–17:00 (last entry 16:15)",
+  "closed": "Mondays",
+  "access": "Metro Line 13, Expo Museum Exit 2, at the door",
+  "desc": "The national museum of the 2010 Shanghai Expo, with pavilion models, film and objects, its exterior clad in red aluminium panels called Windows of Memory.",
+  "tip": "Free and easy to dip into; check the film times on the ground floor.",
+  "tags": [
+   "museum",
+   "free",
+   "expo",
+   "indoor"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.19199412521978,
+  "lon": 121.48552028811596
+ },
+ {
+  "id": "sh-shipyard",
+  "name": "Shipyard 1862",
+  "local": "船厂1862",
+  "cat": "art",
+  "area": "pudong",
+  "grade": 3,
+  "price": 0,
+  "hours": "10:00–22:00",
+  "closed": "None",
+  "access": "Metro Line 4, Pudong Avenue, 10 min walk",
+  "desc": "The hull workshop of the 1862 Shanghai shipyard kept as a cultural complex, with the steel roof and cranes intact and a theatre, restaurants and cafés inside.",
+  "tip": "Look up at the steel frame from the second floor; evening lights on the riverfront make the photo.",
+  "tags": [
+   "architecture",
+   "river",
+   "free",
+   "design"
+  ],
+  "lat": 31.24705188898165,
+  "lon": 121.513616268697
+ },
+ {
+  "id": "sh-fengjing",
+  "name": "Fengjing Old Town",
+  "local": "枫泾古镇",
+  "cat": "outer",
+  "area": "near",
+  "grade": 3,
+  "price": 0,
+  "hours": "08:00–16:30 (streets 24 hours)",
+  "closed": "None",
+  "access": "Bus from Jinshan, 30 min",
+  "desc": "A Ming and Qing water town often called the best preserved near Shanghai, with 29 stone bridges, narrow canals and covered walkways.",
+  "tip": "Arrive before 9:00 to walk it without the boats; shoot down the canal from a bridge.",
+  "tags": [
+   "water town",
+   "free",
+   "day trip",
+   "canal"
+  ],
+  "lat": 30.89517468509874,
+  "lon": 121.01259847206424
+ },
+ {
+  "id": "sh-zhaoji",
+  "name": "Zhaojiabang Old Town",
+  "local": "召稼楼",
+  "cat": "outer",
+  "area": "minhang",
+  "grade": 3,
+  "price": 0,
+  "hours": "08:00–17:00 (streets 24 hours)",
+  "closed": "None",
+  "access": "Metro Line 8 to Shendu Highway, then bus 15 min",
+  "desc": "A Ming village founded by the Zhao family, one of the easiest water towns to reach by metro, with covered walkways and old shops along the canal.",
+  "tip": "The steamed dumpling shop at the entrance is the local specialty; the west walkway is the photo.",
+  "tags": [
+   "water town",
+   "free",
+   "food",
+   "day trip"
+  ],
+  "lat": 31.05525033184518,
+  "lon": 121.55275277462731
+ },
+ {
+  "id": "sh-luodian",
+  "name": "Luodian Old Town",
+  "local": "罗店古镇",
+  "cat": "outer",
+  "area": "zhabei",
+  "grade": 3,
+  "price": 0,
+  "hours": "08:00–17:00 (streets 24 hours)",
+  "closed": "None",
+  "access": "Metro Line 7, Meilan Lake, then bus 15 min",
+  "desc": "A Ming town in the north of Shanghai with a 600-year-old street, Baoshan Temple and stone bridges, and far less tourism than the famous water towns.",
+  "tip": "Baoshan Temple's timber halls are the highlight; the old shop signs at the lane entrance photograph well.",
+  "tags": [
+   "old town",
+   "temple",
+   "free",
+   "day trip"
+  ],
+  "lat": 31.4107688125374,
+  "lon": 121.40133279533941
+ },
+ {
+  "id": "sh-chuansha",
+  "name": "Chuansha Old Town",
+  "local": "川沙古镇",
+  "cat": "outer",
+  "area": "pudong",
+  "grade": 3,
+  "price": 0,
+  "hours": "08:00–17:00 (streets 24 hours)",
+  "closed": "None",
+  "access": "Metro Line 2, Chuansha, 15 min walk",
+  "desc": "The old county seat of Pudong, with Ming and Qing streets, a city god temple and old mansions, two metro stops from Disneyland.",
+  "tip": "Better as the morning after Disney than as a stop before it.",
+  "tags": [
+   "old town",
+   "free",
+   "day trip",
+   "history"
+  ],
+  "lat": 31.192085107169454,
+  "lon": 121.69566919870832
+ },
+ {
+  "id": "sh-hanghai",
+  "name": "China Maritime Museum",
+  "local": "中国航海博物馆",
+  "cat": "outer",
+  "area": "nanhui",
+  "grade": 3,
+  "price": 50,
+  "hours": "09:30–16:00 (last entry 15:30)",
+  "closed": "Mondays",
+  "access": "Metro Line 16, Dishui Lake, then bus 15 min",
+  "desc": "The national maritime museum beside Dishui Lake, with a full-size Zheng He treasure ship model, Chinese navigation history and shipbuilding, in a building shaped like sails.",
+  "tip": "The treasure ship is the centrepiece; with the astronomy museum nearby, pick only two for a day.",
+  "tags": [
+   "museum",
+   "maritime",
+   "family",
+   "day trip"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 30.91237417605498,
+  "lon": 121.90592004950146
+ },
+ {
+  "id": "sh-songhu",
+  "name": "Songhu Battle Memorial",
+  "local": "淞沪抗战纪念馆",
+  "cat": "outer",
+  "area": "zhabei",
+  "grade": 3,
+  "price": 0,
+  "hours": "09:00–16:30",
+  "closed": "Mondays",
+  "access": "Metro Line 3, Songbin Road, then bus 10 min",
+  "desc": "A memorial to the 1937 Battle of Shanghai inside Linjiang Park, with photographs, weapons and testimony from the bloodiest two months of the city's modern history.",
+  "tip": "Free; five minutes' walk from the park gate, and the riverside fort is just beyond.",
+  "tags": [
+   "museum",
+   "history",
+   "free",
+   "war"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.391944249992918,
+  "lon": 121.49553885990044
+ },
+ {
+  "id": "sh-glass",
+  "name": "Shanghai Museum of Glass",
+  "local": "上海玻璃博物馆",
+  "cat": "outer",
+  "area": "zhabei",
+  "grade": 3,
+  "price": 120,
+  "hours": "10:00–17:00 (last entry 16:00)",
+  "closed": "Mondays",
+  "access": "Metro Line 3, Changjiang South Road, 15 min walk",
+  "desc": "A former glass factory kept as a museum, with the furnace and workshop intact, glass art and installations, and glassblowing demonstrations several times a day.",
+  "tip": "Check the demonstration times at the entrance; the lighting is dim, so steady the camera.",
+  "tags": [
+   "museum",
+   "glass",
+   "design",
+   "indoor"
+  ],
+  "closedDows": [
+   1
+  ],
+  "lat": 31.371791806236637,
+  "lon": 121.42535059883406
+ }
+]

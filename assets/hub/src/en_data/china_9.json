@@ -1,0 +1,1742 @@
+[
+ {
+  "id": "qd-zhanqiao",
+  "name": "Zhanqiao Pier",
+  "local": "栈桥",
+  "cat": "heritage",
+  "area": "oldtown",
+  "grade": 1,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간(회란각 08:00~17:00)",
+  "closed": "없음",
+  "access": "Metro 1/3 · Qingdao Station · 동출구 walk 8 min",
+  "desc": "Qingdao's 440 m pier from 1892, ending in the octagonal Huilan Pavilion; winter brings gulls and the best view back to the red roofs of the old town.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.06064,
+  "lon": 120.31461
+ },
+ {
+  "id": "qd-littleqingdao",
+  "name": "Little Qingdao Island",
+  "local": "小青岛",
+  "cat": "nature",
+  "area": "oldtown",
+  "grade": 2,
+  "price": 10,
+  "priceNote": "",
+  "hours": "07:00~18:30(동계 17:30)",
+  "closed": "없음",
+  "access": "Metro 3 · Renmin Huidang · walk 15 min",
+  "desc": "A small island park with a white 1900 lighthouse, 20 minutes on foot and views of the pier and the old town.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.05262845328234,
+  "lon": 120.31895061166918
+ },
+ {
+  "id": "qd-cathedral",
+  "name": "St. Michael's Cathedral",
+  "local": "圣弥厄尔天主教堂",
+  "cat": "heritage",
+  "area": "oldtown",
+  "grade": 1,
+  "price": 10,
+  "priceNote": "",
+  "hours": "08:30~17:00(일요일 미사 시간 제외)",
+  "closed": "없음",
+  "access": "Metro 1/3 · Qingdao Station · walk 12 min",
+  "desc": "The city's largest Catholic church, built in 1934 with twin 56 m spires; the slope below is the classic photo spot.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.06713144662625,
+  "lon": 120.31558445651406
+ },
+ {
+  "id": "qd-christchurch",
+  "name": "Jiangsu Road Church",
+  "local": "江苏路基督教堂",
+  "cat": "heritage",
+  "area": "oldtown",
+  "grade": 2,
+  "price": 10,
+  "priceNote": "",
+  "hours": "08:00~17:00",
+  "closed": "없음",
+  "access": "Metro 3 · Renmin Huidang · walk 8 min",
+  "desc": "A 1910 Lutheran church with a granite bell tower you can climb for a 360-degree view of the old town.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.06508790823561,
+  "lon": 120.32301273335725
+ },
+ {
+  "id": "qd-paul",
+  "name": "St. Paul's Church",
+  "local": "圣保罗教堂",
+  "cat": "heritage",
+  "area": "oldtown",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "08:00~17:00(미사 시간 제외)",
+  "closed": "없음",
+  "access": "Metro 3 · Renmin Huidang · walk 6 min",
+  "desc": "A small 1930s red-brick Anglican church tucked in a lane, quiet and easy to miss.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.07233614478796,
+  "lon": 120.32307188821176
+ },
+ {
+  "id": "qd-xinhaoshan",
+  "name": "Signal Hill Park",
+  "local": "信号山公园",
+  "cat": "heritage",
+  "area": "oldtown",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~20:00(동계 19:00)",
+  "closed": "없음",
+  "access": "Metro 3 · Renmin Huidang · walk 12 min",
+  "desc": "A 98 m hill with a rotating lookout tower; the whole old town, pier and coast fit in one frame. The former German governor's residence at the southern foot is an option on this card.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.06585017170884,
+  "lon": 120.32696613681685
+ },
+ {
+  "id": "qd-xiaoyushan",
+  "name": "Little Fish Hill Park",
+  "local": "小鱼山公园",
+  "cat": "heritage",
+  "area": "oldtown",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~20:00",
+  "closed": "없음",
+  "access": "Metro 3 · Renmin Huidang · walk 15 min",
+  "desc": "A small hill pavilion that frames the No.1 beach on one side and the old town on the other.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.05799354211325,
+  "lon": 120.33135966201489
+ },
+ {
+  "id": "qd-guanhaishan",
+  "name": "Guanhai Hill Park",
+  "local": "观海山公园",
+  "cat": "nature",
+  "area": "oldtown",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~18:00",
+  "closed": "없음",
+  "access": "Metro 3 · Renmin Huidang · walk 8 min",
+  "desc": "A quiet neighbourhood hill with a pavilion and glimpses of the cathedral spires through the trees.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.066933311237754,
+  "lon": 120.31994753166127
+ },
+ {
+  "id": "qd-luxun",
+  "name": "Lu Xun Park",
+  "local": "鲁迅公园",
+  "cat": "nature",
+  "area": "oldtown",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간",
+  "closed": "없음",
+  "access": "Metro 3 · Renmin Huidang · walk 10 min",
+  "desc": "A free seaside park of red rocks and pines, where gulls gather in winter.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.05480203630224,
+  "lon": 120.32730671371522
+ },
+ {
+  "id": "qd-aquarium",
+  "name": "Qingdao Aquarium (1932)",
+  "local": "青岛水族馆",
+  "cat": "nature",
+  "area": "oldtown",
+  "grade": 3,
+  "price": 40,
+  "priceNote": "",
+  "hours": "08:30~17:00",
+  "closed": "없음",
+  "access": "Metro 3 · Renmin Huidang · walk 8 min",
+  "desc": "China's first aquarium, with 1930s tanks and specimen halls in a castle-like red building. The Qingdao Underwater World next door, with its 80 m tunnel, is an option on this card.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.05671486514143,
+  "lon": 120.33082068785751
+ },
+ {
+  "id": "qd-post",
+  "name": "Postal Museum",
+  "local": "青岛邮电博物馆",
+  "cat": "heritage",
+  "area": "oldtown",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "09:30~16:30",
+  "closed": "월요일",
+  "access": "Metro 1/3 · Qingdao Station · walk 6 min",
+  "desc": "A museum in the 1901 German post office; the ground floor still sells stamps and postcards.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.06333,
+  "lon": 120.31661
+ },
+ {
+  "id": "qd-prison",
+  "name": "German Prison Site Museum",
+  "local": "青岛德国监狱旧址博物馆",
+  "cat": "heritage",
+  "area": "oldtown",
+  "grade": 3,
+  "price": 25,
+  "priceNote": "",
+  "hours": "09:00~17:00",
+  "closed": "월요일",
+  "access": "Metro 3 · Renmin Huidang · walk 10 min",
+  "desc": "A preserved 1900 prison with cells and interrogation rooms, a sober look at the colonial and wartime past.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.061237488904005,
+  "lon": 120.32369201625185
+ },
+ {
+  "id": "qd-kangyouwei",
+  "name": "Kang Youwei's Former Residence",
+  "local": "康有为故居",
+  "cat": "heritage",
+  "area": "oldtown",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "09:00~17:00",
+  "closed": "월요일",
+  "access": "Metro 3 · Renmin Huidang · walk 12 min",
+  "desc": "The German-style house where the late-Qing reformer lived in the 1920s, with his study and calligraphy.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.05971773805419,
+  "lon": 120.33419479448256
+ },
+ {
+  "id": "qd-dabaodao",
+  "name": "Dabaodao Quarter",
+  "local": "大鲍岛文化休闲街区",
+  "cat": "art",
+  "area": "oldtown",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "거리 24시간(상점 10:00~21:00)",
+  "closed": "없음",
+  "access": "Metro 1/3 · Qingdao Station · walk 8 min",
+  "desc": "A 1900s Chinese merchant quarter regrown since 2022 with bookshops, cafés and small galleries.",
+  "tip": "",
+  "tags": [
+   "art"
+  ],
+  "lat": 36.07276326721565,
+  "lon": 120.31926802547883
+ },
+ {
+  "id": "qd-zhongshan",
+  "name": "Zhongshan Road",
+  "local": "中山路",
+  "cat": "art",
+  "area": "oldtown",
+  "grade": 1,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간(상점 10:00~22:00)",
+  "closed": "없음",
+  "access": "Metro 1/3 · Qingdao Station · walk 3 min",
+  "desc": "The 1.3 km main shopping street from the railway station to the pier, busiest after dark.",
+  "tip": "",
+  "tags": [
+   "art"
+  ],
+  "lat": 36.06759563160035,
+  "lon": 120.31325801360438
+ },
+ {
+  "id": "qd-pichaiyuan",
+  "name": "Pichaiyuan",
+  "local": "劈柴院",
+  "cat": "cafe",
+  "area": "oldtown",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "10:00~22:00(야시장 17:00~)",
+  "closed": "없음",
+  "access": "Metro 1/3 · Qingdao Station · walk 8 min",
+  "desc": "A narrow old food lane trading since 1902: grilled seafood, potstickers, pancakes and beer.",
+  "tip": "",
+  "tags": [
+   "cafe"
+  ],
+  "lat": 36.07105,
+  "lon": 120.31301
+ },
+ {
+  "id": "qd-tianhou",
+  "name": "Tianhou Temple",
+  "local": "青岛天后宫",
+  "cat": "heritage",
+  "area": "oldtown",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "09:00~17:00",
+  "closed": "월요일",
+  "access": "Metro 3 · Renmin Huidang · walk 6 min",
+  "desc": "A 1476 temple to the sea goddess, one of the oldest wooden buildings in the city, now a folk museum.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.061220291300685,
+  "lon": 120.32222442217595
+ },
+ {
+  "id": "qd-qingdaoshan",
+  "name": "Qingdao Hill WWI Site Park",
+  "local": "青岛山一战遗址公园",
+  "cat": "heritage",
+  "area": "oldtown",
+  "grade": 3,
+  "price": 60,
+  "priceNote": "",
+  "hours": "09:00~17:00",
+  "closed": "월요일",
+  "access": "Metro 3 · Renmin Huidang · walk 15 min",
+  "desc": "German trenches and gun emplacements from the 1914 siege, with views over the old town and port.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.069338596300284,
+  "lon": 120.33786778010376
+ },
+ {
+  "id": "qd-badaguan",
+  "name": "Badaguan",
+  "local": "八大关",
+  "cat": "heritage",
+  "area": "badaguan",
+  "grade": 1,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간(일부 건물 09:00~17:00)",
+  "closed": "없음",
+  "access": "Metro 3 · Zhongshan Park · walk 10 min",
+  "desc": "Some 200 villas from the 1920s–30s on eight tree-lined streets named after passes; best walked in autumn. Huashilou, the Princess House, the Butterfly House and No. 2 Beach all sit inside the district and are options on this card.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.05379,
+  "lon": 120.34565
+ },
+ {
+  "id": "qd-beach1",
+  "name": "No.1 Bathing Beach",
+  "local": "第一海水浴场",
+  "cat": "nature",
+  "area": "badaguan",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간(수영 7~9월)",
+  "closed": "없음",
+  "access": "Metro 3 · Huiqian Square · walk 5 min",
+  "desc": "Qingdao's oldest beach, laid out in the 1900s; swimming only July–September, gulls and surf in winter.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.05720690536919,
+  "lon": 120.33493383686243
+ },
+ {
+  "id": "qd-taipingjiao",
+  "name": "Taiping Cape Park",
+  "local": "太平角公园",
+  "cat": "nature",
+  "area": "badaguan",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~21:00",
+  "closed": "없음",
+  "access": "Metro 3 · Zhongshan Park · walk 18 min",
+  "desc": "A grassy cape with pine paths and sunset views toward May Fourth Square.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.05306240930833,
+  "lon": 120.35467403083648
+ },
+ {
+  "id": "qd-taipingshan",
+  "name": "Taiping Hill Park",
+  "local": "太平山中央公园",
+  "cat": "nature",
+  "area": "badaguan",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~21:00",
+  "closed": "없음",
+  "access": "Metro 3 · Zhongshan Park · walk 12 min",
+  "desc": "A city hill park with decks looking over the old town roofs and the eastern skyline. Zhongshan Park and Baihua Garden adjoin the park and are options on this card.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.06536,
+  "lon": 120.34939
+ },
+ {
+  "id": "qd-may4",
+  "name": "May Fourth Square",
+  "local": "五四广场",
+  "cat": "heritage",
+  "area": "east",
+  "grade": 1,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간(조명 18:00~22:00)",
+  "closed": "없음",
+  "access": "Metro 2/3 · May Fourth Square · walk 5 min",
+  "desc": "The seafront square with the red 'May Wind' sculpture, named for the 1919 movement that began over Qingdao.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.061757579826256,
+  "lon": 120.37962880843592
+ },
+ {
+  "id": "qd-aofan",
+  "name": "Olympic Sailing Centre",
+  "local": "青岛奥林匹克帆船中心",
+  "cat": "heritage",
+  "area": "east",
+  "grade": 1,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간(시설별 상이)",
+  "closed": "없음",
+  "access": "Metro 2 · Yan'erdao Road · walk 10 min",
+  "desc": "The 2008 Olympic sailing harbour, now a marina promenade with yachts and the SCO conference hall. The Olympic Sailing Museum inside the centre is an option on this card.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.0557,
+  "lon": 120.39114
+ },
+ {
+  "id": "qd-sco",
+  "name": "Qingdao International Conference Centre",
+  "local": "青岛国际会议中心",
+  "cat": "heritage",
+  "area": "east",
+  "grade": 3,
+  "price": 30,
+  "priceNote": "",
+  "hours": "09:00~17:00",
+  "closed": "행사 시 휴관",
+  "access": "Metro 2 · Yan'erdao Road · walk 12 min",
+  "desc": "The 2018 SCO summit venue, open for guided visits outside event days.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.05485,
+  "lon": 120.39028
+ },
+ {
+  "id": "qd-shilaoren",
+  "name": "Shilaoren Beach",
+  "local": "石老人海水浴场",
+  "cat": "nature",
+  "area": "east",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간(수영 7~9월)",
+  "closed": "없음",
+  "access": "Metro 2 · Shilaoren · walk 8 min",
+  "desc": "A 3 km beach with the 'Old Stone Man' rock offshore; strong surf and surfers.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.09065,
+  "lon": 120.4634
+ },
+ {
+  "id": "qd-polar",
+  "name": "Polar Ocean World",
+  "local": "青岛极地海洋世界",
+  "cat": "nature",
+  "area": "east",
+  "grade": 3,
+  "price": 240,
+  "priceNote": "",
+  "hours": "08:30~17:00",
+  "closed": "없음",
+  "access": "Metro 2 · 하이안루 · walk 12 min",
+  "desc": "An indoor aquarium with belugas, penguins and a dolphin show, good on a cold or wet day.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.0685181815759,
+  "lon": 120.43463524744126
+ },
+ {
+  "id": "qd-sculpture",
+  "name": "Qingdao Sculpture Park",
+  "local": "青岛雕塑园",
+  "cat": "art",
+  "area": "east",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간",
+  "closed": "없음",
+  "access": "Metro 2 · Yan'erdao Road · walk 15 min",
+  "desc": "An open-air sculpture park on the coastal cliffs, free and seldom crowded.",
+  "tip": "",
+  "tags": [
+   "art"
+  ],
+  "lat": 36.0765,
+  "lon": 120.44596
+ },
+ {
+  "id": "qd-fushan",
+  "name": "Fushan Hill",
+  "local": "浮山",
+  "cat": "nature",
+  "area": "east",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "05:00~18:00",
+  "closed": "없음",
+  "access": "Metro 2 · Shilaoren · taxi 10 min",
+  "desc": "A ridge walk over eastern Qingdao with city and sea views; several trailheads, 1–3 hours.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.08944,
+  "lon": 120.43318
+ },
+ {
+  "id": "qd-yanerdao",
+  "name": "Yan'erdao Park",
+  "local": "燕儿岛山公园",
+  "cat": "nature",
+  "area": "east",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~21:00",
+  "closed": "없음",
+  "access": "Metro 2 · Yan'erdao Road · walk 5 min",
+  "desc": "A small coastal hill park with decks facing May Fourth Square and the marina, good at sunset.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.0567779044926,
+  "lon": 120.40016858566266
+ },
+ {
+  "id": "qd-cruise",
+  "name": "Qingdao Cruise Terminal",
+  "local": "青岛国际邮轮母港",
+  "cat": "outer",
+  "area": "east",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "터미널 09:00~17:00",
+  "closed": "없음",
+  "access": "Metro 2 · 타이산루 · taxi 10 min",
+  "desc": "The old wharf turned cruise terminal, with ferries to Japan and Korea and a view over the port.",
+  "tip": "",
+  "tags": [
+   "outer"
+  ],
+  "lat": 36.07771542362414,
+  "lon": 120.32803314221327
+ },
+ {
+  "id": "qd-mice",
+  "name": "Qingdao International Convention Centre",
+  "local": "青岛国际会展中心",
+  "cat": "outer",
+  "area": "east",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "전시 일정에 따름",
+  "closed": "없음",
+  "access": "Metro 2 · Miaoling Road · walk 10 min",
+  "desc": "The city's main exhibition venue in Laoshan; hotel rates rise during big fairs.",
+  "tip": "",
+  "tags": [
+   "outer"
+  ],
+  "lat": 36.10433,
+  "lon": 120.46808
+ },
+ {
+  "id": "qd-museum",
+  "name": "Qingdao Municipal Museum",
+  "local": "青岛市博物馆",
+  "cat": "heritage",
+  "area": "east",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "09:00~16:30",
+  "closed": "월요일",
+  "access": "Metro 2 · Miaoling Road · walk 12 min",
+  "desc": "Buddhist sculpture, ceramics and colonial-era documents from the city's history; free, closed Mondays.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.1007,
+  "lon": 120.459
+ },
+ {
+  "id": "qd-art",
+  "name": "Qingdao Art Museum",
+  "local": "青岛市美术馆",
+  "cat": "art",
+  "area": "east",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "09:00~17:00",
+  "closed": "월요일",
+  "access": "Metro 3 · Renmin Huidang · walk 10 min",
+  "desc": "A Roman-style old building on an old-town hill, showing rotating exhibitions only.",
+  "tip": "",
+  "tags": [
+   "art"
+  ],
+  "lat": 36.063,
+  "lon": 120.3277
+ },
+ {
+  "id": "qd-laoshan",
+  "name": "Laoshan Scenic Area",
+  "local": "崂山风景区",
+  "cat": "nature",
+  "area": "laoshan",
+  "grade": 1,
+  "price": 90,
+  "priceNote": "",
+  "hours": "07:00~17:30(동계 07:30~17:00)",
+  "closed": "없음",
+  "access": "Metro 4 · Dahedong · 관광차 20 min",
+  "desc": "China's only coastal mountain park: five separate routes (Taiqing, Yangkou, Huayan, Beijiushui, Jufeng), one per day.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.14221432015789,
+  "lon": 120.59706698581209
+ },
+ {
+  "id": "qd-taiqing",
+  "name": "Laoshan Taiqing Palace",
+  "local": "太清宫",
+  "cat": "heritage",
+  "area": "laoshan",
+  "grade": 2,
+  "price": 27,
+  "priceNote": "",
+  "hours": "08:00~17:00",
+  "closed": "없음",
+  "access": "Metro 4 · Dahedong · 관광차 15 min",
+  "desc": "A Taoist temple with 1,000-year-old ginkgoes and Song–Yuan inscriptions, facing the sea (¥27 extra).",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.13997179115158,
+  "lon": 120.67230859903752
+ },
+ {
+  "id": "qd-yangkou",
+  "name": "Laoshan Yangkou",
+  "local": "仰口风景区",
+  "cat": "nature",
+  "area": "laoshan",
+  "grade": 2,
+  "price": 60,
+  "priceNote": "",
+  "hours": "07:00~17:30(동계 16:30 마감)",
+  "closed": "없음",
+  "access": "Metro 11 · Miaoling Road · bus 30 min",
+  "desc": "The northern coastal route: a cable car, a cave passage and a summit over Yangkou beach. Huyan Temple on the same cable-car line is an option on this card.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.2255584304679,
+  "lon": 120.65188362312485
+ },
+ {
+  "id": "qd-beijiushui",
+  "name": "Laoshan Beijiushui",
+  "local": "北九水",
+  "cat": "nature",
+  "area": "laoshan",
+  "grade": 2,
+  "price": 60,
+  "priceNote": "",
+  "hours": "07:00~17:00(동계 16:00 마감)",
+  "closed": "없음",
+  "access": "Metro 11 · Beijiushui · 관광차 15 min",
+  "desc": "The valley route with nine pools and waterfalls; the only Laoshan route without a sea view.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.21514,
+  "lon": 120.59411
+ },
+ {
+  "id": "qd-jufeng",
+  "name": "Laoshan Jufeng",
+  "local": "巨峰游览区",
+  "cat": "nature",
+  "area": "laoshan",
+  "grade": 3,
+  "price": 120,
+  "priceNote": "",
+  "hours": "07:00~17:00",
+  "closed": "없음",
+  "access": "Metro 4 · Dahedong · 관광차 20 min",
+  "desc": "The 1,132 m main peak, 4–5 hours return, with the widest view over the coast.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.13447068072831,
+  "lon": 120.58184664107162
+ },
+ {
+  "id": "qd-zhanshan",
+  "name": "Zhanshan Temple",
+  "local": "湛山寺",
+  "cat": "heritage",
+  "area": "laoshan",
+  "grade": 2,
+  "price": 10,
+  "priceNote": "",
+  "hours": "08:00~16:30",
+  "closed": "없음",
+  "access": "Metro 2 · 잔산스 · walk 5 min",
+  "desc": "The city's largest Buddhist temple, on a hill near the coast, with a famous noodle refectory.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.06464313545684,
+  "lon": 120.35882740693177
+ },
+ {
+  "id": "qd-shazikou",
+  "name": "Shazikou",
+  "local": "沙子口",
+  "cat": "nature",
+  "area": "laoshan",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간",
+  "closed": "없음",
+  "access": "Metro 4 · 사자커 · walk 15 min",
+  "desc": "A fishing-village beach under Laoshan with nets, boats and cheap seafood restaurants.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.1159,
+  "lon": 120.54143
+ },
+ {
+  "id": "qd-laoshan-tea",
+  "name": "Wanggezhuang Tea Fields",
+  "local": "王哥庄",
+  "cat": "cafe",
+  "area": "laoshan",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "차밭 09:00~17:00",
+  "closed": "없음",
+  "access": "Metro 11 · Miaoling Road · bus 30 min",
+  "desc": "The tea-growing village at the foot of Laoshan, with farm tastings and big steamed buns.",
+  "tip": "",
+  "tags": [
+   "cafe"
+  ],
+  "lat": 36.27151105771636,
+  "lon": 120.63596743656407
+ },
+ {
+  "id": "qd-qingshan-village",
+  "name": "Qingshan Fishing Village",
+  "local": "青山渔村",
+  "cat": "cafe",
+  "area": "laoshan",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "마을 24시간(식당 10:00~20:00)",
+  "closed": "없음",
+  "access": "Metro 4 · Dahedong · bus 30 min",
+  "desc": "A red-roofed village stacked on the slope below the Taiqing route, facing boats and kelp farms.",
+  "tip": "",
+  "tags": [
+   "cafe"
+  ],
+  "lat": 36.148448943071834,
+  "lon": 120.68327369209732
+ },
+ {
+  "id": "qd-yangkou-beach",
+  "name": "Yangkou Beach",
+  "local": "仰口海水浴场",
+  "cat": "nature",
+  "area": "laoshan",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간(수영 7~9월)",
+  "closed": "없음",
+  "access": "Metro 11 · Miaoling Road · bus 30 min",
+  "desc": "The beach at the Yangkou gate, with Laoshan peaks rising behind the sand.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.243892070154004,
+  "lon": 120.66877605504982
+ },
+ {
+  "id": "qd-beer",
+  "name": "Tsingtao Beer Museum",
+  "local": "青岛啤酒博物馆",
+  "cat": "heritage",
+  "area": "sibei",
+  "grade": 1,
+  "price": 60,
+  "priceNote": "",
+  "hours": "08:30~17:30(동계 16:30 입장 마감)",
+  "closed": "없음",
+  "access": "Metro 2 · Taidong · walk 10 min",
+  "desc": "The 1903 brewery site: halls A and B, the old brewhouse and two beers with the ¥60 ticket. The beer street along Dengzhou Road in front of the museum is an option on this card.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.07885853165979,
+  "lon": 120.34210997938322
+ },
+ {
+  "id": "qd-taidong",
+  "name": "Taidong Pedestrian Street",
+  "local": "台东步行街",
+  "cat": "cafe",
+  "area": "sibei",
+  "grade": 1,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "10:00~23:00(노점 17:00~)",
+  "closed": "없음",
+  "access": "Metro 2 · Taidong · walk 5 min",
+  "desc": "The liveliest shopping and night-market quarter, with skewers and seafood from ¥10–30. The Taidong 3rd Road shopping core is an option on this card.",
+  "tip": "",
+  "tags": [
+   "cafe"
+  ],
+  "lat": 36.08058794138969,
+  "lon": 120.35358266675972
+ },
+ {
+  "id": "qd-yingkou",
+  "name": "Yingkou Road Market",
+  "local": "营口路市场",
+  "cat": "cafe",
+  "area": "sibei",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "05:00~20:00",
+  "closed": "없음",
+  "access": "Metro 1 · Taidong · walk 10 min",
+  "desc": "A local wet market where you buy seafood by weight and have a nearby kitchen cook it.",
+  "tip": "",
+  "tags": [
+   "cafe"
+  ],
+  "lat": 36.08716271711209,
+  "lon": 120.36966328850833
+ },
+ {
+  "id": "qd-tuandao",
+  "name": "Tuandao Market",
+  "local": "团岛农贸市场",
+  "cat": "cafe",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "05:00~18:00",
+  "closed": "없음",
+  "access": "Metro 1 · Tuandao · walk 5 min",
+  "desc": "A big market by the western harbour; the morning catch arrives early.",
+  "tip": "",
+  "tags": [
+   "cafe"
+  ],
+  "lat": 36.06050025677542,
+  "lon": 120.29353486609946
+ },
+ {
+  "id": "qd-nanshan-market",
+  "name": "Nanshan Market",
+  "local": "南山市场",
+  "cat": "cafe",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~18:00",
+  "closed": "없음",
+  "access": "Metro 2 · Taidong · walk 12 min",
+  "desc": "A neighbourhood market near Taidong for seafood, fruit and spices at local prices.",
+  "tip": "",
+  "tags": [
+   "cafe"
+  ],
+  "lat": 36.07993612003222,
+  "lon": 120.3488794741938
+ },
+ {
+  "id": "qd-sifang",
+  "name": "Sifang Road Market",
+  "local": "四方路市场",
+  "cat": "cafe",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~19:00",
+  "closed": "없음",
+  "access": "Metro 3 · Qingdao Station · walk 10 min",
+  "desc": "A small old-town market with pickles, dumpling wrappers and breakfast stalls.",
+  "tip": "",
+  "tags": [
+   "cafe"
+  ],
+  "lat": 36.07013031923097,
+  "lon": 120.31582377232313
+ },
+ {
+  "id": "qd-wine-museum",
+  "name": "Qingdao Wine Museum",
+  "local": "青岛葡萄酒博物馆",
+  "cat": "heritage",
+  "area": "sibei",
+  "grade": 3,
+  "price": 50,
+  "priceNote": "",
+  "hours": "09:00~17:00",
+  "closed": "월요일",
+  "access": "Metro 1 · Taidong · taxi 10 min",
+  "desc": "A wine museum in a converted air-raid shelter, with tastings on some tickets.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.07232,
+  "lon": 120.34283
+ },
+ {
+  "id": "qd-tobacco",
+  "name": "Tobacco Museum",
+  "local": "青岛烟草博物馆",
+  "cat": "heritage",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "09:00~16:30",
+  "closed": "월요일",
+  "access": "Metro 2 · Taidong · walk 15 min",
+  "desc": "A small free museum in an old tobacco factory, 30 minutes.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.087790953929,
+  "lon": 120.33970289821727
+ },
+ {
+  "id": "qd-lichun",
+  "name": "Licun Night Market",
+  "local": "李村夜市",
+  "cat": "cafe",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "17:00~23:00",
+  "closed": "없음",
+  "access": "Metro 2 · Licun · walk 5 min",
+  "desc": "A big northern night market with more locals than tourists and lower prices.",
+  "tip": "",
+  "tags": [
+   "cafe"
+  ],
+  "lat": 36.16525788442584,
+  "lon": 120.41793403181784
+ },
+ {
+  "id": "qd-lc-park",
+  "name": "Licang Culture Park",
+  "local": "李沧文化公园",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~21:00",
+  "closed": "없음",
+  "access": "Metro 3 · Licun · walk 10 min",
+  "desc": "A district park with a lake and paths, quiet except for evening dancing.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.168286817554566,
+  "lon": 120.41745303761743
+ },
+ {
+  "id": "qd-shibo",
+  "name": "Qingdao Expo Park",
+  "local": "青岛世博园",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "09:00~17:00",
+  "closed": "없음",
+  "access": "Metro 11 · Shiboyuan · walk 5 min",
+  "desc": "The 2014 horticultural expo site, now a free park with national gardens and glasshouses.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.199232430767736,
+  "lon": 120.4984145233788
+ },
+ {
+  "id": "qd-baiguoshan",
+  "name": "Baiguo Hill",
+  "local": "百果山",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~18:00",
+  "closed": "없음",
+  "access": "Metro 11 · Shiboyuan · taxi 10 min",
+  "desc": "Orchards and trails behind the expo park; blossoms in spring, fruit in autumn.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.19544,
+  "lon": 120.50508
+ },
+ {
+  "id": "qd-fangte",
+  "name": "Fantawild Dreamland",
+  "local": "青岛方特梦幻王国",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 3,
+  "price": 240,
+  "priceNote": "",
+  "hours": "09:30~17:30(성수기 연장)",
+  "closed": "없음",
+  "access": "Metro 1 · Taidong · taxi 30 min",
+  "desc": "A Chinese animation theme park with rides and parades, 40 minutes north of the centre.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.30671617506254,
+  "lon": 120.391370227102
+ },
+ {
+  "id": "qd-chengyang",
+  "name": "Chengyang Korea Town",
+  "local": "城阳区 韩国城",
+  "cat": "outer",
+  "area": "sibei",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "10:00~22:00",
+  "closed": "없음",
+  "access": "Metro 1 · Chengyang · taxi 10 min",
+  "desc": "Qingdao's main Korean-business district, with Korean restaurants, marts and clinics. The Chengyang night market in the centre is an option on this card.",
+  "tip": "",
+  "tags": [
+   "outer"
+  ],
+  "lat": 36.30709616919299,
+  "lon": 120.39113018196329
+ },
+ {
+  "id": "qd-airport",
+  "name": "Jiaodong International Airport",
+  "local": "青岛胶东国际机场",
+  "cat": "outer",
+  "area": "sibei",
+  "grade": 1,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간",
+  "closed": "없음",
+  "access": "Metro 8 · Jiaodong Airport · 역 바로",
+  "desc": "Qingdao's airport since 2021, 50 minutes from downtown on Metro Line 8.",
+  "tip": "",
+  "tags": [
+   "outer"
+  ],
+  "lat": 36.35954,
+  "lon": 120.08706
+ },
+ {
+  "id": "qd-north",
+  "name": "Qingdao North Station",
+  "local": "青岛北站",
+  "cat": "outer",
+  "area": "sibei",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "05:00~24:00",
+  "closed": "없음",
+  "access": "Metro 1 · Qingdao North · 역 바로",
+  "desc": "The high-speed rail gateway for Beijing and Shanghai, on Metro Lines 1, 3 and 8.",
+  "tip": "",
+  "tags": [
+   "outer"
+  ],
+  "lat": 36.16937,
+  "lon": 120.37164
+ },
+ {
+  "id": "qd-station",
+  "name": "Qingdao Station",
+  "local": "青岛站",
+  "cat": "outer",
+  "area": "oldtown",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "05:00~24:00",
+  "closed": "없음",
+  "access": "Metro 1 · Qingdao Station · 역 바로",
+  "desc": "The old German-era station at the edge of the old town, five minutes from the pier.",
+  "tip": "",
+  "tags": [
+   "outer"
+  ],
+  "lat": 36.064048141187925,
+  "lon": 120.30671802989099
+ },
+ {
+  "id": "qd-jimogucheng",
+  "name": "Jimo Old City",
+  "local": "即墨古城",
+  "cat": "heritage",
+  "area": "sibei",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간(상점 10:00~21:00)",
+  "closed": "없음",
+  "access": "Metro 1 · Jimo · taxi 15 min",
+  "desc": "A 2018 reconstruction of the 1,400-year-old walled town, best after dark.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 36.38849,
+  "lon": 120.46297
+ },
+ {
+  "id": "qd-jimo-hotspring",
+  "name": "Jimo Hot Springs",
+  "local": "即墨温泉",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 3,
+  "price": 150,
+  "priceNote": "",
+  "hours": "10:00~22:00",
+  "closed": "없음",
+  "access": "Metro 11 · Jimo · taxi 20 min",
+  "desc": "A cluster of seawater hot-spring resorts, popular in winter.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.44508583276272,
+  "lon": 120.65049452737217
+ },
+ {
+  "id": "qd-haiquan",
+  "name": "Haiquan Bay Hot Spring",
+  "local": "海泉湾温泉",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 3,
+  "price": 180,
+  "priceNote": "",
+  "hours": "10:00~23:00",
+  "closed": "없음",
+  "access": "Metro 11 · Jimo · 셔틀 15 min",
+  "desc": "A seaside hot-spring resort with outdoor pools and a hotel.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.38897965651569,
+  "lon": 120.44205026800327
+ },
+ {
+  "id": "qd-tianheng",
+  "name": "Tianheng Island",
+  "local": "田横岛",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "08:00~17:00(배편 시간)",
+  "closed": "없음",
+  "access": "Metro 1 · Jimo · taxi 40 min",
+  "desc": "A quiet island 20 minutes by ferry, with fishing villages and beaches.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.41939798670703,
+  "lon": 120.96452653124443
+ },
+ {
+  "id": "qd-jiaozhou",
+  "name": "Jiaozhou Shaohai",
+  "local": "胶州 少海",
+  "cat": "outer",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간",
+  "closed": "없음",
+  "access": "Metro 8 · Jiaozhou · taxi 15 min",
+  "desc": "A lake park in the Jiaozhou new town, 40 minutes by Metro Line 8.",
+  "tip": "",
+  "tags": [
+   "outer"
+  ],
+  "lat": 36.283862949738946,
+  "lon": 120.02026475163828
+ },
+ {
+  "id": "qd-jiaozhou-bay",
+  "name": "Jiaozhou Bay Bridge",
+  "local": "胶州湾大桥",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간",
+  "closed": "없음",
+  "access": "Metro 8 · Jiaozhou · taxi 20 min",
+  "desc": "The 36 km sea bridge to Huangdao, best crossed by car at sunset.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.16278,
+  "lon": 120.25349
+ },
+ {
+  "id": "qd-loushan",
+  "name": "Loushan Park",
+  "local": "娄山公园",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~20:00",
+  "closed": "없음",
+  "access": "Metro 1 · Licun · taxi 10 min",
+  "desc": "A small hill park in Licang with a pavilion over the city.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.197862630166014,
+  "lon": 120.38277318742671
+ },
+ {
+  "id": "qd-beiling",
+  "name": "Beiling Hill Forest Park",
+  "local": "北岭山森林公园",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~18:00",
+  "closed": "없음",
+  "access": "Metro 1 · Taidong · taxi 10 min",
+  "desc": "A wooded park behind Shibei with trails and a lookout.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.120292867006,
+  "lon": 120.36387566304515
+ },
+ {
+  "id": "qd-golf",
+  "name": "Qingdao International Golf Club",
+  "local": "青岛国际高尔夫俱乐部",
+  "cat": "outer",
+  "area": "laoshan",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~18:00",
+  "closed": "없음",
+  "access": "Metro 2 · Miaoling Road · taxi 15 min",
+  "desc": "An 18-hole course at the foot of Laoshan, popular with business golf.",
+  "tip": "",
+  "tags": [
+   "outer"
+  ],
+  "lat": 36.12720472770159,
+  "lon": 120.48310914430907
+ },
+ {
+  "id": "qd-linghaigolf",
+  "name": "Linghai Golf",
+  "local": "青岛嶺海高尔夫",
+  "cat": "outer",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "06:00~18:00",
+  "closed": "없음",
+  "access": "Metro 11 · Jimo · taxi 15 min",
+  "desc": "A 36-hole seaside course in Jimo with a resort and hot springs.",
+  "tip": "",
+  "tags": [
+   "outer"
+  ],
+  "lat": 36.43670207152437,
+  "lon": 120.71107127343501
+ },
+ {
+  "id": "qd-pingdu",
+  "name": "Daze Mountain",
+  "local": "大泽山",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 3,
+  "price": 40,
+  "priceNote": "",
+  "hours": "08:00~17:00",
+  "closed": "없음",
+  "access": "Pingdu · bus 1시간 30 min",
+  "desc": "Orchards, crags and trails in Pingdu, 1.5 hours from the city.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.98544,
+  "lon": 120.0028
+ },
+ {
+  "id": "qd-laixi",
+  "name": "Laixi Lake",
+  "local": "莱西湖",
+  "cat": "nature",
+  "area": "sibei",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "08:00~18:00",
+  "closed": "없음",
+  "access": "Laixi · bus 1시간 30 min",
+  "desc": "A reservoir lake with paths and birdlife, 1.5 hours out.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 36.88763655567922,
+  "lon": 120.51288356617569
+ },
+ {
+  "id": "qd-jinshatan",
+  "name": "Golden Sand Beach",
+  "local": "金沙滩",
+  "cat": "nature",
+  "area": "huangdao",
+  "grade": 1,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간(수영 7~9월)",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · walk 15 min",
+  "desc": "Huangdao's 3.5 km beach, the best sand in Qingdao, reached on Metro Line 13.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 35.96072,
+  "lon": 120.24084
+ },
+ {
+  "id": "qd-yinshatan",
+  "name": "Silver Sand Beach",
+  "local": "银沙滩",
+  "cat": "nature",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · taxi 10 min",
+  "desc": "A quieter beach west of Golden Sand, with resorts and few facilities.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 35.92202,
+  "lon": 120.20192
+ },
+ {
+  "id": "qd-tangdaowan",
+  "name": "Tangdao Bay Park",
+  "local": "唐岛湾滨海公园",
+  "cat": "nature",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · taxi 10 min",
+  "desc": "A seafront park of mudflats, reeds and boardwalks in Huangdao.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 35.91991,
+  "lon": 120.17025
+ },
+ {
+  "id": "qd-citybalcony",
+  "name": "City Balcony",
+  "local": "城市阳台",
+  "cat": "nature",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · taxi 10 min",
+  "desc": "A long viewing deck over the Huangdao shore, a sunset spot.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 35.87228135155676,
+  "lon": 120.04113039012907
+ },
+ {
+  "id": "qd-dongfangyingdu",
+  "name": "Oriental Movie Metropolis",
+  "local": "东方影都",
+  "cat": "art",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "10:00~22:00(스튜디오 투어 별도)",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · taxi 10 min",
+  "desc": "A large film-studio complex in Huangdao, with tours of some sound stages.",
+  "tip": "",
+  "tags": [
+   "art"
+  ],
+  "lat": 35.91028054519354,
+  "lon": 120.10597123542509
+ },
+ {
+  "id": "qd-film-museum",
+  "name": "Qingdao Film Museum",
+  "local": "青岛电影博物馆",
+  "cat": "art",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 40,
+  "priceNote": "",
+  "hours": "09:00~17:00",
+  "closed": "월요일",
+  "access": "Metro 13 · 진사탐 · taxi 10 min",
+  "desc": "A museum of Chinese cinema and shooting technology inside the studio complex.",
+  "tip": "",
+  "tags": [
+   "art"
+  ],
+  "lat": 35.905682253580956,
+  "lon": 120.08964709935559
+ },
+ {
+  "id": "qd-shell",
+  "name": "Qingdao Shell Museum",
+  "local": "青岛贝壳博物馆",
+  "cat": "heritage",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 50,
+  "priceNote": "",
+  "hours": "09:00~17:00",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · taxi 10 min",
+  "desc": "Ten thousand shells, fossils and shell crafts, a good rainy-day stop.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 35.94787250636826,
+  "lon": 120.19608004056253
+ },
+ {
+  "id": "qd-dazhushan",
+  "name": "Dazhu Mountain",
+  "local": "大珠山",
+  "cat": "nature",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 40,
+  "priceNote": "",
+  "hours": "08:00~17:00",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · taxi 20 min",
+  "desc": "Azaleas in spring, maples in autumn, and a sea view from the top.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 35.81571,
+  "lon": 119.98399
+ },
+ {
+  "id": "qd-langyatai",
+  "name": "Langyatai",
+  "local": "琅琊台",
+  "cat": "heritage",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 50,
+  "priceNote": "",
+  "hours": "08:00~17:00",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · taxi 30 min",
+  "desc": "A coastal terrace where Qin Shi Huang is said to have climbed; the view is the point.",
+  "tip": "",
+  "tags": [
+   "heritage"
+  ],
+  "lat": 35.64631,
+  "lon": 119.89611
+ },
+ {
+  "id": "qd-linghsandao",
+  "name": "Lingshan Island",
+  "local": "灵山岛",
+  "cat": "nature",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 50,
+  "priceNote": "",
+  "hours": "08:00~17:00(배편)",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · taxi 40 min",
+  "desc": "An undeveloped island 40 minutes by ferry with cliffs and fishing villages.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 35.763684112770385,
+  "lon": 120.16537374025297
+ },
+ {
+  "id": "qd-cangmashan",
+  "name": "Cangma Mountain",
+  "local": "藏马山",
+  "cat": "nature",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 60,
+  "priceNote": "",
+  "hours": "08:30~17:00",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · taxi 30 min",
+  "desc": "A mountain resort area with skiing, hot springs and a ski hotel.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 35.78517,
+  "lon": 119.75501
+ },
+ {
+  "id": "qd-forestzoo",
+  "name": "Qingdao Forest Wildlife Park",
+  "local": "青岛森林野生动物世界",
+  "cat": "nature",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 100,
+  "priceNote": "",
+  "hours": "08:30~17:00",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · taxi 20 min",
+  "desc": "A drive-through and walk-through zoo in the Huangdao hills.",
+  "tip": "",
+  "tags": [
+   "nature"
+  ],
+  "lat": 35.98101,
+  "lon": 120.05253
+ },
+ {
+  "id": "qd-xihaian",
+  "name": "West Coast New Area",
+  "local": "青岛西海岸新区",
+  "cat": "outer",
+  "area": "huangdao",
+  "grade": 2,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "24시간",
+  "closed": "없음",
+  "access": "Metro 13 · Jinshatan · 지하철",
+  "desc": "Huangdao's new city: hotels, beaches and industry, 50 minutes from downtown on Line 13.",
+  "tip": "",
+  "tags": [
+   "outer"
+  ],
+  "lat": 35.9604736306889,
+  "lon": 120.19268879300023
+ },
+ {
+  "id": "qd-west-art",
+  "name": "West Coast Art Museum",
+  "local": "西海岸美术馆",
+  "cat": "art",
+  "area": "huangdao",
+  "grade": 3,
+  "price": 0,
+  "priceNote": "Free",
+  "hours": "09:00~17:00",
+  "closed": "월요일",
+  "access": "Metro 13 · Jinshatan · taxi 10 min",
+  "desc": "A free public gallery in the new town with rotating shows.",
+  "tip": "",
+  "tags": [
+   "art"
+  ],
+  "lat": 35.94805669637305,
+  "lon": 120.19265999166771
+ }
+]

@@ -15,7 +15,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT.parent / "build" / "en_data"
+# English guide source (meta + place files) lives inside the repo, so a fresh clone
+# can rebuild every English guide page without anything from the workspace
+DATA = ROOT / "assets" / "hub" / "src" / "en_data"
 SITE = "https://opennoteworks.com"
 ADS = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
        '?client=ca-pub-6474545957773014" crossorigin="anonymous"></script>')
