@@ -54,6 +54,109 @@ def strip_html(s):
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
 
 
+def clean_tree(obj, key=""):
+    """Data never carries markup: every string that reaches the page is plain text,
+    so a <b> or <br> in the source can only ever show as the words it emphasised.
+    city.hero is the one exception — it is the drawn page-top illustration (SVG)."""
+    if isinstance(obj, str):
+        if key == "hero":
+            return obj
+        return strip_html(obj)
+    if isinstance(obj, list):
+        return [clean_tree(v, key) for v in obj]
+    if isinstance(obj, dict):
+        return {k: clean_tree(v, k) for k, v in obj.items()}
+    return obj
+
+
+def _km(a, b):
+    """straight-line distance in km between two place records"""
+    import math
+    try:
+        la1, lo1, la2, lo2 = float(a["lat"]), float(a["lon"]), float(b["lat"]), float(b["lon"])
+    except (TypeError, ValueError, KeyError):
+        return None
+    R = 6371.0
+    dlat = math.radians(la2 - la1)
+    dlon = math.radians(lo2 - lo1)
+    h = math.sin(dlat / 2) ** 2 + math.cos(math.radians(la1)) * math.cos(math.radians(la2)) * math.sin(dlon / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(h))
+
+
+def _car_min(km):
+    """city driving under 25 km, highway above it — a 200 km pairing is not '545 min'"""
+    m = max(3, int(round(km / 24.0 * 60 + 4))) if km < 25 else int(round(km / 70.0 * 60 + 12))
+    if m >= 60:
+        return int(round(m / 10.0)) * 10
+    return int(round(m / 5.0)) * 5 if m >= 10 else m
+
+
+def _walk_min(km):
+    return max(2, int(round(km / 4.5 * 60)))
+
+
+def _reason(lang, area, km):
+    """'같은 권역 · 2.4km · 차로 10분' — the same shape in both languages."""
+    dist = ("%.1f" % km) if km < 10 else str(int(round(km)))
+    if km < 1.2:
+        mins = _walk_min(km)
+        move_ko, move_en = "도보 " + str(mins) + "분", str(mins) + " min walk"
+    else:
+        mins = _car_min(km)
+        h, m = mins // 60, mins % 60
+        move_ko = ("차로 " + (str(h) + "시간 " if h else "") + (str(m) + "분" if m else "")) if h else "차로 " + str(mins) + "분"
+        move_en = ("by car " + (str(h) + "h " if h else "") + (str(m) + "m" if m else "")).strip() if h else "by car " + str(mins) + " min"
+    if lang == "en":
+        where = ("same area — " + area + " · ") if area else ""
+        return where + dist + " km · " + move_en
+    where = ("같은 " + area + " 권역 · ") if area else ""
+    return where + dist + ("km · " if km >= 1.2 else "km · ") + move_ko
+
+
+def add_recs(data):
+    """Every place gets 2–3 'go together' pairings: the hand-picked ones first,
+    then the nearest well-matched places in the same city (never itself)."""
+    lang = data["lang"]
+    places = data["places"]
+    by_id = {p["id"]: p for p in places}
+    areas = {a["key"]: a["name"] for a in data.get("areas") or []}
+    short = lambda k: (areas.get(k) or "").split(" · ")[-1].split(" ·")[-1]
+    by_city = {}
+    for p in places:
+        by_city.setdefault(p["city"], []).append(p)
+    for p in places:
+        out, taken = [], set()
+        for rid, ko_txt, en_txt in REC_CURATED.get(p["id"], []):
+            q = by_id.get(rid)
+            if not q or q["id"] == p["id"] or q["city"] != p["city"] or rid in taken:
+                continue
+            out.append({"id": rid, "why": ko_txt if lang == "ko" else en_txt})
+            taken.add(rid)
+        # fill up to three with the closest well-matched neighbours in the same city
+        if len(out) < 3:
+            ranked = []
+            for q in by_city[p["city"]]:
+                if q["id"] == p["id"] or q["id"] in taken:
+                    continue
+                km = _km(p, q)
+                if km is None:
+                    continue
+                score = (60 if q.get("area") == p.get("area") else 0)
+                score += (4 - int(q.get("grade") or 3)) * 8
+                score += 5 if q.get("cat") != p.get("cat") else 0
+                score -= min(km, 60) * 1.6
+                ranked.append((score, km, q))
+            ranked.sort(key=lambda r: (-r[0], r[1]))
+            for score, km, q in ranked:
+                if len(out) >= 3:
+                    break
+                area = short(q.get("area")) if q.get("area") == p.get("area") else ""
+                out.append({"id": q["id"], "why": _reason(lang, area, km)})
+                taken.add(q["id"])
+        p["recs"] = out
+    return data
+
+
 def dedupe_sents(s):
     """drop sentences that repeat earlier ones (some source records repeat the lead)."""
     if not s:
@@ -68,6 +171,157 @@ def dedupe_sents(s):
         out.append(k)
     return " ".join(out)
 
+
+# ---------------------------------------------------------------- pairings
+# "함께 가면 좋은 곳" — 손으로 고른 대표 조합. 두 방향을 모두 적어 어느 쪽 상세창에서
+# 열어도 같은 짝이 뜬다. 나머지 장소는 아래 add_recs()가 도시·권역·거리로 채운다.
+REC_CURATED = {
+    # ---- 시안
+    "bmy": [
+        ("hq", "같은 린퉁 권역 · 차로 10분 — 오전 병마용, 오후 화청궁이 동선의 정석",
+               "Same Lintong district · 10 min by car — the army in the morning, Huaqing Palace after lunch"),
+        ("xa-lishan", "병마용에서 차로 10분 · 화청궁 뒤 능선, 봉화대까지 2시간",
+                      "10 min by car · the ridge behind Huaqing Palace, 2 h up to the beacon tower"),
+    ],
+    "hq": [
+        ("bmy", "같은 린퉁 권역 · 차로 10분 — 오전 병마용, 오후 화청궁이 동선의 정석",
+                "Same Lintong district · 10 min by car — the army in the morning, the palace after lunch"),
+        ("xa-lishan", "화청궁 바로 뒤 · 케이블카로 여산 봉화대",
+                      "Right behind the palace · cable car up to the Lishan beacon tower"),
+    ],
+    "xa-lishan": [
+        ("hq", "바로 아래 화청궁 · 오후에 내려와 온천지",
+               "Huaqing Palace at the foot · come down for the hot springs in the afternoon"),
+        ("bmy", "같은 린퉁 권역 · 차로 10분", "Same Lintong district · 10 min by car"),
+    ],
+    "wall": [
+        ("tower", "성안 한가운데 · 남문에서 종루까지 도보 15분",
+                  "Middle of the old city · 15 min on foot from the South Gate to the Bell Tower"),
+        ("xa-huimin", "북문 밖 회민거리 — 성벽 자전거 뒤 저녁 코스",
+                      "Just outside the North Gate — ride the wall, then eat on Muslim Street"),
+    ],
+    "tower": [
+        ("wall", "종루에서 남문까지 성벽 위로 이어 걷기",
+                 "Walk the wall from the Bell Tower down to the South Gate"),
+        ("xa-huimin", "종루에서 도보 10분 · 저녁 먹거리 골목",
+                      "10 min on foot · the evening food lanes"),
+        ("mosque", "종루에서 도보 5분 · 화각항 안 청진대사",
+                   "5 min on foot · the Great Mosque inside Huajue Lane"),
+    ],
+    "xa-huimin": [
+        ("tower", "회민거리에서 도보 10분 · 종루 야경", "10 min on foot · the Bell Tower at night"),
+        ("wall", "북문으로 올라가 성벽 자전거", "Up at the North Gate for the wall bike loop"),
+    ],
+    "pagoda": [
+        ("bunye", "탑에서 남쪽으로 대당불야성 — 저녁 야경 코스",
+                  "Tang Paradise night market just south of the pagoda — an evening pairing"),
+        ("furong", "같은 곡강 권역 · 차로 8분 · 대당부용원 정원 야경",
+                   "Same Qujiang district · 8 min by car · the Tang gardens lit at night"),
+        ("museum", "같은 곡강 권역 · 차로 10분 — 오전 박물관, 오후 대안탑",
+                   "Same Qujiang district · 10 min by car — museum first, pagoda after"),
+    ],
+    "bunye": [
+        ("pagoda", "바로 북쪽 대안탑 · 탑 등탑 뒤 야경", "The pagoda is just north — climb it, then come back for the lights"),
+        ("furong", "같은 곡강 권역 · 차로 6분 · 정원 야경을 이어서",
+                   "Same Qujiang district · 6 min by car · two lit gardens in one evening"),
+    ],
+    "furong": [
+        ("bunye", "같은 곡강 권역 · 차로 6분 · 야경 코스", "Same Qujiang district · 6 min by car · night views"),
+        ("pagoda", "대당부용원에서 대안탑까지 차로 8분", "8 min by car from the gardens to the pagoda"),
+    ],
+    "museum": [
+        ("pagoda", "같은 곡강 권역 · 차로 10분 — 박물관 뒤 대안탑",
+                   "Same Qujiang district · 10 min by car — the pagoda after the museum"),
+    ],
+    "dmg": [("dahua1935", "같은 성북 권역 · 차로 10분 · 옛 방직공장 카페거리",
+                           "Same north district · 10 min by car · the old mill café quarter")],
+    "dahua1935": [("dmg", "같은 성북 권역 · 차로 10분 · 대명궁 유적공원",
+                           "Same north district · 10 min by car · Daming Palace ruins")],
+    "yongxingfang": [("wall", "서문 안 · 성벽과 이어 걷는 야시장", "Inside the West Gate · an evening market to pair with the wall")],
+    "qinglong": [("pagoda", "같은 곡강 권역 · 차로 10분 · 대안탑과 한 동선",
+                             "Same Qujiang district · 10 min by car · one route with the pagoda")],
+    # ---- 상하이
+    "sh-waidan": [
+        ("sh-nanjinglu", "와이탄에서 난징동루까지 이어 걷는 야경 코스",
+                         "Walk straight from the Bund into Nanjing Road — the classic night loop"),
+        ("sh-yuyuan", "와이탄에서 차로 10분 · 예원과 위위안루",
+                      "10 min by car · Yu Garden and Yu Garden Bazaar"),
+    ],
+    "sh-nanjinglu": [
+        ("sh-waidan", "난징동루 끝에서 와이탄으로 바로 이어짐", "Nanjing Road ends at the Bund — no transfer needed"),
+        ("sh-yuyuan", "난징동루에서 도보 15분 · 예원", "15 min on foot from Nanjing Road to Yu Garden"),
+    ],
+    "sh-yuyuan": [
+        ("sh-waidan", "예원에서 차로 10분 · 와이탄 야경", "10 min by car · the Bund at night"),
+        ("sh-nanjinglu", "위위안루에서 난징동루까지 도보 15분", "15 min on foot from Yuyuan Bazaar to Nanjing Road"),
+    ],
+    "sh-pearl": [
+        ("sh-tower", "루자쭈이 같은 권역 · 도보 10분 · 전망대 두 곳",
+                     "Same Lujiazui block · 10 min on foot · two observation decks"),
+        ("sh-lujiazui", "동방명주 아래 루자쭈이 · 도보 5분", "5 min on foot, right under the tower"),
+    ],
+    "sh-tower": [
+        ("sh-pearl", "루자쭈이 같은 권역 · 도보 10분", "Same Lujiazui block · 10 min on foot"),
+        ("sh-lujiazui", "상하이타워에서 루자쭈이까지 도보 10분", "10 min on foot from the tower to Lujiazui"),
+    ],
+    "sh-lujiazui": [
+        ("sh-pearl", "루자쭈이 안 · 도보 5분", "Inside Lujiazui · 5 min on foot"),
+        ("sh-tower", "루자쭈이에서 상하이타워까지 도보 10분", "10 min on foot to Shanghai Tower"),
+    ],
+    "sh-tianzifang": [("sh-xintiandi", "같은 프랑스조계 · 차로 10분 · 골목과 카페 잇기",
+                                        "Same French Concession · 10 min by car · lanes and cafés")],
+    "sh-xintiandi": [("sh-tianzifang", "같은 프랑스조계 · 차로 10분 · 톈즈팡 골목",
+                                        "Same French Concession · 10 min by car · Tianzifang lanes")],
+    "sh-wukang": [("sh-yuyuanlu", "같은 프랑스조계 · 도보 10분 · 카페 골목 잇기",
+                                   "Same French Concession · 10 min on foot · café lanes")],
+    "sh-westbund": [("sh-m50", "같은 웨스트번드 · 도보 15분 · 미술관 두 곳",
+                               "Same West Bund · 15 min on foot · two museums")],
+    "sh-m50": [("sh-westbund", "같은 웨스트번드 · 도보 15분", "Same West Bund · 15 min on foot")],
+    "sh-museum": [("sh-histmus", "인민광장 안 · 도보 10분 · 역사박물관", "Both on People's Square · 10 min on foot")],
+    # ---- 칭다오
+    "qd-zhanqiao": [
+        ("qd-cathedral", "잔교에서 도보 15분 · 성미카엘 대성당", "15 min on foot from the pier · St Michael's Cathedral"),
+        ("qd-xinhaoshan", "잔교 바로 옆 · 신호산 전망대", "Right beside the pier · the Signal Hill lookout"),
+    ],
+    "qd-cathedral": [("qd-zhanqiao", "대성당에서 도보 15분 · 잔교", "15 min on foot down to the pier"),
+                     ("qd-zhongshan", "대성당에서 도보 10분 · 중산로 쇼핑", "10 min on foot · Zhongshan Road shops")],
+    "qd-xinhaoshan": [("qd-zhanqiao", "신호산에서 내려와 잔교까지 도보 10분", "10 min downhill to the pier"),
+                      ("qd-zhongshan", "구시가 같은 권역 · 중산로까지 도보 12분", "Same old town · 12 min on foot to Zhongshan Road")],
+    "qd-badaguan": [("qd-beach1", "팔대관 끝 · 제1해수욕장으로 이어지는 산책", "Badaguan ends at No.1 Beach — one long walk"),
+                    ("qd-taipingshan", "팔대관 안 · 타이핑산 전망", "Inside Badaguan · the Taiping Hill lookout")],
+    "qd-may4": [("qd-aofan", "같은 5·4광장 권역 · 도보 15분 · 요트센터 야경", "Same May Fourth Square area · 15 min on foot · marina at night"),
+                ("qd-shilaoren", "차로 10분 · 스라오런 해변", "10 min by car · Shilaoren beach")],
+    "qd-aofan": [("qd-may4", "요트센터에서 5·4광장까지 도보 15분", "15 min on foot to May Fourth Square")],
+    "qd-laoshan": [("qd-taiqing", "라오산 안 · 태청궁까지 차로 20분", "Inside Laoshan · 20 min by car to Taiqing Palace"),
+                   ("qd-yangkou", "같은 라오산 권역 · 앙구", "Same Laoshan area · Yangkou")],
+    "qd-beer": [("qd-taidong", "맥주박물관에서 도보 15분 · 타이둥 야시장", "15 min on foot · Taidong night market")],
+    "qd-jinshatan": [("qd-yinshatan", "황다오 같은 해안 · 차로 10분", "Same Huangdao coast · 10 min by car")],
+    # ---- 옌타이
+    "yt-yantaishan": [("yt-chaoyang", "옌타이산 아래 · 차오양제 근대거리 도보 10분", "Below the hill · 10 min on foot to the Chaoyang modern lanes"),
+                      ("yt-dongpaotai", "즈푸 해안 · 둥파오타이 포대", "On the Zhifu shore · the East Battery")],
+    "yt-chaoyang": [("yt-yantaishan", "차오양제에서 옌타이산까지 도보 10분", "10 min on foot up to Yantai Hill"),
+                    ("yt-suocheng", "즈푸 구시가 · 쒀청리 옛 성", "Same old town · the Suocheng walled quarter")],
+    "yt-penglai": [("yt-baxian", "봉래각 바로 옆 · 팔선과해 전망", "Next to the pavilion · the Eight Immortals outlook"),
+                   ("yt-penglai-oldtown", "펑라이 고성 안 · 도보 10분", "Inside Penglai old town · 10 min on foot")],
+    "yt-changdao": [("yt-jiuzhangya", "장도 안 · 구장애 절벽까지 차로 20분", "On Changdao · 20 min by car to the Jiuzhang cliffs"),
+                    ("yt-yueyawan", "장도 안 · 월아만 해변", "On Changdao · Yueya Bay beach")],
+    "yt-yangmadao": [("yt-kunyu", "양마도 건너 곤륜산 · 차로 25분", "Across from Yangma Island · 25 min by car to Kunyu")],
+    "yt-wine-museum": [("yt-castel", "장위 와이너리 두 곳 · 시음 코스", "Two Changyu cellars · a tasting route")],
+    "yt-moushi": [("yt-taixugong", "치샤 같은 권역 · 도보 10분 · 태허궁", "Same Qixia area · 10 min on foot · Taixu Palace")],
+    # ---- 가고시마
+    "senganen": [("shiroyama", "센간엔에서 도보 20분 · 시로야마 전망대 노을", "20 min on foot · sunset from Shiroyama lookout")],
+    "shiroyama": [("senganen", "시로야마에서 내려와 센간엔 정원", "Down from the lookout to Sengan-en garden")],
+    "ferry": [("yunohira", "페리 15분 + 섬 버스 · 유노히라 전망대", "15 min ferry plus the island bus · Yunohira lookout")],
+    "yunohira": [("ferry", "유노히라에서 페리 터미널까지 섬 버스", "Island bus back down to the ferry"),
+                 ("nagisa", "사쿠라지마 해안 · 용암나기사 족욕", "On the Sakurajima shore · the lava nagisa foot bath")],
+    "saraku": [("nagasakibana", "이부스키 같은 권역 · 차로 15분 · 나가사키바나 곶", "Same Ibusuki area · 15 min by car · Cape Nagasakibana"),
+               ("ikedako", "차로 15분 · 이케다호 산책", "15 min by car · a walk around Lake Ikeda")],
+    "jingu": [("maruo", "기리시마 신궁에서 차로 10분 · 마루오 폭포", "10 min by car · Maruo Falls")],
+    "maruo": [("jingu", "마루오 폭포에서 신궁까지 차로 10분", "10 min by car to Kirishima Shrine")],
+    "chiranbuke": [("chirantokkou", "지란 같은 마을 · 도보 10분 · 특공평화회관", "Same Chiran village · 10 min on foot · the peace museum")],
+    "chirantokkou": [("chiranbuke", "특공회관에서 무가저택 정원까지 도보 10분", "10 min on foot to the samurai gardens")],
+    "tenmonkan": [("saigo", "덴몬칸에서 사이고 동상까지 도보 15분", "15 min on foot · the Saigo statue")],
+}
 
 # ---------------------------------------------------------------- authoring
 AREA_KO = {
@@ -857,6 +1111,8 @@ def main():
     for lang in ("ko", "en"):
         for country, fn in (("cn", build_cn), ("jp", build_jp)):
             data = fn(lang)
+            add_recs(data)
+            data = clean_tree(data)
             path = os.path.join(OUT, f"{lang}-{country}.json")
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
