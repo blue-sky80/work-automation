@@ -151,6 +151,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff6ea}
 .chip:hover{border-color:var(--red);color:var(--red2)}
 .chip[aria-pressed=true]:hover{color:#fff6ea}
+.chips a.chip{display:inline-flex;align-items:center;text-decoration:none}
+.chips a.chip:hover{text-decoration:none}
+.aff-note{margin:7px 0 0;color:var(--muted);font-size:10.5px;line-height:1.55}
+.dlg-body .aff-note{margin-top:10px}
+.aff-box{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2)}
+.aff-box h4{margin:0 0 6px}
 .badge{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:9.5px;font-weight:700;
   border-radius:999px;padding:1px 7px;border:1px solid var(--line);background:var(--card2);color:var(--ink2)}
 .badge.g1{background:var(--red-soft);border-color:#e3b7a9;color:var(--red2)}

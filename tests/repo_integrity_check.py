@@ -9,7 +9,7 @@
   A. 사이트 페이지 존재·제목·canonical·hreflang·애드센스
   B. 허브 4종: 페이지에 박힌 데이터가 소스(assets/hub/data)와 같은지, 장소·가이드 수,
      도시별 히어로 일러스트·정적 지도 파일, 국가 전환용 반대편 데이터
-  C. 가이드: 한·영 83편의 개별 페이지·목록·데이터 id 일치, 고아 폴더 없음
+  C. 가이드: 한·영 84편의 개별 페이지·목록·데이터 id 일치, 고아 폴더 없음
   D. 통합 미니앱: 두 나라 데이터·오프라인 플래그·바깥 요청 없음·지도 파일 존재,
      옛 일본 미니앱 소스/생성 코드가 남아 있지 않은지
   E. 운영 파일: ads.txt·서치콘솔 인증·robots·CNAME
@@ -31,9 +31,9 @@ ADS_CLIENT = "ca-pub-6474545957773014"
 
 HUBS = [
     # (route, lang, country, places, guides)
-    ("apps/china/xian-shanghai", "ko", "cn", 365, 70),
+    ("apps/china/xian-shanghai", "ko", "cn", 365, 71),
     ("apps/japan/kagoshima", "ko", "jp", 81, 13),
-    ("en/apps/china/xian-shanghai", "en", "cn", 365, 70),
+    ("en/apps/china/xian-shanghai", "en", "cn", 365, 71),
     ("en/apps/japan/kagoshima", "en", "jp", 81, 13),
 ]
 
@@ -224,14 +224,14 @@ def check_mini() -> None:
         cn = json.loads(read(ROOT / "assets" / "hub" / "data" / "ko-cn.json"))
         jp = json.loads(read(ROOT / "assets" / "hub" / "data" / "ko-jp.json"))
         eq("D 미니앱 제목", re.search(r"<title>(.*?)</title>", s, re.S).group(1),
-           "중국·일본 여행·출장 허브 — 446곳 · 가이드 83편")
+           "중국·일본 여행·출장 허브 — 446곳 · 가이드 84편")
         eq("D 미니앱 중국 장소", len(embedded(s, "hub-data")["places"]), 365)
-        eq("D 미니앱 중국 가이드", len(embedded(s, "hub-data")["guides"]), 70)
+        eq("D 미니앱 중국 가이드", len(embedded(s, "hub-data")["guides"]), 71)
         eq("D 미니앱 일본 장소", len(embedded(s, "hub-data-2")["places"]), 81)
         eq("D 미니앱 일본 가이드", len(embedded(s, "hub-data-2")["guides"]), 13)
         b = boot(s)
         eq("D 미니앱 offline", b.get("offline"), True)
-        eq("D 미니앱 통합 이름", b.get("miniTitle"), "중국·일본 여행·출장 허브 — 446곳 · 가이드 83편")
+        eq("D 미니앱 통합 이름", b.get("miniTitle"), "중국·일본 여행·출장 허브 — 446곳 · 가이드 84편")
         eq("D 미니앱 매뉴얼", b.get("manual"), True)
         ck("D 미니앱 인라인 엔진", "hub.js?v=" not in s or "<script src=" not in s)
         ext = re.findall(r'<(?:script|img|link)[^>]+(?:src|href)="(https?://[^"]+)"', s)
@@ -264,7 +264,7 @@ def check_ops() -> None:
     eq("E CNAME", read(ROOT / "CNAME").strip(), "opennoteworks.com")
     ck("E sitemap 존재", (ROOT / "sitemap.xml").is_file())
     locs = re.findall(r"<loc>([^<]+)</loc>", read(ROOT / "sitemap.xml"))
-    eq("E sitemap URL 수", len(locs), 182)
+    eq("E sitemap URL 수", len(locs), 184)
     missing = []
     for u in locs:
         rel = u[len(SITE):].strip("/")

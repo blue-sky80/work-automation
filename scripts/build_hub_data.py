@@ -10,6 +10,7 @@ The single engine (assets/hub/hub.js) renders every page from these files, so
 all countries, cities and languages share exactly one form.
 """
 import json, os, re, html
+from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -380,6 +381,28 @@ CITY_CN = [
      "blurb_ko": "옌타이산, 펑라이각, 와이너리, 양마도와 창다오.",
      "blurb_en": "Yantai Hill, Penglai Pavilion, wineries, Yangma Island and Changdao."},
 ]
+# ---------------------------------------------------------------- affiliate
+def klook_affiliate(lang, cities):
+    """Klook partner links for one language.
+
+    Fieldnote (opennoteworks.com) holds one Klook Affiliate ID per site: 147698.
+    Klook credits a booking from the `aid` query parameter on any klook.com URL,
+    so every link this builds carries it. A place link opens Klook's search for
+    that place's local name — the same form the partner portal's text-link tool
+    makes when no single activity page is chosen.
+    """
+    q = KLOOK_SEARCH[lang]
+    return {"aid": KLOOK_AID, "home": KLOOK_HOME[lang], "search": q,
+            "city": {c["key"]: q + quote(c[lang]) for c in cities}}
+
+
+KLOOK_AID = "147698"
+KLOOK_SEARCH = {
+    "ko": "https://www.klook.com/ko/search/result/?query=",
+    "en": "https://www.klook.com/en-US/search/result/?query=",
+}
+KLOOK_HOME = {"ko": "https://www.klook.com/ko/", "en": "https://www.klook.com/en-US/"}
+
 CITY_JP = [
     {"key": "kg", "ko": "가고시마", "en": "Kagoshima", "local": "鹿児島", "chip_ko": "🌋 가고시마", "chip_en": "🌋 Kagoshima",
      "blurb_ko": "긴코만 건너 사쿠라지마, 이부스키·사쓰마반도, 기리시마와 야쿠시마.",
@@ -943,7 +966,8 @@ def build_cn(lang):
         "origin": {"key": ORIGIN["key"], "label": ORIGIN[lang], "airports": ORIGIN["airportCodes"],
                    "airportNames": HOME_NAMES[lang],
                    "entry": entry_rows(lang, CITY_CN), "dest": dest_rows(lang, "cn", CITY_CN)},
-        "affiliate": {"trip": {"allianceid": "", "sid": "fieldnote-hub"}},
+        "affiliate": {"klook": klook_affiliate(lang, CITY_CN),
+                      "trip": {"allianceid": "", "sid": "fieldnote-hub"}},
     }
     # checklist
     if lang == "ko":
@@ -1074,7 +1098,8 @@ def build_jp(lang):
         "origin": {"key": ORIGIN["key"], "label": ORIGIN[lang], "airports": ORIGIN["airportCodes"],
                    "airportNames": HOME_NAMES[lang],
                    "entry": entry_rows(lang, CITY_JP), "dest": dest_rows(lang, "jp", CITY_JP)},
-        "affiliate": {"trip": {"allianceid": "", "sid": "fieldnote-hub"}},
+        "affiliate": {"klook": klook_affiliate(lang, CITY_JP),
+                      "trip": {"allianceid": "", "sid": "fieldnote-hub"}},
     }
     if lang == "ko":
         ck = fk["ck"]
