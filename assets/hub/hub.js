@@ -8,8 +8,16 @@
   /* ---------------------------------------------------------------- utils */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  /* Text that reaches the screen is text only. Any markup left in a data string
+     (a stray <b>, <br> from an older extract) is dropped here, so a tag can never
+     be read as a tag nor printed as the letters "<b>". */
+  var deTag = function (t) {
+    return String(t == null ? "" : t)
+      .replace(/<\s*br\s*\/?\s*>/gi, " ")
+      .replace(/<\s*\/?\s*(?:b|i|u|em|strong|span|small|p|div|sup|sub|mark)\b[^>]*>/gi, "");
+  };
   var esc = function (t) {
-    return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    return deTag(t).replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   };
   var BOOT = window.HUB_BOOT || {};
@@ -107,6 +115,10 @@
         detailWhat: "무엇인가", detailView: "무엇을 보나", detailTip: "현장 팁", detailPractical: "실전 정보",
         hours: "운영", closed: "휴무", access: "가는 길", allow: "권장 시간", booking: "예약", best: "추천 시간", note: "메모",
         openMaps: "지도 앱에서 열기", bookmark: "클룩·트립닷컴", close: "닫기",
+        recTitle: "🧭 함께 가면 좋은 추천 코스",
+        recHint: "이곳과 같은 날 묶으면 동선이 좋은 곳입니다. ‘+ 담기’를 누르면 코스·동선 지도·경비에 바로 들어갑니다.",
+        recAdd: "+ 담기", recAdded: "✓ 담김",
+        recOpen: "상세 보기",
         affiliatePending: "제휴 링크는 준비 중입니다."
       },
       check: {
@@ -243,6 +255,10 @@
         detailWhat: "What it is", detailView: "What to see", detailTip: "Local tip", detailPractical: "Practical",
         hours: "Hours", closed: "Closed", access: "Getting there", allow: "Allow", booking: "Booking", best: "Best time", note: "Note",
         openMaps: "Open in maps", bookmark: "Klook · Trip.com", close: "Close",
+        recTitle: "🧭 Recommended Pairings / Add to Route",
+        recHint: "Places that work well on the same day. “+ Add” puts one straight into the course, the route map and the budget.",
+        recAdd: "+ Add", recAdded: "✓ Added",
+        recOpen: "Details",
         affiliatePending: "Affiliate links are being set up."
       },
       check: {
@@ -974,14 +990,40 @@
       '<div class="dlg-foot"><button class="btn primary" id="fbSend" type="button">' + T.guides.fbSend + "</button>" +
       '<button class="btn" data-close type="button">' + T.places.close + "</button></div></dialog>";
   }
+  /* “함께 가면 좋은 곳” — the pairings come baked into the data (curated pairs first,
+     then the nearest well-matched places in the same city), so every one of the 446
+     places has 2–3. Each row adds to the course in one tap and opens the partner. */
+  function onRoute(id) { return V2 ? planIds().indexOf(id) >= 0 : !!state.sel[id]; }
+  function recsBlock(p) {
+    var recs = (p.recs || []).filter(function (r) { return byId[r.id]; });
+    if (!recs.length) return "";
+    return '<div class="recs" id="placeRecs"><h4>' + T.places.recTitle + '</h4>' +
+      '<p class="tiny">' + T.places.recHint + "</p>" +
+      recs.map(function (r) {
+        var q = byId[r.id], on = onRoute(q.id);
+        return '<div class="rec">' +
+          '<button type="button" class="rec-t" data-open="' + esc(q.id) + '" aria-label="' + esc(q.name) + " " + esc(T.places.recOpen) + '">' +
+            '<span class="ic" aria-hidden="true">' + esc(catIcon(q.cat)) + "</span>" +
+            '<span class="tt"><b>' + esc(q.name) + "</b><small>" + esc(r.why || "") + "</small></span></button>" +
+          '<button type="button" class="btn sm rec-a" data-recsel="' + esc(q.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+            (on ? T.places.recAdded : T.places.recAdd) + "</button></div>";
+      }).join("") + "</div>";
+  }
+  /* keep every “+ 담기 / ✓ 담김” in the open dialog in step with the course */
+  function paintRecs() {
+    $$("#placeRecs [data-recsel]").forEach(function (b) {
+      var on = onRoute(b.getAttribute("data-recsel"));
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? T.places.recAdded : T.places.recAdd;
+    });
+  }
   function openPlace(id) {
     var p = byId[id], dlg = $("#placeDlg");
     if (!p || !dlg) return;
     var opts = (p.opts || []);
     var chosen = state.opt[id] || {};
     $("#placeDlg .k").textContent = catName(p.cat) + " · " + areaName(p.area);
-    $("#placeDlg h3").innerHTML = esc(p.name) + "<small>" + esc(p.local || "") + "</small>";
-    $("#placeDlgBody").innerHTML =
+    $("#placeDlg h3").innerHTML = esc(p.name) + "<small>" + esc(p.local || "") + "</small>";    $("#placeDlgBody").innerHTML =
       '<p><span class="badge g' + (p.grade || 3) + '">' + esc(D.grades[p.grade] || "") + "</span> <b>" + esc(priceText(p)) +
         (p.price ? " · " + krw(p.price) : "") + "</b></p>" +
       "<h4>" + T.places.detailWhat + "</h4><p>" + esc(p.desc) + "</p>" +
@@ -1004,7 +1046,8 @@
         }).join("") : "") +
       '<div class="rev"><h4>' + T.places.revTitle + "</h4>" + stars(p.id) +
         '<div class="chips" style="margin-top:6px"><input id="revBox" type="text" maxlength="120" placeholder="' + esc(T.places.revPh) + '" value="' + esc(state.note[p.id] || "") + '">' +
-        '<button class="btn sm" id="revSave" type="button">' + T.places.revSave + "</button></div></div>";
+        '<button class="btn sm" id="revSave" type="button">' + T.places.revSave + "</button></div></div>" +
+      recsBlock(p);
     var aff = "";   /* affiliate buttons appear once IDs are issued */
     $("#placeDlgFoot").innerHTML =
       '<button type="button" class="btn primary" data-sel="' + esc(p.id) + '">' + ((V2 ? planIds().indexOf(p.id) >= 0 : state.sel[p.id]) ? T.places.onRoute : T.places.addRoute) + "</button>" +
@@ -1018,6 +1061,9 @@
       try { localStorage.setItem("xh_spot_review:" + p.id, v); } catch (e) {}
       this.textContent = "✓";
     });
+    /* a partner opened from the list starts at the top of the new record */
+    var body = $("#placeDlgBody");
+    if (body) body.scrollTop = 0;
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
   }
   function mapLink(p) {
@@ -2063,7 +2109,7 @@
     var faqs = (state.cityData.faq && state.cityData.faq.length) ? state.cityData.faq : (D.faq || []);
     if (faq) {
       faq.innerHTML = faqs.map(function (f) {
-        return '<details class="faq"><summary>' + esc(f.q) + '</summary><div class="a">' + (f.a.indexOf("<") === 0 ? f.a : esc(f.a)) + "</div></details>";
+        return '<details class="faq"><summary>' + esc(f.q) + '</summary><div class="a">' + esc(f.a) + "</div></details>";
       }).join("");
     }
     var inline = $("#sosInline");
@@ -2244,7 +2290,7 @@
 
   function bindDoc() {
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-view],[data-cat],[data-grade],[data-sel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period]") : null;
+      var t = e.target.closest ? e.target.closest("[data-view],[data-cat],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period]") : null;
       if (!t) return;
       if (t.hasAttribute("data-period")) {
         resizeDays(parseInt(t.getAttribute("data-period"), 10) || 1);
@@ -2259,6 +2305,13 @@
         var sid = t.getAttribute("data-sel");
         if (V2) togglePlan(sid); else toggleSel(sid);
         if (t.closest("#placeDlg")) { openPlace(sid); }
+        return;
+      }
+      /* “+ 담기” on a pairing row: add the partner, keep this dialog open */
+      if (t.hasAttribute("data-recsel")) {
+        var rsel = t.getAttribute("data-recsel");
+        if (V2) togglePlan(rsel); else toggleSel(rsel);
+        paintRecs();
         return;
       }
       if (t.hasAttribute("data-rec")) { var rid = t.getAttribute("data-rec"); state.rec[rid] = !state.rec[rid]; lsSet("rec", JSON.stringify(state.rec)); renderSpots(); return; }
