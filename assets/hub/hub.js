@@ -461,7 +461,10 @@
   function renderShell() {
     var m = D.meta;
     document.documentElement.lang = LANG;
-    document.title = m.title + " · " + state.cityData.name;
+    /* the merged mini-app carries both countries, so its name stays the same on either side */
+    document.title = BOOT.miniTitle || (m.title + " · " + state.cityData.name);
+    document.documentElement.setAttribute("data-country", m.key);
+    document.body.setAttribute("data-country", m.key);
     var app = $("#app");
     app.innerHTML =
       '<div class="fn-top"><div class="fn-row-1"><div class="fn-in">' +

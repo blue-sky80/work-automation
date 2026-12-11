@@ -97,7 +97,7 @@ def noscript(d, L):
     return "".join(parts)
 
 
-def page(lang, country, mini=False, inline_other=False, draft_routes=None):
+def page(lang, country, mini=False, inline_other=False, draft_routes=None, mini_title=None):
     d = load(lang, country)
     L = LABELS[lang]
     other_country = "jp" if country == "cn" else "cn"
@@ -151,6 +151,8 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
          "manual": True, "planner2": True}
     if mini:
         b["offline"] = True          # no CDN map library inside the app; the drawn map is the map
+        if mini_title:
+            b["miniTitle"] = mini_title   # the merged app keeps one name on both countries
     boot = json.dumps(b, ensure_ascii=False)
     manual_js = open(os.path.join(ROOT, "assets", "hub", "manual.js"), encoding="utf-8").read()
     if mini:
@@ -165,9 +167,11 @@ def page(lang, country, mini=False, inline_other=False, draft_routes=None):
 
     items = ",".join(json.dumps({"@type": "ListItem", "position": i + 1, "name": p["name"]}, ensure_ascii=False)
                      for i, p in enumerate(d["places"][:60]))
-    # in the app the page's <title> is the mini-app's name in the tab list
-    head_title = (f"{title} — {n_places}곳 · 가이드 {n_guides}편" if mini else
-                  f"{html.escape(title)} — {n_places}{' ' if lang == 'en' else ''}{L['places']} · {n_guides}{' ' if lang == 'en' else ''}{L['guides']} · Field Note")
+    # in the app the page's <title> is the mini-app's name in the tab list; the China copy
+    # is the one merged mini-app that carries both countries, so it gets a both-country name
+    head_title = (mini_title if (mini and mini_title) else
+                  (f"{title} — {n_places}곳 · 가이드 {n_guides}편" if mini else
+                  f"{html.escape(title)} — {n_places}{' ' if lang == 'en' else ''}{L['places']} · {n_guides}{' ' if lang == 'en' else ''}{L['guides']} · Field Note"))
     head = f"""<!DOCTYPE html>
 <html lang="{lang}" data-country="{country}"{" data-wide" if mini else ""}>
 <head>
@@ -251,12 +255,17 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(redirect_page(lang, route, ROUTES[(lang, "cn")]))
         written.append((route, os.path.getsize(path)))
+    # the China copy is the single merged mini-app (China + Japan behind the country toggle)
+    cn, jp = load("ko", "cn"), load("ko", "jp")
+    merged_title = ("중국·일본 여행·출장 허브 — "
+                    f"{len(cn['places']) + len(jp['places'])}곳 · 가이드 {len(cn['guides']) + len(jp['guides'])}편")
     for country, mini in (("cn", "/workspace/mini-apps/xian-hub"), ("jp", "/workspace/mini-apps/japan-kagoshima")):
         d = os.path.join(mini, "index.html")
         if not os.path.isdir(mini):
             continue
         with open(d, "w", encoding="utf-8") as f:
-            f.write(page("ko", country, mini=True, inline_other=True))
+            f.write(page("ko", country, mini=True, inline_other=True,
+                         mini_title=merged_title if country == "cn" else None))
         written.append((d, os.path.getsize(d)))
     for p, n in written:
         print(f"{p}  {n//1024}KB")
