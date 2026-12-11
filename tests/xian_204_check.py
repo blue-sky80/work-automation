@@ -15,7 +15,7 @@ os.environ["LD_LIBRARY_PATH"] = "/workspace/.cache/chromium-sysroot/usr/lib/x86_
 import asyncio, re
 from playwright.async_api import async_playwright
 
-URL = "file:///workspace/apps/china/xian-shanghai/index.html"
+URL = "file:///workspace/backups/2026-12-11-legacy-snapshot/apps-legacy-site-copy/china/xian-shanghai/index.html"
 OUT = "/workspace/reports/xian-hub"
 os.makedirs(OUT, exist_ok=True)
 

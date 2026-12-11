@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Build the English hubs (/en/apps/...) from the English data files.
+"""Build the pre-unification static English hubs (/en/apps/...), kept for reference.
 
-    python3 scripts/build_en_hubs.py kagoshima
-    python3 scripts/build_en_hubs.py china
+    python3 scripts/build_en_hubs.py --legacy china
+    python3 scripts/build_en_hubs.py --legacy kagoshima
 
-Data lives in build/en_data/<hub>_meta.json and <hub>_1..3.json (places).
+The live English hubs are now built by scripts/build_hub_pages.py with the same
+engine as the Korean ones, so this script refuses to overwrite them unless it is
+run with --legacy; without the flag it only prints what it would do.
+
+Data lives in assets/hub/src/en_data/<hub>_meta.json and <hub>_1..10.json (places).
 The page is rendered with static cards and guides for search engines, then the
 shared /en/assets/hub.js takes over for filtering, the planner and the map.
 """
@@ -17,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://opennoteworks.com"
-DATA = ROOT.parent / "build" / "en_data"
+DATA = ROOT / "assets" / "hub" / "src" / "en_data"
 ADS = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
        '?client=ca-pub-6474545957773014" crossorigin="anonymous"></script>')
 
@@ -430,5 +434,15 @@ def render(hub: str) -> None:
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ["kagoshima"]:
+    # The live /en hubs come from build_hub_pages.py (one engine for all four hubs).
+    # This older static builder would replace them with the pre-unification page, so
+    # it writes only when asked for explicitly.
+    if "--legacy" not in sys.argv[1:]:
+        print("build_en_hubs.py is the pre-unification English builder; it is kept for reference only.")
+        print("The live /en hubs are built by scripts/build_hub_pages.py.")
+        print("Run  python3 scripts/build_en_hubs.py --legacy china|kagoshima  only to")
+        print("regenerate the old static page on purpose (it will overwrite the live file).")
+        sys.exit(0)
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    for name in args or ["kagoshima"]:
         render(name)

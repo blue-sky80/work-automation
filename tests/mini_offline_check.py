@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""미니앱 페이지(자가 포함)가 네트워크 없이 뜨는지 확인한다.
+"""통합 미니앱 페이지(자가 포함)가 네트워크 없이 두 나라 모두 뜨는지 확인한다.
 
 앱 안에서는 바깥 요청이 모두 막히므로, http://127.0.0.1 밖으로 나가는 요청을
-전부 끊고 6탭·지도(정적/도식)·매뉴얼·달력이 그대로 도는지 본다.
+전부 끊고 6탭·지도(정적/도식)·매뉴얼·달력이 중국·일본 양쪽에서 그대로 도는지 본다.
+(2026-12-11에 옛 일본 전용 미니앱을 통합본으로 합쳐, 이제 페이지는 하나다.)
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = Path("/workspace")
 PORT = 8799
-PAGES = [("mini-apps/xian-hub/index.html", "cn"), ("mini-apps/japan-kagoshima/index.html", "jp")]
+PAGE = "mini-apps/xian-hub/index.html"
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -33,7 +34,7 @@ def main() -> int:
     try:
         with sync_playwright() as p:
             b = p.chromium.launch()
-            for path, name in PAGES:
+            for name in ("cn", "jp"):
                 ctx = b.new_context(viewport={"width": 390, "height": 844})
                 page = ctx.new_page()
                 errs = []
@@ -49,15 +50,19 @@ def main() -> int:
                         r.abort()
 
                 page.route("**/*", route)
-                page.goto(f"http://127.0.0.1:{PORT}/{path}", wait_until="load")
+                page.goto(f"http://127.0.0.1:{PORT}/{PAGE}", wait_until="load")
                 page.wait_for_timeout(900)
+                if name == "jp":
+                    page.click('.fn-country[data-country="jp"]')
+                    page.wait_for_timeout(700)
                 d = page.evaluate("""() => ({
                     tabs: document.querySelectorAll('.tab').length,
                     spots: document.querySelectorAll('.spot').length,
                     overflow: document.documentElement.scrollWidth - innerWidth,
                     offline: (window.HUB_BOOT || {}).offline === true
                 })""")
-                if d["tabs"] != 6 or d["spots"] < 1:
+                want_spots = 81 if name == "jp" else 80
+                if d["tabs"] != 6 or d["spots"] < want_spots:
                     fails.append(f"{name} 렌더 {d}")
                 if d["overflow"] != 0:
                     fails.append(f"{name} 가로 넘침 {d['overflow']}")
@@ -104,7 +109,7 @@ def main() -> int:
         for f in fails:
             print(" -", f)
         return 1
-    print("==== 미니앱 2종 오프라인 동작 확인 ====")
+    print("==== 통합 미니앱(중국·일본) 오프라인 동작 확인 ====")
     return 0
 
 

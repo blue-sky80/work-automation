@@ -43,10 +43,10 @@ def titles(lang, country, n_places, n_guides):
 
 LABELS = {
     "ko": {"brand": "여행·출장 허브", "menu": "메뉴", "where": "국가·지역", "city": "지역",
-           "places": "곳", "guides": "편", "guidesH": "실전 가이드", "faq": "자주 묻는 질문",
+           "places": "곳", "guides": "편", "sp": "", "guidesH": "실전 가이드", "faq": "자주 묻는 질문",
            "open": "허브 열기", "index": "전체 목록", "noscript": "자바스크립트를 켜면 지도·계산기·코스 플래너가 함께 열립니다. 아래는 이 페이지의 전체 목록입니다."},
     "en": {"brand": "Travel & Business", "menu": "Menu", "where": "Country & region", "city": "City",
-           "places": "places", "guides": "guides", "guidesH": "Field guides", "faq": "Questions",
+           "places": "places", "guides": "guides", "sp": " ", "guidesH": "Field guides", "faq": "Questions",
            "open": "Open the hub", "index": "Full index", "noscript": "Turn JavaScript on for the map, the calculators and the course planner. Below is the full index for this page."},
 }
 
@@ -74,7 +74,7 @@ def noscript(d, L):
              f'<p style="font-size:13px;color:#6b5d49">{html.escape(L["noscript"])}</p>']
     for c in d["cities"]:
         rows = by_city.get(c["key"], [])
-        parts.append(f'<h2 style="font-family:sans-serif;font-size:18px;margin:20px 0 6px">{html.escape(c["name"])} · {len(rows)}{L["places"]}</h2>')
+        parts.append(f'<h2 style="font-family:sans-serif;font-size:18px;margin:20px 0 6px">{html.escape(c["name"])} · {len(rows)}{L["sp"]}{L["places"]}</h2>')
         parts.append('<ul style="font-size:13px;line-height:1.7;padding-left:18px">')
         for p in rows[:400]:
             desc = (p.get("desc") or "")[:90]
@@ -83,7 +83,7 @@ def noscript(d, L):
         parts.append("</ul>")
     guides = [g for g in d["guides"]]
     if guides:
-        parts.append(f'<h2 style="font-family:sans-serif;font-size:18px;margin:20px 0 6px">{L["guidesH"]} {len(guides)}{L["guides"]}</h2><ul style="font-size:13px;line-height:1.7;padding-left:18px">')
+        parts.append(f'<h2 style="font-family:sans-serif;font-size:18px;margin:20px 0 6px">{L["guidesH"]} {len(guides)}{L["sp"]}{L["guides"]}</h2><ul style="font-size:13px;line-height:1.7;padding-left:18px">')
         for g in guides:
             parts.append(f'<li><a href="{SITE}{g["page"]}">{html.escape(g["title"])}</a> — {html.escape(g["summary"])}</li>')
         parts.append("</ul>")
@@ -97,7 +97,7 @@ def noscript(d, L):
     return "".join(parts)
 
 
-def page(lang, country, mini=False, inline_other=False, draft_routes=None, mini_title=None):
+def page(lang, country, mini=False, draft_routes=None, mini_title=None):
     d = load(lang, country)
     L = LABELS[lang]
     other_country = "jp" if country == "cn" else "cn"
@@ -255,17 +255,17 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(redirect_page(lang, route, ROUTES[(lang, "cn")]))
         written.append((route, os.path.getsize(path)))
-    # the China copy is the single merged mini-app (China + Japan behind the country toggle)
+    # One mini-app carries both countries behind the country toggle, so only the
+    # merged copy is written; the old Japan-only mini-app was retired 2026-12-11
+    # and its source is kept in backups/2026-12-11-old-japan-miniapp/.
     cn, jp = load("ko", "cn"), load("ko", "jp")
     merged_title = ("중국·일본 여행·출장 허브 — "
                     f"{len(cn['places']) + len(jp['places'])}곳 · 가이드 {len(cn['guides']) + len(jp['guides'])}편")
-    for country, mini in (("cn", "/workspace/mini-apps/xian-hub"), ("jp", "/workspace/mini-apps/japan-kagoshima")):
+    mini = "/workspace/mini-apps/xian-hub"
+    if os.path.isdir(mini):
         d = os.path.join(mini, "index.html")
-        if not os.path.isdir(mini):
-            continue
         with open(d, "w", encoding="utf-8") as f:
-            f.write(page("ko", country, mini=True, inline_other=True,
-                         mini_title=merged_title if country == "cn" else None))
+            f.write(page("ko", "cn", mini=True, mini_title=merged_title))
         written.append((d, os.path.getsize(d)))
     for p, n in written:
         print(f"{p}  {n//1024}KB")

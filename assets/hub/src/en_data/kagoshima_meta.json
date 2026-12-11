@@ -1,0 +1,605 @@
+{
+ "key": "kagoshima",
+ "cityName": "Kagoshima",
+ "hubTitle": "Kagoshima Travel & Business Hub",
+ "local": "鹿児島 旅帖",
+ "lead": "Sakurajima, Ibusuki's sand baths, Kirishima and the Satsuma coast. 81 places with 2026 prices and hours, a yen budget sheet, a course planner, a route map and 13 field guides — checked on the ground.",
+ "currency": {
+  "code": "JPY",
+  "symbol": "¥",
+  "rate": 8.2
+ },
+ "quick": [
+  [
+   "Sakurajima ferry (one way)",
+   250
+  ],
+  [
+   "Island View bus day pass",
+   500
+  ],
+  [
+   "City View day pass",
+   700
+  ],
+  [
+   "Sand bath, Saraku",
+   1500
+  ],
+  [
+   "Black pork set meal",
+   2000
+  ],
+  [
+   "Shochu, one glass",
+   500
+  ]
+ ],
+ "budgetDefault": {
+  "nights": 2,
+  "hotel": 9000,
+  "food": 3500,
+  "move": 1500,
+  "people": 2
+ },
+ "cats": [
+  {
+   "key": "city",
+   "name": "City & Kinko Bay"
+  },
+  {
+   "key": "sakura",
+   "name": "Sakurajima & Osumi"
+  },
+  {
+   "key": "south",
+   "name": "Ibusuki & Satsuma peninsula"
+  },
+  {
+   "key": "north",
+   "name": "Kirishima & the north"
+  },
+  {
+   "key": "island",
+   "name": "Yakushima & the islands"
+  }
+ ],
+ "areas": [
+  {
+   "key": "city",
+   "name": "City & Kinko Bay"
+  },
+  {
+   "key": "sakura",
+   "name": "Sakurajima & Osumi"
+  },
+  {
+   "key": "south",
+   "name": "Ibusuki & Satsuma peninsula"
+  },
+  {
+   "key": "north",
+   "name": "Kirishima & the north"
+  },
+  {
+   "key": "island",
+   "name": "Yakushima & the islands"
+  }
+ ],
+ "mapLabels": [
+  {
+   "name": "Kagoshima city",
+   "lat": 31.59,
+   "lon": 130.55
+  },
+  {
+   "name": "Sakurajima",
+   "lat": 31.58,
+   "lon": 130.66
+  },
+  {
+   "name": "Ibusuki",
+   "lat": 31.25,
+   "lon": 130.63
+  },
+  {
+   "name": "Makurazaki",
+   "lat": 31.27,
+   "lon": 130.3
+  },
+  {
+   "name": "Kirishima",
+   "lat": 31.88,
+   "lon": 130.86
+  },
+  {
+   "name": "Kanoya",
+   "lat": 31.41,
+   "lon": 130.85
+  },
+  {
+   "name": "Izumi",
+   "lat": 32.09,
+   "lon": 130.35
+  },
+  {
+   "name": "Yakushima",
+   "lat": 30.34,
+   "lon": 130.51
+  },
+  {
+   "name": "Tanegashima",
+   "lat": 30.6,
+   "lon": 130.96
+  },
+  {
+   "name": "Cape Sata",
+   "lat": 30.99,
+   "lon": 130.66
+  }
+ ],
+ "checklist": [
+  {
+   "group": "Documents & money",
+   "items": [
+    {
+     "id": "c1",
+     "label": "Passport valid for the whole stay"
+    },
+    {
+     "id": "c2",
+     "label": "Cash for mountain buses and small baths (many are cash only)"
+    },
+    {
+     "id": "c3",
+     "label": "IC card (Sugoca or a mobile IC card) for tram and bus"
+    },
+    {
+     "id": "c4",
+     "label": "Credit card that works overseas, with the overseas fee checked"
+    },
+    {
+     "id": "c5",
+     "label": "Travel insurance covering volcanic activity and hiking"
+    }
+   ]
+  },
+  {
+   "group": "Transport & bookings",
+   "items": [
+    {
+     "id": "c6",
+     "label": "Rental car booked if going to Sata, Ogawa Falls or Tanegashima"
+    },
+    {
+     "id": "c7",
+     "label": "Kyushu shinkansen or flight times confirmed"
+    },
+    {
+     "id": "c8",
+     "label": "Sand bath day chosen (12/14–12/18 closed at Saraku)"
+    },
+    {
+     "id": "c9",
+     "label": "Yakushima ferry and, in season, the Arakawa shuttle"
+    },
+    {
+     "id": "c10",
+     "label": "Sakurajima ferry timetable checked — no overnight sailings"
+    }
+   ]
+  },
+  {
+   "group": "Clothing & season",
+   "items": [
+    {
+     "id": "c11",
+     "label": "Warm coat: 8–13 °C on the coast, near freezing in Kirishima"
+    },
+    {
+     "id": "c12",
+     "label": "Socks for temples and the Goten (shoes come off)"
+    },
+    {
+     "id": "c13",
+     "label": "Shoes with grip for lava paths and crater trails"
+    },
+    {
+     "id": "c14",
+     "label": "Towel for foot baths and sand baths"
+    },
+    {
+     "id": "c15",
+     "label": "Gloves and hat for Kirishima and Ebino in December"
+    }
+   ]
+  },
+  {
+   "group": "On the ground",
+   "items": [
+    {
+     "id": "c16",
+     "label": "Volcanic alert level and crater restriction checked each morning"
+    },
+    {
+     "id": "c17",
+     "label": "Tide table for Chiringashima, Hirauchi and the sea caves"
+    },
+    {
+     "id": "c18",
+     "label": "Cash for the ¥100–¥300 cooperation fees at baths and trails"
+    },
+    {
+     "id": "c19",
+     "label": "English phrase card or offline map saved"
+    },
+    {
+     "id": "c20",
+     "label": "Emergency numbers saved: 110 police, 119 ambulance, 118 coast guard"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "id": "kg-1d",
+   "mode": "traveler",
+   "title": "Kagoshima in one day",
+   "sub": "City, garden and Sakurajima on the loop bus and ferry",
+   "days": [
+    {
+     "title": "City & Sakurajima",
+     "items": [
+      "cityview",
+      "senganen",
+      "shiroyama",
+      "saigo",
+      "ferry",
+      "visitor",
+      "islandview",
+      "nagisa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kg-2d",
+   "mode": "traveler",
+   "title": "Two days: city and the volcano",
+   "sub": "History and food on day one, the island on day two",
+   "days": [
+    {
+     "title": "Castle town",
+     "items": [
+      "tsurumaru",
+      "reimeikan",
+      "tenmonkan",
+      "saigodokutsu",
+      "shiroyama"
+     ]
+    },
+    {
+     "title": "Sakurajima",
+     "items": [
+      "ferry",
+      "yunohira",
+      "arimura",
+      "michisakura",
+      "nagisa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kg-3d",
+   "mode": "traveler",
+   "title": "Three days: add Ibusuki",
+   "sub": "Sand bath, Kaimondake and Chiran on the third day",
+   "days": [
+    {
+     "title": "City",
+     "items": [
+      "senganen",
+      "shiroyama",
+      "tenmonkan"
+     ]
+    },
+    {
+     "title": "Sakurajima",
+     "items": [
+      "ferry",
+      "visitor",
+      "islandview",
+      "yunohira",
+      "nagisa"
+     ]
+    },
+    {
+     "title": "Ibusuki & Chiran",
+     "items": [
+      "sarakku",
+      "nagasakibana",
+      "ikedako",
+      "chiranbuke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kg-wk",
+   "mode": "resident",
+   "title": "Weekend: Kirishima onsen",
+   "sub": "Shrine, falls and a long bath, one hour from the city",
+   "days": [
+    {
+     "title": "Kirishima",
+     "items": [
+      "jingu",
+      "maruo",
+      "kirishima-onsen",
+      "hinatayama"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kg-drive",
+   "mode": "resident",
+   "title": "Weekend drive: the south coast",
+   "sub": "Kaimondake, Chiran and the sunset at Noma",
+   "days": [
+    {
+     "title": "Satsuma peninsula",
+     "items": [
+      "ikedako",
+      "nishioyama",
+      "tosenkyo",
+      "chiranbuke",
+      "noma"
+     ]
+    }
+   ]
+  }
+ ],
+ "guides": [
+  {
+   "id": "g-airport",
+   "tag": "Arrival",
+   "title": "Kagoshima Airport to the city",
+   "summary": "Bus, taxi and car: times, fares and where to buy tickets, plus the airport's onsen before you fly.",
+   "body": "The limousine bus to Kagoshima-Chuo Station runs every 10–15 minutes and takes about 50 minutes (¥1,300). Taxis cost around ¥12,000 and take 40 minutes. If you rent a car, the rental desks are a two-minute walk from arrivals. On the way out, the airport's foot bath on the second floor is free and worth the extra 20 minutes.",
+   "places": [
+    "senganen",
+    "kencho",
+    "amuran"
+   ]
+  },
+  {
+   "id": "g-sakura",
+   "tag": "Sakurajima",
+   "title": "Sakurajima: ferry, loop bus and the crater",
+   "summary": "How the ferry, Island View loop and Yunohira observatory fit into half a day, and what the alert level changes.",
+   "body": "The ferry leaves every 15–20 minutes from 4:00 to 23:30 and costs ¥250 one way, paid on the island side. The Island View loop bus (¥500 day pass) covers the main viewpoints in 55 minutes; Yunohira is the one to get off at. A 2 km crater restriction closes the upper road without notice, so check the alert level at the port before crossing.",
+   "places": [
+    "ferry",
+    "visitor",
+    "islandview",
+    "yunohira"
+   ]
+  },
+  {
+   "id": "g-ibusuki",
+   "tag": "Ibusuki",
+   "title": "Ibusuki sand bath, step by step",
+   "summary": "What happens at Saraku, what to bring, how long it takes and how to reach Kaimondake afterwards.",
+   "body": "Buy a ticket at the counter, change into the yukata provided, and walk down to the beach where staff bury you in sand heated to about 55 °C. Ten to fifteen minutes is enough; then rinse in the indoor bath. Allow an hour and bring a towel. Saraku is closed for maintenance 12/14–12/18. Kaimondake is 20 minutes away by car.",
+   "places": [
+    "saraku",
+    "ikedako",
+    "nishioyama"
+   ]
+  },
+  {
+   "id": "g-car",
+   "tag": "Driving",
+   "title": "Driving in Kagoshima",
+   "summary": "Rental cars, expressways, parking and the roads where a car is the only practical option.",
+   "body": "Drive on the left; an international permit plus your home licence is required. The Kyushu expressway runs north to Kirishima and Izumi, and the Minami-Kyushu road goes south toward Ibusuki. Sata, Ogawa Falls, Kurokami and Tanegashima are car-only. Parking in Tenmonkan costs ¥200–¥400 an hour; hotel parking is often ¥1,000 a night.",
+   "places": [
+    "sata",
+    "ogawa",
+    "kurokami",
+    "noma"
+   ]
+  },
+  {
+   "id": "g-shiden",
+   "tag": "Trams",
+   "title": "Trams and buses in the city",
+   "summary": "The tram network, fares, the one-day pass and which sights are walkable from a stop.",
+   "body": "Two tram lines cross the city; a flat fare of ¥170 is paid on exit. A one-day pass (¥600) pays off after four rides, and the City View bus day pass (¥700) also covers trams and city buses. Tenmonkan, Asahi-dori and Takamibaba are the useful stops for the centre.",
+   "places": [
+    "tenmonkan",
+    "saigo",
+    "cityview"
+   ]
+  },
+  {
+   "id": "g-yakushima",
+   "tag": "Yakushima",
+   "title": "Yakushima in a day or two",
+   "summary": "Ferries and flights, the Jomon Sugi hike, the moss forest and where to stay.",
+   "body": "High-speed ferries from Kagoshima take 2.5 hours (about ¥10,000 return); flights take 40 minutes. The Jomon Sugi hike is a 10-hour day starting before dawn, with a ¥1,000 mountain fee and a shuttle bus in season. Shiratani Unsuikyo is the shorter alternative: 3 hours for the Taikoiwa loop, with the ¥800 conservation fee.",
+   "places": [
+    "shiratani",
+    "jomon",
+    "ohko"
+   ]
+  },
+  {
+   "id": "g-food",
+   "tag": "Food",
+   "title": "What to eat in Kagoshima",
+   "summary": "Black pork, kibinago, shochu and the dishes locals actually order, with prices.",
+   "body": "Kurobuta black pork is the headline: tonkatsu sets run ¥1,800–¥2,500, shabu-shabu a little more. Kagoshima is also shochu country — a glass is ¥500–¥700, and the local way is with hot water. Kibinago (a small herring) and Sakurajima radish appear on most izakaya menus. Tenmonkan is the densest area for choice.",
+   "places": [
+    "tenmonkan",
+    "michisakura"
+   ]
+  },
+  {
+   "id": "g-onsen",
+   "tag": "Onsen",
+   "title": "Onsen etiquette and the best baths",
+   "summary": "Wash first, no swimwear, tattoos, and which baths are worth the trip.",
+   "body": "Wash sitting at the shower before entering the bath, keep hair out of the water and take nothing in but a small towel. Tattoos are still refused at some municipal baths; check ahead. The standouts here are Saraku's sand bath, Tamatebako's sea view and the tiny village baths at Onoaida and Hirauchi.",
+   "places": [
+    "saraku",
+    "tamatebako",
+    "hirauchi",
+    "onoaida"
+   ]
+  },
+  {
+   "id": "g-winter",
+   "tag": "Season",
+   "title": "Kagoshima in December",
+   "summary": "Temperatures, what to wear, closures and the winter illuminations worth planning around.",
+   "body": "Days sit around 12–15 °C on the coast and near freezing in Kirishima and Ebino. Rain is common; a compact umbrella and a warm mid-layer cover most days. Winter brings the crane reserve at Izumi, illuminations at Sogi Falls and Flower Park, and empty trails everywhere else. Sunset is before 17:20, so plan outdoor stops for the morning.",
+   "places": [
+    "izumitsuru",
+    "sogi",
+    "flowerpark"
+   ]
+  },
+  {
+   "id": "g-volcano",
+   "tag": "Volcano",
+   "title": "Living with Sakurajima",
+   "summary": "Alert levels, ash, what closes and when, and the rules that matter on the island.",
+   "body": "Sakurajima erupts most weeks, usually small ash plumes. The alert level runs 1–5; at level 3 the 2 km crater zone closes Yunohira and parts of the loop road. Ash falls over the city when the wind turns — a mask and a closed bag help. The ferry keeps running in almost all conditions, but check the port notice board.",
+   "places": [
+    "ferry",
+    "yunohira",
+    "arimura"
+   ]
+  },
+  {
+   "id": "g-budget",
+   "tag": "Money",
+   "title": "What a Kagoshima trip costs",
+   "summary": "A day-by-day budget for two, from business hotel to onsen ryokan, with the real ticket prices.",
+   "body": "A business hotel runs ¥8,000–¥11,000 a night, food ¥3,000–¥4,000 a day per person, local transport ¥1,000–¥1,500. Sights are cheap: most shrines and parks are free, museums ¥300–¥600, the aquarium ¥2,000. A two-day city-and-Sakurajima trip for two lands around ¥60,000–¥75,000 excluding the flight, using the budget sheet in the Money tab.",
+   "places": [
+    "senganen",
+    "ioworld",
+    "saraku"
+   ]
+  },
+  {
+   "id": "g-shopping",
+   "tag": "Shopping",
+   "title": "What to bring home",
+   "summary": "Satsuma ware, shochu, Sakurajima radish and where to buy them without the tourist markup.",
+   "body": "Satsuma ware from Miyama or the Chin Jukan kiln, shochu from any supermarket in Tenmonkan, and Sakurajima radish or mandarins at Michi-no-Eki Sakurajima. The station and airport shops are convenient but 10–20% dearer; the Tenmonkan arcade and the Izumi roadside stations are better value.",
+   "places": [
+    "miyama",
+    "michisakura"
+   ]
+  },
+  {
+   "id": "g-pay",
+   "tag": "Money",
+   "title": "Paying in Japan: cash, cards, IC",
+   "summary": "Where cards work, where only cash does, and how to top up an IC card.",
+   "body": "Cards work in hotels, chain restaurants and department stores; small baths, mountain buses, shrine stalls and some ferry counters are cash only. Carry ¥10,000–¥20,000 in cash. IC cards (Sugoca, Suica) can be topped up at station machines and used on trams and buses. ATMs at 7-Eleven and Japan Post accept foreign cards.",
+   "places": [
+    "tenmonkan",
+    "ferry"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Kagoshima worth two days or three?",
+   "a": "Two days covers the city and Sakurajima comfortably. Add a third only for Ibusuki and Chiran, or if you want Yakushima, which needs a day of its own."
+  },
+  {
+   "q": "Do I need a car?",
+   "a": "Not for the city or Sakurajima. You do for Cape Sata, Ogawa Falls, Kurokami torii, Izumi and Tanegashima, where buses are few."
+  },
+  {
+   "q": "Is Sakurajima safe to visit?",
+   "a": "Yes, at alert level 1–2, which is the normal state. Level 3 closes the 2 km crater zone; the ferry and the villages stay open. Check the level at the port each morning."
+  },
+  {
+   "q": "Can I do a sand bath in winter?",
+   "a": "Yes — it is better in winter. The sand is hot and the beach is empty. Saraku is closed 12/14–12/18 for maintenance."
+  },
+  {
+   "q": "How do I get to Yakushima?",
+   "a": "High-speed ferry from Kagoshima port (2.5 hours, about ¥10,000 return) or a 40-minute flight. Book the ferry ahead in holiday periods."
+  },
+  {
+   "q": "What should I not miss?",
+   "a": "Shiroyama at sunset, Sengan-en, the ferry to Sakurajima, and one sand bath. Everything else is a matter of time."
+  },
+  {
+   "q": "Is English spoken?",
+   "a": "In hotels and major sights, usually enough. Elsewhere, little. Offline maps and a translation app cover the gaps."
+  },
+  {
+   "q": "Where should I stay?",
+   "a": "Tenmonkan for food and trams, Kagoshima-Chuo for transport, or Ibusuki or Kirishima for an onsen night."
+  }
+ ],
+ "sos": [
+  {
+   "number": "110",
+   "label": "Police",
+   "note": "English support is limited; the visitor hotline can interpret."
+  },
+  {
+   "number": "119",
+   "label": "Ambulance & fire",
+   "note": "Say 'kyuukyuu' for an ambulance."
+  },
+  {
+   "number": "118",
+   "label": "Japan Coast Guard",
+   "note": "For incidents at sea or on ferries."
+  },
+  {
+   "number": "050-3816-2787",
+   "label": "Japan Visitor Hotline (JNTO)",
+   "note": "24 hours, English, Chinese, Korean."
+  }
+ ],
+ "phrases": [
+  {
+   "en": "Excuse me",
+   "local": "すみません",
+   "say": "Sumimasen"
+  },
+  {
+   "en": "How much is this?",
+   "local": "いくらですか",
+   "say": "Ikura desu ka"
+  },
+  {
+   "en": "This one, please",
+   "local": "これをください",
+   "say": "Kore o kudasai"
+  },
+  {
+   "en": "Do you have an English menu?",
+   "local": "英語のメニューはありますか",
+   "say": "Eigo no menyu wa arimasu ka"
+  },
+  {
+   "en": "Please help me",
+   "local": "助けてください",
+   "say": "Tasukete kudasai"
+  }
+ ]
+}
