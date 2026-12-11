@@ -561,3 +561,214 @@ def test_cli_filter_options(tmp_path):
     assert "박세준" in result.stdout and "김도현" not in result.stdout
     by_name = run_cli("list", "--sort", "kpi", data=data)
     assert by_name.returncode == 0
+
+
+# --- GUI (tkinter 화면 앱) ---------------------------------------------------
+
+from team_manager import gui as gui_module  # noqa: E402
+
+
+def _display_available() -> bool:
+    """이 환경에서 실제 tkinter 창을 만들 수 있는지."""
+    if not gui_module.TK_AVAILABLE:
+        return False
+    try:
+        root = gui_module.tk.Tk()
+        root.destroy()
+        return True
+    except Exception:
+        return False
+
+
+GUI_READY = _display_available()
+needs_display = pytest.mark.skipif(
+    not GUI_READY, reason="tkinter 화면을 만들 수 없는 환경(GUI 테스트 생략)"
+)
+
+
+def test_gui_module_structure():
+    assert callable(gui_module.main)
+    assert hasattr(gui_module, "TeamManagerApp")
+    assert gui_module.PART_ALL == "전체 파트"
+    assert gui_module.TEAM_NAME == "생산지원팀"
+    for name in (
+        "stat_chips",
+        "kpi_rows",
+        "role_rows",
+        "skill_rows",
+        "one_on_one_rows",
+        "timeline_rows",
+        "attendance_values",
+        "default_excel_path",
+    ):
+        assert callable(getattr(gui_module, name)), name
+    # tkinter가 없는 환경에서도 import 자체는 되어야 한다.
+    assert isinstance(gui_module.TK_AVAILABLE, bool)
+
+
+def test_gui_to_number():
+    assert gui_module.to_number("12.5") == 12.5
+    assert gui_module.to_number("1,200") == 1200
+    assert gui_module.to_number("85%") == 85
+    assert gui_module.to_number("") is None
+    assert gui_module.to_number("abc") is None
+    assert gui_module.to_number(None) is None
+    assert gui_module.number_text(9.5, "일") == "9.5일"
+    assert gui_module.number_text(None) == "—"
+
+
+def test_gui_needs_sample_data(tmp_path):
+    store = EmployeeStore(tmp_path / "empty.json")
+    store.load()
+    assert gui_module.needs_sample_data(store) is True
+    store.seed(build_sample_employees())
+    assert gui_module.needs_sample_data(store) is False
+
+
+def test_gui_part_values(store):
+    values = gui_module.part_filter_values(store)
+    assert values[0] == gui_module.PART_ALL
+    assert "생산관리파트" in values and "기술파트" in values
+    choices = gui_module.part_choices(store)
+    assert "생산관리파트" in choices
+
+
+def test_gui_employee_row_values(samples):
+    emp = samples[0]
+    name, meta, kpi = gui_module.employee_row_values(emp)
+    assert name == emp.name
+    assert emp.part in meta
+    assert kpi.endswith("%") or kpi == "—"
+
+
+def test_gui_stat_chips(samples):
+    emp = samples[0]
+    chips = gui_module.stat_chips(emp)
+    assert [caption for caption, _value, _tone in chips] == [
+        "KPI 달성률",
+        "최근 1on1",
+        "미완료 Action",
+        "연차 잔여",
+    ]
+    assert chips[0][1].endswith("%")
+    assert chips[2][1].endswith("건")
+
+
+def test_gui_kpi_rows_and_summary(samples):
+    emp = samples[0]
+    rows = gui_module.kpi_rows(emp)
+    assert len(rows) == len(emp.kpis)
+    assert len(rows[0]) == 6
+    summary = gui_module.kpi_summary(emp)
+    assert summary["count"] == len(emp.kpis)
+    assert summary["weight_sum"] == sum(k.weight for k in emp.kpis)
+    assert summary["score_text"].endswith("%") or summary["score_text"] == "—"
+
+
+def test_gui_role_rows(samples):
+    emp = samples[0]
+    rows = gui_module.role_rows(emp)
+    assert len(rows) == len(emp.roles)
+    assert all(row[0] in ("주담당", "백업") for row in rows)
+
+
+def test_gui_action_rows(samples):
+    emp = samples[0]
+    log = emp.one_on_ones[0]
+    rows = gui_module.action_rows(log)
+    assert len(rows) == len(log.action_items)
+    assert all(len(row) == 3 for row in rows)
+
+
+def test_gui_one_on_one_rows_sorted(samples):
+    emp = samples[0]
+    rows = gui_module.one_on_one_rows(emp)
+    assert len(rows) == len(emp.one_on_ones)
+    dates = [row[1] for row in rows]
+    assert dates == sorted(dates, reverse=True)
+    index, _date, _kind, topic = rows[0]
+    assert emp.one_on_ones[index].topic == topic
+
+
+def test_gui_timeline_rows_sorted(samples):
+    emp = samples[0]
+    rows = gui_module.timeline_rows(emp)
+    assert len(rows) == len(emp.timeline)
+    dates = [row[1] for row in rows]
+    assert dates == sorted(dates, reverse=True)
+    assert all(row[2] in ("칭찬", "지도", "경조사", "컨디션", "기타") for row in rows)
+
+
+def test_gui_skill_rows(samples):
+    emp = samples[0]
+    rows = gui_module.skill_rows(emp)
+    assert len(rows) == len(emp.skills)
+    assert "단계" in rows[0][2]
+
+
+def test_gui_attendance_helpers(samples):
+    emp = samples[0]
+    record = emp.current_attendance
+    values = gui_module.attendance_values(record)
+    assert set(values) == {
+        "annual_granted",
+        "annual_used",
+        "overtime_hours",
+        "holiday_work_days",
+        "business_trips",
+        "note",
+    }
+    blank = gui_module.attendance_values(None)
+    assert blank["annual_granted"] == ""
+    periods = gui_module.attendance_periods(emp)
+    assert record.period in periods
+    assert str(date.today().year) in periods
+
+
+def test_gui_condition_notes(samples):
+    emp = samples[0]
+    notes = gui_module.condition_notes(emp)
+    assert isinstance(notes, list)
+    assert all(len(item) == 2 for item in notes)
+
+
+def test_gui_default_paths():
+    assert gui_module.default_excel_path().name.endswith(".xlsx")
+    assert gui_module.default_card_dir().name == "cards"
+
+
+@needs_display
+def test_gui_app_boots(tmp_path):
+    data = tmp_path / "employees.json"
+    app_store = EmployeeStore(data)
+    app_store.seed(build_sample_employees())
+    app = gui_module.TeamManagerApp(store=app_store, auto_prompt=False)
+    try:
+        app.update_idletasks()
+        assert "팀원 관리" in app.title()
+        rows = app.employee_tree.get_children()
+        assert len(rows) == len(app_store)
+        assert app.current_id in rows
+        # 목록에서 다른 팀원을 고르면 오른쪽 화면이 그 팀원으로 바뀐다
+        other = rows[-1]
+        app.employee_tree.selection_set(other)
+        app._on_select_employee()
+        assert app.current_id == other
+        assert app.name_label.cget("text") == app_store.get(other).name
+        # 탭 6개가 모두 붙어 있다
+        assert len(app.notebook.tabs()) == 6
+    finally:
+        app.destroy()
+
+
+@needs_display
+def test_gui_app_empty_state(tmp_path):
+    empty = EmployeeStore(tmp_path / "empty.json")
+    empty.load()
+    app = gui_module.TeamManagerApp(store=empty, auto_prompt=False)
+    try:
+        assert app.current_id is None
+        assert "추가" in app.name_label.cget("text")
+        assert len(app.employee_tree.get_children()) == 0
+    finally:
+        app.destroy()

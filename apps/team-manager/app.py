@@ -1,8 +1,12 @@
-"""팀원 관리 프로그램 — 대화형 메뉴.
+"""팀원 관리 프로그램 — 대화형 메뉴(CLI).
 
 실행:
     cd apps/team-manager
     python app.py
+
+화면(GUI)으로 쓰려면 아래 둘 중 하나를 쓰세요.
+    - 실행하기.bat 더블클릭  또는  python gui_app.py
+    - 이 파일을 ``python app.py --gui`` 로 실행
 
 처음 실행하면 예시 데이터를 넣을지 묻습니다. (실제 데이터는 data/employees.json)
 """
@@ -64,6 +68,7 @@ def _banner(store: EmployeeStore) -> None:
     print("  5. 1on1 기록 추가      6. 특이사항 기록")
     print("  7. 엑셀 관리 문서      8. 직원 카드(HTML)")
     print("  9. 예시 데이터 넣기    0. 종료")
+    print("  ※ 마우스로 쓰는 화면: gui_app.py 실행 또는 실행하기.bat 더블클릭")
     print(line)
 
 
@@ -264,4 +269,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if "--gui" in sys.argv[1:]:  # 화면(GUI) 앱으로 실행
+        from team_manager.gui import main as gui_main
+
+        raise SystemExit(gui_main())
     raise SystemExit(main())
