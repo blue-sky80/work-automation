@@ -1330,11 +1330,14 @@ class TeamManagerApp(_AppBase):
         self.tabs["basic"] = page
 
         bar = self._make_toolbar(page)
-        self.basic_summary_label = self._toolbar_summary(
-            bar, "기본정보 · R&R · 업무 성향 (고친 뒤 오른쪽 저장)"
+        head = ttk.Frame(bar, style="Card.TFrame")
+        head.grid(row=0, column=0, sticky="w")
+        self.basic_summary_label = ttk.Label(
+            head, text="기본정보 · R&R · 업무 성향 (고친 뒤 오른쪽 저장)", style="H2.TLabel"
         )
-        self.basic_note = ttk.Label(bar, text="", style="Hint.TLabel")
-        self.basic_note.grid(row=0, column=1, sticky="w", padx=(self.px(GAP_SECTION), 0))
+        self.basic_summary_label.pack(side="left")
+        self.basic_note = ttk.Label(head, text="", style="Hint.TLabel")
+        self.basic_note.pack(side="left", padx=(self.px(GAP_SECTION), 0))
         self._toolbar_button(bar, 2, "저장", self.save_basic, "Primary.TButton")
         self._toolbar_button(bar, 3, "되돌리기", self._revert_basic, "Ghost.TButton")
 
@@ -2734,6 +2737,11 @@ class TeamManagerApp(_AppBase):
             return
         emp = self.store.find(selection[0])
         if emp is None:
+            return
+        if emp.emp_id == self.current_id:
+            # 저장 후 목록을 다시 그릴 때 같은 팀원이 다시 선택되어도
+            # 화면(과 '저장했습니다' 안내)을 지우지 않습니다.
+            self._refresh_status()
             return
         self.current_id = emp.emp_id
         self._load_employee(emp)
