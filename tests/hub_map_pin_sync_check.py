@@ -124,7 +124,8 @@ MEASURE = r"""
     });
   }
   /* ② 동선 polyline의 점을 화면 좌표로 (SVG getScreenCTM: 도면 모드의 확대·이동까지 반영) */
-  const poly = document.querySelector('#mpWorld polyline');
+  /* live 모드에서는 흰 밑줄이 먼저, 빨간 점선이 그 위에 있다 — 동선 자체는 마지막 polyline */
+  const poly = [...document.querySelectorAll('#mpWorld polyline')].pop();
   if (poly) {
     const ctm = poly.getScreenCTM();
     const origin = stage.getBoundingClientRect();
