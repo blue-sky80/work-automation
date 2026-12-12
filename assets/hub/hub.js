@@ -3818,7 +3818,6 @@
         return;
       }
       if (t.hasAttribute("data-st")) {
-        if (e.target.closest && e.target.closest("#mStopPop")) return;
         openStop(parseInt(t.getAttribute("data-st"), 10));
         return;
       }
