@@ -5,6 +5,9 @@
   "지하철 노선도도 동선지도에 별도탭으로 추가해줘 / 추가된 지역에 지하철 노선이 있으면
    지역별로 선택 할수 있도록 / 호선별로 체크박스를 만들어서 선택된 노선은 진하게
    선택안된노선은 흐리게"
+  그리고 2026-12-12 고도화 요청:
+   "체크된 호선 선로 위에 노선명·번호 배지를 / 역을 누르면 역 주변 지도 팝업 —
+    역 마커, 반경 1.5km 허브 장소 핀과 거리 목록, 내 위치 파란 점까지"
 
 확인하는 것
   ① 데이터: 도시별 노선·역·좌표·공식 색이 실제 범위 안에 있고, 역은 노선에 속한다
@@ -12,10 +15,17 @@
   ③ 지역(시안·상하이·칭다오 / 가고시마)별 선택 → 그 도시의 호선 체크박스가 그려진다
   ④ 체크 해제 → 그 노선이 실제로 흐려지고(opacity 0.18·굵기 1.6) 역·역명이 빠진다
      체크 → 진해지고(opacity 1·굵기 4.4 이상) 다시 그려진다
-  ⑤ 전체 선택 / 전체 해제, 역 클릭 → 역명(현지어·영어)·지나는 노선 팝업
-  ⑥ 지도 탭으로 돌아오면 기존 동선 지도(핀·동선)가 그대로 살아 있다
-  ⑦ 390px 가로 넘침 0px, 서브 탭·호선 체크가 지도와 겹치지 않는다, 콘솔 에러 0건
-  ⑧ 스크린샷을 남긴다
+  ⑤ 노선 배지: 체크된 노선마다 공식 색 캡슐에 노선 번호가 선로 위에 붙고,
+     체크를 풀면 그 배지가 사라지며, 다시 체크하면 돌아온다 (역명과 겹치지 않는다)
+  ⑥ 역 클릭 → 역 주변 지도 모달: 역명(한글 읽기+현지어·영어)과 정차 노선 배지,
+     역 마커가 지도 한가운데, 반경 1.5km 허브 장소 핀이 등급 색으로, 목록은 거리순
+  ⑦ 목록의 장소를 누르면 그 장소 상세가 위에 열리고, + 담기로 동선에 담긴다
+  ⑧ 내 위치: 메인 지도에서 잡아 둔 파란 점이 모달에도 그대로 뜨고, 모달 안 버튼으로
+     다시 잡으면 오차 안내와 함께 파란 점이 따라온다 (모달 지도 좌표와 함께 움직인다)
+  ⑨ 확대·드래그해도 역 마커·장소 핀·파란 점이 같은 좌표계로 함께 움직인다
+  ⑩ 지도 탭으로 돌아오면 기존 동선 지도(핀·동선)가 그대로 살아 있다
+  ⑪ 390px 가로 넘침 0px, 서브 탭·호선 체크가 지도와 겹치지 않는다, 콘솔 에러 0건
+  ⑫ 스크린샷을 남긴다
 
     python3 tests/metro_map_check.py
 """
@@ -41,7 +51,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT.parent
-SHOTS = Path("/workspace/handoffs/🚇-동선-지도에-지역-호선별-지하철-노선도-탭-추가/shots")
+SHOTS = Path("/workspace/handoffs/🗺️-지하철-노선명-표시-및-역-주변-지도-팝업-구현/shots")
 PORT = 8873
 MINI_PORT = 8874
 CDN = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/"
@@ -50,6 +60,8 @@ PNG = bytes.fromhex(
     "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
     "1f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082"
 )
+NEAR_R = 1500          # 역 주변 반경(m) — hub.js 의 MS_R 과 같아야 한다
+NEAR_MAX = 10          # 목록에 올리는 최대 곳 — hub.js 의 MS_MAX 와 같아야 한다
 
 PAGES = [
     ("ko", "cn", "/apps/china/xian-shanghai/"),
@@ -86,6 +98,53 @@ def check(cond, msg):
 def load_data(country):
     path = ROOT / "assets" / "hub" / f"metro-{country}.json"
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_places(lang, country):
+    path = ROOT / "assets" / "hub" / "data" / f"{lang}-{country}.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def hv_m(a, b):
+    """두 좌표 사이 거리(m) — hub.js 의 haversine 과 같은 식"""
+    R = 6371000
+    dlat = math.radians(b[0] - a[0])
+    dlon = math.radians(b[1] - a[1])
+    la1, la2 = math.radians(a[0]), math.radians(b[0])
+    h = math.sin(dlat / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(dlon / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(h))
+
+
+def nearby_of(places, ll, city_key, radius=NEAR_R, limit=NEAR_MAX):
+    """역에서 반경 안에 있는 허브 장소를 가까운 순으로 — 페이지가 그리는 목록과 같다"""
+    out = []
+    for p in places["places"]:
+        if p.get("city") != city_key or not p.get("lat"):
+            continue
+        d = hv_m(ll, [p["lat"], p["lon"]])
+        if d <= radius:
+            out.append((d, p["name"]))
+    out.sort(key=lambda t: t[0])
+    return out[:limit]
+
+
+def best_stop(metro, places, city_key):
+    """허브 장소가 가장 많은 역 — 역 주변 지도에 핀이 여러 개 찍히는 곳"""
+    best = (-1, 0, None)
+    for i, st in enumerate(metro["cities"][city_key]["stops"]):
+        n = len(nearby_of(places, st["ll"], city_key))
+        if n > best[0]:
+            best = (n, i, st)
+    return best[1], best[2], best[0]
+
+
+def badge_label(ln, lang):
+    """페이지가 배지에 쓰는 글자 — 한글은 '1호선'→'1', 영문은 'Line 1'→'L1'"""
+    nm = (ln["nm"].get("en") or ln["nm"].get("ko")) if lang == "en" else (ln["nm"].get("ko") or ln["nm"].get("en"))
+    num = (re.search(r"(\d+)", nm or "") or [None, str(ln["r"])])[1]
+    if lang == "en":
+        return ("R" if re.search(r"(route|계통|gou|system)", nm or "", re.I) else "L") + num
+    return num if "호선" in (nm or "") else nm
 
 
 def data_checks():
@@ -141,18 +200,18 @@ def leaflet_files():
     return out
 
 
-def serve_routes(ctx, libs, tiles=True):
+def serve_routes(ctx):
     def handler(route):
         url = route.request.url
         if "leaflet.js" in url:
-            route.fulfill(path=str(libs["leaflet.js"]), content_type="application/javascript",
-                          headers={"access-control-allow-origin": "*"}) if tiles else route.abort()
+            route.fulfill(path=str(LIBS["leaflet.js"]), content_type="application/javascript",
+                          headers={"access-control-allow-origin": "*"})
         elif "leaflet.css" in url:
-            route.fulfill(path=str(libs["leaflet.css"]), content_type="text/css",
-                          headers={"access-control-allow-origin": "*"}) if tiles else route.abort()
+            route.fulfill(path=str(LIBS["leaflet.css"]), content_type="text/css",
+                          headers={"access-control-allow-origin": "*"})
         elif "tile.openstreetmap.org" in url:
             route.fulfill(body=PNG, content_type="image/png",
-                          headers={"access-control-allow-origin": "*"}) if tiles else route.abort()
+                          headers={"access-control-allow-origin": "*"})
         elif "googlesyndication" in url or "adsbygoogle" in url:
             route.fulfill(body="", content_type="application/javascript")
         else:
@@ -171,7 +230,18 @@ PROBE = r"""
     op: parseFloat(p.getAttribute('stroke-opacity')), w: parseFloat(p.getAttribute('stroke-width')),
     color: p.getAttribute('stroke'), d: (p.getAttribute('d') || '').length
   }));
-  const pop = document.getElementById('mStopPop');
+  const badges = [...world.querySelectorAll('g.mbadge')].map(g => {
+    const r = g.querySelector('rect'), t = g.querySelector('text');
+    return { ref: g.getAttribute('data-line'), text: (t.textContent || '').trim(),
+             fill: r.getAttribute('fill'),
+             box: { x: +r.getAttribute('x'), y: +r.getAttribute('y'),
+                    w: +r.getAttribute('width'), h: +r.getAttribute('height') } };
+  });
+  const dlg = document.getElementById('mStopDlg');
+  const msMap = document.getElementById('msMap');
+  const pin = b => ({ id: b.getAttribute('data-open'), left: parseFloat(b.style.left),
+                      top: parseFloat(b.style.top), title: b.getAttribute('title') || '',
+                      label: !!b.querySelector('span') });
   return {
     live: document.documentElement.classList.contains('map-live'),
     mtab: [...document.querySelectorAll('.mtab')].map(b => [b.textContent.trim(), b.getAttribute('aria-selected')]),
@@ -183,17 +253,41 @@ PROBE = r"""
               b.getAttribute('aria-checked'), b.getAttribute('aria-label')]),
     count: (document.getElementById('mcCount') || {}).textContent || '',
     note: (document.getElementById('mcNote') || {}).textContent || '',
-    lines, stops: world.querySelectorAll('circle.mst').length,
+    lines, stops: world.querySelectorAll('circle.mst').length, badges,
     labels: [...world.querySelectorAll('text.mlabel')].map(t => t.textContent),
     pins: document.querySelectorAll('#mpStage .pin').length,
     routes: world.querySelectorAll('polyline').length,
-    pop: pop ? { hidden: pop.hidden, text: pop.textContent, lines: pop.querySelectorAll('.mspop-l').length } : null,
-    popRect: pop && !pop.hidden ? rect(pop) : null,
     stageRect: stage ? rect(stage) : null,
     barRect: (() => { const b = document.querySelector('#mvMetroTop .mlinebar'); return b ? rect(b) : null; })(),
     chipsRect: (() => { const b = document.getElementById('mcLines'); return b ? rect(b) : null; })(),
     tabRect: (() => { const b = document.querySelector('.mtabs'); return b ? rect(b) : null; })(),
-    overflow: document.documentElement.scrollWidth - innerWidth
+    overflow: document.documentElement.scrollWidth - innerWidth,
+    modal: dlg && dlg.open ? {
+      k: document.getElementById('msK').innerText,
+      h: document.getElementById('msH').innerText,
+      lines: document.querySelectorAll('#msK .msline').length,
+      transfer: !!document.querySelector('#msK .ms-tr'),
+      map: msMap ? rect(msMap) : null,
+      live: !!(msMap && msMap.classList.contains('ms-live')),
+      st: (() => { const s = document.querySelector('#msPins .ms-st');
+                   return s ? { text: s.innerText, left: parseFloat(s.style.left),
+                                top: parseFloat(s.style.top) } : null; })(),
+      pins: [...document.querySelectorAll('#msPins .ms-pin')].map(pin),
+      labelled: document.querySelectorAll('#msPins .ms-pin span').length,
+      rows: [...document.querySelectorAll('#msNear .msrow')].map(r => ({
+        id: r.querySelector('[data-msadd]').getAttribute('data-msadd'),
+        name: r.querySelector('b').innerText, sub: r.querySelector('small').innerText,
+        pressed: r.querySelector('[data-msadd]').getAttribute('aria-pressed'),
+        btn: r.querySelector('[data-msadd]').innerText })),
+      empty: !!document.getElementById('msNearEmpty'),
+      emptyText: (document.getElementById('msNearEmpty') || {}).innerText || '',
+      me: (() => { const d = document.getElementById('msMeDot');
+                   return d ? { left: parseFloat(d.style.left), top: parseFloat(d.style.top) } : null; })(),
+      msg: document.getElementById('msMeMsg').innerText,
+      meDotFor: document.querySelectorAll('#msPins .ms-pin').length,
+      box: rect(dlg),
+      bodyOverflow: document.documentElement.scrollWidth - innerWidth
+    } : null
   };
 }
 """
@@ -201,6 +295,22 @@ PROBE = r"""
 
 def probe(page):
     return page.evaluate(PROBE)
+
+
+def tap_station(page, idx, tries=25):
+    """역 표시를 누른다 — 지도가 다시 그려지는 중이면 그려질 때까지 잠깐 기다린다"""
+    for _ in range(tries):
+        hit = page.evaluate(
+            """(i) => { const c = document.querySelector('#mpWorld circle.mst[data-st="' + i + '"]');
+                        if (!c) return false;
+                        c.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+                        return true; }""",
+            idx,
+        )
+        if hit:
+            return True
+        page.wait_for_timeout(200)
+    return False
 
 
 def intersect(a, b):
@@ -218,12 +328,98 @@ def line_of(p, ref):
     return None
 
 
-def run_page(browser, libs, lang, country, path, wide):
+def modal_checks(tag, p, metro, places, key, st_i, st, expect_near, expect_lines):
+    """⑥⑦⑧⑨ 역 주변 지도 모달 — 좌표·목록·연결·내 위치·동기화"""
+    m = p.get("modal")
+    check(m is not None, f"[{tag}] 역을 눌러도 역 주변 지도가 열리지 않는다")
+    if not m:
+        return
+    big = (st["e"] or st["n"]) if tag.startswith("en/") else (st["k"] or st["n"])
+    check(big in m["h"], f"[{tag}] 모달 제목에 역명 {big!r} 이 없다 {m['h'][:60]!r}")
+    check(st["n"] in m["h"], f"[{tag}] 모달에 현지어 역명 {st['n']!r} 이 없다 {m['h'][:60]!r}")
+    check(m["lines"] == len(st["l"]), f"[{tag}] 모달 노선 배지 {m['lines']}개 / 정차 노선 {len(st['l'])}개")
+    check(m["transfer"] == (len(st["l"]) > 1), f"[{tag}] 환승 표시 {m['transfer']} / 노선 {len(st['l'])}개")
+    for ln in expect_lines:
+        nm = (ln["nm"].get("en") if tag.startswith("en/") else ln["nm"].get("ko")) or ""
+        check(nm in m["k"] or str(ln["r"]) in m["k"], f"[{tag}] 모달 노선 표시에 {nm!r} 가 없다 {m['k'][:80]!r}")
+    # 지도 상자와 역 마커
+    check(m["map"] and m["map"]["w"] > 200 and m["map"]["h"] > 150,
+          f"[{tag}] 역 주변 지도 크기 {m['map']}")
+    if m["map"]:
+        w, h = m["map"]["w"], m["map"]["h"]
+        check(1.15 <= w / h <= 2.0, f"[{tag}] 역 주변 지도 비율 {w:.0f}×{h:.0f}")
+        check(m["st"] is not None, f"[{tag}] 역 마커가 없다")
+        if m["st"]:
+            check(big in m["st"]["text"], f"[{tag}] 역 마커 이름 {m['st']['text']!r}")
+            check(abs(m["st"]["left"] - w / 2) <= 4 and abs(m["st"]["top"] - h / 2) <= 4,
+                  f"[{tag}] 역 마커가 한가운데가 아니다 ({m['st']['left']:.0f},{m['st']['top']:.0f}) / ({w / 2:.0f},{h / 2:.0f})")
+    # 반경 안 장소 핀과 거리순 목록
+    check(len(m["pins"]) == len(expect_near),
+          f"[{tag}] 지도 장소 핀 {len(m['pins'])}개 / 반경 {NEAR_R}m 안 {len(expect_near)}곳")
+    check(len(m["rows"]) == len(expect_near),
+          f"[{tag}] 목록 {len(m['rows'])}곳 / 반경 {NEAR_R}m 안 {len(expect_near)}곳")
+    check(m["empty"] == (len(expect_near) == 0), f"[{tag}] 반경 안 장소 없음 안내 {m['empty']}")
+    for i, (d_m, name) in enumerate(expect_near):
+        if i >= len(m["rows"]):
+            break
+        row = m["rows"][i]
+        check(row["name"] == name, f"[{tag}] 목록 {i + 1}번째 {row['name']!r} / 기대 {name!r}")
+        check(re.search(r"\d", row["sub"]) is not None, f"[{tag}] {name} 거리 표시가 없다 {row['sub']!r}")
+        want = (f"{round(d_m)} m" if d_m < 950 else f"{d_m / 1000:.1f} km")
+        check(want in row["sub"], f"[{tag}] {name} 거리 {row['sub']!r} / 기대 {want!r}")
+    if expect_near:
+        check(len(m["pins"]) and all(pin["title"] for pin in m["pins"]), f"[{tag}] 장소 핀에 이름이 없다")
+        check(m["labelled"] >= max(3, (len(expect_near) + 1) // 2),
+              f"[{tag}] 지도에 붙은 장소명 {m['labelled']}개 / 핀 {len(m['pins'])}개")
+        dists = [pin for pin in m["pins"]]
+        check(len({(round(pin["left"]), round(pin["top"])) for pin in dists}) >= min(3, len(dists)),
+              f"[{tag}] 장소 핀이 모두 같은 자리 {dists[:3]}")
+
+
+def zoom_sync(tag, before, after, factor):
+    """⑨ 확대·드래그 — 역 마커는 한가운데, 장소 핀은 같은 비율로 함께 움직인다"""
+    b, a = before["modal"], after["modal"]
+    if not b or not a or not b["map"] or not a["map"]:
+        return
+    w, h = b["map"]["w"], b["map"]["h"]
+    cx, cy = w / 2, h / 2
+    if b["st"] and a["st"]:
+        check(abs(a["st"]["left"] - cx) <= 5 and abs(a["st"]["top"] - cy) <= 5,
+              f"[{tag}] 확대 뒤 역 마커가 한가운데가 아니다 ({a['st']['left']:.0f},{a['st']['top']:.0f})")
+    pairs = []
+    for pin_b in b["pins"]:
+        for pin_a in a["pins"]:
+            if pin_a["id"] == pin_b["id"]:
+                pairs.append((pin_b, pin_a))
+                break
+    ratios = []
+    for pin_b, pin_a in pairs:
+        r1 = math.hypot(pin_b["left"] - cx, pin_b["top"] - cy)
+        r2 = math.hypot(pin_a["left"] - cx, pin_a["top"] - cy)
+        if r1 > 14:
+            ratios.append(r2 / r1)
+    check(bool(ratios), f"[{tag}] 확대 전후 비교할 장소 핀이 없다")
+    for r in ratios:
+        check(abs(r - factor) <= factor * 0.12 + 0.06,
+              f"[{tag}] 확대 때 장소 핀이 따로 움직인다 (비율 {r:.2f} / 기대 {factor:.2f})")
+
+
+def run_page(browser, lang, country, path, wide):
     d = load_data(country)
     keys = list(d["cities"].keys())
+    key0 = keys[0]
+    places = load_places(lang, country)
+    st_i, st, n_near = best_stop(d, places, key0)
+    expect_near = nearby_of(places, st["ll"], key0)
+    expect_lines = [d["cities"][key0]["lines"][i] for i in st["l"]]
     tag = f"{lang}/{country}{'/390' if wide[0] < 900 else ''}"
-    ctx = browser.new_context(viewport={"width": wide[0], "height": wide[1]}, locale="ko-KR" if lang == "ko" else "en-US")
-    serve_routes(ctx, libs, tiles=True)
+    ctx = browser.new_context(
+        viewport={"width": wide[0], "height": wide[1]},
+        locale="ko-KR" if lang == "ko" else "en-US",
+        geolocation={"latitude": st["ll"][0] + 0.0020, "longitude": st["ll"][1] + 0.0020, "accuracy": 28},
+        permissions=["geolocation"],
+    )
+    serve_routes(ctx)
     page = ctx.new_page()
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))
@@ -247,6 +443,37 @@ def run_page(browser, libs, lang, country, path, wide):
     # ② 지하철 탭으로 (한 단계 확대해 역·역명이 함께 나오는 상태에서 본다)
     page.click('[data-mview="metro"]')
     page.wait_for_timeout(900)
+    # ⑤ 노선 배지 — 도시 전체가 보이는 처음 화면에서 체크된 노선마다 붙어 있다
+    city0 = d["cities"][key0]
+    sel0 = [ln["r"] for ln in city0["lines"]]
+    pcity = probe(page)
+    bcity = {b["ref"]: b for b in pcity["badges"]}
+    check(len(bcity) >= len(sel0) - 1,
+          f"[{tag}] 도시 전체 보기에서 노선 배지 {len(bcity)}개 / 체크된 노선 {len(sel0)}개")
+    check(set(bcity).issubset(set(sel0)), f"[{tag}] 체크 안 된 노선의 배지가 있다 {set(bcity) - set(sel0)}")
+    for ref, b in bcity.items():
+        ln = next(x for x in city0["lines"] if x["r"] == ref)
+        check(b["fill"].upper() == ln["c"].upper(), f"[{tag}] {ref} 배지 색 {b['fill']} / 노선 색 {ln['c']}")
+        check(b["text"] == badge_label(ln, lang), f"[{tag}] {ref} 배지 글자 {b['text']!r} / 기대 {badge_label(ln, lang)!r}")
+        check(b["box"]["w"] > 3 and b["box"]["h"] > 3, f"[{tag}] {ref} 배지 크기 {b['box']}")
+    if pcity["stageRect"]:
+        st_r = pcity["stageRect"]
+        for ref, b in bcity.items():
+            if b["box"]["x"] < -2 or b["box"]["y"] < -2:
+                check(False, f"[{tag}] {ref} 배지가 지도 밖 {b['box']}")
+                break
+        for ref, b in bcity.items():
+            for other, o in bcity.items():
+                if other <= ref:
+                    continue
+                w = min(b["box"]["x"] + b["box"]["w"], o["box"]["x"] + o["box"]["w"]) - max(b["box"]["x"], o["box"]["x"])
+                h = min(b["box"]["y"] + b["box"]["h"], o["box"]["y"] + o["box"]["h"]) - max(b["box"]["y"], o["box"]["y"])
+                if w > 1 and h > 1:
+                    check(False, f"[{tag}] 배지 {ref} 와 {other} 가 겹친다")
+                    break
+            else:
+                continue
+            break
     for _ in range(2 if wide[0] >= 900 else 3):
         page.click("#mpIn"); page.wait_for_timeout(400)
     page.wait_for_timeout(500)
@@ -269,11 +496,33 @@ def run_page(browser, libs, lang, country, path, wide):
     if country == "cn":
         check("옌타이" in p1["note"] or "Yantai" in p1["note"], f"[{tag}] 지하철 없는 지역 안내 {p1['note']!r}")
 
-    # ⑦ 겹침·넘침
+    # ⑦(겹침·넘침)
     check(p1["overflow"] == 0, f"[{tag}] 가로 넘침 {p1['overflow']}px")
     for name, r in (("탭", p1["tabRect"]), ("노선 버튼줄", p1["barRect"]), ("호선 체크", p1["chipsRect"])):
         if r and p1["stageRect"]:
             check(intersect(r, p1["stageRect"]) == 0, f"[{tag}] {name}이 지도와 겹친다")
+
+    # ⑤ 노선 배지 — 확대해도 보이는 노선에는 그대로, 체크를 풀면 사라진다
+    bmap = {b["ref"]: b for b in p1["badges"]}
+    check(len(bmap) >= 2, f"[{tag}] 확대한 화면에 노선 배지가 {len(bmap)}개뿐이다")
+    check(set(bmap).issubset(set(sel0)), f"[{tag}] 체크 안 된 노선의 배지가 있다 {set(bmap) - set(sel0)}")
+    for ref, b in bmap.items():
+        ln = next(x for x in city0["lines"] if x["r"] == ref)
+        check(b["fill"].upper() == ln["c"].upper(), f"[{tag}] {ref} 배지 색 {b['fill']} / 노선 색 {ln['c']}")
+        check(b["text"] == badge_label(ln, lang), f"[{tag}] {ref} 배지 글자 {b['text']!r} / 기대 {badge_label(ln, lang)!r}")
+        check(0 <= b["box"]["x"] and 0 <= b["box"]["y"], f"[{tag}] {ref} 배지가 지도 밖 {b['box']}")
+    if bmap:
+        ref = next(iter(bmap))
+        page.click(f'.mlchip[data-mline="{ref}"]')
+        page.wait_for_timeout(500)
+        p_off = probe(page)
+        off = {b["ref"] for b in p_off["badges"]}
+        check(ref not in off, f"[{tag}] 체크를 푼 {ref} 의 배지가 남아 있다")
+        check(len(off) == len(bmap) - 1, f"[{tag}] 배지 {len(off)}개 / 기대 {len(bmap) - 1}개")
+        page.click(f'.mlchip[data-mline="{ref}"]')
+        page.wait_for_timeout(500)
+        on = {b["ref"] for b in probe(page)["badges"]}
+        check(ref in on, f"[{tag}] 다시 체크해도 {ref} 배지가 돌아오지 않는다")
 
     # ④ 체크 해제 → 흐리게
     first = p1["chips"][0][0]
@@ -291,6 +540,7 @@ def run_page(browser, libs, lang, country, path, wide):
     # 화면에 보이는 역은 그 노선만의 역이 아닐 수 있으니 늘지 않는 것만 본다
     check(p2["stops"] <= p1["stops"], f"[{tag}] 해제했는데 역 표시가 늘었다 {p1['stops']}→{p2['stops']}")
     check(len([c for c in p2["chips"] if c[1] == "false"]) == 1, f"[{tag}] 체크 표시가 안 바뀐다")
+    check(first not in {b["ref"] for b in p2["badges"]}, f"[{tag}] 해제한 {first} 배지가 그대로다")
 
     # 다시 체크 → 진하게
     page.click(f'.mlchip[data-mline="{first}"]')
@@ -306,10 +556,12 @@ def run_page(browser, libs, lang, country, path, wide):
     p4 = probe(page)
     check(all(l["op"] <= 0.25 for l in p4["lines"]), f"[{tag}] 전체 해제가 안 된다")
     check(p4["stops"] == 0 and len(p4["labels"]) == 0, f"[{tag}] 전체 해제에도 역·역명이 남는다")
+    check(len(p4["badges"]) == 0, f"[{tag}] 전체 해제에도 노선 배지가 남는다 {[b['ref'] for b in p4['badges']]}")
     page.click("#mcAll")
     page.wait_for_timeout(500)
     p5 = probe(page)
     check(all(l["sel"] and l["op"] == 1 for l in p5["lines"]), f"[{tag}] 전체 선택이 안 된다")
+    check(len(p5["badges"]) >= len(bmap), f"[{tag}] 전체 선택 뒤 배지 {len(p5['badges'])}개 / 기대 {len(bmap)}개 이상")
 
     # ③ 지역 전환
     if len(keys) > 1:
@@ -323,58 +575,167 @@ def run_page(browser, libs, lang, country, path, wide):
         check(len(p6["chips"]) == len(city["lines"]), f"[{tag}] {other} 호선 체크 {len(p6['chips'])}")
         check(all(c[1] == "true" for c in p6["chips"]), f"[{tag}] {other} 호선이 모두 체크돼 있지 않다")
         check(p6["stops"] > 0, f"[{tag}] {other} 역 표시 없음")
+        check(len(p6["badges"]) >= len(city["lines"]) - 1,
+              f"[{tag}] {other} 노선 배지 {len(p6['badges'])}개 / 노선 {len(city['lines'])}개")
         page.click(f'[data-mcity="{keys[0]}"]')
         page.wait_for_timeout(800)
 
-    # ⑤ 역 클릭 → 팝업 (줌 버튼·출처 표시에 가리지 않은 역을 골라 실제로 누른다)
-    pt = page.evaluate("""() => {
-      for (const c of document.querySelectorAll('#mpWorld circle.mst')) {
-        const r = c.getBoundingClientRect();
-        const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-        if (el && el.classList && el.classList.contains('mst')) {
-          return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-        }
-      }
-      return null;
-    }""")
-    check(pt is not None, f"[{tag}] 누를 수 있는 역 표시를 찾지 못했다")
-    if pt:
-        page.mouse.click(pt["x"], pt["y"])
-    page.wait_for_timeout(400)
+    # ⑧ 메인 지도에서 내 위치 먼저 (모달이 그 점을 물려받는지 보려고)
+    page.click("#mcMe")
+    page.wait_for_timeout(1400)
+    check(bool(probe(page)["modal"] is None), f"[{tag}] 내 위치를 잡자 모달이 열렸다")
+
+    # ⑥ 역 클릭 → 역 주변 지도 모달 (역이 화면에 그려져 있으면 실제로 누른다)
+    have = page.evaluate("() => [...document.querySelectorAll('#mpWorld circle.mst')].map(c => +c.getAttribute('data-st'))")
+    pick = st_i if st_i in have else (have[0] if have else None)
+    check(pick is not None, f"[{tag}] 누를 수 있는 역 표시를 찾지 못했다")
+    if pick is None:
+        ctx.close()
+        return
+    if pick != st_i:
+        st_i, st = pick, d["cities"][key0]["stops"][pick]
+        expect_near = nearby_of(places, st["ll"], key0)
+        expect_lines = [d["cities"][key0]["lines"][i] for i in st["l"]]
+    check(tap_station(page, st_i), f"[{tag}] 역 표시를 누르지 못했다 ({st_i})")
+    page.wait_for_timeout(1400)
     p7 = probe(page)
-    check(p7["pop"] is not None and not p7["pop"]["hidden"], f"[{tag}] 역을 눌러도 팝업이 안 뜬다")
-    if p7["pop"] and not p7["pop"]["hidden"]:
-        check(p7["pop"]["lines"] >= 1, f"[{tag}] 팝업에 노선 표시가 없다")
-        check(any(l["ref"] in p7["pop"]["text"] for l in p1["lines"]) or "호선" in p7["pop"]["text"]
-              or "Line" in p7["pop"]["text"] or "계통" in p7["pop"]["text"] or "Route" in p7["pop"]["text"],
-              f"[{tag}] 팝업에 노선 이름이 없다 {p7['pop']['text'][:60]!r}")
-        if p7["popRect"] and p7["stageRect"]:
-            st = p7["stageRect"]
-            pr = p7["popRect"]
-            inside = pr["x"] >= st["x"] - 2 and pr["y"] >= st["y"] - 2 and \
-                pr["x"] + pr["w"] <= st["x"] + st["w"] + 2 and pr["y"] + pr["h"] <= st["y"] + st["h"] + 2
-            check(inside, f"[{tag}] 팝업이 지도 밖으로 나간다 {pr} vs {st}")
+    modal_checks(tag, p7, d, places, key0, st_i, st, expect_near, expect_lines)
+    m7 = p7["modal"]
+    check(m7 is not None and m7["box"]["w"] <= wide[0], f"[{tag}] 모달이 화면보다 넓다 {m7 and m7['box']}")
+    if m7:
+        check(m7["box"]["x"] >= -1 and m7["box"]["x"] + m7["box"]["w"] <= wide[0] + 1,
+              f"[{tag}] 모달이 화면 밖으로 나간다 {m7['box']}")
+        check(m7["live"], f"[{tag}] 타일이 떴는데 역 카드가 그려진 지도다")
+        # ⑧ 메인 지도에서 잡아 둔 내 위치가 모달에도 그대로
+        check(m7["me"] is not None, f"[{tag}] 메인 지도에서 잡은 내 위치가 모달에 없다")
+        if m7["me"] and m7["map"]:
+            inside = -2 <= m7["me"]["left"] <= m7["map"]["w"] + 2 and -2 <= m7["me"]["top"] <= m7["map"]["h"] + 2
+            check(inside, f"[{tag}] 모달의 내 위치 점이 지도 밖 ({m7['me']})")
+
+    if m7:
+        # ⑦ 장소 핀 → 장소 상세가 위에 열리고, 역 카드는 뒤에 남는다
+        if m7["pins"]:
+            pid = m7["pins"][0]["id"]
+            page.locator(f'#msPins .ms-pin[data-open="{pid}"]').dispatch_event("click")
+            page.wait_for_timeout(700)
+            opened = page.evaluate("() => { const d = document.getElementById('placeDlg'); return d && d.open ? d.querySelector('h3').innerText : null; }")
+            want_pid_name = m7["pins"][0]["title"].split(" · ")[0]
+            check(opened is not None and want_pid_name in opened, f"[{tag}] 장소 핀을 눌러도 상세가 안 열린다 {opened!r}")
+            page.locator("#placeDlg .dlg-x").click()
+            page.wait_for_timeout(400)
+            check(page.evaluate("() => document.getElementById('mStopDlg').open"), f"[{tag}] 장소 상세를 닫자 역 카드도 닫혔다")
+        # 목록 줄 → 상세
+        if m7["rows"]:
+            page.locator("#msNear .msrow-t").first.click()
+            page.wait_for_timeout(700)
+            opened = page.evaluate("() => { const d = document.getElementById('placeDlg'); return d && d.open ? d.querySelector('h3').innerText : null; }")
+            check(opened is not None and m7["rows"][0]["name"] in opened, f"[{tag}] 목록을 눌러도 상세가 안 열린다 {opened!r}")
+            page.locator("#placeDlg .dlg-x").click()
+            page.wait_for_timeout(400)
+            # + 담기
+            before = page.locator("#msNear .msrow-a").first.get_attribute("aria-pressed")
+            page.locator("#msNear .msrow-a").first.click()
+            page.wait_for_timeout(500)
+            after = page.locator("#msNear .msrow-a").first.get_attribute("aria-pressed")
+            check(before == "false" and after == "true", f"[{tag}] + 담기가 동선에 담지 않는다 {before}→{after}")
+            check("담" in page.locator("#msNear .msrow-a").first.inner_text() or "Add" in page.locator("#msNear .msrow-a").first.inner_text(),
+                  f"[{tag}] 담은 뒤 버튼 글자 {page.locator('#msNear .msrow-a').first.inner_text()!r}")
+            page.locator("#msNear .msrow-a").first.click()
+            page.wait_for_timeout(400)
+
+        # ⑨ 확대 — 역 마커는 한가운데, 장소 핀은 같은 비율로
+        before_zoom = probe(page)
+        page.click("#msIn")
+        page.wait_for_timeout(1200)
+        after_zoom = probe(page)
+        factor = 2.0 if (m7["live"] and after_zoom["modal"] and after_zoom["modal"]["live"]) else 1.4
+        zoom_sync(tag, before_zoom, after_zoom, factor)
+        page.click("#msOut")
+        page.wait_for_timeout(900)
+
+        # ⑧ 모달 안 버튼으로 내 위치 다시 → 오차 안내 + 파란 점
+        page.click("#msMeBtn")
+        page.wait_for_timeout(1200)
+        p8 = probe(page)
+        m8 = p8["modal"]
+        check(m8 is not None, f"[{tag}] 내 위치를 잡는 동안 모달이 닫혔다")
+        if m8:
+            check(m8["me"] is not None, f"[{tag}] 모달에서 내 위치를 잡아도 파란 점이 없다")
+            check(re.search(r"\d", m8["msg"]) is not None, f"[{tag}] 내 위치 안내 문구 {m8['msg']!r}")
+
+        # 닫기(×) — 그리고 다시 열면 새 역으로 바뀐다
+        page.click("#msX")
+        page.wait_for_timeout(400)
+        check(page.evaluate("() => !document.getElementById('mStopDlg').open"), f"[{tag}] 닫기 버튼이 안 닫는다")
+
+    # ⑥ 반경 안에 허브 장소가 하나도 없는 역 — 안내 문구가 뜨고 핀은 없다
+    zeros = [i for i in have if len(nearby_of(places, d["cities"][key0]["stops"][i]["ll"], key0)) == 0]
+    if not zeros:
+        # 지도에 보이는 역에는 모두 주변 장소가 있다: 장소가 없는 역으로 지도를 옮겨 본다
+        allzero = [i for i, x in enumerate(d["cities"][key0]["stops"])
+                   if len(nearby_of(places, x["ll"], key0)) == 0 and len(x["l"]) > 1]
+        if allzero:
+            z0 = allzero[0]
+            page.evaluate("(ll) => { if (window.MPT && window.MPT.map) window.MPT.map.setView(ll, 13); }",
+                          d["cities"][key0]["stops"][z0]["ll"])
+            page.wait_for_timeout(1200)
+            now = page.evaluate("() => [...document.querySelectorAll('#mpWorld circle.mst')].map(c => +c.getAttribute('data-st'))")
+            zeros = [z0] if z0 in now else []
+    if zeros:
+        z = zeros[0]
+        if tap_station(page, z):
+            page.wait_for_timeout(1300)
+            pz = probe(page)
+            mz = pz["modal"]
+            check(mz is not None, f"[{tag}] 장소 없는 역을 눌러도 카드가 안 열린다")
+            if mz:
+                check(mz["empty"], f"[{tag}] 반경 안 장소가 없는데 안내가 없다")
+                check(len(mz["pins"]) == 0, f"[{tag}] 반경 안 장소가 없는데 핀이 {len(mz['pins'])}개")
+                check(bool(mz["emptyText"]), f"[{tag}] 장소 없음 안내 문구가 비었다")
+                check(mz["rows"] == [], f"[{tag}] 장소 없음인데 목록이 {len(mz['rows'])}줄")
+                if wide[0] >= 900 and lang == "ko" and country == "cn":
+                    page.screenshot(path=str(SHOTS / "station-empty-ko-cn-1280.png"))
+            page.click("#msX")
+            page.wait_for_timeout(400)
 
     # ⑥ 동선 지도로 복귀
     page.click('[data-mview="route"]')
     page.wait_for_timeout(900)
-    p8 = probe(page)
-    check(p8["pins"] > 0, f"[{tag}] 동선 지도로 돌아와도 핀이 없다")
-    check(p8["routes"] >= 0 and len(p8["lines"]) == 0, f"[{tag}] 지하철 선이 남아 있다")
-    check(not p8["topHidden"] and p8["metroHidden"], f"[{tag}] 동선 지도 위쪽 칩이 안 돌아온다")
+    p9 = probe(page)
+    check(p9["pins"] > 0, f"[{tag}] 동선 지도로 돌아와도 핀이 없다")
+    check(p9["routes"] >= 0 and len(p9["lines"]) == 0, f"[{tag}] 지하철 선이 남아 있다")
+    check(not p9["topHidden"] and p9["metroHidden"], f"[{tag}] 동선 지도 위쪽 칩이 안 돌아온다")
 
     page.click('[data-mview="metro"]')
     page.wait_for_timeout(700)
     SHOTS.mkdir(parents=True, exist_ok=True)
     page.screenshot(path=str(SHOTS / f"metro-{lang}-{country}-{wide[0]}.png"))
     page.locator("#mpStage").screenshot(path=str(SHOTS / f"metro-{lang}-{country}-{wide[0]}-map.png"))
+    # 역 카드 한 장
+    if pick is not None and tap_station(page, st_i):
+        try:
+            page.wait_for_selector("#msMap", state="visible", timeout=8000)
+            page.wait_for_timeout(1300)
+            page.screenshot(path=str(SHOTS / f"station-{lang}-{country}-{wide[0]}.png"))
+            page.locator("#msMap").screenshot(path=str(SHOTS / f"station-{lang}-{country}-{wide[0]}-map.png"))
+        except Exception as e:                      # only the picture is missing, not the check
+            notes.append(f"[{tag}] 역 카드 스크린샷 건너뜀 ({type(e).__name__})")
     check(not errs, f"[{tag}] 콘솔 에러 {errs[:3]}")
     ctx.close()
 
 
-def run_miniapp(browser, mini_base, libs):
-    """통합 미니앱 — 바깥 타일 없이 그려진 지도에서도 노선도가 뜨고 확대하면 역명이 나온다"""
-    ctx = browser.new_context(viewport={"width": 390, "height": 900}, locale="ko-KR")
+def run_miniapp(browser, mini_base):
+    """통합 미니앱 — 바깥 타일 없이 그려진 지도에서도 노선도·역 주변 지도가 뜬다"""
+    d = load_data("cn")
+    places = load_places("ko", "cn")
+    key0 = "xian"
+    st_i, st, _ = best_stop(d, places, key0)
+    expect_near = nearby_of(places, st["ll"], key0)
+    ctx = browser.new_context(
+        viewport={"width": 390, "height": 900}, locale="ko-KR",
+        geolocation={"latitude": st["ll"][0] + 0.0020, "longitude": st["ll"][1] + 0.0020, "accuracy": 28},
+        permissions=["geolocation"],
+    )
     page = ctx.new_page()
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))
@@ -389,51 +750,124 @@ def run_miniapp(browser, mini_base, libs):
     check(p["stops"] > 0, "[mini] 역 표시가 없다")
     check(p["overflow"] == 0, f"[mini] 가로 넘침 {p['overflow']}px")
     check(not p["live"], "[mini] 미니앱인데 실지도가 떠 있다")
+    check(len(p["badges"]) >= 11, f"[mini] 노선 배지 {len(p['badges'])}개 / 노선 12개")
     page.click("#mpIn"); page.wait_for_timeout(300)
     page.click("#mpIn"); page.wait_for_timeout(300)
     page.click("#mpIn"); page.wait_for_timeout(500)
     p2 = probe(page)
     check(len(p2["labels"]) > 0, f"[mini] 확대해도 역명이 나오지 않는다 (역 {p2['stops']}개)")
     check(p2["stops"] > p["stops"], f"[mini] 확대해도 역 표시가 늘지 않는다 {p['stops']}→{p2['stops']}")
+    check(len(p2["badges"]) >= 2, f"[mini] 확대 뒤 노선 배지 {len(p2['badges'])}개")
     SHOTS.mkdir(parents=True, exist_ok=True)
     page.locator("#mpStage").screenshot(path=str(SHOTS / "metro-mini-390-map.png"))
+
+    # 내 위치를 메인 지도에서 먼저 (역 카드가 그 파란 점을 물려받는지)
+    page.click("#mcMe")
+    page.wait_for_timeout(1200)
+    # 역 주변 지도 — 타일 없이 그려진 도면에서도 역·주변 장소·내 위치가 같은 좌표로
+    have = page.evaluate("() => [...document.querySelectorAll('#mpWorld circle.mst')].map(c => +c.getAttribute('data-st'))")
+    check(bool(have), "[mini] 역 표시를 찾지 못했다")
+    if not have:
+        ctx.close()
+        return
+    if st_i not in have:
+        st_i = have[0]
+        st = d["cities"][key0]["stops"][st_i]
+        expect_near = nearby_of(places, st["ll"], key0)
+    check(tap_station(page, st_i), f"[mini] 역 표시를 누르지 못했다 ({st_i})")
+    page.wait_for_timeout(1200)
+    p3 = probe(page)
+    modal_checks("mini", p3, d, places, key0, st_i, st, expect_near,
+                 [d["cities"][key0]["lines"][i] for i in st["l"]])
+    m3 = p3["modal"]
+    check(m3 is not None and not m3["live"], "[mini] 그려진 지도인데 실지도로 표시된다")
+    check(m3 is not None and m3["map"] is not None and m3["map"]["w"] <= 390,
+          f"[mini] 역 카드 지도가 화면보다 넓다 {m3 and m3['map']}")
+    if m3:
+        check(m3["me"] is not None, "[mini] 내 위치 점이 없다")
+        page.locator("#msMap").screenshot(path=str(SHOTS / "station-mini-390-map.png"))
+        page.screenshot(path=str(SHOTS / "station-mini-390.png"))
+        # 그려진 지도에서는 확대가 1.4배 — 역 마커는 한가운데, 핀은 함께 움직인다
+        before_zoom = probe(page)
+        page.click("#msIn")
+        page.wait_for_timeout(700)
+        after_zoom = probe(page)
+        zoom_sync("mini", before_zoom, after_zoom, 1.4)
+        # 드래그 — 모든 핀이 같은 픽셀만큼 함께 움직인다
+        box = after_zoom["modal"]["map"]
+        cx, cy = box["x"] + box["w"] / 2, box["y"] + box["h"] / 2
+        page.mouse.move(cx, cy)
+        page.mouse.down()
+        page.mouse.move(cx + 36, cy + 24, steps=6)
+        page.mouse.up()
+        page.wait_for_timeout(500)
+        dragged = probe(page)
+        moved = []
+        for a in after_zoom["modal"]["pins"]:
+            for b in dragged["modal"]["pins"]:
+                if b["id"] == a["id"]:
+                    moved.append((b["left"] - a["left"], b["top"] - a["top"]))
+        check(bool(moved), "[mini] 드래그 전후 비교할 핀이 없다")
+        check(all(abs(dx - 36) <= 3 and abs(dy - 24) <= 3 for dx, dy in moved),
+              f"[mini] 드래그 때 핀이 따로 움직인다 {moved[:3]}")
+        page.click("#msX")
+        page.wait_for_timeout(400)
+
     # 국가 전환 → 지역 목록이 일본으로 바뀐다
     page.click('.fn-country[data-country="jp"]')
     page.wait_for_timeout(1200)
     page.click('[data-mview="metro"]')       # 보기 기억은 나라별이라 일본 쪽은 동선 지도로 시작한다
     page.wait_for_timeout(900)
-    p3 = probe(page)
-    check(p3["cities"] and ("가고시마" in p3["cities"][0][0] or "Kagoshima" in p3["cities"][0][0]),
-          f"[mini] 일본으로 바꿔도 지역이 그대로 {p3['cities']}")
-    check(len(p3["lines"]) == 2, f"[mini] 일본 노선 {len(p3['lines'])}개")
-    page.screenshot(path=str(SHOTS / "metro-mini-jp-390.png"))
+    p4 = probe(page)
+    check(p4["cities"] and ("가고시마" in p4["cities"][0][0] or "Kagoshima" in p4["cities"][0][0]),
+          f"[mini] 일본으로 바꿔도 지역이 그대로 {p4['cities']}")
+    check(len(p4["lines"]) == 2, f"[mini] 일본 노선 {len(p4['lines'])}개")
+    check(len(p4["badges"]) == 2, f"[mini] 일본 노선 배지 {len(p4['badges'])}개")
+    # 가고시마 천문관통 — 역 주변 장소가 그려진 지도에도
+    jp = load_data("jp")
+    jp_places = load_places("ko", "jp")
+    kg = next(i for i, s in enumerate(jp["cities"]["kg"]["stops"]) if "天文館" in s["n"])
+    check(tap_station(page, kg), f"[mini/jp] 천문관통 역을 누르지 못했다 ({kg})")
+    page.wait_for_timeout(1200)
+    p5 = probe(page)
+    modal_checks("mini/jp", p5, jp, jp_places, "kg", kg, jp["cities"]["kg"]["stops"][kg],
+                 nearby_of(jp_places, jp["cities"]["kg"]["stops"][kg]["ll"], "kg"),
+                 [jp["cities"]["kg"]["lines"][i] for i in jp["cities"]["kg"]["stops"][kg]["l"]])
+    page.screenshot(path=str(SHOTS / "station-mini-jp-390.png"))
+    # 나라를 바꾸면 페이지 뼈대가 새로 그려진다: 그 뒤에도 바깥을 눌러 닫혀야 한다
+    page.mouse.click(4, 4)
+    page.wait_for_timeout(500)
+    check(page.evaluate("() => !document.getElementById('mStopDlg').open"),
+          "[mini/jp] 나라를 바꾼 뒤 역 카드가 바깥을 눌러도 닫히지 않는다")
     check(not errs, f"[mini] 콘솔 에러 {errs[:3]}")
     ctx.close()
 
 
 BASE = f"http://127.0.0.1:{PORT}"
+LIBS = {}
 
 
 def main() -> int:
+    global LIBS
     data_checks()
+    LIBS = leaflet_files()
     socketserver.TCPServer.allow_reuse_address = True
     serve = socketserver.ThreadingTCPServer(("127.0.0.1", PORT), functools.partial(Quiet, directory=str(ROOT)))
     threading.Thread(target=serve.serve_forever, daemon=True).start()
     mini = socketserver.ThreadingTCPServer(("127.0.0.1", MINI_PORT), functools.partial(Quiet, directory=str(WORK)))
     threading.Thread(target=mini.serve_forever, daemon=True).start()
     mini_base = f"http://127.0.0.1:{MINI_PORT}"
-    libs = leaflet_files()
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
             for lang, country, path in PAGES:
-                run_page(browser, libs, lang, country, path, (1280, 1000))
-                notes.append(f"[{lang}/{country}] 1280px 통과")
-            run_page(browser, libs, "ko", "cn", "/apps/china/xian-shanghai/", (390, 844))
-            run_page(browser, libs, "en", "jp", "/en/apps/japan/kagoshima/", (390, 844))
-            notes.append("[390px] 중국·일본 허브 넘침 0 · 겹침 0")
-            run_miniapp(browser, mini_base, libs)
-            notes.append("[mini] 통합 미니앱 · 국가 전환 통과")
+                run_page(browser, lang, country, path, (1280, 1000))
+                notes.append(f"[{lang}/{country}] 1280px 통과 · 역 주변 지도·노선 배지")
+            run_page(browser, "ko", "cn", "/apps/china/xian-shanghai/", (390, 844))
+            run_page(browser, "en", "jp", "/en/apps/japan/kagoshima/", (390, 844))
+            notes.append("[390px] 중국·일본 허브 넘침 0 · 겹침 0 · 역 카드 화면 안")
+            run_miniapp(browser, mini_base)
+            notes.append("[mini] 통합 미니앱 · 그려진 역 주변 지도 · 국가 전환 통과")
             browser.close()
     finally:
         serve.shutdown()
@@ -443,10 +877,10 @@ def main() -> int:
         print(" ·", n)
     if fails:
         print(f"\n!! {len(fails)} / {checks} 실패")
-        for f in fails[:25]:
+        for f in fails[:30]:
             print("  -", f)
         return 1
-    print(f"\n==== 지하철 노선도 점검 통과 — {checks}개 확인 ====")
+    print(f"\n==== 지하철 노선도·역 주변 지도 점검 통과 — {checks}개 확인 ====")
     return 0
 
 
