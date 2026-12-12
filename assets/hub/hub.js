@@ -2668,8 +2668,8 @@
         d2 += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1);
       }
       if (!d2) return;
-      if (on[ln.r]) bold.push((wide >= 3.4 ? '<path d="' + d2 + '" fill="none" stroke="#ffffff" stroke-opacity=".82" stroke-width="' +
-        (wide + 2.4) + '" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' : "") +
+      if (on[ln.r]) bold.push('<path d="' + d2 + '" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="' +
+        (wide + (wide >= 3.4 ? 2.4 : 1.8)) + '" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
         '<path class="mline msel" data-line="' + esc(ln.r) + '" d="' + d2 + '" fill="none" stroke="' + esc(ln.c) +
         '" stroke-width="' + wide + '" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>');
       else dim.push('<path class="mline mdim" data-line="' + esc(ln.r) + '" d="' + d2 + '" fill="none" stroke="' + esc(ln.c) +
@@ -2678,7 +2678,7 @@
     /* on the drawn map (mini-app, blocked network) the drawn map's own scale stands in
        for the zoom level, so names arrive as the picture is scaled up */
     var showAll = live ? zoom >= 11.9 : sc >= 1.45;
-    var showInter = live ? zoom >= 11.0 : sc >= 1.08;
+    var showInter = live ? zoom >= 10.6 : sc >= 1.08;
     var dotsOn = live ? zoom >= 10.9 : sc >= 1.15;
     var fs = (live ? 10 : 9.8) / upx;
     var marks = [], labels = [];
@@ -3328,6 +3328,12 @@
     lsSet("city", state.city);
     state.cityData = D.cities.filter(function (c) { return c.key === state.city; })[0] || D.cities[0];
     state.places = D.places.filter(function (p) { return state.cities.indexOf(p.city) >= 0; });
+    /* the subway follows the regions picked in the top bar, when they have a metro */
+    var md = metroData();
+    if (md) {
+      var avail = state.cities.filter(function (c) { return md.cities[c]; });
+      if (avail.length && avail.indexOf(state.mcity) < 0) state.mcity = avail[0];
+    }
     paintRegion(); paintHero(); paintCatChips(); paintKlook();
     renderSpots(); renderCheck(); renderPlanner(); renderMap(); renderGuides();
     paintMoney();
