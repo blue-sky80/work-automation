@@ -396,6 +396,44 @@ def run_errors(browser, libs, base):
         ctx.close()
 
 
+def run_japan(browser, libs, base):
+    """일본 허브 — 가고시마 센간엔 좌표로 눌러 그 자리 핀과 겹쳐 찍히는가(WGS84 그대로)."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR",
+                              geolocation={"latitude": 31.6167, "longitude": 130.5769, "accuracy": 9},
+                              permissions=["geolocation"])
+    serve_routes(ctx, libs, tiles=False)
+    page = ctx.new_page()
+    errs = []
+    page.on("pageerror", lambda e: errs.append(str(e)))
+    page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+    open_map(page, base, "/apps/japan/kagoshima/?t=5")
+    page.click("#mpMeBtn")
+    page.wait_for_function("() => !!document.getElementById('mpMeDot')", timeout=15000)
+    page.wait_for_timeout(600)
+    m = page.evaluate("""() => {
+      const dot = document.getElementById('mpMeDot');
+      const pin = document.querySelector('.pin[data-pin=\"senganen\"]');
+      const st = document.getElementById('mpStage');
+      return { dot: dot ? {x: dot.offsetLeft, y: dot.offsetTop} : null,
+               pin: pin ? {x: pin.offsetLeft, y: pin.offsetTop} : null,
+               w: st.clientWidth, h: st.clientHeight,
+               msg: (document.getElementById('mpMeMsg')||{}).textContent || '',
+               overflow: document.documentElement.scrollWidth - innerWidth };
+    }""")
+    check(m["dot"] is not None and m["pin"] is not None, "[jp] 점 또는 센간엔 핀이 없다")
+    if m["dot"] and m["pin"]:
+        d = math.hypot(m["dot"]["x"] - m["pin"]["x"], m["dot"]["y"] - m["pin"]["y"])
+        notes.append(f"[jp] 가고시마 센간엔 — 점-핀 오차 {d:.2f}px · 화면 가운데에서 "
+                     f"({m['dot']['x'] - m['w']/2:.0f},{m['dot']['y'] - m['h']/2:.0f})px")
+        check(d <= 1.0, f"[jp] 같은 좌표의 핀과 {d:.1f}px 어긋난다")
+        check(abs(m["dot"]["x"] - m["w"] / 2) <= 12 and abs(m["dot"]["y"] - m["h"] / 2) <= 12,
+              f"[jp] 내 위치로 지도가 이동하지 않았다 {m['dot']} (지도 {m['w']}×{m['h']})")
+    check("내 위치" in m["msg"], f"[jp] 안내 문구 {m['msg']!r}")
+    check(m["overflow"] == 0, f"[jp] 가로 넘침 {m['overflow']}px")
+    check(not errs, f"[jp] 콘솔 에러 {errs[:2]}")
+    ctx.close()
+
+
 def run_miniapp(browser, mini_base):
     ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR",
                               geolocation={"latitude": LAT, "longitude": LON, "accuracy": 15},
@@ -437,6 +475,7 @@ def main() -> int:
             b = p.chromium.launch()
             run_live(b, libs, base)
             run_fallback(b, libs, base)
+            run_japan(b, libs, base)
             run_errors(b, libs, base)
             run_miniapp(b, mini_base)
             b.close()
