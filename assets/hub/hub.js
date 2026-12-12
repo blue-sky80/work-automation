@@ -2058,10 +2058,14 @@
       var m = window.MPT.map, size = m.getSize();
       svg.setAttribute("viewBox", "0 0 " + size.x + " " + size.y);
       svg.setAttribute("preserveAspectRatio", "none");
-      world.innerHTML = pts.length >= 2 ? '<polyline points="' + pts.map(function (p) {
+      /* the road map is busy, so the dotted route gets a pale under-stroke to be
+         readable over tiles of any colour */
+      var line = pts.length >= 2 ? pts.map(function (p) {
         var q = m.latLngToContainerPoint([p.lat, p.lon]);
         return q.x.toFixed(1) + "," + q.y.toFixed(1);
-      }).join(" ") + '" fill="none" stroke="var(--red2)" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round" opacity=".9"/>' : "";
+      }).join(" ") : "";
+      world.innerHTML = line ? '<polyline points="' + line + '" fill="none" stroke="#fff" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>' +
+        '<polyline points="' + line + '" fill="none" stroke="var(--red2)" stroke-width="2.8" stroke-dasharray="8 7" stroke-linecap="round" opacity=".95"/>' : "";
       return;
     }
     var W = mpProj.W, H = mpProj.H, X = mpProj.X, Y = mpProj.Y;
