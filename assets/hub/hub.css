@@ -391,6 +391,7 @@ html.map-live .mst{pointer-events:auto}
   background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 28px 8px 10px;
   box-shadow:0 10px 26px -14px rgba(0,0,0,.6);font-size:12px;line-height:1.4}
 .mspop[hidden]{display:none}
+.mspop.below{transform:translate(-50%,0)}
 .mspop small{display:block;font-size:10.5px;color:var(--muted);word-break:break-word}
 .mspop b{display:block;font-size:14px;line-height:1.3;word-break:break-word}
 .mspop-ls{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;align-items:center}

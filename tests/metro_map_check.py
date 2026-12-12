@@ -326,8 +326,20 @@ def run_page(browser, libs, lang, country, path, wide):
         page.click(f'[data-mcity="{keys[0]}"]')
         page.wait_for_timeout(800)
 
-    # ⑤ 역 클릭 → 팝업
-    page.click("#mpWorld circle.mst")
+    # ⑤ 역 클릭 → 팝업 (줌 버튼·출처 표시에 가리지 않은 역을 골라 실제로 누른다)
+    pt = page.evaluate("""() => {
+      for (const c of document.querySelectorAll('#mpWorld circle.mst')) {
+        const r = c.getBoundingClientRect();
+        const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (el && el.classList && el.classList.contains('mst')) {
+          return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        }
+      }
+      return null;
+    }""")
+    check(pt is not None, f"[{tag}] 누를 수 있는 역 표시를 찾지 못했다")
+    if pt:
+        page.mouse.click(pt["x"], pt["y"])
     page.wait_for_timeout(400)
     p7 = probe(page)
     check(p7["pop"] is not None and not p7["pop"]["hidden"], f"[{tag}] 역을 눌러도 팝업이 안 뜬다")

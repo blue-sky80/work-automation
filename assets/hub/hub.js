@@ -2549,6 +2549,8 @@
     if (state.mview === "metro" && !metroData()) { state.mview = "route"; lsSet("mview", "route"); }
     if (state.mview === "metro") renderMetro(true); else renderMap(true);
     paintMetroUI();
+    /* the card just changed width: let the map re-measure and fit again */
+    setTimeout(function () { if (window.MPT && window.MPT.resize) window.MPT.resize(); }, 90);
   }
 
   function setMCity(k) {
@@ -2760,13 +2762,23 @@
       '<div class="mspop-ls">' + (st.l.length > 1 ? '<em>' + esc(T.metro.transfer) + "</em>" : "") + chips + "</div>" +
       '<button type="button" class="mspop-x" data-mclose="1" aria-label="' + esc(T.metro.close) + '">✕</button>';
     pop.hidden = false;
+    pop.classList.remove("below");
     var circle = $('.mst[data-st="' + i + '"]', stage);
     var sr = stage.getBoundingClientRect();
     var cr = circle ? circle.getBoundingClientRect() : null;
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
     var left = cr ? cr.left - sr.left + cr.width / 2 : sr.width / 2;
     var top = cr ? cr.top - sr.top : sr.height / 2;
-    pop.style.left = Math.min(Math.max(left, 8), sr.width - 8) + "px";
-    pop.style.top = Math.max(top - 4, 26) + "px";
+    /* a station high on the map puts its card below the dot instead of above it */
+    if (top - 4 - ph < 2) {
+      pop.classList.add("below");
+      top = (cr ? cr.bottom - sr.top : 0) + 4;
+    } else {
+      top -= 4;
+    }
+    left = Math.min(Math.max(left, pw / 2 + 4), Math.max(pw / 2 + 4, sr.width - pw / 2 - 4));
+    pop.style.left = left + "px";
+    pop.style.top = Math.max(2, Math.min(top, sr.height - 8)) + "px";
   }
 
   /* ---------------------------------------------------------------- tab 6 */
@@ -3631,10 +3643,20 @@
         syncOverlay();
       }, 160);
     });
+    /* the stage changes width when the subway view takes the whole card: Leaflet keeps
+       the size it was made with, so every pixel it gives (pins, route, tiles) is off
+       until it is told again */
+    function resize() {
+      if (!map) return;
+      var hidden = map.getSize().x < 40 || map.getSize().y < 40;
+      map.invalidateSize({ animate: false, pan: false });
+      if (pending) show(pending, hidden || true);
+      syncOverlay();
+    }
     function start() { if (OFFLINE) return; setTimeout(function () { tryLib(0); }, 40); }
     if (document.readyState === "complete" || document.readyState === "interactive") start();
     else document.addEventListener("DOMContentLoaded", start);
-    return { show: show, get map() { return map; } };
+    return { show: show, resize: resize, get map() { return map; } };
   })();
   window.MPT = MPT;
 
