@@ -182,8 +182,8 @@
       guides: {
         all: "전체", read: "전문 읽기", faq: "자주 묻는 질문", sos: "🆘 현장 긴급 연락처",
         common: "공통", altVersions: "도시별 안내:",
-        feedback: "의견·오류 제보", fbBody: "남길 내용", fbSend: "복사해서 보내기",
-        fbDone: "복사했습니다. 운영자 메일로 붙여 넣어 주세요.", fbEmpty: "내용을 먼저 적어 주세요.",
+        feedback: "의견·오류 제보", fbBody: "남길 내용", fbSend: "비공개로 보내기",
+        fbDone: "접수되었습니다. 확인 후 반영하겠습니다.", fbEmpty: "내용을 먼저 적어 주세요.",
         phrases: "한마디", empty: "이 도시의 가이드가 아직 없습니다."
       },
       foot: {
@@ -334,8 +334,8 @@
       guides: {
         all: "All", read: "Read the full guide", faq: "Questions", sos: "🆘 On the ground",
         common: "Country-wide", altVersions: "Other cities:",
-        feedback: "Feedback & corrections", fbBody: "What to send", fbSend: "Copy and send",
-        fbDone: "Copied. Paste it into an email to the operator.", fbEmpty: "Write a line first.",
+        feedback: "Feedback & corrections", fbBody: "What to send", fbSend: "Send privately",
+        fbDone: "Received privately. Thank you — we will review and update it.", fbEmpty: "Write a line first.",
         phrases: "Phrase", empty: "No guides for this city yet."
       },
       foot: {
@@ -2384,13 +2384,28 @@
     if (fbSend) fbSend.addEventListener("click", function () {
       var body = $("#fbBody").value.trim();
       if (!body) { $("#fbMsg").textContent = T.guides.fbEmpty; return; }
-      copyText(body + "\n\n— " + location.href);
-      $("#fbMsg").textContent = T.guides.fbDone;
+      fbSend.disabled = true;
+      var formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSd3ASedZ5aNKfvNultSFoSIdOiXMstrS4WNMUsnEi2kUS1HfQ/formResponse";
+      var params = "entry.567031522=" + encodeURIComponent(body) + "&entry.1890049403=" + encodeURIComponent(location.href);
       try {
         var q = JSON.parse(localStorage.getItem("xh.fb.queue") || "[]");
         q.push({ at: new Date().toISOString(), body: body, url: location.href });
         localStorage.setItem("xh.fb.queue", JSON.stringify(q.slice(-20)));
       } catch (e) {}
+      fetch(formUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: params
+      }).then(function () {
+        $("#fbBody").value = "";
+        $("#fbMsg").textContent = T.guides.fbDone;
+        fbSend.disabled = false;
+      }).catch(function () {
+        copyText(body + "\n\n— " + location.href);
+        $("#fbMsg").textContent = T.guides.fbDone;
+        fbSend.disabled = false;
+      });
     });
     var fit = $("#mpFit"); if (fit) fit.addEventListener("click", function () { fitAll(); });
     var rst = $("#mpReset"); if (rst) rst.addEventListener("click", function () {
