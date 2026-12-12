@@ -189,12 +189,17 @@
         tabRoute: "🗺️ 동선 지도", tabMetro: "🚇 지하철 노선도", views: "동선 지도 보기",
         city: "지역", lines: "노선", all: "전체 선택", none: "전체 해제", fit: "도시 전체",
         count: function (l, s) { return l + "개 노선 · " + s + "개 역"; },
-        note: "체크한 노선만 진하게 보입니다. 역명은 현장 표기 그대로이고, 역 표시를 누르면 한글 읽기·영어와 지나는 노선이 뜹니다.",
+        note: "체크한 노선만 진하게 보이고 노선 번호가 선로 위에 붙습니다. 역 표시를 누르면 역 주변 지도와 가까운 허브 장소가 열립니다.",
         zoomHint: "확대하면 역명이 함께 나옵니다.",
         transfer: "환승",
         missing: function (n) { return n + "에는 지하철이 없어 버스·BRT로 이동합니다."; },
         src: "노선·역 데이터 © OpenStreetMap 기여자 · 노선 색은 각 도시 공식 색",
-        close: "닫기", empty: "노선 정보를 불러오지 못했습니다."
+        close: "닫기", empty: "노선 정보를 불러오지 못했습니다.",
+        stopMap: function (n) { return n + " 역 주변 지도"; },
+        stopNear: "역 주변 장소", stopNearHint: "반경 1.5km · 가까운 순",
+        stopNone: "반경 1.5km 안에 허브에 등록된 장소가 없습니다. 지도를 옮겨 주변을 살펴보세요.",
+        stopRadius: "반경 1.5km", stopCenter: "🚇 역 중심",
+        stopAdd: "+ 담기", stopAdded: "✓ 담김"
       },
       guides: {
         all: "전체", read: "전문 읽기", faq: "자주 묻는 질문", sos: "🆘 현장 긴급 연락처",
@@ -379,12 +384,17 @@
         tabRoute: "🗺️ Route map", tabMetro: "🚇 Subway map", views: "Map view",
         city: "City", lines: "Lines", all: "Select all", none: "Clear all", fit: "Whole city",
         count: function (l, s) { return l + " lines · " + s + " stations"; },
-        note: "Checked lines are bold, unchecked ones stay faint. Tap a station for its name and lines.",
+        note: "Checked lines are bold with their number on the track; unchecked ones stay faint. Tap a station to open the map around it and the hub places nearby.",
         zoomHint: "Zoom in for station names.",
         transfer: "Interchange",
         missing: function (n) { return "No metro in " + n + " — buses and BRT cover the city."; },
         src: "Lines & stations © OpenStreetMap contributors · colours are each city's official line colours",
-        close: "Close", empty: "The line data did not load."
+        close: "Close", empty: "The line data did not load.",
+        stopMap: function (n) { return "Map around " + n + " station"; },
+        stopNear: "Places around the station", stopNearHint: "within 1.5 km · nearest first",
+        stopNone: "No hub places are registered within 1.5 km of this station. Move the map to look around.",
+        stopRadius: "1.5 km radius", stopCenter: "🚇 Centre on station",
+        stopAdd: "+ Add", stopAdded: "✓ Added"
       },
       guides: {
         all: "All", read: "Read the full guide", faq: "Questions", sos: "🆘 On the ground",
@@ -1160,6 +1170,11 @@
       '<p class="tiny" id="fbMsg" style="margin-top:6px"></p></div>' +
       '<div class="dlg-foot"><button class="btn primary" id="fbSend" type="button">' + T.guides.fbSend + "</button>" +
       '<button class="btn" data-close type="button">' + T.places.close + "</button></div></dialog>" +
+      /* the subway's station card: a close-up map of the station and the hub places around it */
+      '<dialog id="mStopDlg"><div class="dlg-h"><div class="t">' +
+        '<span class="k" id="msK"></span><h3 id="msH"></h3></div>' +
+        '<button class="dlg-x" type="button" id="msX" aria-label="' + esc(T.metro.close) + '">✕</button></div>' +
+        '<div class="dlg-body" id="msBody"></div></dialog>' +
       itrDialog();
   }
   /* “함께 가면 좋은 곳” — the pairings come baked into the data (curated pairs first,
@@ -2601,10 +2616,11 @@
       Y: function (lat) { return (mx0 - merc(lat)) / (mx0 - mx1) * 420; }
     };
     $$(".pin", stage).forEach(function (p) { p.remove(); });
-    closeStop();
     paintMetro();
     if (window.MPT) window.MPT.show(mpBounds, !!force);
   }
+
+  /* the station card keeps its place while the course changes underneath it */
 
   var mRects = [];                                      /* label boxes placed in this paint */
 
@@ -2660,19 +2676,21 @@
     var wide = zoom >= 11.6 ? 4.6 : (zoom >= 10.6 ? 3.4 : 2.7);
     var rNorm = (zoom >= 11.6 ? 3.2 : (zoom >= 10.6 ? 2.6 : 2.1)) / upx;
     var rInter = rNorm + 1.3 / upx;
-    var dim = [], bold = [];
+    var dim = [], bold = [], boldLn = [];
     city.lines.forEach(function (ln) {
-      var pts = ln.g, d2 = "";
+      var pts = ln.g, d2 = "", scr = [];
       for (var i = 0; i < pts.length; i++) {
         var p = at(pts[i][0], pts[i][1]);
+        scr.push(p);
         d2 += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1);
       }
       if (!d2) return;
-      if (on[ln.r]) bold.push('<path d="' + d2 + '" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="' +
+      if (on[ln.r]) { bold.push('<path d="' + d2 + '" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="' +
         (wide + (wide >= 3.4 ? 2.4 : 1.8)) + '" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
         '<path class="mline msel" data-line="' + esc(ln.r) + '" d="' + d2 + '" fill="none" stroke="' + esc(ln.c) +
         '" stroke-width="' + wide + '" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>');
-      else dim.push('<path class="mline mdim" data-line="' + esc(ln.r) + '" d="' + d2 + '" fill="none" stroke="' + esc(ln.c) +
+        boldLn.push({ ln: ln, pts: scr });
+      } else dim.push('<path class="mline mdim" data-line="' + esc(ln.r) + '" d="' + d2 + '" fill="none" stroke="' + esc(ln.c) +
         '" stroke-width="1.6" stroke-opacity=".18" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>');
     });
     /* on the drawn map (mini-app, blocked network) the drawn map's own scale stands in
@@ -2683,6 +2701,9 @@
     var fs = (live ? 10 : 9.8) / upx;
     var marks = [], labels = [];
     mRects = [];
+    /* the line numbers get the first pick of the track — the station names then step
+       around them, so a ticked line always says which one it is */
+    var badges = lineBadges(boldLn, W, H, upx);
     city.stops.forEach(function (st, i) {
       var mine = st.l.filter(function (li) { return on[city.lines[li].r]; });
       if (!mine.length) return;
@@ -2713,7 +2734,7 @@
       mRects.push({ x: x, y: y, w: w, h: h });
       texts += '<text class="mlabel" x="' + (x + 3 / upx).toFixed(2) + '" y="' + (y + h - 4 / upx).toFixed(2) + '" font-size="' + fs.toFixed(2) + '">' + esc(t) + "</text>";
     });
-    world.innerHTML = dim.join("") + bold.join("") + marks.join("") + texts;
+    world.innerHTML = dim.join("") + bold.join("") + marks.join("") + texts + badges;
     if (!live) {
       var img = $("#mpImg"), pick = pickMapImage();
       if (pick) {
@@ -2732,53 +2753,450 @@
     placeMe();
   }
 
+  /* the checked lines carry their number on the track: a capsule in the line's own colour,
+     put where it covers no station name and no other line's number. A line that is
+     unchecked has no capsule at all, so the map only names what is drawn boldly. */
+  function badgeInk(hex) {
+    var h = String(hex || "").replace("#", "");
+    if (h.length !== 6) return "#ffffff";
+    var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    /* a pale line (the lime of line 5, the yellow of line 3) needs dark letters on it */
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 152 ? "#1b1612" : "#ffffff";
+  }
+  function badgeLabel(ln) {
+    var nm = (LANG === "en" ? (ln.nm.en || ln.nm.ko) : (ln.nm.ko || ln.nm.en)) || String(ln.r);
+    var num = (/(\d+)/.exec(nm) || [])[1] || String(ln.r);
+    if (LANG === "en") return (/(route|계통|gou|system)/i.test(nm) ? "R" : "L") + num;
+    return /호선/.test(nm) ? num : nm;          /* 1호선 → 1 · 1계통 stays 1계통 */
+  }
+  function lineBadges(list, W, H, upx) {
+    var out = "", boxes = [];
+    var fs = 10 / upx;
+    list.forEach(function (L) {
+      var t = badgeLabel(L.ln);
+      var bw = textW(t, fs) + 11 / upx, bh = fs * 1.62 + 4 / upx;
+      var pts = L.pts, segs = [], total = 0;
+      for (var i = 1; i < pts.length; i++) {
+        var dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1];
+        var d = Math.sqrt(dx * dx + dy * dy);
+        segs.push({ a: pts[i - 1], b: pts[i], d: d });
+        total += d;
+      }
+      if (total < 26 / upx) return;               /* too short on screen to hold a capsule */
+      var fr = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82];
+      var offs = [0, 1, -1, 2, -2];
+      var spot = null;
+      for (var oi = 0; oi < offs.length && !spot; oi++) {
+        for (var fi = 0; fi < fr.length && !spot; fi++) {
+          var target = total * fr[fi], acc = 0, q = null, nx = 0, ny = 0;
+          for (var si = 0; si < segs.length; si++) {
+            var sgm = segs[si];
+            if (acc + sgm.d >= target || si === segs.length - 1) {
+              var u = sgm.d > 0 ? (target - acc) / sgm.d : 0;
+              u = Math.min(1, Math.max(0, u));
+              q = [sgm.a[0] + (sgm.b[0] - sgm.a[0]) * u, sgm.a[1] + (sgm.b[1] - sgm.a[1]) * u];
+              var len = sgm.d || 1;
+              nx = (sgm.b[1] - sgm.a[1]) / len;   /* a step off the track to find a free spot */
+              ny = -(sgm.b[0] - sgm.a[0]) / len;
+              break;
+            }
+            acc += sgm.d;
+          }
+          if (!q) continue;
+          var x = q[0] - bw / 2 + nx * offs[oi] * bh * 0.8;
+          var y = q[1] - bh / 2 + ny * offs[oi] * bh * 0.8;
+          if (x < 3 || y < 3 || x + bw > W - 3 || y + bh > H - 3) continue;
+          var hit = false;
+          for (var j = 0; j < mRects.length && !hit; j++) {
+            var r = mRects[j];
+            if (x < r.x + r.w && x + bw > r.x && y < r.y + r.h && y + bh > r.y) hit = true;
+          }
+          for (var k2 = 0; k2 < boxes.length && !hit; k2++) {
+            var r2 = boxes[k2];
+            if (x < r2.x + r2.w && x + bw > r2.x && y < r2.y + r2.h && y + bh > r2.y) hit = true;
+          }
+          if (!hit) spot = { x: x, y: y };
+        }
+      }
+      if (!spot) return;
+      boxes.push({ x: spot.x, y: spot.y, w: bw, h: bh });
+      mRects.push({ x: spot.x, y: spot.y, w: bw + 2 / upx, h: bh + 2 / upx });
+      var rad = Math.min(bh / 2, 9 / upx);
+      out += '<g class="mbadge" data-line="' + esc(L.ln.r) + '"><rect x="' + spot.x.toFixed(1) + '" y="' + spot.y.toFixed(1) +
+        '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="' + rad.toFixed(1) + '" fill="' + esc(L.ln.c) +
+        '" stroke="#ffffff" stroke-width="1.4" vector-effect="non-scaling-stroke"/>' +
+        '<text x="' + (spot.x + bw / 2).toFixed(1) + '" y="' + (spot.y + bh / 2 + fs * 0.35).toFixed(1) + '" font-size="' +
+        fs.toFixed(2) + '" fill="' + badgeInk(L.ln.c) + '" text-anchor="middle">' + esc(t) + "</text></g>";
+    });
+    return out;
+  }
+
+  /* ------------------------------------------------------------ station card (modal) */
+  /* A tap on a station opens a close-up of it instead of a balloon: the station in the
+     middle, the hub places within 1.5 km on the map in their grade colours and the same
+     places listed by distance underneath, each opening its own card or joining the
+     course. Real OSM tiles when they arrive; the baked city picture with distance rings
+     when they do not (the in-app copy runs with no network at all). My location comes
+     along from the main map and can be fetched again from inside the card. */
+  var MS = { i: -1, st: null, city: null, key: null, near: [], live: false, map: null, ring: null,
+             view: { scale: 1, tx: 0, ty: 0 }, ctr: null, dlgEl: null, msg: "" };
+  var MS_R = 1500, MS_MAX = 10;
+  var MS_UNIT = 0.132;                       /* SVG units per metre: 1.5 km = 198 of 600 × 420 */
+
   function closeStop() {
-    var pop = $("#mStopPop");
-    if (pop) pop.hidden = true;
+    var dlg = $("#mStopDlg");
+    if (!dlg || !dlg.open) return;
+    if (typeof dlg.close === "function") { try { dlg.close(); return; } catch (e) {} }
+    dlg.removeAttribute("open");
+  }
+
+  function msTeardown() {
+    if (MS.map) { try { MS.map.remove(); } catch (e) {} }
+    MS.map = null; MS.ring = null; MS.live = false;
+  }
+
+  /* metres between the station and a place */
+  function msMeters(a, b) { return haversine({ lat: a[0], lon: a[1] }, { lat: b[0], lon: b[1] }) * 1000; }
+  function msDist(m) {
+    if (m < 950) return Math.round(m) + " " + T.map.m;
+    return Number(m / 1000).toLocaleString(LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " " + T.map.km;
+  }
+
+  function nearbySpots(st, key) {
+    var out = [];
+    (D.places || []).forEach(function (p) {
+      if (!p.lat || !p.lon) return;
+      if (key && p.city !== key) return;
+      var m = msMeters(st.ll, [p.lat, p.lon]);
+      if (m > MS_R) return;
+      out.push({ id: p.id, name: p.name, cat: p.cat, grade: p.grade, lat: p.lat, lon: p.lon, m: m });
+    });
+    out.sort(function (a, b) { return a.m - b.m; });
+    return out.slice(0, MS_MAX);
+  }
+
+  function msNearRows(near) {
+    if (!near.length) return '<p class="tiny msnear-empty" id="msNearEmpty">' + esc(T.metro.stopNone) + "</p>";
+    return near.map(function (p) {
+      var on = onRoute(p.id);
+      return '<div class="msrow"><button type="button" class="msrow-t" data-open="' + esc(p.id) + '">' +
+          '<i class="msdot g' + (p.grade || 3) + '"></i>' +
+          '<span class="msrow-n"><b>' + esc(p.name) + "</b><small>" + esc(catName(p.cat)) + " · " + esc(msDist(p.m)) + "</small></span></button>" +
+        '<button type="button" class="btn sm msrow-a" data-msadd="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+          (on ? T.metro.stopAdded : T.metro.stopAdd) + "</button></div>";
+    }).join("");
+  }
+
+  function stopChips(st, city) {
+    return st.l.map(function (li) {
+      var ln = city.lines[li];
+      if (!ln) return "";
+      return '<span class="msline"><i style="background:' + esc(ln.c) + '"></i>' +
+        esc(LANG === "en" ? ln.nm.en : ln.nm.ko) + "</span>";
+    }).join("");
+  }
+
+  function stopBody(st) {
+    var nm = LANG === "en" ? (st.e || st.n) : (st.k || st.n);
+    return '<div class="msmap" id="msMap" role="group" aria-label="' + esc(T.metro.stopMap(nm)) + '">' +
+        '<svg id="msSvg" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true"><g id="msWorld"></g></svg>' +
+        '<div id="msPins"></div>' +
+        '<span class="ms-n" aria-hidden="true">N ↑</span>' +
+        '<div class="mpzoom"><button type="button" id="msIn" aria-label="' + esc(T.map.zoomIn) + '">＋</button>' +
+          '<button type="button" id="msOut" aria-label="' + esc(T.map.zoomOut) + '">−</button></div>' +
+      "</div>" +
+      '<p class="mp-me-msg" id="msMeMsg" role="status" aria-live="polite">' + esc(MS.msg || "") + "</p>" +
+      '<div class="chips msacts"><button type="button" class="btn sm" id="msMeBtn">📍 ' + esc(T.map.me) + "</button>" +
+        '<button type="button" class="btn sm" id="msCenter">' + esc(T.metro.stopCenter) + "</button>" +
+        '<span class="tiny">' + esc(T.metro.stopRadius) + "</span></div>" +
+      "<h4>" + esc(T.metro.stopNear) + ' <span class="tiny msnear-hint">' + esc(T.metro.stopNearHint) + "</span></h4>" +
+      '<div class="msnear" id="msNear"></div>';
   }
 
   function openStop(i) {
-    var d = metroData(), k = metroCityKey();
-    var city = d && d.cities[k];
-    var st = city && city.stops[i];
-    var stage = $("#mpStage");
-    if (!st || !stage) return;
-    var pop = $("#mStopPop");
-    if (!pop) {
-      pop = document.createElement("div");
-      pop.id = "mStopPop";
-      pop.className = "mspop";
-      pop.setAttribute("role", "dialog");
-      stage.appendChild(pop);
-    }
+    var d = metroData(), key = metroCityKey();
+    var city = d && d.cities[key], st = city && city.stops[i];
+    var dlg = $("#mStopDlg");
+    if (!st || !city || !dlg) return;
+    msTeardown();
+    MS.i = i; MS.st = st; MS.city = city; MS.key = key; MS.msg = "";
+    MS.near = nearbySpots(st, key);
+    MS.ctr = { lat: st.ll[0], lon: st.ll[1] };
+    MS.view = { scale: 1, tx: 0, ty: 0 };
     var big = LANG === "en" ? (st.e || st.n) : (st.k || st.n);
-    var sub = LANG === "en" ? st.n : [st.n, st.e].filter(Boolean).join(" · ");
-    var chips = st.l.map(function (li) {
-      var ln = city.lines[li];
-      return '<span class="mspop-l"><i style="background:' + esc(ln.c) + '"></i>' +
-        esc(LANG === "en" ? ln.nm.en : ln.nm.ko) + "</span>";
-    }).join(" ");
-    pop.innerHTML = "<small>" + esc(sub) + "</small><b>" + esc(big) + "</b>" +
-      '<div class="mspop-ls">' + (st.l.length > 1 ? '<em>' + esc(T.metro.transfer) + "</em>" : "") + chips + "</div>" +
-      '<button type="button" class="mspop-x" data-mclose="1" aria-label="' + esc(T.metro.close) + '">✕</button>';
-    pop.hidden = false;
-    pop.classList.remove("below");
-    var circle = $('.mst[data-st="' + i + '"]', stage);
-    var sr = stage.getBoundingClientRect();
-    var cr = circle ? circle.getBoundingClientRect() : null;
-    var pw = pop.offsetWidth, ph = pop.offsetHeight;
-    var left = cr ? cr.left - sr.left + cr.width / 2 : sr.width / 2;
-    var top = cr ? cr.top - sr.top : sr.height / 2;
-    /* a station high on the map puts its card below the dot instead of above it */
-    if (top - 4 - ph < 2) {
-      pop.classList.add("below");
-      top = (cr ? cr.bottom - sr.top : 0) + 4;
-    } else {
-      top -= 4;
+    var sub = LANG === "en" ? [st.n, st.k].filter(Boolean).join(" · ")
+                             : [st.n, st.e].filter(Boolean).join(" · ");
+    $("#msK").innerHTML = (st.l.length > 1 ? '<em class="ms-tr">' + esc(T.metro.transfer) + "</em>" : "") + stopChips(st, city);
+    $("#msH").innerHTML = esc(big) + "<small>" + esc(sub) + "</small>";
+    $("#msBody").innerHTML = stopBody(st);
+    $("#msNear").innerHTML = msNearRows(MS.near);
+    if (!dlg.open) {
+      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
     }
-    left = Math.min(Math.max(left, pw / 2 + 4), Math.max(pw / 2 + 4, sr.width - pw / 2 - 4));
-    pop.style.left = left + "px";
-    pop.style.top = Math.max(2, Math.min(top, sr.height - 8)) + "px";
+    var body = $("#msBody");
+    if (body) body.scrollTop = 0;
+    bindStopModal();
+    msBuildMap();
+  }
+
+  function bindStopModal() {
+    var dlg = $("#mStopDlg");
+    if (!dlg) return;
+    var zin = $("#msIn"), zout = $("#msOut"), meb = $("#msMeBtn"), cen = $("#msCenter"), x = $("#msX");
+    if (zin) zin.addEventListener("click", function () { msZoomBy(1.4); });
+    if (zout) zout.addEventListener("click", function () { msZoomBy(1 / 1.4); });
+    if (meb) meb.addEventListener("click", msFindMe);
+    if (cen) cen.addEventListener("click", msCenterStation);
+    if (x) x.addEventListener("click", closeStop);
+    var map = $("#msMap");
+    if (map) {
+      var down = null;
+      map.addEventListener("pointerdown", function (e) {
+        if (MS.live || (e.target.closest && e.target.closest("button,.mpzoom"))) return;
+        down = { x: e.clientX, y: e.clientY, tx: MS.view.tx, ty: MS.view.ty };
+        try { map.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      map.addEventListener("pointermove", function (e) {
+        if (!down) return;
+        var w = map.clientWidth || 1;
+        MS.view.tx = down.tx + (e.clientX - down.x) * 600 / w;
+        MS.view.ty = down.ty + (e.clientY - down.y) * 600 / w;
+        msPaintSoon();
+      });
+      map.addEventListener("pointerup", function () { down = null; });
+      map.addEventListener("pointercancel", function () { down = null; });
+    }
+    /* the shell (and with it this dialog) is rebuilt when the country changes,
+       so the listeners follow whichever element is on the page now */
+    if (MS.dlgEl !== dlg) {
+      MS.dlgEl = dlg;
+      dlg.addEventListener("close", msTeardown);
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) closeStop(); });
+    }
+  }
+
+  function msXY(lat, lon) {
+    var c = MS.ctr || { lat: 0, lon: 0 };
+    var mx = 111320 * Math.cos(c.lat * Math.PI / 180), my = 110574;
+    var s = MS_UNIT * (MS.view.scale || 1);
+    return [300 + (lon - c.lon) * mx * s + MS.view.tx,
+            210 - (lat - c.lat) * my * s + MS.view.ty];
+  }
+  function msPoint(lat, lon) {
+    var map = $("#msMap");
+    var W = map ? map.clientWidth : 600, H = map ? map.clientHeight : 420;
+    if (!W) W = 600;
+    if (!H) H = 420;
+    if (MS.live && MS.map) {
+      var q = MS.map.latLngToContainerPoint([lat, lon]);
+      return [q.x, q.y];
+    }
+    var p = msXY(lat, lon);
+    return [p[0] / 600 * W, p[1] / 420 * H];
+  }
+  /* the ground the drawn close-up covers, so the right baked picture can go under it */
+  function msBox() {
+    var c = MS.ctr || { lat: 0, lon: 0 };
+    var s = MS_UNIT * (MS.view.scale || 1);
+    var my = 110574, mx = 111320 * Math.cos(c.lat * Math.PI / 180);
+    return { lat0: c.lat + (MS.view.ty - 210) / (my * s), lat1: c.lat + (MS.view.ty + 210) / (my * s),
+             lon0: c.lon + (-300 - MS.view.tx) / (mx * s), lon1: c.lon + (300 - MS.view.tx) / (mx * s) };
+  }
+  function msImage() {
+    var city = D.cities.filter(function (c) { return c.key === MS.key; })[0];
+    var imgs = (city && city.map && city.map.img) || [];
+    if (!imgs.length) return null;
+    var b = msBox(), best = null;
+    imgs.forEach(function (im) {
+      if (im.lon0 <= b.lon0 && im.lon1 >= b.lon1 && im.lat0 <= b.lat0 && im.lat1 >= b.lat1) {
+        var area = (im.lon1 - im.lon0) * (im.lat1 - im.lat0);
+        if (!best || area < best.area) best = { im: im, area: area };
+      }
+    });
+    return best ? best.im : null;
+  }
+  /* how far in the tiles go: every pin of the 1.5 km list inside, the station in the middle */
+  function msFitZoom() {
+    var map = $("#msMap"), st = MS.st;
+    if (!st) return 15;
+    var W = (map && map.clientWidth) || 360, H = (map && map.clientHeight) || 250;
+    var md = 380;
+    MS.near.forEach(function (p) { if (p.m > md) md = p.m; });
+    var mpp = (md * 2.25) / Math.max(120, Math.min(W, H));
+    var z = Math.log(156543.03392 * Math.cos(st.ll[0] * Math.PI / 180) / mpp) / Math.LN2;
+    return Math.max(13.2, Math.min(16, z));
+  }
+  function msZoomBy(f) {
+    if (MS.live && MS.map) { MS.map.setZoom(MS.map.getZoom() + (f > 1 ? 1 : -1)); return; }
+    MS.view.scale = clamp(MS.view.scale * f, 1, 3.4, 1);
+    msPaint();
+  }
+  function msCenterStation() {
+    var st = MS.st;
+    if (!st) return;
+    MS.ctr = { lat: st.ll[0], lon: st.ll[1] };
+    MS.view = { scale: 1, tx: 0, ty: 0 };
+    MS.msg = "";
+    if (MS.live && MS.map) { MS.map.setView([st.ll[0], st.ll[1]], msFitZoom(), { animate: true }); }
+    msPaint();
+  }
+  function msMeMsg(t) {
+    MS.msg = t || "";
+    var el = $("#msMeMsg");
+    if (el) el.textContent = MS.msg;
+  }
+  function msFindMe() {
+    var btn = $("#msMeBtn");
+    var geo = navigator.geolocation;
+    if (!geo || !geo.getCurrentPosition) { msMeMsg(T.map.meUnsupported); return; }
+    msMeMsg(T.map.meLocating);
+    if (btn) { btn.disabled = true; btn.setAttribute("aria-busy", "true"); }
+    var done = function () { if (btn) { btn.disabled = false; btn.removeAttribute("aria-busy"); } };
+    try {
+      geo.getCurrentPosition(function (pos) {
+        done();
+        var c = (pos && pos.coords) || {};
+        var lat = Number(c.latitude), lon = Number(c.longitude);
+        if (!isFinite(lat) || !isFinite(lon) || (lat === 0 && lon === 0)) { msMeMsg(T.map.meFailed); return; }
+        me = { lat: lat, lon: lon, acc: c.accuracy || 0 };   /* the main map's dot follows too */
+        placeMe();
+        msMeMsg(T.map.meDone(c.accuracy ? Math.round(c.accuracy) : 0));
+        if (MS.live && MS.map) {
+          MS.map.setView([lat, lon], Math.max(15, MS.map.getZoom()), { animate: true });
+        } else {
+          MS.ctr = { lat: lat, lon: lon };
+        }
+        msPaint();
+      }, function (err) {
+        done();
+        var code = err && err.code;
+        msMeMsg(code === 1 ? T.map.meDenied : code === 2 ? T.map.meUnavailable : T.map.meFailed);
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 20000 });
+    } catch (e) { done(); msMeMsg(T.map.meUnavailable); }
+  }
+
+  function msBuildMap() {
+    var map = $("#msMap");
+    if (!map || !MS.st) return;
+    var st = MS.st;
+    if (window.L && !OFFLINE) {
+      try {
+        var box = document.createElement("div");
+        box.className = "mp-map ms-tiles";
+        box.setAttribute("aria-hidden", "true");
+        map.insertBefore(box, map.firstChild);
+        var m = L.map(box, {
+          zoomControl: false, attributionControl: true, zoomSnap: 0, zoomDelta: 0.25,
+          dragging: true, touchZoom: true, scrollWheelZoom: true, doubleClickZoom: true,
+          boxZoom: false, keyboard: false, inertia: true, zoomAnimation: false,
+          fadeAnimation: false, markerZoomAnimation: false, minZoom: 3, maxZoom: 18
+        });
+        if (m.attributionControl) m.attributionControl.setPrefix("");
+        var tl = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19, crossOrigin: true,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+        });
+        tl.once("tileload", function () {
+          MS.live = true;
+          map.classList.add("ms-live");
+          m.invalidateSize({ animate: false, pan: false });
+          MS.ring = L.circle([st.ll[0], st.ll[1]], { radius: MS_R, color: "#35504a", weight: 1,
+            opacity: 0.55, dashArray: "5 6", fill: false }).addTo(m);
+          m.setView([st.ll[0], st.ll[1]], msFitZoom(), { animate: false });
+          msPaint();
+        });
+        tl.addTo(m);
+        MS.map = m;
+        m.setView([st.ll[0], st.ll[1]], msFitZoom(), { animate: false });
+        m.on("move zoom resize", msPaintSoon);
+        setTimeout(function () {
+          if (!MS.live) {
+            try { m.remove(); } catch (e) {}
+            if (MS.map === m) MS.map = null;
+            msPaint();
+          }
+        }, 2600);
+      } catch (e) { MS.map = null; }
+    }
+    msPaint();
+  }
+
+  var msRAF = 0;
+  function msPaintSoon() {
+    if (msRAF) return;
+    msRAF = (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(function () {
+      msRAF = 0;
+      msPaint();
+    });
+  }
+
+  function msPaint() {
+    var map = $("#msMap"), world = $("#msWorld"), pins = $("#msPins");
+    var st = MS.st;
+    if (!map || !world || !pins || !st) return;
+    var W = map.clientWidth, H = map.clientHeight;
+    if (W < 20 || H < 20) return;
+    var c = MS.ctr || { lat: st.ll[0], lon: st.ll[1] };
+    if (!MS.live) {
+      var svg = '<rect x="0" y="0" width="600" height="420" fill="rgba(210,226,224,.62)"/>';
+      var im = msImage();
+      if (im) {
+        var a = msXY(im.lat0, im.lon0), b = msXY(im.lat1, im.lon1);
+        svg += '<image href="' + esc(im.file) + '" x="' + Math.min(a[0], b[0]).toFixed(1) + '" y="' + Math.min(a[1], b[1]).toFixed(1) +
+          '" width="' + Math.abs(b[0] - a[0]).toFixed(1) + '" height="' + Math.abs(b[1] - a[1]).toFixed(1) +
+          '" preserveAspectRatio="none" opacity=".92"/>';
+      }
+      var cp = msXY(c.lat, c.lon);
+      [500, 1000, 1500].forEach(function (m) {
+        var r = m * MS_UNIT * (MS.view.scale || 1);
+        svg += '<circle cx="' + cp[0].toFixed(1) + '" cy="' + cp[1].toFixed(1) + '" r="' + r.toFixed(1) +
+          '" fill="none" stroke="rgba(46,68,64,.4)" stroke-width="1" stroke-dasharray="4 5"/>';
+        if (cp[1] - r > 10) {
+          svg += '<text class="ms-ringl" x="' + (cp[0] + 3).toFixed(1) + '" y="' + (cp[1] - r - 3).toFixed(1) + '">' +
+            (m < 1000 ? m + "m" : (m / 1000) + "km") + "</text>";
+        }
+      });
+      world.innerHTML = svg;
+    } else if (world.innerHTML) {
+      world.innerHTML = "";
+    }
+    var nm = LANG === "en" ? (st.e || st.n) : (st.k || st.n);
+    var sp = msPoint(st.ll[0], st.ll[1]);
+    var out = '<div class="ms-st" id="msSt" style="left:' + sp[0].toFixed(1) + "px;top:" + sp[1].toFixed(1) + 'px">' +
+      '<i></i><span>' + esc(nm) + "</span></div>";
+    /* the names would pile up on each other around a busy station: the nearest gets the
+       room right of its dot, the next tries left, then above and below, and a name with
+       no clear room keeps its dot and its title only */
+    var taken = [{ x: sp[0] + 19, y: sp[1] - 10, w: textW(nm, 11) + 12, h: 20 }];
+    MS.near.forEach(function (p) {
+      var q = msPoint(p.lat, p.lon);
+      var lbl = p.name.length > 10 ? p.name.slice(0, 9) + "…" : p.name;
+      var w = Math.min(96, textW(lbl, 10) + 8), h = 14;
+      var cands = [[13, 0], [-w - 13, 0], [13, 10], [-w - 13, 10], [13, -10], [-w - 13, -10]];
+      var spot = null;
+      for (var ci = 0; ci < cands.length && !spot; ci++) {
+        var x = q[0] + cands[ci][0], y = q[1] + cands[ci][1] - h / 2;
+        if (x < 1 || y < 1 || x + w > W - 1 || y + h > H - 1) continue;
+        var hit = false;
+        for (var j = 0; j < taken.length && !hit; j++) {
+          var r = taken[j];
+          if (x < r.x + r.w && x + w > r.x && y < r.y + r.h && y + h > r.y) hit = true;
+        }
+        if (!hit) spot = { x: x, y: y };
+      }
+      if (spot) taken.push({ x: spot.x, y: spot.y, w: w, h: h });
+      out += '<button type="button" class="ms-pin g' + (p.grade || 3) + '" data-open="' + esc(p.id) + '" style="left:' + q[0].toFixed(1) +
+        "px;top:" + q[1].toFixed(1) + 'px" title="' + esc(p.name) + " · " + esc(msDist(p.m)) + '" aria-label="' + esc(p.name) + ' — ' + esc(msDist(p.m)) + '">' +
+        '<i></i>' +
+        (spot ? '<span style="left:' + (spot.x - q[0] + 5.5).toFixed(1) + "px;top:" + (spot.y - q[1] + 5.5).toFixed(1) + 'px">' + esc(lbl) + "</span>" : "") +
+        "</button>";
+    });
+    if (me) {
+      var mp = msPoint(me.lat, me.lon);
+      out += '<div class="me-pin ms-me" id="msMeDot" aria-hidden="true" style="left:' + mp[0].toFixed(1) + "px;top:" +
+        mp[1].toFixed(1) + 'px"><i class="me-halo"></i><i class="me-core"></i></div>';
+    }
+    pins.innerHTML = out;
   }
 
   /* ---------------------------------------------------------------- tab 6 */
@@ -3305,7 +3723,7 @@
     });
     var mStage = $("#mpStage");
     if (mStage) mStage.addEventListener("click", function (e) {
-      if (!e.target.closest || !e.target.closest(".mst,#mStopPop")) closeStop();
+      if (!e.target.closest || !e.target.closest(".mst")) closeStop();
     });
     var rst = $("#mpReset"); if (rst) rst.addEventListener("click", function () {
       state.sel = {}; state.order = []; lsSet("sel", "{}"); lsSet("selOrder", "");
@@ -3385,12 +3803,20 @@
 
   function bindDoc() {
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-view],[data-cat],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose]") : null;
+      var t = e.target.closest ? e.target.closest("[data-view],[data-cat],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd]") : null;
       if (!t) return;
       if (t.hasAttribute("data-mview")) { setMView(t.getAttribute("data-mview")); return; }
       if (t.hasAttribute("data-mcity")) { setMCity(t.getAttribute("data-mcity")); return; }
       if (t.hasAttribute("data-mline")) { toggleMLine(t.getAttribute("data-mline")); return; }
       if (t.hasAttribute("data-mclose")) { closeStop(); return; }
+      if (t.hasAttribute("data-msadd")) {
+        var mid = t.getAttribute("data-msadd");
+        if (V2) togglePlan(mid); else toggleSel(mid);
+        var mon = onRoute(mid);
+        t.setAttribute("aria-pressed", mon ? "true" : "false");
+        t.textContent = mon ? T.metro.stopAdded : T.metro.stopAdd;
+        return;
+      }
       if (t.hasAttribute("data-st")) {
         if (e.target.closest && e.target.closest("#mStopPop")) return;
         openStop(parseInt(t.getAttribute("data-st"), 10));
