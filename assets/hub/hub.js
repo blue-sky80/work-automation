@@ -2136,6 +2136,8 @@
 
   /* the map moved: put the route and every pin back on its coordinates */
   function syncOverlay() {
+    applyTransform();     /* with tiles the drawn map's translate/scale must be off: it would
+                             also scale the route layer and lift it into its own stacking order */
     paintWorld();
     placePins();
   }
@@ -2675,6 +2677,7 @@
         tl.on("tileload", function () {
           var first = !document.documentElement.classList.contains("map-live");
           if (first) document.documentElement.classList.add("map-live");
+          applyTransform();                            /* drop the drawn map's transform for good */
           if (first && pending) show(pending, true);   /* the drawn map and the tiles are in step from here on */
           syncOverlay();
         });

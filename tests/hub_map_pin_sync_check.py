@@ -154,6 +154,51 @@ def measure(page):
     return page.evaluate(MEASURE)
 
 
+ROUTE = (139, 43, 32)     # var(--red2) — the dotted route
+
+
+def red_along(img, a, b, scale):
+    """세그먼트를 따라 동선 색(짙은 빨강) 픽셀이 몇 개 찍히는지."""
+    hits = 0
+    n = 100
+    for i in range(n + 1):
+        x = a["x"] + (b["x"] - a["x"]) * i / n
+        y = a["y"] + (b["y"] - a["y"]) * i / n
+        for d in (-0.6, 0, 0.6):
+            px = img.getpixel((int((x) * scale), int((y + d) * scale)))
+            if all(abs(px[k] - ROUTE[k]) < 40 for k in range(3)):
+                hits += 1
+    return hits
+
+
+def route_drawn(page):
+    """지도 위에 동선이 실제로 칠해졌는가 — 같은 길이의 옆 선(대조군)과 비교한다."""
+    from PIL import Image
+    import io, math
+    box = page.locator("#mpStage").bounding_box()
+    img = Image.open(io.BytesIO(page.locator("#mpStage").screenshot())).convert("RGB")
+    scale = img.width / box["width"]
+    pts = page.evaluate("""() => {
+      const poly = [...document.querySelectorAll('#mpWorld polyline')].pop();
+      if (!poly) return [];
+      const st = document.getElementById('mpStage').getBoundingClientRect();
+      return poly.getAttribute('points').trim().split(/\\s+/).map(s => s.split(',').map(Number))
+        .map(([x, y]) => { const q = new DOMPoint(x, y).matrixTransform(poly.getScreenCTM());
+                           return { x: q.x - st.left, y: q.y - st.top }; });
+    }""")
+    out = []
+    for i in range(len(pts) - 1):
+        a, b = pts[i], pts[i + 1]
+        n = red_along(img, a, b, scale)
+        dx, dy = b["x"] - a["x"], b["y"] - a["y"]
+        L = math.hypot(dx, dy) or 1
+        off = {"x": 30 * -dy / L, "y": 30 * dx / L}
+        ctrl = red_along(img, {"x": a["x"] + off["x"], "y": a["y"] + off["y"]},
+                         {"x": b["x"] + off["x"], "y": b["y"] + off["y"]}, scale)
+        out.append({"len": round(L), "on": n, "off": ctrl})
+    return out
+
+
 def empty_point(page, need_map=True):
     """핀이 없는 지도 위 지점(끌기 시작점)."""
     return page.evaluate("""
@@ -207,6 +252,11 @@ def run_live(browser, libs, base, ids):
     check(m0["nPins"] > 50, f"[live] 핀이 너무 적다: {m0['nPins']}")
     check(not m0["badParent"], f"[live] 핀의 기준 상자가 #mpStage가 아니다: {m0['badParent']}")
     check(m0["worst"] <= 1.5, f"[live] 처음부터 핀이 좌표에서 {m0['worst']:.1f}px 벗어남")
+    drawn = route_drawn(page)
+    notes.append(f"[live] 동선 픽셀 검사 {drawn}")
+    far = [d for d in drawn if d["len"] >= 15] or drawn
+    check(far and all(d["on"] > 8 and d["on"] > d["off"] + 5 for d in far),
+          f"[live] 지도 위에 동선이 그려지지 않았다: {drawn}")
     g0 = pinch(ids, m0)
     check(g0 is not None and g0 <= 1.5, f"[live] 동선이 핀과 {g0}px 어긋남")
     check(m0["svg"]["z"] == "3" and m0["svg"]["opacity"] == "1",
@@ -291,6 +341,11 @@ def run_fallback(browser, libs, base, ids):
     m0 = measure(page)
     check(not m0["live"], "[fallback] 타일이 없는데 map-live가 켜졌다")
     check(m0["nPins"] > 50, f"[fallback] 핀이 너무 적다: {m0['nPins']}")
+    drawn = route_drawn(page)
+    notes.append(f"[live] 동선 픽셀 검사 {drawn}")
+    far = [d for d in drawn if d["len"] >= 15] or drawn
+    check(far and all(d["on"] > 8 and d["on"] > d["off"] + 5 for d in far),
+          f"[live] 지도 위에 동선이 그려지지 않았다: {drawn}")
     g0 = pinch(ids, m0)
     notes.append(f"[fallback] 핀 {m0['nPins']}개 · 동선-핀 오차 {g0} px")
     check(g0 is not None and g0 <= 1.5, f"[fallback] 처음부터 동선이 핀과 {g0}px 어긋남")
@@ -320,7 +375,12 @@ def run_fallback(browser, libs, base, ids):
 
 def main() -> int:
     ids = json.loads((ROOT / "assets/hub/data/ko-cn.json").read_text(encoding="utf-8"))
-    xian = [p["id"] for p in ids["places"] if p.get("city") == "xian" and p.get("lat") and p.get("lon")][:3]
+    # 서로 멀리 떨어진 세 곳: 서쪽 끝 · 동쪽 끝 · 북쪽 끝 (동선이 화면에서 길게 보이도록)
+    spots = [p for p in ids["places"] if p.get("city") == "xian" and p.get("lat") and p.get("lon")]
+    west = min(spots, key=lambda p: p["lon"])
+    east = max(spots, key=lambda p: p["lon"])
+    north = max(spots, key=lambda p: p["lat"])
+    xian = [west["id"], east["id"], north["id"]]
     libs = leaflet_files()
     socketserver.TCPServer.allow_reuse_address = True
     httpd = socketserver.ThreadingTCPServer(("127.0.0.1", PORT), functools.partial(Quiet, directory=str(ROOT)))
