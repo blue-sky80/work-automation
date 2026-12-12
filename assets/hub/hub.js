@@ -186,6 +186,27 @@
         fbDone: "접수되었습니다. 확인 후 반영하겠습니다.", fbEmpty: "내용을 먼저 적어 주세요.",
         phrases: "한마디", empty: "이 도시의 가이드가 아직 없습니다."
       },
+      itr: {
+        fab: "통역기", title: "실전 통역기", dirLabel: "통역 방향",
+        modeOut: function (u, l) { return u + " → " + l; },
+        modeIn: function (l, u) { return l + " → " + u; },
+        inputOut: "내가 할 말", inputIn: "상대가 한 말",
+        phOut: "예: 가장 가까운 지하철역이 어디예요?", phIn: "예: 到了",
+        go: "번역", micSay: "🎤 말하기", micListen: "🎤 듣기",
+        big: "여기에 크게 나옵니다", bigHint: "원터치 회화를 누르거나, 아래에 문장을 넣어 번역하세요.",
+        speak: "🔊 발음", speakFirst: "먼저 문장을 고르거나 번역해 주세요.",
+        show: "🔎 크게", showBack: "↩ 작게",
+        chipsOut: "원터치 회화 — 누르면 상대 언어로 크게 뜨고 발음이 나옵니다",
+        chipsIn: "상대가 자주 하는 말 — 눌러서 뜻과 발음을 확인하세요",
+        loading: "번역 중…", empty: "문장을 먼저 넣어 주세요.",
+        noMic: "이 브라우저는 음성인식을 지원하지 않습니다. 아래에 직접 입력하거나 원터치 회화를 눌러 주세요.",
+        micDenied: "마이크 사용이 막혀 있습니다. 주소창의 마이크 권한을 허용하거나 직접 입력해 주세요.",
+        micOn: "듣는 중… 말씀하세요.",
+        errNet: "번역 서버에 닿지 않습니다. 인터넷을 확인하거나 아래 원터치 회화를 그대로 쓰세요.",
+        errQuota: "오늘 무료 번역 한도를 다 썼습니다. 원터치 회화와 발음은 그대로 되고, 내일 다시 열립니다.",
+        errApi: "번역 서버가 잠시 응답하지 않습니다. 잠시 뒤 다시 눌러 주세요.",
+        note: "무료 번역(MyMemory)이라 1~2초 걸리고 하루 사용 한도가 있습니다. 원터치 회화와 발음 듣기는 인터넷 없이도 됩니다."
+      },
       foot: {
         line1: "필드노트 · 여행·출장 허브 — 요금과 운영시간은 2026년 12월 현지 안내 기준 참고값입니다. 방문 전 공식 안내를 다시 확인하세요.",
         line2: "지도 데이터 © OpenStreetMap 기여자 · 정적 지도는 같은 데이터로 미리 그린 그림입니다.",
@@ -337,6 +358,27 @@
         feedback: "Feedback & corrections", fbBody: "What to send", fbSend: "Send privately",
         fbDone: "Received privately. Thank you — we will review and update it.", fbEmpty: "Write a line first.",
         phrases: "Phrase", empty: "No guides for this city yet."
+      },
+      itr: {
+        fab: "Interpreter", title: "Pocket interpreter", dirLabel: "Direction",
+        modeOut: function (u, l) { return u + " → " + l; },
+        modeIn: function (l, u) { return l + " → " + u; },
+        inputOut: "What I want to say", inputIn: "What they said",
+        phOut: "e.g. Where is the nearest subway station?", phIn: "e.g. 到了",
+        go: "Translate", micSay: "🎤 Speak", micListen: "🎤 Listen",
+        big: "Your translation appears here", bigHint: "Tap a phrase below, or type a line and translate.",
+        speak: "🔊 Say it", speakFirst: "Pick or translate a line first.",
+        show: "🔎 Full screen", showBack: "↩ Back",
+        chipsOut: "One-tap phrases — tap to show it big in their language and hear it",
+        chipsIn: "What they often say — tap to see the meaning and hear it",
+        loading: "Translating…", empty: "Type a line first.",
+        noMic: "This browser has no speech recognition. Type below or tap a phrase instead.",
+        micDenied: "The microphone is blocked. Allow it in the address bar or type instead.",
+        micOn: "Listening… go ahead.",
+        errNet: "The translation server is out of reach. Check the connection or use the one-tap phrases.",
+        errQuota: "The free daily translation limit is used up. One-tap phrases and audio still work; it resets tomorrow.",
+        errApi: "The translation server did not answer. Try again in a moment.",
+        note: "Free translation (MyMemory) takes a second or two and has a daily limit. One-tap phrases and audio work without a connection."
       },
       foot: {
         line1: "Field Note — travel & business hubs. Prices and hours are December 2026 references; check the official notice before you go.",
@@ -577,12 +619,15 @@
         '<p><a href="' + (LANG === "en" ? "/en/privacy/" : "/privacy/") + '">' + (LANG === "en" ? "Privacy" : "개인정보 처리방침") + "</a> · " +
         '<a href="' + (LANG === "en" ? "/en/about/" : "/about/") + '">' + (LANG === "en" ? "About" : "소개") + "</a></p>" +
       "</div></footer>" +
+      '<button class="itr-fab" id="itrOpen" type="button" aria-haspopup="dialog">' +
+        '<span class="ic" aria-hidden="true">🗣️</span><span class="lb">' + esc(T.itr.fab) + "</span></button>" +
       '<button class="totop" id="totop" type="button" aria-label="TOP">↑</button>' +
       dialogs();
     paintRegion();
     paintHero();
     $$(".tab").forEach(function (t, i) { t.addEventListener("click", function () { goTab(i + 1); }); });
     bindShell();
+    itrBoot();
   }
 
   function countryRow() {
@@ -1076,7 +1121,8 @@
       '<div class="dlg-body"><label class="field"><span>' + T.guides.fbBody + '</span><textarea id="fbBody" rows="4"></textarea></label>' +
       '<p class="tiny" id="fbMsg" style="margin-top:6px"></p></div>' +
       '<div class="dlg-foot"><button class="btn primary" id="fbSend" type="button">' + T.guides.fbSend + "</button>" +
-      '<button class="btn" data-close type="button">' + T.places.close + "</button></div></dialog>";
+      '<button class="btn" data-close type="button">' + T.places.close + "</button></div></dialog>" +
+      itrDialog();
   }
   /* “함께 가면 좋은 곳” — the pairings come baked into the data (curated pairs first,
      then the nearest well-matched places in the same city), so every one of the 446
@@ -2301,6 +2347,354 @@
         return '<div class="row"><span class="n">' + esc(p.meaning) + '<small>' + esc(p.local) + '</small></span><span class="v">' + esc(p.say) + "</span></div>";
       }).join("");
     if (typeof dlg.showModal === "function") dlg.showModal();
+  }
+
+  /* ---------------------------------------------------------------- interpreter */
+  /* 실전 대면 통역기. 페이지의 언어(한/영)와 국가(중/일)에서 언어쌍을 스스로 잡는다:
+     ko↔zh-CN, en↔zh-CN, ko↔ja, en↔ja. 번역은 키 없이 부를 수 있고 CORS를 열어 둔
+     무료 MyMemory로 하고, 앱 안(offline)에서는 같은 일을 대신 해 주는 미니앱
+     백엔드(api/translate)를 거친다. 원터치 회화는 페이지에 미리 들어 있어
+     인터넷이 없어도 큰 글씨와 발음이 바로 나온다. */
+  var ITR_API = "https://api.mymemory.translated.net/get";
+  var ITR_PH = {
+    cn: {
+      out: [
+        { ko: "여기로 가 주세요", en: "Please take me here", local: "请带我去这里。" },
+        { ko: "이 주소로 가 주세요", en: "Please take me to this address", local: "请带我去这个地址。" },
+        { ko: "여기서 세워 주세요", en: "Please stop here", local: "请在这里停车。" },
+        { ko: "얼마예요?", en: "How much is it?", local: "多少钱？" },
+        { ko: "카드 되나요?", en: "Can I pay by card?", local: "可以刷卡吗？" },
+        { ko: "영수증 주세요", en: "A receipt, please", local: "请给我发票。" },
+        { ko: "계산서 주세요", en: "The bill, please", local: "请买单。" },
+        { ko: "덜 맵게 해 주세요", en: "Not too spicy, please", local: "请少放辣。" },
+        { ko: "이거 추천해 주세요", en: "What do you recommend?", local: "请推荐一下。" },
+        { ko: "가장 가까운 지하철역이 어디예요?", en: "Where is the nearest subway station?", local: "最近的地铁站在哪里？" },
+        { ko: "화장실이 어디예요?", en: "Where is the restroom?", local: "洗手间在哪里？" },
+        { ko: "물 한 병 주세요", en: "A bottle of water, please", local: "请给我一瓶水。" },
+        { ko: "천천히 말해 주세요", en: "Please speak slowly", local: "请说慢一点。" },
+        { ko: "사진 찍어 주세요", en: "Could you take a photo?", local: "请帮我拍张照片。" }
+      ],
+      in: [
+        { ko: "도착했어요", en: "We have arrived", local: "到了。" },
+        { ko: "현금이에요, 카드예요?", en: "Cash or card?", local: "现金还是刷卡？" },
+        { ko: "카드는 안 됩니다", en: "Cards are not accepted", local: "不能刷卡。" },
+        { ko: "영수증 필요하세요?", en: "Do you need a receipt?", local: "要发票吗？" },
+        { ko: "차가 막혀서 늦어요", en: "Traffic is heavy", local: "堵车了。" },
+        { ko: "잠시만 기다려 주세요", en: "One moment, please", local: "请稍等。" }
+      ]
+    },
+    jp: {
+      out: [
+        { ko: "여기로 가 주세요", en: "Please take me here", local: "ここへ行ってください。" },
+        { ko: "이 주소로 가 주세요", en: "Please take me to this address", local: "この住所へ行ってください。" },
+        { ko: "여기서 세워 주세요", en: "Please stop here", local: "ここで止めてください。" },
+        { ko: "얼마예요?", en: "How much is it?", local: "いくらですか？" },
+        { ko: "카드 되나요?", en: "Can I pay by card?", local: "カードは使えますか？" },
+        { ko: "영수증 주세요", en: "A receipt, please", local: "レシートをください。" },
+        { ko: "계산서 주세요", en: "The bill, please", local: "お会計をお願いします。" },
+        { ko: "덜 맵게 해 주세요", en: "Not too spicy, please", local: "辛さは控えめにしてください。" },
+        { ko: "이거 추천해 주세요", en: "What do you recommend?", local: "おすすめは何ですか？" },
+        { ko: "가장 가까운 역이 어디예요?", en: "Where is the nearest station?", local: "一番近い駅はどこですか？" },
+        { ko: "화장실이 어디예요?", en: "Where is the restroom?", local: "トイレはどこですか？" },
+        { ko: "물 한 병 주세요", en: "A bottle of water, please", local: "お水を一本ください。" },
+        { ko: "천천히 말해 주세요", en: "Please speak slowly", local: "ゆっくり話してください。" },
+        { ko: "사진 찍어 주세요", en: "Could you take a photo?", local: "写真を撮ってもらえますか？" }
+      ],
+      in: [
+        { ko: "도착했어요", en: "We have arrived", local: "着きました。" },
+        { ko: "현금이에요, 카드예요?", en: "Cash or card?", local: "現金ですか、カードですか？" },
+        { ko: "카드는 안 됩니다", en: "Cards are not accepted", local: "カードは使えません。" },
+        { ko: "영수증 필요하세요?", en: "Do you need a receipt?", local: "レシートは必要ですか？" },
+        { ko: "차가 막혀서 늦어요", en: "Traffic is heavy", local: "渋滞しています。" },
+        { ko: "잠시만 기다려 주세요", en: "One moment, please", local: "少々お待ちください。" }
+      ]
+    }
+  };
+  var itrCache = {};
+  var itrState = { mode: "out", big: "", small: "", spoken: "", spokenLang: "", showing: false, busy: false, rec: null };
+
+  function itrUserLang() {
+    return LANG === "en"
+      ? { code: "en", speak: "en-US", name: "English", flag: "🇺🇸" }
+      : { code: "ko", speak: "ko-KR", name: "한국어", flag: "🇰🇷" };
+  }
+  function itrLocalLang() {
+    return D.meta.key === "jp"
+      ? { code: "ja", speak: "ja-JP", name: LANG === "en" ? "Japanese" : "일본어", flag: "🇯🇵" }
+      : { code: "zh-CN", speak: "zh-CN", name: LANG === "en" ? "Chinese" : "중국어", flag: "🇨🇳" };
+  }
+  function itrPair() {
+    var u = itrUserLang(), l = itrLocalLang();
+    return itrState.mode === "out" ? u.code + "|" + l.code : l.code + "|" + u.code;
+  }
+  function itrPhrases() { return ((ITR_PH[D.meta.key] || ITR_PH.cn)[itrState.mode]) || []; }
+  function itrClean(t) {
+    return String(t == null ? "" : t)
+      .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&apos;/g, "'")
+      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function itrDialog() {
+    return '<dialog id="itrDlg" aria-label="' + esc(T.itr.title) + '">' +
+      '<div class="dlg-h"><div class="t"><span class="k">FIELD NOTE · INTERPRETER</span><h3>' + esc(T.itr.title) +
+        ' <small id="itrPair"></small></h3></div>' +
+      '<button class="dlg-x" data-close type="button" aria-label="' + esc(T.places.close) + '">✕</button></div>' +
+      '<div class="dlg-body itr-body">' +
+        '<div class="itr-mode" role="group" aria-label="' + esc(T.itr.dirLabel) + '">' +
+          '<button type="button" data-itr-mode="out" aria-pressed="true"></button>' +
+          '<button type="button" data-itr-mode="in" aria-pressed="false"></button>' +
+        '</div>' +
+        '<div class="itr-stage">' +
+          '<p class="itr-big" id="itrBig"></p>' +
+          '<p class="itr-small" id="itrSmall"></p>' +
+          '<div class="itr-acts">' +
+            '<button class="btn sm" id="itrSpeak" type="button"></button>' +
+            '<button class="btn sm" id="itrShow" type="button"></button>' +
+          '</div>' +
+        '</div>' +
+        '<h4 id="itrPhH"></h4>' +
+        '<div class="itr-ph" id="itrChips"></div>' +
+        '<div class="itr-in">' +
+          '<label class="field"><span id="itrInLabel"></span><textarea id="itrText" rows="2"></textarea></label>' +
+          '<div class="chips">' +
+            '<button class="btn" id="itrMic" type="button"></button>' +
+            '<button class="btn primary" id="itrGo" type="button"></button>' +
+          '</div>' +
+          '<p class="tiny" id="itrMsg" role="status"></p>' +
+        '</div>' +
+        '<p class="tiny itr-note" id="itrNote"></p>' +
+      '</div></dialog>';
+  }
+
+  function itrBoot() {
+    itrState = { mode: "out", big: "", small: "", spoken: "", spokenLang: "", showing: false, busy: false, rec: null };
+    var dlg = $("#itrDlg");
+    if (dlg) { dlg.classList.remove("showcase"); closeDlg(dlg); }
+    itrPaint();
+    bindItr();
+  }
+
+  function itrPaint() {
+    var dlg = $("#itrDlg");
+    if (!dlg) return;
+    var u = itrUserLang(), l = itrLocalLang();
+    var out = itrState.mode === "out";
+    dd("#itrPair", u.flag + " " + u.name + " ↔ " + l.flag + " " + l.name);
+    $$("#itrDlg [data-itr-mode]").forEach(function (b) {
+      var on = b.getAttribute("data-itr-mode") === itrState.mode;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = b.getAttribute("data-itr-mode") === "out" ? T.itr.modeOut(u.name, l.name) : T.itr.modeIn(l.name, u.name);
+    });
+    dd("#itrInLabel", (out ? T.itr.inputOut : T.itr.inputIn) + " · " + (out ? u.name : l.name));
+    var tx = $("#itrText");
+    if (tx) tx.setAttribute("placeholder", out ? T.itr.phOut : T.itr.phIn);
+    dd("#itrMic", out ? T.itr.micSay : T.itr.micListen);
+    dd("#itrGo", T.itr.go);
+    dd("#itrPhH", out ? T.itr.chipsOut : T.itr.chipsIn);
+    dd("#itrNote", T.itr.note);
+    dd("#itrSpeak", T.itr.speak);
+    dd("#itrShow", itrState.showing ? T.itr.showBack : T.itr.show);
+    var big = $("#itrBig"), small = $("#itrSmall");
+    if (big) {
+      big.textContent = itrState.big || T.itr.big;
+      big.classList.toggle("empty", !itrState.big);
+      big.setAttribute("lang", itrState.big ? (out ? l.speak : u.speak) : LANG);
+    }
+    if (small) small.textContent = itrState.big ? (itrState.small ? (out ? u.name : l.name) + " · " + itrState.small : "") : T.itr.bigHint;
+    var host = $("#itrChips");
+    if (host) {
+      host.innerHTML = itrPhrases().map(function (p, i) {
+        var meaning = LANG === "en" ? p.en : p.ko;
+        return '<button type="button" class="itr-chip" data-itr-ph="' + i + '">' +
+          '<b>' + esc(out ? p.local : meaning) + '</b><small>' + esc(out ? meaning : p.local) + "</small></button>";
+      }).join("");
+    }
+  }
+  function dd(sel, text) {
+    var el = $(sel);
+    if (el) el.textContent = text;
+  }
+
+  function bindItr() {
+    var open = $("#itrOpen");
+    if (open) open.addEventListener("click", function () {
+      var d = $("#itrDlg");
+      if (!d) return;
+      if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+      var body = $("#itrDlg .itr-body"); if (body) body.scrollTop = 0;
+    });
+    $$("#itrDlg [data-itr-mode]").forEach(function (b) {
+      b.addEventListener("click", function () { itrMode(b.getAttribute("data-itr-mode")); });
+    });
+    var go = $("#itrGo"); if (go) go.addEventListener("click", itrRun);
+    var mic = $("#itrMic"); if (mic) mic.addEventListener("click", itrMic);
+    var sp = $("#itrSpeak");
+    if (sp) sp.addEventListener("click", function () {
+      var msg = $("#itrMsg");
+      if (!itrState.spoken) { if (msg) msg.textContent = T.itr.speakFirst; return; }
+      itrSay(itrState.spoken, itrState.spokenLang);
+    });
+    var sh = $("#itrShow"); if (sh) sh.addEventListener("click", function () { itrShowcase(!itrState.showing); });
+    var chips = $("#itrChips");
+    if (chips) chips.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-itr-ph]") : null;
+      if (b) itrPick(parseInt(b.getAttribute("data-itr-ph"), 10) || 0);
+    });
+    var tx = $("#itrText");
+    if (tx) tx.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); itrRun(); }
+    });
+  }
+
+  function itrMode(m) {
+    if (m !== "in") m = "out";
+    if (itrState.mode === m) return;
+    itrState.mode = m; itrState.big = ""; itrState.small = ""; itrState.spoken = "";
+    var tx = $("#itrText"); if (tx) tx.value = "";
+    var msg = $("#itrMsg"); if (msg) msg.textContent = "";
+    if (itrState.rec) { try { itrState.rec.stop(); } catch (e) {} itrState.rec = null; }
+    itrPaint();
+  }
+
+  function itrPick(i) {
+    var p = itrPhrases()[i];
+    if (!p) return;
+    var u = itrUserLang(), l = itrLocalLang();
+    var meaning = LANG === "en" ? p.en : p.ko;
+    itrState.spoken = p.local; itrState.spokenLang = l.speak;
+    if (itrState.mode === "out") { itrState.big = p.local; itrState.small = meaning; }
+    else { itrState.big = meaning; itrState.small = p.local; }
+    var msg = $("#itrMsg"); if (msg) msg.textContent = "";
+    itrPaint();
+    itrSay(p.local, l.speak);
+  }
+
+  function itrShowcase(on) {
+    itrState.showing = !!on;
+    var d = $("#itrDlg");
+    if (d) d.classList.toggle("showcase", itrState.showing);
+    dd("#itrShow", itrState.showing ? T.itr.showBack : T.itr.show);
+  }
+
+  function itrSay(text, lang) {
+    if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || itrLocalLang().speak;
+      u.rate = 0.92;
+      var vs = window.speechSynthesis.getVoices() || [];
+      var want = String(u.lang).split("-")[0].toLowerCase();
+      var v = vs.filter(function (x) { return String(x.lang || "").toLowerCase().indexOf(want) === 0; })[0];
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function itrTranslate(text, cb) {
+    var lp = itrPair();
+    var key = lp + "|" + text;
+    if (itrCache[key]) { cb(null, itrCache[key]); return; }
+    /* the app blocks every request but its own backend, so the same lookup goes
+       through api/translate there; the open web calls MyMemory directly */
+    var url = OFFLINE
+      ? "api/translate?q=" + encodeURIComponent(text) + "&lp=" + encodeURIComponent(lp)
+      : ITR_API + "?q=" + encodeURIComponent(text) + "&langpair=" + encodeURIComponent(lp);
+    var opts = {}, timer = null, ctl = null;
+    if (window.AbortController) {
+      ctl = new AbortController();
+      opts.signal = ctl.signal;
+      timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 9000);
+    }
+    fetch(url, opts).then(function (r) { return r.json(); }).then(function (d) {
+      if (timer) clearTimeout(timer);
+      if (OFFLINE) {
+        if (d && d.ok && d.text) { itrCache[key] = itrClean(d.text); cb(null, itrCache[key]); return; }
+        cb(d && d.error === "quota" ? "quota" : (d && d.error === "network" ? "network" : "api"));
+        return;
+      }
+      var t = itrClean(d && d.responseData && d.responseData.translatedText);
+      if (d && (d.quotaFinished || /MYMEMORY WARNING/i.test(t))) { cb("quota"); return; }
+      if (!t || (d && d.responseStatus && Number(d.responseStatus) !== 200)) { cb("api"); return; }
+      itrCache[key] = t;
+      cb(null, t);
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      cb("network");
+    });
+  }
+
+  function itrRun() {
+    if (itrState.busy) return;
+    var box = $("#itrText"), msg = $("#itrMsg");
+    var text = ((box && box.value) || "").trim();
+    if (!text) { if (msg) msg.textContent = T.itr.empty; return; }
+    var mode = itrState.mode;
+    itrState.busy = true;
+    var go = $("#itrGo"); if (go) go.disabled = true;
+    if (msg) msg.textContent = T.itr.loading;
+    itrTranslate(text, function (err, outText) {
+      itrState.busy = false;
+      var g = $("#itrGo"); if (g) g.disabled = false;
+      var m = $("#itrMsg");
+      if (err) {
+        if (m) m.textContent = err === "quota" ? T.itr.errQuota : (err === "network" ? T.itr.errNet : T.itr.errApi);
+        return;
+      }
+      if (m) m.textContent = "";
+      itrState.big = outText;
+      itrState.small = text;
+      itrState.spoken = mode === "out" ? outText : text;
+      itrState.spokenLang = itrLocalLang().speak;
+      itrPaint();
+      var body = $("#itrDlg .itr-body");
+      if (body) body.scrollTop = 0;                 /* 번역 결과가 큰 글씨 자리에 보이도록 */
+      itrSay(itrState.spoken, itrState.spokenLang);
+    });
+  }
+
+  function itrMic() {
+    var msg = $("#itrMsg");
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var btn = $("#itrMic");
+    if (!SR) { if (msg) msg.textContent = T.itr.noMic; return; }
+    if (itrState.rec) {
+      try { itrState.rec.stop(); } catch (e) {}
+      itrState.rec = null;
+      if (btn) btn.classList.remove("on");
+      return;
+    }
+    var u = itrUserLang(), l = itrLocalLang();
+    var rec;
+    try { rec = new SR(); } catch (e) { if (msg) msg.textContent = T.itr.noMic; return; }
+    rec.lang = itrState.mode === "out" ? u.speak : l.speak;
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    itrState.rec = rec;
+    if (btn) btn.classList.add("on");
+    if (msg) msg.textContent = T.itr.micOn;
+    rec.onresult = function (e) {
+      var t = "", fin = false;
+      for (var i = 0; i < e.results.length; i++) {
+        t += e.results[i][0].transcript;
+        if (e.results[i].isFinal) fin = true;
+      }
+      var box = $("#itrText");
+      if (box) box.value = t;
+      if (fin) itrRun();
+    };
+    rec.onerror = function (ev) {
+      var m = $("#itrMsg");
+      if (m) m.textContent = (ev && ev.error === "not-allowed") ? T.itr.micDenied : T.itr.noMic;
+    };
+    rec.onend = function () {
+      itrState.rec = null;
+      var b = $("#itrMic"); if (b) b.classList.remove("on");
+    };
+    try { rec.start(); } catch (e) { if (msg) msg.textContent = T.itr.noMic; }
   }
 
   /* ---------------------------------------------------------------- tabs / events */
