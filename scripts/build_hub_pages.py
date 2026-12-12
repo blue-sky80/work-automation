@@ -60,6 +60,12 @@ def asset_version():
     return h.hexdigest()[:8]
 
 
+def metro_blob(country):
+    """the subway data as a <script> body: window.METRO_DATA[<country>] = …"""
+    with open(os.path.join(ROOT, "assets", "hub", "metro-%s.js" % country), encoding="utf-8") as f:
+        return f.read()
+
+
 def load(lang, country):
     with open(os.path.join(DATA, f"{lang}-{country}.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -155,6 +161,11 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
             b["miniTitle"] = mini_title   # the merged app keeps one name on both countries
     boot = json.dumps(b, ensure_ascii=False)
     manual_js = open(os.path.join(ROOT, "assets", "hub", "manual.js"), encoding="utf-8").read()
+    # the subway map data: a separate cacheable file on the site, inlined in the mini-app
+    if mini:
+        mjs = "<script>" + metro_blob("cn") + metro_blob("jp") + "</script>\n"
+    else:
+        mjs = '<script src="/assets/hub/metro-%s.js?v=%s" defer></script>\n' % (country, asset_version())
     if mini:
         engine = f"<script>{manual_js}</script>\n<script>{js}</script>"
     else:
@@ -163,7 +174,7 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
     manual = f"<script>{manual_js}</script>\n" if mini else '<script src="/assets/hub/manual.js?v=' + asset_version() + '" defer></script>\n'
     scripts = (f'<script id="hub-data" type="application/json">{payload}</script>\n'
                f'<script id="hub-data-2" type="application/json">{op}</script>\n'
-               f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + engine)
+               f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + mjs + engine)
 
     items = ",".join(json.dumps({"@type": "ListItem", "position": i + 1, "name": p["name"]}, ensure_ascii=False)
                      for i, p in enumerate(d["places"][:60]))

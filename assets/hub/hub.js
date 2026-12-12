@@ -185,6 +185,17 @@
         meFailed: "위치를 확인하지 못했습니다. 야외에서 다시 눌러 주세요.",
         meDone: function (d) { return d ? "내 위치 표시 · 오차 약 " + d + "m" : "내 위치를 표시했습니다."; }
       },
+      metro: {
+        tabRoute: "🗺️ 동선 지도", tabMetro: "🚇 지하철 노선도", views: "동선 지도 보기",
+        city: "지역", lines: "노선", all: "전체 선택", none: "전체 해제", fit: "도시 전체",
+        count: function (l, s) { return l + "개 노선 · " + s + "개 역"; },
+        note: "체크한 노선만 진하게 보입니다. 역명은 현장 표기 그대로이고, 역 표시를 누르면 한글 읽기·영어와 지나는 노선이 뜹니다.",
+        zoomHint: "확대하면 역명이 함께 나옵니다.",
+        transfer: "환승",
+        missing: function (n) { return n + "에는 지하철이 없어 버스·BRT로 이동합니다."; },
+        src: "노선·역 데이터 © OpenStreetMap 기여자 · 노선 색은 각 도시 공식 색",
+        close: "닫기", empty: "노선 정보를 불러오지 못했습니다."
+      },
       guides: {
         all: "전체", read: "전문 읽기", faq: "자주 묻는 질문", sos: "🆘 현장 긴급 연락처",
         common: "공통", altVersions: "도시별 안내:",
@@ -364,6 +375,17 @@
         meFailed: "Could not get your location. Try again outdoors.",
         meDone: function (d) { return d ? "Your location · within about " + d + " m" : "Your location is shown."; }
       },
+      metro: {
+        tabRoute: "🗺️ Route map", tabMetro: "🚇 Subway map", views: "Map view",
+        city: "City", lines: "Lines", all: "Select all", none: "Clear all", fit: "Whole city",
+        count: function (l, s) { return l + " lines · " + s + " stations"; },
+        note: "Checked lines are bold, unchecked ones stay faint. Tap a station for its name and lines.",
+        zoomHint: "Zoom in for station names.",
+        transfer: "Interchange",
+        missing: function (n) { return "No metro in " + n + " — buses and BRT cover the city."; },
+        src: "Lines & stations © OpenStreetMap contributors · colours are each city's official line colours",
+        close: "Close", empty: "The line data did not load."
+      },
       guides: {
         all: "All", read: "Read the full guide", faq: "Questions", sos: "🆘 On the ground",
         common: "Country-wide", altVersions: "Other cities:",
@@ -472,6 +494,10 @@
     state.grade = lsGet("grade", "all");
     state.q = lsGet("q", "");
     state.trans = lsGet("trans", "transit");
+    /* tab 05 has two views: the dotted route map and the subway map */
+    state.mview = lsGet("mview", "route") === "metro" ? "metro" : "route";
+    state.mcity = lsGet("mcity", "");
+    state.mlines = lsJson("mlines", "{}");
     state.includeLink = lsGet("includeLink", "") === "1";
     state.depAirport = lsGet("depAirport", (D.origin && D.origin.airports && D.origin.airports[0]) || "ICN");
     state.depStart = lsGet("depStart", "1") === "1";
@@ -1969,7 +1995,15 @@
 
   /* ---------------------------------------------------------------- tab 5 */
   function mapPanel() {
-    return '<div class="card"><div class="chips" style="margin-bottom:8px">' +
+    var hasMetro = !!metroData();
+    return '<div class="card">' +
+      (hasMetro ? '<div class="mtabs" role="tablist" aria-label="' + esc(T.metro.views) + '">' +
+        '<button type="button" class="mtab' + (state.mview === "metro" ? "" : " on") + '" data-mview="route" role="tab" aria-selected="' +
+          (state.mview === "metro" ? "false" : "true") + '">' + T.metro.tabRoute + "</button>" +
+        '<button type="button" class="mtab' + (state.mview === "metro" ? " on" : "") + '" data-mview="metro" role="tab" aria-selected="' +
+          (state.mview === "metro" ? "true" : "false") + '">' + T.metro.tabMetro + "</button>" +
+      "</div>" : "") +
+      '<div id="mvRouteTop"><div class="chips" style="margin-bottom:8px">' +
         ["transit", "walk", "drive"].map(function (k) {
           return '<button type="button" class="chip" data-trans="' + k + '" aria-pressed="' + (state.trans === k) + '">' + T.map.trans[k] + "</button>";
         }).join("") +
@@ -1978,7 +2012,17 @@
         '<button type="button" class="btn sm" id="mpFit">' + T.map.fit + "</button>" +
         '<button type="button" class="btn sm" id="mpReset">' + T.map.reset + "</button>" +
       "</div>" +
-      '<div class="chips" id="mpJumps" style="margin:0 0 8px"></div>' +
+      '<div class="chips" id="mpJumps" style="margin:0 0 8px"></div></div>' +
+      (hasMetro ? '<div id="mvMetroTop"' + (state.mview === "metro" ? "" : " hidden") + '>' +
+        '<div class="chips" id="mcCities" role="group" aria-label="' + esc(T.metro.city) + '"></div>' +
+        '<div class="mlinebar"><span class="tiny" id="mcCount"></span><span style="flex:1"></span>' +
+          '<button type="button" class="btn sm" id="mcMe" aria-label="' + esc(T.map.meAria) + '">📍 ' + esc(T.map.me) + "</button>" +
+          '<button type="button" class="btn sm" id="mcFit">' + esc(T.metro.fit) + "</button>" +
+          '<button type="button" class="btn sm" id="mcAll">' + esc(T.metro.all) + "</button>" +
+          '<button type="button" class="btn sm" id="mcNone">' + esc(T.metro.none) + "</button></div>" +
+        '<div class="mlines" id="mcLines" role="group" aria-label="' + esc(T.metro.lines) + '"></div>' +
+        '<p class="tiny mc-note" id="mcNote"></p>' +
+      "</div>" : "") +
       '<div class="maplayout"><div><div class="mpstage" id="mpStage">' +
         '<div id="mpInner" style="position:absolute;inset:0;transform-origin:0 0">' +
           '<img class="mp-img" id="mpImg" alt="" aria-hidden="true">' +
@@ -1988,8 +2032,9 @@
         '<button type="button" id="mpOut" aria-label="' + esc(T.map.zoomOut) + '">−</button></div>' +
       "</div>" +
       '<p class="mp-me-msg" id="mpMeMsg" role="status" aria-live="polite"></p>' +
-      '<p class="mp-credit">' + esc(T.foot.line2) + "</p></div>" +
-      '<div><h4 style="margin:0 0 5px;font-size:12.5px">' + T.map.chips + "</h4>" +
+      '<p class="mp-credit">' + esc(T.foot.line2) + "</p>" +
+      (hasMetro ? '<p class="mp-credit">' + esc(T.metro.src) + "</p>" : "") + "</div>" +
+      '<div id="mvSide"' + (state.mview === "metro" ? " hidden" : "") + '><h4 style="margin:0 0 5px;font-size:12.5px">' + T.map.chips + "</h4>" +
         '<div class="spotlist" id="mpChips"></div>' +
         '<h4 style="margin:14px 0 5px;font-size:12.5px">' + T.map.legs + "</h4>" +
         '<div id="mpLegs"></div>' +
@@ -2118,6 +2163,7 @@
   }
 
   function renderMap(force) {
+    if (state.mview === "metro") { renderMetro(force); return; }
     var stage = $("#mpStage");
     if (!stage) return;
     var list = state.places.filter(function (p) { return p.lat && p.lon; });
@@ -2201,6 +2247,7 @@
      so only the route is kept — and it is drawn in the pixels of the Leaflet
      container, which is what keeps it on the road under it. */
   function paintWorld() {
+    if (state.mview === "metro") { paintMetro(); return; }
     var svg = $("#mpSvg"), world = $("#mpWorld");
     if (!svg || !world || !mpProj) return;
     var pts = routePoints();
@@ -2254,6 +2301,7 @@
   function placePins() {
     var stage = $("#mpStage");
     if (!stage) return;
+    if (state.mview === "metro") { placeMe(); return; }
     placeMe();                 /* the blue dot follows the map with the pins */
     var pins = $$(".pin", stage);
     if (!pins.length) return;
@@ -2390,6 +2438,335 @@
     html += '<div class="totalrow"><span>' + T.map.totalMove + "</span><b>" + HMath(total) + "</b></div>";
     if (V2) html += '<p class="tiny" style="margin:4px 0 0">' + esc(distText(totalKm)) + " · " + esc(T.map.trans[state.trans]) + "</p>";
     host.innerHTML = html;
+  }
+
+  /* ---------------------------------------------------------------- metro (tab 5, second view) */
+  /* Line geometry and station positions are OpenStreetMap route relations, baked by
+     scripts/metro/ into assets/hub/metro-<country>.js (window.METRO_DATA). The subway
+     map is drawn on the same stage as the route map — same zoom, same drag, same
+     📍 my location — so only the layer inside #mpWorld changes. */
+  var METROS = {};
+
+  function metroData() {
+    var k = D.meta.key;
+    if (METROS[k]) return METROS[k];
+    var all = window.METRO_DATA || {};
+    var d = all[k];
+    if (!d) {
+      var el = document.getElementById("metro-data");
+      if (el) {
+        try {
+          var p = JSON.parse(el.textContent);
+          if (p[k]) { all[k] = p[k]; window.METRO_DATA = all; d = p[k]; }
+        } catch (e) {}
+      }
+    }
+    if (d && Object.keys(d.cities).length) METROS[k] = d;
+    return d && Object.keys(d.cities).length ? d : null;
+  }
+
+  function metroCityKey() {
+    var d = metroData();
+    if (!d) return null;
+    var k = state.mcity;
+    if (!k || !d.cities[k]) {
+      k = state.cities.filter(function (c) { return d.cities[c]; })[0] || Object.keys(d.cities)[0];
+    }
+    state.mcity = k;
+    return k;
+  }
+
+  /* lines ticked for one city; every line starts ticked, and an empty list stays empty */
+  function metroSel(k) {
+    if (!state.mlines) state.mlines = {};
+    if (!state.mlines[k]) {
+      var d = metroData();
+      var city = d && d.cities[k];
+      state.mlines[k] = city ? city.lines.map(function (l) { return l.r; }) : [];
+    }
+    return state.mlines[k];
+  }
+
+  function metroCityChips() {
+    var d = metroData();
+    if (!d) return "";
+    var cur = metroCityKey();
+    return Object.keys(d.cities).map(function (key) {
+      var c = d.cities[key];
+      var nm = (LANG === "en" ? c.name.en : c.name.ko) || key;
+      return '<button type="button" class="chip" data-mcity="' + esc(key) + '" aria-pressed="' +
+        (key === cur ? "true" : "false") + '">' + esc(nm) + "</button>";
+    }).join("");
+  }
+
+  function metroLineChips() {
+    var d = metroData();
+    var k = metroCityKey();
+    var city = d && d.cities[k];
+    if (!city) return "";
+    var sel = metroSel(k);
+    return city.lines.map(function (ln) {
+      var on = sel.indexOf(ln.r) >= 0;
+      var nm = LANG === "en" ? ln.nm.en : ln.nm.ko;
+      return '<button type="button" class="mlchip" role="checkbox" aria-checked="' + (on ? "true" : "false") +
+        '" data-mline="' + esc(ln.r) + '" aria-label="' + esc(nm) + '"><i style="background:' + esc(ln.c) + '"></i>' +
+        esc(nm) + "</button>";
+    }).join("");
+  }
+
+  function paintMetroUI() {
+    var has = !!metroData();
+    $$("[data-mview]").forEach(function (b) {
+      var on = b.getAttribute("data-mview") === state.mview;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.classList.toggle("on", on);
+    });
+    var top = $("#mvRouteTop"), mt = $("#mvMetroTop"), side = $("#mvSide");
+    if (top) top.hidden = state.mview === "metro";
+    if (mt) mt.hidden = state.mview !== "metro";
+    if (side) side.hidden = state.mview === "metro";
+    var layout = $(".maplayout");
+    if (layout) layout.classList.toggle("solo", state.mview === "metro");
+    if (!has || state.mview !== "metro") return;
+    var d = metroData();
+    var k = metroCityKey(), city = d.cities[k];
+    var cs = $("#mcCities"), ls = $("#mcLines"), cnt = $("#mcCount"), no = $("#mcNote");
+    if (cs) cs.innerHTML = metroCityChips();
+    if (ls) ls.innerHTML = metroLineChips();
+    if (cnt && city) cnt.textContent = T.metro.count(city.lines.length, city.stops.length);
+    if (no) {
+      var out = D.cities.filter(function (c) { return !d.cities[c.key]; }).map(function (c) { return c.name; });
+      no.textContent = T.metro.note + (out.length ? " " + T.metro.missing(out.join("·")) : "");
+    }
+  }
+
+  function setMView(v) {
+    state.mview = v === "metro" ? "metro" : "route";
+    lsSet("mview", state.mview);
+    closeStop();
+    mpView = { scale: 1, tx: 0, ty: 0 };
+    mpViewport = null;
+    if (state.mview === "metro" && !metroData()) { state.mview = "route"; lsSet("mview", "route"); }
+    if (state.mview === "metro") renderMetro(true); else renderMap(true);
+    paintMetroUI();
+  }
+
+  function setMCity(k) {
+    var d = metroData();
+    if (!d || !d.cities[k]) return;
+    state.mcity = k;
+    lsSet("mcity", k);
+    mpViewport = null;
+    mpView = { scale: 1, tx: 0, ty: 0 };
+    closeStop();
+    renderMetro(true);
+  }
+
+  function toggleMLine(ref) {
+    var k = metroCityKey();
+    var sel = metroSel(k).slice();
+    var i = sel.indexOf(ref);
+    if (i >= 0) sel.splice(i, 1); else sel.push(ref);
+    state.mlines[k] = sel;
+    lsSet("mlines", JSON.stringify(state.mlines));
+    renderMetro(false);
+  }
+
+  function setAllMLines(on) {
+    var d = metroData(), k = metroCityKey(), city = d && d.cities[k];
+    if (!city) return;
+    state.mlines[k] = on ? city.lines.map(function (l) { return l.r; }) : [];
+    lsSet("mlines", JSON.stringify(state.mlines));
+    renderMetro(false);
+  }
+
+  /* the subway map uses the drawn map's own projection when the tiles are not there */
+  function renderMetro(force) {
+    var d = metroData();
+    var k = metroCityKey();
+    var city = d && d.cities[k];
+    var stage = $("#mpStage");
+    paintMetroUI();
+    if (!city || !stage) return;
+    var b = city.b;                                     /* [lat0, lon0, lat1, lon1] */
+    var vb = mpViewport || { lat0: b[0], lon0: b[1], lat1: b[2], lon1: b[3] };
+    mpBounds = { lat0: vb.lat0, lat1: vb.lat1, lon0: vb.lon0, lon1: vb.lon1, city: null };
+    var merc = function (lat) { return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)); };
+    var mx0 = merc(vb.lat1), mx1 = merc(vb.lat0);
+    mpProj = {
+      W: 600, H: 420,
+      X: function (lon) { return (lon - vb.lon0) / (vb.lon1 - vb.lon0) * 600; },
+      Y: function (lat) { return (mx0 - merc(lat)) / (mx0 - mx1) * 420; }
+    };
+    $$(".pin", stage).forEach(function (p) { p.remove(); });
+    closeStop();
+    paintMetro();
+    if (window.MPT) window.MPT.show(mpBounds, !!force);
+  }
+
+  var mRects = [];                                      /* label boxes placed in this paint */
+
+  /* Hangul and Han characters are about one em wide, Latin about half */
+  function textW(s, fs) {
+    var w = 0;
+    for (var i = 0; i < (s || "").length; i++) {
+      var c = s.charCodeAt(i);
+      w += (c > 0x2e80 && c < 0xfb00) ? fs : fs * 0.55;
+    }
+    return w;
+  }
+
+  function paintMetro() {
+    var d = metroData();
+    var k = metroCityKey();
+    var city = d && d.cities[k];
+    var svg = $("#mpSvg"), world = $("#mpWorld");
+    if (!svg || !world) return;
+    if (!city) { world.innerHTML = ""; return; }
+    var live = mapLive(), m = live ? window.MPT.map : null;
+    var W, H;
+    if (live) {
+      var size = m.getSize();
+      svg.setAttribute("viewBox", "0 0 " + size.x + " " + size.y);
+      svg.setAttribute("preserveAspectRatio", "none");
+      W = size.x; H = size.y;
+    } else {
+      if (!mpProj) return;
+      svg.setAttribute("viewBox", "0 0 " + mpProj.W + " " + mpProj.H);
+      svg.removeAttribute("preserveAspectRatio");
+      W = mpProj.W; H = mpProj.H;
+    }
+    var at = function (lat, lon) {
+      if (live) { var q = m.latLngToContainerPoint([lat, lon]); return [q.x, q.y]; }
+      return [mpProj.X(lon), mpProj.Y(lat)];
+    };
+    var sel = metroSel(k), on = {};
+    sel.forEach(function (r) { on[r] = 1; });
+    /* the whole network at city scale is a knot, so lines and stops thin out when far;
+       on the drawn map every size is divided by its zoom so marks keep their screen size */
+    var sc = live ? 1 : (mpView.scale || 1);
+    var zoom = live ? m.getZoom() : (10.2 + Math.log(sc) / Math.LN2);
+    /* screen pixels per SVG unit: the drawn map is a 600-unit box stretched to the
+       stage, and then scaled again by the zoom buttons */
+    var upx = 1;
+    if (!live) {
+      /* the stage is not transformed, so its width is the SVG's layout width */
+      var st0 = $("#mpStage");
+      var lw = st0 ? st0.clientWidth : 0;
+      upx = (lw > 0 && W > 0 ? lw / W : 1) * sc;
+    }
+    var wide = zoom >= 11.6 ? 4.6 : (zoom >= 10.6 ? 3.4 : 2.7);
+    var rNorm = (zoom >= 11.6 ? 3.2 : (zoom >= 10.6 ? 2.6 : 2.1)) / upx;
+    var rInter = rNorm + 1.3 / upx;
+    var dim = [], bold = [];
+    city.lines.forEach(function (ln) {
+      var pts = ln.g, d2 = "";
+      for (var i = 0; i < pts.length; i++) {
+        var p = at(pts[i][0], pts[i][1]);
+        d2 += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1);
+      }
+      if (!d2) return;
+      if (on[ln.r]) bold.push((wide >= 3.4 ? '<path d="' + d2 + '" fill="none" stroke="#ffffff" stroke-opacity=".82" stroke-width="' +
+        (wide + 2.4) + '" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' : "") +
+        '<path class="mline msel" data-line="' + esc(ln.r) + '" d="' + d2 + '" fill="none" stroke="' + esc(ln.c) +
+        '" stroke-width="' + wide + '" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>');
+      else dim.push('<path class="mline mdim" data-line="' + esc(ln.r) + '" d="' + d2 + '" fill="none" stroke="' + esc(ln.c) +
+        '" stroke-width="1.6" stroke-opacity=".18" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>');
+    });
+    /* on the drawn map (mini-app, blocked network) the drawn map's own scale stands in
+       for the zoom level, so names arrive as the picture is scaled up */
+    var showAll = live ? zoom >= 11.9 : sc >= 1.45;
+    var showInter = live ? zoom >= 11.0 : sc >= 1.08;
+    var dotsOn = live ? zoom >= 10.9 : sc >= 1.15;
+    var fs = (live ? 10 : 9.8) / upx;
+    var marks = [], labels = [];
+    mRects = [];
+    city.stops.forEach(function (st, i) {
+      var mine = st.l.filter(function (li) { return on[city.lines[li].r]; });
+      if (!mine.length) return;
+      var p = at(st.ll[0], st.ll[1]);
+      if (p[0] < -12 || p[1] < -12 || p[0] > W + 12 || p[1] > H + 12) return;
+      var inter = st.l.length > 1;
+      var col = city.lines[mine[0]].c;
+      /* a whole network at city scale reads better as coloured lines; stops come
+         back as soon as the view is close enough to use them */
+      if (!inter && !dotsOn) return;
+      marks.push('<circle class="mst" data-st="' + i + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' +
+        (inter ? rInter : rNorm) + '" fill="#fff" stroke="' + esc(col) + '" stroke-width="' + (inter ? 2.2 : 1.4) +
+        '" vector-effect="non-scaling-stroke"/>');
+      if (inter ? showInter : showAll) labels.push({ i: i, p: p, inter: inter,
+        t: (LANG === "en" ? (st.e || st.n) : st.n).replace(/\s+/g, " ") });
+    });
+    labels.sort(function (a, b) { return (b.inter ? 1 : 0) - (a.inter ? 1 : 0); });
+    var texts = "";
+    labels.forEach(function (L) {
+      var t = L.t.length > 13 ? L.t.slice(0, 12) + "…" : L.t;
+      var w = textW(t, fs) + 8 / upx, h = fs * 1.05 + 4 / upx;
+      var x = L.p[0] + (L.p[0] > W * 0.78 ? -w - 6 / upx : 6 / upx);
+      var y = L.p[1] - h / 2;
+      for (var j = 0; j < mRects.length; j++) {
+        var r = mRects[j];
+        if (x < r.x + r.w && x + w > r.x && y < r.y + r.h && y + h > r.y) return;
+      }
+      mRects.push({ x: x, y: y, w: w, h: h });
+      texts += '<text class="mlabel" x="' + (x + 3 / upx).toFixed(2) + '" y="' + (y + h - 4 / upx).toFixed(2) + '" font-size="' + fs.toFixed(2) + '">' + esc(t) + "</text>";
+    });
+    world.innerHTML = dim.join("") + bold.join("") + marks.join("") + texts;
+    if (!live) {
+      var img = $("#mpImg"), pick = pickMapImage();
+      if (pick) {
+        img.src = pick.file;
+        img.style.objectFit = "fill";
+        var r0 = { x0: mpProj.X(pick.lon0), x1: mpProj.X(pick.lon1), y0: mpProj.Y(pick.lat1), y1: mpProj.Y(pick.lat0) };
+        img.style.inset = "auto";
+        img.style.left = (r0.x0 / W * 100) + "%";
+        img.style.top = (r0.y0 / H * 100) + "%";
+        img.style.width = ((r0.x1 - r0.x0) / W * 100) + "%";
+        img.style.height = ((r0.y1 - r0.y0) / H * 100) + "%";
+      } else {
+        img.removeAttribute("src");
+      }
+    }
+    placeMe();
+  }
+
+  function closeStop() {
+    var pop = $("#mStopPop");
+    if (pop) pop.hidden = true;
+  }
+
+  function openStop(i) {
+    var d = metroData(), k = metroCityKey();
+    var city = d && d.cities[k];
+    var st = city && city.stops[i];
+    var stage = $("#mpStage");
+    if (!st || !stage) return;
+    var pop = $("#mStopPop");
+    if (!pop) {
+      pop = document.createElement("div");
+      pop.id = "mStopPop";
+      pop.className = "mspop";
+      pop.setAttribute("role", "dialog");
+      stage.appendChild(pop);
+    }
+    var big = LANG === "en" ? (st.e || st.n) : (st.k || st.n);
+    var sub = LANG === "en" ? st.n : [st.n, st.e].filter(Boolean).join(" · ");
+    var chips = st.l.map(function (li) {
+      var ln = city.lines[li];
+      return '<span class="mspop-l"><i style="background:' + esc(ln.c) + '"></i>' +
+        esc(LANG === "en" ? ln.nm.en : ln.nm.ko) + "</span>";
+    }).join(" ");
+    pop.innerHTML = "<small>" + esc(sub) + "</small><b>" + esc(big) + "</b>" +
+      '<div class="mspop-ls">' + (st.l.length > 1 ? '<em>' + esc(T.metro.transfer) + "</em>" : "") + chips + "</div>" +
+      '<button type="button" class="mspop-x" data-mclose="1" aria-label="' + esc(T.metro.close) + '">✕</button>';
+    pop.hidden = false;
+    var circle = $('.mst[data-st="' + i + '"]', stage);
+    var sr = stage.getBoundingClientRect();
+    var cr = circle ? circle.getBoundingClientRect() : null;
+    var left = cr ? cr.left - sr.left + cr.width / 2 : sr.width / 2;
+    var top = cr ? cr.top - sr.top : sr.height / 2;
+    pop.style.left = Math.min(Math.max(left, 8), sr.width - 8) + "px";
+    pop.style.top = Math.max(top - 4, 26) + "px";
   }
 
   /* ---------------------------------------------------------------- tab 6 */
@@ -2908,6 +3285,16 @@
     });
     var fit = $("#mpFit"); if (fit) fit.addEventListener("click", function () { fitAll(); });
     var meb = $("#mpMeBtn"); if (meb) meb.addEventListener("click", findMe);
+    var mAll = $("#mcAll"); if (mAll) mAll.addEventListener("click", function () { setAllMLines(true); });
+    var mNone = $("#mcNone"); if (mNone) mNone.addEventListener("click", function () { setAllMLines(false); });
+    var mMe = $("#mcMe"); if (mMe) mMe.addEventListener("click", findMe);
+    var mFit = $("#mcFit"); if (mFit) mFit.addEventListener("click", function () {
+      mpViewport = null; mpView = { scale: 1, tx: 0, ty: 0 }; closeStop(); renderMetro(true);
+    });
+    var mStage = $("#mpStage");
+    if (mStage) mStage.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest(".mst,#mStopPop")) closeStop();
+    });
     var rst = $("#mpReset"); if (rst) rst.addEventListener("click", function () {
       state.sel = {}; state.order = []; lsSet("sel", "{}"); lsSet("selOrder", "");
       renderMap(); renderSpots(); paintBudget();
@@ -2980,8 +3367,17 @@
 
   function bindDoc() {
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-view],[data-cat],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period]") : null;
+      var t = e.target.closest ? e.target.closest("[data-view],[data-cat],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose]") : null;
       if (!t) return;
+      if (t.hasAttribute("data-mview")) { setMView(t.getAttribute("data-mview")); return; }
+      if (t.hasAttribute("data-mcity")) { setMCity(t.getAttribute("data-mcity")); return; }
+      if (t.hasAttribute("data-mline")) { toggleMLine(t.getAttribute("data-mline")); return; }
+      if (t.hasAttribute("data-mclose")) { closeStop(); return; }
+      if (t.hasAttribute("data-st")) {
+        if (e.target.closest && e.target.closest("#mStopPop")) return;
+        openStop(parseInt(t.getAttribute("data-st"), 10));
+        return;
+      }
       if (t.hasAttribute("data-period")) {
         resizeDays(parseInt(t.getAttribute("data-period"), 10) || 1);
         renderPlanner();
@@ -3128,6 +3524,7 @@
     mpView.scale = ns;
     applyTransform();
     placePins();
+    if (state.mview === "metro") paintMetro();
   }
   function dragMap() {
     var stage = $("#mpStage");
