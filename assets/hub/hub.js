@@ -177,7 +177,14 @@
         addTwo: "두 곳 이상 담으면 구간 이동 시간이 나옵니다. 담은 순서가 동선 순서입니다.",
         totalMove: "총 이동 시간", reset: "동선 비우기", fit: "전체 보기",
         km: "km", m: "m", min: "분", zoomIn: "확대", zoomOut: "축소",
-        originLabel: "출발", openInMaps: "지도 앱에서 열기"
+        originLabel: "출발", openInMaps: "지도 앱에서 열기",
+        me: "내 위치", meAria: "내 위치로 지도 이동", meLocating: "내 위치를 확인하는 중…",
+        meDenied: "위치 권한이 거부되었습니다. 브라우저 주소창의 위치 허용을 켜 주세요.",
+        meUnsupported: "이 브라우저에서는 위치를 받을 수 없습니다. 지도 앱의 내 위치를 이용해 주세요.",
+        meUnavailable: "위치 정보를 받을 수 없습니다. 기기 위치 서비스가 켜져 있는지 확인해 주세요.",
+        meFailed: "위치를 확인하지 못했습니다. 야외에서 다시 눌러 주세요.",
+        meOutside: "내 위치가 이 지도 범위 밖에 있습니다.",
+        meDone: function (d) { return d ? "내 위치 표시 · 오차 약 " + d + "m" : "내 위치를 표시했습니다."; }
       },
       guides: {
         all: "전체", read: "전문 읽기", faq: "자주 묻는 질문", sos: "🆘 현장 긴급 연락처",
@@ -350,7 +357,14 @@
         addTwo: "Add two or more places to see leg times. The order you add them is the route.",
         totalMove: "Moving time", reset: "Clear route", fit: "Fit all",
         km: "km", m: "m", min: "min", zoomIn: "Zoom in", zoomOut: "Zoom out",
-        originLabel: "Start", openInMaps: "Open in maps"
+        originLabel: "Start", openInMaps: "Open in maps",
+        me: "My location", meAria: "Move the map to my location", meLocating: "Finding your location…",
+        meDenied: "Location permission was refused. Allow location for this site in your browser.",
+        meUnsupported: "This browser cannot give a location. Use the location of your map app instead.",
+        meUnavailable: "No location is available. Check that location services are turned on.",
+        meFailed: "Could not get your location. Try again outdoors.",
+        meOutside: "Your location is outside the area of this map.",
+        meDone: function (d) { return d ? "Your location · within about " + d + " m" : "Your location is shown."; }
       },
       guides: {
         all: "All", read: "Read the full guide", faq: "Questions", sos: "🆘 On the ground",
@@ -1962,6 +1976,7 @@
           return '<button type="button" class="chip" data-trans="' + k + '" aria-pressed="' + (state.trans === k) + '">' + T.map.trans[k] + "</button>";
         }).join("") +
         '<span style="flex:1"></span>' +
+        '<button type="button" class="btn sm" id="mpMeBtn" aria-label="' + esc(T.map.meAria) + '">📍 ' + esc(T.map.me) + "</button>" +
         '<button type="button" class="btn sm" id="mpFit">' + T.map.fit + "</button>" +
         '<button type="button" class="btn sm" id="mpReset">' + T.map.reset + "</button>" +
       "</div>" +
@@ -1974,6 +1989,7 @@
         '<div class="mpzoom"><button type="button" id="mpIn" aria-label="' + esc(T.map.zoomIn) + '">＋</button>' +
         '<button type="button" id="mpOut" aria-label="' + esc(T.map.zoomOut) + '">−</button></div>' +
       "</div>" +
+      '<p class="mp-me-msg" id="mpMeMsg" role="status" aria-live="polite"></p>' +
       '<p class="mp-credit">' + esc(T.foot.line2) + "</p></div>" +
       '<div><h4 style="margin:0 0 5px;font-size:12.5px">' + T.map.chips + "</h4>" +
         '<div class="spotlist" id="mpChips"></div>' +
@@ -2011,6 +2027,96 @@
     mpViewport = null;
     mpView = { scale: 1, tx: 0, ty: 0 };
     renderMap(true);
+  }
+
+  /* ------------------------------------------------------ my location (blue dot) */
+  /* Where the user is, held only in this page's memory; nothing is saved. The
+     real OSM tiles and every pin are WGS84 (the GCJ-02 data was corrected to
+     WGS84 on 2026-12-10), so the browser's own coordinates go on the map as they
+     are, with no datum shift. */
+  var me = null;                  /* { lat, lon, acc } */
+
+  function meMsg(t) {
+    var el = $("#mpMeMsg");
+    if (el) el.textContent = t || "";
+  }
+  /* zoom-15 box around one point: the drawn map (mini-app, blocked network) has
+     fixed bounds, so going to a location means handing it new bounds */
+  function locViewport(lat, lon) {
+    var mpp = 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, 15);
+    var halfH = 210 * mpp, halfW = 300 * mpp;          /* the stage is 600 × 420 */
+    var dLat = halfH / 110574, dLon = halfW / (111320 * Math.cos(lat * Math.PI / 180));
+    return { lat0: lat - dLat, lat1: lat + dLat, lon0: lon - dLon, lon1: lon + dLon, city: null };
+  }
+  function meDot() {
+    var stage = $("#mpStage");
+    if (!stage || !me) return null;
+    var dot = $("#mpMeDot");
+    if (!dot) {
+      dot = document.createElement("div");
+      dot.className = "me-pin"; dot.id = "mpMeDot"; dot.setAttribute("aria-hidden", "true");
+      dot.innerHTML = '<i class="me-halo"></i><i class="me-core"></i>';
+      stage.appendChild(dot);
+    }
+    return dot;
+  }
+  /* the dot rides the same coordinates as the pins: with tiles the pixel Leaflet
+     gives, on the drawn map the same projection and transform the pins use */
+  function placeMe() {
+    var stage = $("#mpStage");
+    if (!me || !stage) return;
+    var dot = meDot();
+    if (!dot) return;
+    if (mapLive()) {
+      var q = window.MPT.map.latLngToContainerPoint([me.lat, me.lon]);
+      dot.style.left = q.x.toFixed(1) + "px";
+      dot.style.top = q.y.toFixed(1) + "px";
+      return;
+    }
+    if (!mpProj || !mpBounds) return;
+    var sc = mpView.scale || 1;
+    var svg = $("#mpSvg");
+    var sr = svg ? svg.getBoundingClientRect() : null;
+    var w = sr && sr.width ? sr.width / sc : stage.clientWidth;
+    var h = sr && sr.height ? sr.height / sc : stage.clientHeight;
+    if (w < 2 || h < 2) return;
+    dot.style.left = (mpProj.X(me.lon) / mpProj.W * w * sc + mpView.tx).toFixed(1) + "px";
+    dot.style.top = (mpProj.Y(me.lat) / mpProj.H * h * sc + mpView.ty).toFixed(1) + "px";
+  }
+  function gotMe(lat, lon, acc) {
+    me = { lat: lat, lon: lon, acc: acc || 0 };
+    if (mapLive()) {
+      var m = window.MPT.map, z = m.getZoom();
+      if (z < 14.5 || z > 16) z = 15;     /* a walkable scale, unless they are already there */
+      try { m.setView([lat, lon], z, { animate: false }); } catch (e) {}
+    } else {
+      mpViewport = locViewport(lat, lon);
+      mpView = { scale: 1, tx: 0, ty: 0 };
+      renderMap(true);
+    }
+    placeMe();
+    meMsg(T.map.meDone(acc ? Math.round(acc) : 0));
+  }
+  function findMe() {
+    var btn = $("#mpMeBtn");
+    var geo = navigator.geolocation;
+    if (!geo || !geo.getCurrentPosition) { meMsg(T.map.meUnsupported); return; }
+    meMsg(T.map.meLocating);
+    if (btn) { btn.disabled = true; btn.setAttribute("aria-busy", "true"); }
+    var done = function () { if (btn) { btn.disabled = false; btn.removeAttribute("aria-busy"); } };
+    try {
+      geo.getCurrentPosition(function (pos) {
+        done();
+        var c = (pos && pos.coords) || {};
+        var lat = Number(c.latitude), lon = Number(c.longitude);
+        if (!isFinite(lat) || !isFinite(lon) || (lat === 0 && lon === 0)) { meMsg(T.map.meFailed); return; }
+        gotMe(lat, lon, c.accuracy);
+      }, function (err) {
+        done();
+        var code = err && err.code;
+        meMsg(code === 1 ? T.map.meDenied : code === 2 ? T.map.meUnavailable : T.map.meFailed);
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 20000 });
+    } catch (e) { done(); meMsg(T.map.meUnavailable); }
   }
 
   function renderMap(force) {
@@ -2150,6 +2256,7 @@
   function placePins() {
     var stage = $("#mpStage");
     if (!stage) return;
+    placeMe();                 /* the blue dot follows the map with the pins */
     var pins = $$(".pin", stage);
     if (!pins.length) return;
     if (mapLive()) {
@@ -2802,6 +2909,7 @@
       });
     });
     var fit = $("#mpFit"); if (fit) fit.addEventListener("click", function () { fitAll(); });
+    var meb = $("#mpMeBtn"); if (meb) meb.addEventListener("click", findMe);
     var rst = $("#mpReset"); if (rst) rst.addEventListener("click", function () {
       state.sel = {}; state.order = []; lsSet("sel", "{}"); lsSet("selOrder", "");
       renderMap(); renderSpots(); paintBudget();
