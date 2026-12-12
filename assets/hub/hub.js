@@ -1943,6 +1943,7 @@
   var mpView = { scale: 1, tx: 0, ty: 0 };
   var mpBounds = null;
   var mpViewport = null;          /* null = fit every selected region */
+  var mpProj = null;              /* the linear projection the drawn map uses */
 
   function padBounds(list) {
     var lat0 = Math.min.apply(null, list.map(function (p) { return p.lat; }));
@@ -1958,15 +1959,15 @@
     mpViewport = padBounds(list);
     mpViewport.city = k;
     mpView = { scale: 1, tx: 0, ty: 0 };
-    renderMap();
+    renderMap(true);
   }
   function fitAll() {
     mpViewport = null;
     mpView = { scale: 1, tx: 0, ty: 0 };
-    renderMap();
+    renderMap(true);
   }
 
-  function renderMap() {
+  function renderMap(force) {
     var stage = $("#mpStage");
     if (!stage) return;
     var list = state.places.filter(function (p) { return p.lat && p.lon; });
@@ -1985,32 +1986,7 @@
     var mx0 = merc(lat1), mx1 = merc(lat0);
     var X = function (lon) { return (lon - lon0) / (lon1 - lon0) * W; };
     var Y = function (lat) { return (mx0 - merc(lat)) / (mx0 - mx1) * H; };
-    var svg = $("#mpSvg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    var grid = "";
-    for (var gx = 0; gx <= 6; gx++) grid += '<line x1="' + (gx * W / 6) + '" y1="0" x2="' + (gx * W / 6) + '" y2="' + H + '" stroke="rgba(60,80,80,.13)"/>';
-    for (var gy = 0; gy <= 4; gy++) grid += '<line x1="0" y1="' + (gy * H / 4) + '" x2="' + W + '" y2="' + (gy * H / 4) + '" stroke="rgba(60,80,80,.13)"/>';
-    var route = "";
-    if (sel.length >= 2) {
-      route = '<polyline points="' + sel.map(function (p) { return X(p.lon) + "," + Y(p.lat); }).join(" ") +
-        '" fill="none" stroke="var(--red2)" stroke-width="2.2" stroke-dasharray="6 5" opacity=".85"/>';
-    }
-    $("#mpWorld").innerHTML = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="rgba(210,226,224,.55)"/>' + grid + route;
-    /* static picture: the region we are looking at, when one exists for it */
-    var img = $("#mpImg");
-    var pick = pickMapImage();
-    if (pick) {
-      img.src = pick.file;
-      img.style.objectFit = "fill";
-      var r = { x0: X(pick.lon0), x1: X(pick.lon1), y0: Y(pick.lat1), y1: Y(pick.lat0) };
-      img.style.inset = "auto";
-      img.style.left = (r.x0 / W * 100) + "%";
-      img.style.top = (r.y0 / H * 100) + "%";
-      img.style.width = ((r.x1 - r.x0) / W * 100) + "%";
-      img.style.height = ((r.y1 - r.y0) / H * 100) + "%";
-    } else {
-      img.removeAttribute("src");
-    }
+    mpProj = { W: W, H: H, X: X, Y: Y };   /* the drawn map's own projection */
     /* pins for every selected region */
     $$(".pin", stage).forEach(function (p) { p.remove(); });
     list.forEach(function (p) {
@@ -2023,8 +1999,6 @@
       b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
       b.setAttribute("aria-label", p.name);
       b.textContent = idx >= 0 ? String(idx + 1) : "";
-      b.style.left = (X(p.lon) / W * 100) + "%";
-      b.style.top = (Y(p.lat) / H * 100) + "%";
       b.addEventListener("click", function () {
         if (V2) { if (planIds().indexOf(p.id) < 0) togglePlan(p.id); }
         else if (!state.sel[p.id]) toggleSel(p.id);
@@ -2057,7 +2031,109 @@
     renderLegs();
     renderLinks();
     applyTransform();
-    if (window.MPT) window.MPT.show(mpBounds);
+    if (window.MPT) window.MPT.show(mpBounds, !!force);
+    paintWorld();
+    placePins();
+  }
+
+  /* real OSM tiles are on screen: Leaflet is loaded and a tile has arrived */
+  function mapLive() {
+    return !!(window.MPT && window.MPT.map && document.documentElement.classList.contains("map-live"));
+  }
+  /* the stops of the dotted route, in the order they were picked */
+  function routePoints() {
+    return routeIds().map(function (id) { return byId[id]; })
+      .filter(function (p) { return p && p.lat && p.lon; });
+  }
+
+  /* Draw the drawn map: background, grid, dotted route, and the baked picture of
+     the region. With real tiles the drawn map is not shown any more (CSS hides it),
+     so only the route is kept — and it is drawn in the pixels of the Leaflet
+     container, which is what keeps it on the road under it. */
+  function paintWorld() {
+    var svg = $("#mpSvg"), world = $("#mpWorld");
+    if (!svg || !world || !mpProj) return;
+    var pts = routePoints();
+    if (mapLive()) {
+      var m = window.MPT.map, size = m.getSize();
+      svg.setAttribute("viewBox", "0 0 " + size.x + " " + size.y);
+      svg.setAttribute("preserveAspectRatio", "none");
+      world.innerHTML = pts.length >= 2 ? '<polyline points="' + pts.map(function (p) {
+        var q = m.latLngToContainerPoint([p.lat, p.lon]);
+        return q.x.toFixed(1) + "," + q.y.toFixed(1);
+      }).join(" ") + '" fill="none" stroke="var(--red2)" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round" opacity=".9"/>' : "";
+      return;
+    }
+    var W = mpProj.W, H = mpProj.H, X = mpProj.X, Y = mpProj.Y;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.removeAttribute("preserveAspectRatio");
+    var grid = "";
+    for (var gx = 0; gx <= 6; gx++) grid += '<line x1="' + (gx * W / 6) + '" y1="0" x2="' + (gx * W / 6) + '" y2="' + H + '" stroke="rgba(60,80,80,.13)"/>';
+    for (var gy = 0; gy <= 4; gy++) grid += '<line x1="0" y1="' + (gy * H / 4) + '" x2="' + W + '" y2="' + (gy * H / 4) + '" stroke="rgba(60,80,80,.13)"/>';
+    var route = "";
+    if (pts.length >= 2) {
+      route = '<polyline points="' + pts.map(function (p) { return X(p.lon) + "," + Y(p.lat); }).join(" ") +
+        '" fill="none" stroke="var(--red2)" stroke-width="2.2" stroke-dasharray="6 5" opacity=".85"/>';
+    }
+    world.innerHTML = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="rgba(210,226,224,.55)"/>' + grid + route;
+    /* static picture: the region we are looking at, when one exists for it */
+    var img = $("#mpImg");
+    var pick = pickMapImage();
+    if (pick) {
+      img.src = pick.file;
+      img.style.objectFit = "fill";
+      var r = { x0: X(pick.lon0), x1: X(pick.lon1), y0: Y(pick.lat1), y1: Y(pick.lat0) };
+      img.style.inset = "auto";
+      img.style.left = (r.x0 / W * 100) + "%";
+      img.style.top = (r.y0 / H * 100) + "%";
+      img.style.width = ((r.x1 - r.x0) / W * 100) + "%";
+      img.style.height = ((r.y1 - r.y0) / H * 100) + "%";
+    } else {
+      img.removeAttribute("src");
+    }
+  }
+
+  /* Put every pin on its place. With tiles: the pixel Leaflet gives for that
+     lat/lon, so a drag, a pinch or a zoom moves the pin together with the road.
+     Drawn map: the same projection the picture uses, moved and scaled by the
+     drag/zoom of the drawn map — so the background and the pins move as one. */
+  function placePins() {
+    var stage = $("#mpStage");
+    if (!stage) return;
+    var pins = $$(".pin", stage);
+    if (!pins.length) return;
+    if (mapLive()) {
+      var m = window.MPT.map;
+      pins.forEach(function (b) {
+        var p = byId[b.getAttribute("data-pin")];
+        if (!p || !p.lat || !p.lon) return;
+        var q = m.latLngToContainerPoint([p.lat, p.lon]);
+        b.style.left = q.x.toFixed(1) + "px";
+        b.style.top = q.y.toFixed(1) + "px";
+      });
+      return;
+    }
+    if (!mpProj) return;
+    /* the SVG fills the stage's padding box; getBoundingClientRect already carries
+       the drawn map's scale, so take the scale back out before applying it once */
+    var sc = mpView.scale || 1;
+    var svg = $("#mpSvg");
+    var sr = svg ? svg.getBoundingClientRect() : null;
+    var w = sr && sr.width ? sr.width / sc : stage.clientWidth;
+    var h = sr && sr.height ? sr.height / sc : stage.clientHeight;
+    if (w < 2 || h < 2) return;       /* the tab is still hidden: place them when it is shown */
+    pins.forEach(function (b) {
+      var p = byId[b.getAttribute("data-pin")];
+      if (!p || !p.lat || !p.lon) return;
+      b.style.left = (mpProj.X(p.lon) / mpProj.W * w * sc + mpView.tx).toFixed(1) + "px";
+      b.style.top = (mpProj.Y(p.lat) / mpProj.H * h * sc + mpView.ty).toFixed(1) + "px";
+    });
+  }
+
+  /* the map moved: put the route and every pin back on its coordinates */
+  function syncOverlay() {
+    paintWorld();
+    placePins();
   }
   function pickMapImage() {
     if (!mpBounds) return null;
@@ -2239,6 +2315,8 @@
       } catch (e) { /* the app frame has no address bar to update */ }
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
+    /* the map is measured when it is on screen: a panel that was hidden has no size */
+    if (n === 5) setTimeout(function () { renderMap(); }, 0);
   }
   function bindShell() {
     var search = $("#search");
@@ -2516,8 +2594,9 @@
   }
 
   function zoomMap(f) {
-    if (window.MPT && window.MPT.map && document.documentElement.classList.contains("map-live")) {
+    if (mapLive()) {
       window.MPT.map.setZoom(window.MPT.map.getZoom() + (f > 1 ? 1 : -1));
+      syncOverlay();
       return;
     }
     var ns = Math.min(4, Math.max(0.8, mpView.scale * f));
@@ -2527,22 +2606,25 @@
     mpView.ty = cy - (cy - mpView.ty) * (ns / mpView.scale);
     mpView.scale = ns;
     applyTransform();
+    placePins();
   }
   function dragMap() {
     var stage = $("#mpStage");
     if (!stage) return;
     var down = null;
     stage.addEventListener("pointerdown", function (e) {
-      if (e.target.classList.contains("pin")) return;
-      if (document.documentElement.classList.contains("map-live")) return;
+      /* a tap on a pin or on the zoom buttons is a tap, not a drag */
+      if (e.target.closest && e.target.closest("button,a,input,select,.pin,.mpzoom")) return;
+      if (mapLive()) return;
       down = { x: e.clientX, y: e.clientY, tx: mpView.tx, ty: mpView.ty };
-      stage.setPointerCapture(e.pointerId);
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
     });
     stage.addEventListener("pointermove", function (e) {
       if (!down) return;
       mpView.tx = down.tx + (e.clientX - down.x);
       mpView.ty = down.ty + (e.clientY - down.y);
       applyTransform();
+      placePins();
     });
     stage.addEventListener("pointerup", function () { down = null; });
     stage.addEventListener("pointercancel", function () { down = null; });
@@ -2555,6 +2637,15 @@
     var LIBS = [["https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"],
                 ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"]];
     var map = null, box = null, pending = null, last = "";
+    var syncing = 0;
+    /* a drag sends many move events in one frame: move the pins once per frame */
+    function syncSoon() {
+      if (syncing) return;
+      syncing = (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(function () {
+        syncing = 0;
+        try { syncOverlay(); } catch (e) {}
+      });
+    }
     function addCss(href) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); }
     function addJs(src, ok, fail) { var s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = fail; document.head.appendChild(s); }
     function tryLib(i) { if (i >= LIBS.length) return; addJs(LIBS[i][0], function () { addCss(LIBS[i][1]); boot(); }, function () { tryLib(i + 1); }); }
@@ -2567,14 +2658,22 @@
       try {
         map = L.map(box, {
           zoomControl: false, attributionControl: true, zoomSnap: 0, zoomDelta: 0.25,
-          dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false,
-          boxZoom: false, keyboard: false, inertia: false, zoomAnimation: false,
+          dragging: true, touchZoom: true, scrollWheelZoom: true, doubleClickZoom: true,
+          boxZoom: false, keyboard: false, inertia: true, zoomAnimation: false,
           fadeAnimation: false, markerZoomAnimation: false, preferCanvas: true, minZoom: 3, maxZoom: 18
         });
         if (map.attributionControl) map.attributionControl.setPrefix("");
+        /* every move of the map moves the pins and the route with it */
+        map.on("move zoom resize viewreset", syncSoon);
+        map.on("moveend zoomend", syncOverlay);
         var tl = L.tileLayer(TILE, { maxZoom: 19, attribution: ATTR, crossOrigin: true });
         tl.addTo(map);
-        tl.on("tileload", function () { document.documentElement.classList.add("map-live"); });
+        tl.on("tileload", function () {
+          var first = !document.documentElement.classList.contains("map-live");
+          if (first) document.documentElement.classList.add("map-live");
+          if (first && pending) show(pending, true);   /* the drawn map and the tiles are in step from here on */
+          syncOverlay();
+        });
         setTimeout(function () {
           if (!document.documentElement.classList.contains("map-live")) {
             try { map.remove(); } catch (e) {} map = null;
@@ -2583,22 +2682,35 @@
         if (pending) show(pending);
       } catch (e) { map = null; }
     }
-    function show(b) {
+    function show(b, force) {
       pending = b;
       if (!map) return;
+      var size = map.getSize();
+      if (size.x < 40 || size.y < 40) return;      /* hidden tab: fit it when it is shown */
       var key = b.lat0 + "," + b.lon0 + "," + b.lat1 + "," + b.lon1;
-      if (key === last) return;
+      if (!force && key === last) return;
       last = key;
       try { map.fitBounds([[b.lat0, b.lon0], [b.lat1, b.lon1]], { animate: false, padding: [0, 0] }); } catch (e) {}
+      syncOverlay();
     }
     document.addEventListener("click", function (e) {
       var t = e.target;
-      if (t && t.closest && t.closest("#tab-5") && pending) setTimeout(function () { show(pending); if (map) map.invalidateSize({ animate: false, pan: false }); }, 80);
+      if (t && t.closest && t.closest("#tab-5") && pending) setTimeout(function () {
+        if (!map) return;
+        var hidden = map.getSize().x < 40 || map.getSize().y < 40;
+        map.invalidateSize({ animate: false, pan: false });
+        show(pending, hidden);
+        syncOverlay();
+      }, 80);
     }, true);
     var rt = 0;
     window.addEventListener("resize", function () {
       clearTimeout(rt);
-      rt = setTimeout(function () { if (map) map.invalidateSize({ animate: false, pan: false }); if (pending) show(pending); }, 160);
+      rt = setTimeout(function () {
+        if (map) map.invalidateSize({ animate: false, pan: false });
+        if (pending && map) show(pending);
+        syncOverlay();
+      }, 160);
     });
     function start() { if (OFFLINE) return; setTimeout(function () { tryLib(0); }, 40); }
     if (document.readyState === "complete" || document.readyState === "interactive") start();

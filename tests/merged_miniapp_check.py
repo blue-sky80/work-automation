@@ -22,7 +22,19 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 ROOT = Path("/workspace")
 PAGE = "mini-apps/xian-hub/index.html"
 PORT = 8798
-TITLE = "중국·일본 여행·출장 허브 — 446곳 · 가이드 84편"
+
+
+def expected_title() -> str:
+    """The page name is built from the two data files, and a guide is added every
+    morning, so the expected name is read from the data rather than written here."""
+    data = ROOT / "repo/assets/hub/data"
+    cn = json.loads((data / "ko-cn.json").read_text(encoding="utf-8"))
+    jp = json.loads((data / "ko-jp.json").read_text(encoding="utf-8"))
+    return (f"중국·일본 여행·출장 허브 — {len(cn['places']) + len(jp['places'])}곳 · "
+            f"가이드 {len(cn['guides']) + len(jp['guides'])}편")
+
+
+TITLE = expected_title()
 
 # the merged page keeps one namespace per country in the same mini-app storage
 SEED = {
