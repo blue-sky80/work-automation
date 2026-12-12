@@ -1,1557 +1,1564 @@
 {
- "key": "china",
- "cityName": "Xi'an, Shanghai, Qingdao & Yantai",
- "hubTitle": "China Travel & Business Hub",
- "local": "西安 · 上海 · 青岛 · 烟台 旅帖",
- "lead": "365 places across four cities — 98 in Xi'an, 91 in Shanghai, 87 in Qingdao and 89 in Yantai — with December 2026 prices and hours, a yuan budget sheet including the 3% Alipay fee above ¥200, real-name ticket rules, a course planner, a numbered-pin route map and 70 field guides.",
- "currency": {
-  "code": "CNY",
-  "symbol": "¥",
-  "rate": 198
- },
- "cities": [
-  {
-   "key": "xian",
-   "name": "Xi'an",
-   "short": "西安 Xi'an",
-   "blurb": "Inside the wall, Qujiang, Lintong and the Qinling foothills."
+  "key": "china",
+  "cityName": "Xi'an, Shanghai, Qingdao & Yantai",
+  "hubTitle": "China Travel & Business Hub",
+  "local": "西安 · 上海 · 青岛 · 烟台 旅帖",
+  "lead": "365 places across four cities — 98 in Xi'an, 91 in Shanghai, 87 in Qingdao and 89 in Yantai — with December 2026 prices and hours, a yuan budget sheet including the 3% Alipay fee above ¥200, real-name ticket rules, a course planner, a numbered-pin route map and 70 field guides.",
+  "currency": {
+    "code": "CNY",
+    "symbol": "¥",
+    "rate": 198
   },
-  {
-   "key": "sh",
-   "name": "Shanghai",
-   "short": "上海 Shanghai",
-   "blurb": "The Bund, Lujiazui, the French Concession and the water towns."
+  "cities": [
+    {
+      "key": "xian",
+      "name": "Xi'an",
+      "short": "西安 Xi'an",
+      "blurb": "Inside the wall, Qujiang, Lintong and the Qinling foothills."
+    },
+    {
+      "key": "sh",
+      "name": "Shanghai",
+      "short": "上海 Shanghai",
+      "blurb": "The Bund, Lujiazui, the French Concession and the water towns."
+    },
+    {
+      "key": "qd",
+      "name": "Qingdao",
+      "short": "青岛 Qingdao",
+      "blurb": "The old town and pier, Badaguan, Laoshan and the Huangdao beaches."
+    },
+    {
+      "key": "yt",
+      "name": "Yantai",
+      "short": "烟台 Yantai",
+      "blurb": "Yantai Hill, Penglai Pavilion, wineries, Yangma Island and Changdao."
+    }
+  ],
+  "quick": [
+    [
+      "Airport bus to Bell Tower",
+      25
+    ],
+    [
+      "Terracotta Warriors ticket",
+      120
+    ],
+    [
+      "City wall + bike",
+      99
+    ],
+    [
+      "3-star hotel, one night",
+      300
+    ],
+    [
+      "Metro ride",
+      3
+    ],
+    [
+      "Big Wild Goose Pagoda",
+      50
+    ]
+  ],
+  "budgetDefault": {
+    "nights": 2,
+    "hotel": 420,
+    "food": 180,
+    "move": 40,
+    "people": 2
   },
-  {
-   "key": "qd",
-   "name": "Qingdao",
-   "short": "青岛 Qingdao",
-   "blurb": "The old town and pier, Badaguan, Laoshan and the Huangdao beaches."
-  },
-  {
-   "key": "yt",
-   "name": "Yantai",
-   "short": "烟台 Yantai",
-   "blurb": "Yantai Hill, Penglai Pavilion, wineries, Yangma Island and Changdao."
-  }
- ],
- "quick": [
-  [
-   "Airport bus to Bell Tower",
-   25
+  "cats": [
+    {
+      "key": "heritage",
+      "name": "Heritage & museums"
+    },
+    {
+      "key": "nature",
+      "name": "Mountains, parks & shows"
+    },
+    {
+      "key": "cafe",
+      "name": "Cafés & lanes"
+    },
+    {
+      "key": "art",
+      "name": "Art & markets"
+    },
+    {
+      "key": "outer",
+      "name": "Day trips & business"
+    },
+    {
+      "key": "theme",
+      "name": "Theme parks & family"
+    }
   ],
-  [
-   "Terracotta Warriors ticket",
-   120
+  "areas": [
+    {
+      "key": "xa-city",
+      "name": "Xi'an · inside the wall"
+    },
+    {
+      "key": "xa-qujiang",
+      "name": "Xi'an · Qujiang"
+    },
+    {
+      "key": "xa-north",
+      "name": "Xi'an · north & Daming Palace"
+    },
+    {
+      "key": "xa-east",
+      "name": "Xi'an · east & Lintong"
+    },
+    {
+      "key": "xa-south",
+      "name": "Xi'an · south & Qinling"
+    },
+    {
+      "key": "xa-west",
+      "name": "Xi'an · west & Huxian"
+    },
+    {
+      "key": "xa-yuan",
+      "name": "Xi'an · northwest"
+    },
+    {
+      "key": "xa-dongbei",
+      "name": "Xi'an · northeast"
+    },
+    {
+      "key": "xa-xixian",
+      "name": "Xi'an · Wei river / Xixian"
+    },
+    {
+      "key": "xa-far",
+      "name": "Xi'an · far (Huashan, Taibai)"
+    },
+    {
+      "key": "sh-bund",
+      "name": "Shanghai · Bund & Yu Garden"
+    },
+    {
+      "key": "sh-center",
+      "name": "Shanghai · People's Square & French Concession"
+    },
+    {
+      "key": "sh-pudong",
+      "name": "Shanghai · Lujiazui & Pudong"
+    },
+    {
+      "key": "sh-west",
+      "name": "Shanghai · West Bund"
+    },
+    {
+      "key": "sh-disney",
+      "name": "Shanghai · Disney"
+    },
+    {
+      "key": "sh-water",
+      "name": "Shanghai · Water towns"
+    },
+    {
+      "key": "sh-near",
+      "name": "Shanghai · Nearby cities"
+    },
+    {
+      "key": "sh-biz",
+      "name": "Shanghai · Hongqiao & business"
+    },
+    {
+      "key": "sh-far2",
+      "name": "Shanghai · Lingang"
+    },
+    {
+      "key": "sh-jingan",
+      "name": "Shanghai · Jing'an"
+    },
+    {
+      "key": "sh-hongkou",
+      "name": "Shanghai · Hongkou & Duolun Road"
+    },
+    {
+      "key": "sh-yangpu",
+      "name": "Shanghai · Yangpu"
+    },
+    {
+      "key": "sh-minhang",
+      "name": "Shanghai · Minhang & Qibao"
+    },
+    {
+      "key": "sh-qingpu",
+      "name": "Shanghai · Qingpu & Panlong"
+    },
+    {
+      "key": "sh-songjiang",
+      "name": "Shanghai · Songjiang"
+    },
+    {
+      "key": "sh-zhabei",
+      "name": "Shanghai · Zhabei & Suzhou Creek"
+    },
+    {
+      "key": "sh-xujiahui",
+      "name": "Shanghai · Xujiahui"
+    },
+    {
+      "key": "sh-changning",
+      "name": "Shanghai · Changning"
+    },
+    {
+      "key": "sh-nanpu",
+      "name": "Shanghai · South Huangpu"
+    },
+    {
+      "key": "sh-nanhui",
+      "name": "Shanghai · Pudong south"
+    },
+    {
+      "key": "sh-nanxiang",
+      "name": "Shanghai · Nanxiang"
+    },
+    {
+      "key": "sh-xinchang",
+      "name": "Shanghai · Xinchang"
+    },
+    {
+      "key": "qd-oldtown",
+      "name": "Qingdao · old town"
+    },
+    {
+      "key": "qd-badaguan",
+      "name": "Qingdao · Badaguan"
+    },
+    {
+      "key": "qd-east",
+      "name": "Qingdao · May Fourth Square"
+    },
+    {
+      "key": "qd-laoshan",
+      "name": "Qingdao · Laoshan"
+    },
+    {
+      "key": "qd-sibei",
+      "name": "Qingdao · Shibei & north"
+    },
+    {
+      "key": "qd-huangdao",
+      "name": "Qingdao · Huangdao"
+    },
+    {
+      "key": "yt-zhifu",
+      "name": "Yantai · Zhifu"
+    },
+    {
+      "key": "yt-laishan",
+      "name": "Yantai · Laishan"
+    },
+    {
+      "key": "yt-kaifa",
+      "name": "Yantai · development zone"
+    },
+    {
+      "key": "yt-mouping",
+      "name": "Yantai · Mouping"
+    },
+    {
+      "key": "yt-penglai",
+      "name": "Yantai · Penglai"
+    },
+    {
+      "key": "yt-changdao",
+      "name": "Yantai · Changdao"
+    },
+    {
+      "key": "yt-qixia",
+      "name": "Yantai · Qixia"
+    },
+    {
+      "key": "yt-longkou",
+      "name": "Yantai · Longkou"
+    },
+    {
+      "key": "yt-zhaoyuan",
+      "name": "Yantai · Zhaoyuan"
+    },
+    {
+      "key": "yt-laizhou",
+      "name": "Yantai · Laizhou"
+    },
+    {
+      "key": "yt-haiyang",
+      "name": "Yantai · Haiyang"
+    }
   ],
-  [
-   "City wall + bike",
-   99
+  "mapLabels": [
+    {
+      "name": "Bell Tower",
+      "lat": 34.261,
+      "lon": 108.942,
+      "city": "xian"
+    },
+    {
+      "name": "Lintong",
+      "lat": 34.37,
+      "lon": 109.22,
+      "city": "xian"
+    },
+    {
+      "name": "Qujiang",
+      "lat": 34.21,
+      "lon": 108.96,
+      "city": "xian"
+    },
+    {
+      "name": "Wei river",
+      "lat": 34.36,
+      "lon": 108.72,
+      "city": "xian"
+    },
+    {
+      "name": "Huashan",
+      "lat": 34.48,
+      "lon": 110.08,
+      "city": "xian"
+    },
+    {
+      "name": "The Bund",
+      "lat": 31.24,
+      "lon": 121.49,
+      "city": "sh"
+    },
+    {
+      "name": "Lujiazui",
+      "lat": 31.239,
+      "lon": 121.5,
+      "city": "sh"
+    },
+    {
+      "name": "French Concession",
+      "lat": 31.21,
+      "lon": 121.44,
+      "city": "sh"
+    },
+    {
+      "name": "Hongqiao",
+      "lat": 31.19,
+      "lon": 121.33,
+      "city": "sh"
+    },
+    {
+      "name": "Zhujiajiao",
+      "lat": 31.11,
+      "lon": 121.05,
+      "city": "sh"
+    },
+    {
+      "name": "Old town",
+      "lat": 36.066,
+      "lon": 120.32,
+      "city": "qd"
+    },
+    {
+      "name": "May Fourth Sq",
+      "lat": 36.062,
+      "lon": 120.385,
+      "city": "qd"
+    },
+    {
+      "name": "Laoshan",
+      "lat": 36.19,
+      "lon": 120.62,
+      "city": "qd"
+    },
+    {
+      "name": "Huangdao",
+      "lat": 35.96,
+      "lon": 120.19,
+      "city": "qd"
+    },
+    {
+      "name": "Airport",
+      "lat": 36.367,
+      "lon": 120.088,
+      "city": "qd"
+    },
+    {
+      "name": "Zhifu",
+      "lat": 37.545,
+      "lon": 121.395,
+      "city": "yt"
+    },
+    {
+      "name": "Penglai",
+      "lat": 37.81,
+      "lon": 120.76,
+      "city": "yt"
+    },
+    {
+      "name": "Changdao",
+      "lat": 37.98,
+      "lon": 120.7,
+      "city": "yt"
+    },
+    {
+      "name": "Longkou",
+      "lat": 37.64,
+      "lon": 120.48,
+      "city": "yt"
+    }
   ],
-  [
-   "3-star hotel, one night",
-   300
+  "checklist": [
+    {
+      "group": "Documents & entry",
+      "items": [
+        {
+          "id": "c1",
+          "label": "Passport valid for six months beyond the trip"
+        },
+        {
+          "id": "c2",
+          "label": "Visa-free stay checked (30 days for Korean passports; the rule changes, confirm before flying)"
+        },
+        {
+          "id": "c3",
+          "label": "Hotel booking with the name exactly as in the passport"
+        },
+        {
+          "id": "c4",
+          "label": "Real-name reservations: Terracotta Warriors, Shaanxi History Museum, Shanghai Museum East"
+        },
+        {
+          "id": "c5",
+          "label": "Copies of passport and reservations offline on the phone"
+        }
+      ]
+    },
+    {
+      "group": "Money & payments",
+      "items": [
+        {
+          "id": "c6",
+          "label": "Alipay set up with a foreign card before departure (3% fee above ¥200 per payment)"
+        },
+        {
+          "id": "c7",
+          "label": "WeChat Pay as a backup"
+        },
+        {
+          "id": "c8",
+          "label": "Some cash: ¥500–1,000 in small notes"
+        },
+        {
+          "id": "c9",
+          "label": "Card's overseas fee checked"
+        },
+        {
+          "id": "c10",
+          "label": "Airport transfer budget: metro, shuttle or DiDi"
+        }
+      ]
+    },
+    {
+      "group": "Phone & connectivity",
+      "items": [
+        {
+          "id": "c11",
+          "label": "eSIM or roaming plan that works in China"
+        },
+        {
+          "id": "c12",
+          "label": "DiDi installed, or Alipay's taxi mini-app"
+        },
+        {
+          "id": "c13",
+          "label": "Offline maps saved (Google Maps is unreliable inside China)"
+        },
+        {
+          "id": "c14",
+          "label": "Translation app with camera offline pack"
+        },
+        {
+          "id": "c15",
+          "label": "Power adapter (Type A/I) and a power bank"
+        }
+      ]
+    },
+    {
+      "group": "Clothing & health",
+      "items": [
+        {
+          "id": "c16",
+          "label": "Warm coat: Xi'an around 0–8 °C, Shanghai 5–12 °C in December"
+        },
+        {
+          "id": "c17",
+          "label": "Comfortable shoes for the 13.7 km wall and long museum days"
+        },
+        {
+          "id": "c18",
+          "label": "Mask for dusty air days"
+        },
+        {
+          "id": "c19",
+          "label": "Any prescription medicine in its original box"
+        },
+        {
+          "id": "c20",
+          "label": "Tissues — public toilets rarely stock paper"
+        }
+      ]
+    }
   ],
-  [
-   "Metro ride",
-   3
+  "presets": [
+    {
+      "id": "xa-2d",
+      "mode": "traveler",
+      "city": "xian",
+      "title": "Xi'an in two days",
+      "sub": "Wall and Muslim Quarter, then the warriors",
+      "days": [
+        {
+          "title": "Inside the wall",
+          "items": [
+            "wall",
+            "tower",
+            "gaojia",
+            "xa-huimin",
+            "bunye"
+          ]
+        },
+        {
+          "title": "Lintong",
+          "items": [
+            "bmy",
+            "xa-lintong-mus",
+            "hq",
+            "pagoda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xa-3d",
+      "mode": "traveler",
+      "city": "xian",
+      "title": "Xi'an in three days",
+      "sub": "Add the Shaanxi museum and a day on Mount Hua",
+      "days": [
+        {
+          "title": "City walls",
+          "items": [
+            "wall",
+            "museum",
+            "pagoda",
+            "bunye"
+          ]
+        },
+        {
+          "title": "Lintong",
+          "items": [
+            "bmy",
+            "hq",
+            "xa-lishan"
+          ]
+        },
+        {
+          "title": "Mount Hua",
+          "items": [
+            "huashan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sh-2d",
+      "mode": "traveler",
+      "city": "sh",
+      "title": "Shanghai in two days",
+      "sub": "The Bund and Pudong, then the old Concession",
+      "days": [
+        {
+          "title": "Bund & Pudong",
+          "items": [
+            "sh-waidan",
+            "sh-yuyuan",
+            "sh-nanjinglu",
+            "sh-tower",
+            "sh-lujiazui"
+          ]
+        },
+        {
+          "title": "Old city",
+          "items": [
+            "sh-xintiandi",
+            "sh-wukang",
+            "sh-tianzifang",
+            "sh-yongkang"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sh-3d",
+      "mode": "traveler",
+      "city": "sh",
+      "title": "Shanghai in three days",
+      "sub": "Add a water town and the West Bund museums",
+      "days": [
+        {
+          "title": "Bund",
+          "items": [
+            "sh-waidan",
+            "sh-yuyuan",
+            "sh-cruise"
+          ]
+        },
+        {
+          "title": "Concession",
+          "items": [
+            "sh-wukang",
+            "sh-yongkang",
+            "sh-xintiandi"
+          ]
+        },
+        {
+          "title": "Water town",
+          "items": [
+            "sh-zhujiajiao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xa-wk",
+      "mode": "resident",
+      "city": "xian",
+      "title": "Weekend: the quieter Xi'an",
+      "sub": "Temples, lanes and the Tang night city",
+      "days": [
+        {
+          "title": "Inside the wall",
+          "items": [
+            "xa-daxingshan",
+            "taiyangmiaomen",
+            "laocaichang",
+            "bunye"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sh-wk",
+      "mode": "resident",
+      "city": "sh",
+      "title": "Weekend: the French Concession",
+      "sub": "Coffee, lanes and the West Bund",
+      "days": [
+        {
+          "title": "Concession & river",
+          "items": [
+            "sh-wukang",
+            "sh-yongkang",
+            "sh-julu",
+            "sh-westbund"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qd-2d",
+      "mode": "traveler",
+      "city": "qd",
+      "title": "Qingdao in two days",
+      "sub": "Old town and the beer museum, then the coast",
+      "days": [
+        {
+          "title": "Old town",
+          "items": [
+            "qd-zhanqiao",
+            "qd-cathedral",
+            "qd-xinhaoshan",
+            "qd-pichaiyuan"
+          ]
+        },
+        {
+          "title": "Badaguan and beer",
+          "items": [
+            "qd-badaguan",
+            "qd-beach1",
+            "qd-beer",
+            "qd-taidong"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qd-3d",
+      "mode": "traveler",
+      "city": "qd",
+      "title": "Qingdao in three days",
+      "sub": "City, Laoshan and the coast",
+      "days": [
+        {
+          "title": "Old town",
+          "items": [
+            "qd-zhanqiao",
+            "qd-cathedral",
+            "qd-xiaoyushan",
+            "qd-zhongshan"
+          ]
+        },
+        {
+          "title": "Laoshan",
+          "items": [
+            "qd-laoshan",
+            "qd-taiqing"
+          ]
+        },
+        {
+          "title": "East coast",
+          "items": [
+            "qd-badaguan",
+            "qd-beer",
+            "qd-may4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yt-2d",
+      "mode": "traveler",
+      "city": "yt",
+      "title": "Yantai in two days",
+      "sub": "Zhifu, then Penglai",
+      "days": [
+        {
+          "title": "Zhifu",
+          "items": [
+            "yt-yantaishan",
+            "yt-chaoyang",
+            "yt-suocheng",
+            "yt-nanhong"
+          ]
+        },
+        {
+          "title": "Penglai",
+          "items": [
+            "yt-penglai",
+            "yt-penglai-water",
+            "yt-dengzhou"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yt-3d",
+      "mode": "traveler",
+      "city": "yt",
+      "title": "Yantai in three days",
+      "sub": "City, Penglai and the island",
+      "days": [
+        {
+          "title": "Zhifu",
+          "items": [
+            "yt-yantaishan",
+            "yt-chaoyang",
+            "yt-binhai"
+          ]
+        },
+        {
+          "title": "Penglai",
+          "items": [
+            "yt-penglai",
+            "yt-penglai-water",
+            "yt-baxian"
+          ]
+        },
+        {
+          "title": "Yangma Island",
+          "items": [
+            "yt-yangmadao",
+            "yt-yurenmatou"
+          ]
+        }
+      ]
+    }
   ],
-  [
-   "Big Wild Goose Pagoda",
-   50
+  "guides": [
+    {
+      "id": "g-airport",
+      "tag": "Xi'an · arrival",
+      "title": "Xi'an Xianyang Airport to the city",
+      "summary": "Airport bus, metro and taxi times and fares, plus where to buy tickets.",
+      "body": "The airport bus to the Bell Tower runs every 20–30 minutes and takes 50–60 minutes (¥25). The intercity line 14 links to the metro but needs a change for the centre (about 70 minutes, ¥8–16). A taxi to the wall is ¥120–150 and 45 minutes.",
+      "places": [
+        "bmy",
+        "wall",
+        "tower"
+      ]
+    },
+    {
+      "id": "g-metro",
+      "tag": "Xi'an · metro",
+      "title": "The Xi'an metro",
+      "summary": "Lines, fares, the metro card and which stops the sights are on.",
+      "body": "Nine lines cover the city; fares run ¥2–8 by distance. Buy single tickets at machines with English menus, or use Alipay's metro QR. Yongningmen (Line 2) is the South Gate, Zhonglou the Bell Tower, Xiaozhai for the Shaanxi museum.",
+      "places": [
+        "tower",
+        "museum",
+        "dmg"
+      ]
+    },
+    {
+      "id": "g-didi",
+      "tag": "Xi'an · taxis",
+      "title": "DiDi and taxis",
+      "summary": "How to call a car, what it costs, and how to avoid the airport taxi queue.",
+      "body": "DiDi works in English inside Alipay, and the fare is fixed by the app. A cross-town ride is ¥20–35, the airport ¥120–150. Street taxis use meters; refuse any driver who wants a flat price.",
+      "places": [
+        "wall",
+        "xa-huimin"
+      ]
+    },
+    {
+      "id": "g-pay",
+      "tag": "Xi'an · money",
+      "title": "Alipay and WeChat Pay for foreigners",
+      "summary": "Setting up Alipay with a Korean card, the 3% fee above ¥200, and where cash still works.",
+      "body": "Link a Visa or Mastercard to Alipay before you fly and verify your passport in the app. Payments above ¥200 carry a 3% fee on the excess; below it there is none. Cash works in markets and temples but not on buses.",
+      "places": [
+        "xa-huimin",
+        "tower"
+      ]
+    },
+    {
+      "id": "g-esim",
+      "tag": "Xi'an · phone",
+      "title": "Data in China",
+      "summary": "eSIM versus roaming, what is blocked, and how to keep maps working.",
+      "body": "A travel eSIM with a foreign routing keeps Google and Kakao working; a local SIM is cheaper but behind the firewall. Install an offline map and a translation app before landing.",
+      "places": [
+        "tower",
+        "museum"
+      ]
+    },
+    {
+      "id": "g-bmy",
+      "tag": "Xi'an · warriors",
+      "title": "The Terracotta Warriors, properly",
+      "summary": "Which pit first, the ticket, the real-name booking and how to avoid the crowds.",
+      "body": "Book online with a passport for a timed slot, then see Pit 1 → 3 → 2 to avoid doubling back. Enter at 9:00; the winter gate closes at 16:30. The 602 bus from Huaqingchi station takes 15 minutes.",
+      "places": [
+        "bmy",
+        "xa-lintong-mus",
+        "hq"
+      ]
+    },
+    {
+      "id": "g-changhen",
+      "tag": "Xi'an · shows",
+      "title": "Chang Hen Ge at Huaqing Palace",
+      "summary": "The evening show on the lake, its season and the tickets.",
+      "body": "The show is staged on the lake at Huaqing Palace from spring to autumn; in December it is dark from the 1st to the 23rd and resumes on the 24th. Tickets run ¥298–988 depending on the seat.",
+      "places": [
+        "hq",
+        "xa-lishan"
+      ]
+    },
+    {
+      "id": "g-wall",
+      "tag": "Xi'an · wall",
+      "title": "Cycling the city wall",
+      "summary": "Bike rental, where to start, and the best time of day.",
+      "body": "Bikes rent at the South Gate for ¥45 per 100 minutes with a ¥200 deposit. A full lap takes about 100 minutes; the South to West stretch is the best walking. Go up at sunset, and remember the winter gate closes at 20:00.",
+      "places": [
+        "wall",
+        "tower"
+      ]
+    },
+    {
+      "id": "g-museum",
+      "tag": "Xi'an · museums",
+      "title": "Getting into the Shaanxi History Museum",
+      "summary": "The free reservation that vanishes in minutes, and the alternatives when it does.",
+      "body": "Free tickets release five days ahead at 17:00 on the official WeChat account and are gone in minutes. The Tang mural gallery needs no booking and costs ¥270. If the main museum is full, the Qin-Han branch and the Shaanxi Archaeology Museum are easier.",
+      "places": [
+        "museum",
+        "qinhan",
+        "kg"
+      ]
+    },
+    {
+      "id": "g-tangnight",
+      "tag": "Xi'an · night",
+      "title": "The Tang night city",
+      "summary": "Lights, shows and the walk from the pagoda to Kaiyuan Square.",
+      "body": "The 1.5 km avenue from the Big Wild Goose Pagoda to Kaiyuan Square is free and lit from 18:00 to midnight. Weekends 20:00–21:00 are packed; walk south from the pagoda so the lights face you.",
+      "places": [
+        "bunye",
+        "furong",
+        "xym"
+      ]
+    },
+    {
+      "id": "g-night",
+      "tag": "Xi'an · night",
+      "title": "Xi'an after dark",
+      "summary": "The Muslim Quarter, the Bell Tower lights and where to eat late.",
+      "body": "Start at the Bell Tower around 18:00, walk into the Muslim Quarter, and finish at Yongxingfang or the South Gate. Most kitchens close by 23:00; the night market on Dongxinjie runs to 02:00.",
+      "places": [
+        "bunye",
+        "xa-huimin",
+        "bunye"
+      ]
+    },
+    {
+      "id": "g-huashan",
+      "tag": "Xi'an · Mount Hua",
+      "title": "Mount Hua in a day",
+      "summary": "Trains, cable cars, the winter closures and how long it really takes.",
+      "body": "High-speed trains reach Huashan North in 30 minutes, then a free shuttle to the base. In December the west cable car may close for inspection, leaving the north car up and down. Check before buying, and expect below zero on top.",
+      "places": [
+        "huashan"
+      ]
+    },
+    {
+      "id": "g-hotels",
+      "tag": "Xi'an · stay",
+      "title": "Where to stay in Xi'an",
+      "summary": "Inside the wall versus Qujiang, and what the price buys.",
+      "body": "Inside the wall puts the Muslim Quarter, the wall and the Bell Tower on foot; Qujiang is newer and closer to the pagoda and the night city. Business hotels run ¥300–500, the wall-view rooms ¥700 and up.",
+      "places": [
+        "tower",
+        "tower"
+      ]
+    },
+    {
+      "id": "g-hotspring",
+      "tag": "Xi'an · hot springs",
+      "title": "Xi'an's winter hot springs — Huaqing Yutang and Lintong",
+      "summary": "The Tang pools in Huaqing Palace are ruins. The 43 °C springs next door: 16 garden pools at Baojichi, a budget option in Lintong, prices and what to bring.",
+      "body": "Most people hunting for the “Huaqing hot springs” end up at the Tang bath ruins inside Huaqing Palace: the Haitang and Lianhua pools that Yang Guifei and Emperor Xuanzong used are behind railings now, and the foot bath at Xiangning Pool inside is ¥50 for ankles only. For a full soak in 43 °C spring water you go next door to Huaqing Yutang · Baojichi (华清御汤·宝积池温泉) or to a hot spring hotel in Lintong.\n\nBaojichi is a garden spa set against Mount Li and sharing a wall with the palace: 16 outdoor and half-covered pools scattered through the trees, free fruit, tea and silver-ear mushroom broth in the lounge, Dyson dryers in the changing room. It is at 38 Huaqing Road, Lintong — Metro Line 9 to Huaqingchi, Exit B, then 800 m on foot, 30–40 minutes by car from the city.",
+      "more": "Hours are 10:00–22:00 with last entry at 21:00; the carbonated pool runs 11:00–19:00 and in-room spring water is drawn daily from 19:00 to 00:30. Tickets are ¥159–268 online (Trip.com, Meituan, Qunar) against ¥395 at the gate; children 1.2–1.5 m pay ¥195, under 1.2 m free; a room with its own spring starts around ¥1,500 a night, suites ¥2,000–2,700.\n\nWith children or on a budget, Lintong Aegean Hot Spring (临潼爱琴海温泉, 8 Shaangu Avenue, Metro Line 9 Xihuayuan Exit B, 460 m) draws on the same 43 °C vein: 11:00–24:00 with last entry at 23:00, ¥138 for a full day, ¥99 mornings or evenings, ¥158 with the buffet, and free under 130 cm.\n\nSwimwear and a swim cap are compulsory at Chinese outdoor springs and costly on site, so bring them with a waterproof pouch, spare underwear, moisturiser and non-slip slippers, and carry your passport in case it is asked for. Weekday daytime tickets run ¥159–198 and weekends or the year-end reach ¥268, while hotel packages that include two Baojichi entries are often cheaper than buying separately — compare both before paying. The day works best as the warriors at 08:30, lunch in Lintong, Huaqing Palace from 14:00 for about 90 minutes, then a soak from 15:30 and back in the city by 20:00. Chang Hen Ge is dark from 1 to 23 December and reopens on the 24th; palace and show tickets are separate.",
+      "places": [
+        "bmy",
+        "hq",
+        "xa-lintong-mus"
+      ]
+    },
+    {
+      "id": "g-food",
+      "tag": "Xi'an · food",
+      "title": "What to eat in Xi'an",
+      "summary": "Paomo, biangbiang noodles, roujiamo and the lanes where locals eat them.",
+      "body": "Yangrou paomo (tear the bread yourself), biangbiang noodles, roujiamo and liangpi are the four to try. Dapiyuan and Sajinqiao are cheaper and better than the tourist end of the Muslim Quarter; a full meal runs ¥30–50.",
+      "places": [
+        "xa-huimin",
+        "xa-dapiyuan",
+        "xa-sajinqiao"
+      ]
+    },
+    {
+      "id": "g-delivery",
+      "tag": "Xi'an · daily",
+      "title": "Food delivery and convenience",
+      "summary": "Meituan and Ele.me, plus what to do when the app is Chinese-only.",
+      "body": "Meituan and Ele.me both work with Alipay, but the menus are Chinese — use the camera translation. Convenience stores (7-Eleven, FamilyMart) open early and take Alipay.",
+      "places": [
+        "tower"
+      ]
+    },
+    {
+      "id": "g-shopping",
+      "tag": "Xi'an · shopping",
+      "title": "What to bring home",
+      "summary": "Tea, calligraphy, terracotta copies and where not to overpay.",
+      "body": "Buy tea at a proper tea shop rather than the tourist streets, calligraphy supplies near the Beilin Museum, and terracotta figures at the museum shop. The Muslim Quarter's souvenirs are cheapest deep in the lanes.",
+      "places": [
+        "xicang",
+        "shijingli"
+      ]
+    },
+    {
+      "id": "g-work",
+      "tag": "Xi'an · business",
+      "title": "Working in Xi'an",
+      "summary": "Meeting etiquette, cards, hours and the practical side of a business stay.",
+      "body": "Meetings start on time and cards are exchanged with both hands. Bring your own translator or a Chinese-speaking colleague; English is thin outside international firms. Business hours run 9:00–18:00 with a long lunch.",
+      "places": [
+        "museum",
+        "dmg"
+      ]
+    },
+    {
+      "id": "g-bizhotel",
+      "tag": "Xi'an · business",
+      "title": "Business hotels and laowai-friendly desks",
+      "summary": "Which chains take foreign passports and what to check at check-in.",
+      "body": "All licensed hotels must register foreign guests, but smaller guesthouses sometimes refuse. Book international chains or well-reviewed hotels, and check that the booking accepts foreign passports.",
+      "places": [
+        "tower",
+        "dmg"
+      ]
+    },
+    {
+      "id": "g-scam",
+      "tag": "Xi'an · safety",
+      "title": "Scams and prices",
+      "summary": "The tea-house scam, unmarked stalls and how to keep the bill honest.",
+      "body": "Refuse invitations to a 'tea ceremony' from friendly strangers — that is the classic scam. Confirm prices before ordering at unmarked stalls, and use DiDi rather than unlicensed cars at stations.",
+      "places": [
+        "xa-huimin",
+        "xa-dapiyuan"
+      ]
+    },
+    {
+      "id": "g-winter",
+      "tag": "Xi'an · season",
+      "title": "Xi'an in December",
+      "summary": "Temperatures, smog, closures and what stays open.",
+      "body": "Days run 0–8 °C, dry and often hazy. Museums close Mondays, the wall closes at 20:00, and the Tang shows wind down. It is the quietest month for the warriors and the cheapest for hotels.",
+      "places": [
+        "wall",
+        "bmy",
+        "furong"
+      ]
+    },
+    {
+      "id": "g-exit",
+      "tag": "Xi'an · departure",
+      "title": "Leaving Xi'an",
+      "summary": "Airport timing, tax refunds and the last bowl of noodles.",
+      "body": "Allow 45 minutes to the airport by taxi and two hours before an international flight. Tax refunds need the forms and the goods at the airport counter; keep receipts above ¥500.",
+      "places": [
+        "bmy",
+        "wall"
+      ]
+    },
+    {
+      "id": "g-luoyang",
+      "tag": "Xi'an · day trip",
+      "title": "Luoyang by high-speed rail",
+      "summary": "Longmen Grottoes in a day, with train times and ticket booking.",
+      "body": "Trains take 90 minutes from Xi'an North to Luoyang Longmen; the grottoes are 10 minutes from the station by shuttle. Book the return on 12306 the day before, and allow four hours at the caves.",
+      "places": [
+        "pagoda"
+      ]
+    },
+    {
+      "id": "g-localwalk",
+      "tag": "Xi'an · walk",
+      "title": "A local walk inside the wall",
+      "summary": "Three hours through lanes, markets and temples that tourists skip.",
+      "body": "Start at Guangjizhe, walk the Taiyangmiao Gate lane, cut through Dapiyuan for lunch, then the City God Temple and Fenxiang. Three hours, no tickets, and the city as residents use it.",
+      "places": [
+        "taiyangmiaomen",
+        "laocaichang",
+        "xa-chenghuang"
+      ]
+    },
+    {
+      "id": "g-hiddenxian",
+      "tag": "Xi'an · hidden",
+      "title": "Xi'an with no crowds",
+      "summary": "Ruins, parks and small museums that stay empty.",
+      "body": "Weiyang Palace, the Tang Heavenly Altar, Mingde Gate and Muta Temple are free, central and almost empty. Go at sunset; the light on the rammed earth is the reason.",
+      "places": [
+        "xa-weiyang",
+        "xa-tiantan",
+        "xa-mingde",
+        "xa-muta"
+      ]
+    },
+    {
+      "id": "g-outer",
+      "tag": "Xi'an · day trips",
+      "title": "Day trips from Xi'an",
+      "summary": "Huxian, Lantian, Qianling and how to reach them without a tour.",
+      "body": "Buses from Chengbei and the metro lines 9 and 14 reach most sites; Huxian and Lantian need a taxi from the bus station. A car for the day costs ¥400–600 and saves hours.",
+      "places": [
+        "hq",
+        "qianling",
+        "famensi"
+      ]
+    },
+    {
+      "id": "g-chengdu",
+      "tag": "Xi'an · overnight",
+      "title": "Xi'an to Chengdu",
+      "summary": "The high-speed line, times and how to combine the two cities.",
+      "body": "Trains take three to four hours from Xi'an North to Chengdu East. Booking two nights in Chengdu works well after three in Xi'an; the 12306 app takes foreign cards.",
+      "places": [
+        "bmy",
+        "tower"
+      ]
+    },
+    {
+      "id": "sh-g-pvg",
+      "tag": "Shanghai · arrival",
+      "title": "Pudong and Hongqiao airports to the city",
+      "summary": "Metro, maglev, taxi times and fares from both airports.",
+      "body": "From Pudong, the maglev reaches Longyang Road in 8 minutes (¥50), and Line 2 continues to People's Square in 45 minutes (¥7). A taxi to the Bund is ¥180–220 and 50 minutes. Hongqiao is 30 minutes on Line 2.",
+      "places": [
+        "sh-waidan",
+        "sh-lujiazui"
+      ]
+    },
+    {
+      "id": "sh-g-pay",
+      "tag": "Shanghai · money",
+      "title": "Paying in Shanghai",
+      "summary": "Alipay, cards and the places that still want cash.",
+      "body": "Alipay with a foreign card covers almost everything, with a 3% fee above ¥200. Cards work in hotels and malls; markets, temples and small restaurants prefer Alipay or cash.",
+      "places": [
+        "sh-yuyuan",
+        "sh-waidan"
+      ]
+    },
+    {
+      "id": "sh-g-esim",
+      "tag": "Shanghai · phone",
+      "title": "Data and apps in Shanghai",
+      "summary": "eSIM, what is blocked and the apps that actually work.",
+      "body": "A travel eSIM keeps Google and Kakao reachable; a local SIM does not. DiDi inside Alipay, Amap for navigation and a translation app cover most situations.",
+      "places": [
+        "sh-waidan"
+      ]
+    },
+    {
+      "id": "sh-g-metro",
+      "tag": "Shanghai · metro",
+      "title": "The Shanghai metro",
+      "summary": "Lines, fares, the one-day pass and the stops for each district.",
+      "body": "Twenty lines and fares of ¥3–9; the one-day pass is ¥18 and pays off after four rides. Line 2 links both airports through People's Square and Lujiazui, and Line 10 covers the Concession.",
+      "places": [
+        "sh-waidan",
+        "sh-lujiazui"
+      ]
+    },
+    {
+      "id": "sh-g-rail",
+      "tag": "Shanghai · trains",
+      "title": "Trains from Shanghai",
+      "summary": "Booking on 12306, the stations and the day trips worth taking.",
+      "body": "12306 takes foreign cards and passports; collect or scan in at Hongqiao or Shanghai station. Suzhou is 25 minutes and Hangzhou 45–60, both easy day trips.",
+      "places": [
+        "sh-suzhou",
+        "sh-hangzhou"
+      ]
+    },
+    {
+      "id": "sh-g-taxi",
+      "tag": "Shanghai · taxis",
+      "title": "Taxis and DiDi in Shanghai",
+      "summary": "Fares, the airport queue and how to avoid being taken the long way.",
+      "body": "Metered taxis start at ¥16; a cross-town ride is ¥40–60. Use DiDi or the official taxi rank — never the touts inside the terminal.",
+      "places": [
+        "sh-waidan",
+        "sh-hongqiao"
+      ]
+    },
+    {
+      "id": "sh-g-bund",
+      "tag": "Shanghai · Bund",
+      "title": "The Bund, morning and night",
+      "summary": "Where to stand, when the lights come on and the quieter north end.",
+      "body": "Sunset is 16:55 in December and the lights come on around 17:30. The north Bund and the Waibaidu bridge are quieter than the Nanjing Road end, and the ¥2 ferry crosses to Lujiazui.",
+      "places": [
+        "sh-waidan",
+        "sh-waibaidu",
+        "sh-beiwaitan"
+      ]
+    },
+    {
+      "id": "sh-g-disney",
+      "tag": "Shanghai · Disney",
+      "title": "Shanghai Disneyland",
+      "summary": "Tickets, opening times, the app and whether to pay for priority.",
+      "body": "Tickets run ¥475–799 by date; December weekends are peak. Opening time changes daily, so check the official calendar and buy on the app. Arrive 45 minutes before opening for the rope drop.",
+      "places": [
+        "sh-disney"
+      ]
+    },
+    {
+      "id": "sh-g-museum",
+      "tag": "Shanghai · museums",
+      "title": "Shanghai's museums, free and paid",
+      "summary": "Which are free, which need booking, and the Monday closures.",
+      "body": "Shanghai Museum East is free with no booking and closed Tuesdays; the main building is closed Mondays. The History Museum, Natural History Museum and PSA all need a day's planning around Monday closures.",
+      "places": [
+        "sh-museum",
+        "sh-histmus",
+        "sh-psa"
+      ]
+    },
+    {
+      "id": "sh-g-french",
+      "tag": "Shanghai · walk",
+      "title": "The French Concession on foot",
+      "summary": "A four-hour walk through Wukang, Anfu, Yongkang and Sinan.",
+      "body": "Start at Wukang Mansion, walk Anfu Road to Wukang Road, cut to Yongkang for coffee and finish at Sinan Mansions. Four hours with stops, all free, and best before 11:00.",
+      "places": [
+        "sh-wukang",
+        "sh-yongkang",
+        "sh-yuyuanlu"
+      ]
+    },
+    {
+      "id": "sh-g-stay",
+      "tag": "Shanghai · stay",
+      "title": "Where to stay in Shanghai",
+      "summary": "Bund, People's Square, Jing'an or Pudong, and what each costs.",
+      "body": "The Bund and People's Square put the sights on foot; Jing'an is quieter with better food; Pudong is for business. Expect ¥500–800 for a good four-star, more during fairs at Hongqiao.",
+      "places": [
+        "sh-waidan",
+        "sh-jingan"
+      ]
+    },
+    {
+      "id": "sh-g-work",
+      "tag": "Shanghai · business",
+      "title": "Business in Shanghai",
+      "summary": "Meetings, cards, WeChat and the practical side of a work trip.",
+      "body": "WeChat is the business channel — add colleagues there, not by email. Meetings are punctual, cards exchanged with both hands, and a gift from home is welcome. NECC fairs double hotel prices.",
+      "places": [
+        "sh-hongqiao",
+        "sh-lujiazui"
+      ]
+    },
+    {
+      "id": "sh-g-hidden",
+      "tag": "Shanghai · hidden",
+      "title": "Shanghai without the crowds",
+      "summary": "Lanes, parks and small museums that stay quiet.",
+      "body": "Wuyuan Road, Jianguo West Road, M50 on a weekday, the West Bund on a Monday-free morning, and Qibao before 9:00. All free and all within the metro.",
+      "places": [
+        "sh-wuyuan",
+        "sh-m50",
+        "sh-qibao"
+      ]
+    },
+    {
+      "id": "g-qd-airport",
+      "tag": "Qingdao · arrival",
+      "title": "Jiaodong Airport to the city",
+      "summary": "Metro Line 8, airport buses and taxis, with times and fares.",
+      "body": "All international flights use Jiaodong International Airport, 40 km northwest of downtown. Metro Line 8 runs to Qingdao North Station in 30 minutes (¥7–8) and connects to Line 3 for May Fourth Square in about 50 minutes; it operates 05:30–22:30. Airport buses reach downtown hotels in an hour for ¥25–30, and a taxi or DiDi takes 50–60 minutes for ¥240–280. Line 8 is the most reliable by day; a taxi is easier with luggage or a late arrival."
+    },
+    {
+      "id": "g-qd-metro",
+      "tag": "Qingdao · transport",
+      "title": "Qingdao metro and buses",
+      "summary": "Which line goes where, fares and how to pay.",
+      "body": "Lines 1 and 3 link Qingdao Station and the old town; Line 2 runs through May Fourth Square, Taidong and Shilaoren; Line 4 reaches Laoshan's Dahedong gate; Line 11 serves Beijiushui and Yangkou; Line 13 covers Huangdao; Line 8 connects the airport and North Station. Fares are ¥2–8 by distance, paid by QR code (Qingdao Metro app or Alipay) or a transit card. Buses cost ¥1–2 and accept Alipay QR, but stop names are in Chinese only, so pin them in a map app first."
+    },
+    {
+      "id": "g-qd-stations",
+      "tag": "Qingdao · transport",
+      "title": "Qingdao Station vs North Station",
+      "summary": "Which station for the old town and which for high-speed rail.",
+      "body": "Qingdao Station sits at the south edge of the old town, five minutes from the pier and Zhongshan Road, but fewer trains stop there. Qingdao North Station handles most high-speed services to Beijing, Shanghai and Jinan; Lines 1, 3 and 8 connect it, and Line 3 reaches Qingdao Station in 20 minutes. Book on 12306 with your passport and show the passport at the gate; no paper ticket is needed."
+    },
+    {
+      "id": "g-qd-beer",
+      "tag": "Qingdao · food",
+      "title": "Tsingtao beer: museum, street and what to order",
+      "summary": "The ¥60 museum ticket, Dengzhou Road draught beer and the difference between yuanjiang and chunsheng.",
+      "body": "The Tsingtao Beer Museum occupies the 1903 brewery. The ¥60 adult ticket covers halls A and B plus one small glass each of yuanjiang (unfiltered) and chunsheng (filtered) with beer nuts. In November–April it is open 08:30–17:30 with last entry at 16:30, and real-name booking on WeChat is the norm. Dengzhou Road outside is lined with draught-beer halls; a litre of 'zhapi' costs ¥20–40. Order yuanjiang first, and eat before you drink."
+    },
+    {
+      "id": "g-qd-seafood",
+      "tag": "Qingdao · food",
+      "title": "Seafood: buy at the market, cook next door",
+      "summary": "Yingkou Road and Tuandao markets, prices by weight and cooking fees.",
+      "body": "Locals buy seafood at Yingkou Road or Tuandao market and have a nearby kitchen cook it. Clams, abalone, crab and prawns are sold live; ask the price per 500 g before it goes on the scale, and watch the weighing. Cooking costs ¥10–20 a plate. Stalls deeper inside the market are 20–30% cheaper than the entrance. Pay with Alipay so the record stays; winter oysters and clams are the best value."
+    },
+    {
+      "id": "g-qd-nightmarket",
+      "tag": "Qingdao · food",
+      "title": "Taidong and Licun night markets",
+      "summary": "Where to eat late, what it costs and how to avoid trouble.",
+      "body": "Taidong Pedestrian Street is the liveliest quarter, with stalls from about 19:00 selling skewers, seafood, pancakes and fruit for ¥10–30; it is five minutes from Taidong metro station on Line 2. Licun night market in the north is cheaper and more local, open to about 23:00. Check prices before ordering at stalls without a menu, pick busy stalls for turnover, and keep bags in front of you."
+    },
+    {
+      "id": "g-qd-snacks",
+      "tag": "Qingdao · food",
+      "title": "Pichaiyuan and Qingdao breakfast",
+      "summary": "A food lane trading since 1902, and where locals eat in the morning.",
+      "body": "Pichaiyuan is a narrow lane off Zhongshan Road trading since 1902: grilled seafood, potstickers (guotie), pancakes and beer, busiest after 18:00. For breakfast, the lanes around Tuandao and Yingkou Road markets have dumplings, congee and soy milk for ¥5–10, and hulatang, a thick peppery soup, is the local staple. Prices drop 20–30% once you walk past the first stalls."
+    },
+    {
+      "id": "g-qd-oldtown",
+      "tag": "Qingdao · sights",
+      "title": "The old town in half a day",
+      "summary": "Pier, cathedral, Signal Hill and Little Fish Hill in a 4 km walk.",
+      "body": "Walk Qingdao Station → Zhanqiao Pier → Zhongshan Road → St. Michael's Cathedral → Signal Hill → Little Fish Hill. It is about 4 km and four hours; start at 09:00 and lunch on Zhongshan Road. The pier is best at sunrise or after 17:00, and gulls gather from November to March. Signal Hill's rotating lookout closes its ticket desk at 16:00, and Little Fish Hill frames the No.1 beach on one side and the old town on the other."
+    },
+    {
+      "id": "g-qd-badaguan",
+      "tag": "Qingdao · sights",
+      "title": "Badaguan and the beaches",
+      "summary": "Villa lanes, Huashi Lou and the No.1 and No.2 beaches.",
+      "body": "Badaguan is a residential district of some 200 villas from the 1920s–30s on eight tree-lined streets, with little traffic and good walking. Huashi Lou (¥8.5), Princess House and Butterfly House (¥20 each) open their interiors; the rest are private. The southern edge drops to No.2 beach and a cliff path, and Taiping Cape to the east is a sunset spot. Swimming is only allowed in July–September."
+    },
+    {
+      "id": "g-qd-laoshan",
+      "tag": "Qingdao · sights",
+      "title": "Laoshan: choosing one of five routes",
+      "summary": "Taiqing, Yangkou, Huayan, Beijiushui and Jufeng, and why one a day.",
+      "body": "Laoshan's five routes have separate gates tens of kilometres apart and separate tickets, so pick one route a day. Taiqing (¥130 high season, ¥100 winter) is the classic: sea, Taoist temple and the coast road; Yangkou (¥90/¥60) has peaks over a beach; Beijiushui (¥90) is a stream valley; Jufeng (¥120) is the main-peak climb; Huayan is a temple valley. Winter hours end at 17:00 with last entry at 16:00, and cable cars stop selling around 16:00."
+    },
+    {
+      "id": "g-qd-huangdao",
+      "tag": "Qingdao · sights",
+      "title": "Huangdao and the west coast",
+      "summary": "Golden Sand Beach, the film studios and quiet resorts.",
+      "body": "Huangdao, the West Coast New Area, is 50–60 minutes from downtown via Line 1 and Line 13. Golden Sand Beach runs 3.5 km and has the best sand in Qingdao; Oriental Movie Metropolis has studios open on tours; Tangdao Bay and City Balcony are seafront walks. Hotels are cheaper and quieter than downtown, which suits business stays, but give the area a full day rather than combining it with the old town."
+    },
+    {
+      "id": "g-qd-winter",
+      "tag": "Qingdao · season",
+      "title": "Qingdao in December",
+      "summary": "4–7°C days, a colder wind, gulls and a 17:20 sunset.",
+      "body": "December days run 4–7°C with nights at -1 to 3°C, and the sea wind makes it feel 3–5°C colder; hat, gloves and a scarf are essential on the coast. The reward is gulls: from November to March they gather at the pier and No.1 beach, closest between 08:00 and 10:00. Sunset is at 17:20, so finish outdoor plans by 16:40 and watch the lights come on at May Fourth Square."
+    },
+    {
+      "id": "g-qd-business",
+      "tag": "Qingdao · business",
+      "title": "Doing business in Qingdao",
+      "summary": "Chengyang and Shibei bases, exhibition venues and fapiao.",
+      "body": "Qingdao has a large Korean business community, concentrated in Chengyang and Shibei, with Korean restaurants, marts and clinics; Line 1 reaches downtown in 40 minutes. Exhibitions run at the Qingdao International Convention Centre (Line 2, Miaoling Road) and Hongdao Expo. Ask for a fapiao (发票) before paying with '可以开发票吗？' and give the company name and tax number; pre-approve corporate cards for overseas use."
+    },
+    {
+      "id": "g-qd-hotel",
+      "tag": "Qingdao · stay",
+      "title": "Where to stay in Qingdao",
+      "summary": "Old town, the eastern business district or Huangdao.",
+      "body": "The old town (Shinan) puts the pier, Zhongshan Road and the cathedral within walking distance; boutique conversions run about ¥350 for three stars. The eastern district around May Fourth Square is the business area, with high-rises at ¥400–800 and easy Metro Lines 2 and 3. Huangdao is cheaper and quieter but an hour out; Chengyang suits Korean-business trips. Weekend and summer rates rise early."
+    },
+    {
+      "id": "g-qd-2n3d",
+      "tag": "Qingdao · itinerary",
+      "title": "Qingdao in two or three days",
+      "summary": "Old town, Laoshan and the beaches, with airport timing.",
+      "body": "Two nights: arrive in the afternoon for the pier, Zhongshan Road and the cathedral; next morning Signal Hill and Little Fish Hill, the beer museum after lunch, Taidong market in the evening; last morning Badaguan and No.1 beach before the airport. Three nights adds a full day at Laoshan (Taiqing or Yangkou) and half a day at Huangdao or May Fourth Square. Metro Lines 1, 2, 3, 4 and 13 cover most of it; Laoshan needs a bus or taxi from the metro."
+    },
+    {
+      "id": "g-yt-airport",
+      "tag": "Yantai · arrival",
+      "title": "Penglai Airport to the city",
+      "summary": "Airport buses, taxis and late arrivals.",
+      "body": "Yantai Penglai International Airport is 40 km west of downtown. Airport buses run to Yantai Station, Nanshan and the development zone in about an hour for ¥20–25; a taxi or DiDi to Zhifu takes 50 minutes for about ¥200. Yantai has no metro, so from the city you continue by bus (¥1–2) or DiDi. With luggage, the bus into town plus a short taxi is the cheapest reliable combination."
+    },
+    {
+      "id": "g-yt-city",
+      "tag": "Yantai · transport",
+      "title": "Getting around without a metro",
+      "summary": "Buses, DiDi and the coastal walking route.",
+      "body": "Yantai has no subway. City buses cost ¥1–2 and accept Alipay QR; DiDi rides within the centre cost ¥10–20. Most sights line the coast: Yantai Hill → Chaoyang Street → Suocheng → Binhai Square → No.1 beach → Moon Bay → Fisherman's Wharf can be walked and bussed in a day. Allow extra time on the coastal road in the evening, and use taxis for the airport, Penglai and Longkou."
+    },
+    {
+      "id": "g-yt-penglai-go",
+      "tag": "Yantai · transport",
+      "title": "Getting to Penglai Pavilion",
+      "summary": "Bus or taxi times, and a workable day plan.",
+      "body": "Penglai Pavilion is 70 km west of Zhifu: about 1 hour 30 by bus or 1 hour by taxi (¥180–220). A day trip works as 08:00 departure, 09:30 at the pavilion, lunch, the water city and Dengzhou Museum, 15:30 back, 17:00 in Zhifu. The ticket desk closes at 17:00 and the site at 18:00. Staying a night in Penglai adds the sunrise at Eight Immortals and the old town, and shortens the ferry ride to Changdao."
+    },
+    {
+      "id": "g-yt-seafood",
+      "tag": "Yantai · food",
+      "title": "Yantai seafood",
+      "summary": "Jiutian market, Fisherman's Wharf and paying by weight.",
+      "body": "Yantai seafood is cheap and fresh. Jiutian market is the wholesale fish market, busiest from 06:00 to 09:00 when the boats come in. Fisherman's Wharf has the atmosphere but higher prices; Nanhong Street and back-street restaurants are 20–30% cheaper. Oysters, clams, abalone and sea cucumber are best in winter. Ask the price per 500 g, watch the scale, and pay by Alipay so the record stays."
+    },
+    {
+      "id": "g-yt-nightmarket",
+      "tag": "Yantai · food",
+      "title": "Yantai night markets",
+      "summary": "Nanhong Street, the student street and Xingfu market.",
+      "body": "Nanhong Street is the downtown food lane, with seafood grills, noodles and dumplings and outdoor tables in the evening. Yanda student street by Yantai University is cheaper and runs late, and Xingfu night market in Zhifu adds goods and fruit to the food. Check prices at stalls without menus and choose busy stalls with visible cooking."
+    },
+    {
+      "id": "g-yt-wine",
+      "tag": "Yantai · food",
+      "title": "Yantai wineries",
+      "summary": "Changyu's museum and the Penglai and development-zone wineries.",
+      "body": "Yantai is where Chinese wine began: Changyu, founded in 1892, runs the Wine Culture Museum in Zhifu (¥60) with cellars, old presses and a tasting. In the development zone, Castel and Reina Castle offer vineyard tours and tastings for about ¥80; Penglai has Junding, Guobin and Sugelan. Harvest is September–October, the best time to see the vineyards. Wineries are spread out, so use a car or taxi."
+    },
+    {
+      "id": "g-yt-zhifu",
+      "tag": "Yantai · sights",
+      "title": "Zhifu in half a day",
+      "summary": "Yantai Hill, Chaoyang Street and Suocheng in a 4 km walk.",
+      "body": "Yantai Hill is where the city began: a Ming beacon, 16 foreign consulates and a lighthouse over the harbour, free to enter. Below, Chaoyang Street was the treaty-port shopping street and Suocheng the Ming garrison lanes; both now mix old façades with cafés and workshops, and both are best after dark. Walk on to Binhai Square and No.1 beach for a 4 km half day."
+    },
+    {
+      "id": "g-yt-yangmadao",
+      "tag": "Yantai · sights",
+      "title": "Yangma Island in a loop",
+      "summary": "An 18 km coastal road, beaches and the Qin horse legend.",
+      "body": "Yangma Island is linked to the coast east of Yantai by road. Legend says Qin Shi Huang kept horses here, and an 18 km coastal loop passes beaches, cliffs and fishing villages. Public transport on the island is sparse, so hire a bike at the bridge or take a car; a car takes 40 minutes, a bike about two hours. The east beach is the sunrise spot, and entry to the island is free."
+    },
+    {
+      "id": "g-yt-penglai",
+      "tag": "Yantai · sights",
+      "title": "A day at Penglai Pavilion",
+      "summary": "The ¥100 two-day ticket, the water city and what else is nearby.",
+      "body": "Penglai Pavilion is a Song-dynasty pavilion on a sea cliff, the starting point of the maritime silk road and the Eight Immortals legend. The ¥100 adult ticket is valid for two days and includes the Water City, the Qi Jiguang memorial and Dengzhou Museum; over-60s enter free. It is open 08:00–18:00 with ticket sales ending at 17:00, so arrive in the morning. Nearby are Eight Immortals (¥80), Three Immortals Mountain (¥120) and the Ocean Polar World."
+    },
+    {
+      "id": "g-yt-changdao",
+      "tag": "Yantai · sights",
+      "title": "Changdao in two days",
+      "summary": "Ferries from Penglai, the cliffs at Jiuzhangya and island guesthouses.",
+      "body": "Changdao is an island group 40 minutes by ferry from Penglai Port, with a separate island entry ticket. Jiuzhang Cliff is the highlight: 70 m of layered rock with a walkway at its foot. Crescent Bay is a pebble beach of wave-rounded stones, and Fengshan gives a 360-degree view. Fisherman guesthouses cost about ¥200 a night with seafood meals. Winter ferries are fewer, so take a morning boat in and a midday boat out."
+    },
+    {
+      "id": "g-yt-winter",
+      "tag": "Yantai · season",
+      "title": "Yantai in December",
+      "summary": "3–6°C days, a hard coastal wind and a 17:15 sunset.",
+      "body": "December days run 3–6°C with nights below freezing, and the coastal wind cuts far lower; a windproof jacket, gloves and a hat are necessary. Penglai Pavilion and Yantai Hill are quieter and clearer than in summer. Sunset is at 17:15, so end outdoor plans by 16:30 and watch the lights at Binhai Square and Moon Bay. Winter ferries to Changdao are reduced, and museums mostly close on Mondays."
+    },
+    {
+      "id": "g-yt-business",
+      "tag": "Yantai · business",
+      "title": "Doing business in Yantai",
+      "summary": "Development-zone and Zhifu bases, the expo centre and fapiao.",
+      "body": "Yantai has a large Korean business presence, mainly in the development zone and Zhifu, with Korean restaurants and shops and good access to the airport and port. Exhibitions run at the Yantai International Expo Centre in Laishan; hotel rates rise during fairs. Ask for a fapiao before paying, and check that the hotel invoice carries your company name. Pre-approve corporate cards for overseas payment."
+    },
+    {
+      "id": "g-yt-hotel",
+      "tag": "Yantai · stay",
+      "title": "Where to stay in Yantai",
+      "summary": "Zhifu, Laishan, the development zone or Penglai.",
+      "body": "Zhifu puts Yantai Hill, Chaoyang Street and Nanhong Street within walking distance, with three-star rooms around ¥320. Laishan is the newer district near the university, Fisherman's Wharf and the Grand Theatre. The development zone suits Korean-business trips and the airport, and Penglai is worth a night for the pavilion and the Changdao ferry."
+    },
+    {
+      "id": "g-yt-2n3d",
+      "tag": "Yantai · itinerary",
+      "title": "Yantai in two or three days",
+      "summary": "City, Penglai and the islands in two workable routes.",
+      "body": "Two nights: day one in Zhifu (Yantai Hill, Chaoyang Street, Suocheng, Binhai Square), day two at Penglai Pavilion, the Water City and Dengzhou Museum, day three Yangma Island or the Fisherman's Wharf and beach before flying. Three nights adds a night in Penglai and a day on Changdao, or the development-zone wineries. Penglai and Changdao are west, Yangma Island east, so do not combine them in one day."
+    },
+    {
+      "id": "g-yt-golf-onsen",
+      "tag": "Yantai · itinerary",
+      "title": "Golf and hot springs",
+      "summary": "Courses in Longkou and Laishan, and the springs at Cishan and Kunlong.",
+      "body": "Yantai pairs golf with hot springs. Nanshan Golf Club in Longkou has 27 holes among hills and lakes, and the Laishan course is closest to the city; green fees and carts are separate and weekend slots go early. Hot springs include Cishan, Kunlong and Tangbo, with outdoor and indoor pools and rooms for ¥150–250. In winter, tee off in the morning and take the springs after the round."
+    },
+    {
+      "id": "g-entry",
+      "tag": "Xi'an · arrival",
+      "title": "China's 30-day visa-free entry and the online arrival card — Xi'an airport",
+      "summary": "Korea's visa-free entry now runs to 31 December 2028. The 30-day count, the free NIA arrival card (and the fake sites), and the T5 entry steps at Xi'an Xianyang.",
+      "body": "China extended visa-free entry for Korean and 48 other ordinary passports to 31 December 2028: business, tourism, visiting family or friends, exchange and transit for up to 30 days (announced 1 December 2026; the Seoul embassy notice followed on the 2nd). The stay is counted from the day after you enter — arrive on 11 December and day 30 is 10 January, so do not book the flight home for the last night. The passport must be ordinary and valid for the length of the stay; emergency and temporary passports cannot use the waiver, and work, study and news reporting need a visa. An invitation letter, return ticket and hotel booking are worth carrying.\n\nSince 20 November 2025 the arrival card can be filed online before you fly, free, through s.nia.gov.cn/ArrivalCardFillingPC/ (mobile: /ArrivalCardFillingPhone/), the NIA 12367 app, the WeChat or Alipay mini program, or the QR posted at the airport. In December 2025 the National Immigration Administration warned about copycat sites that charge a fee. Submit once your flights and first hotel are fixed — the form accepts an arrival date from today up to three months ahead — then keep the QR receipt as a PDF, an email and a screenshot, because one card covers one entry and a re-entry needs a new one. Seven groups are exempt (permanent residence, group visas and group visa-free entry, 24-hour direct transit that stays airside, cruise round trips, e-channel, foreign crew); individual visa-free travellers are not.",
+      "more": "Xi'an Xianyang (XIY) handles every international flight at T5, open since 20 February 2025. Follow Arrivals to the immigration hall: fingerprints and a photo for visitors aged 14–70, then the officer — return ticket and hotel booking if asked — then check the entry stamp. The automated e-channel leaves no stamp, so print a slip from the machine in the hall if you use it. Customs allows ¥20,000 in cash and US$5,000, declared on the red channel. Out of baggage claim, the GTC level holds Metro Line 14 (Airport T5, roughly 06:04–22:24; ¥7 to Xi'an North, about ¥8 to the Bell Tower with a Line 2 change).\n\nHotels register guests from the passport at check-in; staying at a friend's home means registering at the local police station within 24 hours. The Shaanxi Inbound Service desk on the T5 arrivals level helps with SIM cards and payments, and the NIA hotline 12367 answers in English. More than 30 days needs a visa or a stay permit from the public security exit-entry office.",
+      "places": [
+        "bmy",
+        "wall",
+        "tower"
+      ]
+    },
+    {
+      "id": "g-rail",
+      "tag": "Xi'an · trains",
+      "title": "Booking China's 12306 rail with a passport and Xi'an's 3 stations",
+      "summary": "Passport verification on Railway 12306 (3–5 business days if manual), the 15-day booking window, refund fees, manual passport gates, and telling Xi'an North, Xi'an, and Xi'an East apart.",
+      "body": "Railway 12306 (铁路12306, available in English) is the official booking app and site with no agency fees and standard refund rules. Bookings open 15 days ahead including departure day, and ticket sales and changes run 05:00–01:00 daily (05:00–23:30 on Tuesdays), while lookups and refunds run 24 hours.\n\nForeign passports must pass real-name verification before payment. Enter your surname and given names exactly as printed on the machine-readable line of your passport. If automatic matching fails and you upload a passport photo plus a selfie holding it, manual review usually takes 3–5 business days—register at least a week before departure, or verify in person at a Chinese station ticket counter.\n\nRefund fees depend on time before departure: free at 8+ days, 5% between 48 hours and 8 days, 10% at 24–48 hours, and 20% under 24 hours (minimum ¥2). Since 2 February 2026, official 12306 e-paid tickets cancelled within 30 minutes of purchase and at least 4 hours before departure qualify for one free refund per day (excluding changed or waitlisted tickets). One change is allowed per ticket.\n\nYour passport is your ticket—no paper printout is needed. If an automated e-gate cannot scan a foreign passport, use the staffed manual lane (人工通道) and arrive 45–60 minutes early. In Xi'an, check the exact station name on your ticket: Xi'an North (西安北, Metro 2/4/14) handles most high-speed trains, Xi'an (西安, Metro 4) sits by the city wall for conventional and regional trains, and Xi'an East (西安东, opened 30 June 2026) serves Wuhan, Shiyan, Yan'an, and Ankang routes."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many days do Xi'an and Shanghai need?",
+      "a": "Three in Xi'an for the city, Lintong and a mountain day; two to three in Shanghai for the Bund, Pudong and the Concession. They are 5–6 hours apart by high-speed train."
+    },
+    {
+      "q": "Do I need a visa?",
+      "a": "Korean passports currently enter visa-free for up to 30 days for tourism and business. The rule changes, so confirm before booking."
+    },
+    {
+      "q": "Does Alipay really charge 3%?",
+      "a": "Only on the amount above ¥200 per payment. A ¥300 payment costs ¥3 extra; a ¥150 payment costs nothing."
+    },
+    {
+      "q": "Can I book the Terracotta Warriors on arrival?",
+      "a": "Only if the day is not sold out — book a timed slot with your passport a few days ahead, especially in holidays."
+    },
+    {
+      "q": "Is Google Maps usable in China?",
+      "a": "Poorly. Use Amap (Gaode) or Apple Maps, and save an offline map. A foreign eSIM keeps Google reachable."
+    },
+    {
+      "q": "How cold is December?",
+      "a": "Xi'an 0–8 °C and dry; Shanghai 5–12 °C and damp. Both need a proper coat, and Xi'an needs gloves for Mount Hua."
+    },
+    {
+      "q": "Which city first?",
+      "a": "Fly into Xi'an, take the high-speed train to Shanghai and fly out — it saves a return leg and gives the trip an arc."
+    },
+    {
+      "q": "Is tap water safe?",
+      "a": "Not for drinking. Hotels provide bottles; convenience stores sell water for ¥2–3."
+    },
+    {
+      "q": "How long do Qingdao and Yantai need?",
+      "a": "Two to three days each. Qingdao: old town, Laoshan and a Huangdao beach day. Yantai: Zhifu, Penglai Pavilion and, with a night, Changdao."
+    },
+    {
+      "q": "Do Qingdao and Yantai have a metro?",
+      "a": "Qingdao has Lines 1, 2, 3, 4, 8, 11 and 13. Yantai has no metro; use buses and DiDi."
+    }
+  ],
+  "sos": [
+    {
+      "number": "110",
+      "label": "Police",
+      "note": "English support is limited; the hotel can interpret."
+    },
+    {
+      "number": "120",
+      "label": "Ambulance",
+      "note": "Say 'jijiu' for emergency medical help."
+    },
+    {
+      "number": "119",
+      "label": "Fire",
+      "note": "Also handles rescue."
+    },
+    {
+      "number": "12308",
+      "label": "China consular protection hotline",
+      "note": "For lost passports and emergencies involving foreign nationals' consulates."
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Hello",
+      "local": "你好",
+      "say": "Nǐ hǎo"
+    },
+    {
+      "en": "How much is this?",
+      "local": "多少钱",
+      "say": "Duōshǎo qián"
+    },
+    {
+      "en": "No chilli, please",
+      "local": "不要辣",
+      "say": "Bùyào là"
+    },
+    {
+      "en": "Where is the metro?",
+      "local": "地铁站在哪里",
+      "say": "Dìtiě zhàn zài nǎlǐ"
+    },
+    {
+      "en": "Please help me",
+      "local": "请帮帮我",
+      "say": "Qǐng bāng bāng wǒ"
+    }
   ]
- ],
- "budgetDefault": {
-  "nights": 2,
-  "hotel": 420,
-  "food": 180,
-  "move": 40,
-  "people": 2
- },
- "cats": [
-  {
-   "key": "heritage",
-   "name": "Heritage & museums"
-  },
-  {
-   "key": "nature",
-   "name": "Mountains, parks & shows"
-  },
-  {
-   "key": "cafe",
-   "name": "Cafés & lanes"
-  },
-  {
-   "key": "art",
-   "name": "Art & markets"
-  },
-  {
-   "key": "outer",
-   "name": "Day trips & business"
-  },
-  {
-   "key": "theme",
-   "name": "Theme parks & family"
-  }
- ],
- "areas": [
-  {
-   "key": "xa-city",
-   "name": "Xi'an · inside the wall"
-  },
-  {
-   "key": "xa-qujiang",
-   "name": "Xi'an · Qujiang"
-  },
-  {
-   "key": "xa-north",
-   "name": "Xi'an · north & Daming Palace"
-  },
-  {
-   "key": "xa-east",
-   "name": "Xi'an · east & Lintong"
-  },
-  {
-   "key": "xa-south",
-   "name": "Xi'an · south & Qinling"
-  },
-  {
-   "key": "xa-west",
-   "name": "Xi'an · west & Huxian"
-  },
-  {
-   "key": "xa-yuan",
-   "name": "Xi'an · northwest"
-  },
-  {
-   "key": "xa-dongbei",
-   "name": "Xi'an · northeast"
-  },
-  {
-   "key": "xa-xixian",
-   "name": "Xi'an · Wei river / Xixian"
-  },
-  {
-   "key": "xa-far",
-   "name": "Xi'an · far (Huashan, Taibai)"
-  },
-  {
-   "key": "sh-bund",
-   "name": "Shanghai · Bund & Yu Garden"
-  },
-  {
-   "key": "sh-center",
-   "name": "Shanghai · People's Square & French Concession"
-  },
-  {
-   "key": "sh-pudong",
-   "name": "Shanghai · Lujiazui & Pudong"
-  },
-  {
-   "key": "sh-west",
-   "name": "Shanghai · West Bund"
-  },
-  {
-   "key": "sh-disney",
-   "name": "Shanghai · Disney"
-  },
-  {
-   "key": "sh-water",
-   "name": "Shanghai · Water towns"
-  },
-  {
-   "key": "sh-near",
-   "name": "Shanghai · Nearby cities"
-  },
-  {
-   "key": "sh-biz",
-   "name": "Shanghai · Hongqiao & business"
-  },
-  {
-   "key": "sh-far2",
-   "name": "Shanghai · Lingang"
-  },
-  {
-   "key": "sh-jingan",
-   "name": "Shanghai · Jing'an"
-  },
-  {
-   "key": "sh-hongkou",
-   "name": "Shanghai · Hongkou & Duolun Road"
-  },
-  {
-   "key": "sh-yangpu",
-   "name": "Shanghai · Yangpu"
-  },
-  {
-   "key": "sh-minhang",
-   "name": "Shanghai · Minhang & Qibao"
-  },
-  {
-   "key": "sh-qingpu",
-   "name": "Shanghai · Qingpu & Panlong"
-  },
-  {
-   "key": "sh-songjiang",
-   "name": "Shanghai · Songjiang"
-  },
-  {
-   "key": "sh-zhabei",
-   "name": "Shanghai · Zhabei & Suzhou Creek"
-  },
-  {
-   "key": "sh-xujiahui",
-   "name": "Shanghai · Xujiahui"
-  },
-  {
-   "key": "sh-changning",
-   "name": "Shanghai · Changning"
-  },
-  {
-   "key": "sh-nanpu",
-   "name": "Shanghai · South Huangpu"
-  },
-  {
-   "key": "sh-nanhui",
-   "name": "Shanghai · Pudong south"
-  },
-  {
-   "key": "sh-nanxiang",
-   "name": "Shanghai · Nanxiang"
-  },
-  {
-   "key": "sh-xinchang",
-   "name": "Shanghai · Xinchang"
-  },
-  {
-   "key": "qd-oldtown",
-   "name": "Qingdao · old town"
-  },
-  {
-   "key": "qd-badaguan",
-   "name": "Qingdao · Badaguan"
-  },
-  {
-   "key": "qd-east",
-   "name": "Qingdao · May Fourth Square"
-  },
-  {
-   "key": "qd-laoshan",
-   "name": "Qingdao · Laoshan"
-  },
-  {
-   "key": "qd-sibei",
-   "name": "Qingdao · Shibei & north"
-  },
-  {
-   "key": "qd-huangdao",
-   "name": "Qingdao · Huangdao"
-  },
-  {
-   "key": "yt-zhifu",
-   "name": "Yantai · Zhifu"
-  },
-  {
-   "key": "yt-laishan",
-   "name": "Yantai · Laishan"
-  },
-  {
-   "key": "yt-kaifa",
-   "name": "Yantai · development zone"
-  },
-  {
-   "key": "yt-mouping",
-   "name": "Yantai · Mouping"
-  },
-  {
-   "key": "yt-penglai",
-   "name": "Yantai · Penglai"
-  },
-  {
-   "key": "yt-changdao",
-   "name": "Yantai · Changdao"
-  },
-  {
-   "key": "yt-qixia",
-   "name": "Yantai · Qixia"
-  },
-  {
-   "key": "yt-longkou",
-   "name": "Yantai · Longkou"
-  },
-  {
-   "key": "yt-zhaoyuan",
-   "name": "Yantai · Zhaoyuan"
-  },
-  {
-   "key": "yt-laizhou",
-   "name": "Yantai · Laizhou"
-  },
-  {
-   "key": "yt-haiyang",
-   "name": "Yantai · Haiyang"
-  }
- ],
- "mapLabels": [
-  {
-   "name": "Bell Tower",
-   "lat": 34.261,
-   "lon": 108.942,
-   "city": "xian"
-  },
-  {
-   "name": "Lintong",
-   "lat": 34.37,
-   "lon": 109.22,
-   "city": "xian"
-  },
-  {
-   "name": "Qujiang",
-   "lat": 34.21,
-   "lon": 108.96,
-   "city": "xian"
-  },
-  {
-   "name": "Wei river",
-   "lat": 34.36,
-   "lon": 108.72,
-   "city": "xian"
-  },
-  {
-   "name": "Huashan",
-   "lat": 34.48,
-   "lon": 110.08,
-   "city": "xian"
-  },
-  {
-   "name": "The Bund",
-   "lat": 31.24,
-   "lon": 121.49,
-   "city": "sh"
-  },
-  {
-   "name": "Lujiazui",
-   "lat": 31.239,
-   "lon": 121.5,
-   "city": "sh"
-  },
-  {
-   "name": "French Concession",
-   "lat": 31.21,
-   "lon": 121.44,
-   "city": "sh"
-  },
-  {
-   "name": "Hongqiao",
-   "lat": 31.19,
-   "lon": 121.33,
-   "city": "sh"
-  },
-  {
-   "name": "Zhujiajiao",
-   "lat": 31.11,
-   "lon": 121.05,
-   "city": "sh"
-  },
-  {
-   "name": "Old town",
-   "lat": 36.066,
-   "lon": 120.32,
-   "city": "qd"
-  },
-  {
-   "name": "May Fourth Sq",
-   "lat": 36.062,
-   "lon": 120.385,
-   "city": "qd"
-  },
-  {
-   "name": "Laoshan",
-   "lat": 36.19,
-   "lon": 120.62,
-   "city": "qd"
-  },
-  {
-   "name": "Huangdao",
-   "lat": 35.96,
-   "lon": 120.19,
-   "city": "qd"
-  },
-  {
-   "name": "Airport",
-   "lat": 36.367,
-   "lon": 120.088,
-   "city": "qd"
-  },
-  {
-   "name": "Zhifu",
-   "lat": 37.545,
-   "lon": 121.395,
-   "city": "yt"
-  },
-  {
-   "name": "Penglai",
-   "lat": 37.81,
-   "lon": 120.76,
-   "city": "yt"
-  },
-  {
-   "name": "Changdao",
-   "lat": 37.98,
-   "lon": 120.7,
-   "city": "yt"
-  },
-  {
-   "name": "Longkou",
-   "lat": 37.64,
-   "lon": 120.48,
-   "city": "yt"
-  }
- ],
- "checklist": [
-  {
-   "group": "Documents & entry",
-   "items": [
-    {
-     "id": "c1",
-     "label": "Passport valid for six months beyond the trip"
-    },
-    {
-     "id": "c2",
-     "label": "Visa-free stay checked (30 days for Korean passports; the rule changes, confirm before flying)"
-    },
-    {
-     "id": "c3",
-     "label": "Hotel booking with the name exactly as in the passport"
-    },
-    {
-     "id": "c4",
-     "label": "Real-name reservations: Terracotta Warriors, Shaanxi History Museum, Shanghai Museum East"
-    },
-    {
-     "id": "c5",
-     "label": "Copies of passport and reservations offline on the phone"
-    }
-   ]
-  },
-  {
-   "group": "Money & payments",
-   "items": [
-    {
-     "id": "c6",
-     "label": "Alipay set up with a foreign card before departure (3% fee above ¥200 per payment)"
-    },
-    {
-     "id": "c7",
-     "label": "WeChat Pay as a backup"
-    },
-    {
-     "id": "c8",
-     "label": "Some cash: ¥500–1,000 in small notes"
-    },
-    {
-     "id": "c9",
-     "label": "Card's overseas fee checked"
-    },
-    {
-     "id": "c10",
-     "label": "Airport transfer budget: metro, shuttle or DiDi"
-    }
-   ]
-  },
-  {
-   "group": "Phone & connectivity",
-   "items": [
-    {
-     "id": "c11",
-     "label": "eSIM or roaming plan that works in China"
-    },
-    {
-     "id": "c12",
-     "label": "DiDi installed, or Alipay's taxi mini-app"
-    },
-    {
-     "id": "c13",
-     "label": "Offline maps saved (Google Maps is unreliable inside China)"
-    },
-    {
-     "id": "c14",
-     "label": "Translation app with camera offline pack"
-    },
-    {
-     "id": "c15",
-     "label": "Power adapter (Type A/I) and a power bank"
-    }
-   ]
-  },
-  {
-   "group": "Clothing & health",
-   "items": [
-    {
-     "id": "c16",
-     "label": "Warm coat: Xi'an around 0–8 °C, Shanghai 5–12 °C in December"
-    },
-    {
-     "id": "c17",
-     "label": "Comfortable shoes for the 13.7 km wall and long museum days"
-    },
-    {
-     "id": "c18",
-     "label": "Mask for dusty air days"
-    },
-    {
-     "id": "c19",
-     "label": "Any prescription medicine in its original box"
-    },
-    {
-     "id": "c20",
-     "label": "Tissues — public toilets rarely stock paper"
-    }
-   ]
-  }
- ],
- "presets": [
-  {
-   "id": "xa-2d",
-   "mode": "traveler",
-   "city": "xian",
-   "title": "Xi'an in two days",
-   "sub": "Wall and Muslim Quarter, then the warriors",
-   "days": [
-    {
-     "title": "Inside the wall",
-     "items": [
-      "wall",
-      "tower",
-      "gaojia",
-      "xa-huimin",
-      "bunye"
-     ]
-    },
-    {
-     "title": "Lintong",
-     "items": [
-      "bmy",
-      "xa-lintong-mus",
-      "hq",
-      "pagoda"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "xa-3d",
-   "mode": "traveler",
-   "city": "xian",
-   "title": "Xi'an in three days",
-   "sub": "Add the Shaanxi museum and a day on Mount Hua",
-   "days": [
-    {
-     "title": "City walls",
-     "items": [
-      "wall",
-      "museum",
-      "pagoda",
-      "bunye"
-     ]
-    },
-    {
-     "title": "Lintong",
-     "items": [
-      "bmy",
-      "hq",
-      "xa-lishan"
-     ]
-    },
-    {
-     "title": "Mount Hua",
-     "items": [
-      "huashan"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "sh-2d",
-   "mode": "traveler",
-   "city": "sh",
-   "title": "Shanghai in two days",
-   "sub": "The Bund and Pudong, then the old Concession",
-   "days": [
-    {
-     "title": "Bund & Pudong",
-     "items": [
-      "sh-waidan",
-      "sh-yuyuan",
-      "sh-nanjinglu",
-      "sh-tower",
-      "sh-lujiazui"
-     ]
-    },
-    {
-     "title": "Old city",
-     "items": [
-      "sh-xintiandi",
-      "sh-wukang",
-      "sh-tianzifang",
-      "sh-yongkang"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "sh-3d",
-   "mode": "traveler",
-   "city": "sh",
-   "title": "Shanghai in three days",
-   "sub": "Add a water town and the West Bund museums",
-   "days": [
-    {
-     "title": "Bund",
-     "items": [
-      "sh-waidan",
-      "sh-yuyuan",
-      "sh-cruise"
-     ]
-    },
-    {
-     "title": "Concession",
-     "items": [
-      "sh-wukang",
-      "sh-yongkang",
-      "sh-xintiandi"
-     ]
-    },
-    {
-     "title": "Water town",
-     "items": [
-      "sh-zhujiajiao"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "xa-wk",
-   "mode": "resident",
-   "city": "xian",
-   "title": "Weekend: the quieter Xi'an",
-   "sub": "Temples, lanes and the Tang night city",
-   "days": [
-    {
-     "title": "Inside the wall",
-     "items": [
-      "xa-daxingshan",
-      "taiyangmiaomen",
-      "laocaichang",
-      "bunye"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "sh-wk",
-   "mode": "resident",
-   "city": "sh",
-   "title": "Weekend: the French Concession",
-   "sub": "Coffee, lanes and the West Bund",
-   "days": [
-    {
-     "title": "Concession & river",
-     "items": [
-      "sh-wukang",
-      "sh-yongkang",
-      "sh-julu",
-      "sh-westbund"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "qd-2d",
-   "mode": "traveler",
-   "city": "qd",
-   "title": "Qingdao in two days",
-   "sub": "Old town and the beer museum, then the coast",
-   "days": [
-    {
-     "title": "Old town",
-     "items": [
-      "qd-zhanqiao",
-      "qd-cathedral",
-      "qd-xinhaoshan",
-      "qd-pichaiyuan"
-     ]
-    },
-    {
-     "title": "Badaguan and beer",
-     "items": [
-      "qd-badaguan",
-      "qd-beach1",
-      "qd-beer",
-      "qd-taidong"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "qd-3d",
-   "mode": "traveler",
-   "city": "qd",
-   "title": "Qingdao in three days",
-   "sub": "City, Laoshan and the coast",
-   "days": [
-    {
-     "title": "Old town",
-     "items": [
-      "qd-zhanqiao",
-      "qd-cathedral",
-      "qd-xiaoyushan",
-      "qd-zhongshan"
-     ]
-    },
-    {
-     "title": "Laoshan",
-     "items": [
-      "qd-laoshan",
-      "qd-taiqing"
-     ]
-    },
-    {
-     "title": "East coast",
-     "items": [
-      "qd-badaguan",
-      "qd-beer",
-      "qd-may4"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "yt-2d",
-   "mode": "traveler",
-   "city": "yt",
-   "title": "Yantai in two days",
-   "sub": "Zhifu, then Penglai",
-   "days": [
-    {
-     "title": "Zhifu",
-     "items": [
-      "yt-yantaishan",
-      "yt-chaoyang",
-      "yt-suocheng",
-      "yt-nanhong"
-     ]
-    },
-    {
-     "title": "Penglai",
-     "items": [
-      "yt-penglai",
-      "yt-penglai-water",
-      "yt-dengzhou"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "yt-3d",
-   "mode": "traveler",
-   "city": "yt",
-   "title": "Yantai in three days",
-   "sub": "City, Penglai and the island",
-   "days": [
-    {
-     "title": "Zhifu",
-     "items": [
-      "yt-yantaishan",
-      "yt-chaoyang",
-      "yt-binhai"
-     ]
-    },
-    {
-     "title": "Penglai",
-     "items": [
-      "yt-penglai",
-      "yt-penglai-water",
-      "yt-baxian"
-     ]
-    },
-    {
-     "title": "Yangma Island",
-     "items": [
-      "yt-yangmadao",
-      "yt-yurenmatou"
-     ]
-    }
-   ]
-  }
- ],
- "guides": [
-  {
-   "id": "g-airport",
-   "tag": "Xi'an · arrival",
-   "title": "Xi'an Xianyang Airport to the city",
-   "summary": "Airport bus, metro and taxi times and fares, plus where to buy tickets.",
-   "body": "The airport bus to the Bell Tower runs every 20–30 minutes and takes 50–60 minutes (¥25). The intercity line 14 links to the metro but needs a change for the centre (about 70 minutes, ¥8–16). A taxi to the wall is ¥120–150 and 45 minutes.",
-   "places": [
-    "bmy",
-    "wall",
-    "tower"
-   ]
-  },
-  {
-   "id": "g-metro",
-   "tag": "Xi'an · metro",
-   "title": "The Xi'an metro",
-   "summary": "Lines, fares, the metro card and which stops the sights are on.",
-   "body": "Nine lines cover the city; fares run ¥2–8 by distance. Buy single tickets at machines with English menus, or use Alipay's metro QR. Yongningmen (Line 2) is the South Gate, Zhonglou the Bell Tower, Xiaozhai for the Shaanxi museum.",
-   "places": [
-    "tower",
-    "museum",
-    "dmg"
-   ]
-  },
-  {
-   "id": "g-didi",
-   "tag": "Xi'an · taxis",
-   "title": "DiDi and taxis",
-   "summary": "How to call a car, what it costs, and how to avoid the airport taxi queue.",
-   "body": "DiDi works in English inside Alipay, and the fare is fixed by the app. A cross-town ride is ¥20–35, the airport ¥120–150. Street taxis use meters; refuse any driver who wants a flat price.",
-   "places": [
-    "wall",
-    "xa-huimin"
-   ]
-  },
-  {
-   "id": "g-pay",
-   "tag": "Xi'an · money",
-   "title": "Alipay and WeChat Pay for foreigners",
-   "summary": "Setting up Alipay with a Korean card, the 3% fee above ¥200, and where cash still works.",
-   "body": "Link a Visa or Mastercard to Alipay before you fly and verify your passport in the app. Payments above ¥200 carry a 3% fee on the excess; below it there is none. Cash works in markets and temples but not on buses.",
-   "places": [
-    "xa-huimin",
-    "tower"
-   ]
-  },
-  {
-   "id": "g-esim",
-   "tag": "Xi'an · phone",
-   "title": "Data in China",
-   "summary": "eSIM versus roaming, what is blocked, and how to keep maps working.",
-   "body": "A travel eSIM with a foreign routing keeps Google and Kakao working; a local SIM is cheaper but behind the firewall. Install an offline map and a translation app before landing.",
-   "places": [
-    "tower",
-    "museum"
-   ]
-  },
-  {
-   "id": "g-bmy",
-   "tag": "Xi'an · warriors",
-   "title": "The Terracotta Warriors, properly",
-   "summary": "Which pit first, the ticket, the real-name booking and how to avoid the crowds.",
-   "body": "Book online with a passport for a timed slot, then see Pit 1 → 3 → 2 to avoid doubling back. Enter at 9:00; the winter gate closes at 16:30. The 602 bus from Huaqingchi station takes 15 minutes.",
-   "places": [
-    "bmy",
-    "xa-lintong-mus",
-    "hq"
-   ]
-  },
-  {
-   "id": "g-changhen",
-   "tag": "Xi'an · shows",
-   "title": "Chang Hen Ge at Huaqing Palace",
-   "summary": "The evening show on the lake, its season and the tickets.",
-   "body": "The show is staged on the lake at Huaqing Palace from spring to autumn; in December it is dark from the 1st to the 23rd and resumes on the 24th. Tickets run ¥298–988 depending on the seat.",
-   "places": [
-    "hq",
-    "xa-lishan"
-   ]
-  },
-  {
-   "id": "g-wall",
-   "tag": "Xi'an · wall",
-   "title": "Cycling the city wall",
-   "summary": "Bike rental, where to start, and the best time of day.",
-   "body": "Bikes rent at the South Gate for ¥45 per 100 minutes with a ¥200 deposit. A full lap takes about 100 minutes; the South to West stretch is the best walking. Go up at sunset, and remember the winter gate closes at 20:00.",
-   "places": [
-    "wall",
-    "tower"
-   ]
-  },
-  {
-   "id": "g-museum",
-   "tag": "Xi'an · museums",
-   "title": "Getting into the Shaanxi History Museum",
-   "summary": "The free reservation that vanishes in minutes, and the alternatives when it does.",
-   "body": "Free tickets release five days ahead at 17:00 on the official WeChat account and are gone in minutes. The Tang mural gallery needs no booking and costs ¥270. If the main museum is full, the Qin-Han branch and the Shaanxi Archaeology Museum are easier.",
-   "places": [
-    "museum",
-    "qinhan",
-    "kg"
-   ]
-  },
-  {
-   "id": "g-tangnight",
-   "tag": "Xi'an · night",
-   "title": "The Tang night city",
-   "summary": "Lights, shows and the walk from the pagoda to Kaiyuan Square.",
-   "body": "The 1.5 km avenue from the Big Wild Goose Pagoda to Kaiyuan Square is free and lit from 18:00 to midnight. Weekends 20:00–21:00 are packed; walk south from the pagoda so the lights face you.",
-   "places": [
-    "bunye",
-    "furong",
-    "xym"
-   ]
-  },
-  {
-   "id": "g-night",
-   "tag": "Xi'an · night",
-   "title": "Xi'an after dark",
-   "summary": "The Muslim Quarter, the Bell Tower lights and where to eat late.",
-   "body": "Start at the Bell Tower around 18:00, walk into the Muslim Quarter, and finish at Yongxingfang or the South Gate. Most kitchens close by 23:00; the night market on Dongxinjie runs to 02:00.",
-   "places": [
-    "bunye",
-    "xa-huimin",
-    "bunye"
-   ]
-  },
-  {
-   "id": "g-huashan",
-   "tag": "Xi'an · Mount Hua",
-   "title": "Mount Hua in a day",
-   "summary": "Trains, cable cars, the winter closures and how long it really takes.",
-   "body": "High-speed trains reach Huashan North in 30 minutes, then a free shuttle to the base. In December the west cable car may close for inspection, leaving the north car up and down. Check before buying, and expect below zero on top.",
-   "places": [
-    "huashan"
-   ]
-  },
-  {
-   "id": "g-hotels",
-   "tag": "Xi'an · stay",
-   "title": "Where to stay in Xi'an",
-   "summary": "Inside the wall versus Qujiang, and what the price buys.",
-   "body": "Inside the wall puts the Muslim Quarter, the wall and the Bell Tower on foot; Qujiang is newer and closer to the pagoda and the night city. Business hotels run ¥300–500, the wall-view rooms ¥700 and up.",
-   "places": [
-    "tower",
-    "tower"
-   ]
-  },
-  {
-   "id": "g-hotspring",
-   "tag": "Xi'an · hot springs",
-   "title": "Xi'an's winter hot springs — Huaqing Yutang and Lintong",
-   "summary": "The Tang pools in Huaqing Palace are ruins. The 43 °C springs next door: 16 garden pools at Baojichi, a budget option in Lintong, prices and what to bring.",
-   "body": "Most people hunting for the “Huaqing hot springs” end up at the Tang bath ruins inside Huaqing Palace: the Haitang and Lianhua pools that Yang Guifei and Emperor Xuanzong used are behind railings now, and the foot bath at Xiangning Pool inside is ¥50 for ankles only. For a full soak in 43 °C spring water you go next door to Huaqing Yutang · Baojichi (华清御汤·宝积池温泉) or to a hot spring hotel in Lintong.\n\nBaojichi is a garden spa set against Mount Li and sharing a wall with the palace: 16 outdoor and half-covered pools scattered through the trees, free fruit, tea and silver-ear mushroom broth in the lounge, Dyson dryers in the changing room. It is at 38 Huaqing Road, Lintong — Metro Line 9 to Huaqingchi, Exit B, then 800 m on foot, 30–40 minutes by car from the city.",
-   "more": "Hours are 10:00–22:00 with last entry at 21:00; the carbonated pool runs 11:00–19:00 and in-room spring water is drawn daily from 19:00 to 00:30. Tickets are ¥159–268 online (Trip.com, Meituan, Qunar) against ¥395 at the gate; children 1.2–1.5 m pay ¥195, under 1.2 m free; a room with its own spring starts around ¥1,500 a night, suites ¥2,000–2,700.\n\nWith children or on a budget, Lintong Aegean Hot Spring (临潼爱琴海温泉, 8 Shaangu Avenue, Metro Line 9 Xihuayuan Exit B, 460 m) draws on the same 43 °C vein: 11:00–24:00 with last entry at 23:00, ¥138 for a full day, ¥99 mornings or evenings, ¥158 with the buffet, and free under 130 cm.\n\nSwimwear and a swim cap are compulsory at Chinese outdoor springs and costly on site, so bring them with a waterproof pouch, spare underwear, moisturiser and non-slip slippers, and carry your passport in case it is asked for. Weekday daytime tickets run ¥159–198 and weekends or the year-end reach ¥268, while hotel packages that include two Baojichi entries are often cheaper than buying separately — compare both before paying. The day works best as the warriors at 08:30, lunch in Lintong, Huaqing Palace from 14:00 for about 90 minutes, then a soak from 15:30 and back in the city by 20:00. Chang Hen Ge is dark from 1 to 23 December and reopens on the 24th; palace and show tickets are separate.",
-   "places": [
-    "bmy",
-    "hq",
-    "xa-lintong-mus"
-   ]
-  },
-  {
-   "id": "g-food",
-   "tag": "Xi'an · food",
-   "title": "What to eat in Xi'an",
-   "summary": "Paomo, biangbiang noodles, roujiamo and the lanes where locals eat them.",
-   "body": "Yangrou paomo (tear the bread yourself), biangbiang noodles, roujiamo and liangpi are the four to try. Dapiyuan and Sajinqiao are cheaper and better than the tourist end of the Muslim Quarter; a full meal runs ¥30–50.",
-   "places": [
-    "xa-huimin",
-    "xa-dapiyuan",
-    "xa-sajinqiao"
-   ]
-  },
-  {
-   "id": "g-delivery",
-   "tag": "Xi'an · daily",
-   "title": "Food delivery and convenience",
-   "summary": "Meituan and Ele.me, plus what to do when the app is Chinese-only.",
-   "body": "Meituan and Ele.me both work with Alipay, but the menus are Chinese — use the camera translation. Convenience stores (7-Eleven, FamilyMart) open early and take Alipay.",
-   "places": [
-    "tower"
-   ]
-  },
-  {
-   "id": "g-shopping",
-   "tag": "Xi'an · shopping",
-   "title": "What to bring home",
-   "summary": "Tea, calligraphy, terracotta copies and where not to overpay.",
-   "body": "Buy tea at a proper tea shop rather than the tourist streets, calligraphy supplies near the Beilin Museum, and terracotta figures at the museum shop. The Muslim Quarter's souvenirs are cheapest deep in the lanes.",
-   "places": [
-    "xicang",
-    "shijingli"
-   ]
-  },
-  {
-   "id": "g-work",
-   "tag": "Xi'an · business",
-   "title": "Working in Xi'an",
-   "summary": "Meeting etiquette, cards, hours and the practical side of a business stay.",
-   "body": "Meetings start on time and cards are exchanged with both hands. Bring your own translator or a Chinese-speaking colleague; English is thin outside international firms. Business hours run 9:00–18:00 with a long lunch.",
-   "places": [
-    "museum",
-    "dmg"
-   ]
-  },
-  {
-   "id": "g-bizhotel",
-   "tag": "Xi'an · business",
-   "title": "Business hotels and laowai-friendly desks",
-   "summary": "Which chains take foreign passports and what to check at check-in.",
-   "body": "All licensed hotels must register foreign guests, but smaller guesthouses sometimes refuse. Book international chains or well-reviewed hotels, and check that the booking accepts foreign passports.",
-   "places": [
-    "tower",
-    "dmg"
-   ]
-  },
-  {
-   "id": "g-scam",
-   "tag": "Xi'an · safety",
-   "title": "Scams and prices",
-   "summary": "The tea-house scam, unmarked stalls and how to keep the bill honest.",
-   "body": "Refuse invitations to a 'tea ceremony' from friendly strangers — that is the classic scam. Confirm prices before ordering at unmarked stalls, and use DiDi rather than unlicensed cars at stations.",
-   "places": [
-    "xa-huimin",
-    "xa-dapiyuan"
-   ]
-  },
-  {
-   "id": "g-winter",
-   "tag": "Xi'an · season",
-   "title": "Xi'an in December",
-   "summary": "Temperatures, smog, closures and what stays open.",
-   "body": "Days run 0–8 °C, dry and often hazy. Museums close Mondays, the wall closes at 20:00, and the Tang shows wind down. It is the quietest month for the warriors and the cheapest for hotels.",
-   "places": [
-    "wall",
-    "bmy",
-    "furong"
-   ]
-  },
-  {
-   "id": "g-exit",
-   "tag": "Xi'an · departure",
-   "title": "Leaving Xi'an",
-   "summary": "Airport timing, tax refunds and the last bowl of noodles.",
-   "body": "Allow 45 minutes to the airport by taxi and two hours before an international flight. Tax refunds need the forms and the goods at the airport counter; keep receipts above ¥500.",
-   "places": [
-    "bmy",
-    "wall"
-   ]
-  },
-  {
-   "id": "g-luoyang",
-   "tag": "Xi'an · day trip",
-   "title": "Luoyang by high-speed rail",
-   "summary": "Longmen Grottoes in a day, with train times and ticket booking.",
-   "body": "Trains take 90 minutes from Xi'an North to Luoyang Longmen; the grottoes are 10 minutes from the station by shuttle. Book the return on 12306 the day before, and allow four hours at the caves.",
-   "places": [
-    "pagoda"
-   ]
-  },
-  {
-   "id": "g-localwalk",
-   "tag": "Xi'an · walk",
-   "title": "A local walk inside the wall",
-   "summary": "Three hours through lanes, markets and temples that tourists skip.",
-   "body": "Start at Guangjizhe, walk the Taiyangmiao Gate lane, cut through Dapiyuan for lunch, then the City God Temple and Fenxiang. Three hours, no tickets, and the city as residents use it.",
-   "places": [
-    "taiyangmiaomen",
-    "laocaichang",
-    "xa-chenghuang"
-   ]
-  },
-  {
-   "id": "g-hiddenxian",
-   "tag": "Xi'an · hidden",
-   "title": "Xi'an with no crowds",
-   "summary": "Ruins, parks and small museums that stay empty.",
-   "body": "Weiyang Palace, the Tang Heavenly Altar, Mingde Gate and Muta Temple are free, central and almost empty. Go at sunset; the light on the rammed earth is the reason.",
-   "places": [
-    "xa-weiyang",
-    "xa-tiantan",
-    "xa-mingde",
-    "xa-muta"
-   ]
-  },
-  {
-   "id": "g-outer",
-   "tag": "Xi'an · day trips",
-   "title": "Day trips from Xi'an",
-   "summary": "Huxian, Lantian, Qianling and how to reach them without a tour.",
-   "body": "Buses from Chengbei and the metro lines 9 and 14 reach most sites; Huxian and Lantian need a taxi from the bus station. A car for the day costs ¥400–600 and saves hours.",
-   "places": [
-    "hq",
-    "qianling",
-    "famensi"
-   ]
-  },
-  {
-   "id": "g-chengdu",
-   "tag": "Xi'an · overnight",
-   "title": "Xi'an to Chengdu",
-   "summary": "The high-speed line, times and how to combine the two cities.",
-   "body": "Trains take three to four hours from Xi'an North to Chengdu East. Booking two nights in Chengdu works well after three in Xi'an; the 12306 app takes foreign cards.",
-   "places": [
-    "bmy",
-    "tower"
-   ]
-  },
-  {
-   "id": "sh-g-pvg",
-   "tag": "Shanghai · arrival",
-   "title": "Pudong and Hongqiao airports to the city",
-   "summary": "Metro, maglev, taxi times and fares from both airports.",
-   "body": "From Pudong, the maglev reaches Longyang Road in 8 minutes (¥50), and Line 2 continues to People's Square in 45 minutes (¥7). A taxi to the Bund is ¥180–220 and 50 minutes. Hongqiao is 30 minutes on Line 2.",
-   "places": [
-    "sh-waidan",
-    "sh-lujiazui"
-   ]
-  },
-  {
-   "id": "sh-g-pay",
-   "tag": "Shanghai · money",
-   "title": "Paying in Shanghai",
-   "summary": "Alipay, cards and the places that still want cash.",
-   "body": "Alipay with a foreign card covers almost everything, with a 3% fee above ¥200. Cards work in hotels and malls; markets, temples and small restaurants prefer Alipay or cash.",
-   "places": [
-    "sh-yuyuan",
-    "sh-waidan"
-   ]
-  },
-  {
-   "id": "sh-g-esim",
-   "tag": "Shanghai · phone",
-   "title": "Data and apps in Shanghai",
-   "summary": "eSIM, what is blocked and the apps that actually work.",
-   "body": "A travel eSIM keeps Google and Kakao reachable; a local SIM does not. DiDi inside Alipay, Amap for navigation and a translation app cover most situations.",
-   "places": [
-    "sh-waidan"
-   ]
-  },
-  {
-   "id": "sh-g-metro",
-   "tag": "Shanghai · metro",
-   "title": "The Shanghai metro",
-   "summary": "Lines, fares, the one-day pass and the stops for each district.",
-   "body": "Twenty lines and fares of ¥3–9; the one-day pass is ¥18 and pays off after four rides. Line 2 links both airports through People's Square and Lujiazui, and Line 10 covers the Concession.",
-   "places": [
-    "sh-waidan",
-    "sh-lujiazui"
-   ]
-  },
-  {
-   "id": "sh-g-rail",
-   "tag": "Shanghai · trains",
-   "title": "Trains from Shanghai",
-   "summary": "Booking on 12306, the stations and the day trips worth taking.",
-   "body": "12306 takes foreign cards and passports; collect or scan in at Hongqiao or Shanghai station. Suzhou is 25 minutes and Hangzhou 45–60, both easy day trips.",
-   "places": [
-    "sh-suzhou",
-    "sh-hangzhou"
-   ]
-  },
-  {
-   "id": "sh-g-taxi",
-   "tag": "Shanghai · taxis",
-   "title": "Taxis and DiDi in Shanghai",
-   "summary": "Fares, the airport queue and how to avoid being taken the long way.",
-   "body": "Metered taxis start at ¥16; a cross-town ride is ¥40–60. Use DiDi or the official taxi rank — never the touts inside the terminal.",
-   "places": [
-    "sh-waidan",
-    "sh-hongqiao"
-   ]
-  },
-  {
-   "id": "sh-g-bund",
-   "tag": "Shanghai · Bund",
-   "title": "The Bund, morning and night",
-   "summary": "Where to stand, when the lights come on and the quieter north end.",
-   "body": "Sunset is 16:55 in December and the lights come on around 17:30. The north Bund and the Waibaidu bridge are quieter than the Nanjing Road end, and the ¥2 ferry crosses to Lujiazui.",
-   "places": [
-    "sh-waidan",
-    "sh-waibaidu",
-    "sh-beiwaitan"
-   ]
-  },
-  {
-   "id": "sh-g-disney",
-   "tag": "Shanghai · Disney",
-   "title": "Shanghai Disneyland",
-   "summary": "Tickets, opening times, the app and whether to pay for priority.",
-   "body": "Tickets run ¥475–799 by date; December weekends are peak. Opening time changes daily, so check the official calendar and buy on the app. Arrive 45 minutes before opening for the rope drop.",
-   "places": [
-    "sh-disney"
-   ]
-  },
-  {
-   "id": "sh-g-museum",
-   "tag": "Shanghai · museums",
-   "title": "Shanghai's museums, free and paid",
-   "summary": "Which are free, which need booking, and the Monday closures.",
-   "body": "Shanghai Museum East is free with no booking and closed Tuesdays; the main building is closed Mondays. The History Museum, Natural History Museum and PSA all need a day's planning around Monday closures.",
-   "places": [
-    "sh-museum",
-    "sh-histmus",
-    "sh-psa"
-   ]
-  },
-  {
-   "id": "sh-g-french",
-   "tag": "Shanghai · walk",
-   "title": "The French Concession on foot",
-   "summary": "A four-hour walk through Wukang, Anfu, Yongkang and Sinan.",
-   "body": "Start at Wukang Mansion, walk Anfu Road to Wukang Road, cut to Yongkang for coffee and finish at Sinan Mansions. Four hours with stops, all free, and best before 11:00.",
-   "places": [
-    "sh-wukang",
-    "sh-yongkang",
-    "sh-yuyuanlu"
-   ]
-  },
-  {
-   "id": "sh-g-stay",
-   "tag": "Shanghai · stay",
-   "title": "Where to stay in Shanghai",
-   "summary": "Bund, People's Square, Jing'an or Pudong, and what each costs.",
-   "body": "The Bund and People's Square put the sights on foot; Jing'an is quieter with better food; Pudong is for business. Expect ¥500–800 for a good four-star, more during fairs at Hongqiao.",
-   "places": [
-    "sh-waidan",
-    "sh-jingan"
-   ]
-  },
-  {
-   "id": "sh-g-work",
-   "tag": "Shanghai · business",
-   "title": "Business in Shanghai",
-   "summary": "Meetings, cards, WeChat and the practical side of a work trip.",
-   "body": "WeChat is the business channel — add colleagues there, not by email. Meetings are punctual, cards exchanged with both hands, and a gift from home is welcome. NECC fairs double hotel prices.",
-   "places": [
-    "sh-hongqiao",
-    "sh-lujiazui"
-   ]
-  },
-  {
-   "id": "sh-g-hidden",
-   "tag": "Shanghai · hidden",
-   "title": "Shanghai without the crowds",
-   "summary": "Lanes, parks and small museums that stay quiet.",
-   "body": "Wuyuan Road, Jianguo West Road, M50 on a weekday, the West Bund on a Monday-free morning, and Qibao before 9:00. All free and all within the metro.",
-   "places": [
-    "sh-wuyuan",
-    "sh-m50",
-    "sh-qibao"
-   ]
-  },
-  {
-   "id": "g-qd-airport",
-   "tag": "Qingdao · arrival",
-   "title": "Jiaodong Airport to the city",
-   "summary": "Metro Line 8, airport buses and taxis, with times and fares.",
-   "body": "All international flights use Jiaodong International Airport, 40 km northwest of downtown. Metro Line 8 runs to Qingdao North Station in 30 minutes (¥7–8) and connects to Line 3 for May Fourth Square in about 50 minutes; it operates 05:30–22:30. Airport buses reach downtown hotels in an hour for ¥25–30, and a taxi or DiDi takes 50–60 minutes for ¥240–280. Line 8 is the most reliable by day; a taxi is easier with luggage or a late arrival."
-  },
-  {
-   "id": "g-qd-metro",
-   "tag": "Qingdao · transport",
-   "title": "Qingdao metro and buses",
-   "summary": "Which line goes where, fares and how to pay.",
-   "body": "Lines 1 and 3 link Qingdao Station and the old town; Line 2 runs through May Fourth Square, Taidong and Shilaoren; Line 4 reaches Laoshan's Dahedong gate; Line 11 serves Beijiushui and Yangkou; Line 13 covers Huangdao; Line 8 connects the airport and North Station. Fares are ¥2–8 by distance, paid by QR code (Qingdao Metro app or Alipay) or a transit card. Buses cost ¥1–2 and accept Alipay QR, but stop names are in Chinese only, so pin them in a map app first."
-  },
-  {
-   "id": "g-qd-stations",
-   "tag": "Qingdao · transport",
-   "title": "Qingdao Station vs North Station",
-   "summary": "Which station for the old town and which for high-speed rail.",
-   "body": "Qingdao Station sits at the south edge of the old town, five minutes from the pier and Zhongshan Road, but fewer trains stop there. Qingdao North Station handles most high-speed services to Beijing, Shanghai and Jinan; Lines 1, 3 and 8 connect it, and Line 3 reaches Qingdao Station in 20 minutes. Book on 12306 with your passport and show the passport at the gate; no paper ticket is needed."
-  },
-  {
-   "id": "g-qd-beer",
-   "tag": "Qingdao · food",
-   "title": "Tsingtao beer: museum, street and what to order",
-   "summary": "The ¥60 museum ticket, Dengzhou Road draught beer and the difference between yuanjiang and chunsheng.",
-   "body": "The Tsingtao Beer Museum occupies the 1903 brewery. The ¥60 adult ticket covers halls A and B plus one small glass each of yuanjiang (unfiltered) and chunsheng (filtered) with beer nuts. In November–April it is open 08:30–17:30 with last entry at 16:30, and real-name booking on WeChat is the norm. Dengzhou Road outside is lined with draught-beer halls; a litre of 'zhapi' costs ¥20–40. Order yuanjiang first, and eat before you drink."
-  },
-  {
-   "id": "g-qd-seafood",
-   "tag": "Qingdao · food",
-   "title": "Seafood: buy at the market, cook next door",
-   "summary": "Yingkou Road and Tuandao markets, prices by weight and cooking fees.",
-   "body": "Locals buy seafood at Yingkou Road or Tuandao market and have a nearby kitchen cook it. Clams, abalone, crab and prawns are sold live; ask the price per 500 g before it goes on the scale, and watch the weighing. Cooking costs ¥10–20 a plate. Stalls deeper inside the market are 20–30% cheaper than the entrance. Pay with Alipay so the record stays; winter oysters and clams are the best value."
-  },
-  {
-   "id": "g-qd-nightmarket",
-   "tag": "Qingdao · food",
-   "title": "Taidong and Licun night markets",
-   "summary": "Where to eat late, what it costs and how to avoid trouble.",
-   "body": "Taidong Pedestrian Street is the liveliest quarter, with stalls from about 19:00 selling skewers, seafood, pancakes and fruit for ¥10–30; it is five minutes from Taidong metro station on Line 2. Licun night market in the north is cheaper and more local, open to about 23:00. Check prices before ordering at stalls without a menu, pick busy stalls for turnover, and keep bags in front of you."
-  },
-  {
-   "id": "g-qd-snacks",
-   "tag": "Qingdao · food",
-   "title": "Pichaiyuan and Qingdao breakfast",
-   "summary": "A food lane trading since 1902, and where locals eat in the morning.",
-   "body": "Pichaiyuan is a narrow lane off Zhongshan Road trading since 1902: grilled seafood, potstickers (guotie), pancakes and beer, busiest after 18:00. For breakfast, the lanes around Tuandao and Yingkou Road markets have dumplings, congee and soy milk for ¥5–10, and hulatang, a thick peppery soup, is the local staple. Prices drop 20–30% once you walk past the first stalls."
-  },
-  {
-   "id": "g-qd-oldtown",
-   "tag": "Qingdao · sights",
-   "title": "The old town in half a day",
-   "summary": "Pier, cathedral, Signal Hill and Little Fish Hill in a 4 km walk.",
-   "body": "Walk Qingdao Station → Zhanqiao Pier → Zhongshan Road → St. Michael's Cathedral → Signal Hill → Little Fish Hill. It is about 4 km and four hours; start at 09:00 and lunch on Zhongshan Road. The pier is best at sunrise or after 17:00, and gulls gather from November to March. Signal Hill's rotating lookout closes its ticket desk at 16:00, and Little Fish Hill frames the No.1 beach on one side and the old town on the other."
-  },
-  {
-   "id": "g-qd-badaguan",
-   "tag": "Qingdao · sights",
-   "title": "Badaguan and the beaches",
-   "summary": "Villa lanes, Huashi Lou and the No.1 and No.2 beaches.",
-   "body": "Badaguan is a residential district of some 200 villas from the 1920s–30s on eight tree-lined streets, with little traffic and good walking. Huashi Lou (¥8.5), Princess House and Butterfly House (¥20 each) open their interiors; the rest are private. The southern edge drops to No.2 beach and a cliff path, and Taiping Cape to the east is a sunset spot. Swimming is only allowed in July–September."
-  },
-  {
-   "id": "g-qd-laoshan",
-   "tag": "Qingdao · sights",
-   "title": "Laoshan: choosing one of five routes",
-   "summary": "Taiqing, Yangkou, Huayan, Beijiushui and Jufeng, and why one a day.",
-   "body": "Laoshan's five routes have separate gates tens of kilometres apart and separate tickets, so pick one route a day. Taiqing (¥130 high season, ¥100 winter) is the classic: sea, Taoist temple and the coast road; Yangkou (¥90/¥60) has peaks over a beach; Beijiushui (¥90) is a stream valley; Jufeng (¥120) is the main-peak climb; Huayan is a temple valley. Winter hours end at 17:00 with last entry at 16:00, and cable cars stop selling around 16:00."
-  },
-  {
-   "id": "g-qd-huangdao",
-   "tag": "Qingdao · sights",
-   "title": "Huangdao and the west coast",
-   "summary": "Golden Sand Beach, the film studios and quiet resorts.",
-   "body": "Huangdao, the West Coast New Area, is 50–60 minutes from downtown via Line 1 and Line 13. Golden Sand Beach runs 3.5 km and has the best sand in Qingdao; Oriental Movie Metropolis has studios open on tours; Tangdao Bay and City Balcony are seafront walks. Hotels are cheaper and quieter than downtown, which suits business stays, but give the area a full day rather than combining it with the old town."
-  },
-  {
-   "id": "g-qd-winter",
-   "tag": "Qingdao · season",
-   "title": "Qingdao in December",
-   "summary": "4–7°C days, a colder wind, gulls and a 17:20 sunset.",
-   "body": "December days run 4–7°C with nights at -1 to 3°C, and the sea wind makes it feel 3–5°C colder; hat, gloves and a scarf are essential on the coast. The reward is gulls: from November to March they gather at the pier and No.1 beach, closest between 08:00 and 10:00. Sunset is at 17:20, so finish outdoor plans by 16:40 and watch the lights come on at May Fourth Square."
-  },
-  {
-   "id": "g-qd-business",
-   "tag": "Qingdao · business",
-   "title": "Doing business in Qingdao",
-   "summary": "Chengyang and Shibei bases, exhibition venues and fapiao.",
-   "body": "Qingdao has a large Korean business community, concentrated in Chengyang and Shibei, with Korean restaurants, marts and clinics; Line 1 reaches downtown in 40 minutes. Exhibitions run at the Qingdao International Convention Centre (Line 2, Miaoling Road) and Hongdao Expo. Ask for a fapiao (发票) before paying with '可以开发票吗？' and give the company name and tax number; pre-approve corporate cards for overseas use."
-  },
-  {
-   "id": "g-qd-hotel",
-   "tag": "Qingdao · stay",
-   "title": "Where to stay in Qingdao",
-   "summary": "Old town, the eastern business district or Huangdao.",
-   "body": "The old town (Shinan) puts the pier, Zhongshan Road and the cathedral within walking distance; boutique conversions run about ¥350 for three stars. The eastern district around May Fourth Square is the business area, with high-rises at ¥400–800 and easy Metro Lines 2 and 3. Huangdao is cheaper and quieter but an hour out; Chengyang suits Korean-business trips. Weekend and summer rates rise early."
-  },
-  {
-   "id": "g-qd-2n3d",
-   "tag": "Qingdao · itinerary",
-   "title": "Qingdao in two or three days",
-   "summary": "Old town, Laoshan and the beaches, with airport timing.",
-   "body": "Two nights: arrive in the afternoon for the pier, Zhongshan Road and the cathedral; next morning Signal Hill and Little Fish Hill, the beer museum after lunch, Taidong market in the evening; last morning Badaguan and No.1 beach before the airport. Three nights adds a full day at Laoshan (Taiqing or Yangkou) and half a day at Huangdao or May Fourth Square. Metro Lines 1, 2, 3, 4 and 13 cover most of it; Laoshan needs a bus or taxi from the metro."
-  },
-  {
-   "id": "g-yt-airport",
-   "tag": "Yantai · arrival",
-   "title": "Penglai Airport to the city",
-   "summary": "Airport buses, taxis and late arrivals.",
-   "body": "Yantai Penglai International Airport is 40 km west of downtown. Airport buses run to Yantai Station, Nanshan and the development zone in about an hour for ¥20–25; a taxi or DiDi to Zhifu takes 50 minutes for about ¥200. Yantai has no metro, so from the city you continue by bus (¥1–2) or DiDi. With luggage, the bus into town plus a short taxi is the cheapest reliable combination."
-  },
-  {
-   "id": "g-yt-city",
-   "tag": "Yantai · transport",
-   "title": "Getting around without a metro",
-   "summary": "Buses, DiDi and the coastal walking route.",
-   "body": "Yantai has no subway. City buses cost ¥1–2 and accept Alipay QR; DiDi rides within the centre cost ¥10–20. Most sights line the coast: Yantai Hill → Chaoyang Street → Suocheng → Binhai Square → No.1 beach → Moon Bay → Fisherman's Wharf can be walked and bussed in a day. Allow extra time on the coastal road in the evening, and use taxis for the airport, Penglai and Longkou."
-  },
-  {
-   "id": "g-yt-penglai-go",
-   "tag": "Yantai · transport",
-   "title": "Getting to Penglai Pavilion",
-   "summary": "Bus or taxi times, and a workable day plan.",
-   "body": "Penglai Pavilion is 70 km west of Zhifu: about 1 hour 30 by bus or 1 hour by taxi (¥180–220). A day trip works as 08:00 departure, 09:30 at the pavilion, lunch, the water city and Dengzhou Museum, 15:30 back, 17:00 in Zhifu. The ticket desk closes at 17:00 and the site at 18:00. Staying a night in Penglai adds the sunrise at Eight Immortals and the old town, and shortens the ferry ride to Changdao."
-  },
-  {
-   "id": "g-yt-seafood",
-   "tag": "Yantai · food",
-   "title": "Yantai seafood",
-   "summary": "Jiutian market, Fisherman's Wharf and paying by weight.",
-   "body": "Yantai seafood is cheap and fresh. Jiutian market is the wholesale fish market, busiest from 06:00 to 09:00 when the boats come in. Fisherman's Wharf has the atmosphere but higher prices; Nanhong Street and back-street restaurants are 20–30% cheaper. Oysters, clams, abalone and sea cucumber are best in winter. Ask the price per 500 g, watch the scale, and pay by Alipay so the record stays."
-  },
-  {
-   "id": "g-yt-nightmarket",
-   "tag": "Yantai · food",
-   "title": "Yantai night markets",
-   "summary": "Nanhong Street, the student street and Xingfu market.",
-   "body": "Nanhong Street is the downtown food lane, with seafood grills, noodles and dumplings and outdoor tables in the evening. Yanda student street by Yantai University is cheaper and runs late, and Xingfu night market in Zhifu adds goods and fruit to the food. Check prices at stalls without menus and choose busy stalls with visible cooking."
-  },
-  {
-   "id": "g-yt-wine",
-   "tag": "Yantai · food",
-   "title": "Yantai wineries",
-   "summary": "Changyu's museum and the Penglai and development-zone wineries.",
-   "body": "Yantai is where Chinese wine began: Changyu, founded in 1892, runs the Wine Culture Museum in Zhifu (¥60) with cellars, old presses and a tasting. In the development zone, Castel and Reina Castle offer vineyard tours and tastings for about ¥80; Penglai has Junding, Guobin and Sugelan. Harvest is September–October, the best time to see the vineyards. Wineries are spread out, so use a car or taxi."
-  },
-  {
-   "id": "g-yt-zhifu",
-   "tag": "Yantai · sights",
-   "title": "Zhifu in half a day",
-   "summary": "Yantai Hill, Chaoyang Street and Suocheng in a 4 km walk.",
-   "body": "Yantai Hill is where the city began: a Ming beacon, 16 foreign consulates and a lighthouse over the harbour, free to enter. Below, Chaoyang Street was the treaty-port shopping street and Suocheng the Ming garrison lanes; both now mix old façades with cafés and workshops, and both are best after dark. Walk on to Binhai Square and No.1 beach for a 4 km half day."
-  },
-  {
-   "id": "g-yt-yangmadao",
-   "tag": "Yantai · sights",
-   "title": "Yangma Island in a loop",
-   "summary": "An 18 km coastal road, beaches and the Qin horse legend.",
-   "body": "Yangma Island is linked to the coast east of Yantai by road. Legend says Qin Shi Huang kept horses here, and an 18 km coastal loop passes beaches, cliffs and fishing villages. Public transport on the island is sparse, so hire a bike at the bridge or take a car; a car takes 40 minutes, a bike about two hours. The east beach is the sunrise spot, and entry to the island is free."
-  },
-  {
-   "id": "g-yt-penglai",
-   "tag": "Yantai · sights",
-   "title": "A day at Penglai Pavilion",
-   "summary": "The ¥100 two-day ticket, the water city and what else is nearby.",
-   "body": "Penglai Pavilion is a Song-dynasty pavilion on a sea cliff, the starting point of the maritime silk road and the Eight Immortals legend. The ¥100 adult ticket is valid for two days and includes the Water City, the Qi Jiguang memorial and Dengzhou Museum; over-60s enter free. It is open 08:00–18:00 with ticket sales ending at 17:00, so arrive in the morning. Nearby are Eight Immortals (¥80), Three Immortals Mountain (¥120) and the Ocean Polar World."
-  },
-  {
-   "id": "g-yt-changdao",
-   "tag": "Yantai · sights",
-   "title": "Changdao in two days",
-   "summary": "Ferries from Penglai, the cliffs at Jiuzhangya and island guesthouses.",
-   "body": "Changdao is an island group 40 minutes by ferry from Penglai Port, with a separate island entry ticket. Jiuzhang Cliff is the highlight: 70 m of layered rock with a walkway at its foot. Crescent Bay is a pebble beach of wave-rounded stones, and Fengshan gives a 360-degree view. Fisherman guesthouses cost about ¥200 a night with seafood meals. Winter ferries are fewer, so take a morning boat in and a midday boat out."
-  },
-  {
-   "id": "g-yt-winter",
-   "tag": "Yantai · season",
-   "title": "Yantai in December",
-   "summary": "3–6°C days, a hard coastal wind and a 17:15 sunset.",
-   "body": "December days run 3–6°C with nights below freezing, and the coastal wind cuts far lower; a windproof jacket, gloves and a hat are necessary. Penglai Pavilion and Yantai Hill are quieter and clearer than in summer. Sunset is at 17:15, so end outdoor plans by 16:30 and watch the lights at Binhai Square and Moon Bay. Winter ferries to Changdao are reduced, and museums mostly close on Mondays."
-  },
-  {
-   "id": "g-yt-business",
-   "tag": "Yantai · business",
-   "title": "Doing business in Yantai",
-   "summary": "Development-zone and Zhifu bases, the expo centre and fapiao.",
-   "body": "Yantai has a large Korean business presence, mainly in the development zone and Zhifu, with Korean restaurants and shops and good access to the airport and port. Exhibitions run at the Yantai International Expo Centre in Laishan; hotel rates rise during fairs. Ask for a fapiao before paying, and check that the hotel invoice carries your company name. Pre-approve corporate cards for overseas payment."
-  },
-  {
-   "id": "g-yt-hotel",
-   "tag": "Yantai · stay",
-   "title": "Where to stay in Yantai",
-   "summary": "Zhifu, Laishan, the development zone or Penglai.",
-   "body": "Zhifu puts Yantai Hill, Chaoyang Street and Nanhong Street within walking distance, with three-star rooms around ¥320. Laishan is the newer district near the university, Fisherman's Wharf and the Grand Theatre. The development zone suits Korean-business trips and the airport, and Penglai is worth a night for the pavilion and the Changdao ferry."
-  },
-  {
-   "id": "g-yt-2n3d",
-   "tag": "Yantai · itinerary",
-   "title": "Yantai in two or three days",
-   "summary": "City, Penglai and the islands in two workable routes.",
-   "body": "Two nights: day one in Zhifu (Yantai Hill, Chaoyang Street, Suocheng, Binhai Square), day two at Penglai Pavilion, the Water City and Dengzhou Museum, day three Yangma Island or the Fisherman's Wharf and beach before flying. Three nights adds a night in Penglai and a day on Changdao, or the development-zone wineries. Penglai and Changdao are west, Yangma Island east, so do not combine them in one day."
-  },
-  {
-   "id": "g-yt-golf-onsen",
-   "tag": "Yantai · itinerary",
-   "title": "Golf and hot springs",
-   "summary": "Courses in Longkou and Laishan, and the springs at Cishan and Kunlong.",
-   "body": "Yantai pairs golf with hot springs. Nanshan Golf Club in Longkou has 27 holes among hills and lakes, and the Laishan course is closest to the city; green fees and carts are separate and weekend slots go early. Hot springs include Cishan, Kunlong and Tangbo, with outdoor and indoor pools and rooms for ¥150–250. In winter, tee off in the morning and take the springs after the round."
-  },
-  {
-   "id": "g-entry",
-   "tag": "Xi'an · arrival",
-   "title": "China's 30-day visa-free entry and the online arrival card — Xi'an airport",
-   "summary": "Korea's visa-free entry now runs to 31 December 2028. The 30-day count, the free NIA arrival card (and the fake sites), and the T5 entry steps at Xi'an Xianyang.",
-   "body": "China extended visa-free entry for Korean and 48 other ordinary passports to 31 December 2028: business, tourism, visiting family or friends, exchange and transit for up to 30 days (announced 1 December 2026; the Seoul embassy notice followed on the 2nd). The stay is counted from the day after you enter — arrive on 11 December and day 30 is 10 January, so do not book the flight home for the last night. The passport must be ordinary and valid for the length of the stay; emergency and temporary passports cannot use the waiver, and work, study and news reporting need a visa. An invitation letter, return ticket and hotel booking are worth carrying.\n\nSince 20 November 2025 the arrival card can be filed online before you fly, free, through s.nia.gov.cn/ArrivalCardFillingPC/ (mobile: /ArrivalCardFillingPhone/), the NIA 12367 app, the WeChat or Alipay mini program, or the QR posted at the airport. In December 2025 the National Immigration Administration warned about copycat sites that charge a fee. Submit once your flights and first hotel are fixed — the form accepts an arrival date from today up to three months ahead — then keep the QR receipt as a PDF, an email and a screenshot, because one card covers one entry and a re-entry needs a new one. Seven groups are exempt (permanent residence, group visas and group visa-free entry, 24-hour direct transit that stays airside, cruise round trips, e-channel, foreign crew); individual visa-free travellers are not.",
-   "more": "Xi'an Xianyang (XIY) handles every international flight at T5, open since 20 February 2025. Follow Arrivals to the immigration hall: fingerprints and a photo for visitors aged 14–70, then the officer — return ticket and hotel booking if asked — then check the entry stamp. The automated e-channel leaves no stamp, so print a slip from the machine in the hall if you use it. Customs allows ¥20,000 in cash and US$5,000, declared on the red channel. Out of baggage claim, the GTC level holds Metro Line 14 (Airport T5, roughly 06:04–22:24; ¥7 to Xi'an North, about ¥8 to the Bell Tower with a Line 2 change).\n\nHotels register guests from the passport at check-in; staying at a friend's home means registering at the local police station within 24 hours. The Shaanxi Inbound Service desk on the T5 arrivals level helps with SIM cards and payments, and the NIA hotline 12367 answers in English. More than 30 days needs a visa or a stay permit from the public security exit-entry office.",
-   "places": [
-    "bmy",
-    "wall",
-    "tower"
-   ]
-  }
- ],
- "faq": [
-  {
-   "q": "How many days do Xi'an and Shanghai need?",
-   "a": "Three in Xi'an for the city, Lintong and a mountain day; two to three in Shanghai for the Bund, Pudong and the Concession. They are 5–6 hours apart by high-speed train."
-  },
-  {
-   "q": "Do I need a visa?",
-   "a": "Korean passports currently enter visa-free for up to 30 days for tourism and business. The rule changes, so confirm before booking."
-  },
-  {
-   "q": "Does Alipay really charge 3%?",
-   "a": "Only on the amount above ¥200 per payment. A ¥300 payment costs ¥3 extra; a ¥150 payment costs nothing."
-  },
-  {
-   "q": "Can I book the Terracotta Warriors on arrival?",
-   "a": "Only if the day is not sold out — book a timed slot with your passport a few days ahead, especially in holidays."
-  },
-  {
-   "q": "Is Google Maps usable in China?",
-   "a": "Poorly. Use Amap (Gaode) or Apple Maps, and save an offline map. A foreign eSIM keeps Google reachable."
-  },
-  {
-   "q": "How cold is December?",
-   "a": "Xi'an 0–8 °C and dry; Shanghai 5–12 °C and damp. Both need a proper coat, and Xi'an needs gloves for Mount Hua."
-  },
-  {
-   "q": "Which city first?",
-   "a": "Fly into Xi'an, take the high-speed train to Shanghai and fly out — it saves a return leg and gives the trip an arc."
-  },
-  {
-   "q": "Is tap water safe?",
-   "a": "Not for drinking. Hotels provide bottles; convenience stores sell water for ¥2–3."
-  },
-  {
-   "q": "How long do Qingdao and Yantai need?",
-   "a": "Two to three days each. Qingdao: old town, Laoshan and a Huangdao beach day. Yantai: Zhifu, Penglai Pavilion and, with a night, Changdao."
-  },
-  {
-   "q": "Do Qingdao and Yantai have a metro?",
-   "a": "Qingdao has Lines 1, 2, 3, 4, 8, 11 and 13. Yantai has no metro; use buses and DiDi."
-  }
- ],
- "sos": [
-  {
-   "number": "110",
-   "label": "Police",
-   "note": "English support is limited; the hotel can interpret."
-  },
-  {
-   "number": "120",
-   "label": "Ambulance",
-   "note": "Say 'jijiu' for emergency medical help."
-  },
-  {
-   "number": "119",
-   "label": "Fire",
-   "note": "Also handles rescue."
-  },
-  {
-   "number": "12308",
-   "label": "China consular protection hotline",
-   "note": "For lost passports and emergencies involving foreign nationals' consulates."
-  }
- ],
- "phrases": [
-  {
-   "en": "Hello",
-   "local": "你好",
-   "say": "Nǐ hǎo"
-  },
-  {
-   "en": "How much is this?",
-   "local": "多少钱",
-   "say": "Duōshǎo qián"
-  },
-  {
-   "en": "No chilli, please",
-   "local": "不要辣",
-   "say": "Bùyào là"
-  },
-  {
-   "en": "Where is the metro?",
-   "local": "地铁站在哪里",
-   "say": "Dìtiě zhàn zài nǎlǐ"
-  },
-  {
-   "en": "Please help me",
-   "local": "请帮帮我",
-   "say": "Qǐng bāng bāng wǒ"
-  }
- ]
 }
