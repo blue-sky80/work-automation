@@ -183,7 +183,6 @@
         meUnsupported: "이 브라우저에서는 위치를 받을 수 없습니다. 지도 앱의 내 위치를 이용해 주세요.",
         meUnavailable: "위치 정보를 받을 수 없습니다. 기기 위치 서비스가 켜져 있는지 확인해 주세요.",
         meFailed: "위치를 확인하지 못했습니다. 야외에서 다시 눌러 주세요.",
-        meOutside: "내 위치가 이 지도 범위 밖에 있습니다.",
         meDone: function (d) { return d ? "내 위치 표시 · 오차 약 " + d + "m" : "내 위치를 표시했습니다."; }
       },
       guides: {
@@ -363,7 +362,6 @@
         meUnsupported: "This browser cannot give a location. Use the location of your map app instead.",
         meUnavailable: "No location is available. Check that location services are turned on.",
         meFailed: "Could not get your location. Try again outdoors.",
-        meOutside: "Your location is outside the area of this map.",
         meDone: function (d) { return d ? "Your location · within about " + d + " m" : "Your location is shown."; }
       },
       guides: {
