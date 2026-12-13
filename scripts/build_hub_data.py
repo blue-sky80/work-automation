@@ -1284,7 +1284,6 @@ def main():
         for country, fn in (("cn", build_cn), ("jp", build_jp)):
             data = fn(lang)
             add_recs(data)
-            add_check_links(data)
             data = clean_tree(data)
             path = os.path.join(OUT, f"{lang}-{country}.json")
             with open(path, "w", encoding="utf-8") as f:
