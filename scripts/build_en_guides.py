@@ -80,11 +80,12 @@ def figure_block(e: dict, imgs: dict) -> str:
             f'<figcaption>{esc(cap)} · Field Note original image</figcaption></figure>')
 
 
-def extra_blocks(e: dict) -> str:
+def extra_blocks(e: dict, base_text: str = "") -> str:
     out = ""
     facts = (e.get("facts") or []) + (e.get("facts_extra") or [])
     check = (e.get("check") or []) + (e.get("check_extra") or [])
-    tips = (e.get("tips") or []) + (e.get("tips_extra") or [])
+    tips = [t for t in (e.get("tips") or []) + (e.get("tips_extra") or [])
+            if str(t)[:18] not in base_text]
     faq = (e.get("faq") or []) + (e.get("faq_extra") or [])
     if facts:
         rows = "".join(f'<tr><th>{esc(str(k))}</th><td>{esc(str(v))}</td></tr>' for k, v in facts)
@@ -244,7 +245,7 @@ def build(hub: str) -> None:
 {base}
 {more}
 {paras(g.get("more", ""))}
-{extra_blocks(e)}
+{extra_blocks(e, base)}
 </article>
 <h2 style="font-family:var(--display);font-size:19px;margin:18px 0 4px">Places in this guide</h2>
 {place_cards(g.get("places", []))}
