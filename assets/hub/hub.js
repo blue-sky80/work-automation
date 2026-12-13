@@ -3741,7 +3741,7 @@
     host.innerHTML = show.map(function (g) {
       return '<details class="guide" id="' + esc(g.id) + '"><summary><span><span class="gt">' + esc(g.title) + '</span><span class="gs">' + esc(g.summary) + "</span></span>" +
         '<span class="gc">' + (g.scope === "country" ? T.guides.common + " · " : (state.cities.length > 1 ? esc(cityName(g.city)) + " · " : "")) + esc(g.cat || "") + "</span></summary>" +
-        '<div class="gbody"><p>' + esc(g.body) + '</p><p><a href="' + esc(g.page) + '">' + T.guides.read + " →</a></p>" +
+        '<div class="gbody">' + (g.img ? '<img class="gthumb" src="' + esc(g.img) + '" alt="' + esc(g.imgAlt || g.title) + '" width="1100" height="733" loading="lazy" decoding="async" onerror="this.style.display=&quot;none&quot;">' : '') + '<p>' + esc(g.body) + '</p><p><a href="' + esc(g.page) + '">' + T.guides.read + " →</a></p>" +
         ((g.alts || []).length ? '<p class="tiny">' + T.guides.altVersions + " " + g.alts.map(function (a) {
           return '<a href="' + esc(a.page) + '">' + esc(cityName(a.city)) + "</a>";
         }).join(" · ") + "</p>" : "") + "</div></details>";

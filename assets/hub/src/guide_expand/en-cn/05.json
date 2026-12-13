@@ -1,0 +1,206 @@
+{
+  "sh-g-pay": {
+    "img": "pay-cn",
+    "cap": "A checkout QR — above ¥200 the 3% applies",
+    "more": [
+      "Paying by QR is the default in Shanghai. Link a foreign card directly in Alipay and you do not need Tour Pass; verifying your passport raises the limits. Verification is two photos in Alipay → Me → account verification.",
+      "The fee is the same in Alipay and WeChat Pay: nothing up to ¥200 per payment, then 3% of the whole amount. A ¥500 payment costs ¥15, while three payments of ¥167 cost nothing. Shops have to agree, so ask 可以分开付吗? (can I pay separately?) at the counter.",
+      "For the metro and buses, switch Alipay Transport to Shanghai and use the same QR in and out. Buses work the same way, though on some routes the reader is only at the front door.",
+      "DiDi runs as an Alipay mini program. Enter the destination in Chinese; the driver may call, so save the hotel's Chinese address and send your location in the app chat instead of answering.",
+      "A few shops do not take Alipay, so register WeChat Pay as well. UnionPay cards work in most stores, and hotels and department stores accept foreign cards directly. Assume street stalls take QR only."
+    ],
+    "facts": [
+      ["Up to ¥200", "no fee"],
+      ["Over ¥200", "3% of the whole amount"],
+      ["A ¥500 payment", "¥15 in fees"],
+      ["Passport verification", "photo check in the Alipay app"],
+      ["Transit", "Transport → Shanghai → metro QR"]
+    ],
+    "check": [
+      "Both Alipay and WeChat Pay set up",
+      "Passport verification done",
+      "Card issuer allows overseas use",
+      "The split-payment phrase ready",
+      "Hotel address saved in Chinese"
+    ],
+    "tips": [
+      "Splitting a large payment under ¥200 removes the fee entirely, if the shop agrees — ask before they ring it up.",
+      "If QR fails in a taxi you need cash. Draw a few ¥100 notes from an ATM."
+    ],
+    "faq": [
+      ["Where do I need cash?", "Street stalls and some taxis; almost everything else takes QR."],
+      ["Do I need Tour Pass?", "No. Link a foreign card directly in Alipay."],
+      ["How do refunds work?", "The shop reverses it and the card is credited in 3–5 working days."]
+    ]
+  },
+  "sh-g-pvg": {
+    "img": "airport",
+    "cap": "Arriving at Pudong — maglev or Line 2, decided by time and luggage",
+    "more": [
+      "Shanghai has two airports: Pudong (PVG) and Hongqiao (SHA). Most nonstops from Korea land at Pudong; Hongqiao handles Japanese and domestic flights plus some international ones. Allow 40 to 60 minutes for immigration and baggage.",
+      "From Pudong there are three ways in. The maglev runs from the station between Terminals 1 and 2 to Longyang Road in about 8 minutes for ¥50 (¥40 with a same-day boarding pass), every 15–20 minutes from 07:02 to 21:42. From Longyang Road, Line 2 takes another 30 minutes to People's Square.",
+      "Line 2 all the way is about 60 minutes to People's Square for ¥7–8, the cheapest and most predictable if you are not heavily loaded. Some trains require a change at Guanglan Road, so listen for the announcement.",
+      "A taxi or DiDi takes 40–50 minutes and costs around ¥180, rising to about ¥230 late at night. For two or more people the difference from the maglev is small, so take whichever is easier.",
+      "At Hongqiao, Terminal 1 is on Line 10 and Terminal 2 connects directly to Lines 2 and 10 — 30 to 40 minutes and ¥5–6 to the centre. From T2, Hongqiao railway station is a five-minute walk, which makes a Suzhou or Hangzhou trip quicker than going into town first."
+    ],
+    "facts": [
+      ["Maglev", "8 min · ¥50 (¥40 with boarding pass)"],
+      ["Line 2", "about 60 min · ¥7–8"],
+      ["Taxi", "40–50 min · ¥180–230"],
+      ["Hongqiao T2 to centre", "30–40 min · ¥5–6"],
+      ["Immigration", "40–60 min"]
+    ],
+    "check": [
+      "Which airport you land at",
+      "Maglev hours (07:02–21:42)",
+      "Luggage weighed against the options",
+      "Hotel address in Chinese",
+      "Arrival card filed online"
+    ],
+    "tips": [
+      "The maglev ends at Longyang Road. To People's Square you must add the transfer, which brings the door-to-door time to about 40 minutes.",
+      "Hongqiao T2 to the railway station is a five-minute walk — on a day trip, go straight from the plane to the train."
+    ],
+    "faq": [
+      ["What if I land late?", "A taxi or DiDi is effectively the only option; expect ¥230."],
+      ["Can I get from Pudong to Hongqiao?", "Line 2 in about an hour. For a connection, allow three hours."],
+      ["Do I need the arrival card?", "Individual visa-free travellers are expected to file one. Doing it online shortens the queue."]
+    ]
+  },
+  "sh-g-rail": {
+    "img": "train-hsr",
+    "cap": "Hongqiao station — where Suzhou and Hangzhou day trips start",
+    "more": [
+      "Day trips to Suzhou and Hangzhou start at Hongqiao, where Lines 2, 10 and 17 meet and Terminal 2 is five minutes on foot. Landing and boarding a train the same morning is realistic.",
+      "Second class runs ¥30–46 to Suzhou in 25 minutes, around ¥73 to Hangzhou in 45–60, and ¥135 to Nanjing in 1 h 20. Book on 12306 with your passport and show the same passport at the gate; tickets open about 15 days ahead.",
+      "For Suzhou, the 07:30 train, the Humble Administrator's Garden at 08:10 (booking required, ¥70 in winter), lunch at Pingjiang Road and a 16:30 return is comfortable. For Hangzhou, take the 07:00, walk the east lake, take a boat, see Longjing and return around 19:30.",
+      "At holidays, weekend morning trains sell out. Passport checks at the entrance mean arriving 30 minutes early, and gates close three to five minutes before departure.",
+      "On a day trip, leave luggage in the station lockers. Pulling a large case through a water town ruins the day."
+    ],
+    "facts": [
+      ["Suzhou", "25 min · ¥30–46"],
+      ["Hangzhou", "45–60 min · ¥73"],
+      ["Nanjing", "1 h 20 · ¥135"],
+      ["Booking", "12306 with passport"],
+      ["At the station", "30 minutes before departure"]
+    ],
+    "check": [
+      "Passport verified in 12306",
+      "Garden bookings checked",
+      "At the station 30 minutes early",
+      "Locker location noted",
+      "Return train booked"
+    ],
+    "tips": [
+      "Suzhou's gardens cap daily visitors. Weekend slots close days ahead, so book first and plan around it.",
+      "Hongqiao has Lines 2, 10 and 17 with different exits; check the exit number in your map app."
+    ],
+    "faq": [
+      ["Can I travel with just a passport?", "Yes. The passport is the ticket; no printout is needed."],
+      ["Are same-day tickets available?", "On weekdays usually; at holidays they sell out."],
+      ["Good with children?", "The Humble Administrator's Garden and Pingjiang Road are easy walking."]
+    ]
+  },
+  "sh-g-stay": {
+    "img": "hotel-room",
+    "cap": "Where you sleep decides how the Shanghai day runs",
+    "more": [
+      "Location decides the day in Shanghai. In December a three-star business hotel is around ¥450, four-star ¥600 and five-star ¥900. During a trade fair, Hongqiao doubles.",
+      "People's Square and Nanjing East Road put Lines 1, 2 and 8 together with everything within 30 minutes, and the Bund within a walk. It suits a trip that mixes sightseeing and business, though it is the noisiest and the dearest.",
+      "The former French concession (Xintiandi, Tianzifang) has the best cafes and calmer evenings. Lines 10 and 13 serve it, and it feels like a neighbourhood rather than a tourist district — good for morning walks, though many hotels are ten minutes from a station.",
+      "Lujiazui suits finance meetings and has the newest hotels: 20 minutes to the centre on Line 2, some rooms with the skyline in the window. Hongqiao is close to both airport and high-speed rail, ideal for an early departure or a Suzhou day trip, but inconvenient for sightseeing.",
+      "Eating: xiaolongbao ¥20–40, shengjian around ¥10, hotpot ¥120 a head. Yuyuan is tourist pricing, Tianzifang and Wukang Road are cafe pricing. If breakfast is ¥60, compare it with the shop next door."
+    ],
+    "facts": [
+      ["Three-star business", "about ¥450 a night"],
+      ["Four-star", "about ¥600"],
+      ["Five-star", "about ¥900"],
+      ["People's Square", "Lines 1, 2, 8 · Bund on foot"],
+      ["Hongqiao", "5–10 min to airport and rail"]
+    ],
+    "check": [
+      "Foreign-guest licence",
+      "Walk to the nearest station",
+      "Fair dates against room rates",
+      "Breakfast included or not",
+      "Transfer times to airport and station"
+    ],
+    "tips": [
+      "Fair weeks raise Hongqiao and Lujiazui first; People's Square can end up cheaper on those dates.",
+      "Some concession hotels sit in lanes cars cannot enter — ask where the driver should stop."
+    ],
+    "faq": [
+      ["Where for a first visit?", "People's Square or Nanjing East Road, for the easiest movement."],
+      ["Where for business?", "Lujiazui or beside the meeting venue. Saving the commute wins."],
+      ["Is breakfast worth it?", "A nearby breakfast shop is cheaper and more local."]
+    ]
+  },
+  "sh-g-taxi": {
+    "img": "taxi-cn",
+    "cap": "A taxi — check the meter is running before you settle in",
+    "more": [
+      "A taxi from Pudong airport to the city is around ¥180 (¥230 late at night) and from Hongqiao ¥60–80. Avoid any car that will not run the meter or quotes a flat fare; a licensed cab shows a ¥16 flag fall for the first 3 km.",
+      "DiDi records the fare in the app and leaves less room for argument. Put the hotel's Chinese address in, and send your location in the chat since you may not be able to take the driver's call. The English version translates messages.",
+      "Airport ranks are on set levels by terminal — Pudong T2 on the arrivals level by exit 2, Hongqiao T2 on the ground floor by exit 6. Follow the signs. Anyone who approaches you saying 'taxi?' is usually a private car.",
+      "Reference fares: ¥15–25 for 5 km, ¥25–35 from People's Square to Lujiazui, ¥70–90 to Hongqiao airport and ¥170–190 to Pudong. After 23:00 a 30% night surcharge applies and motorway tolls are extra.",
+      "For lost property, contact the driver through the trip record in DiDi. Ask for a receipt (要发票) before you get out — company expenses need one."
+    ],
+    "facts": [
+      ["Flag fall", "¥16 for 3 km"],
+      ["Pudong to the city", "¥180–230"],
+      ["Hongqiao to the city", "¥60–80"],
+      ["5 km in town", "¥15–25"],
+      ["Night surcharge", "30% after 23:00"]
+    ],
+    "check": [
+      "Use the official rank",
+      "Meter running",
+      "Hotel address in Chinese",
+      "Card linked in DiDi",
+      "Receipt requested"
+    ],
+    "tips": [
+      "Ignore drivers who approach inside the terminal and follow the signs to the rank outside.",
+      "If a DiDi driver cannot find you, send the nearest building name in the app chat."
+    ],
+    "faq": [
+      ["Can I pay by card?", "In some cars only. With a card linked in DiDi, payment is automatic."],
+      ["Can four people ride?", "A standard taxi seats four. With luggage, call a six-seater."],
+      ["How do I avoid being overcharged?", "Book through DiDi, or take a metered cab from the official rank."]
+    ]
+  },
+  "sh-g-work": {
+    "img": "business-cn",
+    "cap": "A Shanghai business trip — the venue decides the hotel and the day",
+    "more": [
+      "NECC connects to Xujing East on Line 2 on the Hongqiao side. Entry needs your passport and a badge, and for a large fair arrive thirty minutes early. Terminal 2 to the railway station is a five-minute walk, which makes a Hangzhou or Suzhou factory visit easy to attach.",
+      "Lujiazui and Zhangjiang are the finance and IT meeting centres, twenty minutes from the centre on Line 2, with DiDi quicker between meetings. With three meetings in a day, group them by district and put lunch in the gap.",
+      "For an invoice, ask 可以开发票吗? and give the company name and tax number. Electronic invoices arrive by email; ask if you need paper. Pre-authorising the corporate card for overseas use prevents most failed payments.",
+      "Exchange business cards with both hands, and put the card on the table rather than straight into a pocket. Chinese cards usually carry English on the reverse. Punctuality is the courtesy; if you are running late, call ahead.",
+      "WeChat is the working channel. Agree schedules and send documents there rather than by email, and leave a one-line thank-you after a meeting. If you use an interpreter, send the materials in advance so the terminology is prepared."
+    ],
+    "facts": [
+      ["NECC", "Line 2, Xujing East"],
+      ["Lujiazui", "Line 2 · 20 min from the centre"],
+      ["Invoice", "company name and tax number"],
+      ["Hongqiao to Hangzhou", "45–60 min by rail"],
+      ["Fair weeks", "hotel rates rise sharply"]
+    ],
+    "check": [
+      "Badge and passport for the fair",
+      "Company tax number",
+      "Corporate card overseas permission",
+      "Business cards with Chinese face",
+      "Meetings grouped by district"
+    ],
+    "tips": [
+      "Hotels around NECC double during a fair. Once the dates are fixed, book three months out.",
+      "Send meeting documents over WeChat in advance; opening files on the spot often fails."
+    ],
+    "faq": [
+      ["How do I reach NECC?", "Line 2 to Xujing East, or fifteen minutes by taxi from Hongqiao airport."],
+      ["What if I cannot get an invoice?", "Without a tax number you get a personal receipt only. Get it from head office first."],
+      ["How do I find an interpreter?", "Ask the organiser or a local agency, and send materials ahead."]
+    ]
+  }
+}

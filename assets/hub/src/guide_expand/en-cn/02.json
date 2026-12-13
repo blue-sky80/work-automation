@@ -1,0 +1,279 @@
+{
+  "g-food": {
+    "img": "china-eat",
+    "cap": "Xi'an food on one table — four or five stalls make a meal for ¥40–80",
+    "more": [
+      "You do not need all three streets in one day. Start in the Muslim Quarter and walk two blocks in from the main road, choose Yongxingfang to taste many things in one place, and go to Sajinqiao if you want to sit among locals from breakfast. The same liangpi costs ¥15 on the tourist strip and ¥9–12 in the lanes.",
+      "Ordering needs a finger and a photo. Yangrou paomo is the one to do properly: tear the flatbread into small pieces yourself, hand the bowl over, and the kitchen returns it with broth. The tearing is part of the wait, and small pieces soak better."
+    ],
+    "facts": [
+      ["Liangpi", "¥15 tourist strip · ¥9–12 in the lanes"],
+      ["Roujiamo", "¥10–15"],
+      ["Yangrou paomo", "¥25–45 depending on the street"],
+      ["Yongxingfang", "about 50 stalls · ¥10–25 · 09:00–22:30"],
+      ["A full meal", "¥40–80"]
+    ],
+    "check": [
+      "No pork questions in Muslim restaurants",
+      "Bottled water rather than tap",
+      "Ask the price before accepting a sample",
+      "QR payment ready — cash is often refused",
+      "Skip cold dishes in winter"
+    ],
+    "tips": [
+      "A free sample often comes with a sales pitch attached. Ask the price first.",
+      "Choose the shop with Chinese-only signage. The entrance to the Muslim Quarter has Korean and English menus at 30–40% more."
+    ],
+    "faq": [
+      ["How do I eat yangrou paomo?", "Tear the bread small, hand it back, and it comes back as soup. Smaller pieces soak better."],
+      ["Can I eat vegetarian?", "Liangpi, garlic vegetables and tofu are common. Muslim restaurants are meat-led, so ask for vegetable dishes."],
+      ["Good with children?", "Yongxingfang has seats and variety. Go at 17:00 before the evening crowd."]
+    ]
+  },
+  "g-hiddenxian": {
+    "img": "china-garden",
+    "cap": "Gardens and lanes inside the wall — the second Xi'an costs nothing to walk",
+    "more": [
+      "What these ten share is that a day fills up without paying much. Two of them need a booking (Small Wild Goose Pagoda and the Xi'an Museum, and the Shaanxi Archaeology Museum), and closing days split between Tuesday and Wednesday, so fix the date first and choose places second. Everything else rewards a metro exit and a walk."
+    ],
+    "facts": [
+      ["Small Wild Goose Pagoda", "free · books open 5 days ahead at 18:00 · closed Tuesday"],
+      ["Daming Palace core", "¥60 · outer park free"],
+      ["Banpo Museum", "¥40 in winter · 08:00–17:00"],
+      ["Shaanxi Archaeology Museum", "free · booking required · closed Wednesday"],
+      ["Dongxin Street market", "free · real from 20:00"]
+    ],
+    "check": [
+      "Book the two reservation sites first",
+      "Keep Tuesday, Wednesday and Monday closures apart",
+      "Work back from sunset 17:40 and the wall closing at 20:00",
+      "Metro exit numbers written down",
+      "Hat and gloves for outdoor sites in winter"
+    ],
+    "tips": [
+      "Daming Palace has two stations: Daminggong on Line 4 for the Danfeng Gate, and Daminggong West on Line 2 for the free park side.",
+      "Xicang market exists only on Thursday and Sunday mornings; on other days it is an ordinary neighbourhood lane."
+    ],
+    "faq": [
+      ["I missed the Shaanxi History Museum booking.", "The Xi'an Museum at the Small Wild Goose Pagoda is the realistic substitute: free, smaller, two hours."],
+      ["How many places in a day?", "Four or five on foot and metro. Mixing the walled city and the outer sites in one day costs you the day in travel."],
+      ["Where is good with children?", "Xingqinggong and Hanchenghu parks are large and free, with boats and space to run."]
+    ]
+  },
+  "g-hotels": {
+    "img": "hotel-room",
+    "cap": "Inside or outside the wall — the address changes the day by an hour or two",
+    "more": [
+      "On a first visit, inside the wall near the Bell Tower or South Gate generally satisfies most. The Bell and Drum towers, Yongningmen and the Muslim Quarter are on foot, and Line 2 links the north station and Xiaozhai. Older hotels inside the wall can be thin-walled and some rooms face a corridor, so ask for a high floor, an inside room, and read reviews for 临街 (facing the street).",
+      "For night views and museums, Qujiang near the Giant Wild Goose Pagoda is better: the Tang night city, the Shaanxi History Museum and the pagoda are walkable and the evenings are quiet. Cheap restaurants are scarcer and the Bell Tower is twenty minutes by metro, which matters if you plan to eat out every night.",
+      "Winter rates run 30–40% below high season, but some older buildings heat poorly. Look for 暖气 in reviews and ask to change rooms if yours is cold. Not every hotel is licensed for foreign guests (外宾接待), so confirm before booking."
+    ],
+    "facts": [
+      ["Bell Tower / South Gate", "¥250–600 · wall and Muslim Quarter on foot"],
+      ["Pagoda / Qujiang", "¥500–900 · night city and museum on foot"],
+      ["High-tech Zone", "¥300–600 · metro 3, 6, 8"],
+      ["Xi'an North", "¥300–500 · Line 14 to the airport"],
+      ["Winter rates", "30–40% below high season"]
+    ],
+    "check": [
+      "Foreign-guest licence confirmed",
+      "Reviews checked for noise and heating",
+      "High floor and inside room requested",
+      "Airport bus stop distance checked",
+      "Metro exit numbers saved"
+    ],
+    "tips": [
+      "Many hotels inside the wall sit in lanes that cars cannot enter. With large cases, ask the hotel where the driver should stop.",
+      "Breakfast is usually ¥30–60 on the rate. Compare that with the noodle shop next door."
+    ],
+    "faq": [
+      ["Which area is easiest from the airport?", "Xi'an North, thirty minutes on Line 14, and convenient for a train the next morning."],
+      ["Should I stay in the Muslim Quarter?", "It is noisy at night and cars cannot reach it. A hotel on the main road is better."],
+      ["What if the hotel refuses my passport?", "Call the booking site, cancel or move, and switch to an international chain — it is faster."]
+    ]
+  },
+  "g-hotspring": {
+    "img": "onsen",
+    "cap": "Hot springs at Lintong — the palace ruins and the baths are different places",
+    "more": [
+      "Bring a swimsuit and a swim cap. Outdoor baths in China are mixed, and without a swimsuit you will not be admitted; on-site prices are high and sizes run out. Add a waterproof phone pouch, spare underwear, moisturiser and non-slip slippers. Carry your passport, as the desk may ask for it.",
+      "Compare channels before paying. The same ticket runs ¥159–198 midweek, ¥268 at weekends and holidays, and ¥395 at the gate. Hotel packages that include two entries are often cheaper than buying separately. The smoothest order is the terracotta army in the morning, lunch in Lintong, the palace ruins in the afternoon, a soak at 15:00–16:00, and the city by 20:00."
+    ],
+    "facts": [
+      ["Huaqing Palace ruins", "¥120 · 07:30–17:30"],
+      ["Foot bath inside the palace", "¥50 · ankles only"],
+      ["Baojichi spa", "¥159–268 online · ¥395 at the gate"],
+      ["Aegean Sea spa", "¥138 full day · ¥99 morning or evening"],
+      ["The Song of Everlasting Sorrow", "closed 1–23 Dec, resumes 24 Dec"]
+    ],
+    "check": [
+      "Swimsuit and swim cap packed",
+      "Passport and booking",
+      "Online price compared with the gate",
+      "Hotel package checked for included entries",
+      "Winter show closure confirmed"
+    ],
+    "tips": [
+      "Searching for 'Huaqing hot springs' leads to the ruins first. For a soak, search the facility name — Baojichi or Aegean Sea.",
+      "Take the 43 °C pools in 10–15 minute rounds and drink water between them."
+    ],
+    "faq": [
+      ["Are the baths mixed?", "Most outdoor pools are. You wear a swimsuit; private family baths and in-room springs also exist."],
+      ["Is it suitable for children?", "Aegean Sea is free under 130 cm and has wide pools. Hold hands on wet stone."],
+      ["Can I see the show in December?", "It is dark from 1 to 23 December and resumes on the 24th. Mid-month, give the spa more of the evening."]
+    ]
+  },
+  "g-huashan": {
+    "img": "mountain",
+    "cap": "The steps of Mount Hua — in winter, ice and wind set the schedule",
+    "more": [
+      "In winter the question is not whether you can climb but whether you can get down. The sun sets at 17:40, so start descending by 16:00–17:00, and if high wind stops the cable car the queue grows fast. Confirm the last cable-car and ticket times at the gate, and if the weather turns, drop the west peak and do the north peak only.",
+      "Gloves, a warm hat and shoes with grip are not optional. Icy steps mean holding the rail on the way down, and the cliff walks (长空栈道, 鹞子翻身) close for inspection periods — check the reopening notice before you plan them into the day."
+    ],
+    "facts": [
+      ["Xi'an North → Huashan North", "28–40 min · ¥54.5"],
+      ["Entry (Dec–Feb)", "¥100 (¥160 Mar–Nov)"],
+      ["West cable car return", "¥240"],
+      ["North cable car return", "¥80 in winter"],
+      ["Suggested route", "up west, down north, 5–6 hours"]
+    ],
+    "check": [
+      "Cable-car maintenance dates checked",
+      "Gloves, hat, grippy shoes",
+      "Train timed for the 08:30 opening",
+      "Descent started by 16:00–17:00",
+      "Return train booked"
+    ],
+    "tips": [
+      "At the station, 'shuttle' touts sometimes drive to a different scenic area. The free buses are 1 and 2 from the stop outside, and tickets come from the official WeChat account.",
+      "Water and snacks on the mountain are expensive. Buy them at a convenience store before you go."
+    ],
+    "faq": [
+      ["Can it be done as a day trip?", "Yes — a train around 07:00 and a return around 18:00."],
+      ["Can I climb without the cable car?", "It takes six to eight hours return and is dangerous in winter. Take the cable car."],
+      ["With children?", "The steps and altitude are hard work. The north cable car up and down is the gentlest version."]
+    ]
+  },
+  "g-localwalk": {
+    "img": "sh-city",
+    "cap": "Lane walking — a coffee is the only thing you have to buy",
+    "more": [
+      "The trick is short hops. Start at Laocaichang at 13:30, walk Shuncheng Lane, take the wall for sunset, and finish in Defuxiang for dinner — each leg is under twenty minutes on foot. On a Thursday or Sunday, put Xicang market in the morning, eat lunch at Sajinqiao, and join the afternoon route from there."
+    ],
+    "facts": [
+      ["Laocaichang", "free · Hepingmen D on Line 4 · 9 min walk"],
+      ["Shuncheng Lane / Shuyuanmen", "free · Yongningmen on Line 2 · 5 min"],
+      ["Dahua 1935", "free · Hanyuandian C1 on Line 4"],
+      ["Xicang market", "Thursday and Sunday, 07:00–15:00"],
+      ["Coffee", "¥30–40"]
+    ],
+    "check": [
+      "Afternoon timed to the 17:40 sunset",
+      "Xicang only on Thursday or Sunday",
+      "Alipay QR ready",
+      "Dahua 1935 show dates checked",
+      "Comfortable shoes"
+    ],
+    "tips": [
+      "The wall closes at 20:00. To watch the sunset from it, be up by 17:00.",
+      "Defuxiang is loud on Friday and Saturday nights; a weekday evening is calmer."
+    ],
+    "faq": [
+      ["Is it safe alone?", "Daytime and early evening are busy and fine. Late at night, stay on the main roads."],
+      ["What about rain?", "Laocaichang and Dahua 1935 are largely indoors and hold up in rain."],
+      ["With children?", "It is four to five kilometres on foot. A carrier beats a stroller in the lanes."]
+    ]
+  },
+  "g-luoyang": {
+    "img": "train-gate",
+    "cap": "A Luoyang day trip — out in the morning, back before midnight",
+    "more": [
+      "The day rises or falls on how you split the grottoes. Arriving at 08:22 and entering by 09:00 gets you through the west hill, east hill and Xiangshan Temple by about noon. In the afternoon move to the White Horse Temple or the old town, and be back at Luoyang Longmen by 20:30 for a train around 21:00 that reaches Xi'an before midnight. In winter last entry is 17:00, so do not dawdle."
+    ],
+    "facts": [
+      ["Xi'an North → Luoyang Longmen", "1 h 15 – 1 h 47"],
+      ["Second class", "¥157–209, dynamic"],
+      ["Longmen Grottoes", "¥90 · winter 08:00–17:00"],
+      ["White Horse Temple", "¥35 · last entry 17:00"],
+      ["Last train", "21:59 → Xi'an North 23:22"]
+    ],
+    "check": [
+      "12306 passport verification",
+      "Grottoes real-name timed ticket",
+      "Bus 71 or DiDi planned",
+      "Winter last entry at 17:00 in mind",
+      "Return train booked"
+    ],
+    "tips": [
+      "The Luoyang Museum closed in October 2026 for about a year. Use the Grand Canal museum or the Erlitou site museum instead.",
+      "The ticket gate is 20–25 minutes on foot from the service area; the shuttle costs ¥10 one way and saves the walk."
+    ],
+    "faq": [
+      ["Can I see the grottoes and the temple in one day?", "It is tight. Do the grottoes in the morning and reach the temple before 15:00."],
+      ["Is there a night session?", "The night opening stopped on 1 November. Spend the evening in the old town instead."],
+      ["Can I book with a passport?", "Yes. Enter the name and passport number exactly; new dates release at 00:10 daily."]
+    ]
+  },
+  "g-metro": {
+    "img": "metro-cn",
+    "cap": "Alipay Transport QR — the same app in and out",
+    "more": [
+      "Five lines cover almost everything a visitor does. Line 2 runs from Xi'an North through the Bell Tower and Yongningmen to Xiaozhai; Line 4 links the north station, Xi'an station, the Giant Wild Goose Pagoda and Tang Paradise; Line 9 heads for the terracotta army and Huaqing; Line 14 connects the airport and the north station; Line 8 is the loop.",
+      "Fares are distance-based, ¥2–13, and most sightseeing runs ¥3–7. A one-day pass is ¥15 and a three-day pass ¥40, so three or more rides a day makes them worth it. Avoid 08:00–09:00 and 18:00–19:00 with luggage."
+    ],
+    "facts": [
+      ["Network", "12 lines · 246 stations · 422 km"],
+      ["Fare", "¥2–13 by distance"],
+      ["1-day / 3-day pass", "¥15 / ¥40"],
+      ["Airport T5", "Line 14, last train to the city 22:24"],
+      ["Service hours", "roughly 06:00–23:30"]
+    ],
+    "check": [
+      "Alipay → Transport → Xi'an → metro QR activated",
+      "One QR per person",
+      "Same app in and out",
+      "5–10 minutes for long transfers",
+      "Last train time checked"
+    ],
+    "tips": [
+      "Entering with Alipay and exiting with WeChat will not open the gate. Stay in one app for the whole journey.",
+      "Transfers at Xi'an North and Xiaozhai involve long corridors; add ten to fifteen minutes with luggage."
+    ],
+    "faq": [
+      ["Can I pay cash?", "Station machines take notes and QR. QR is easier as change can run out."],
+      ["Metro straight from the airport?", "At T5 the Line 14 station connects to the terminal. After 22:24 use the bus or a taxi."],
+      ["Do children need tickets?", "There is a free height limit and full fare above it. Ask at the station window."]
+    ]
+  },
+  "g-museum": {
+    "img": "museum",
+    "cap": "The Shaanxi History Museum — two hours is enough if you enter on your slot",
+    "more": [
+      "The booking matters five days ahead, not the day before. Fill in the visitor details in advance and press reserve at exactly 17:00; a filled form is not a booking. Confirm the success screen and screenshot it. Each ID can hold four bookings in thirty days and each account three in seven, and a no-show blocks you for 180 days.",
+      "Entry is with the passport used to book. The Tang mural gallery is a separate paid ticket, and buying it sometimes includes general admission — check the terms on the purchase screen. If you fail, move to the Xi'an Museum at the Small Wild Goose Pagoda, then Beilin, then the Qin-Han branch."
+    ],
+    "facts": [
+      ["General admission", "free · booking required"],
+      ["Release", "17:00, five days before"],
+      ["Capacity", "4,000–6,000 a day during works"],
+      ["Closed", "Mondays · last entry 16:30"],
+      ["Tang murals", "about ¥270"]
+    ],
+    "check": [
+      "Alarm set for 17:00 five days ahead",
+      "Visitor details pre-filled",
+      "Success screen screenshotted",
+      "Passport carried",
+      "Backup museum chosen"
+    ],
+    "tips": [
+      "The museum says it does not recognise third-party sales. Paid 'agents' add a fee, so book it yourself if you can.",
+      "Ask at the entrance for audio guide and docent times; it turns two hours into a proper visit."
+    ],
+    "faq": [
+      ["Do same-day tickets appear?", "Cancellations occasionally free up, but do not count on it. Book five days ahead and keep a backup."],
+      ["Do children need a booking?", "Yes, every visitor is registered by name. Add them to the party."],
+      ["How long should I allow?", "Two hours for the main galleries, three with the special exhibition."]
+    ]
+  }
+}

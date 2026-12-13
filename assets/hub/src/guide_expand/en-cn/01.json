@@ -1,0 +1,274 @@
+{
+  "g-airport": {
+    "img": "airport",
+    "cap": "Departure boards at T5 — the hour you land decides how you get into town",
+    "more": [
+      "The hour you land answers most of it. Before 18:00, take the metro. Between 18:00 and 21:00, choose between the metro and the airport bus depending on luggage. After 21:30, a taxi or DiDi is the only realistic option. Allow 30 to 50 minutes for immigration and baggage, and the arithmetic holds.",
+      "At T5 the arrival path runs immigration, baggage, customs. Your passport is enough; the arrival card is handed out on the plane or filled in from the QR code in the hall. Customs is a green channel unless you are carrying something to declare, and food, seeds and meat products are what they actually look at.",
+      "Metro tickets come from the machines downstairs, by cash or QR. If you have already linked the Alipay Transport QR, show it at the gate and walk through. Line 14 is two floors below arrivals, reached by lift rather than escalator if you are pulling a large case.",
+      "Luggage decides the rest. The Line 2 transfer at Xi'an North involves stairs and a long corridor, so with two suitcases the taxi fare stops looking expensive. With one backpack before 21:00, the metro is cheaper and far more predictable. Two or more people also narrow the gap.",
+      "On the way home, work back from three hours before departure. T5 check-in is split by airline, and security and exit immigration queue up in the evening. Power banks cannot go in checked baggage, and lighters are better left at the hotel than confiscated at the gate."
+    ],
+    "facts": [
+      ["Metro Line 14 + 2", "about ¥8 · 70–90 min"],
+      ["Airport bus to Bell Tower", "¥25 · 75–90 min"],
+      ["Taxi / DiDi", "¥100–150 · 40–60 min"],
+      ["Last metro from T5", "22:24"],
+      ["DiDi pickup", "T5 car park P5A, B1"]
+    ],
+    "check": [
+      "Passport and arrival QR ready before landing",
+      "Transport QR linked in Alipay, or small cash",
+      "Hotel address saved in Chinese",
+      "Taxi or DiDi screen open if landing after 22:00",
+      "Return flight: arrive three hours early"
+    ],
+    "tips": [
+      "The Bell Tower airport bus stops running from the city at 20:20 and from the airport at 21:30. After that only the late-night service tied to the last flights remains, and it is infrequent enough that a taxi costs about the same.",
+      "Ignore anyone at the stand who offers to carry your bags for a tip. Bus fares are paid at the machine or by QR, nothing else."
+    ],
+    "faq": [
+      ["What if I miss the last metro?", "After 22:24 use the late-night airport bus or a taxi or DiDi. If your flight lands after 21:30, plan on a taxi from the start."],
+      ["Which station if I land at T1, T2 or T3?", "Use Airport West station, or take the free shuttle to T5. Check your airline's arrival terminal first."],
+      ["Is a taxi cheaper for four people?", "Split four ways, the airport run comes to under ₩20,000 each. With luggage it is also the easier option."]
+    ]
+  },
+  "g-bizhotel": {
+    "img": "hotel-room",
+    "cap": "A business hotel room — tomorrow morning's first move decides the address",
+    "more": [
+      "Pick the hotel by where you have to be in the morning, not by where you sleep. Two days of meetings in the High-tech Zone argues for staying there. If the last morning is a train or a flight, the area around Xi'an North wins. Avoiding a second commute saves more time than a better room.",
+      "Hotels register foreign guests from your passport. Some small guesthouses that appear in booking sites will not take a foreign passport at the desk, so look for 外宾接待 (foreign guests accepted) or recent reviews. International chains and larger business hotels are usually safe.",
+      "Invoices are where the trip gets complicated. Give the front desk your company's Chinese name and tax number at check-in, and ask for a 增值税普通发票 before you check out. Without a Chinese tax number you may only get a receipt in your own name, so get the number from head office beforehand. Paper and e-mail versions both exist.",
+      "Allow thirty minutes before meetings. The metro towards the Bell Tower is crowded from 08:00 to 09:00, and taxis take twenty to thirty minutes longer in the same window. If breakfast opens at 07:00, be downstairs at 07:20.",
+      "After check-out the front desk will hold bags free of charge. Late check-out costs extra at lower tiers, and printing costs about ¥1–3 a page if you e-mail the PDF down. Ask for meeting handouts the night before rather than at 08:00."
+    ],
+    "facts": [
+      ["High-tech Zone hotels", "¥400–800 · metro 3, 6, 8"],
+      ["Jingkai / North Station", "¥300–500 · metro 2, 4, 14"],
+      ["Qujiang convention area", "¥500–900 · metro 4, 8"],
+      ["High-tech Zone → Bell Tower", "40 min by metro"],
+      ["North Station → airport T5", "about 30 min on Line 14"]
+    ],
+    "check": [
+      "Confirm the hotel accepts foreign passports",
+      "Company Chinese name and tax number written down",
+      "Ask for 增值税普通发票 before check-out",
+      "Add thirty minutes to the morning commute",
+      "Send printing jobs the night before"
+    ],
+    "tips": [
+      "A company invoice can cover meals and taxis as well as the room. Taxi receipts are requested in the app; at restaurants, give the company name and tax number before paying.",
+      "An invoice issued without a tax number is a nuisance to correct. Get one on the first day, photograph it, and check the format with head office."
+    ],
+    "faq": [
+      ["My meeting is at the Qujiang convention centre. Where should I stay?", "Qujiang itself, which also puts the Giant Wild Goose Pagoda fifteen minutes away for the evening."],
+      ["Can I get an invoice without a tax number?", "You can get a personal receipt, but it may not be accepted for company expenses. Get the number before you fly."],
+      ["I have an early flight. What is the plan?", "Stay near Xi'an North and take the first Line 14 train. Ask the front desk the night before for the current first-train time."]
+    ]
+  },
+  "g-bmy": {
+    "img": "xian-bmy",
+    "cap": "Pit 1 — at opening you can walk to the front rail",
+    "more": [
+      "Two things ruin a visit to the terracotta army: no ticket, or arriving when the coaches do. The 09:00 slot solves the second. Groups arrive after 10:30, which makes the first ninety minutes the quietest of the day, and the difference at the rail of Pit 1 is enormous.",
+      "See Pit 1, then Pit 3, then Pit 2. Pit 1 is the vast one and should come first while your expectations are still intact; Pit 3 shows the excavation as it stands; Pit 2 is laid out like a gallery. Two hours covers all three, two and a half with the audio guide.",
+      "The walk from the gate to the pits takes about ten minutes, and you cross open ground between halls. Winter wind here is sharp, so bring a hat and gloves. Toilets are near the entrance and by Pit 2, not inside the pits, so stop before you go in.",
+      "The Lishan garden tomb is included in the ticket but two kilometres away. The free shuttle takes ten minutes, and walking up to the mound adds forty minutes round trip. If the afternoon holds something else, see the pits and leave the tomb for next time.",
+      "If tickets are gone, do not stand in a same-day queue that may not move. Swap the morning for Huaqing Palace or the Shaanxi History Museum and keep the day. Book the pits for the next trip and go early."
+    ],
+    "facts": [
+      ["Ticket", "¥120 adult · pits 1–3 + Lishan garden"],
+      ["Gates open", "08:30"],
+      ["Last entry", "16:30 (Nov 16–Mar 15) · 17:00 (Mar 16–Nov 15)"],
+      ["Audio guide", "about ¥40"],
+      ["City centre to gate", "1 h 20 min"]
+    ],
+    "check": [
+      "Timed ticket booked with your passport",
+      "09:00 slot chosen",
+      "Hat, gloves and hand warmers in winter",
+      "Order: Pit 1 → Pit 3 → Pit 2",
+      "1 h 30 min extra if you add the Lishan garden"
+    ],
+    "tips": [
+      "The museum says its own site and WeChat account are the only official sellers. English 'Ticket' links sometimes lead to resellers, so use the Chinese booking menu or WeChat.",
+      "People at the gate will offer to guide you or take your photo. Unless they are at the official desk, keep walking."
+    ],
+    "faq": [
+      ["Can I buy a ticket at the gate?", "It is a real-name, timed-entry system, so do not rely on it. Book on the official site or WeChat in advance."],
+      ["How long with children?", "About two hours for the three pits; three and a half if you add the Lishan garden."],
+      ["Is the Lishan garden worth it?", "It is included, but it costs travel and walking. On a first visit the pits alone are enough."]
+    ]
+  },
+  "g-changhen": {
+    "img": "night-lights",
+    "cap": "The lake stage at Huaqing after dark",
+    "more": [
+      "Huaqing Palace belongs to the afternoon and The Song of Everlasting Sorrow to the night. By day you walk the Tang hot-spring foundations and the pavilions in an hour and a half to two hours. In winter the light goes early, so a 15:00 entry finishes the palace and leaves time to cross to the theatre.",
+      "Seats are sold by zone, and the number is assigned by the system. Middle zone is the value pick; east or west A if you want the performers close. VIP is centre front but the jump in price is hard to justify for a first visit. Entry order still matters: arrive when the gate opens and you are more likely to be placed near the front of your zone.",
+      "Performances run at 18:30, 19:55, 21:20 and 22:45, adjusted by season, and last seventy minutes. The first uses the west gate and later shows use the east gate. Tickets are collected at the east gate box office from 15:00 with the passport used to book.",
+      "If you are returning to the city, take the second show. It ends around 21:00, leaving comfortable time for the 22:42 last train from Huaqingchi on Line 9. The third show leaves ten minutes to spare and the fourth has no metro at all, so pair those with a Lintong hotel or a car.",
+      "The theatre is outdoors with stepped seating, so bring a padded coat, a blanket and hand warmers. Rain or strong wind can cancel a show, and in December it is dark from the 1st to the 23rd, resuming on the 24th. Indoor productions replace it in that window, but check their own closure dates before booking."
+    ],
+    "facts": [
+      ["Huaqing Palace", "¥120 adult · 07:30–17:30 (last entry 17:00)"],
+      ["Show seats", "¥249 (west B, 2nd) to ¥988 (VIP A)"],
+      ["Show times", "18:30 · 19:55 · 21:20 · 22:45 (70 min)"],
+      ["Ticket collection", "East gate from 15:00 with passport"],
+      ["Last metro, Huaqingchi", "22:42"]
+    ],
+    "check": [
+      "Confirm the show is running on your date",
+      "Passport and booking reference",
+      "Padded coat, blanket, hand warmers",
+      "Return train checked against the show time",
+      "Backup plan if weather cancels"
+    ],
+    "tips": [
+      "Seat numbers are assigned, but early entry tends to place you further forward. Collect the ticket and go straight to the gate.",
+      "In the winter closure there is no lake performance at all. Plan the indoor shows or an evening of illuminated buildings instead."
+    ],
+    "faq": [
+      ["Is there any translation?", "The show is in Chinese with no seat-back subtitles. Reading the story beforehand makes it far easier to follow."],
+      ["Can children watch?", "It is loud and cold after dark. With children, choose the first or second show and a seat closer to the front."],
+      ["When should I book?", "In high season it sells out days ahead. Book as soon as your dates are fixed."]
+    ]
+  },
+  "g-chengdu": {
+    "img": "train-hsr",
+    "cap": "A high-speed rail hall — the station on the ticket is the one to go to",
+    "more": [
+      "Xi'an to Chengdu is the link that adds a second city to a trip. The fastest train takes 3 h 07 min and most take three and a half to four hours. Leaving around 11:00 puts you in Chengdu by mid-afternoon with the first evening intact.",
+      "The commonest mistake is the station. Since Xi'an East opened in June 2026, some Chengdu trains leave from East rather than North, and the two are more than 20 km apart. From the centre, North is 30 minutes on Line 2 and East is 30 to 40 minutes on Line 5.",
+      "Tickets come from the 12306 app or its English site. You must verify your passport first, and at the station you use the staffed lane rather than the automatic gates. Be there 25 to 30 minutes before departure; gates close three to five minutes before. Foreign cards, Alipay and WeChat Pay all work.",
+      "Fares changed in October 2025: second class is now ¥316 standard, with time-of-day discounts on top. The price on the payment screen can differ by close to ₩20,000 for the same route, so if your day is flexible, take the train with the bigger discount.",
+      "From Chengdu East, Line 2 is six stops to Chunxi Road for ¥3. Left luggage at the station costs ¥5–10 per bag and runs 07:00–22:00. The panda base sells morning and afternoon slots and the animals are liveliest before 09:00, so on a two-night stay give it the second morning. Coming back, the last train to Xi'an leaves around 19:30."
+    ],
+    "facts": [
+      ["Route", "Xi'an North → Chengdu East, 658 km"],
+      ["Journey", "3 h 07 min fastest · 3 h 30–4 h typical"],
+      ["Second class", "¥316 standard · ¥263–285 with discount"],
+      ["First / last", "05:13 · 19:58 from Xi'an North"],
+      ["Chengdu East → Chunxi Road", "Line 2, 6 stops, ¥3"]
+    ],
+    "check": [
+      "Which station the ticket names",
+      "12306 passport verification done",
+      "At the station 30 minutes early",
+      "Hotel near Chunxi Road or a Line 2 stop",
+      "Panda base morning slot booked"
+    ],
+    "tips": [
+      "People do wait at North for a train that leaves from East. Re-read the station name after booking and save the metro route with it.",
+      "Left luggage at Chengdu East makes a big difference on a two-night trip with a large case."
+    ],
+    "faq": [
+      ["Train or flight from Xi'an?", "The flight is 1 h 30 min, but airport transfers and waiting make it a wash. The train goes city centre to city centre."],
+      ["Can I fly home from Chengdu instead?", "Yes. Tianfu airport is on Line 18, which saves the trip back to Xi'an and most of a day."],
+      ["Can I buy a ticket on the day?", "If seats remain, but the choice of class narrows. Booking the day before is safer."]
+    ]
+  },
+  "g-delivery": {
+    "img": "china-eat",
+    "cap": "An indoor food hall — point at the photo and order",
+    "more": [
+      "Delivery is the fastest way to eat in China. Meituan and Ele.me both take Alipay and WeChat Pay, and you do not need either app: both run as mini-programs inside WeChat or Alipay. Delivery costs ¥2–8 and the food arrives in 30 to 45 minutes.",
+      "The address needs the hotel name, street, floor and room number in Chinese. Drop the map pin on the main entrance, and add 请放在前台 (please leave at reception) in the order notes. The rider photographs the bag and leaves, and you collect it from the lobby.",
+      "Heat is controlled in the notes. 不要辣 (not spicy), 少辣 (less spicy) and 不要香菜 (no coriander) are understood. Choose 无需餐具 if you do not want cutlery. Soup containers are flimsy, so ask for an extra bag.",
+      "After the hotel breakfast closes, a convenience store bento is the quickest meal. 7-Eleven, FamilyMart, Lawson and Tangjiu are open around the clock, with a microwave beside the counter. A 500 ml bottle of water is ¥2–3 and a cup noodle ¥5–8.",
+      "Medicine arrives in half an hour through Meituan's 买药 service. Prescription drugs are excluded and the rider may ask for your passport. For coffee, Luckin is on almost every block and app coupons bring an Americano to around ¥9.9; Starbucks runs 30–40% more."
+    ],
+    "facts": [
+      ["Delivery fee", "¥2–8 within about 3 km"],
+      ["Arrival", "30–45 min · add 20–30 min in rain or at noon"],
+      ["Water / cup noodle", "¥2–3 / ¥5–8"],
+      ["Luckin Americano", "¥9.9–13"],
+      ["Convenience stores", "7-Eleven, FamilyMart, Lawson, Tangjiu — 24 h"]
+    ],
+    "check": [
+      "Hotel address saved in Chinese",
+      "Alipay → Ele.me or WeChat → Meituan open",
+      "Order notes asking for reception delivery",
+      "Spice level and coriander decided",
+      "Fee and ETA checked before paying"
+    ],
+    "tips": [
+      "Riders call when they arrive, which is awkward without Chinese. The reception note in the order avoids the call entirely.",
+      "Rain and the noon rush add twenty to thirty minutes. Order early before a meeting, or fall back on a convenience store."
+    ],
+    "faq": [
+      ["Can I pay with a Korean card?", "Yes, through the card linked in Alipay or WeChat Pay."],
+      ["I cannot read the menu.", "Nearly every item has a photo and camera translation handles the ingredients. Add 不要辣 if heat is a problem."],
+      ["Can I meet the rider outside?", "Watch the ETA and wait at the entrance. If you are away from the hotel, move the pin to the roadside."]
+    ]
+  },
+  "g-didi": {
+    "img": "taxi-cn",
+    "cap": "A DiDi pickup — match the plate before you get in",
+    "more": [
+      "Hailing through an app beats flagging a taxi in China: the fare is quoted up front and the destination is settled before you move. DiDi has an English interface, accepts foreign phone numbers and takes international cards. If you already use Alipay or WeChat, the mini-program saves installing anything.",
+      "Half the ride is the pin. Put it where a car can actually stop: the hotel entrance, the car park gate, the airport pickup zone. The default often lands on the opposite side of the building, and the driver then waits where you cannot see them.",
+      "A Korean address will not be recognised. Copy the Chinese hotel name, or use the official name of the attraction's main gate, or drop the destination pin on the map yourself. Choose 快车 for a standard car, 专车 for a premium one, 出租车 for a metered taxi, 六座 for six seats. The fare appears before you confirm.",
+      "When the car arrives, match the plate and colour. If the driver calls, the English version translates replies inside the app. Attractions have designated pickup points, and around the Giant Wild Goose Pagoda and Datang Everbright City cars are scarce at 21:00–22:00, so walk out to the main road and reset the pin.",
+      "Request the invoice in the app after payment. In a street taxi, ask for the meter. Ignore drivers who approach you at airports and stations offering a flat fare. Late at night or in rain the app multiplies the fare by 1.2 to 1.5, and that is visible before you accept."
+    ],
+    "facts": [
+      ["5 km in town", "¥15–25"],
+      ["Bell Tower → terracotta army", "¥100–130"],
+      ["Bell Tower → airport T5", "¥100–150"],
+      ["Night and rain multiplier", "1.2–1.5×"],
+      ["Car types", "快车 · 专车 · 出租车 · 六座"]
+    ],
+    "check": [
+      "DiDi mini-program opened in Alipay",
+      "Pin dropped where a car can stop",
+      "Destination saved in Chinese",
+      "Plate and colour checked before boarding",
+      "Invoice requested after payment"
+    ],
+    "tips": [
+      "If a driver proposes a different destination or asks for cash, keep everything inside the app. Off-app payment gives you nothing to fall back on.",
+      "Major stations and airports have a dedicated 网约车 zone; follow the signs and meeting the driver takes a minute."
+    ],
+    "faq": [
+      ["Can I sign up with a Korean number?", "Yes, with any number that receives SMS. Add an international card for payment."],
+      ["The car is not coming. What now?", "Message the driver in the app, or cancel and rebook. A cancellation fee may apply after the waiting period."],
+      ["Which car for four people?", "六座. A standard 快车 seats four but leaves no room for luggage."]
+    ]
+  },
+  "g-esim": {
+    "img": "esim-phone",
+    "cap": "Install it before you fly — downloads are blocked once you land",
+    "more": [
+      "On a mainland China connection, KakaoTalk, Google and Instagram do not open. How an eSIM avoids that depends entirely on where its traffic leaves the country, and two products sold as 'China eSIM' can behave nothing alike.",
+      "Mainland routing uses the local carriers directly. It is cheap, and KakaoTalk and Google stay blocked without a VPN. Hong Kong or Singapore routing sends your data abroad, so KakaoTalk, Google and YouTube work with no VPN at all. Korean carrier roaming usually routes abroad too.",
+      "Check two things on the product page: that mainland China is covered, and that it says no VPN needed or names the routing country. Alipay, WeChat and Amap work either way, so choose on whether your work messenger and Google open.",
+      "Install before you leave Korea. Once you land, the app store and Google are unreachable and the eSIM profile often fails to download. Turn on data roaming, and keep your Korean SIM on the voice line so SMS codes still arrive.",
+      "For a business trip, carry a backup. An eSIM ends with a dead battery or an empty data balance, and carrier roaming as a second line rescues the meeting. For laptop work, tether from the eSIM rather than trusting hotel Wi-Fi, which is on the mainland network."
+    ],
+    "facts": [
+      ["Hong Kong-routed eSIM", "3 GB / 5 days, ₩9,000–15,000"],
+      ["Mainland eSIM", "unlimited / 5 days, ₩12,000–20,000"],
+      ["Korean carrier roaming", "₩6,000–11,000 per day"],
+      ["Typical daily use", "500 MB–1 GB with maps, translation and photos"],
+      ["When to install", "Before departure, in Korea"]
+    ],
+    "check": [
+      "Routing country confirmed on the product page",
+      "Profile installed and roaming enabled before the flight",
+      "Voice line kept on the Korean SIM",
+      "Backup connection arranged",
+      "Hotel Wi-Fi assumed to need a VPN"
+    ],
+    "tips": [
+      "Buying an eSIM after arrival often means payment and download are blocked at the same time. Decide the installation and activation point in advance.",
+      "Hotel Wi-Fi runs on the mainland network: Google and KakaoTalk fail, Alipay, WeChat and Amap work. Do e-mail over the eSIM."
+    ],
+    "faq": [
+      ["Do I need a VPN installed?", "With mainland routing, yes. Downloads are blocked after arrival, so install and pay before you fly."],
+      ["Can I use dual SIM?", "Yes. Data on the eSIM, calls and SMS on the Korean SIM, and verification codes still arrive."],
+      ["What happens when data runs out?", "Many travel eSIMs cannot be topped up. Buy a margin or keep a backup line."]
+    ]
+  }
+}

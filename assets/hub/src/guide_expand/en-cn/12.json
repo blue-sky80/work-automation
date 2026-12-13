@@ -1,0 +1,142 @@
+{
+  "g-yt-winter": {
+    "img": "winter-city",
+    "cap": "December in Yantai — the coast wind takes the temperature down hard",
+    "more": [
+      "December runs 3–6 °C by day and −3 to 2 °C at night, and the sea wind makes it feel far colder — a windproof jacket, gloves and a hat are not optional on the coast. Indoor heating is strong, so wear layers you can shed.",
+      "Penglai Pavilion and Yantai Hill are still worth it in winter, quieter and clearer than in summer. The pavilion closes its ticket desk at 17:00 and the site at 18:00, and sunset at 17:15 makes the afternoon short.",
+      "Finish outdoors by 16:30 and watch the lights at Binhai Square and Moon Bay. After dark the wind sharpens, so keep coastal stops under half an hour.",
+      "Winter ferries to Changdao are fewer and cancellations happen. If the island is in the plan, go in on a morning boat and out on a midday boat the next day.",
+      "Museums mostly close on Mondays, so keep indoor plans between Tuesday and Sunday: Dengzhou Museum, the Changyu wine museum and the Yantai Museum are the alternatives.",
+      "On bad air days carry an N95, and pack cold medicine for the swing between heated rooms and the street. Low season means cheap hotels and empty sights, which is the compensation."
+    ],
+    "facts": [
+      ["December", "3–6 °C day · −3 to 2 °C night"],
+      ["Sunset", "17:15"],
+      ["Penglai Pavilion", "desk 17:00 · closes 18:00"],
+      ["Changdao ferries", "reduced, cancellations possible"],
+      ["Museums", "mostly closed Mondays"]
+    ],
+    "check": [
+      "Windproof jacket, gloves, hat",
+      "Outdoors finished by 16:30",
+      "Monday closures avoided",
+      "Ferry times checked",
+      "N95 and cold medicine"
+    ],
+    "tips": [
+      "Coastal light is best between 10:00 and 11:00; the afternoon turns into backlight.",
+      "Heating is strong indoors, so wear outer layers you can take off easily."
+    ],
+    "faq": [
+      ["Does it snow?", "Occasionally. Wind, not snow, is the real problem."],
+      ["Can I visit the pavilion in winter?", "Yes — go in the morning for enough time."],
+      ["With children?", "Keep to indoor stops and cut coastal visits to half an hour."]
+    ]
+  },
+  "g-yt-yangmadao": {
+    "img": "island-ferry",
+    "cap": "Yangma Island — an 18 km coastal loop reached by bridge",
+    "more": [
+      "Yangma Island is linked to the coast east of Yantai by road. Legend has Qin Shi Huang keeping horses here, and an 18 km coastal loop passes beaches, cliffs and fishing villages.",
+      "Public transport on the island is sparse, so a bike or a car is the way: a car takes forty minutes, a bike about two hours. Hire bikes at the bridge. Summer weekends jam the bridge, so go in the morning.",
+      "The east beach is the sunrise spot, around 07:00 — which really needs a night on the island. The realistic version is sunset from the western shore.",
+      "Island restaurants serve seafood at city prices, and fisherman guesthouses allow a night. Many close in winter, so call ahead.",
+      "Entry to the island is free; only bike hire and parking are charged.",
+      "Winter wind is severe and the coast road has no shade, which is also why summer midday is worth avoiding. On a bike, windproof gloves are essential."
+    ],
+    "facts": [
+      ["Location", "east of Yantai, reached by bridge"],
+      ["Loop", "18 km of coast road"],
+      ["Bike", "two hours · hire at the bridge"],
+      ["Car", "forty minutes round"],
+      ["Entry", "free"]
+    ],
+    "check": [
+      "Morning arrival in summer",
+      "Bike or car arranged",
+      "Windproof gloves",
+      "Restaurants open",
+      "Sunrise and sunset times"
+    ],
+    "tips": [
+      "An electric bike makes the hills easy — check the charge and the rate.",
+      "Summer afternoons jam the bridge; leave before 16:00."
+    ],
+    "faq": [
+      ["Can I get there without a car?", "A bus to the bridge, then a bike or taxi on the island."],
+      ["With children?", "Ride pillion or take a car; safer than a child on a hire bike."],
+      ["Is it worth it in winter?", "The wind is severe — do a short loop and retreat indoors."]
+    ]
+  },
+  "g-yt-zhifu": {
+    "img": "yt-coast",
+    "cap": "Yantai Hill — the hill the city is named for, with old consulates below",
+    "more": [
+      "Yantai takes its name from Yantai Hill. A Ming beacon stood here, sixteen foreign consulates followed, and their red-roofed buildings remain, with the harbour and the city from the lighthouse at the top. Entry is free; only the lighthouse charges.",
+      "Below the hill, Chaoyang Street was the treaty-port shopping street and Suocheng the Ming garrison lanes. Stone paving, courtyard houses, cafes and workshops mix together, and both are at their best after the lights come on.",
+      "Continue to the coast for Binhai Square and No.1 beach, four kilometres with the Dongpaotai fort and Moon Bay between. That is about ninety minutes on foot, two and a half hours with photographs.",
+      "There are slopes, so wear proper shoes. A carrier beats a stroller, and there are benches on the steps.",
+      "Winter wind shortens the time you want on the hill, but the empty consulate buildings are easier to photograph.",
+      "A day covers the city, and Penglai follows the next morning. In the evening eat seafood on Nanhong Street and walk back."
+    ],
+    "facts": [
+      ["Yantai Hill", "free · lighthouse charged separately"],
+      ["Chaoyang Street", "treaty-port street · lights at night"],
+      ["Suocheng", "Ming garrison lanes"],
+      ["Coastal walk", "4 km to Binhai Square"],
+      ["Time", "1 h 30 to 2 h 30"]
+    ],
+    "check": [
+      "Comfortable shoes",
+      "Lighthouse hours",
+      "Light-up time",
+      "Coastal walk split into legs",
+      "Dinner on Nanhong Street"
+    ],
+    "tips": [
+      "The consulate buildings look best at 15:00–16:00; mornings are backlit.",
+      "Climb the lighthouse at dusk and you get the harbour lights as well."
+    ],
+    "faq": [
+      ["Is there an entrance fee?", "The hill is free; only the lighthouse charges."],
+      ["With children?", "The slopes suit a carrier, and there are many steps."],
+      ["How long does it take?", "Two and a half hours if you walk to the coast."]
+    ]
+  },
+  "g-yt-business": {
+    "img": "business-cn",
+    "cap": "A Yantai business trip — the development zone sits near airport and port",
+    "more": [
+      "Yantai has a large Korean business presence, with Korean restaurants and shops in the development zone and Zhifu. The development zone is close to airport and port, which is why many business visitors stay there; the centre is thirty minutes by car.",
+      "Exhibitions run at the Yantai International Expo Centre in Laishan, mostly food, machinery and wine, and hotel rates rise during fairs. Arrive by bus or taxi and collect your badge first.",
+      "Invoices are 发票: ask 可以开发票吗? before paying and give the company name and tax number. Check that the hotel invoice carries your company name, and pre-approve corporate cards for overseas use.",
+      "Exchange cards with both hands and pass your WeChat QR with them — follow-up is faster that way. Meetings start on time; call ahead if you are late.",
+      "DiDi is the easy way around town: about ¥7 flag fall and ¥10–20 for city rides. For the airport and Penglai the buses are infrequent, so take a taxi.",
+      "With an hour spare, Yantai Hill and Chaoyang Street are close to most hotels. Business dinners usually start at 18:00–19:00, and Nanhong Street keeps the travel short."
+    ],
+    "facts": [
+      ["Development zone", "Korean firms · airport access"],
+      ["Expo Centre", "Laishan · rates rise during fairs"],
+      ["Invoice", "company name and tax number"],
+      ["DiDi in town", "¥10–20"],
+      ["To the centre", "30 minutes by car"]
+    ],
+    "check": [
+      "Exhibition badge and registration",
+      "Company tax number",
+      "Corporate card permission",
+      "Business cards with WeChat QR",
+      "Airport transfer time"
+    ],
+    "tips": [
+      "During fairs the development zone and Laishan hotels fill first — book early once dates are fixed.",
+      "Many restaurants have Korean-speaking staff, which makes choosing a dinner venue easier."
+    ],
+    "faq": [
+      ["Airport to the development zone?", "About forty minutes by taxi; there is also a bus route."],
+      ["How do I reach the Expo Centre?", "It is in Laishan, thirty minutes by taxi from the centre."],
+      ["What if I cannot get an invoice?", "Without a tax number you get a personal receipt. Get it before you fly."]
+    ]
+  }
+}

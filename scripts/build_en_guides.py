@@ -42,7 +42,66 @@ def esc(t) -> str:
     return html.escape(str(t or ""), quote=True)
 
 
-def head(title: str, desc: str, canonical: str, ko: str, en: str, city: str) -> str:
+# --- guide expansion (lead image, fact table, checklist, tips, FAQ) -----------
+EXPAND = ROOT / "assets" / "hub" / "src" / "guide_expand"
+IMG = "/assets/hub/img"
+
+
+def load_images() -> dict:
+    p = EXPAND / "images.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def load_expand(cc: str) -> dict:
+    folder = EXPAND / f"en-{cc}"
+    out: dict = {}
+    if folder.is_dir():
+        for p in sorted(folder.glob("*.json")):
+            part = json.loads(p.read_text(encoding="utf-8"))
+            for gid, entry in part.items():
+                merged = out.setdefault(gid, {})
+                for key, value in entry.items():
+                    if key in ("more", "more2", "facts", "facts_extra", "check", "check_extra",
+                               "tips", "tips_extra", "faq", "faq_extra") and isinstance(value, list):
+                        merged[key] = (merged.get(key) or []) + value
+                    else:
+                        merged[key] = value
+    return out
+
+
+def figure_block(e: dict, imgs: dict) -> str:
+    meta = imgs.get(e.get("img", "")) or {}
+    if not meta:
+        return ""
+    cap = e.get("cap") or meta.get("cap_en", "")
+    alt = e.get("alt") or meta.get("alt_en", "")
+    return (f'<figure class="lead-fig"><img src="{IMG}/{esc(meta["file"])}" alt="{esc(alt)}" '
+            f'width="{meta.get("w", 1100)}" height="{meta.get("h", 733)}" loading="eager" decoding="async">'
+            f'<figcaption>{esc(cap)} · Field Note original image</figcaption></figure>')
+
+
+def extra_blocks(e: dict) -> str:
+    out = ""
+    facts = (e.get("facts") or []) + (e.get("facts_extra") or [])
+    check = (e.get("check") or []) + (e.get("check_extra") or [])
+    tips = (e.get("tips") or []) + (e.get("tips_extra") or [])
+    faq = (e.get("faq") or []) + (e.get("faq_extra") or [])
+    if facts:
+        rows = "".join(f'<tr><th>{esc(str(k))}</th><td>{esc(str(v))}</td></tr>' for k, v in facts)
+        out += f'<h4>At a glance</h4><table><tbody>{rows}</tbody></table>'
+    if check:
+        out += "<h4>Before you go</h4><ul>" + "".join(f"<li>{esc(str(x))}</li>" for x in check) + "</ul>"
+    if tips:
+        out += "<h4>Easy to miss</h4>" + "".join(f'<div class="callout">{esc(str(x))}</div>' for x in tips)
+    if faq:
+        items = "".join(f'<details class="faq"><summary>{esc(str(q))}</summary>'
+                        f'<div class="a">{esc(str(a))}</div></details>' for q, a in faq)
+        out += f'<h4>Common questions</h4><div class="details-faq">{items}</div>'
+    return out
+
+
+def head(title: str, desc: str, canonical: str, ko: str, en: str, city: str, image: str = "") -> str:
+    og_image = f'<meta property="og:image" content="{esc(image)}">\n<meta name="twitter:image" content="{esc(image)}">\n' if image else ""
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -63,10 +122,10 @@ def head(title: str, desc: str, canonical: str, ko: str, en: str, city: str) -> 
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<link rel="icon" type="image/svg+xml" href="/apps/china/xian-shanghai/favicon.svg">
+{og_image}<link rel="icon" type="image/svg+xml" href="/apps/china/xian-shanghai/favicon.svg">
 <link rel="stylesheet" href="/en/assets/hub.css">
 <style>
 .guidewrap{{max-width:760px;margin:0 auto;padding:0 15px}}
@@ -84,6 +143,20 @@ def head(title: str, desc: str, canonical: str, ko: str, en: str, city: str) -> 
 .gcard .price{{font-family:var(--mono);font-weight:700;color:var(--red2);font-size:12px;float:right}}
 .glist a{{display:block;padding:9px 0;border-top:1px dashed var(--line);font-size:13.5px}}
 .glist a small{{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}}
+.lead-fig{{margin:14px 0 18px}}
+.lead-fig img{{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}}
+.lead-fig figcaption{{margin:6px 2px 0;font-size:11.5px;line-height:1.55;color:var(--muted)}}
+.gbody h4{{margin:22px 0 8px;padding-left:9px;border-left:3px solid var(--red);font-size:14px;font-weight:800;color:var(--ink)}}
+.gbody table{{width:100%;border-collapse:collapse;font-size:12.8px;margin:0 0 14px}}
+.gbody th,.gbody td{{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}}
+.gbody th{{background:var(--card2);color:var(--muted);font-size:11.5px;font-weight:700}}
+.callout{{margin:0 0 12px;padding:11px 13px;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;background:var(--goldsoft);font-size:13.5px;line-height:1.66;color:var(--ink2)}}
+.details-faq{{border-top:1px solid var(--line)}}
+.gbody details.faq{{border-bottom:1px solid var(--line)}}
+.gbody details.faq summary{{cursor:pointer;padding:9px 0;font-size:14px;font-weight:700;color:var(--ink)}}
+.gbody details.faq .a{{padding:0 0 10px 16px;font-size:13.6px;line-height:1.7;color:var(--ink2)}}
+.gbody ul{{padding-left:20px;margin:0 0 14px}}
+.gbody li{{margin:0 0 6px}}
 </style>
 {ADS}
 </head>
@@ -99,8 +172,8 @@ def head(title: str, desc: str, canonical: str, ko: str, en: str, city: str) -> 
 '''
 
 
-def page(hub: str, cfg: dict, *, title: str, desc: str, canonical: str, ko: str, en: str, body: str, jsonld: dict) -> str:
-    out = head(title, desc, canonical, ko, en, cfg["city"])
+def page(hub: str, cfg: dict, *, title: str, desc: str, canonical: str, ko: str, en: str, body: str, jsonld: dict, image: str = "") -> str:
+    out = head(title, desc, canonical, ko, en, cfg["city"], image)
     out += f'<main class="guidewrap">\n{body}\n</main>\n'
     out += f'''<footer class="sitefoot"><div class="wrap">
 <p><span class="seal2">田帖</span>Field Note — {esc(cfg["city"])} travel &amp; business hub. Figures checked December 2026, last updated 2026-12-09.</p>
@@ -134,6 +207,8 @@ def build(hub: str) -> None:
                 places[row["id"]] = row
     cur = meta["currency"]["symbol"]
     guides = meta["guides"]
+    exp = load_expand("jp" if hub == "kagoshima" else "cn")
+    imgs = load_images()
     outdir = ROOT / "en" / "apps" / ("japan/kagoshima" if hub == "kagoshima" else "china/xian-shanghai") / "guides"
     outdir.mkdir(parents=True, exist_ok=True)
 
@@ -153,6 +228,11 @@ def build(hub: str) -> None:
     for g in guides:
         title = f'{g["title"]} — {cfg["city"]} | Field Note'
         desc = g["summary"]
+        e = exp.get(g["id"]) or {}
+        figure = figure_block(e, imgs)
+        more = "".join(f"<p>{esc(str(p))}</p>" for p in (e.get("more") or []) + (e.get("more2") or []))
+        base = "" if e.get("replace") else paras(g.get("body", ""))
+        og_image = f"{SITE}{IMG}/{imgs[e['img']]['file']}" if e.get("img") and imgs.get(e["img"]) else ""
         en_url = f'{SITE}{cfg["en_base"]}/guides/{g["id"]}/'
         ko_url = f'{SITE}{cfg["ko_base"]}/guides/{g["id"]}/'
         body = f'''<p class="crumb"><a href="/en/">Field Note</a> / <a href="{cfg["en_base"]}/">{esc(cfg["city"])}</a> / <a href="{cfg["en_base"]}/guides/">Guides</a> / {esc(g.get("tag", ""))}</p>
@@ -160,8 +240,11 @@ def build(hub: str) -> None:
 <h1>{esc(g["title"])}</h1>
 <p class="lead">{esc(g["summary"])}</p></section>
 <article class="card gbody">
-{paras(g.get("body", ""))}
+{figure}
+{base}
+{more}
 {paras(g.get("more", ""))}
+{extra_blocks(e)}
 </article>
 <h2 style="font-family:var(--display);font-size:19px;margin:18px 0 4px">Places in this guide</h2>
 {place_cards(g.get("places", []))}
@@ -174,7 +257,7 @@ def build(hub: str) -> None:
                   "datePublished": "2026-12-09", "dateModified": "2026-12-09",
                   "author": {"@type": "Organization", "name": "Field Note"},
                   "isPartOf": {"@type": "WebSite", "name": f'{cfg["city"]} hub', "url": SITE + cfg["en_base"] + "/"}}
-        htmlout = page(hub, cfg, title=title, desc=desc, canonical=en_url, ko=ko_url, en=en_url, body=body, jsonld=jsonld)
+        htmlout = page(hub, cfg, title=title, desc=desc, canonical=en_url, ko=ko_url, en=en_url, body=body, jsonld=jsonld, image=og_image)
         d = outdir / g["id"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(htmlout, encoding="utf-8")

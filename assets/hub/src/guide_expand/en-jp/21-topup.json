@@ -1,0 +1,101 @@
+{
+  "g-shopping": {
+    "more2": [
+      "Satsuma glass is the one thing worth the baggage space: Miyama and the Chin Jukan kiln sell pieces in the Tenmonkan arcade and at Sengan-en, with prices from ¥2,000 for a small cup to ¥15,000 for a signed piece.",
+      "For edible gifts, brown sugar and Ijūin tea are light and survive the flight. Buy shochu at a supermarket rather than a souvenir shop — the same bottle is often 20% cheaper."
+    ],
+    "faq_extra": [
+      ["Where is the best value?", "Tenmonkan's arcade and the Izumi roadside stations undercut the airport by 10–20%."]
+    ]
+  },
+  "g-shiden": {
+    "more2": [
+      "The tram is the easiest transport in the city: a flat ¥200, a ¥700 day pass, and stops at Tenmonkan, Asahi-dori and the Kōtsū centre within a few minutes of each other.",
+      "If you are only crossing town once or twice, skip the pass and pay on exit at the front door with cash or Rapica."
+    ],
+    "faq_extra": [
+      ["Does the day pass cover buses?", "The City View pass does; the tram-only pass does not."]
+    ]
+  },
+  "g-winter": {
+    "more2": [
+      "The winter advantage is emptiness: Sengan-en, Shiroyama and the ferry are all quieter than in spring, and hotel rates drop outside the New Year week.",
+      "December also brings the Izumi crane reserve, where several thousand cranes winter — an hour from the city and best at dawn."
+    ],
+    "faq_extra": [
+      ["Do I need snow boots?", "In town no; for Kirishima and Ebino, yes."]
+    ]
+  },
+  "g-food": {
+    "more2": [
+      "Two meals define the trip: black pork tonkatsu at lunch and an izakaya dinner with kibinago and Sakurajima radish. Everything else can be convenience-store breakfast and a bowl of ramen.",
+      "Shochu is the local drink, usually taken with hot water. Ask for oyu-wari if you want it gentler."
+    ],
+    "faq_extra": [
+      ["Where is the best concentration of restaurants?", "Tenmonkan, within a few blocks of the tram stop."]
+    ]
+  },
+  "g-onsen": {
+    "more2": [
+      "The three worth planning around are Saraku for the sand bath, Tamatebako for the sea view, and Sayuri for something small and quiet. The last two are five minutes apart and share a ¥2,000 ticket.",
+      "Most baths provide shampoo and soap, but not all — a small bottle and two towels cover everything, including the free foot baths."
+    ],
+    "faq_extra": [
+      ["Is the bathing tax included?", "Usually in the quoted price, but some places collect ¥150 at the desk."]
+    ]
+  },
+  "g-pay": {
+    "more2": [
+      "Cards work in hotels and chain restaurants; cash is still king at small baths, mountain buses and ferry counters. A ¥30,000 float covers a week of small purchases without a withdrawal.",
+      "Rapica is the only IC card the trams take — Suica and ICOCA do not work here, which surprises people arriving from Tokyo."
+    ],
+    "faq_extra": [
+      ["Where can I withdraw cash?", "7-Eleven and Japan Post ATMs take foreign cards and are open late."]
+    ]
+  },
+  "g-budget": {
+    "more2": [
+      "The biggest lever is the room: a business hotel at ¥12,000 a night for three nights is half the budget. Moving to a slightly older hotel outside Tenmonkan can save ¥3,000 a night without costing much in travel.",
+      "The second lever is passes: the CUTE day pass and the tram day pass together can cut transport by a third on a sightseeing-heavy day."
+    ],
+    "faq_extra": [
+      ["What does a day actually cost?", "About ¥18,000 with a business hotel, three meals and one paid sight."]
+    ]
+  },
+  "g-ibusuki": {
+    "more2": [
+      "The Ibusutama is the reason to go by train: a panoramic reserved-seat car with wooden fittings and a view of Kinko Bay, and only three return services a day so book a month ahead.",
+      "If the sand bath is full, the beach at Ibusuki is a pleasant hour and the Tamatebako onsen is a short bus ride away."
+    ],
+    "faq_extra": [
+      ["How long does the sand bath take?", "About an hour including changing and the rinse afterwards."]
+    ]
+  },
+  "g-sakura": {
+    "more2": [
+      "The ferry runs 04:00–23:30 and takes fifteen minutes; the crossing itself is half the sight, with Sakurajima filling the front of the boat.",
+      "On the island, Island View stops at the visitor centre and Yunohira. Get off at Yunohira for the lookout, and walk the Lava Nagisa path near the port for the free foot bath."
+    ],
+    "faq_extra": [
+      ["Do I pay on the island?", "Yes — the return fare is collected at Sakurajima Port on the way back."]
+    ]
+  },
+  "g-volcano": {
+    "more2": [
+      "Ash is the everyday reality rather than the exception: cars are dusty, laundry is indoors, and the city sweeps the streets daily. For a visitor it means a mask in the bag and glasses rather than lenses.",
+      "The alert level is published on the city website and at the port, and it changes with the volcano rather than the calendar."
+    ],
+    "faq_extra": [
+      ["Will an eruption cancel my trip?", "Unlikely — most eruptions are small. The mountain closes before the city does."]
+    ]
+  },
+  "g-yakushima": {
+    "more2": [
+      "Two days is the minimum that makes sense: one for Shiratani or the Jomon Sugi, one for the coast and the onsen, with a night on the island between them.",
+      "The island's buses run a few times a day, so either hire a car or choose accommodation that offers pickup."
+    ],
+    "faq_extra": [
+      ["Is the Jomon Sugi realistic in one day?", "Only with a dawn start and a shuttle in season; it is a ten-hour day."]
+    ]
+  }
+}

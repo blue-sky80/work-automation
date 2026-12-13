@@ -468,6 +468,22 @@ h1{font-family:var(--display); font-size:clamp(23px,6.4vw,34px); line-height:1.2
 .g-shot img{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover}
 .g-credit{margin:3px 0 0; font-size:10.5px; line-height:1.5; color:var(--muted)}
 figure{margin:0 0 16px}
+.lead-fig{margin:0 0 18px}
+.lead-fig img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px;
+  background:var(--card2)}
+.lead-fig figcaption{margin:6px 2px 0; font-size:11.5px; line-height:1.55; color:var(--muted)}
+.lead-fig .g-src{white-space:nowrap}
+.faqbox{margin:0 0 14px; border-top:1px solid var(--line2)}
+.note-body details.faq{border-bottom:1px solid var(--line2)}
+.note-body details.faq>summary{cursor:pointer; padding:9px 0; font-size:14px; font-weight:700; color:var(--ink); list-style:none}
+.note-body details.faq>summary::-webkit-details-marker{display:none}
+.note-body details.faq>summary::before{content:"Q. "; color:var(--red2)}
+.note-body details.faq .a{padding:0 0 10px 16px; font-size:13.8px; line-height:1.7; color:var(--ink2)}
+.note-body .rows .k{min-width:0}
+.note-body .pl{margin:0 0 10px; padding:11px 13px; border:1px solid var(--line2); border-radius:12px; background:var(--card2)}
+.note-body .pl b{font-size:14px}
+.note-body .pl .row{border:0; padding:2px 0 0}
+.note-body .pl p{margin:7px 0 0; font-size:13.2px; line-height:1.7}
 .related{margin:26px 0 0}
 .related h2,.cta h2,.cat h2{margin:0 0 10px; font-family:var(--display); font-size:18px; line-height:1.3}
 .rel-list{display:grid; gap:9px}
@@ -512,6 +528,195 @@ figure{margin:0 0 16px}
 .legal ul,.legal ol{margin:0 0 14px; padding-left:20px}
 .legal .box{margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card2)}
 """
+
+
+# ---------------------------------------------------------------------------
+# 가이드 확장 콘텐츠 — 대표 이미지 · 요약 표 · 체크리스트 · 팁 · FAQ
+# assets/hub/src/guide_expand/{lang}-{cn,jp}/*.json 에서 읽는다
+# ---------------------------------------------------------------------------
+
+EXPAND_DIR_PARTS = ("assets", "hub", "src", "guide_expand")
+IMG_URL = "/assets/hub/img"
+
+
+def load_images(root: Path) -> dict:
+    path = root.joinpath(*EXPAND_DIR_PARTS, "images.json")
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_expand(root: Path, cc: str, lang: str = "ko") -> dict:
+    folder = root.joinpath(*EXPAND_DIR_PARTS, f"{lang}-{cc}")
+    if not folder.is_dir():
+        return {}
+    out: dict = {}
+    for path in sorted(folder.glob("*.json")):
+        part = json.loads(path.read_text(encoding="utf-8"))
+        for gid, entry in part.items():
+            merged = out.setdefault(gid, {})
+            for key, value in entry.items():
+                # 목록 키는 이어 붙이고(보강 파일), 나머지는 뒤 파일이 이긴다
+                if key in ("more", "more2", "facts", "facts_extra", "check", "check_extra",
+                           "tips", "tips_extra", "faq", "faq_extra") and isinstance(value, list):
+                    merged[key] = (merged.get(key) or []) + value
+                else:
+                    merged[key] = value
+    return out
+
+
+def lead_figure(img_key: str, images: dict, lang: str = "ko", caption: str = "", alt: str = "") -> str:
+    meta = images.get(img_key) or {}
+    if not meta:
+        return ""
+    cap = caption or meta.get(f"cap_{lang}", "")
+    alt_text = alt or meta.get(f"alt_{lang}", "")
+    src = f"{IMG_URL}/{meta['file']}"
+    credit = "필드노트 제작 이미지" if lang == "ko" else "Field Note original image"
+    return (
+        f'<figure class="lead-fig">'
+        f'<img src="{esc(src)}" alt="{esc(alt_text)}" width="{meta.get("w", 1100)}" '
+        f'height="{meta.get("h", 733)}" loading="eager" decoding="async">'
+        f"<figcaption>{esc(cap)} <span class=\"g-src\">· {esc(credit)}</span></figcaption></figure>"
+    )
+
+
+def facts_table(rows, label: str = "한눈에 정리") -> str:
+    if not rows:
+        return ""
+    body = "".join(
+        f'<tr><th scope="row">{esc(str(k))}</th><td>{esc(str(v))}</td></tr>' for k, v in rows
+    )
+    note = ('<caption class="tiny" style="caption-side:bottom; text-align:left; padding-top:6px">'
+            "2026년 12월 확인 기준 · 방문 전 공식 채널에서 재확인</caption>") if label == "한눈에 정리" else ""
+    return f'<h4>{esc(label)}</h4><div class="tw"><table>{note}<tbody>{body}</tbody></table></div>'
+
+
+def checklist_block(items, label: str = "출발 전 체크리스트") -> str:
+    if not items:
+        return ""
+    lis = "".join(f"<li>{esc(str(x))}</li>" for x in items)
+    return f"<h4>{esc(label)}</h4><ul>{lis}</ul>"
+
+
+def tips_block(items, label: str = "현장에서 놓치기 쉬운 것") -> str:
+    if not items:
+        return ""
+    boxes = "".join(f'<div class="callout">{esc(str(x))}</div>' for x in items)
+    return f"<h4>{esc(label)}</h4>{boxes}"
+
+
+def faq_block(pairs, label: str = "자주 묻는 질문") -> str:
+    if not pairs:
+        return ""
+    items = "".join(
+        f'<details class="faq"><summary>{esc(str(q))}</summary><div class="a">{esc(str(a))}</div></details>'
+        for q, a in pairs
+    )
+    return f'<h4>{esc(label)}</h4><div class="faqbox">{items}</div>'
+
+
+# ---------------------------------------------------------------------------
+# 같은 도시의 장소 카드 — 허브 데이터에서 골라 함께 보기 좋은 곳으로 붙인다
+# ---------------------------------------------------------------------------
+
+PLACE_CATS = {
+    "교통·공항": ["heritage", "show"],
+    "교통·도착": ["heritage", "show"],
+    "입국·결제": ["market", "cafe"],
+    "명소·공연": ["heritage", "show", "museum", "temple"],
+    "명소·자연": ["nature", "park", "outer"],
+    "숙소·식사·생활": ["cafe", "market", "park"],
+    "맛·시장": ["market", "cafe"],
+    "코스·계절": ["heritage", "nature", "show"],
+    "출장·실무": ["cafe", "heritage"],
+    "출장·숙소": ["market", "cafe"],
+    "교통": ["move", "view"],
+    "예산·결제": ["food", "move"],
+    "미식": ["food"],
+    "온천": ["onsen", "view"],
+    "쇼핑": ["food", "history"],
+    "준비·안전": ["volcano", "view"],
+}
+
+
+def load_places(root: Path, cc: str) -> list[dict]:
+    path = root / "assets" / "hub" / "data" / f"ko-{cc}.json"
+    if not path.exists():
+        return []
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("places") or []
+    except json.JSONDecodeError:
+        return []
+
+
+def guide_city(gid: str) -> str | None:
+    if gid.startswith("sh-"):
+        return "sh"
+    if gid.startswith("g-qd"):
+        return "qd"
+    if gid.startswith("g-yt"):
+        return "yt"
+    if gid.startswith("g-"):
+        return "xian"
+    return None
+
+
+NEARBY_LABELS = {
+    "명소·공연", "명소·자연", "맛·시장", "숙소·식사·생활", "코스·계절",
+    "미식", "온천", "쇼핑", "준비·안전",
+}
+
+
+def nearby_places(places: list[dict], region_key: str, guide: dict, limit: int = 3) -> list[dict]:
+    """본문에 나온 장소의 권역을 기준으로 같은 구역의 다른 곳을 고른다."""
+    if not places or guide.get("cat_label") not in NEARBY_LABELS:
+        return []
+    text = text_of(guide.get("body") or "")
+    text += " " + text_of(" ".join(guide.get("_extra_text") or []))
+    mentioned = [p for p in places if p.get("name") and p["name"] in text]
+    areas = {p.get("area") for p in mentioned if p.get("area")}
+    city = guide_city(guide["id"]) if region_key == "china" else None
+    cats = PLACE_CATS.get(guide["cat_label"], [])
+    pool = [p for p in places if p not in mentioned]
+    if city:
+        pool = [p for p in pool if p.get("city") == city]
+    if areas:
+        scoped = [p for p in pool if p.get("area") in areas]
+        if len(scoped) >= limit:
+            pool = scoped
+        else:
+            pool = scoped + [p for p in pool if p.get("area") not in areas]
+    else:
+        by_cat = [p for p in pool if p.get("cat") in cats]
+        if by_cat:
+            pool = by_cat
+    pool.sort(key=lambda p: (p.get("grade", 3), p.get("name", "")))
+    return pool[:limit]
+
+
+def nearby_block(items: list[dict], lang: str = "ko") -> str:
+    if not items:
+        return ""
+    cards = []
+    for p in items:
+        price = p.get("priceNote") or (f"¥{p['price']:,}" if p.get("price") else ("무료" if lang == "ko" else "Free"))
+        head = f"<b>{esc(p.get('name', ''))}</b>"
+        meta = " · ".join(x for x in [p.get("local") or "", price, p.get("hours", "")] if x)
+        desc = p.get("desc") or ""
+        if len(desc) > 200:
+            desc = desc[:200].rsplit(" ", 1)[0] + "…"
+        tip = p.get("tip") or ""
+        body = f'<div class="row"><span class="k">{esc(meta)}</span></div>' if meta else ""
+        cards.append(
+            f'<div class="pl">{head}{body}<p>{esc(desc)}</p>'
+            + (f'<p class="tiny">{esc(tip)}</p>' if tip else "")
+            + "</div>"
+        )
+    title = "함께 보면 좋은 곳" if lang == "ko" else "Nearby, worth adding"
+    lead = ("같은 권역에서 동선을 크게 돌지 않고 붙이기 좋은 곳입니다. 요금·운영시간은 허브의 장소 카드에서 최신 값으로 확인하세요."
+            if lang == "ko" else "Places in the same part of town that fit the day without much travel. Check the hub cards for current prices and hours.")
+    return f'<h4>{title}</h4><p class="tiny">{lead}</p>' + "".join(cards)
 
 
 def hreflang_block(url: str) -> str:
@@ -663,8 +868,35 @@ def pick_related(guides: list[dict], gid: str, count: int = 4) -> list[dict]:
     return out[:count]
 
 
-def build_guide_page(region: dict, guide: dict, guides: list[dict]) -> str:
+def build_guide_page(
+    region: dict,
+    guide: dict,
+    guides: list[dict],
+    expand: dict | None = None,
+    images: dict | None = None,
+    places: list[dict] | None = None,
+) -> str:
     url = guide_url(region, guide["id"])
+    extra = (expand or {}).get(guide["id"]) or {}
+    images = images or {}
+    lead = lead_figure(extra.get("img", ""), images, "ko", extra.get("cap", ""), extra.get("alt", ""))
+    base_html = rewrite_body(guide["body"])
+    if extra.get("replace") or len(text_of(guide["body"])) < 800:
+        # 짧은 요약형 본문은 확장 글이 이미 내용을 더 자세히 담고 있으므로 겹쳐 쓰지 않는다
+        base_html = ""
+    extra_html = lead + base_html
+    for p in (extra.get("more") or []) + (extra.get("more2") or []):
+        extra_html += f"<p>{esc(str(p))}</p>"
+    extra_html += facts_table((extra.get("facts") or []) + (extra.get("facts_extra") or []))
+    extra_html += checklist_block((extra.get("check") or []) + (extra.get("check_extra") or []))
+    extra_html += tips_block((extra.get("tips") or []) + (extra.get("tips_extra") or []))
+    extra_html += faq_block((extra.get("faq") or []) + (extra.get("faq_extra") or []))
+    guide_for_nearby = dict(guide)
+    guide_for_nearby["_extra_text"] = (extra.get("more") or []) + (extra.get("more2") or [])
+    extra_html += nearby_block(nearby_places(places or [], region["key"], guide_for_nearby))
+    og_image = None
+    if extra.get("img") and images.get(extra["img"]):
+        og_image = f"{SITE}{IMG_URL}/{images[extra['img']]['file']}"
     desc = clip(f"{guide['teaser']} {region['name']} 실전 가이드 · 2026년 12월 현지 기준 정리.", 158)
     h1 = guide["title"]
     meta_bits = [guide["date_label"]]
@@ -698,7 +930,7 @@ def build_guide_page(region: dict, guide: dict, guides: list[dict]) -> str:
         + f"<h1>{esc(h1)}</h1>"
         + f'<p class="meta">{meta_html}</p>'
         + (f'<p class="lede">{esc(guide["teaser"])}</p>' if guide["teaser"] else "")
-        + f'<div class="note-body">{rewrite_body(guide["body"])}</div>'
+        + f'<div class="note-body">{extra_html}</div>'
         + "</article>"
         + '<section class="related" aria-labelledby="rel-h">'
         + '<h2 id="rel-h">이어 읽는 가이드</h2>'
@@ -757,6 +989,7 @@ def build_guide_page(region: dict, guide: dict, guides: list[dict]) -> str:
         published=guide["date_published"],
         modified=guide["date_published"],
         assets="../../",
+        image=og_image,
     )
 
 
@@ -867,33 +1100,50 @@ ABOUT_BODY = """
   <p class="eyebrow">ABOUT · 사이트 소개</p>
   <h1>필드노트 · Field Note</h1>
   <p class="lead">중국 시안·상하이·칭다오·옌타이와 일본 가고시마를 다니며 실제로 쓰는 숫자만 골라 정리한 여행·출장 노트입니다.
-    요금·환승·수수료·휴관일처럼 현지에서 바로 확인해야 하는 것들을 한 화면에서 계산하고, 글 84편으로 풀어 두었습니다.</p>
+    요금·환승·수수료·휴관일처럼 현지에서 바로 확인해야 하는 것들을 한 화면에서 계산하고, 글 86편으로 풀어 두었습니다.</p>
 </section>
+
+<figure class="lead-fig">
+  <img src="https://opennoteworks.com/assets/hub/img/xian-wall.jpg" alt="해 질 무렵 시안 성벽 위를 달리는 자전거" width="1100" height="733" loading="lazy" decoding="async">
+  <figcaption>시안 성벽 위 자전거길 — 13.7km 한 바퀴, 겨울 일몰은 17:40입니다 · 필드노트 제작 이미지</figcaption>
+</figure>
 
 <article class="note legal">
   <h4>무엇을 하는 곳인가</h4>
   <p>필드노트는 두 개의 지역 허브로 이루어져 있습니다. 중국 허브는 시안 98곳·상하이 91곳·칭다오 87곳·옌타이 89곳의
-    명소와 식당, <b>실전 가이드 71편</b>을, 가고시마 허브는 81곳과 <b>가이드 13편</b>을 담고 있습니다.
+    명소와 식당, <b>실전 가이드 73편</b>을, 가고시마 허브는 81곳과 <b>가이드 13편</b>을 담고 있습니다.
     각 허브에는 여섯 가지 도구가 붙어 있습니다 — 경비·환율(알리페이 200위안 초과 3% 수수료 포함),
     티켓·체험, 준비 체크리스트, 코스 플래너, 번호 핀 동선 지도, 가이드·FAQ.</p>
   <p>가이드는 허브 안에서 펼쳐 읽을 수도 있고, 각 글의 <b>개별 페이지</b>로 따로 열 수도 있습니다.
-    개별 페이지는 같은 내용을 주소 하나로 공유하거나 나중에 다시 찾아보기 좋게 만든 것입니다.</p>
+    개별 페이지는 같은 내용을 주소 하나로 공유하거나 나중에 다시 찾아보기 좋게 만든 것이고, 모든 글에 대표 이미지,
+    핵심 요약 표, 출발 전 체크리스트, 현장 팁, 자주 묻는 질문이 함께 붙습니다.</p>
 
-  <h4>왜 만들었나</h4>
-  <p>여행 정보는 대부분 감상과 사진으로 채워져 있고, 정작 필요한 값은 비어 있습니다. 공항에서 시내까지
-    막차가 몇 시인지, 지하철 요금이 얼마인지, 그 박물관이 월요일에 쉬는지, 결제 수수료가 언제 붙는지.
-    필드노트는 그런 질문에 숫자로 답하는 데 집중합니다. 표와 목록을 먼저 두고, 판단이 필요한 곳에만
-    한두 문장을 붙입니다.</p>
+  <h4>누구를 위한 글인가</h4>
+  <p>첫 방문으로 사흘을 쓰는 여행자, 한두 달에 한 번 시안이나 칭다오를 오가는 출장자, 그리고 가족과 다시 오는 사람을
+    염두에 둡니다. 그래서 감상보다 판단에 필요한 값이 앞에 옵니다. 공항에서 시내까지 막차가 몇 시인지, 그 박물관이
+    월요일에 쉬는지, 결제 수수료가 언제 붙는지, 아이를 데리고 갈 때 동선이 어떻게 바뀌는지.</p>
+  <p>지역은 한국 출발(인천공항) 기준으로 잡았고, 중국 4개 도시 사이 이동은 고속철과 국내선을 비교해 시간과 값으로
+    정리했습니다. 가고시마는 시내·사쿠라지마·이부스키·기리시마·야쿠시마로 나누어, 배와 기차 시간표를 기준으로
+    하루를 짰습니다.</p>
 
   <h4>정보를 확인하는 방식</h4>
   <ul>
     <li><b>공식 채널 우선</b> — 공항·지하철·철도·시설·지자체의 공식 안내와 요금표를 먼저 확인하고,
       블로그·후기는 보조로만 씁니다.</li>
+    <li><b>두 곳 이상 교차 확인</b> — 요금과 운영시간은 공식 사이트와 현지 공지(위챗·공지문)를 함께 보고,
+      서로 다르면 둘 다 적고 확인 날짜를 남깁니다.</li>
     <li><b>확인일 표기</b> — 모든 글 아래에 출처와 확인한 달을 적습니다. 값이 바뀌면 그 자리에서 고칩니다.</li>
+    <li><b>수치의 출처 구분</b> — 정부·시설 공고에서 온 값과 현장에서 확인한 값을 구분해 쓰고,
+      확인하지 못한 값은 비워 두거나 “확인 필요”로 남깁니다.</li>
     <li><b>정기 갱신</b> — 환율은 매일, 새 가이드는 매일 한 편, 명소·요금·정책의 변동은 매주 한 번 점검합니다.</li>
     <li><b>제보 반영</b> — 현장에서 본 것과 사이트가 다르면 각 허브의 비공개 제보함으로 알려 주세요.
       확인 후 바로 수정하고, 수정한 날짜를 남깁니다.</li>
   </ul>
+
+  <h4>이미지와 지도</h4>
+  <p>글의 대표 이미지는 직접 제작한 에디토리얼 이미지이거나, 출처와 라이선스를 표기한 공개 이미지(위키미디어 커먼스)입니다.
+    사진마다 캡션에 출처를 적고, 사진이 없는 시설은 사진 대신 숫자와 표로 설명합니다. 지도는 OpenStreetMap을 바탕으로
+    하며, 미니앱처럼 외부 지도가 막히는 환경에서는 미리 만들어 둔 정적 지도로 바뀝니다.</p>
 
   <h4>면책</h4>
   <p>요금·환율·운영시간·휴관일·입국 규정은 예고 없이 바뀝니다. 필드노트의 모든 수치는 확인 시점의
@@ -903,17 +1153,17 @@ ABOUT_BODY = """
   <h4>광고와 제휴</h4>
   <p>이 사이트는 Google AdSense 광고와 클룩·트립닷컴 제휴 링크로 운영됩니다. 광고 자리와 제휴 링크는
     화면에 <b>AD</b>로 표시하며, 제휴 링크를 거쳐 예약해도 이용자가 내는 가격은 같고 사이트가 수수료를
-    받습니다. 광고·제휴는 글의 내용과 순서에 영향을 주지 않습니다.</p>
+    받습니다. 광고·제휴는 글의 내용과 순서에 영향을 주지 않으며, 제휴 링크가 없는 대안도 함께 적습니다.</p>
 
-  <h4>문의</h4>
+  <h4>문의와 제보</h4>
   <p>오류 제보, 내용 제안, 제휴 문의는 각 허브 페이지 아래의
     <b>💬 비공개 의견·오류 제보</b>로 보내 주세요. 보낸 내용은 운영자에게만 전달되며, 확인 후 필요한
-    경우에만 답을 드립니다.</p>
+    경우에만 답을 드립니다. 제보가 반영되면 해당 글의 확인 날짜를 갱신합니다.</p>
   <div class="box">
     <p style="margin:0 0 8px"><b>바로 가기</b></p>
     <p style="margin:0"><a href="https://opennoteworks.com/apps/china/xian-shanghai/">중국 허브</a> ·
       <a href="https://opennoteworks.com/apps/japan/kagoshima/">가고시마 허브</a> ·
-      <a href="https://opennoteworks.com/apps/china/xian-shanghai/guides/">중국 가이드 38편</a> ·
+      <a href="https://opennoteworks.com/apps/china/xian-shanghai/guides/">중국 가이드 73편</a> ·
       <a href="https://opennoteworks.com/apps/japan/kagoshima/guides/">가고시마 가이드 13편</a></p>
   </div>
 </article>
@@ -1029,7 +1279,15 @@ def build_about_page(guide_counts: dict[str, int]) -> str:
             ],
         },
     ]
-    return page("사이트 소개 — 필드노트 Field Note", clip(desc, 158), url, body, ld, og_type="website")
+    return page(
+        "사이트 소개 — 필드노트 Field Note",
+        clip(desc, 158),
+        url,
+        body,
+        ld,
+        og_type="website",
+        image=f"{SITE}{IMG_URL}/xian-wall.jpg",
+    )
 
 
 def build_privacy_page() -> str:
@@ -1158,15 +1416,19 @@ def main(argv: list[str] | None = None) -> int:
         regions.append(region)
 
     written = 0
+    images = load_images(root)
     for region in regions:
         if not region["write"]:
             continue
+        cc = "cn" if region["key"] == "china" else "jp"
+        expand = load_expand(root, cc)
+        places = load_places(root, cc)
         base = root / region["dir"] / "guides"
         base.mkdir(parents=True, exist_ok=True)
         for g in region["guides"]:
             out = base / g["id"] / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(build_guide_page(region, g, region["guides"]), encoding="utf-8")
+            out.write_text(build_guide_page(region, g, region["guides"], expand, images, places), encoding="utf-8")
             written += 1
         (base / "index.html").write_text(build_index_page(region, region["guides"]), encoding="utf-8")
 
