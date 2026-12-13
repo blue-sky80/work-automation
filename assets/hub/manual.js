@@ -1,6 +1,6 @@
 /* Field Note — 출발 전 준비 매뉴얼 (draft only).
-   Data for the tab-03 manual block. hub.js draws it only when this file is
-   loaded, so the live hub pages keep their current tab 03 untouched.
+   Data for the manual block at the top of the checklist tab (02). hub.js draws it only when this file is
+   loaded, so the live hub pages keep that block untouched.
    Every link below was opened and checked on 2026-12-10; no URL is invented. */
 (function () {
   "use strict";

@@ -43,19 +43,19 @@
       brandSub: "여행·출장 허브",
       langKo: "한국어", langEn: "English",
       countries: { cn: "중국", jp: "일본" },
-      tabs: ["경비·환율", "티켓·체험", "체크리스트", "코스 플래너", "동선 지도", "가이드·FAQ"],
+      tabs: ["경비·환율", "체크리스트", "가이드·FAQ", "티켓·체험", "코스 플래너", "동선 지도"],
       tabNums: ["01", "02", "03", "04", "05", "06"],
-      han: ["經費", "票券", "準備", "行程", "地圖", "指南"],
-      tabHeads: ["경비·환율 계산기", "티켓·체험 고르기", "출발 전 체크리스트", "코스 플래너", "동선 지도", "가이드·FAQ"],
+      han: ["經費", "準備", "指南", "票券", "行程", "地圖"],
+      tabHeads: ["경비·환율 계산기", "출발 전 체크리스트", "가이드·FAQ", "티켓·체험 고르기", "코스 플래너", "동선 지도"],
       tabLeads: {
         money: function (d, c) {
           return "<b>" + d.meta.currency.code + "</b> 환율과 " +
             (d.meta.fee && d.meta.fee.mode === "platform" ? "200위안 기준 결제 수수료" : "카드 해외이용 수수료") +
             ", 숙박·식비·고른 티켓을 한 장부에 모았습니다. " +
-            c.name + " " + d.countPlaces + "곳의 입장료가 02 탭과 그대로 연결됩니다.";
+            c.name + " " + d.countPlaces + "곳의 입장료가 04 탭과 그대로 연결됩니다.";
         },
         tickets: function (d, c) {
-          return c.name + " " + d.countPlaces + "곳을 카테고리·지역·등급·별점 4가지로 보고, 고른 곳은 경비 계산서·코스·동선 지도에 바로 반영됩니다.";
+          return c.name + " " + d.countPlaces + "곳을 카테고리·지역·등급·별점·이름순 5가지로 보고, 고른 곳은 경비 계산서·코스·동선 지도에 바로 반영됩니다.";
         },
         check: function () { return "출발 전과 도착 후, 순서대로 확인하세요. 체크한 상태는 이 기기에 남습니다."; },
         planner: function (d, c) { return c.name + "을 여행자 코스 또는 거주자 주말 코스로 짜 봅니다. 고른 곳은 지도와 경비에 함께 반영됩니다."; },
@@ -81,8 +81,8 @@
         budgetTitle: "1인 경비 계산기", budgetSub: "항공권 제외 · 고른 티켓 포함",
         hotel: "숙박 등급 (1박)", nights: "숙박 일수", food: "식비 (1일)", move: "교통 (1일)", people: "인원", airport: "공항 이동 (왕복)",
         lodging: "숙박", eating: "식비", localMove: "시내 교통", tickets: "고른 티켓", total: "총 경비",
-        ticketPickHint: "02 탭에서 고른 티켓이 여기 더해집니다.", nightsUnit: "박",
-        pricesFrom: function (all, main) { return "물가 참고값은 " + main + " 기준이며, " + all + " 중 어느 도시든 02 탭에서 고른 티켓은 그대로 합산됩니다."; },
+        ticketPickHint: "04 탭에서 고른 티켓이 여기 더해집니다.", nightsUnit: "박",
+        pricesFrom: function (all, main) { return "물가 참고값은 " + main + " 기준이며, " + all + " 중 어느 도시든 04 탭에서 고른 티켓은 그대로 합산됩니다."; },
         trendTitle: "최근 환율 추이", trendSub: "최근 10영업일", trendNote: "한국수출입은행 고시 매매기준율 참고값입니다.",
         quickNoData: "값이 없습니다.",
         cities: "지역", allCities: "전체", pickCities: "지역은 여러 곳을 함께 켤 수 있습니다",
@@ -101,8 +101,12 @@
       },
       places: {
         search: "장소·키워드 검색", clear: "지우기",
-        views: { cat: "카테고리", area: "지역", grade: "등급", rate: "별점" },
+        views: { cat: "카테고리", area: "지역", grade: "등급", rate: "별점", name: "이름순" },
         all: "전체", free: "무료만",
+        browseHint: "그룹 이름을 누르면 그 목록이 펼쳐집니다.",
+        rate4: "★4 이상", rate3: "★3 이상",
+        bookKlook: "클룩 예약", bookTrip: "트립닷컴 예약",
+        detailMap: "위치", mapOpen: "지도 앱에서 열기",
         count: function (n, m) { return n + " / " + m + "곳"; },
         empty: "조건에 맞는 곳이 없습니다. 필터를 풀거나 다른 단어로 찾아보세요.",
         addRoute: "＋ 동선에 담기", onRoute: "✓ 동선에 있음", rec: "👍 추천", recOn: "👍 추천함", detail: "상세",
@@ -124,7 +128,7 @@
       /* 제휴(어필리에이트) 고지 — 표시광고법상 경제적 이해관계를 링크 옆에 밝힌다 */
       aff: {
         label: "AD",
-        note: "이 페이지의 제휴 링크를 통해 예약하시면 일정액의 수수료를 제공받을 수 있습니다. 예약 가격은 같습니다.",
+        note: "이 링크를 통해 예약하시면 운영자에게 소정의 제휴 수수료가 지급됩니다. (구매자 추가 부담·가격 차이 없음)",
         klookTitle: "클룩에서 티켓·투어 예매",
         klookSub: function (c, n) {
           return c + " " + n + "곳 가운데 입장권·투어·패스가 있는 곳은 클룩에서 예약합니다. 도시를 고르거나, 아래 장소 목록에서 ‘상세’를 열어 ‘클룩에서 찾기’를 누르세요.";
@@ -140,8 +144,8 @@
       planner: {
         modeTraveler: "여행자 코스", modeResident: "거주자·주말",
         startDay: "첫날 요일", days: "일수", presets: "추천 코스", myPlan: "내 일정",
-        addHint: "02 탭에서 ‘＋ 동선에 담기’를 누르면 여기에 쌓입니다.",
-        empty: "아직 담은 곳이 없습니다. 위 코스를 고르거나 02 탭에서 장소를 담아 보세요.",
+        addHint: "04 탭에서 ‘＋ 동선에 담기’를 누르면 여기에 쌓입니다.",
+        empty: "아직 담은 곳이 없습니다. 위 코스를 고르거나 04 탭에서 장소를 담아 보세요.",
         stops: "곳", day: "일차", movingTime: "이동 시간", movingDist: "이동 거리", move: "이동", entryTotal: "입장료 합계",
         interCity: "도시 간 이동", rail: "기차", air: "항공",
         share: "공유 링크 복사", shareText: "텍스트로 복사", clear: "비우기", copied: "복사했습니다",
@@ -150,7 +154,7 @@
         trTitle: "여행자 설정", resTitle: "거주자 설정",
         trSub: "출발일·귀국일과 공항을 고르면 항공편 안내와 코스 일차가 함께 맞춰집니다.",
         resSub: "현지 출발 기준입니다. 기간만 고르면 출입국 항공편 없이 코스를 바로 짤 수 있습니다.",
-        resHint: "기간을 고르면 그만큼 일차 칸이 만들어집니다. 02 탭에서 장소를 담아 채우세요.",
+        resHint: "기간을 고르면 그만큼 일차 칸이 만들어집니다. 04 탭에서 장소를 담아 채우세요.",
         depDate: "출발일", retDate: "귀국일",
         dateHint: "날짜를 고르면 당일치기·1박 2일처럼 기간이 자동으로 계산됩니다.",
         periodNote: function (p) {
@@ -229,6 +233,16 @@
         errApi: "번역 서버가 잠시 응답하지 않습니다. 잠시 뒤 다시 눌러 주세요.",
         note: "무료 번역(MyMemory)이라 1~2초 걸리고 하루 사용 한도가 있습니다. 원터치 회화와 발음 듣기는 인터넷 없이도 됩니다."
       },
+      dock: {
+        search: "장소 검색", feedback: "의견·제보",
+        searchTitle: "어느 탭에서든 장소 찾기",
+        empty: "이름·지역·태그로 바로 찾습니다.",
+        none: "맞는 곳이 없습니다. 다른 단어로 찾아보세요.",
+        found: function (n) { return n + "곳이 맞습니다."; },
+        seeAll: function (n) { return "04 탭에서 " + n + "곳 보기"; },
+        more: function (n) { return "외 " + n + "곳"; },
+        close: "닫기"
+      },
       foot: {
         line1: "필드노트 · 여행·출장 허브 — 요금과 운영시간은 2026년 12월 현지 안내 기준 참고값입니다. 방문 전 공식 안내를 다시 확인하세요.",
         line2: "지도 데이터 © OpenStreetMap 기여자 · 정적 지도는 같은 데이터로 미리 그린 그림입니다.",
@@ -240,17 +254,17 @@
       brandSub: "Travel & Business",
       langKo: "한국어", langEn: "English",
       countries: { cn: "China", jp: "Japan" },
-      tabs: ["Money", "Tickets", "Checklist", "Courses", "Route map", "Guides & FAQ"],
+      tabs: ["Money", "Checklist", "Guides & FAQ", "Tickets", "Courses", "Route map"],
       tabNums: ["01", "02", "03", "04", "05", "06"],
-      han: ["經費", "票券", "準備", "行程", "地圖", "指南"],
-      tabHeads: ["Money & exchange", "Tickets & experiences", "Before you fly", "Course planner", "Route map", "Guides & FAQ"],
+      han: ["經費", "準備", "指南", "票券", "行程", "地圖"],
+      tabHeads: ["Money & exchange", "Before you fly", "Guides & FAQ", "Tickets & experiences", "Course planner", "Route map"],
       tabLeads: {
         money: function (d, c) {
           return "Exchange rate, the card fee rules, lodging and food, and the tickets you pick — all in one ledger. " +
-            c.name + "'s " + d.countPlaces + " places feed straight into it from tab 02.";
+            c.name + "'s " + d.countPlaces + " places feed straight into it from tab 04.";
         },
         tickets: function (d, c) {
-          return "All " + d.countPlaces + " places in " + c.name + ", sorted four ways — category, area, grade or rating. Anything you pick lands on the budget sheet, the course and the map.";
+          return "All " + d.countPlaces + " places in " + c.name + ", sorted five ways — category, area, grade, rating or name. Anything you pick lands on the budget sheet, the course and the map.";
         },
         check: function () { return "Before you fly and after you land, in order. Your ticks stay on this device."; },
         planner: function (d, c) { return "Build " + c.name + " as a traveller's course or a resident's weekend. Picked stops flow into the map and the budget."; },
@@ -276,7 +290,7 @@
         budgetTitle: "Budget for one person", budgetSub: "excludes flights · includes picked tickets",
         hotel: "Lodging (per night)", nights: "Nights", food: "Food (per day)", move: "Transport (per day)", people: "People", airport: "Airport transfer (return)",
         lodging: "Lodging", eating: "Food", localMove: "Local transport", tickets: "Picked tickets", total: "Total",
-        ticketPickHint: "Tickets picked in tab 02 are added here.", nightsUnit: "nights",
+        ticketPickHint: "Tickets picked in tab 04 are added here.", nightsUnit: "nights",
         pricesFrom: function (all, main) { return "Prices are " + main + " references; tickets picked anywhere in " + all + " still add up here."; },
         trendTitle: "Recent rate", trendSub: "Last 10 business days", trendNote: "Reference: Korea Eximbank base rate.",
         quickNoData: "No values.",
@@ -296,8 +310,12 @@
       },
       places: {
         search: "Search places or keywords", clear: "Clear",
-        views: { cat: "Category", area: "Area", grade: "Grade", rate: "Rating" },
+        views: { cat: "Category", area: "Area", grade: "Grade", rate: "Rating", name: "A–Z" },
         all: "All", free: "Free only",
+        browseHint: "Tap a group to open its list.",
+        rate4: "★4 and up", rate3: "★3 and up",
+        bookKlook: "Book on Klook", bookTrip: "Book on Trip.com",
+        detailMap: "Where it is", mapOpen: "Open in maps",
         count: function (n, m) { return n + " of " + m + " places"; },
         empty: "Nothing matches. Clear the filters or try another word.",
         addRoute: "＋ Add to route", onRoute: "✓ On your route", rec: "👍 Recommend", recOn: "👍 Recommended", detail: "Details",
@@ -319,7 +337,7 @@
       /* affiliate notice — the commission has to be stated next to the link */
       aff: {
         label: "AD",
-        note: "We may earn a commission from bookings made through affiliate links on this page. You pay the same price.",
+        note: "If you book through this link, the operator receives a small affiliate commission. You pay no extra — the price is the same.",
         klookTitle: "Tickets and tours on Klook",
         klookSub: function (c, n) {
           return "Of the " + n + " places in " + c + ", the ones with tickets, tours and passes are booked on Klook. Pick a city here, or open a place below and use “Find on Klook”.";
@@ -335,8 +353,8 @@
       planner: {
         modeTraveler: "Traveller", modeResident: "Resident & weekends",
         startDay: "First day", days: "Days", presets: "Suggested courses", myPlan: "My plan",
-        addHint: "Tap ‘＋ Add to route’ in tab 02 and stops gather here.",
-        empty: "No stops yet. Pick a course above, or add places from tab 02.",
+        addHint: "Tap ‘＋ Add to route’ in tab 04 and stops gather here.",
+        empty: "No stops yet. Pick a course above, or add places from tab 04.",
         stops: "stops", day: "Day", movingTime: "Moving time", movingDist: "Distance", move: "move", entryTotal: "Entry total",
         interCity: "between cities", rail: "rail", air: "flight",
         share: "Copy share link", shareText: "Copy as text", clear: "Clear", copied: "Copied",
@@ -345,7 +363,7 @@
         trTitle: "Traveller setup", resTitle: "Resident setup",
         trSub: "Pick your dates and airports — the flight notes and the day numbers follow.",
         resSub: "Starting locally: choose a length and build the course, with no international flights.",
-        resHint: "Choose a length and that many days are laid out. Fill them from tab 02.",
+        resHint: "Choose a length and that many days are laid out. Fill them from tab 04.",
         depDate: "Departure", retDate: "Return",
         dateHint: "Pick both dates and the length (day trip, 1 night, 2 nights…) is worked out for you.",
         periodNote: function (p) {
@@ -424,6 +442,16 @@
         errApi: "The translation server did not answer. Try again in a moment.",
         note: "Free translation (MyMemory) takes a second or two and has a daily limit. One-tap phrases and audio work without a connection."
       },
+      dock: {
+        search: "Find a place", feedback: "Feedback",
+        searchTitle: "Search places from any tab",
+        empty: "Search by name, area or tag.",
+        none: "Nothing matches. Try another word.",
+        found: function (n) { return n + " matches."; },
+        seeAll: function (n) { return "See all " + n + " in tab 04"; },
+        more: function (n) { return n + " more"; },
+        close: "Close"
+      },
       foot: {
         line1: "Field Note — travel & business hubs. Prices and hours are December 2026 references; check the official notice before you go.",
         line2: "Map data © OpenStreetMap contributors · the static map is a pre-drawn picture of the same data.",
@@ -501,10 +529,13 @@
     state.mode = lsGet("mode", "traveler");
     state.view = lsGet("view", "cat");
     state.cat = lsGet("cat", "all");
+    state.area = lsGet("area", "all");
     state.grade = lsGet("grade", "all");
+    state.rateMin = parseInt(lsGet("rateMin", "0"), 10) || 0;
+    state.openGroup = "";        /* every filter list starts folded */
     state.q = lsGet("q", "");
     state.trans = lsGet("trans", "transit");
-    /* tab 05 has two views: the dotted route map and the subway map */
+    /* tab 06 has two views: the dotted route map and the subway map */
     state.mview = lsGet("mview", "route") === "metro" ? "metro" : "route";
     state.mcity = lsGet("mcity", "");
     state.mlines = lsJson("mlines", "{}");
@@ -605,13 +636,14 @@
     var url = (a.city || {})[key] || (a.search ? a.search + encodeURIComponent(cityName(key)) : "");
     return withAid(url, a.aid);
   }
-  /* a place opens Klook's search for its name: the local name on the Korean hub
-     (秦始皇兵马俑 finds the Korean-titled tickets), the English name on the English one.
-     The partner portal's text-link tool makes the same kind of link without an activity page */
+  /* A place opens Klook's search for the words the Korean (or English) Klook page
+     actually uses. The build writes that query into p.kq: the old code sent the
+     Chinese/Japanese characters of the place to the Korean search, which found
+     almost nothing. */
   function klookPlaceUrl(p) {
     var a = affKlook();
     if (!a.search) return "";
-    var q = LANG === "en" ? (p.name || p.local || "") : (p.local || p.name || "");
+    var q = p.kq || p.name || p.local || "";
     return withAid(a.search + encodeURIComponent(q), a.aid);
   }
   function affNote() { return '<p class="tiny aff-note">' + esc(T.aff.note) + "</p>"; }
@@ -667,8 +699,22 @@
         '<p><a href="' + (LANG === "en" ? "/en/privacy/" : "/privacy/") + '">' + (LANG === "en" ? "Privacy" : "개인정보 처리방침") + "</a> · " +
         '<a href="' + (LANG === "en" ? "/en/about/" : "/about/") + '">' + (LANG === "en" ? "About" : "소개") + "</a></p>" +
       "</div></footer>" +
-      '<button class="itr-fab" id="itrOpen" type="button" aria-haspopup="dialog">' +
-        '<span class="ic" aria-hidden="true">🗣️</span><span class="lb">' + esc(T.itr.fab) + "</span></button>" +
+      '<div class="fabdock" id="fabDock">' +
+        '<div class="qpanel" id="qPanel" role="search" hidden>' +
+          '<p class="qtitle">' + esc(T.dock.searchTitle) + '</p>' +
+          '<div class="findbox"><span class="mag" aria-hidden="true">⌕</span>' +
+            '<input type="search" id="search" autocomplete="off" placeholder="' + esc(T.places.search) + '" aria-label="' + esc(T.places.search) + '">' +
+            '<button type="button" class="sx" id="searchClear" aria-label="' + esc(T.places.clear) + '">✕</button></div>' +
+          '<div class="qres" id="qResults"></div>' +
+          '<p class="tiny" id="qHint"></p>' +
+          '<div class="qfoot"><button type="button" class="btn sm primary" id="qGo"></button>' +
+            '<button type="button" class="btn sm" id="qClose">' + esc(T.dock.close) + "</button></div>" +
+        "</div>" +
+        '<div class="fabb">' +
+          '<button class="fab" id="fabSearch" type="button" aria-expanded="false" aria-controls="qPanel"><span class="ic" aria-hidden="true">🔎</span><span class="lb">' + esc(T.dock.search) + "</span></button>" +
+          '<button class="fab" id="bbFb" type="button" data-fb-open><span class="ic" aria-hidden="true">✉️</span><span class="lb">' + esc(T.dock.feedback) + "</span></button>" +
+          '<button class="fab itr-fab" id="itrOpen" type="button" aria-haspopup="dialog"><span class="ic" aria-hidden="true">🗣️</span><span class="lb">' + esc(T.itr.fab) + "</span></button>" +
+        "</div></div>" +
       '<button class="totop" id="totop" type="button" aria-label="TOP">↑</button>' +
       dialogs();
     paintRegion();
@@ -759,15 +805,15 @@
       '<section class="panel on" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">' +
         H(0, "") + moneyPanel() + "</section>",
       '<section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0">' +
-        H(1, "") + ticketsPanel() + "</section>",
+        H(1, "") + checkPanel() + "</section>",
       '<section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0">' +
-        H(2, "") + checkPanel() + "</section>",
+        H(2, "") + guidesPanel() + "</section>",
       '<section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0">' +
-        H(3, "") + plannerPanel() + "</section>",
+        H(3, "") + ticketsPanel() + "</section>",
       '<section class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" tabindex="0">' +
-        H(4, "") + mapPanel() + "</section>",
+        H(4, "") + plannerPanel() + "</section>",
       '<section class="panel" id="panel-6" role="tabpanel" aria-labelledby="tab-6" tabindex="0">' +
-        H(5, "") + guidesPanel() + "</section>"
+        H(5, "") + mapPanel() + "</section>"
     ].join("");
   }
 
@@ -1008,22 +1054,23 @@
       affNote();
   }
 
+  /* The ticket list groups four ways and also reads A–Z. Each of the four group
+     names is a header that stays closed until it is pressed, so the page no longer
+     opens on a wall of every category, area, grade and rating at once. */
   function ticketsPanel() {
-    return '<div class="findbar">' +
-        '<div class="findbox"><span class="mag" aria-hidden="true">⌕</span>' +
-        '<input type="search" id="search" autocomplete="off" placeholder="' + esc(T.places.search) + '" aria-label="' + esc(T.places.search) + '">' +
-        '<button type="button" class="sx" id="searchClear" aria-label="' + esc(T.places.clear) + '">✕</button></div>' +
-      "</div>" +
-      klookCard() +
-      '<div class="chips" id="viewChips" role="group" aria-label="' + (LANG === "en" ? "Group by" : "보기 기준") + '">' +
-        ["cat", "area", "grade", "rate"].map(function (k) {
-          return '<button type="button" class="chip" data-view="' + k + '" aria-pressed="false">' + T.places.views[k] + "</button>";
-        }).join("") +
-      "</div>" +
-      '<div class="chips mt" id="catChips" style="margin-top:6px"></div>' +
-      '<div class="chips mt" id="gradeChips" style="margin-top:6px">' +
-        '<button type="button" class="chip" data-grade="all" aria-pressed="true">' + T.places.all + "</button>" +
-        ["1", "2", "3"].map(function (g) { return '<button type="button" class="chip" data-grade="' + g + '" aria-pressed="false">' + D.grades[g] + "</button>"; }).join("") +
+    return klookCard() +
+      '<div class="browse" id="browse">' +
+        '<div class="browse-row" id="viewChips" role="group" aria-label="' + (LANG === "en" ? "How to list" : "보기 기준") + '">' +
+          BROWSE_GROUPS.map(function (k) {
+            return '<button type="button" class="bhead" data-view="' + k + '" data-group="' + k +
+              '" aria-pressed="false" aria-expanded="false"><span class="bl">' + T.places.views[k] +
+              '</span><span class="bv"></span><span class="caret" aria-hidden="true">▾</span></button>';
+          }).join("") +
+          '<button type="button" class="bhead bname" data-view="name" aria-pressed="false"><span class="bl">' +
+            T.places.views.name + "</span></button>" +
+        "</div>" +
+        '<p class="tiny browse-hint">' + esc(T.places.browseHint) + "</p>" +
+        '<div class="browse-lists" id="filterHost"></div>' +
       "</div>" +
       '<div class="metabar"><span id="spotCount"></span><span class="tiny">' + (LANG === "en" ? "Dec 2026 prices · adult, one person" : "2026년 12월 요금 · 성인 1인") + "</span></div>" +
       '<div id="spotList"></div>' +
@@ -1032,20 +1079,32 @@
 
   function matches(p) {
     if (state.cat !== "all" && p.cat !== state.cat) return false;
+    if (state.area !== "all" && p.area !== state.area) return false;
     if (state.grade !== "all" && String(p.grade) !== state.grade) return false;
+    if (state.rateMin && (state.rating[p.id] || 0) < state.rateMin) return false;
     if (!state.q) return true;
     var hay = [p.name, p.local, p.desc, p.tip, p.area, p.cat, (p.tags || []).join(" "), p.priceNote].join(" ").toLowerCase();
     return state.q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
   }
+  /* the name the reader sees, in the language of the page: Korean sorts by 가나다,
+     English by abc, and a Chinese-only record falls back to its local name */
+  function sortName(p) {
+    return LANG === "en" ? (p.name || p.local || "") : (p.name || p.local || "");
+  }
   function sorted(list) {
     var arr = list.slice();
+    var byName = function (a, b) {
+      return sortName(a).localeCompare(sortName(b), LOCALE, { numeric: true, sensitivity: "base" }) ||
+        String(a.local || "").localeCompare(String(b.local || ""));
+    };
     if (state.view === "grade") arr.sort(function (a, b) { return (a.grade || 9) - (b.grade || 9) || a.price - b.price; });
     else if (state.view === "rate") arr.sort(function (a, b) {
       return (state.rating[b.id] || 0) - (state.rating[a.id] || 0) ||
         (state.rec[b.id] ? 1 : 0) - (state.rec[a.id] ? 1 : 0) || (a.grade || 9) - (b.grade || 9);
     });
-    else if (state.view === "area") arr.sort(function (a, b) { return areaName(a.area).localeCompare(areaName(b.area), LOCALE) || (a.grade || 9) - (b.grade || 9); });
-    else arr.sort(function (a, b) { return catName(a.cat).localeCompare(catName(b.cat), LOCALE) || (a.grade || 9) - (b.grade || 9); });
+    else if (state.view === "area") arr.sort(function (a, b) { return areaName(a.area).localeCompare(areaName(b.area), LOCALE) || byName(a, b); });
+    else if (state.view === "name") arr.sort(byName);
+    else arr.sort(function (a, b) { return catName(a.cat).localeCompare(catName(b.cat), LOCALE) || byName(a, b); });
     return arr;
   }
   function stars(id) {
@@ -1064,7 +1123,8 @@
     var isSel = V2 ? planIds().indexOf(p.id) >= 0 : !!state.sel[p.id];
     return '<article class="spot" data-id="' + esc(p.id) + '">' +
       '<div class="spot-h"><span class="ic" aria-hidden="true">' + esc(catIcon(p.cat)) + "</span>" +
-        '<div class="t"><b>' + esc(p.name) + "</b><small>" + esc(p.local || "") + (p.local ? " · " : "") + esc(areaName(p.area)) + "</small></div>" +
+        '<div class="t"><b><button type="button" class="spot-name" data-open="' + esc(p.id) + '">' + esc(p.name) + "</button></b>" +
+        "<small>" + esc(p.local || "") + (p.local ? " · " : "") + esc(areaName(p.area)) + "</small></div>" +
         '<div class="p">' + esc(priceText(p)) + "<small>" + (p.price ? krw(p.price) : "") + "</small></div></div>" +
       '<p class="spot-d">' + esc(p.desc) + "</p>" +
       '<div class="spot-meta">' +
@@ -1077,20 +1137,94 @@
       "</div>" +
       '<div class="spot-act">' +
         '<button type="button" class="mini" data-sel="' + esc(p.id) + '" aria-pressed="' + (isSel ? "true" : "false") + '">' + (isSel ? T.places.onRoute : T.places.addRoute) + "</button>" +
+        bookingLink(p) +
         '<button type="button" class="mini" data-rec="' + esc(p.id) + '" aria-pressed="' + (state.rec[p.id] ? "true" : "false") + '">' + (state.rec[p.id] ? T.places.recOn : T.places.rec) + "</button>" +
         '<button type="button" class="mini" data-open="' + esc(p.id) + '">' + T.places.detail + "</button>" +
         stars(p.id) +
       "</div></article>";
   }
-  function paintCatChips() {
-    var host = $("#catChips");
+
+  /* a booking link sits right beside “add to route”: Klook now, Trip.com once its
+     partner ID arrives. Both carry the affiliate ID, and both say AD on the button. */
+  function bookingLink(p) {
+    var out = "";
+    var kurl = klookPlaceUrl(p);
+    if (kurl) {
+      out += '<a class="mini mini-book" href="' + esc(kurl) + '" target="_blank" rel="noopener sponsored" title="' +
+        esc(T.aff.klookHint) + '">' + esc(T.places.bookKlook) + ' ↗<i class="ad-tag">' + esc(T.aff.label) + "</i></a>";
+    }
+    var t = affTrip();
+    if (t.allianceid && t.search) {
+      var turl = t.search + encodeURIComponent(p.kq || p.name || "");
+      out += '<a class="mini mini-book" href="' + esc(tripUrl(turl)) + '" target="_blank" rel="noopener sponsored" title="' +
+        esc(T.places.bookTrip) + '">' + esc(T.places.bookTrip) + ' ↗<i class="ad-tag">' + esc(T.aff.label) + "</i></a>";
+    }
+    return out;
+  }
+  var BROWSE_GROUPS = ["cat", "area", "grade", "rate"];
+  /* what the closed header shows on its right: the filter it is holding */
+  function groupValue(k) {
+    if (k === "cat") return state.cat === "all" ? T.places.all : catName(state.cat);
+    if (k === "area") return state.area === "all" ? T.places.all : areaName(state.area);
+    if (k === "grade") return state.grade === "all" ? T.places.all : String(state.grade) + "";
+    if (state.rateMin === 4) return T.places.rate4;
+    if (state.rateMin === 3) return T.places.rate3;
+    return T.places.all;
+  }
+
+  function paintBrowse() {
+    $$("[data-view]").forEach(function (b) {
+      var k = b.getAttribute("data-view");
+      var on = k === state.view;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (b.hasAttribute("data-group")) {
+        var open = state.openGroup === k;
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+        b.classList.toggle("open", open);
+        var bv = b.querySelector(".bv");
+        if (bv) bv.textContent = groupValue(k) === T.places.all ? "" : groupValue(k);
+      }
+    });
+    var host = $("#filterHost");
     if (!host) return;
-    host.innerHTML = '<button type="button" class="chip" data-cat="all" aria-pressed="' + (state.cat === "all") + '">' + T.places.all + "</button>" +
-      D.cats.map(function (c) {
-        return '<button type="button" class="chip" data-cat="' + c.key + '" aria-pressed="' + (state.cat === c.key) + '">' + esc(c.ic + " " + c.name) + "</button>";
-      }).join("");
-    $$("[data-view]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-view") === state.view ? "true" : "false"); });
-    $$("[data-grade]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-grade") === state.grade ? "true" : "false"); });
+    var chip = function (attr, val, label, n, on) {
+      return '<button type="button" class="chip' + (on ? " on" : "") + '" ' + attr + '="' + esc(val) +
+        '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) +
+        (n == null ? "" : ' <i class="cn">' + n + "</i>") + "</button>";
+    };
+    var pool = state.places;
+    var html = "";
+    BROWSE_GROUPS.forEach(function (k) {
+      var chips = "", i;
+      if (k === "cat") {
+        chips = chip("data-cat", "all", T.places.all, pool.length, state.cat === "all");
+        (D.cats || []).forEach(function (c, ci) {
+          var n = pool.filter(function (p) { return p.cat === c.key; }).length;
+          if (n) chips += chip("data-cat", c.key, c.ic + " " + c.name, n, state.cat === c.key);
+        });
+      } else if (k === "area") {
+        chips = chip("data-area", "all", T.places.all, pool.length, state.area === "all");
+        var seen = {};
+        var areas = [];
+        pool.forEach(function (p) { if (!seen[p.area]) { seen[p.area] = 0; areas.push(p.area); } seen[p.area]++; });
+        areas.sort(function (a, b) { return areaName(a).localeCompare(areaName(b), LOCALE); });
+        areas.forEach(function (a) { chips += chip("data-area", a, areaName(a), seen[a], state.area === a); });
+      } else if (k === "grade") {
+        chips = chip("data-grade", "all", T.places.all, pool.length, state.grade === "all");
+        ["1", "2", "3"].forEach(function (g) {
+          var n = pool.filter(function (p) { return String(p.grade) === g; }).length;
+          if (n) chips += chip("data-grade", g, D.grades[g], n, state.grade === g);
+        });
+      } else {
+        chips = chip("data-rate", "0", T.places.all, null, !state.rateMin);
+        chips += chip("data-rate", "4", T.places.rate4, pool.filter(function (p) { return (state.rating[p.id] || 0) >= 4; }).length, state.rateMin === 4);
+        chips += chip("data-rate", "3", T.places.rate3, pool.filter(function (p) { return (state.rating[p.id] || 0) >= 3; }).length, state.rateMin === 3);
+      }
+      html += '<div class="blist" data-list="' + k + '"' + (state.openGroup === k ? "" : " hidden") +
+        '><div class="chips">' + chips + "</div></div>";
+    });
+    host.innerHTML = html;
   }
   function renderSpots() {
     var host = $("#spotList");
@@ -1114,6 +1248,53 @@
     paintSelBar();
   }
 
+  /* ---------------------------------------------------------------- floating search */
+  /* The keyword box rides with the interpreter in the bottom-right dock, so a place
+     can be found from any tab. Where it sits, the results open right there: a tap
+     opens the place card, and “see all” hands the same query to the ticket tab. */
+  function qHits(q) {
+    var words = String(q || "").toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    return state.places.filter(function (p) {
+      var hay = [p.name, p.local, p.desc, p.tip, p.area, p.cat, (p.tags || []).join(" "), p.priceNote,
+        cityName(p.city)].join(" ").toLowerCase();
+      return words.every(function (w) { return hay.indexOf(w) >= 0; });
+    });
+  }
+  function paintSearch() {
+    var res = $("#qResults"), hint = $("#qHint"), go = $("#qGo");
+    if (!res) return;
+    var q = (state.q || "").trim();
+    var rows = q ? sorted(qHits(q)) : [];
+    if (q && res.__q !== q) { res.__q = q; }
+    if (go) {
+      go.hidden = !q;
+      go.disabled = !rows.length;
+      go.textContent = T.dock.seeAll(rows.length);
+    }
+    if (!q) { res.innerHTML = ""; if (hint) hint.textContent = T.dock.empty; return; }
+    if (!rows.length) { res.innerHTML = ""; if (hint) hint.textContent = T.dock.none; return; }
+    var top = rows.slice(0, 6);
+    res.innerHTML = '<p class="tiny qcount">' + esc(T.dock.found(rows.length)) + "</p>" +
+      top.map(function (p) {
+        return '<button type="button" class="qrow" data-open="' + esc(p.id) + '"><span class="qn">' + esc(p.name) +
+          '</span><small>' + esc(catName(p.cat)) + " · " + esc(areaName(p.area)) + "</small></button>";
+      }).join("") +
+      (rows.length > top.length ? '<p class="tiny qmore">' + esc(T.dock.more(rows.length - top.length)) + "</p>" : "");
+    if (hint) hint.textContent = "";
+  }
+  function toggleSearch(force) {
+    var p = $("#qPanel"), b = $("#fabSearch");
+    if (!p) return;
+    var open = typeof force === "boolean" ? force : p.hidden;
+    p.hidden = !open;
+    if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      paintSearch();
+      if ($("#search")) $("#search").focus();
+    }
+  }
+
 
   function paintSelBar() {
     var bar = $("#selBar");
@@ -1124,8 +1305,8 @@
       '<button type="button" class="btn sm" id="selPlanner">' + T.places.goPlanner + "</button>" +
       '<button type="button" class="btn sm" id="selMap">' + T.places.goMap + "</button>" +
       '<button type="button" class="btn sm" id="selClear">' + T.places.clearSel + "</button>";
-    $("#selPlanner").addEventListener("click", function () { goTab(4); });
-    $("#selMap").addEventListener("click", function () { goTab(5); });
+    $("#selPlanner").addEventListener("click", function () { goTab(5); });
+    $("#selMap").addEventListener("click", function () { goTab(6); });
     $("#selClear").addEventListener("click", function () { state.sel = {}; state.order = []; lsSet("sel", "{}"); lsSet("selOrder", ""); renderSpots(); renderMap(); paintBudget(); });
   }
   function placeFee(p) {
@@ -1204,6 +1385,45 @@
       b.textContent = on ? T.places.recAdded : T.places.recAdd;
     });
   }
+  /* a small map at the top of the place card: the city's baked OSM picture cut to
+     a ~2 km window around the place, with the pin in the middle. It works with no
+     network and no map library, which is what the in-app copy needs; a tap opens
+     the phone's own map app. */
+  function placeMapBlock(p) {
+    if (!p.lat || !p.lon) return "";
+    var city = D.cities.filter(function (c) { return c.key === p.city; })[0] || state.cityData;
+    var imgs = (city && city.map && city.map.img) || [];
+    var pick = null;
+    imgs.forEach(function (im) {
+      if (im.lon0 <= p.lon && im.lon1 >= p.lon && im.lat0 <= p.lat && im.lat1 >= p.lat) {
+        var area = (im.lon1 - im.lon0) * (im.lat1 - im.lat0);
+        if (!pick || area < pick.area) pick = { im: im, area: area };
+      }
+    });
+    var inner;
+    if (pick) {
+      var im = pick.im;
+      /* a 5 km wide window around the place (the baked city picture is ~25 km
+         across, so this keeps the streets readable instead of blown up) */
+      var halfLon = 2500 / (111320 * Math.cos(p.lat * Math.PI / 180));
+      var halfLat = 1250 / 110574;
+      var lon0 = p.lon - halfLon, lon1 = p.lon + halfLon;
+      var lat0 = p.lat - halfLat, lat1 = p.lat + halfLat;
+      var w = (im.lon1 - im.lon0) / (lon1 - lon0) * 100;
+      var h = (im.lat1 - im.lat0) / (lat1 - lat0) * 100;
+      var left = (im.lon0 - lon0) / (lon1 - lon0) * 100;
+      var top = (lat1 - im.lat1) / (lat1 - lat0) * 100;
+      inner = '<img class="pm-img" alt="" aria-hidden="true" src="' + esc(im.file) + '" style="width:' + w.toFixed(2) +
+        '%;height:' + h.toFixed(2) + '%;left:' + left.toFixed(2) + '%;top:' + top.toFixed(2) + '%">';
+    } else {
+      inner = '<span class="pm-none">' + esc(areaName(p.area)) + "</span>";
+    }
+    return '<h4>' + T.places.detailMap + '</h4>' +
+      '<a class="placemap" href="' + esc(mapLink(p)) + '" target="_blank" rel="noopener" aria-label="' + esc(T.places.mapOpen) + '">' +
+        inner + '<span class="pm-pin" aria-hidden="true"></span>' +
+        '<span class="pm-zoom">' + esc(T.places.mapOpen) + " ↗</span></a>";
+  }
+
   function openPlace(id) {
     var p = byId[id], dlg = $("#placeDlg");
     if (!p || !dlg) return;
@@ -1225,21 +1445,24 @@
         (p.booking ? "<dt>" + T.places.booking + "</dt><dd>" + esc(p.booking) + "</dd>" : "") +
       "</dl>" +
       (p.note ? "<h4>" + T.places.note + "</h4><p>" + esc(p.note) + "</p>" : "") +
+      placeMapBlock(p) +
       (opts.length ? "<h4>" + T.places.optTitle + '</h4><p class="tiny">' + T.places.optHint + "</p>" +
         opts.map(function (op) {
           return '<label class="opt"><input type="checkbox" data-opt="' + esc(op.id) + '" data-place="' + esc(p.id) + '"' + (chosen[op.id] ? " checked" : "") + ">" +
             "<span><b>" + esc(op.l) + "</b>" + (op.note ? "<small>" + esc(op.note) + "</small>" : "") + "</span>" +
             '<span class="fee">' + (Number(op.f) ? money(op.f) : T.places.freePrice) + "</span></label>";
         }).join("") : "") +
-      klookPlaceBlock(p) +
       '<div class="rev"><h4>' + T.places.revTitle + "</h4>" + stars(p.id) +
         '<div class="chips" style="margin-top:6px"><input id="revBox" type="text" maxlength="120" placeholder="' + esc(T.places.revPh) + '" value="' + esc(state.note[p.id] || "") + '">' +
         '<button class="btn sm" id="revSave" type="button">' + T.places.revSave + "</button></div></div>" +
-      recsBlock(p);
-    var aff = "";   /* the ticket link sits in the body (klookPlaceBlock), not in this row */
+      recsBlock(p) + (klookPlaceUrl(p) ? affNote() : "");
+    var aff = "";   /* the booking link now sits in the footer, next to 닫기 */
+    var kurl = klookPlaceUrl(p);
     $("#placeDlgFoot").innerHTML =
       '<button type="button" class="btn primary" data-sel="' + esc(p.id) + '">' + ((V2 ? planIds().indexOf(p.id) >= 0 : state.sel[p.id]) ? T.places.onRoute : T.places.addRoute) + "</button>" +
       '<a class="btn" href="' + mapLink(p) + '" target="_blank" rel="noopener">' + T.places.openMaps + "</a>" +
+      (kurl ? '<a class="btn" href="' + esc(kurl) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.aff.klookHint) + '">' +
+        esc(T.aff.klookFind) + ' ↗<i class="ad-tag">' + esc(T.aff.label) + "</i></a>" : "") +
       aff +
       '<button type="button" class="btn" data-close>' + T.places.close + "</button>";
     $("#revSave").addEventListener("click", function () {
@@ -1262,6 +1485,11 @@
       "&name=" + encodeURIComponent(p.name) + "&coordinate=gaode&callnative=0";
   }
   function closeDlg(d) { if (!d) return; if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); }
+  function openFeedback() {
+    var d = $("#fbDlg");
+    if (!d) return;
+    if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  }
 
   /* ---------------------------------------------------------------- city-to-city travel */
   function linkBetween(a, b) {
@@ -1339,7 +1567,7 @@
 
   /* ---------------------------------------------------------------- tab 3 */
   /* the pre-flight manual: drawn only when assets/hub/manual.js is loaded
-     (draft pages only), so the live hubs keep their tab 03 as it was */
+     (draft pages only), so the live hubs keep the checklist tab as it was */
   function manualCard() {
     var ALL = window.HUB_MANUAL, M = ALL && ALL[LANG] && ALL[LANG][D.meta.key];
     if (!M || !M.sections || !M.sections.length) return "";
@@ -1379,9 +1607,13 @@
       var done = g.items.filter(function (it) { return state.ck[it.id]; }).length;
       return '<section class="ckgrp"><h4>' + esc(g.group) + "<small>" + done + " / " + g.items.length + "</small></h4>" +
         g.items.map(function (it) {
-          return '<label class="ck' + (state.ck[it.id] ? " done" : "") + '"><input type="checkbox" data-ck="' + esc(it.id) + '"' +
+          var links = (it.links || []).map(function (k) {
+            return '<a class="ck-link" href="' + esc(k.u) + '" target="_blank" rel="noopener sponsored">' + esc(k.l || "↗") + " ↗</a>";
+          }).join("");
+          return '<div class="ckitem"><label class="ck' + (state.ck[it.id] ? " done" : "") + '"><input type="checkbox" data-ck="' + esc(it.id) + '"' +
             (state.ck[it.id] ? " checked" : "") + "><span><b>" + esc(it.label) + "</b>" +
-            (it.note ? "<small>" + esc(it.note) + "</small>" : "") + "</span></label>";
+            (it.note ? "<small>" + esc(it.note) + "</small>" : "") + "</span></label>" +
+            (links ? '<div class="ck-links">' + links + "</div>" : "") + "</div>";
         }).join("") + "</section>";
     }).join("");
     paintCheckProgress();
@@ -1880,7 +2112,7 @@
           '<button type="button" class="x" data-plan-x="' + esc(id) + '" aria-label="' + esc(T.planner.remove) + '">✕</button></div>';
       });
       totalTime += dayMins; totalMove += moveMins; entry += dayFee; totalKm += dayKm;
-      if (!valid.length) rows = '<p class="tiny" style="margin:2px 0 0">' + (LANG === "en" ? "Nothing here yet — add stops from tab 02." : "아직 담은 곳이 없습니다 — 02 탭에서 담아 보세요.") + "</p>";
+      if (!valid.length) rows = '<p class="tiny" style="margin:2px 0 0">' + (LANG === "en" ? "Nothing here yet — add stops from tab 04." : "아직 담은 곳이 없습니다 — 04 탭에서 담아 보세요.") + "</p>";
       var isLast = di === state.planDays.length - 1;
       var ret = "";
       if (isLast && traveller) {
@@ -1978,7 +2210,7 @@
     savePlan(); renderPlan();
   }
   /* the draft keeps one list: a place that is on the course is also the picked one,
-     so the map, the legs, the budget and tab 02 all say the same thing */
+     so the map, the legs, the budget and tab 04 all say the same thing */
   function togglePlan(id) {
     if (planIds().indexOf(id) >= 0) {
       removeFromPlan(id);
@@ -2674,8 +2906,11 @@
       upx = (lw > 0 && W > 0 ? lw / W : 1) * sc;
     }
     var wide = zoom >= 11.6 ? 4.6 : (zoom >= 10.6 ? 3.4 : 2.7);
-    var rNorm = (zoom >= 11.6 ? 3.2 : (zoom >= 10.6 ? 2.6 : 2.1)) / upx;
-    var rInter = rNorm + 1.3 / upx;
+    /* a station dot has to be big enough to hit with a finger: ~7 px on screen at
+       city scale, and every dot carries an invisible hit circle of ≥11 px radius */
+    var rNorm = (zoom >= 11.6 ? 4.2 : (zoom >= 10.6 ? 3.6 : 3.0)) / upx;
+    var rInter = rNorm + 1.4 / upx;
+    var hitR = 11 / upx;
     var dim = [], bold = [], boldLn = [];
     city.lines.forEach(function (ln) {
       var pts = ln.g, d2 = "", scr = [];
@@ -2699,7 +2934,7 @@
     var showInter = live ? zoom >= 10.6 : sc >= 1.08;
     var dotsOn = live ? zoom >= 10.9 : sc >= 1.15;
     var fs = (live ? 10 : 9.8) / upx;
-    var marks = [], labels = [];
+    var marks = [], hits = [], labels = [];
     mRects = [];
     /* the line numbers get the first pick of the track — the station names then step
        around them, so a ticked line always says which one it is */
@@ -2715,8 +2950,12 @@
          back as soon as the view is close enough to use them */
       if (!inter && !dotsOn) return;
       marks.push('<circle class="mst" data-st="' + i + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' +
-        (inter ? rInter : rNorm) + '" fill="#fff" stroke="' + esc(col) + '" stroke-width="' + (inter ? 2.2 : 1.4) +
+        (inter ? rInter : rNorm) + '" fill="#fff" stroke="' + esc(col) + '" stroke-width="' + (inter ? 2.2 : 1.6) +
         '" vector-effect="non-scaling-stroke"/>');
+      /* the dot is small on purpose, so the tap goes to a much bigger invisible
+         circle on top of it — otherwise a finger misses the 3 px dot */
+      hits.push('<circle class="msthit" data-st="' + i + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) +
+        '" r="' + Math.max(hitR, (inter ? rInter : rNorm) + 7 / upx).toFixed(2) + '"/>');
       if (inter ? showInter : showAll) labels.push({ i: i, p: p, inter: inter,
         t: (LANG === "en" ? (st.e || st.n) : st.n).replace(/\s+/g, " ") });
     });
@@ -2734,7 +2973,7 @@
       mRects.push({ x: x, y: y, w: w, h: h });
       texts += '<text class="mlabel" x="' + (x + 3 / upx).toFixed(2) + '" y="' + (y + h - 4 / upx).toFixed(2) + '" font-size="' + fs.toFixed(2) + '">' + esc(t) + "</text>";
     });
-    world.innerHTML = dim.join("") + bold.join("") + marks.join("") + texts + badges;
+    world.innerHTML = dim.join("") + bold.join("") + marks.join("") + hits.join("") + texts + badges;
     if (!live) {
       var img = $("#mpImg"), pick = pickMapImage();
       if (pick) {
@@ -3207,7 +3446,7 @@
       '<section class="card mt"><h3>' + T.guides.faq + '</h3><div id="faqList"></div></section>' +
       '<section class="card mt"><h3>' + T.guides.sos + "</h3>" +
         '<div class="chips" style="margin-top:4px"><button class="btn" id="sosOpen" type="button">' + T.guides.sos + "</button>" +
-        '<button class="btn" id="fbOpen" type="button">' + T.guides.feedback + "</button></div>" +
+        '<button class="btn" type="button" data-fb-open>' + T.guides.feedback + "</button></div>" +
         '<div id="sosInline" style="margin-top:8px"></div></section>';
   }
   var gCat = "all";
@@ -3622,22 +3861,33 @@
       try {
         var u = new URL(location.href);
         u.searchParams.set("t", String(n));
+        u.searchParams.set("v", "2");     /* the tab order changed on 2026-12-13; v=2 says so */
         u.searchParams.set("r", state.cities.join(","));
         history.replaceState(null, "", u.toString());
       } catch (e) { /* the app frame has no address bar to update */ }
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
     /* the map is measured when it is on screen: a panel that was hidden has no size */
-    if (n === 5) setTimeout(function () { renderMap(); }, 0);
+    if (n === 6) setTimeout(function () { renderMap(); }, 0);
   }
   function bindShell() {
     var search = $("#search");
     if (search) {
       search.value = state.q || "";
-      search.addEventListener("input", function () { state.q = this.value.trim(); lsSet("q", state.q); renderSpots(); });
+      search.addEventListener("input", function () {
+        state.q = this.value.trim(); lsSet("q", state.q);
+        paintSearch(); renderSpots();
+      });
     }
     var sc = $("#searchClear");
-    if (sc) sc.addEventListener("click", function () { state.q = ""; $("#search").value = ""; lsSet("q", ""); renderSpots(); });
+    if (sc) sc.addEventListener("click", function () {
+      state.q = ""; if ($("#search")) $("#search").value = "";
+      lsSet("q", ""); paintSearch(); renderSpots();
+      if ($("#search")) $("#search").focus();
+    });
+    var fabS = $("#fabSearch"); if (fabS) fabS.addEventListener("click", function () { toggleSearch(); });
+    var qc = $("#qClose"); if (qc) qc.addEventListener("click", function () { toggleSearch(false); });
+    var qg = $("#qGo"); if (qg) qg.addEventListener("click", function () { toggleSearch(false); goTab(4); });
     var reset = $("#ckReset");
     if (reset) reset.addEventListener("click", function () {
       if (reset.getAttribute("data-armed") === "1") {
@@ -3723,7 +3973,7 @@
     });
     var mStage = $("#mpStage");
     if (mStage) mStage.addEventListener("click", function (e) {
-      if (!e.target.closest || !e.target.closest(".mst")) closeStop();
+      if (!e.target.closest || !e.target.closest(".mst,.msthit")) closeStop();
     });
     var rst = $("#mpReset"); if (rst) rst.addEventListener("click", function () {
       state.sel = {}; state.order = []; lsSet("sel", "{}"); lsSet("selOrder", "");
@@ -3752,9 +4002,9 @@
       var avail = state.cities.filter(function (c) { return md.cities[c]; });
       if (avail.length && avail.indexOf(state.mcity) < 0) state.mcity = avail[0];
     }
-    paintRegion(); paintHero(); paintCatChips(); paintKlook();
+    paintRegion(); paintHero(); paintBrowse(); paintKlook();
     renderSpots(); renderCheck(); renderPlanner(); renderMap(); renderGuides();
-    paintMoney();
+    paintMoney(); paintSearch();
     try {
       var u = new URL(location.href);
       if (state.cities.length > 1) u.searchParams.set("r", state.cities.join(","));
@@ -3790,9 +4040,9 @@
       history.replaceState(null, "", u.toString());
     } catch (e) {}
     renderShell();
-    paintCatChips(); paintKlook();
+    paintBrowse(); paintKlook();
     renderSpots(); renderCheck(); renderPlanner(); renderMap(); renderGuides();
-    paintMoney();
+    paintMoney(); paintSearch();
     goTab(keepTab, false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -3803,8 +4053,9 @@
 
   function bindDoc() {
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-view],[data-cat],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd]") : null;
+      var t = e.target.closest ? e.target.closest("[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open]") : null;
       if (!t) return;
+      if (t.hasAttribute("data-fb-open")) { openFeedback(); return; }
       if (t.hasAttribute("data-mview")) { setMView(t.getAttribute("data-mview")); return; }
       if (t.hasAttribute("data-mcity")) { setMCity(t.getAttribute("data-mcity")); return; }
       if (t.hasAttribute("data-mline")) { toggleMLine(t.getAttribute("data-mline")); return; }
@@ -3827,9 +4078,24 @@
         return;
       }
       if (t.hasAttribute("data-amt")) { var am = $("#amount"); if (am) { am.value = t.getAttribute("data-amt"); paintMoney(); } return; }
-      if (t.hasAttribute("data-view")) { state.view = t.getAttribute("data-view"); lsSet("view", state.view); paintCatChips(); renderSpots(); renderMap(); return; }
-      if (t.hasAttribute("data-cat")) { state.cat = t.getAttribute("data-cat"); lsSet("cat", state.cat); paintCatChips(); renderSpots(); return; }
-      if (t.hasAttribute("data-grade")) { state.grade = t.getAttribute("data-grade"); lsSet("grade", state.grade); paintCatChips(); renderSpots(); return; }
+      if (t.hasAttribute("data-view")) {
+        if (t.hasAttribute("data-group")) {
+          var grp = t.getAttribute("data-group");
+          state.openGroup = state.openGroup === grp ? "" : grp;
+          if (state.openGroup) { state.view = grp; lsSet("view", state.view); }
+        } else {
+          state.view = t.getAttribute("data-view"); state.openGroup = "";
+          lsSet("view", state.view);
+        }
+        paintBrowse(); renderSpots(); renderMap(); return;
+      }
+      if (t.hasAttribute("data-cat")) { state.cat = t.getAttribute("data-cat"); lsSet("cat", state.cat); paintBrowse(); renderSpots(); return; }
+      if (t.hasAttribute("data-area")) { state.area = t.getAttribute("data-area"); lsSet("area", state.area); paintBrowse(); renderSpots(); return; }
+      if (t.hasAttribute("data-rate")) {
+        state.rateMin = parseInt(t.getAttribute("data-rate"), 10) || 0;
+        lsSet("rateMin", String(state.rateMin)); paintBrowse(); renderSpots(); return;
+      }
+      if (t.hasAttribute("data-grade")) { state.grade = t.getAttribute("data-grade"); lsSet("grade", state.grade); paintBrowse(); renderSpots(); return; }
       if (t.hasAttribute("data-sel")) {
         var sid = t.getAttribute("data-sel");
         if (V2) togglePlan(sid); else toggleSel(sid);
@@ -3974,8 +4240,9 @@
     if (!stage) return;
     var down = null;
     stage.addEventListener("pointerdown", function (e) {
-      /* a tap on a pin or on the zoom buttons is a tap, not a drag */
-      if (e.target.closest && e.target.closest("button,a,input,select,.pin,.mpzoom")) return;
+      /* a tap on a pin, a station or the zoom buttons is a tap, not a drag — the
+         station used to lose its click here because the capture ate it */
+      if (e.target.closest && e.target.closest("button,a,input,select,.pin,.mpzoom,.mst,.msthit")) return;
       if (mapLive()) return;
       down = { x: e.clientX, y: e.clientY, tx: mpView.tx, ty: mpView.ty };
       try { stage.setPointerCapture(e.pointerId); } catch (err) {}
@@ -4057,7 +4324,7 @@
     }
     document.addEventListener("click", function (e) {
       var t = e.target;
-      if (t && t.closest && t.closest("#tab-5") && pending) setTimeout(function () {
+      if (t && t.closest && t.closest("#tab-6") && pending) setTimeout(function () {
         if (!map) return;
         var hidden = map.getSize().x < 40 || map.getSize().y < 40;
         map.invalidateSize({ animate: false, pan: false });
@@ -4114,16 +4381,25 @@
     if (rp.length) { state.cities = rp; state.city = rp[0]; }
     readState();
     migrateTickets();
-    if (params.get("t")) state.tab = parseInt(params.get("t"), 10) || 1;
+    if (params.get("t")) {
+      var tn = parseInt(params.get("t"), 10) || 1;
+      /* links shared before the 2026-12-13 menu change carry no v; their tab
+         numbers still mean the old order, so they are read the old way */
+      if (!params.get("v")) {
+        var OLD = { 2: 4, 3: 2, 4: 5, 5: 6, 6: 3 };
+        tn = OLD[tn] || tn;
+      }
+      state.tab = tn;
+    }
     if (params.get("p")) {
       var ids = params.get("p").split(",").filter(function (id) { return byId[id]; });
-      if (ids.length) { state.planDays = [ids]; state.days = 1; savePlan(); state.tab = 4; }
+      if (ids.length) { state.planDays = [ids]; state.days = 1; savePlan(); state.tab = 5; }
     }
     bindDoc();
     renderShell();
-    paintCatChips(); paintKlook();
+    paintBrowse(); paintKlook();
     renderSpots(); renderCheck(); renderPlanner(); renderMap(); renderGuides();
-    paintMoney();
+    paintMoney(); paintSearch();
     goTab(state.tab, false);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

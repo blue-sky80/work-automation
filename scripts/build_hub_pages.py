@@ -170,7 +170,7 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
         engine = f"<script>{manual_js}</script>\n<script>{js}</script>"
     else:
         engine = (f'<script src="/assets/hub/hub.js?v={asset_version()}" defer></script>')
-    # every page now carries the pre-flight manual (tab 03); hub.js draws it when it is loaded
+    # every page now carries the pre-flight manual (top of tab 02); hub.js draws it when it is loaded
     manual = f"<script>{manual_js}</script>\n" if mini else '<script src="/assets/hub/manual.js?v=' + asset_version() + '" defer></script>\n'
     scripts = (f'<script id="hub-data" type="application/json">{payload}</script>\n'
                f'<script id="hub-data-2" type="application/json">{op}</script>\n'

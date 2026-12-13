@@ -88,7 +88,10 @@ ALL_MODALS = """() => {
   const res = { total: 0, tagHits: [], short: [], noBtn: [], rows: 0, emptyName: [] };
   const body = document.querySelector('#placeDlgBody');
   const close = () => { const x = document.querySelector('#placeDlg [data-close]'); if (x) x.click(); };
-  document.querySelectorAll('#spotList [data-open]').forEach(btn => {
+  /* 카드마다 상세를 여는 요소가 둘(이름·상세 버튼)이므로 카드 하나만 눌러 본다 */
+  [...document.querySelectorAll('#spotList .spot')].forEach(card => {
+    const btn = card.querySelector('[data-open]');
+    if (!btn) { res.noBtn.push(card.dataset.id); return; }
     btn.click();
     const pid = btn.getAttribute('data-open');
     const txt = body.innerText || '';
@@ -202,12 +205,16 @@ def run() -> int:
                     fails.append(f"{name}: 콘솔 에러 {errs[:3]}")
 
                 # 모든 장소 상세창 (전 도시)
-                page.click("#tab-2")
+                page.click("#tab-4")
                 allchip = page.query_selector('#rgSwitch [data-city="*"]')
                 if allchip:
                     allchip.click()
                 page.wait_for_timeout(300)
-                n_cards = page.evaluate("() => document.querySelectorAll('#spotList [data-open]').length")
+                # 카드에는 상세를 여는 요소가 둘(장소 이름 · 상세 버튼)이므로 카드 수로 센다
+                n_cards = page.evaluate("() => document.querySelectorAll('#spotList .spot').length")
+                n_open = page.evaluate("() => [...document.querySelectorAll('#spotList .spot')].filter(s => s.querySelector('[data-open]')).length")
+                if n_open != n_cards:
+                    fails.append(f"{name}: 상세를 여는 요소가 없는 카드 {n_cards - n_open}개")
                 mod = page.evaluate(ALL_MODALS)
                 if n_cards != expect or mod["total"] != expect:
                     fails.append(f"{name}: 카드 {n_cards} · 상세 {mod['total']} (기대 {expect})")
@@ -252,7 +259,7 @@ def run() -> int:
             bad_data = page.evaluate(DATA_SCAN)
             if bad_data:
                 fails.append(f"mini: 데이터에 태그 {bad_data[:3]}")
-            page.click("#tab-2")
+            page.click("#tab-4")
             page.wait_for_timeout(200)
             allchip = page.query_selector('#rgSwitch [data-city="*"]')
             if allchip:
@@ -263,7 +270,7 @@ def run() -> int:
             taghits, short = list(mod["tagHits"]), list(mod["short"])
             page.click('[data-country="jp"]')      # 통합 미니앱은 중국·일본을 함께 담는다
             page.wait_for_timeout(600)
-            page.click("#tab-2")
+            page.click("#tab-4")
             page.wait_for_timeout(200)
             allchip = page.query_selector('#rgSwitch [data-city="*"]')
             if allchip:

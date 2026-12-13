@@ -298,17 +298,39 @@ def probe(page):
 
 
 def tap_station(page, idx, tries=25):
-    """역 표시를 누른다 — 지도가 다시 그려지는 중이면 그려질 때까지 잠깐 기다린다"""
+    """역 표시를 진짜 마우스로 누른다 — 화면 좌표로 눌러야 실제 사용자와 같다.
+
+    합성 click 을 dispatch 하면 좌표·겹침·포인터 캡처를 모두 건너뛰게 되어,
+    동만 님이 겪은 “역을 눌러도 안 열린다”를 잡지 못한다. 그래서 역 중심의 화면
+    좌표를 구해 page.mouse.click 으로 누르고, 그 자리에서 가장 위에 있는 요소가
+    그 역의 클릭 영역인지까지 확인한 뒤 팝업이 열렸는지 본다.
+    """
     for _ in range(tries):
-        hit = page.evaluate(
+        page.evaluate(
             """(i) => { const c = document.querySelector('#mpWorld circle.mst[data-st="' + i + '"]');
-                        if (!c) return false;
-                        c.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-                        return true; }""",
+                        if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center', inline: 'center' }); }""",
             idx,
         )
-        if hit:
-            return True
+        page.wait_for_timeout(120)
+        pt = page.evaluate(
+            """(i) => {
+                const c = document.querySelector('#mpWorld circle.mst[data-st="' + i + '"]');
+                const st = document.querySelector('#mpStage');
+                if (!c || !st) return null;
+                const r = c.getBoundingClientRect(), s = st.getBoundingClientRect();
+                if (!r.width || r.x < s.x || r.y < s.y || r.right > s.right || r.bottom > s.bottom) return null;
+                const x = r.x + r.width / 2, y = r.y + r.height / 2;
+                const top = document.elementFromPoint(x, y);
+                if (!top || top.getAttribute('data-st') !== String(i)) return null;
+                return { x: x, y: y, tag: top.tagName + '.' + (top.getAttribute('class') || '') };
+            }""",
+            idx,
+        )
+        if pt:
+            page.mouse.click(pt["x"], pt["y"])
+            page.wait_for_timeout(300)
+            if page.evaluate("() => !!document.getElementById('mStopDlg').open"):
+                return True
         page.wait_for_timeout(200)
     return False
 
@@ -424,7 +446,7 @@ def run_page(browser, lang, country, path, wide):
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-    page.goto(BASE + path + "?t=5", wait_until="load")
+    page.goto(BASE + path + "?t=6&v=2", wait_until="load")
     page.wait_for_selector(".mtab", timeout=25000)
     page.wait_for_function("() => document.documentElement.classList.contains('map-live')", timeout=25000)
     page.wait_for_timeout(600)

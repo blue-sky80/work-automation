@@ -34,8 +34,8 @@ PAGES = [
     ("/en/apps/japan/kagoshima/", "en"),
 ]
 NOTE = {
-    "ko": "이 페이지의 제휴 링크를 통해 예약하시면 일정액의 수수료를 제공받을 수 있습니다.",
-    "en": "We may earn a commission from bookings made through affiliate links on this page.",
+    "ko": "이 링크를 통해 예약하시면 운영자에게 소정의 제휴 수수료가 지급됩니다.",
+    "en": "If you book through this link, the operator receives a small affiliate commission.",
 }
 
 FAILS: list[str] = []
@@ -161,7 +161,7 @@ def run_ui() -> None:
                 page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
                 page.goto(f"http://127.0.0.1:{port}{path}", wait_until="load")
                 page.wait_for_timeout(600)
-                page.click("#tab-2")
+                page.click("#tab-4")
                 page.wait_for_timeout(400)
                 d = page.evaluate(MEASURE)
                 name = path.strip("/")
