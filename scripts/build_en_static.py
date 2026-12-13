@@ -7,6 +7,7 @@ KO/EN language switch. Writes repo/en/about/index.html and repo/en/privacy/index
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -92,7 +93,7 @@ ABOUT_BODY = """<body>
 <article class="note legal">
   <h4>What this site is</h4>
   <p>Field Note is built from two regional hubs. The China hub holds 365 places — 98 in Xi'an, 91 in Shanghai, 87 in Qingdao and 89 in Yantai —
-    with <b>73 field guides</b>. The Kagoshima hub holds 81 places with <b>13 guides</b>. Every guide exists in Korean and in English,
+    with <b>73 field guides</b>. The Kagoshima hub holds {jp_places} places with <b>13 guides</b>. Every guide exists in Korean and in English,
     and each one carries a lead image, a fact table, a pre-departure checklist, on-the-ground tips and a short FAQ.</p>
   <p>Each hub carries six tools: money and currency (including the 3% Alipay fee above ¥200), tickets and experiences,
     a preparation checklist, a course planner, a numbered-pin route map, and guides with an FAQ. Guides can be read inside a hub,
@@ -231,7 +232,9 @@ def build_page(kind: str) -> None:
     header = header_nav(f"{SITE}/", f"{SITE}/en/", f"{SITE}/en/apps/china/xian-shanghai/",
                         f"{SITE}/en/apps/japan/kagoshima/", f"{SITE}/en/apps/china/xian-shanghai/guides/")
     shell_head = src[: src.index("<body>")]
-    new = shell_head + body.format(header=header, foot=FOOT, SITE=SITE)
+    jp_data = ROOT / "assets" / "hub" / "data" / "ko-jp.json"
+    jp_places = len(json.loads(jp_data.read_text(encoding="utf-8"))["places"]) if jp_data.is_file() else 92
+    new = shell_head + body.format(header=header, foot=FOOT, SITE=SITE, jp_places=jp_places)
     out = ROOT / "en" / kind / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(new, encoding="utf-8")

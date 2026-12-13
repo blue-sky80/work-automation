@@ -122,6 +122,11 @@
         openMaps: "지도 앱에서 열기", bookmark: "클룩·트립닷컴", close: "닫기",
         recTitle: "🧭 함께 가면 좋은 추천 코스",
         recHint: "이곳과 같은 날 묶으면 동선이 좋은 곳입니다. ‘+ 담기’를 누르면 코스·동선 지도·경비에 바로 들어갑니다.",
+        nearTitle: "📍 근처 추천 (명소 · 식당 · 숙소)",
+        nearHint: "같은 도시에서 이곳에 가까운 순서입니다. 이름을 누르면 그 장소의 상세로 넘어갑니다.",
+        nearSight: "근처 갈 만한 곳",
+        nearFood: "근처 추천 식당",
+        nearStay: "근처 추천 숙소",
         recAdd: "+ 담기", recAdded: "✓ 담김",
         recOpen: "상세 보기",
         affiliatePending: "제휴 링크는 준비 중입니다."
@@ -345,6 +350,11 @@
         openMaps: "Open in maps", bookmark: "Klook · Trip.com", close: "Close",
         recTitle: "🧭 Recommended Pairings / Add to Route",
         recHint: "Places that work well on the same day. “+ Add” puts one straight into the course, the route map and the budget.",
+        nearTitle: "📍 Nearby (sights · food · stays)",
+        nearHint: "Closest first, in the same city. Tap a name to open that place.",
+        nearSight: "Also nearby",
+        nearFood: "Nearby restaurants",
+        nearStay: "Nearby stays",
         recAdd: "+ Add", recAdded: "✓ Added",
         recOpen: "Details",
         affiliatePending: "Affiliate links are being set up."
@@ -1465,8 +1475,8 @@
       itrDialog();
   }
   /* “함께 가면 좋은 곳” — the pairings come baked into the data (curated pairs first,
-     then the nearest well-matched places in the same city), so every one of the 446
-     places has 2–3. Each row adds to the course in one tap and opens the partner. */
+     then the nearest well-matched places in the same city), so every place
+     has 2–3. Each row adds to the course in one tap and opens the partner. */
   function onRoute(id) { return V2 ? planIds().indexOf(id) >= 0 : !!state.sel[id]; }
   function recsBlock(p) {
     var recs = (p.recs || []).filter(function (r) { return byId[r.id]; });
@@ -1485,11 +1495,77 @@
   }
   /* keep every “+ 담기 / ✓ 담김” in the open dialog in step with the course */
   function paintRecs() {
-    $$("#placeRecs [data-recsel]").forEach(function (b) {
+    $$("#placeDlg [data-recsel]").forEach(function (b) {
       var on = onRoute(b.getAttribute("data-recsel"));
       b.setAttribute("aria-pressed", on ? "true" : "false");
       b.textContent = on ? T.places.recAdded : T.places.recAdd;
     });
+  }
+  /* ---------------------------------------------------------------- nearby, by distance */
+  /* “근처 추천” — 2026-12-13 요청. 같은 도시의 다른 장소를 좌표(하버사인) 거리순으로
+     세 묶음(명소 / 식당 / 숙소)으로 나눠 보여 준다. 식당·숙소가 아직 없는 도시는
+     그 묶음을 통째로 그리지 않으므로 빈 제목과 빈 상자가 남지 않는다. */
+  function kmBetween(a, b) {
+    if (!a || !b) return null;
+    if (a.lat == null || a.lon == null || b.lat == null || b.lon == null) return null;
+    var R = 6371, rad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  /* 320m · 1.2km — 상세창의 근처 추천은 이동수단 줄(distText)과 달리 붙여 쓴다 */
+  function nearDist(km) {
+    if (km == null) return "";
+    if (km < 1) {
+      var m = Math.round(km * 1000);
+      if (m >= 100) m = Math.round(m / 10) * 10;      /* 617m → 620m */
+      return Math.max(10, m) + "m";
+    }
+    return (km < 10 ? km.toFixed(1) : String(Math.round(km))) + "km";
+  }
+  function nearbyGroups(p) {
+    var out = { sight: [], food: [], stay: [] };
+    if (!p || p.lat == null || p.lon == null) return out;
+    var rows = [];
+    (D.places || []).forEach(function (q) {
+      if (q.id === p.id || q.city !== p.city) return;
+      var km = kmBetween(p, q);
+      if (km != null) rows.push({ p: q, km: km });
+    });
+    rows.sort(function (a, b) { return a.km - b.km; });
+    rows.forEach(function (r) {
+      if (r.p.cat === "food") { if (out.food.length < 3) out.food.push(r); }
+      else if (r.p.cat === "stay") { if (out.stay.length < 3) out.stay.push(r); }
+      else if (out.sight.length < 3) out.sight.push(r);
+    });
+    return out;
+  }
+  function nearRow(r) {
+    var q = r.p, on = onRoute(q.id);
+    var sub = catName(q.cat) + (q.area ? " · " + areaName(q.area) : "");
+    return '<div class="rec">' +
+      '<button type="button" class="rec-t" data-open="' + esc(q.id) + '" aria-label="' + esc(q.name) + " " + esc(T.places.recOpen) + '">' +
+        '<span class="ic" aria-hidden="true">' + esc(catIcon(q.cat)) + "</span>" +
+        '<span class="tt"><b>' + esc(q.name) + "</b><small>" + esc(sub) + "</small></span>" +
+        '<i class="near-d">' + esc(nearDist(r.km)) + "</i></button>" +
+      '<button type="button" class="btn sm rec-a" data-recsel="' + esc(q.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        (on ? T.places.recAdded : T.places.recAdd) + "</button></div>";
+  }
+  function nearBlock(p) {
+    var g = nearbyGroups(p);
+    var groups = [["sight", T.places.nearSight, g.sight],
+                  ["food", T.places.nearFood, g.food],
+                  ["stay", T.places.nearStay, g.stay]];
+    var html = "";
+    groups.forEach(function (grp) {
+      if (!grp[2].length) return;            /* 그 도시에 없는 묶음은 숨긴다 */
+      html += '<div class="near-grp" data-near="' + grp[0] + '"><h5>' + grp[1] + "</h5>" +
+        grp[2].map(nearRow).join("") + "</div>";
+    });
+    if (!html) return "";
+    return '<div class="near" id="placeNear"><h4>' + T.places.nearTitle + "</h4>" +
+      '<p class="tiny">' + T.places.nearHint + "</p>" + html + "</div>";
   }
   /* a small map at the top of the place card: the city's baked OSM picture cut to
      a ~2 km window around the place, with the pin in the middle. It works with no
@@ -1552,6 +1628,7 @@
       "</dl>" +
       (p.note ? "<h4>" + T.places.note + "</h4><p>" + esc(p.note) + "</p>" : "") +
       placeMapBlock(p) +
+      nearBlock(p) +
       (opts.length ? "<h4>" + T.places.optTitle + '</h4><p class="tiny">' + T.places.optHint + "</p>" +
         opts.map(function (op) {
           return '<label class="opt"><input type="checkbox" data-opt="' + esc(op.id) + '" data-place="' + esc(p.id) + '"' + (chosen[op.id] ? " checked" : "") + ">" +

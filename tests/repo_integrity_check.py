@@ -32,9 +32,9 @@ ADS_CLIENT = "ca-pub-6474545957773014"
 HUBS = [
     # (route, lang, country, places, guides)
     ("apps/china/xian-shanghai", "ko", "cn", 365, 71),
-    ("apps/japan/kagoshima", "ko", "jp", 81, 13),
+    ("apps/japan/kagoshima", "ko", "jp", 92, 13),
     ("en/apps/china/xian-shanghai", "en", "cn", 365, 71),
-    ("en/apps/japan/kagoshima", "en", "jp", 81, 13),
+    ("en/apps/japan/kagoshima", "en", "jp", 92, 13),
 ]
 
 FAILS: list[str] = []
@@ -227,7 +227,7 @@ def check_mini() -> None:
            f"중국·일본 여행·출장 허브 — {len(cn['places'])+len(jp['places'])}곳 · 가이드 {len(cn['guides'])+len(jp['guides'])}편")
         eq("D 미니앱 중국 장소", len(embedded(s, "hub-data")["places"]), 365)
         eq("D 미니앱 중국 가이드", len(embedded(s, "hub-data")["guides"]), len(cn["guides"]))
-        eq("D 미니앱 일본 장소", len(embedded(s, "hub-data-2")["places"]), 81)
+        eq("D 미니앱 일본 장소", len(embedded(s, "hub-data-2")["places"]), 92)
         eq("D 미니앱 일본 가이드", len(embedded(s, "hub-data-2")["guides"]), len(jp["guides"]))
         b = boot(s)
         eq("D 미니앱 offline", b.get("offline"), True)
