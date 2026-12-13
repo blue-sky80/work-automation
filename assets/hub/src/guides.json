@@ -1153,6 +1153,23 @@
         "시안은 시안북역(西安北)·시안역(西安)·시안동역(西安东, 2026년 6월 개통) 세 곳이 10~15km 떨어져 있습니다. 승차권과 택시 목적지에 역 이름 한 글자까지 정확히 확인하세요."
       ],
       "page": "apps/china/xian-shanghai/guides/g-rail/index.html"
+    },
+    {
+      "id": "g-wechat-book",
+      "lang": "ko",
+      "country": "cn",
+      "title": "위챗 미니프로그램 예약 — 병마용·섬서역사박물관 여권 실명예약과 QR 입장",
+      "og_title": "위챗 미니프로그램 예약 — 병마용·섬서역사박물관 여권 실명예약과 QR 입장",
+      "desc": "병마용 120위안(하루 6.5만 명), 섬서역사박물관 5일 전 17:00 放票, 성벽 54위안. 위챗 미니프로그램에서 여권으로 예약하는 순서와 +82 휴대폰 인증, QR·얼굴 입장, 취소·환불 기준, 식당 웨이팅까지 2026년 12월 기준으로 정리했습니다. 중국 실전 가이드 · 2026년 12월 현지 기준 정리.",
+      "tag": "FIELD NOTE · 중국 · 입국·결제",
+      "published": "2026-12-13",
+      "paras": [
+        "시안의 주요 관광지는 현장 매표소를 사실상 닫고 위챗(微信) 안의 미니프로그램·공식 계정으로만 여권 실명예약을 받습니다. 병마용(秦始皇帝陵博物院)은 성인 120위안, 하루 6.5만 명에서 판매를 끊고, 공식 사이트 bmy.com.cn과 공식 계정 두 곳 외에는 어떤 대행도 인정하지 않습니다.",
+        "섬서역사박물관(陕西历史博物馆) 본관은 무료지만 예약이 가장 어렵습니다. 5일 전 17:00에 풀리고, 여권 1개당 하루 1건·30일 4건, 위챗 계정당 7일 3건까지이며, 노쇼하면 180일 동안 예약이 막힙니다.",
+        "휴대폰 인증은 위챗 계정에 등록한 한국 번호(+82)로 대개 통과하지만 일부 미니프로그램은 +86만 받습니다. 그럴 때는 공식 영문 사이트·트립닷컴·현장 창구, 또는 호텔 프런트 대행으로 우회하세요.",
+        "입장 기준은 QR이 아니라 여권 원본입니다. 2026년 7월 1일부터 시안 성벽은 QR을 폐지하고 신분증·얼굴 인식으로 바뀌어, 여권 예약자는 창구에서 종이 입장권을 받아야 합니다. 취소는 검표 전까지, 환불은 3~5영업일입니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-wechat-book/index.html"
     }
   ],
   "en-cn": [
@@ -2171,6 +2188,23 @@
         "Xi'an has three separate stations 10–15 km apart: Xi'an North (西安北, main HSR), Xi'an (西安, city-wall central), and Xi'an East (西安东, opened June 2026). Always match the exact station name on your ticket."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-rail/index.html"
+    },
+    {
+      "id": "g-wechat-book",
+      "lang": "en",
+      "country": "cn",
+      "title": "Booking Xi'an in WeChat mini programs — passport tickets, QR entry and queues — China",
+      "og_title": "Booking Xi'an in WeChat mini programs — passport tickets, QR entry and queues — China",
+      "desc": "Terracotta Army ¥120 (65,000 a day), Shaanxi History Museum tickets at 17:00 five days ahead, City Wall ¥54. Booking with a passport inside WeChat mini programs, the +82 phone check, QR and face entry, refunds and restaurant queues.",
+      "tag": "Xi'an · booking",
+      "published": "",
+      "paras": [
+        "Xi'an's main sights now take passport bookings only through WeChat mini programs and official accounts; walk-up windows are largely closed. The Terracotta Army (秦始皇帝陵博物院) is ¥120 and stops selling at 65,000 a day, with no authorised third-party channel.",
+        "The Shaanxi History Museum main site is free but the hardest ticket in town: released at 17:00 five days ahead, one booking per passport per day, four per 30 days, three per WeChat account per seven days, and a no-show blocks you for 180 days.",
+        "A Korean (+82) number on your WeChat account usually passes the SMS check, but some mini programs still accept only +86. Fall back to the official English site, Trip.com, the ticket window, or a hotel-front-desk booking.",
+        "Entry turns on your original passport, not a QR code: since 1 July 2026 the City Wall scans ID or face and passport holders must swap the booking for a paper voucher. Cancel before the gate closes; refunds take 3–5 working days."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-wechat-book/index.html"
     }
   ],
   "ko-jp": [
