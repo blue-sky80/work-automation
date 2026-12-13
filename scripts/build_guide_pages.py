@@ -637,6 +637,12 @@ PLACE_CATS = {
     "온천": ["onsen", "view"],
     "쇼핑": ["food", "history"],
     "준비·안전": ["volcano", "view"],
+    "교통·공항": ["heritage", "show", "market"],
+    "교통·도착": ["heritage", "show", "market"],
+    "입국·결제": ["market", "cafe", "heritage"],
+    "출장·실무": ["cafe", "heritage", "market"],
+    "출장·숙소": ["market", "cafe", "heritage"],
+    "예산·결제": ["food", "move", "history"],
 }
 
 
@@ -668,9 +674,9 @@ NEARBY_LABELS = {
 }
 
 
-def nearby_places(places: list[dict], region_key: str, guide: dict, limit: int = 3) -> list[dict]:
+def nearby_places(places: list[dict], region_key: str, guide: dict, limit: int = 4) -> list[dict]:
     """본문에 나온 장소의 권역을 기준으로 같은 구역의 다른 곳을 고른다."""
-    if not places or guide.get("cat_label") not in NEARBY_LABELS:
+    if not places:
         return []
     text = text_of(guide.get("body") or "")
     text += " " + text_of(" ".join(guide.get("_extra_text") or []))
@@ -708,8 +714,15 @@ def nearby_block(items: list[dict], lang: str = "ko") -> str:
             desc = desc[:200].rsplit(" ", 1)[0] + "…"
         tip = p.get("tip") or ""
         body = f'<div class="row"><span class="k">{esc(meta)}</span></div>' if meta else ""
+        extra_bits = []
+        if p.get("access"):
+            extra_bits.append(f'<div class="row"><span class="k">{"가는 법" if lang == "ko" else "Access"}</span><span class="v">{esc(p["access"])}</span></div>')
+        if p.get("booking"):
+            extra_bits.append(f'<div class="row"><span class="k">{"예약" if lang == "ko" else "Booking"}</span><span class="v">{esc(p["booking"])}</span></div>')
+        if p.get("best"):
+            extra_bits.append(f'<div class="row"><span class="k">{"좋은 시간" if lang == "ko" else "Best time"}</span><span class="v">{esc(p["best"])}</span></div>')
         cards.append(
-            f'<div class="pl">{head}{body}<p>{esc(desc)}</p>'
+            f'<div class="pl">{head}{body}{"".join(extra_bits)}<p>{esc(desc)}</p>'
             + (f'<p class="tiny">{esc(tip)}</p>' if tip else "")
             + "</div>"
         )
