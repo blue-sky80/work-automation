@@ -352,10 +352,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .day-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:0 0 6px}
 .day-h h4{margin:0;font-size:14px}
 .day-h small{color:var(--muted);font-size:11px;font-family:var(--mono)}
-.planitem{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:start;padding:6px 0;border-top:1px dashed var(--line);font-size:12.5px}
+.planitem{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:8px;align-items:start;padding:6px 0;border-top:1px dashed var(--line);font-size:12.5px}
 .planitem .no{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--red2);padding-top:2px}
 .planitem .n small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
 .planitem .x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:15px;padding:0 2px}
+/* ▲ ▼ 🚩 — the traveller's own order and the stop that starts the course */
+.planitem .pctl{display:inline-flex;gap:3px;align-items:center;padding-top:1px}
+.planitem .mv{width:21px;height:21px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink2);
+  font-size:9.5px;line-height:1;padding:0;cursor:pointer;display:grid;place-items:center}
+.planitem .mv:hover{border-color:var(--red2);color:var(--red2)}
+.planitem .mv[disabled]{opacity:.3;cursor:default;border-color:var(--line);color:var(--muted)}
+.planitem .mv[aria-pressed=true]{border-color:#c9ddbe;background:#eef5ea}
+.planitem .pstart{font-size:9px;padding:1px 5px;border-radius:999px;background:#eef5ea;color:#3f6b3a;border:1px solid #d6e6ce;vertical-align:1px}
 .warn{margin-top:4px;font-size:11px;color:var(--red2);background:var(--red-soft);border-radius:7px;padding:3px 7px;display:inline-block}
 /* one hop between two stops: mode, distance, minutes */
 .legrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:1px 0 1px 10px;padding:3px 0 3px 10px;border-left:2px dotted var(--line);font-size:11px;color:var(--muted)}
@@ -363,6 +371,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .legrow .ln{min-width:0}
 .legrow .ln b{color:var(--ink2);font-weight:700}
 .legrow .lv{margin-left:auto;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.legrow .legsel{font-size:10px;font-family:inherit;padding:1px 3px;border:1px solid var(--line);border-radius:6px;
+  background:#fff;color:var(--muted);max-width:78px}
+#mpChips .chip .ord{display:inline-grid;place-items:center;min-width:14px;height:14px;padding:0 3px;border-radius:999px;
+  background:var(--red);color:#fff;font-family:var(--mono);font-size:9px;font-weight:700;line-height:1}
 .legrow.inter .lv{color:var(--red2)}
 .legday{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:8px 0 2px;font-size:12px}
 .legday b{font-family:var(--mono);font-size:11px;color:var(--red2)}
@@ -370,9 +382,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .sharebox{width:100%;font-size:11.5px;font-family:var(--mono)}
 
 /* ---------- map ---------- */
-.maplayout{display:grid;gap:10px}
-@media(min-width:900px){.maplayout{grid-template-columns:1.35fr .65fr;align-items:start}}
+/* 지도 → 지도 밖에서 고르기 → 구간별 이동: PC에서도 모바일과 같은 1열 세로 배치 */
+.maplayout{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
 .maplayout.solo{grid-template-columns:minmax(0,1fr)}
+/* 이름순으로 늘어놓은 고르기 목록이 길어져도 구간별 이동을 밀어내지 않게 */
+#mpChips{max-height:190px;overflow-y:auto;overscroll-behavior:contain}
 .mpstage{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--sea-soft);overflow:hidden;aspect-ratio:600/420}
 .mpstage #mpSvg{display:block;width:100%;height:auto;touch-action:pan-x pan-y;position:relative;z-index:1}
 .mp-img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .3s}
@@ -395,6 +409,12 @@ html.map-live #mpSvg{position:absolute;inset:0;width:100%;height:100%;z-index:3;
 .spotlist .chip{font-size:11px}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;color:var(--muted)}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:999px;margin-right:3px}
+.mp-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:4px;max-width:min(430px,92%);
+  padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(253,251,246,.94);
+  box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center;font-size:11.5px;color:var(--muted);line-height:1.45}
+.mp-empty .emic{font-size:22px;line-height:1}
+.mp-empty b{font-size:12.5px;color:var(--ink2);font-weight:700}
 .mp-credit{margin:6px 0 0;font-size:10px;color:var(--muted)}
 .mp-credit a{color:inherit;text-decoration:underline}
 .mpzoom{position:absolute;right:8px;top:8px;z-index:6;display:flex;flex-direction:column;gap:4px}

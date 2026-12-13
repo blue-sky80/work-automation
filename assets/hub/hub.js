@@ -151,6 +151,17 @@
         share: "공유 링크 복사", shareText: "텍스트로 복사", clear: "비우기", copied: "복사했습니다",
         closedWarn: function (d, t) { return "⚠ " + d + "요일 휴무 가능 — " + t; },
         remove: "빼기",
+        editTitle: "동선 순서·이동수단",
+        editHint: "▲ ▼로 순서를 바꾸고, 🚩을 누르면 그 곳이 동선 1번(출발)이 됩니다.",
+        rec: "추천 동선으로 정리", wantRec: "최단 순서로 다시 정리",
+        moveUp: "위로", moveDown: "아래로", makeStart: "출발(1번)으로",
+        startBadge: "출발", legMode: "이 구간 이동수단",
+        planStartSet: "이 곳을 동선 1번(출발)으로 옮겼습니다.",
+        planRecNeed: "세 곳 이상 담으면 추천 순서로 정리할 수 있습니다.",
+        planRecDone: function (a, b) { return "추천 순서로 정리했습니다 — 이동 " + a + " → " + b; },
+        planRecUndone: "정리 전 순서로 되돌렸습니다.",
+        planUndo: "되돌리기", planNoUndo: "",
+        transHint: "이동수단을 바꾸면 아래 이동 시간과 코스 플래너가 함께 바뀝니다.", transLabel: "이동수단",
         trTitle: "여행자 설정", resTitle: "거주자 설정",
         trSub: "출발일·귀국일과 공항을 고르면 항공편 안내와 코스 일차가 함께 맞춰집니다.",
         resSub: "현지 출발 기준입니다. 기간만 고르면 출입국 항공편 없이 코스를 바로 짤 수 있습니다.",
@@ -179,6 +190,7 @@
         trans: { transit: "대중교통", walk: "도보", drive: "차" },
         pins: "지도 핀", chips: "지도 밖에서 고르기", legs: "구간별 이동",
         addTwo: "두 곳 이상 담으면 구간 이동 시간이 나옵니다. 담은 순서가 동선 순서입니다.",
+        recBtn: "추천 동선으로 정리", orderBtn: "순서·출발 바꾸기",
         totalMove: "총 이동 시간", reset: "동선 비우기", fit: "전체 보기",
         km: "km", m: "m", min: "분", zoomIn: "확대", zoomOut: "축소",
         originLabel: "출발", openInMaps: "지도 앱에서 열기",
@@ -197,6 +209,7 @@
         zoomHint: "확대하면 역명이 함께 나옵니다.",
         transfer: "환승",
         missing: function (n) { return n + "에는 지하철이 없어 버스·BRT로 이동합니다."; },
+        missingHint: "위에서 다른 여행지를 함께 고르면 그 도시의 노선도가 나옵니다.",
         src: "노선·역 데이터 © OpenStreetMap 기여자 · 노선 색은 각 도시 공식 색",
         close: "닫기", empty: "노선 정보를 불러오지 못했습니다.",
         stopMap: function (n) { return n + " 역 주변 지도"; },
@@ -360,6 +373,17 @@
         share: "Copy share link", shareText: "Copy as text", clear: "Clear", copied: "Copied",
         closedWarn: function (d, t) { return "⚠ Likely closed on " + d + " — " + t; },
         remove: "Remove",
+        editTitle: "Order & transport",
+        editHint: "▲ ▼ move a stop; 🚩 makes it stop 1 (the start) of the course.",
+        rec: "Sort into the best order", wantRec: "Re-sort by shortest",
+        moveUp: "Move up", moveDown: "Move down", makeStart: "Make it stop 1",
+        startBadge: "Start", legMode: "Transport for this leg",
+        planStartSet: "Moved here — this is now stop 1 (the start).",
+        planRecNeed: "Add three or more places to sort them into a suggested order.",
+        planRecDone: function (a, b) { return "Re-ordered by the shortest path — " + a + " → " + b + " to move."; },
+        planRecUndone: "Back to the order you had before.",
+        planUndo: "Undo", planNoUndo: "",
+        transHint: "Changing the transport updates the leg times and the course planner.", transLabel: "Transport",
         trTitle: "Traveller setup", resTitle: "Resident setup",
         trSub: "Pick your dates and airports — the flight notes and the day numbers follow.",
         resSub: "Starting locally: choose a length and build the course, with no international flights.",
@@ -388,6 +412,7 @@
         trans: { transit: "Transit", walk: "Walk", drive: "Car" },
         pins: "Map pins", chips: "Pick away from the map", legs: "Legs",
         addTwo: "Add two or more places to see leg times. The order you add them is the route.",
+        recBtn: "Sort into the best order", orderBtn: "Change order & start",
         totalMove: "Moving time", reset: "Clear route", fit: "Fit all",
         km: "km", m: "m", min: "min", zoomIn: "Zoom in", zoomOut: "Zoom out",
         originLabel: "Start", openInMaps: "Open in maps",
@@ -406,6 +431,7 @@
         zoomHint: "Zoom in for station names.",
         transfer: "Interchange",
         missing: function (n) { return "No metro in " + n + " — buses and BRT cover the city."; },
+        missingHint: "Turn on another city above to see its subway map.",
         src: "Lines & stations © OpenStreetMap contributors · colours are each city's official line colours",
         close: "Close", empty: "The line data did not load.",
         stopMap: function (n) { return "Map around " + n + " station"; },
@@ -552,9 +578,12 @@
     state.planDays = saved;
     state.days = Math.max(1, parseInt(lsGet("days", String(saved.length || 2)), 10) || 2);
     while (state.planDays.length < state.days) state.planDays.push([]);
+    /* a single hop may be walked or driven even when the course is by transit */
+    state.legMode = lsJson("legMode", "{}");
     state.cityData = D.cities.filter(function (c) { return c.key === state.city; })[0] || D.cities[0];
     state.places = D.places.filter(function (p) { return state.cities.indexOf(p.city) >= 0; });
-    if (["qd", "yt", "kg"].indexOf(state.trans) < 0 && state.trans !== "transit") state.trans = "transit";
+    /* 대중교통·도보·차 중 하나만 — 예전 검사식이 도보·차를 몰라 새로 고칠 때마다 대중교통으로 돌렸다 */
+    if (["transit", "walk", "drive"].indexOf(state.trans) < 0) state.trans = "transit";
     state.budget = lsJson("budget", "{}");
     /* draft planner: home airports, one airport per leg, and the calendar dates */
     state.depHome = lsGet("v2.depHome", (D.origin && D.origin.airports && D.origin.airports[0]) || "ICN");
@@ -990,7 +1019,7 @@
       '<div class="row"><span class="n">' + T.money.eating + '<small>' + money(food) + " × " + (nightsN + 1) + " × " + people + '</small></span><span class="v">' + money(eat) + "</span></div>" +
       '<div class="row"><span class="n">' + T.money.localMove + '<small>' + money(move) + " × " + (nightsN + 1) + " × " + people + '</small></span><span class="v">' + money(trans) + "</span></div>" +
       '<div class="row"><span class="n">' + T.money.airport + '</span><span class="v">' + money(air) + "</span></div>" +
-      '<div class="row"><span class="n">' + T.money.tickets + '<small>' + nf(state.order.length) + " × " + people + '</small></span><span class="v">' + money(tick) + "</span></div>" +
+      '<div class="row"><span class="n">' + T.money.tickets + '<small>' + nf(pickedIds().length) + " × " + people + '</small></span><span class="v">' + money(tick) + "</span></div>" +
       (state.cities.length > 1 ? '<div class="row"><span class="n">' + T.money.linkRow + '<small>' + T.money.includeLink + '</small></span><span class="v">' +
         '<label class="tiny" style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" id="includeLink"' + (state.includeLink ? " checked" : "") + "> " + money(linkCost) + "</label></span></div>" : "") +
       "</div>" +
@@ -1058,8 +1087,7 @@
      names is a header that stays closed until it is pressed, so the page no longer
      opens on a wall of every category, area, grade and rating at once. */
   function ticketsPanel() {
-    return klookCard() +
-      '<div class="browse" id="browse">' +
+    return '<div class="browse" id="browse">' +
         '<div class="browse-row" id="viewChips" role="group" aria-label="' + (LANG === "en" ? "How to list" : "보기 기준") + '">' +
           BROWSE_GROUPS.map(function (k) {
             return '<button type="button" class="bhead" data-view="' + k + '" data-group="' + k +
@@ -1074,7 +1102,8 @@
       "</div>" +
       '<div class="metabar"><span id="spotCount"></span><span class="tiny">' + (LANG === "en" ? "Dec 2026 prices · adult, one person" : "2026년 12월 요금 · 성인 1인") + "</span></div>" +
       '<div id="spotList"></div>' +
-      '<div class="selbar" id="selBar"></div>';
+      '<div class="selbar" id="selBar"></div>' +
+      klookCard();
   }
 
   function matches(p) {
@@ -1301,7 +1330,7 @@
   function paintSelBar() {
     var bar = $("#selBar");
     if (!bar) return;
-    var n = state.order.length, fee = selTotal();
+    var ids = pickedIds(), n = ids.length, fee = selTotal(ids);
     bar.innerHTML = '<span>' + T.places.selBar + ": " + T.places.selected(n, fee, D.meta.currency.symbol, fee * rate()) + "</span>" +
       '<span style="flex:1"></span>' +
       '<button type="button" class="btn sm" id="selPlanner">' + T.places.goPlanner + "</button>" +
@@ -1309,7 +1338,7 @@
       '<button type="button" class="btn sm" id="selClear">' + T.places.clearSel + "</button>";
     $("#selPlanner").addEventListener("click", function () { goTab(5); });
     $("#selMap").addEventListener("click", function () { goTab(6); });
-    $("#selClear").addEventListener("click", function () { state.sel = {}; state.order = []; lsSet("sel", "{}"); lsSet("selOrder", ""); renderSpots(); renderMap(); paintBudget(); });
+    $("#selClear").addEventListener("click", clearPlanAll);
   }
   function placeFee(p) {
     var o = state.opt[p.id];
@@ -1320,8 +1349,11 @@
     }
     return Number(p.price) || 0;
   }
-  function selTotal() {
-    return state.order.reduce(function (a, id) { var p = byId[id]; return a + (p ? placeFee(p) : 0); }, 0);
+  /* the places on the course: in the draft that is one list (state.planDays),
+     so the ticket bar and the budget can never count something the map does not show */
+  function pickedIds() { return V2 ? planIds() : state.order; }
+  function selTotal(ids) {
+    return (ids || pickedIds()).reduce(function (a, id) { var p = byId[id]; return a + (p ? placeFee(p) : 0); }, 0);
   }
   function toggleSel(id) {
     if (state.sel[id]) {
@@ -1672,6 +1704,14 @@
       '<div class="card mt"><h3>' + T.planner.presets + "</h3>" +
       '<div class="courseList" id="courseList"></div>' +
       '<p class="tiny" style="margin:8px 0 0">' + T.planner.addHint + "</p></div>" +
+      '<div class="card mt" id="planEdit"><h3>' + esc(T.planner.editTitle) + '</h3>' +
+        '<div class="chips" role="group" aria-label="' + esc(T.planner.transLabel) + '">' +
+          transChips() + "</div>" +
+        '<p class="tiny" style="margin:6px 0 0">' + esc(T.planner.transHint) + "</p>" +
+        '<div class="chips" style="margin-top:9px"><button class="btn sm" id="planRec" type="button">' + esc(T.planner.rec) + "</button></div>" +
+        '<p class="tiny" style="margin:6px 0 0">' + esc(T.planner.editHint) + "</p>" +
+        '<p class="tiny" id="planMsg" role="status" aria-live="polite" style="margin:6px 0 0"></p>' +
+      "</div>" +
       '<div id="planLinks"></div>' +
       '<div id="planOut"></div>';
   }
@@ -2002,10 +2042,26 @@
     var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return 2 * R * Math.asin(Math.sqrt(h));
   }
-  function legTime(km) {
-    if (state.trans === "walk") return Math.max(2, Math.round(km / 4.6 * 60));
-    if (state.trans === "drive") return Math.max(4, Math.round(km / 24 * 60 + 4));
+  function legTime(km, mode) {
+    mode = mode || state.trans;
+    if (mode === "walk") return Math.max(2, Math.round(km / 4.6 * 60));
+    if (mode === "drive") return Math.max(4, Math.round(km / 24 * 60 + 4));
     return km < 1.3 ? Math.max(2, Math.round(km / 4.8 * 60)) : Math.max(6, Math.round(km / 17 * 60 + 8));
+  }
+  /* how to get from a to b: the hop's own choice if it has one, else the course default */
+  function legKey(a, b) { return a.id + "|" + b.id; }
+  function legModeOf(a, b) {
+    var m = (state.legMode || {})[legKey(a, b)];
+    return m === "walk" || m === "drive" ? m : state.trans;
+  }
+  function setLegMode(idA, idB, mode) {
+    var a = byId[idA], b = byId[idB];
+    if (!a || !b) return;
+    if (!state.legMode) state.legMode = {};
+    if (mode === "transit") delete state.legMode[legKey(a, b)];
+    else state.legMode[legKey(a, b)] = mode;
+    lsSet("legMode", JSON.stringify(state.legMode));
+    syncPlanViews();
   }
   function hhmm(min) {
     var h = Math.floor(min / 60), m = Math.round(min % 60);
@@ -2038,7 +2094,8 @@
                rail: rail ? hText(rail.h[0]) + "~" + hText(rail.h[1]) : "",
                air: air ? hText(air.h[0]) : "" };
     }
-    return { km: km, mins: legTime(km), mode: state.trans };
+    var mode = legModeOf(a, b);
+    return { km: km, mins: legTime(km, mode), mode: mode };
   }
   function distText(km) {
     if (km < 1) return Math.round(km * 1000) + " " + T.map.m;
@@ -2046,7 +2103,7 @@
   }
   function legIcon(mode) { return mode === "walk" ? "🚶" : mode === "drive" ? "🚕" : mode === "inter" ? "🚄" : "🚇"; }
   /* the small line that sits between two stops in the day list */
-  function legRow(l) {
+  function legRow(l, fromId, toId) {
     if (l.inter) {
       var by = [];
       if (l.rail) by.push(T.planner.rail + " " + l.rail);
@@ -2057,7 +2114,16 @@
     }
     return '<div class="legrow"><span class="li" aria-hidden="true">' + legIcon(l.mode) + "</span>" +
       '<span class="ln">' + esc(T.map.trans[l.mode]) + "</span>" +
-      '<b class="lv">' + esc(distText(l.km)) + " · " + l.mins + " " + T.map.min + "</b></div>";
+      '<b class="lv">' + esc(distText(l.km)) + " · " + l.mins + " " + T.map.min + "</b>" +
+      (fromId && toId ? legModeSelect(fromId, toId, l.mode) : "") + "</div>";
+  }
+  /* a hop can be walked or driven even when the course is by transit */
+  function legModeSelect(fromId, toId, mode) {
+    return '<select class="legsel" data-legfrom="' + esc(fromId) + '" data-legto="' + esc(toId) +
+      '" aria-label="' + esc(T.planner.legMode) + '">' +
+      ["transit", "walk", "drive"].map(function (k) {
+        return '<option value="' + k + '"' + (mode === k ? " selected" : "") + ">" + esc(T.map.trans[k]) + "</option>";
+      }).join("") + "</select>";
   }
   function isClosed(p, dow) { return (p.closedDows || []).indexOf(dow) >= 0; }
   function renderPlan() {
@@ -2102,7 +2168,7 @@
         if (prev) {
           var l = V2 ? legInfo(prev, p) : { km: haversine(prev, p), mins: legTime(haversine(prev, p)), mode: state.trans };
           clock += l.mins; dayMins += l.mins; moveMins += l.mins; dayKm += l.km;
-          if (V2) rows += legRow(l);           /* A → B: distance, minutes and how you get there */
+          if (V2) rows += legRow(l, prev.id, id);   /* A → B: distance, minutes and how you get there */
         }
         var start = clock;
         clock += (p.mins || 45);
@@ -2110,10 +2176,18 @@
         var fee = Number(p.price) || 0;
         dayFee += fee;
         var w = isClosed(p, dow) ? '<span class="warn">' + esc(T.planner.closedWarn(DOW[dow], p.closed || "")) + "</span>" : "";
+        var isStart = (di === 0 && i === 0);
         prev = p;
-        rows += '<div class="planitem"><span class="no">' + (i + 1) + '</span><div class="n"><b>' + esc(p.name) + "</b><small>" +
+        rows += '<div class="planitem"><span class="no">' + (i + 1) + '</span><div class="n"><b>' + esc(p.name) +
+          (isStart ? ' <span class="badge pstart">🚩 ' + esc(T.planner.startBadge) + "</span>" : "") + "</b><small>" +
           (state.cities.length > 1 ? esc(cityName(p.city)) + " · " : "") + hhmm(start) + "–" + hhmm(clock) + " · " + esc(catName(p.cat)) +
           (p.mins ? " · " + p.mins + " " + T.places.min : "") + (fee ? " · " + money(fee) : "") + "</small>" + w + "</div>" +
+          (V2 ? '<span class="pctl">' +
+            '<button type="button" class="mv" data-plan-up="' + esc(id) + '" aria-label="' + esc(T.planner.moveUp) + '"' + (i === 0 ? " disabled" : "") + ">▲</button>" +
+            '<button type="button" class="mv" data-plan-down="' + esc(id) + '" aria-label="' + esc(T.planner.moveDown) + '"' + (i === valid.length - 1 ? " disabled" : "") + ">▼</button>" +
+            '<button type="button" class="mv st" data-plan-start="' + esc(id) + '" aria-label="' + esc(T.planner.makeStart) + '"' +
+              (isStart ? ' aria-pressed="true" disabled' : "") + ">🚩</button>" +
+          "</span>" : "") +
           '<button type="button" class="x" data-plan-x="' + esc(id) + '" aria-label="' + esc(T.planner.remove) + '">✕</button></div>';
       });
       totalTime += dayMins; totalMove += moveMins; entry += dayFee; totalKm += dayKm;
@@ -2193,23 +2267,29 @@
       copyText(lines.join("\n"));
       this.textContent = T.planner.copied;
     });
-    $("#planClear").addEventListener("click", function () {
-      state.planDays = [[]]; state.sel = {}; state.order = [];
-      savePlan(); lsSet("sel", "{}"); lsSet("selOrder", "");
-      renderPlan(); renderSpots(); renderMap(); paintBudget();
-    });
+    $("#planClear").addEventListener("click", clearPlanAll);
+    var prec = $("#planRec");
+    if (prec) prec.addEventListener("click", recommendPlanOrder);
+    paintPlanTools();
   }
   function HMath(mins) {
     var h = Math.floor(mins / 60), m = Math.round(mins % 60);
     return h ? h + (LANG === "en" ? "h " : "시간 ") + (m ? m + (LANG === "en" ? "m" : "분") : "") : m + (LANG === "en" ? "m" : "분");
   }
   function addToPlan(id) {
-    if (planIds().indexOf(id) < 0) state.planDays[state.planDays.length - 1].push(id);
+    /* a new stop joins the course on day 1, so the number it gets is the number it shows */
+    if (planIds().indexOf(id) < 0) state.planDays[0].push(id);
     savePlan();
     if (!state.sel[id]) toggleSel(id); else renderMap();
-    renderPlan(); paintPlannerCount();
+    renderPlan(); paintPlannerCount(); paintSelBar(); paintPlanTools();
   }
   function paintPlannerCount() { var dc = $("#dayCount"); if (dc) dc.textContent = state.planDays.length + (LANG === "en" ? " d" : "일"); }
+  /* the edit card above the course: transport, suggested order, and what just happened */
+  function paintPlanTools() {
+    paintTrans();
+    var rec = $("#planRec");
+    if (rec) rec.disabled = planIds().length < 3;
+  }
   function removeFromPlan(id) {
     state.planDays = state.planDays.map(function (d) { return d.filter(function (x) { return x !== id; }); });
     savePlan(); renderPlan();
@@ -2221,7 +2301,143 @@
       removeFromPlan(id);
       if (state.sel[id]) toggleSel(id);
     } else addToPlan(id);
-    paintPlannerCount();
+    paintPlannerCount(); paintSelBar(); paintPlanTools();
+  }
+  /* every view of the course — ticket tab, planner, map pins, picked-place chips,
+     legs and the budget — reads and writes state.planDays, and is repainted together */
+  function syncPlanViews() {
+    renderPlan(); renderMap(); renderSpots(); paintBudget();
+    paintPlannerCount(); paintSelBar(); paintPlanTools();
+  }
+  /* 동선 비우기 — the ticket tab, the planner and the map all read state.planDays,
+     so one clear empties every one of them */
+  function clearPlanAll() {
+    var keep = Math.max(1, state.planDays.length);   /* the days stay, only the stops go */
+    state.planDays = [];
+    for (var i = 0; i < keep; i++) state.planDays.push([]);
+    state.days = keep;
+    state.sel = {}; state.order = []; state.legMode = {};
+    planUndo = null;
+    savePlan();
+    lsSet("sel", "{}"); lsSet("selOrder", ""); lsSet("legMode", "{}");
+    renderPlan(); renderMap(); renderSpots(); paintBudget();
+    paintPlannerCount(); paintSelBar(); paintPlanTools();
+    planNote("");
+  }
+  function planDayIndex(id) {
+    for (var i = 0; i < state.planDays.length; i++) {
+      if (state.planDays[i].indexOf(id) >= 0) return i;
+    }
+    return -1;
+  }
+  /* ▲ ▼ inside the day the place sits on */
+  function movePlanItem(id, dir) {
+    var di = planDayIndex(id);
+    if (di < 0) return;
+    var arr = state.planDays[di], i = arr.indexOf(id), j = i + dir;
+    if (j < 0 || j >= arr.length) return;
+    arr.splice(i, 1); arr.splice(j, 0, id);
+    savePlan(); syncPlanViews();
+  }
+  /* 출발 장소 — the place picked becomes stop 1 of the whole course (day 1, first) */
+  function setPlanStart(id) {
+    var di = planDayIndex(id);
+    if (di < 0) return;
+    state.planDays.forEach(function (d) {
+      var k = d.indexOf(id); if (k >= 0) d.splice(k, 1);
+    });
+    state.planDays[0].unshift(id);
+    savePlan(); syncPlanViews();
+    planNote(T.planner.planStartSet);
+  }
+  /* 추천 순서 — nearest neighbour, then 2-opt, from each day's first stop.
+     The start the traveller set stays where it is; only the rest is reordered. */
+  function planDistance(ids) {
+    var km = 0;
+    for (var i = 1; i < ids.length; i++) {
+      var a = byId[ids[i - 1]], b = byId[ids[i]];
+      if (a && b && a.lat != null && b.lat != null) km += haversine(a, b);
+    }
+    return km;
+  }
+  function nnOrder(list, startId) {
+    var rest = list.filter(function (id) { return id !== startId; }), out = [startId];
+    while (rest.length) {
+      var c = byId[out[out.length - 1]], best = 0, bd = Infinity;
+      rest.forEach(function (id, i) {
+        var p = byId[id];
+        if (!c || !p || c.lat == null || p.lat == null) return;
+        var d = haversine(c, p);
+        if (d < bd) { bd = d; best = i; }
+      });
+      out.push(rest.splice(best, 1)[0]);
+    }
+    return out;
+  }
+  function twoOpt(ids) {
+    var out = ids.slice(), n = out.length, improved = true, guard = 0;
+    var d = function (x, y) {
+      var a = byId[x], b = byId[y];
+      return (a && b && a.lat != null && b.lat != null) ? haversine(a, b) : 0;
+    };
+    while (improved && guard++ < 80) {
+      improved = false;
+      for (var i = 1; i < n - 1; i++) {
+        for (var k = i + 1; k < n; k++) {
+          var a = out[i - 1], b = out[i], c = out[k], e = out[k + 1];
+          var before = d(a, b) + (e ? d(c, e) : 0);
+          var after = d(a, c) + (e ? d(b, e) : 0);
+          if (after + 1e-9 < before) {
+            out = out.slice(0, i).concat(out.slice(i, k + 1).reverse(), out.slice(k + 1));
+            improved = true;
+          }
+        }
+      }
+    }
+    return out;
+  }
+  var planUndo = null;            /* the order before “추천 순서”, for 되돌리기 */
+  function recommendPlanOrder() {
+    if (planIds().length < 3) { planNote(T.planner.planRecNeed); return; }
+    var before = planDistance(planIds());
+    var next = state.planDays.map(function (day) {
+      var valid = day.filter(function (id) { return byId[id]; });
+      if (valid.length < 3) return day.slice();
+      return twoOpt(nnOrder(valid, valid[0]));
+    });
+    planUndo = state.planDays.map(function (d) { return d.slice(); });
+    state.planDays = next;
+    savePlan(); syncPlanViews();
+    var after = planDistance(planIds());
+    planNote(T.planner.planRecDone(distText(before), distText(after)), true);
+  }
+  function undoPlanOrder() {
+    if (!planUndo) return;
+    state.planDays = planUndo.map(function (d) { return d.slice(); });
+    planUndo = null;
+    savePlan(); syncPlanViews();
+    planNote(T.planner.planRecUndone);
+  }
+  function planNote(msg, undoable) {
+    var n = $("#planMsg");
+    if (!n) return;
+    n.innerHTML = esc(msg) + (undoable && planUndo ? ' <button type="button" class="btn sm" id="planUndo">' + esc(T.planner.planUndo) + "</button>" : "");
+    var u = $("#planUndo");
+    if (u) u.addEventListener("click", undoPlanOrder);
+  }
+  /* the 이동수단 buttons live in both the planner and the map, and never disagree */
+  function paintTrans() {
+    $$("[data-trans]").forEach(function (b) {
+      var on = b.getAttribute("data-trans") === state.trans;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("on", on);
+    });
+  }
+  function transChips() {
+    return ["transit", "walk", "drive"].map(function (k) {
+      return '<button type="button" class="chip" data-trans="' + k + '" aria-pressed="' + (state.trans === k) + '">' +
+        T.map.trans[k] + "</button>";
+    }).join("");
   }
   function addPlanToSel() {
     planIds().forEach(function (id) {
@@ -2290,6 +2506,10 @@
         '<div class="spotlist" id="mpChips"></div>' +
         '<h4 style="margin:14px 0 5px;font-size:12.5px">' + T.map.legs + "</h4>" +
         '<div id="mpLegs"></div>' +
+        '<div class="chips" style="margin-top:7px">' +
+          '<button type="button" class="btn sm" id="mpRec">' + esc(T.map.recBtn) + "</button>" +
+          '<button type="button" class="btn sm" id="mpOrder">' + esc(T.map.orderBtn) + "</button>" +
+        "</div>" +
         '<div id="mapLinks"></div>' +
         '<div class="legend"><span><i style="background:var(--red)"></i>' + esc(D.grades[1]) + "</span>" +
         '<span><i style="background:var(--gold)"></i>' + esc(D.grades[2]) + "</span>" +
@@ -2471,8 +2691,16 @@
     }
     var chips = $("#mpChips");
     if (chips) {
-      chips.innerHTML = sorted(state.places).map(function (p) {
-        return '<button type="button" class="chip" data-pin-chip="' + esc(p.id) + '" aria-pressed="' + (state.sel[p.id] ? "true" : "false") + '">' +
+      /* 지도 밖에서 고르기 — 보기 기준과 상관없이 늘 이름순(가나다/abc) */
+      var onRoute = planIds();            /* the same list the pins, legs and ticket tab use */
+      chips.innerHTML = state.places.slice().sort(function (a, b) {
+        return sortName(a).localeCompare(sortName(b), LOCALE, { numeric: true, sensitivity: "base" }) ||
+          String(a.local || "").localeCompare(String(b.local || ""));
+      }).map(function (p) {
+        var idx = V2 ? onRoute.indexOf(p.id) : state.order.indexOf(p.id);
+        var on = idx >= 0;
+        return '<button type="button" class="chip" data-pin-chip="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+          (on ? '<b class="ord">' + (idx + 1) + "</b> " : "") +
           (state.cities.length > 1 ? '<span class="tiny">' + esc(cityName(p.city)) + "</span> " : "") + esc(p.name) + "</button>";
       }).join("");
     }
@@ -2659,7 +2887,8 @@
             html += '<div class="row"><span class="n">' + i + " → " + (i + 1) + " <small>" + esc(prev.name) + " → " + esc(p.name) +
               '</small></span><span class="v">' + (l.inter
                 ? "🚄 " + esc(l.rail ? T.planner.rail + " " + l.rail : T.planner.air + " " + l.air)
-                : legIcon(l.mode) + " " + l.mins + " " + T.map.min + " · " + esc(distText(l.km))) + "</span></div>";
+                : legIcon(l.mode) + " " + l.mins + " " + T.map.min + " · " + esc(distText(l.km)) +
+                legModeSelect(prev.id, p.id, l.mode)) + "</span></div>";
           }
           prev = p;
         });
@@ -2717,13 +2946,17 @@
     return d && Object.keys(d.cities).length ? d : null;
   }
 
-  function metroCityKey() {
+  function metroVisibleCities() {
     var d = metroData();
-    if (!d) return null;
+    if (!d) return [];
+    return state.cities.filter(function (c) { return !!d.cities[c]; });
+  }
+
+  function metroCityKey() {
+    var avail = metroVisibleCities();
+    if (!avail.length) { state.mcity = null; return null; }
     var k = state.mcity;
-    if (!k || !d.cities[k]) {
-      k = state.cities.filter(function (c) { return d.cities[c]; })[0] || Object.keys(d.cities)[0];
-    }
+    if (!k || avail.indexOf(k) < 0) k = avail[0];
     state.mcity = k;
     return k;
   }
@@ -2741,9 +2974,10 @@
 
   function metroCityChips() {
     var d = metroData();
-    if (!d) return "";
+    var avail = metroVisibleCities();
+    if (!d || !avail.length) return "";
     var cur = metroCityKey();
-    return Object.keys(d.cities).map(function (key) {
+    return avail.map(function (key) {
       var c = d.cities[key];
       var nm = (LANG === "en" ? c.name.en : c.name.ko) || key;
       return '<button type="button" class="chip" data-mcity="' + esc(key) + '" aria-pressed="' +
@@ -2754,7 +2988,7 @@
   function metroLineChips() {
     var d = metroData();
     var k = metroCityKey();
-    var city = d && d.cities[k];
+    var city = d && k && d.cities[k];
     if (!city) return "";
     var sel = metroSel(k);
     return city.lines.map(function (ln) {
@@ -2779,17 +3013,41 @@
     if (side) side.hidden = state.mview === "metro";
     var layout = $(".maplayout");
     if (layout) layout.classList.toggle("solo", state.mview === "metro");
+    if (state.mview !== "metro") { var em0 = $("#mpEmpty"); if (em0) em0.remove(); }
     if (!has || state.mview !== "metro") return;
     var d = metroData();
-    var k = metroCityKey(), city = d.cities[k];
+    var k = metroCityKey(), city = k ? d.cities[k] : null;
     var cs = $("#mcCities"), ls = $("#mcLines"), cnt = $("#mcCount"), no = $("#mcNote");
     if (cs) cs.innerHTML = metroCityChips();
     if (ls) ls.innerHTML = metroLineChips();
-    if (cnt && city) cnt.textContent = T.metro.count(city.lines.length, city.stops.length);
+    [$("#mcAll"), $("#mcNone"), $("#mcFit")].forEach(function (b) { if (b) b.hidden = !city; });
+    if (cnt) cnt.textContent = city ? T.metro.count(city.lines.length, city.stops.length) : "";
     if (no) {
-      var out = D.cities.filter(function (c) { return !d.cities[c.key]; }).map(function (c) { return c.name; });
-      no.textContent = T.metro.note + (out.length ? " " + T.metro.missing(out.join("·")) : "");
+      var out = D.cities.filter(function (c) { return state.cities.indexOf(c.key) >= 0 && !d.cities[c.key]; }).map(function (c) { return c.name; });
+      if (!city) {
+        /* 빈 상태는 지도 위 카드(#mpEmpty)가 맡는다 — 글줄을 두 번 보이지 않게 */
+        no.textContent = "";
+      } else {
+        no.textContent = T.metro.note + (out.length ? " " + T.metro.missing(out.join("·")) : "");
+      }
     }
+  }
+
+  /* 지하철이 없는 지역만 골랐을 때 지도 위에 놓는 빈 상태 카드 */
+  function paintMetroEmpty(stage) {
+    var em = $("#mpEmpty");
+    if (!em) {
+      em = document.createElement("div");
+      em.id = "mpEmpty";
+      em.className = "mp-empty";
+      em.setAttribute("role", "status");
+      stage.appendChild(em);
+    }
+    var names = D.cities.filter(function (c) { return state.cities.indexOf(c.key) >= 0; })
+      .map(function (c) { return c.name; }).join(" · ");
+    em.innerHTML = '<span class="emic" aria-hidden="true">🚇</span>' +
+      "<b>" + esc(T.metro.missing(names)) + "</b>" +
+      "<span>" + esc(T.metro.missingHint) + "</span>";
   }
 
   function setMView(v) {
@@ -2838,10 +3096,19 @@
   function renderMetro(force) {
     var d = metroData();
     var k = metroCityKey();
-    var city = d && d.cities[k];
+    var city = d && k ? d.cities[k] : null;
     var stage = $("#mpStage");
     paintMetroUI();
-    if (!city || !stage) return;
+    if (!stage) return;
+    $$(".pin", stage).forEach(function (p) { p.remove(); });
+    if (!city) {
+      paintMetro();
+      paintMetroEmpty(stage);
+      var fallbackList = state.places.filter(function (p) { return p.lat && p.lon; });
+      if (fallbackList.length && window.MPT) window.MPT.show(padBounds(fallbackList), !!force);
+      return;
+    }
+    var em = $("#mpEmpty"); if (em) em.remove();
     var b = city.b;                                     /* [lat0, lon0, lat1, lon1] */
     var vb = mpViewport || { lat0: b[0], lon0: b[1], lat1: b[2], lon1: b[3] };
     mpBounds = { lat0: vb.lat0, lat1: vb.lat1, lon0: vb.lon0, lon1: vb.lon1, city: null };
@@ -2852,7 +3119,6 @@
       X: function (lon) { return (lon - vb.lon0) / (vb.lon1 - vb.lon0) * 600; },
       Y: function (lat) { return (mx0 - merc(lat)) / (mx0 - mx1) * 420; }
     };
-    $$(".pin", stage).forEach(function (p) { p.remove(); });
     paintMetro();
     if (window.MPT) window.MPT.show(mpBounds, !!force);
   }
@@ -3981,8 +4247,12 @@
       if (!e.target.closest || !e.target.closest(".mst,.msthit")) closeStop();
     });
     var rst = $("#mpReset"); if (rst) rst.addEventListener("click", function () {
-      state.sel = {}; state.order = []; lsSet("sel", "{}"); lsSet("selOrder", "");
-      renderMap(); renderSpots(); paintBudget();
+      clearPlanAll();     /* one state: the ticket tab, the planner and the map empty together */
+    });
+    var rec = $("#mpRec"); if (rec) rec.addEventListener("click", recommendPlanOrder);
+    var ord = $("#mpOrder"); if (ord) ord.addEventListener("click", function () {
+      goTab(5);
+      setTimeout(function () { var po = $("#planEdit"); if (po) po.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
     });
     var zin = $("#mpIn"), zout = $("#mpOut");
     if (zin) zin.addEventListener("click", function () { zoomMap(1.3); });
@@ -4005,11 +4275,12 @@
     var md = metroData();
     if (md) {
       var avail = state.cities.filter(function (c) { return md.cities[c]; });
-      if (avail.length && avail.indexOf(state.mcity) < 0) state.mcity = avail[0];
+      if (!avail.length) state.mcity = null;
+      else if (avail.indexOf(state.mcity) < 0) state.mcity = avail[0];
     }
     paintRegion(); paintHero(); paintBrowse(); paintKlook();
     renderSpots(); renderCheck(); renderPlanner(); renderMap(); renderGuides();
-    paintMoney(); paintSearch();
+    paintMoney(); paintSearch(); paintTrans();
     try {
       var u = new URL(location.href);
       if (state.cities.length > 1) u.searchParams.set("r", state.cities.join(","));
@@ -4058,7 +4329,7 @@
 
   function bindDoc() {
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open]") : null;
+      var t = e.target.closest ? e.target.closest("[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open]") : null;
       if (!t) return;
       if (t.hasAttribute("data-fb-open")) { openFeedback(); return; }
       if (t.hasAttribute("data-mview")) { setMView(t.getAttribute("data-mview")); return; }
@@ -4129,6 +4400,9 @@
         if (V2) togglePlan(xid); else removeFromPlan(xid);
         return;
       }
+      if (t.hasAttribute("data-plan-up")) { movePlanItem(t.getAttribute("data-plan-up"), -1); return; }
+      if (t.hasAttribute("data-plan-down")) { movePlanItem(t.getAttribute("data-plan-down"), 1); return; }
+      if (t.hasAttribute("data-plan-start")) { setPlanStart(t.getAttribute("data-plan-start")); return; }
       if (t.hasAttribute("data-course")) {
         var pid = t.getAttribute("data-course");
         var preset = (D.presets || []).filter(function (p) { return p.id === pid; })[0];
@@ -4165,11 +4439,19 @@
         else if (!state.sel[cid]) toggleSel(cid); else openPlace(cid);
         return;
       }
-      if (t.hasAttribute("data-trans")) { state.trans = t.getAttribute("data-trans"); lsSet("trans", state.trans); renderMap(); return; }
+      if (t.hasAttribute("data-trans")) {
+        state.trans = t.getAttribute("data-trans"); lsSet("trans", state.trans);
+        syncPlanViews(); return;
+      }
       if (t.hasAttribute("data-ck")) { return; }
     });
     document.addEventListener("change", function (e) {
       var el = e.target;
+      /* 한 구간만 도보·차로 바꾸기 */
+      if (el.matches && el.matches("select[data-legfrom]")) {
+        setLegMode(el.getAttribute("data-legfrom"), el.getAttribute("data-legto"), el.value);
+        return;
+      }
       if (V2 && (el.id === "depDate" || el.id === "retDate")) {
         var v = el.value || "";
         if (!v) { renderPlanner(); return; }   /* the traveller mode always keeps a calendar */

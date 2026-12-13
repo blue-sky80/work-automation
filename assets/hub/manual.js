@@ -61,7 +61,8 @@
           ]},
           { no: "4", t: "통신 · 인터넷", items: [
             { t: "로밍 · eSIM · 유심 고르기",
-              d: "한국 통신사 로밍이나 홍콩·마카오를 경유하는 eSIM은 데이터가 중국 본토 검열망을 거치지 않아 구글·카카오톡이 그대로 열립니다. 중국 본토 통신사 유심·eSIM은 구글과 카톡이 막힙니다." },
+              d: "한국 통신사 로밍이나 홍콩·마카오를 경유하는 eSIM은 데이터가 중국 본토 검열망을 거치지 않아 구글·카카오톡이 그대로 열립니다. 중국 본토 통신사 유심·eSIM은 구글과 카톡이 막힙니다.",
+              links: [{ l: "에어알로 eSIM 요금 보기", u: "https://www.airalo.com/ko" }] },
             { t: "데이터 용량",
               d: "지도·번역·사진 위주면 1일 300~500MB로 충분합니다. 3~5일 일정이면 3GB/5일 상품이 무난하고, 영상 통화를 자주 하면 하루 1GB로 잡으세요." },
             { t: "VPN은 허가받은 것만",
@@ -134,7 +135,8 @@
           ]},
           { no: "4", t: "통신 · 전압", items: [
             { t: "eSIM 또는 유심",
-              d: "출국 전에 설치하고 공항에서 개통 테스트를 하세요. 가고시마 시내는 잘 터지지만 기리시마 산간·야쿠시마 산중은 약합니다. 일본은 구글·카톡이 그대로 되니 로밍도 무난합니다." },
+              d: "출국 전에 설치하고 공항에서 개통 테스트를 하세요. 가고시마 시내는 잘 터지지만 기리시마 산간·야쿠시마 산중은 약합니다. 일본은 구글·카톡이 그대로 되니 로밍도 무난합니다.",
+              links: [{ l: "에어알로 eSIM 요금 보기", u: "https://www.airalo.com/ko" }] },
             { t: "110V 돼지코 어댑터",
               d: "일본은 100V A형 2핀입니다. 휴대폰 충전기는 대부분 그대로 되지만, 드라이어·고데기는 변압기까지 필요할 수 있습니다." },
             { t: "보조배터리는 기내 반입",
@@ -209,7 +211,8 @@
           ]},
           { no: "4", t: "Data & the firewall", items: [
             { t: "Roaming, eSIM or a local SIM",
-              d: "Korean-carrier roaming and Hong Kong or Macau routed eSIMs send data outside the mainland filtering, so Google and KakaoTalk keep working. A mainland Chinese SIM or eSIM blocks both." },
+              d: "Korean-carrier roaming and Hong Kong or Macau routed eSIMs send data outside the mainland filtering, so Google and KakaoTalk keep working. A mainland Chinese SIM or eSIM blocks both.",
+              links: [{ l: "See Airalo eSIM plans", u: "https://www.airalo.com/" }] },
             { t: "How much data",
               d: "For maps, translation and photos, 300–500 MB a day is plenty. A 3 GB / 5-day plan covers a short trip; if you make video calls daily, plan on 1 GB a day." },
             { t: "VPN: licensed services only",
@@ -282,7 +285,8 @@
           ]},
           { no: "4", t: "Data & power", items: [
             { t: "eSIM or SIM card",
-              d: "Install before you fly and test it at the airport. Central Kagoshima is fine; the Kirishima mountains and Yakushima trails are weak. Google and KakaoTalk work normally in Japan, so roaming is fine too." },
+              d: "Install before you fly and test it at the airport. Central Kagoshima is fine; the Kirishima mountains and Yakushima trails are weak. Google and KakaoTalk work normally in Japan, so roaming is fine too.",
+              links: [{ l: "See Airalo eSIM plans", u: "https://www.airalo.com/" }] },
             { t: "100 V plug adapter",
               d: "Japan runs 100 V with two flat pins (type A). Phone chargers usually work as-is; hair dryers and straighteners may need a transformer." },
             { t: "Power banks in the cabin",

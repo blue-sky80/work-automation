@@ -243,13 +243,13 @@ def run_ui(b, base, lang, country, path):
     check(page.evaluate("() => document.getElementById('fbDlg').open"), f"[{tag}] 플로팅 제보 버튼이 안 열린다")
     page.evaluate("() => document.getElementById('fbDlg').close()")
 
-    # ⑤ 체크리스트 eSIM 링크
+    # ⑤ 출발 전 준비 매뉴얼 4번(통신) eSIM 링크 확인
     esim = page.evaluate("""() => {
-        const a = [...document.querySelectorAll('#ckList a.ck-link')].map(x => x.getAttribute('href'));
-        const it = [...document.querySelectorAll('#ckList .ck')].find(l => /eSIM|이심/i.test(l.textContent));
-        return {links: a, hasItem: !!it, itemText: it ? it.textContent.slice(0, 60) : ''};
+        const a = [...document.querySelectorAll('#manualCard a.btn')].map(x => x.getAttribute('href'));
+        const ckLinks = [...document.querySelectorAll('#ckList a.ck-link')].map(x => x.getAttribute('href'));
+        return {manualLinks: a, ckLinks};
     }""")
-    check(esim["hasItem"] and ESIM[lang] in esim["links"], f"[{tag}] eSIM 구매 링크 {esim}")
+    check(ESIM[lang] in esim["manualLinks"] and ESIM[lang] not in esim["ckLinks"], f"[{tag}] eSIM 구매 링크 위치 {esim}")
 
     # ⑦ 대가성 문구 — 페이지 하단과 클룩 카드
     foot = page.evaluate("() => document.querySelector('.sitefoot').innerText.replace(/\\s+/g,' ')")

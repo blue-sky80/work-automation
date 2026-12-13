@@ -465,6 +465,14 @@ def run_page(browser, lang, country, path, wide):
     # ② 지하철 탭으로 (한 단계 확대해 역·역명이 함께 나오는 상태에서 본다)
     page.click('[data-mview="metro"]')
     page.wait_for_timeout(900)
+    # 지역 버튼은 상단 여행지 선택을 따라간다 — 처음에는 한 곳만 켜져 있으니 한 곳만,
+    # 상단에서 전체를 켜면 지하철이 있는 지역이 모두 나온다
+    p_sel = probe(page)
+    if country == "cn":
+        check(1 <= len(p_sel["cities"]) < len(keys),
+              f"[{tag}] 한 지역만 고른 상태의 지역 버튼 {len(p_sel['cities'])}개 / 도시 {len(keys)}개")
+        page.click('#rgSwitch button[data-city="*"]')
+        page.wait_for_timeout(700)
     # ⑤ 노선 배지 — 도시 전체가 보이는 처음 화면에서 체크된 노선마다 붙어 있다
     city0 = d["cities"][key0]
     sel0 = [ln["r"] for ln in city0["lines"]]
@@ -585,8 +593,11 @@ def run_page(browser, lang, country, path, wide):
     check(all(l["sel"] and l["op"] == 1 for l in p5["lines"]), f"[{tag}] 전체 선택이 안 된다")
     check(len(p5["badges"]) >= len(bmap), f"[{tag}] 전체 선택 뒤 배지 {len(p5['badges'])}개 / 기대 {len(bmap)}개 이상")
 
-    # ③ 지역 전환
+    # ③ 지역 전환 — 상단 여행지를 전체로 켠 뒤 선택 가능한 지역만 나오는지 함께 확인
     if len(keys) > 1:
+        if country == "cn":
+            page.click('#rgSwitch button[data-city="*"]')
+            page.wait_for_timeout(500)
         other = keys[1]
         page.click(f'[data-mcity="{other}"]')
         page.wait_for_timeout(900)
@@ -599,6 +610,16 @@ def run_page(browser, lang, country, path, wide):
         check(p6["stops"] > 0, f"[{tag}] {other} 역 표시 없음")
         check(len(p6["badges"]) >= len(city["lines"]) - 1,
               f"[{tag}] {other} 노선 배지 {len(p6['badges'])}개 / 노선 {len(city['lines'])}개")
+        if country == "cn":
+            for ck in ("xian", "sh", "qd"):
+                page.click(f'#rgSwitch button[data-city="{ck}"]')
+            page.wait_for_timeout(500)
+            py = probe(page)
+            check(len(py["cities"]) == 0 and len(py["lines"]) == 0 and py["stops"] == 0,
+                  f"[{tag}] 옌타이만 선택했는데 지하철이 남았다 {py['cities']} {len(py['lines'])}")
+            page.click('#rgSwitch button[data-city="xian"]')
+            page.click('#rgSwitch button[data-city="yt"]')
+            page.wait_for_timeout(500)
         page.click(f'[data-mcity="{keys[0]}"]')
         page.wait_for_timeout(800)
 
