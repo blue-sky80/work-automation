@@ -70,13 +70,13 @@ def main() -> int:
                     fails.append(f"{name} offline 플래그 없음")
                 if errs:
                     fails.append(f"{name} 콘솔 에러 {errs[:3]}")
-                # 03 매뉴얼
-                page.click("#tab-3")
+                # 02 매뉴얼
+                page.click("#tab-2")
                 page.wait_for_timeout(300)
                 if page.locator("#manualCard .mitem").count() < 5:
                     fails.append(f"{name} 매뉴얼 없음")
-                # 05 지도 — 정적 그림/도식이 그려지는지
-                page.click("#tab-5")
+                # 06 지도 — 정적 그림/도식이 그려지는지
+                page.click("#tab-6")
                 page.wait_for_timeout(600)
                 mp = page.evaluate("""() => {
                     const im = document.querySelector('#mpStage img');
@@ -89,8 +89,8 @@ def main() -> int:
                     fails.append(f"{name} 지도 핀 없음 {mp}")
                 if not mp["loaded"]:
                     fails.append(f"{name} 정적 지도 그림이 뜨지 않음 {mp}")
-                # 04 달력
-                page.click("#tab-4")
+                # 05 달력
+                page.click("#tab-5")
                 page.wait_for_timeout(400)
                 page.fill("#depDate", "2027-03-01")
                 page.fill("#retDate", "2027-03-04")

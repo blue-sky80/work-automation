@@ -350,22 +350,149 @@ AREA_KO = {
     "north": "기리시마·북부·이즈미", "island": "야쿠시마·섬",
 }
 
+# ---------------------------------------------------------------- categories
+# 2026-12-13: the six broad groups left the ticket list lopsided (China had 97
+# heritage against 19 theme), so the two biggest groups were split by what the
+# place actually is. The rule reads the place's own tags and the old group, and
+# the same keys are written for both languages, so the Korean and English hubs
+# always list a place under the same subject.
 CAT_CN = [
-    ("heritage", "유적·박물관", "Heritage & museums", "🏛"),
-    ("nature", "산·공원·공연", "Mountains, parks & shows", "⛰"),
+    ("heritage", "유적·고궁", "Heritage & palaces", "🏯"),
+    ("museum", "박물관·전시", "Museums & exhibits", "🏛"),
+    ("temple", "사찰·종교", "Temples & faith", "🛕"),
+    ("nature", "산·호수·자연", "Mountains, lakes & nature", "⛰"),
+    ("park", "공원·정원", "Parks & gardens", "🌳"),
+    ("show", "공연·야경", "Shows & night views", "🎭"),
+    ("art", "예술·창작", "Art & design", "🎨"),
+    ("market", "시장·거리", "Markets & streets", "🏮"),
     ("cafe", "카페·골목", "Cafés & lanes", "☕"),
-    ("art", "예술·시장", "Art & markets", "🎨"),
-    ("outer", "외곽·근교·출장", "Day trips & business", "🚄"),
     ("theme", "테마파크·가족", "Theme parks & family", "🎡"),
+    ("outer", "근교·당일치기", "Day trips & nearby", "🚄"),
 ]
 CAT_JP = [
-    ("volcano", "화산·자연·절경", "Volcanoes & nature", "🌋"),
+    ("volcano", "화산·자연", "Volcanoes & nature", "🌋"),
+    ("view", "전망·절경", "Lookouts & views", "🌅"),
     ("onsen", "온천·휴양", "Onsen & hot springs", "♨"),
-    ("history", "역사·문화·박물관", "History & museums", "🏯"),
-    ("food", "미식·시장·쇼핑", "Food & markets", "🍽"),
-    ("move", "교통·관광·체험", "Transport & experiences", "⛴"),
-    ("etc", "그 밖", "Other", "📌"),
+    ("history", "역사·유적", "History & heritage", "🏯"),
+    ("museum", "박물관·전시", "Museums & exhibits", "🏛"),
+    ("food", "미식·시장", "Food & markets", "🍽"),
+    ("move", "교통·체험", "Transport & experiences", "⛴"),
 ]
+
+
+def _has(tags, *names):
+    return bool(set(tags or []) & set(names))
+
+
+def cat_cn(old, tags):
+    """one of the eleven China groups a place belongs in."""
+    if old == "theme":
+        if _has(tags, "theme park", "disney", "zoo", "aquarium"):
+            return "theme"
+        if _has(tags, "cruise", "show"):
+            return "show"
+        return "park" if _has(tags, "park") else "theme"
+    if old == "outer":
+        if _has(tags, "temple"):
+            return "temple"
+        if _has(tags, "museum"):
+            return "museum"
+        if _has(tags, "mountain", "hike", "lake"):
+            return "nature"
+        return "outer"
+    if old == "heritage":
+        if _has(tags, "temple", "mosque", "taoism"):
+            return "temple"
+        if _has(tags, "museum") and not _has(tags, "palace", "wall", "tomb", "archaeology", "ruins"):
+            return "museum"
+        return "heritage"
+    if old == "nature":
+        if _has(tags, "show"):
+            return "show"
+        if _has(tags, "garden", "park") and not _has(tags, "mountain", "lake", "hike", "nature"):
+            return "park"
+        if _has(tags, "temple"):
+            return "temple"
+        return "nature"
+    if old == "art":
+        if _has(tags, "market", "street food", "night market", "shopping"):
+            return "market"
+        if _has(tags, "museum") and not _has(tags, "art"):
+            return "museum"
+        return "art"
+    if old == "cafe":
+        if _has(tags, "market", "street food"):
+            return "market"
+        if _has(tags, "park", "garden"):
+            return "park"
+        return "cafe"
+    return old
+
+
+def cat_jp(old, tags):
+    """one of the seven Kagoshima groups a place belongs in."""
+    if old in ("onsen", "food", "move"):
+        return old
+    if old == "history":
+        if _has(tags, "museum") and not _has(tags, "shrine", "statue", "tomb", "history"):
+            return "museum"
+        return "history"
+    if old == "volcano":
+        if _has(tags, "museum"):
+            return "museum"
+        if _has(tags, "view", "sunset", "night view") and not _has(tags, "volcano", "hike", "waterfall", "nature"):
+            return "view"
+        return "volcano"
+    return old
+
+
+def refine_cats(places, country):
+    """rewrite every place's cat key with the finer group, and keep only the groups
+    that actually hold a place, so no empty chip is drawn."""
+    fn = cat_cn if country == "cn" else cat_jp
+    for p in places:
+        p["cat"] = fn(p.get("cat") or "", p.get("tags"))
+    cats = sorted({p["cat"] for p in places})
+    return cats
+
+
+# ---------------------------------------------------------------- klook search words
+# The Korean hub used to send the Chinese/Japanese characters of a place
+# (`p.local`) to Klook's Korean search, which finds almost nothing: Klook titles
+# its Korean inventory in Korean ("시안 병마용 입장권", "상하이 예원 입장권").
+# The query is now the place name in the page's own language, with the city in
+# front so a generic name (성벽·예원·수족관) does not pull the wrong city.
+# These overrides were read off klook.com's Korean city pages on 2026-12-13 where
+# Klook titles the place differently from the hub (checked: 시안·상하이·가고시마).
+KLOOK_QUERY = {
+    "museum": {"ko": "시안 산시성 역사박물관", "en": "Shaanxi History Museum Xi'an"},
+    "bmy": {"ko": "시안 병마용", "en": "Xi'an Terracotta Army"},
+    "sh-tower": {"ko": "상하이 타워 전망대", "en": "Shanghai Tower observation deck"},
+    "sh-pearl": {"ko": "상하이 동방명주탑", "en": "Oriental Pearl Tower Shanghai"},
+    "sh-cruise": {"ko": "상하이 황푸강 유람선", "en": "Huangpu River cruise Shanghai"},
+    "sh-era": {"ko": "상하이 ERA 아크로바틱", "en": "ERA acrobatics show Shanghai"},
+    "sh-yuyuan": {"ko": "상하이 예원 입장권", "en": "Yu Garden Shanghai ticket"},
+    "sh-disney": {"ko": "상하이 디즈니랜드 티켓", "en": "Shanghai Disneyland ticket"},
+    "ioworld": {"ko": "가고시마 아쿠아리움", "en": "Kagoshima aquarium"},
+    "senganen": {"ko": "가고시마 센간엔", "en": "Sengan-en Kagoshima"},
+    "ferry": {"ko": "가고시마 사쿠라지마 페리", "en": "Sakurajima ferry Kagoshima"},
+    "saraku": {"ko": "이부스키 사라쿠 모래찜질", "en": "Ibusuki sand bath"},
+}
+
+
+def klook_query(lang, pid, name, city):
+    """the words Klook's search box gets for one place."""
+    override = KLOOK_QUERY.get(pid, {}).get(lang)
+    if override:
+        return override
+    nm = re.split(r"[·(/]", name or "")[0]
+    nm = re.sub(r"\s+", " ", nm).strip(" -")
+    if not nm:
+        return city or ""
+    if city and city not in nm:
+        return city + " " + nm
+    return nm
+
 
 CITY_CN = [
     {"key": "xian", "ko": "시안", "en": "Xi'an", "local": "西安", "chip_ko": "🏮 시안", "chip_en": "🏮 Xi'an",
@@ -934,7 +1061,10 @@ def build_cn(lang):
             base["mins"] = base["mins"] or 0
             base["desc"] = dedupe_sents(base["desc"])
             base["opts"] = en_opts(opts.get(pid, []), OPT_EN["cn"])
+        base["kq"] = klook_query(lang, pid, base["name"], base.get("city") and
+                                 next(c[lang] for c in CITY_CN if c["key"] == base["city"]))
         places.append(base)
+    refine_cats(places, "cn")
     # the daily rate job only appends to RATE_HISTORY; the hub's rate follows its
     # latest point, so no number has to be edited here by hand
     rh = ko.get("RATE_HISTORY") or []
@@ -947,7 +1077,8 @@ def build_cn(lang):
                  "title": "중국 여행·출장 허브" if lang == "ko" else "China Travel & Business Hub",
                  "local": "西安 · 上海 · 青岛 · 烟台 旅帖"},
         "cities": cities,
-        "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic} for k, n, en_, ic in CAT_CN],
+        "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic}
+                 for k, n, en_, ic in CAT_CN if k in {p["cat"] for p in places}],
         "areas": [{"key": a["key"], "name": AREA_KO.get(a["key"], a["name"]) if lang == "ko" else a["name"]}
                   for a in en["areas"]],
         "grades": {"1": "1등급 · 꼭 가야 할 곳" if lang == "ko" else "Grade 1 · must see",
@@ -1067,7 +1198,9 @@ def build_jp(lang):
             base["opts"] = en_opts([{"id": pid + "-" + str(i), "l": o.get("l", ""), "note": "",
                                      "f": o.get("f", 0), "feeText": ""}
                                     for i, o in enumerate(t.get("opts") or [])], OPT_EN["jp"])
+        base["kq"] = klook_query(lang, pid, base["name"], c[lang])
         places.append(base)
+    refine_cats(places, "jp")
     data = {
         "lang": lang, "country": "jp",
         "meta": {"key": "jp", "flag": "🇯🇵", "name": "일본" if lang == "ko" else "Japan",
@@ -1076,7 +1209,8 @@ def build_jp(lang):
                  "title": "일본 여행·출장 허브" if lang == "ko" else "Japan Travel & Business Hub",
                  "local": "鹿児島 旅帖"},
         "cities": [city],
-        "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic} for k, n, en_, ic in CAT_JP],
+        "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic}
+                 for k, n, en_, ic in CAT_JP if k in {p["cat"] for p in places}],
         "areas": [{"key": a, "name": AREA_KO[a]} for a in ("city", "sakura", "south", "north", "island")]
                  if lang == "ko" else
                  [{"key": a, "name": n} for a, n in (("city", "City & Kinko Bay"), ("sakura", "Sakurajima & Osumi"),
@@ -1131,12 +1265,26 @@ def build_jp(lang):
     return data
 
 
+def add_check_links(data):
+    """a checklist line that tells you to buy an eSIM should open the shop."""
+    ko = data["lang"] == "ko"
+    for g in data.get("checklist") or []:
+        for it in g.get("items") or []:
+            hay = ((it.get("label") or "") + " " + (it.get("note") or "")).lower()
+            if "esim" in hay or "이심" in hay:
+                if not it.get("links"):
+                    it["links"] = [{"u": "https://www.airalo.com/ko" if ko else "https://www.airalo.com/",
+                                    "l": "에어알로 eSIM 요금 보기" if ko else "See Airalo eSIM plans"}]
+    return data
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for lang in ("ko", "en"):
         for country, fn in (("cn", build_cn), ("jp", build_jp)):
             data = fn(lang)
             add_recs(data)
+            add_check_links(data)
             data = clean_tree(data)
             path = os.path.join(OUT, f"{lang}-{country}.json")
             with open(path, "w", encoding="utf-8") as f:

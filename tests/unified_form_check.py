@@ -7,10 +7,10 @@
 검사 항목
   1) 6개 탭과 상단 3단(언어·탭·국가/지역)이 있고 콘솔 에러·가로 넘침이 없다
   2) 국가 전환이 새로고침 없이 된다
-  3) 03 탭에 「출발 전 준비 매뉴얼」이 있고 링크가 https 로 시작한다
-  4) 04 탭: 여행자/거주자 분리, 달력 날짜와 일수 동기화, 왕복 기본, 다구간 체크,
+  3) 02 탭에 「출발 전 준비 매뉴얼」이 있고 링크가 https 로 시작한다
+  4) 05 탭: 여행자/거주자 분리, 달력 날짜와 일수 동기화, 왕복 기본, 다구간 체크,
      출발·귀국 항공 카드, 구간별 이동 시간
-  5) 02 탭: 티켓 세부 옵션이 두 언어 모두 있다
+  5) 04 탭: 티켓 세부 옵션이 두 언어 모두 있다
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ PROBE = """() => {
     places: qa('.spot').length,
     overflow: document.documentElement.scrollWidth - innerWidth,
     guidesChip: (qa('#gCats .chip')[0] || {}).textContent || '',
-    opts: qa('#panel-2 [data-opt], #panel-2 input[type=checkbox]').length,
+    opts: qa('#panel-4 [data-opt], #panel-4 input[type=checkbox]').length,
     console: window.__errs || []
   };
 }"""
@@ -67,15 +67,15 @@ PLANNER = """() => {
   const q = s => document.querySelector(s);
   const qa = s => Array.from(document.querySelectorAll(s));
   return {
-    modes: qa('#plannerPanel [data-mode], #panel-4 [data-mode]').map(e => e.textContent.trim()),
+    modes: qa('#plannerPanel [data-mode], #panel-5 [data-mode]').map(e => e.textContent.trim()),
     dep: !!q('#depDate'), ret: !!q('#retDate'),
     retOn: q('#retOn') ? q('#retOn').checked : null,
     multi: !!q('#multiCity'),
     days: qa('#planDays [data-day], #planDays .daycol').length,
     depHome: q('#depHome') ? q('#depHome').value : null,
     retHomeAp: q('#retHomeAp') ? q('#retHomeAp').value : null,
-    legs: qa('#panel-4 .legrow, #panel-4 .leg').length,
-    body: (q('#panel-4') || {}).innerText ? q('#panel-4').innerText.length : 0
+    legs: qa('#panel-5 .legrow, #panel-5 .leg').length,
+    body: (q('#panel-5') || {}).innerText ? q('#panel-5').innerText.length : 0
   };
 }"""
 
@@ -119,8 +119,8 @@ def run() -> int:
                 if errs:
                     fails.append(f"{name} 콘솔 에러 {errs[:3]}")
 
-                # 03 준비 매뉴얼
-                page.click("#tab-3")
+                # 02 준비 매뉴얼
+                page.click("#tab-2")
                 page.wait_for_timeout(300)
                 m = page.evaluate(MANUAL)
                 if not m.get("ok") or m.get("items", 0) < 5 or m.get("sections", 0) < 2:
@@ -128,8 +128,8 @@ def run() -> int:
                 if m.get("bad"):
                     fails.append(f"{name} 매뉴얼 링크 {m['bad'][:3]}")
 
-                # 04 플래너
-                page.click("#tab-4")
+                # 05 플래너
+                page.click("#tab-5")
                 page.wait_for_timeout(400)
                 pl = page.evaluate(PLANNER)
                 if not pl["dep"] or not pl["ret"]:
@@ -143,8 +143,8 @@ def run() -> int:
                 if pl["body"] < 300:
                     fails.append(f"{name} 플래너 내용 부족 {pl['body']}")
 
-                # 02 티켓 세부 옵션 — 가격대별 옵션이 장소 상세에 있고, 실제로 렌더되는지
-                page.click("#tab-2")
+                # 04 티켓 세부 옵션 — 가격대별 옵션이 장소 상세에 있고, 실제로 렌더되는지
+                page.click("#tab-4")
                 page.wait_for_timeout(500)
                 info = page.evaluate("""() => {
                     const d = JSON.parse(document.querySelector('#hub-data').textContent);
@@ -173,7 +173,7 @@ def run() -> int:
                 page.on("pageerror", lambda e: errs2.append(str(e)))
                 page.goto(f"http://127.0.0.1:{PORT}{path}", wait_until="load")
                 page.wait_for_timeout(600)
-                page.click("#tab-4")
+                page.click("#tab-5")
                 page.wait_for_timeout(400)
                 page.fill("#depDate", "2027-02-10")
                 page.fill("#retDate", "2027-02-12")
@@ -197,7 +197,7 @@ def run() -> int:
                 page.click("[data-mode='traveler']")
                 page.wait_for_timeout(300)
                 before = page.locator(".spot").count()
-                page.click("#tab-2")
+                page.click("#tab-4")
                 page.wait_for_timeout(300)
                 city_btns = page.locator("#rgSwitch button")
                 if city_btns.count() >= 3:

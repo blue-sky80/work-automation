@@ -48,27 +48,30 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str], 
             page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             page.goto(url, wait_until="load")
             page.wait_for_timeout(700)
-            page.click("#tab-2")
+            page.click("#tab-4")
             page.wait_for_timeout(300)
 
             cards = page.locator("#spotList .spot").count()
             if cards != places:
                 fails.append(f"places rendered {cards} != {places}")
 
-            # four view modes
-            for v in ("cat", "area", "grade", "rating"):
+            # five view modes (the four groups + name order); each group stays folded
+            for v in ("cat", "area", "grade", "rate", "name"):
                 page.click(f'[data-view="{v}"]')
                 page.wait_for_timeout(120)
                 if page.locator("#spotList .spot").count() != places:
                     fails.append(f"view {v} lost cards")
 
             # category filter + search
-            page.locator("[data-cat]").nth(1).click()
+            page.click('[data-view="cat"]')      # the list opens on its header
+            page.wait_for_timeout(150)
+            page.locator(".blist[data-list=cat] [data-cat]").nth(1).click()
             page.wait_for_timeout(120)
             n_city = page.locator("#spotList .spot").count()
             if n_city == 0 or n_city == places:
                 fails.append(f"category filter returned {n_city}")
-            page.click('[data-cat="all"]')
+            page.click('.blist[data-list=cat] [data-cat="all"]')
+            page.click("#fabSearch")
             page.fill("#search", term)
             page.wait_for_timeout(200)
             n_s = page.locator("#spotList .spot").count()
@@ -76,6 +79,7 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str], 
                 fails.append(f"search {term!r} returned nothing")
             page.click("#searchClear")
             page.wait_for_timeout(150)
+            page.click("#qClose")
             if page.locator("#spotList .spot").count() != places:
                 fails.append("search clear did not restore")
 
@@ -88,7 +92,7 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str], 
             body = page.locator("#placeDlgBody").inner_text()
             if len(body) < 60:
                 fails.append("detail dialog too short")
-            page.locator("#placeDlgBody [data-sel]").first.click()
+            page.locator("#placeDlgFoot [data-sel]").first.click()
             page.wait_for_timeout(150)
             page.locator("#placeDlg .dlg-x").first.click()
             page.wait_for_timeout(150)
@@ -97,7 +101,7 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str], 
             page.locator("#spotList .spot [data-sel]").nth(1).click()
             page.locator("#spotList .spot [data-sel]").nth(2).click()
             page.wait_for_timeout(200)
-            page.click("#tab-5")
+            page.click("#tab-6")
             page.wait_for_timeout(400)
             pins = page.locator("#mpStage .pin").count()
             numbered = page.locator("#mpStage .pin:not(.unnumbered)").count()
@@ -110,7 +114,7 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str], 
                 fails.append(f"legs rendered {legs}")
 
             # planner
-            page.click("#tab-4")
+            page.click("#tab-5")
             page.wait_for_timeout(300)
             courses = page.locator("#courseList [data-course]").count()
             if courses == 0:
@@ -122,7 +126,7 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str], 
                     fails.append("preset produced no days")
 
             # checklist
-            page.click("#tab-3")
+            page.click("#tab-2")
             page.wait_for_timeout(200)
             boxes = page.locator("#ckList input[type=checkbox]").count()
             if boxes == 0:
@@ -135,7 +139,7 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str], 
                     fails.append("checklist progress did not move")
 
             # guides
-            page.click("#tab-6")
+            page.click("#tab-3")
             page.wait_for_timeout(200)
             gcount = page.locator("#guideList details.guide").count()
             if gcount != guides:
@@ -144,16 +148,23 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str], 
                 fails.append("no FAQ entries")
 
             # deep link + language + SOS + feedback
+            # deep link: an old ?t=2 link (before the 2026-12-13 menu change) still opens places
             page.goto(url + "?t=2", wait_until="load")
             page.wait_for_timeout(400)
-            if not page.evaluate("document.querySelector('#panel-2').classList.contains('on')"):
-                fails.append("deep link ?t=2 did not open places")
+            if not page.evaluate("document.querySelector('#panel-4').classList.contains('on')"):
+                fails.append("old deep link ?t=2 did not open places")
+            page.goto(url + "?t=4&v=2", wait_until="load")
+            page.wait_for_timeout(400)
+            if not page.evaluate("document.querySelector('#panel-4').classList.contains('on')"):
+                fails.append("deep link ?t=4&v=2 did not open places")
+            page.click("#tab-3")
+            page.wait_for_timeout(200)
             page.click("#sosOpen")
             page.wait_for_timeout(200)
             if page.locator("#sosBody .emg").count() == 0:
                 fails.append("SOS card empty")
             page.locator("#sosDlg .dlg-x").first.click()
-            page.click("#fbOpen")
+            page.click("[data-fb-open]")
             page.wait_for_timeout(150)
             if not page.evaluate("document.querySelector('#fbDlg').open"):
                 fails.append("feedback dialog did not open")

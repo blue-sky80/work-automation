@@ -203,7 +203,49 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .rt-delta.dn{color:var(--jade)}
 .rt-delta.up{color:var(--red2)}
 
-/* ---------- places / tickets ---------- */
+/* ---------- tickets: the folded group bar + name order ---------- */
+.browse{margin:0 0 6px}
+.browse-row{display:flex;gap:5px;flex-wrap:wrap}
+.bhead{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);color:var(--ink2);font-family:inherit;font-size:12.5px;font-weight:800;
+  padding:7px 11px;cursor:pointer;min-height:36px}
+.bhead .caret{font-size:10px;color:var(--muted);transition:transform .15s}
+.bhead .bv{font-size:10.5px;font-weight:700;color:var(--red2);max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bhead .bv:empty{display:none}
+.bhead:hover{border-color:var(--gold);color:var(--red2)}
+.bhead.on{background:var(--red-soft);border-color:var(--red);color:var(--red2)}
+.bhead[aria-expanded=true]{border-color:var(--ink2)}
+.bhead[aria-expanded=true] .caret{transform:rotate(180deg)}
+.browse-hint{margin:5px 0 4px}
+.browse-lists .blist{margin-top:4px;border-top:1px dashed var(--line2);padding-top:6px}
+.chip .cn{font-style:normal;font-size:9.5px;opacity:.7;margin-left:2px}
+.spot-h .t b{display:block;font-size:14px;line-height:1.35}
+.spot-name{border:0;background:transparent;padding:0;margin:0;font:inherit;font-size:14px;font-weight:700;
+  color:var(--ink);text-align:left;cursor:pointer;line-height:1.35}
+.spot-name:hover,.spot-name:focus-visible{color:var(--red2);text-decoration:underline}
+.mini-book{display:inline-flex;align-items:center;gap:3px;background:var(--gold-soft);border-color:var(--gold);
+  color:#7d5c16;text-decoration:none}
+.mini-book:hover{text-decoration:none;border-color:var(--red);color:var(--red2)}
+.ad-tag{font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.03em;border:1px solid currentColor;
+  border-radius:3px;padding:0 2px;opacity:.7;line-height:1.3}
+/* the place card's own small map: a cut-out of the baked city picture with a pin */
+.placemap{position:relative;display:block;margin-top:6px;height:clamp(130px,32vw,170px);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;background:var(--sea-soft);text-decoration:none}
+.placemap:hover{text-decoration:none}
+.placemap .pm-img{position:absolute;max-width:none;object-fit:fill}
+.placemap .pm-pin{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:999px;
+  background:var(--red);border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5);z-index:2}
+.placemap .pm-pin::after{content:"";position:absolute;inset:-9px;border-radius:999px;border:2px solid var(--red);opacity:.32}
+.placemap .pm-zoom{position:absolute;right:7px;bottom:6px;z-index:3;background:rgba(255,255,255,.92);color:#231b13;
+  border-radius:6px;font-size:10.5px;font-weight:700;padding:2px 6px}
+.placemap .pm-none{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.ckitem{display:block}
+.ck-links{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 7px 30px;margin-top:-2px}
+.ck-link{font-size:11.5px;font-weight:700;color:var(--red2);border:1px solid var(--line);border-radius:999px;
+  padding:2px 8px;background:var(--card);text-decoration:none}
+.ck-link:hover{border-color:var(--red);text-decoration:none}
+
+/* ---------- tickets / places ---------- */
 .findbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
 .findbox{flex:1;min-width:170px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:0 4px 0 10px}
 .findbox input{border:0;background:transparent;padding:9px 0}
@@ -384,6 +426,9 @@ html.map-live #mpSvg{position:absolute;inset:0;width:100%;height:100%;z-index:3;
 .mc-note{margin:4px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted)}
 html.map-live .mst{pointer-events:auto}
 .mst{cursor:pointer}
+/* the visible dot stays small, but the tap lands on this invisible circle */
+.msthit{fill:transparent;stroke:none;cursor:pointer;pointer-events:all}
+html.map-live .msthit{pointer-events:all}
 .mlabel{font-family:var(--body);font-weight:600;fill:var(--ink);stroke:var(--card);stroke-width:2.6px;
   paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 .mline{pointer-events:none}
@@ -456,19 +501,22 @@ html.map-live .mst{pointer-events:auto}
 
 /* ---------- dialogs ---------- */
 dialog{border:0;padding:0;border-radius:16px;width:min(560px,calc(100vw - 24px));max-height:88vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+/* the head and the buttons stay put and the body scrolls, so a long card can never
+   push the 닫기 row off the bottom of the screen */
+dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgba(20,14,10,.55)}
-.dlg-h{display:flex;align-items:flex-start;gap:8px;padding:14px 16px 8px;border-bottom:1px solid var(--line2)}
+.dlg-h{display:flex;align-items:flex-start;gap:8px;padding:14px 16px 8px;border-bottom:1px solid var(--line2);flex:none}
 .dlg-h .t{flex:1;min-width:0}
 .dlg-h .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 .dlg-h h3{margin:2px 0 0;font-family:var(--display);font-size:20px;line-height:1.25}
 .dlg-h h3 small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
 .dlg-x{border:1px solid var(--line);background:var(--card2);border-radius:999px;width:32px;height:32px;font-size:15px;cursor:pointer;color:var(--ink2);flex:none}
-.dlg-body{padding:12px 16px;overflow:auto;max-height:calc(88vh - 152px)}
+.dlg-body{padding:12px 16px;overflow:auto;flex:1 1 auto;min-height:0}
 .dlg-body h4{margin:12px 0 4px;font-size:12.5px}
 .dlg-body p{margin:4px 0;font-size:13px;color:var(--ink2);line-height:1.62}
 .dlg-body ul.bul{margin:5px 0 0;padding-left:17px;font-size:12.8px;color:var(--ink2);line-height:1.6}
 .dlg-body ul.bul li{margin:3px 0}
-.dlg-foot{display:flex;gap:6px;padding:10px 16px 14px;border-top:1px solid var(--line2);flex-wrap:wrap}
+.dlg-foot{display:flex;gap:6px;padding:10px 16px 14px;border-top:1px solid var(--line2);flex-wrap:wrap;flex:none;background:var(--card);border-radius:0 0 16px 16px}
 /* ---------- 함께 가면 좋은 추천 코스 (상세창 맨 아래) ---------- */
 .recs{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
 .recs h4{margin:0 0 2px}
@@ -523,12 +571,35 @@ footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);
 .fltbox.off{background:transparent;border-style:dashed}
 @media (max-width:359px){.airrow{grid-template-columns:1fr;gap:4px}.airrow .arrow{display:none}}
 
-/* ---------- 대면 통역기 (국가·언어에 맞춰 언어쌍 자동) ---------- */
-.itr-fab{position:fixed;right:14px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:31;
-  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--red);border-radius:999px;
-  background:var(--red);color:#fff6ea;font-family:inherit;font-size:12.5px;font-weight:800;
-  padding:9px 13px;cursor:pointer;box-shadow:0 14px 28px -16px rgba(173,58,44,.95)}
-.itr-fab:hover{background:var(--red2);border-color:var(--red2)}
+/* ---------- 대면 통역기 + 플로팅 장소 검색·의견 (한 곳에 모은 dock) ---------- */
+.fabdock{position:fixed;right:12px;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:32;
+  display:flex;flex-direction:column;align-items:flex-end;gap:7px;max-width:calc(100vw - 24px)}
+/* a modal (place card, station card, interpreter, feedback) owns the screen while it is open */
+#app:has(dialog[open]) .fabdock{display:none}
+.fabb{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.fab{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);color:var(--ink);font-family:inherit;font-size:12px;font-weight:800;
+  padding:8px 12px;cursor:pointer;box-shadow:var(--shadow);min-height:38px}
+.fab:hover{border-color:var(--red);color:var(--red2)}
+.fab .ic{font-size:14px;line-height:1}
+.fab[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.itr-fab{border-color:var(--red);background:var(--red);color:#fff6ea;box-shadow:0 14px 28px -16px rgba(173,58,44,.95)}
+.itr-fab:hover{background:var(--red2);border-color:var(--red2);color:#fff6ea}
+.qpanel{width:min(330px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 18px 40px -22px rgba(35,27,19,.8);padding:10px}
+.qtitle{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+.qpanel .findbox{background:var(--card2)}
+.qres{margin-top:6px;display:grid;gap:3px;max-height:38vh;overflow:auto}
+.qrow{display:flex;flex-direction:column;gap:1px;text-align:left;font:inherit;color:var(--ink);
+  border:1px solid var(--line);border-radius:9px;background:var(--card2);padding:6px 8px;cursor:pointer}
+.qrow:hover{border-color:var(--gold);background:var(--gold-soft)}
+.qrow .qn{font-size:12.5px;font-weight:700;line-height:1.3}
+.qrow small{font-size:10.5px;color:var(--muted)}
+.qcount{margin:2px 0 3px}
+.qmore{margin:2px 0 0}
+.qfoot{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.qfoot .btn{flex:1 1 0}
+@media (max-width:359px){.fab .lb{display:none}.fab{padding:9px 11px}}
 .itr-fab .ic{font-size:15px;line-height:1}
 #itrDlg{width:min(600px,calc(100vw - 20px))}
 #itrDlg .itr-body{display:flex;flex-direction:column;gap:9px;max-height:calc(88vh - 148px);overflow:auto}
@@ -562,4 +633,4 @@ footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);
 #itrDlg.showcase .itr-stage{min-height:54vh;border-left-width:6px;padding:16px}
 #itrDlg.showcase .itr-big{font-size:clamp(30px,10vw,58px);line-height:1.22}
 @media (max-width:359px){.itr-ph{grid-template-columns:1fr}.itr-mode{grid-template-columns:1fr}}
-@media print{.itr-fab{display:none}}
+@media print{.fabdock{display:none}}
