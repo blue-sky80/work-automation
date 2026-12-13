@@ -275,8 +275,28 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .stars{display:inline-flex;gap:1px}
 .stars button{border:0;background:transparent;color:var(--line);font-size:15px;padding:0 1px;cursor:pointer;line-height:1}
 .stars button.on{color:var(--gold)}
-.grouplabel{display:flex;align-items:center;gap:6px;margin:16px 0 6px;font-size:12px;font-weight:800;color:var(--ink)}
-.grouplabel .badge{margin-left:auto;font-weight:700}
+/* 장소 목록의 그룹 아코디언(2026-12-13) — 그룹 머리를 누르면 그 장소들이 펼쳐진다 */
+.grouplabel{display:flex;align-items:center;gap:7px;margin:0;font-size:12.5px;font-weight:800;color:var(--ink)}
+details.spot-group{margin:0 0 8px}
+details.spot-group>summary.grouplabel{cursor:pointer;list-style:none;min-height:44px;padding:9px 12px;
+  border:1px solid var(--line);border-radius:12px;background:var(--card2);touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+  transition:background .15s,border-color .15s,color .15s}
+details.spot-group>summary.grouplabel::-webkit-details-marker{display:none}
+details.spot-group>summary.grouplabel::marker{content:""}
+details.spot-group>summary.grouplabel:hover{background:var(--card);border-color:var(--red)}
+details.spot-group>summary.grouplabel:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+details.spot-group[open]>summary.grouplabel{background:var(--card);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.grouplabel .gic{flex:none;font-size:13px;line-height:1}
+.grouplabel .gname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grouplabel .badge{flex:none;margin:0;font-weight:700}
+.grouplabel .caret{flex:none;margin-left:auto;font-size:11px;color:var(--muted);transition:transform .18s ease}
+details.spot-group[open] .grouplabel .caret{transform:rotate(180deg)}
+.spot-group-body{padding:8px 0 2px}
+.grpbtns{display:flex;flex:none;gap:6px;margin-left:auto}
+.grpbtns .btn{min-height:28px;padding:4px 9px;font-size:11px}
+/* 좁은 화면에서는 펼치기·접기가 생략 안내와 한 줄에 끼지 않도록 아랫줄로 내린다 */
+@media (max-width:480px){.metabar{row-gap:5px}.grpbtns{flex:1 0 100%;justify-content:flex-start;order:3}}
 .emptyhint{padding:16px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:12.5px}
 .selbar{position:sticky;bottom:0;z-index:20;margin-top:10px;border:1px solid var(--line);border-radius:12px;
   background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(8px);padding:9px 11px;display:flex;gap:8px;align-items:center;

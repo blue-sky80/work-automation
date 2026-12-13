@@ -186,7 +186,9 @@ def run_ui() -> None:
                 if errs:
                     fail(f"{name}: 콘솔 에러 {errs[:2]}")
 
-                # 장소 상세의 클룩 버튼
+                # 장소 상세의 클룩 버튼 — 장소 목록은 그룹별로 접혀 있으니 먼저 모두 펼친다
+                page.click("#grpBtns [data-grp=open]")
+                page.wait_for_timeout(250)
                 opener = page.query_selector("#spotList [data-open]")
                 if not opener:
                     fail(f"{name}: 장소 카드가 없다")

@@ -65,6 +65,24 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str], 
             # category filter + search
             page.click('[data-view="cat"]')      # the list opens on its header
             page.wait_for_timeout(150)
+            # the place list is folded by category: a count badge and a caret on each group
+            acc = page.evaluate("""() => {
+                const gs = [...document.querySelectorAll('#spotList details.spot-group')];
+                return {n: gs.length, open: gs.filter(g => g.open).length,
+                        sum: gs.reduce((a, g) => a + g.querySelectorAll('.spot').length, 0),
+                        badge: gs.every(g => (g.querySelector('.grouplabel .badge') || {}).textContent),
+                        caret: gs.every(g => !!g.querySelector('.grouplabel .caret'))};
+            }""")
+            if acc["n"] < 3 or acc["open"] or acc["sum"] != places or not acc["badge"] or not acc["caret"]:
+                fails.append(f"category accordion {acc}")
+            page.locator("#spotList details.spot-group > summary").first.click()
+            page.wait_for_timeout(200)
+            if page.evaluate("() => document.querySelectorAll('#spotList details.spot-group[open]').length") != 1:
+                fails.append("one tap on a group does not open exactly that group")
+            if not page.locator("#spotList details.spot-group[open] .spot").first.is_visible():
+                fails.append("the opened group shows no place card")
+            page.locator("#spotList details.spot-group > summary").first.click()
+            page.wait_for_timeout(150)
             page.locator(".blist[data-list=cat] [data-cat]").nth(1).click()
             page.wait_for_timeout(120)
             n_city = page.locator("#spotList .spot").count()
@@ -83,7 +101,9 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str], 
             if page.locator("#spotList .spot").count() != places:
                 fails.append("search clear did not restore")
 
-            # detail modal
+            # detail modal — the list folds by group, so open them all before tapping a card
+            page.click("#grpBtns [data-grp=open]")
+            page.wait_for_timeout(250)
             page.locator("#spotList .spot [data-open]").first.click()
             page.wait_for_timeout(250)
             dlg_open = page.evaluate("!!document.querySelector('#placeDlg') && document.querySelector('#placeDlg').open")

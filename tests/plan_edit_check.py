@@ -137,10 +137,13 @@ def run_page(browser, base, lang, path, size):
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
 
-    # ① 티켓 탭에서 네 곳 담기
+    # ① 티켓 탭에서 네 곳 담기 — 목록은 카테고리별로 접혀 있으니 모두 펼친 뒤 고른다
     page.goto(base + path + "?t=4&v=2", wait_until="load")
-    page.wait_for_selector("#spotList [data-sel]", timeout=25000)
+    page.wait_for_selector("#spotList details.spot-group", timeout=25000)
     page.wait_for_timeout(500)
+    page.click("#grpBtns [data-grp=open]")
+    page.wait_for_timeout(300)
+    page.wait_for_selector("#spotList [data-sel]", timeout=25000)
     all_rows = tickets(page)
     check(len(all_rows) > 30, f"[{tag}] 티켓 목록 {len(all_rows)}곳")
     picks = [0, 6, 14, 23]
@@ -242,7 +245,7 @@ def run_page(browser, base, lang, path, size):
     check(len(legs(page)) == 0, f"[{tag}] 비운 뒤 구간 {legs(page)[:2]}")
     check(len(chips(page)) == 0, f"[{tag}] 비운 뒤 고르기 선택")
     page.goto(base + path + "?t=4&v=2", wait_until="load")
-    page.wait_for_selector("#spotList [data-sel]", timeout=25000)
+    page.wait_for_selector("#spotList details.spot-group", state="attached", timeout=25000)
     page.wait_for_timeout(500)
     left = [r for r in tickets(page) if r["on"]]
     check(not left, f"[{tag}] 비운 뒤 티켓에 남은 선택 {[r['id'] for r in left]}")
