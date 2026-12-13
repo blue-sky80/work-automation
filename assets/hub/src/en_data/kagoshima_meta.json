@@ -525,10 +525,10 @@
    "summary": "Station-side from ¥10,400, Tenmonkan from ¥7,800, Ibusuki from ¥23,374 with two meals — and how the airport bus, the tram and the rail passes decide it.",
    "body": "Kagoshima is small enough that the area you sleep in decides your day. Chuo Station puts the trains and the airport bus at the door; Tenmonkan puts dinner on foot; Ibusuki and Kirishima exist for an onsen night. The tram runs a flat ¥200, so the station and the downtown are seven minutes apart and either choice works.",
    "places": [
-    "kg-jrkyushu-hotel",
-    "kg-richmond-tenmonkan",
-    "kg-ibusuki-royal",
-    "senganen"
+    "senganen",
+    "tenmonkan",
+    "saraku",
+    "kirishima-onsen"
    ]
   }
  ],
