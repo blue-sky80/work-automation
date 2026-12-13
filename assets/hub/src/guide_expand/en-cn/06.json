@@ -1,0 +1,219 @@
+{
+  "g-exit": {
+    "img": "airport",
+    "cap": "Departures at T5 — power bank in the cabin bag, lighter left behind",
+    "more": [
+      "Three things to settle before leaving for the airport. Power banks go in the cabin bag, never checked, with the rated capacity clearly printed. Lighters and matches are banned in both cabin and hold, so leave them at the hotel. Alcohol travels in checked baggage only, and 24–70% spirits are capped at 5 litres a person.",
+      "Liquids follow the 100 ml container and 1 litre bag rule. Duty-free alcohol needs its sealed bag and receipt to survive a transit. Work back from three hours before departure and check both the last Line 14 train and the late airport bus."
+    ],
+    "facts": [
+      ["Power bank", "cabin only · up to 2 under 100 Wh"],
+      ["Lighters and matches", "banned in cabin and hold"],
+      ["Alcohol", "checked only · 24–70%, up to 5 L"],
+      ["Liquids", "100 ml containers in a 1 L bag"],
+      ["At the airport", "three hours before departure"]
+    ],
+    "check": [
+      "Rated capacity printed on the power bank",
+      "Lighters left behind",
+      "Alcohol packed in the hold with receipts",
+      "Liquids decanted",
+      "Tax refund forms for purchases over ¥500"
+    ],
+    "tips": [
+      "If your itinerary includes a domestic Chinese flight, the 3C marking rule applies on that leg — different from a direct international flight.",
+      "Tax refunds need the goods and the forms at the airport counter. Checked into the hold, they cannot be inspected."
+    ],
+    "faq": [
+      ["Is a 20,000 mAh power bank allowed?", "Usually 74 Wh, under the 100 Wh limit. A worn label can still get it refused."],
+      ["What about duty-free alcohol in transit?", "It usually passes if the seal and receipt are intact. An opened bag can be confiscated."],
+      ["What is the refund minimum?", "¥500 per purchase."]
+    ]
+  },
+  "g-scam": {
+    "img": "xian-tower",
+    "cap": "Touts by the station — use the marked stop and the official desk",
+    "more": [
+      "The commonest trick near the terracotta army is being told the museum is elsewhere and a shuttle will take you. The car goes to a fake underground palace or a knock-off 'world wonders' attraction and charges admission. The only real free shuttle runs between the museum and the Lishan garden and never picks up outside the site.",
+      "The 'Tour 5' bus at Xi'an station's east square is widely imitated. The real one is a white city bus boarding at a marked stop for ¥7. Black cars offering the warriors for ¥150 and dropping you halfway are common, so ignore anyone approaching you at the station."
+    ],
+    "facts": [
+      ["Official shuttle", "museum ↔ Lishan garden only"],
+      ["Tour 5 bus", "white city bus · ¥7"],
+      ["Taxi from the city", "¥100–130"],
+      ["Audio guide", "about ¥40"],
+      ["Tickets", "official WeChat only"]
+    ],
+    "check": [
+      "Tickets from the official account only",
+      "Ignore touts at the station",
+      "Book DiDi and match the plate",
+      "Ask for the meter",
+      "Buy souvenirs at the official shop"
+    ],
+    "tips": [
+      "There are no 'team tickets' or 'inside tickets'. If someone offers one, walk away.",
+      "Use the information desk left of Pit 1 rather than anyone outside calling themselves an official guide."
+    ],
+    "faq": [
+      ["What happens at a fake palace?", "You pay a separate admission and never see the real site, losing half a day."],
+      ["A taxi quotes a flat fare. What now?", "Get out and rebook on DiDi. The normal range is ¥100–130."],
+      ["With children?", "People in costume may ask for a photo fee. Agree the price first."]
+    ]
+  },
+  "g-shopping": {
+    "img": "china-eat",
+    "cap": "Markets — souvenirs run 30–50% less than on tourist streets",
+    "more": [
+      "Do your everyday shopping at Hema. Pay with Alipay, and the seafood you pick can be steamed on the spot, which makes lunch easy. The Qujiang branch is ten minutes by taxi from the pagoda, and the Gaoxin branch is walkable from business hotels. Bags cost money, so bring a tote.",
+      "Souvenirs vary more than double by location. Terracotta figures are ¥60–120 at the pit shop, ¥40–80 inside the wall and ¥25–50 in supermarkets. Date and pomegranate sweets are 30–50% cheaper in a supermarket. Baijiu is liquid, so it goes in the hold."
+    ],
+    "facts": [
+      ["Hema", "Alipay · seafood cooked on site"],
+      ["Joy City", "direct link from the pagoda station · 10:00–22:00"],
+      ["Terracotta figures", "¥60–120 at the site · ¥25–50 in a supermarket"],
+      ["Date sweets", "¥40–80 tourist · ¥20–40 supermarket"],
+      ["Korea duty-free allowance", "$800 · 2 L alcohol under $400"]
+    ],
+    "check": [
+      "Tote bag for paid bags",
+      "Liquids into checked baggage",
+      "No meat products or fresh fruit",
+      "Duty-free allowance calculated",
+      "Voluntary declaration saves 30%"
+    ],
+    "tips": [
+      "Declaring over-limit goods on arrival cuts the duty by 30%; being caught without declaring adds 40%.",
+      "Supermarket tea beats tea-shop prices, and the larger packs divide well as gifts."
+    ],
+    "faq": [
+      ["Can I bring beef jerky?", "Vacuum-packed meat products are banned. Date sweets and nuts are fine."],
+      ["How much alcohol?", "Into Korea, 2 L under $400. Out of China, 5 L of 24–70% spirits."],
+      ["Duty-free or supermarket?", "The supermarket is usually cheaper; compare only alcohol and perfume at duty-free."]
+    ]
+  },
+  "g-tangnight": {
+    "img": "night-lights",
+    "cap": "Datang Everbright City — the first twenty minutes after lighting are the best",
+    "more": [
+      "Start at 17:00 in the pagoda's north square. The temple and pagoda at 17:30 (¥50 entry, ¥30 to climb), dinner at 18:20, the north entrance of the night city at 19:00, then walk south through the performances, the 20:30 parade and back to the square by 21:00. The winter fountain is often switched off against frost, so check the day's notice.",
+      "Crowds peak Friday to Sunday from 19:00 to 21:30. Weekday evenings before 18:30 or after 22:00 are best for photographs; tripods are restricted and drones are banned in the city. Taxis are hard to catch on the way out, so walk to the pagoda station on Lines 3 and 4 or the night city station on Line 8."
+    ],
+    "facts": [
+      ["Lights on", "around 18:30 (winter 18:00–19:00)"],
+      ["Performances", "from 19:00 · parade 20:30–21:00"],
+      ["Avenue", "2 km on foot · free"],
+      ["Pagoda entry", "¥50 · climb ¥30"],
+      ["Quietest", "weekdays before 18:30 · after 22:00"]
+    ],
+    "check": [
+      "Winter fountain running or not",
+      "Weekend crowd times avoided",
+      "Exits on Lines 3, 4 and 8",
+      "Power bank",
+      "Costume hire return time checked"
+    ],
+    "tips": [
+      "Costume rental inside the avenue is 30–50% cheaper than at the entrance; check the deposit, return time and whether photography is included.",
+      "Performance times shift with season and events — read the board at the entrance first."
+    ],
+    "faq": [
+      ["Is there an entrance fee?", "The avenue is free; only the pagoda and temple charge."],
+      ["Is it too late for children?", "After 20:00 the crowd is dense. See the 19:00 show and leave by 20:00."],
+      ["When does the fountain run?", "March to November, and often off from December to February."]
+    ]
+  },
+  "g-wall": {
+    "img": "xian-wall",
+    "cap": "The wall cycle loop — 13.7 km in about ninety minutes",
+    "more": [
+      "Mid-December sunset is around 17:40. Go up at the South Gate between 15:30 and 16:00 and ride south to west, and you catch the last light from the western stretch before coming down past the lit gate towers. Winter wind is strong, so gloves and a windproof layer matter, and the brick surface is uneven — keep the speed down.",
+      "Bikes are rented at the east and west of the South Gate, at the east, west and north gates and at Hanguangmen, closing around 20:00. After 20:00 only the two South Gate stations accept returns. Under 12s and over 65s cannot rent, and rentals stop in rain or snow."
+    ],
+    "facts": [
+      ["Entry", "¥54"],
+      ["Single bike", "¥45 for 3 hours · ¥100 deposit"],
+      ["Tandem", "¥90 for 3 hours"],
+      ["Full loop", "13.74 km · 1 h 30 to 3 h"],
+      ["Closing", "20:00 Nov–Feb, last entry 19:30"]
+    ],
+    "check": [
+      "Up at the South Gate 15:30–16:00",
+      "Gloves and windproof layer",
+      "Rental closes at 20:00",
+      "Return at the South Gate",
+      "Lantern festival dates checked"
+    ],
+    "tips": [
+      "Overtime is ¥5 per ten minutes for a single bike, so pace the loop to finish inside two hours.",
+      "Around Lunar New Year the southern stretch hosts a lantern festival with separate evening tickets — check dates if visiting in January or February."
+    ],
+    "faq": [
+      ["Can children ride?", "Under-12s cannot rent, and even on a tandem the driver must be an adult."],
+      ["How long is the loop?", "Ninety minutes without stopping, two and a half hours with photographs."],
+      ["What if it rains?", "Rentals may stop. There is no shade on the wall, so avoid summer midday too."]
+    ]
+  },
+  "g-winter": {
+    "img": "winter-city",
+    "cap": "December in Xi'an — layers, and a windproof shell on top",
+    "more": [
+      "Layer it: thermal base, sweater, down jacket, windproof shell. Indoor heating runs 18–22 °C, so the outer layers have to come off easily. Take gloves, a hat, a scarf, moisturiser and lip balm, and shoes with grip. If the room has no humidifier, hang a wet towel.",
+      "December and January have the worst air. Xi'an sits on the Fenwei plain, where a winter inversion traps particulates. Check the AQI each morning; above 150, move outdoor plans to museums and interiors. Sunrise is 07:45 and sunset 17:40–18:00, so finish outdoor sights by 16:00."
+    ],
+    "facts": [
+      ["December", "6 °C / −4 °C, little rain"],
+      ["January", "5 °C / −5 °C, coldest"],
+      ["Official heating", "15 November – 15 March"],
+      ["Sunset", "17:40–18:10"],
+      ["Air", "high particulate days in Dec–Jan"]
+    ],
+    "check": [
+      "Thermals, down, windproof shell",
+      "Gloves, hat, scarf",
+      "Moisturiser and lip balm",
+      "N95 masks",
+      "AQI checked each morning"
+    ],
+    "tips": [
+      "Winter is low season: hotels are 30–40% cheaper and the warriors are quiet. In exchange, the Tang show closes, the fountain stops and the wall shuts at 20:00.",
+      "Older hotels heat poorly. Look for 暖气 in reviews and ask to move if the room is cold."
+    ],
+    "faq": [
+      ["Does it snow much?", "Little precipitation and rare snow — it is dry and windy instead."],
+      ["What if the air is bad?", "Above AQI 150, switch to indoor plans and wear an N95."],
+      ["How should children dress?", "One layer more than adults, with spare gloves and a scarf."]
+    ]
+  },
+  "g-work": {
+    "img": "business-cn",
+    "cap": "A Xi'an business trip — two spare hours cover the wall and the Bell Tower",
+    "more": [
+      "Hotel business centres and shared offices inside the wall work well for meetings. Cafes fill in the afternoon, so go before 10:00 without a booking. For printing, e-mail the PDF to the front desk for ¥1–3 a page, or use one of the 图文快印 print shops inside the wall, which turn a job around in ten minutes.",
+      "For an invoice, say 开公司发票 and send the company name and tax number over WeChat to receive a PDF. DiDi trip records (行程单) are accepted for expense claims. If a meeting ends inside the wall, the Bell Tower, Muslim Quarter and Dapiyuan are within twenty minutes on foot."
+    ],
+    "facts": [
+      ["Hotel printing", "¥1–3 a page · A3 ¥5"],
+      ["North station lockers", "¥10–20 a day"],
+      ["Shared office desk", "¥80–150 a day"],
+      ["DiDi, 5 km in town", "¥15–25"],
+      ["Meeting room for four", "¥100–200 an hour"]
+    ],
+    "check": [
+      "Venue booked, or visit before 10:00",
+      "PDFs sent to print in advance",
+      "Company name and tax number ready",
+      "Luggage storage decided",
+      "Passport copy and photo saved"
+    ],
+    "tips": [
+      "Start a business dinner at 18:00–19:00. After 20:00 popular restaurants queue for up to forty minutes.",
+      "For a lost passport or an accident, call the Korean consulate in Xi'an and the 24-hour consular call centre first."
+    ],
+    "faq": [
+      ["Are paper business cards necessary?", "WeChat QR works better. Put your company and title in English on your profile."],
+      ["Where do I leave luggage?", "The hotel front desk is free; for the airport, the north station lockers shorten the route."],
+      ["What if I cannot get an invoice?", "Without a tax number you get a personal receipt. Get it from head office first."]
+    ]
+  }
+}

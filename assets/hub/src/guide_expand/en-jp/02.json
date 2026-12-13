@@ -1,0 +1,302 @@
+{
+ "g-onsen": {
+  "img": "onsen",
+  "cap": "An outdoor bath — wash first, and carry one small towel",
+  "more": [
+   "Almost every bath in Kagoshima carries a bathing tax. It is often included in the quoted price, but some places collect it separately. Kagoshima city charges ¥150 a day, waived under 15 and at public bathhouses.",
+   "Ibusuki charges ¥150 for stays of ¥6,001 and up and ¥100 otherwise, waived under 12 and at facilities costing ¥1,000 or less. Kirishima scales between ¥150, ¥130 and ¥80 with the room rate.",
+   "Towel hire is usually ¥300. Two small towels cover the bath and a foot bath. Most large baths provide soap and shampoo, but not all — carry a small bottle.",
+   "Tattoo rules vary by facility; most refuse or require a cover, so ask before booking if it applies. Swimsuits and photography are normally not allowed. Tie your hair and wash before entering.",
+   "Foot baths are often free: the Sakurajima Lava Nagisa park foot bath runs 09:00 to sunset, and the Kirishima onsen market foot bath is ¥100 from 09:00 to 17:00.",
+   "For sand bathing you wear a yukata, and a rental inner layer keeps it in place. Ten to fifteen minutes is the norm; drink water afterwards and rinse in the bath."
+  ],
+  "facts": [
+   [
+    "Kagoshima city tax",
+    "¥150 a day · waived under 15"
+   ],
+   [
+    "Ibusuki",
+    "¥150 over ¥6,001 · ¥100 otherwise"
+   ],
+   [
+    "Kirishima",
+    "¥80–150 by room rate"
+   ],
+   [
+    "Towel hire",
+    "about ¥300"
+   ],
+   [
+    "Foot bath",
+    "free or ¥100"
+   ]
+  ],
+  "check": [
+   "Two small towels",
+   "Tattoo policy checked",
+   "Whether tax is separate",
+   "Hair tie",
+   "Drink water"
+  ],
+  "tips": [
+   "Sayuri and Tamatebako are five minutes apart, with a ¥2,000 combined ticket — not sold over the New Year period.",
+   "The onsen market foot bath needs a ¥100 coin, so keep small change."
+  ],
+  "faq": [
+   [
+    "Can I bathe with tattoos?",
+    "It varies; most places refuse or ask for a cover. Check first."
+   ],
+   [
+    "Can children bathe?",
+    "Yes — keep the hot pools short and have them drink water."
+   ],
+   [
+    "Do I need a towel?",
+    "Many places hire them, but a small towel of your own is easier."
+   ]
+  ],
+  "replace": true
+ },
+ "g-pay": {
+  "img": "pay-cn",
+  "cap": "Cash and cards — baths and local buses still prefer notes",
+  "more": [
+   "Cards and QR have spread through central Kagoshima, but onsen, local buses, Ijūin and Yakushima still run on cash. Keep ¥30,000–50,000 in notes and use a card for the big payments.",
+   "Prepaid travel cards such as Travelog and Travel Wallet charge no top-up fee and allow overseas ATM withdrawals, though weekend top-up limits and ATM operator fees can apply.",
+   "Credit cards work in most shops with a 1–2% overseas fee. If a terminal offers to charge you in won, decline and pay in yen.",
+   "PayPay works in convenience stores and chains, but linking a foreign card is limited. If you do not already have an account, it is not worth setting one up.",
+   "Trams and city buses take Rapica but not other IC cards. Carry ¥1,000 notes and pay on exit at the front door.",
+   "ATMs are in convenience stores, the airport and Chuo Station. Withdrawal fees depend on your issuer, so take one larger amount rather than several small ones."
+  ],
+  "facts": [
+   [
+    "Cash to carry",
+    "¥30,000–50,000"
+   ],
+   [
+    "Prepaid cards",
+    "no top-up fee · ATM withdrawals"
+   ],
+   [
+    "Credit card fee",
+    "1–2%"
+   ],
+   [
+    "Trams and buses",
+    "Rapica only · ¥1,000 notes"
+   ],
+   [
+    "ATMs",
+    "convenience stores, airport, Chuo"
+   ]
+  ],
+  "check": [
+   "¥30,000–50,000 in cash",
+   "A prepaid card topped up",
+   "Decline won-denominated payment",
+   "¥1,000 notes for the tram",
+   "ATM locations"
+  ],
+  "tips": [
+   "Small baths and family restaurants can be cash only — keep a good supply of ¥1,000 notes.",
+   "Yakushima and the Osumi peninsula are cash-heavy; withdraw before you get on the boat."
+  ],
+  "faq": [
+   [
+    "Can I manage on cards alone?",
+    "In town mostly, but baths and buses will stop you. Carry cash."
+   ],
+   [
+    "Does Suica work?",
+    "Not on the trams. Use Rapica or pay cash."
+   ],
+   [
+    "Where do I change money?",
+    "The airport and Chuo Station have counters; ATM withdrawal often gives a better rate."
+   ]
+  ],
+  "replace": true
+ },
+ "g-sakura": {
+  "img": "kagoshima-volcano",
+  "cap": "The Sakurajima ferry — fifteen minutes for ¥250",
+  "more": [
+   "Sakurajima joined the Osumi peninsula by land in the 1914 eruption, but from the city the fast way is the 15-minute ferry from Kagoshima Port to Sakurajima Port. Since October 2025 it runs 04:00–23:30 and costs ¥250 one way.",
+   "The ticket is paid on the Sakurajima side, not at Kagoshima Port — a detail that catches people queueing. A car up to 3–4 m costs ¥1,700 including the driver, with passengers at ¥250 each.",
+   "On the island the Island View loop bus does the work: ¥230 a ride, ¥500 for a day pass, every 30 minutes from 09:30 to 16:30, about 55 minutes a loop. If you go up to the Yunohira lookout and back, the day pass pays.",
+   "The day's arithmetic: four tram rides ¥800, ferry return ¥500, Island View day pass ¥500 and one City View ride ¥230 comes to ¥2,030. The ¥1,400 CUTE day pass is ¥630 cheaper.",
+   "Split over two days, day one in town costs ¥800 and day two on Sakurajima ¥1,230, again ¥2,030. The ¥2,100 two-day CUTE is ¥70 more, so take it only if both days involve trams and buses.",
+   "Storm or heavy ash can stop the ferry, and when it stops the Island View and City View may stop too. If you plan the first boat, check operations after 05:00."
+  ],
+  "facts": [
+   [
+    "Ferry",
+    "15 min · ¥250 · 04:00–23:30"
+   ],
+   [
+    "Island View",
+    "¥230 a ride · ¥500 a day"
+   ],
+   [
+    "CUTE 1-day",
+    "¥1,400"
+   ],
+   [
+    "CUTE 2-day",
+    "¥2,100"
+   ],
+   [
+    "Payment",
+    "on the Sakurajima side"
+   ]
+  ],
+  "check": [
+   "Operating status checked",
+   "Ticket paid on the island side",
+   "Island View pass maths",
+   "CUTE break-even",
+   "Volcano alert level"
+  ],
+  "tips": [
+   "Buy the Island View day pass at Sakurajima Port for ferry and facility discounts — it is worth having before you cross.",
+   "The deck is windy; gloves and a hat in winter."
+  ],
+  "faq": [
+   [
+    "Can I drive there?",
+    "Only the long way round. From the city the ferry is the regular route."
+   ],
+   [
+    "Good with children?",
+    "Fifteen minutes is short — hold hands on deck."
+   ],
+   [
+    "What if sailings stop?",
+    "The Island View stops too. Switch to a city day."
+   ]
+  ],
+  "replace": true
+ },
+ "g-shiden": {
+  "img": "jp-tram",
+  "cap": "The tram — a flat ¥200 since August 2026",
+  "more": [
+   "The tram network covers central Kagoshima well. Since 1 August 2026 the fare is a flat ¥200 and a day pass is ¥700, with Rapica accepted on board.",
+   "One or two stops make a single ticket right; four or more rides justify the ¥700 pass. If you only travel after 17:00 the ¥300 night pass is cheaper, sold in March–April, July–August and December–January.",
+   "The City View day pass at ¥700 also covers trams and city buses. On a day with three sights it is the better buy: a single ride is ¥230, so three rides break even.",
+   "City View runs from Kagoshima-Chuo via the Meiji Restoration museum, Tenmonkan, the Saigo statue, Shiroyama, Sengan-en and the aquarium, every 30 minutes from 08:30 to 17:30.",
+   "The aquarium stop is the same place as the Sakurajima ferry terminal, which makes Sengan-en in the morning and Sakurajima in the afternoon an easy pairing.",
+   "Pay on exit at the front door, and note that only Rapica works — Suica and ICOCA do not. Carry ¥1,000 notes."
+  ],
+  "facts": [
+   [
+    "Single ride",
+    "¥200"
+   ],
+   [
+    "Day pass",
+    "¥700"
+   ],
+   [
+    "24-hour pass",
+    "¥900"
+   ],
+   [
+    "Night pass",
+    "¥300 after 17:00"
+   ],
+   [
+    "City View day pass",
+    "¥700, trams and buses included"
+   ]
+  ],
+  "check": [
+   "Single or day pass maths",
+   "Night pass sale months",
+   "City View timetable",
+   "Rapica or cash",
+   "Exit at the front door"
+  ],
+  "tips": [
+   "The City View pass includes a discount booklet for attractions — show it before paying at Sengan-en.",
+   "Tenmonkan and Asahi-dori are walkable; do not buy a pass for one or two rides."
+  ],
+  "faq": [
+   [
+    "Does Suica work?",
+    "Not on the trams; only Rapica does."
+   ],
+   [
+    "What about children?",
+    "There are child fares and a child day pass."
+   ],
+   [
+    "With luggage?",
+    "Avoid rush hour, when the seats are tight."
+   ]
+  ],
+  "replace": true
+ },
+ "g-shopping": {
+  "img": "jp-shop",
+  "cap": "Satsuma glass — wrap it in clothes and check it in",
+  "more": [
+   "Buy souvenirs that are light and last: Satsuma glass cups and small pieces run ¥2,000–15,000 at the Sengan-en shop, Amu Plaza and the airport.",
+   "Brown sugar and brown-sugar sweets are ¥500–1,500 and easy to find in convenience stores, the airport and the Kirishima onsen market — light enough to buy several.",
+   "Ijūin tea is ¥800–2,000 around the Ijūin samurai houses and at the airport; katsuobushi and dried fish are ¥500–2,000, cheapest at the Makurazaki fish centre where they are made.",
+   "Black pork products at ¥800–2,500 look like a good gift, but check Korean import rules first: most processed meat is not allowed in. Do not assume a purchase at the airport fridge counter will get through.",
+   "Satsuma glass can be refused in the cabin, so wrap it in clothing in checked baggage or ask the shop to ship it. Breakage insurance is usually not included.",
+   "Tax-free shopping is available at the airport and some city shops: carry your passport and collect the tax-free receipt on purchases over ¥5,000."
+  ],
+  "facts": [
+   [
+    "Satsuma glass",
+    "¥2,000–15,000"
+   ],
+   [
+    "Brown sugar",
+    "¥500–1,500"
+   ],
+   [
+    "Ijūin tea",
+    "¥800–2,000"
+   ],
+   [
+    "Katsuobushi",
+    "¥500–2,000"
+   ],
+   [
+    "Tax-free",
+    "over ¥5,000 with passport"
+   ]
+  ],
+  "check": [
+   "Glass wrapped for the hold",
+   "Meat import rules checked",
+   "Tax-free receipt",
+   "Weight against the baggage allowance",
+   "Shipping option"
+  ],
+  "tips": [
+   "The airport shops are the biggest but 10–20% dearer; the Tenmonkan arcade and roadside stations are better value.",
+   "Put glass in checked baggage wrapped in clothes — in a carry-on it tends to be refused at security."
+  ],
+  "faq": [
+   [
+    "Can I bring black pork home?",
+    "Most processed meat is banned. Check quarantine rules before you buy."
+   ],
+   [
+    "Where is tax-free?",
+    "The airport and some city shops, with your passport."
+   ],
+   [
+    "Do shops ship?",
+    "Sengan-en and some shops ship domestically; international shipping needs checking."
+   ]
+  ],
+  "replace": true
+ }
+}

@@ -665,3 +665,5 @@ footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);
 #itrDlg.showcase .itr-big{font-size:clamp(30px,10vw,58px);line-height:1.22}
 @media (max-width:359px){.itr-ph{grid-template-columns:1fr}.itr-mode{grid-template-columns:1fr}}
 @media print{.fabdock{display:none}}
+
+.gbody .gthumb{display:block;width:100%;height:auto;max-height:220px;object-fit:cover;border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--card2)}

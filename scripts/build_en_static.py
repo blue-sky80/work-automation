@@ -80,31 +80,46 @@ ABOUT_BODY = """<body>
 <section class="list-head">
   <p class="eyebrow">ABOUT · FIELD NOTE</p>
   <h1>Field Note</h1>
-  <p class="lead">Numbers-first notes for travel and business in Xi'an, Shanghai and Kagoshima — the fares, transfers, fees and closing days
-    you actually check on the ground, calculated on one screen and written out in 52 guides.</p>
+  <p class="lead">Numbers-first notes for travel and business in Xi'an, Shanghai, Qingdao, Yantai and Kagoshima — the fares, transfers,
+    fees and closing days you actually check on the ground, calculated on one screen and written out in 86 guides, in Korean and English.</p>
 </section>
+
+<figure class="lead-fig">
+  <img src="{SITE}/assets/hub/img/xian-wall.jpg" alt="Cyclists on the Xi'an city wall at sunset" width="1100" height="733" loading="lazy" decoding="async">
+  <figcaption>The cycle path on the Xi'an wall — 13.7 km, with sunset at 17:40 in winter · Field Note original image</figcaption>
+</figure>
 
 <article class="note legal">
   <h4>What this site is</h4>
-  <p>Field Note is built from two regional hubs. The Xi'an &amp; Shanghai hub holds 103 places in Xi'an and 101 in Shanghai —
-    sights, museums, food streets and side trips — with <b>39 field guides</b>. The Kagoshima hub holds 81 places with <b>13 guides</b>.
-    Each hub carries six tools: money &amp; currency (including the 3% Alipay fee above ¥200), tickets, a preparation checklist,
-    a course planner, a numbered-pin route map, and guides with an FAQ.</p>
-  <p>Guides can be read inside a hub, or opened as their own <b>individual page</b> so one address can be shared or found again later.</p>
+  <p>Field Note is built from two regional hubs. The China hub holds 365 places — 98 in Xi'an, 91 in Shanghai, 87 in Qingdao and 89 in Yantai —
+    with <b>73 field guides</b>. The Kagoshima hub holds 81 places with <b>13 guides</b>. Every guide exists in Korean and in English,
+    and each one carries a lead image, a fact table, a pre-departure checklist, on-the-ground tips and a short FAQ.</p>
+  <p>Each hub carries six tools: money and currency (including the 3% Alipay fee above ¥200), tickets and experiences,
+    a preparation checklist, a course planner, a numbered-pin route map, and guides with an FAQ. Guides can be read inside a hub,
+    or opened as their own <b>individual page</b> so one address can be shared or found again later.</p>
 
-  <h4>Why it exists</h4>
-  <p>Most travel writing is filled with impressions and photographs while the numbers are missing: what time the last airport train leaves,
-    what the metro costs, whether that museum closes on Mondays, when the card fee applies. Field Note focuses on answering those questions
-    with figures. Tables and lists come first; a sentence or two is added only where judgement is needed.</p>
+  <h4>Who it is for</h4>
+  <p>Three readers: someone on a first three-day visit, someone flying to Xi'an or Qingdao every month or two for work, and someone
+    coming back with family. That is why judgement comes before atmosphere. What time the last airport train leaves, whether that museum
+    closes on Mondays, when the card fee starts, how the route changes with a child in tow.</p>
+  <p>Routes are built from Korea (Incheon), and the four Chinese cities are compared by high-speed rail and domestic flight rather than
+    by assumption. Kagoshima is split into the city, Sakurajima, Ibusuki, Kirishima and Yakushima, with each day shaped around the
+    ferry and train timetable.</p>
 
   <h4>How the information is checked</h4>
   <ul>
     <li><b>Official channels first</b> — airport, metro, railway, venue and municipal notices and fare tables are checked before blogs or reviews.</li>
+    <li><b>Two sources, not one</b> — fares and hours are compared between the official site and the local notice; where they disagree, both are noted.</li>
     <li><b>Checked-on dates</b> — every guide notes its sources and the month it was checked. When a figure changes, it is corrected on the spot.</li>
+    <li><b>Sourced figures</b> — values from an official notice are kept apart from what was seen on site, and anything unverified is left out or marked as unconfirmed.</li>
     <li><b>Regular refreshes</b> — exchange rates daily, one new guide each day, and a weekly pass over places, fares and policies.</li>
-    <li><b>Reader corrections</b> — if what you saw on site differs, send it through the private feedback box in each hub.
-      We verify and fix it, and record the date of the fix.</li>
+    <li><b>Reader corrections</b> — if what you saw on site differs, send it through the private feedback box in each hub. It is verified, fixed and dated.</li>
   </ul>
+
+  <h4>Images and maps</h4>
+  <p>Lead images are either made for Field Note or openly licensed photographs with the source and licence credited in the caption.
+    Places without a usable photograph are described with figures and tables instead. Maps are built on OpenStreetMap, and where
+    external map tiles are blocked — in the mini app, for example — a pre-rendered static map takes over.</p>
 
   <h4>Disclaimer</h4>
   <p>Fares, exchange rates, opening hours, closing days and entry rules change without notice. Every figure on Field Note reflects the moment it was checked;
@@ -114,21 +129,21 @@ ABOUT_BODY = """<body>
   <h4>Advertising and affiliates</h4>
   <p>The site is supported by Google AdSense advertising and affiliate links to Klook and Trip.com. Ad slots and affiliate links are marked <b>AD</b>.
     Booking through an affiliate link never changes the price you pay; the site receives a commission. Advertising and affiliates do not affect
-    what a guide says or the order it says it in.</p>
+    what a guide says or the order it says it in, and the non-affiliate option is always given alongside.</p>
 
   <h4>Contact</h4>
   <p>Corrections, suggestions and partnership questions go through the <b>💬 private feedback</b> box at the bottom of each hub.
-    Messages reach only the operator, and are answered when a reply is needed.</p>
+    Messages reach only the operator, and the checked-on date of the guide is updated when a correction lands.</p>
   <div class="box">
     <p style="margin:0 0 8px"><b>Shortcuts</b></p>
-    <p style="margin:0"><a href="{SITE}/en/apps/china/xian-shanghai/">Xi'an &amp; Shanghai hub</a> ·
+    <p style="margin:0"><a href="{SITE}/en/apps/china/xian-shanghai/">China hub</a> ·
       <a href="{SITE}/en/apps/japan/kagoshima/">Kagoshima hub</a> ·
-      <a href="{SITE}/en/apps/china/xian-shanghai/guides/">39 China guides</a> ·
+      <a href="{SITE}/en/apps/china/xian-shanghai/guides/">73 China guides</a> ·
       <a href="{SITE}/en/apps/japan/kagoshima/guides/">13 Kagoshima guides</a></p>
   </div>
 </article>
 </main>{foot}
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"AboutPage","name":"About Field Note","url":"{SITE}/en/about/","description":"Field Note organizes travel and business information for Xi'an, Shanghai and Kagoshima into local, numbers-first notes. What it contains, how it is checked, disclaimer, advertising and contact.","inLanguage":"en","mainEntity":{{"@type":"Organization","name":"Field Note","url":"{SITE}/en/","description":"A site of practical travel and business information and calculators for Xi'an, Shanghai and Kagoshima.","areaServed":["Xi'an","Shanghai","Kagoshima"]}}}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"AboutPage","name":"About Field Note","url":"{SITE}/en/about/","description":"Field Note organizes travel and business information for Xi'an, Shanghai, Qingdao, Yantai and Kagoshima into local, numbers-first notes. What it contains, how it is checked, disclaimer, advertising and contact.","inLanguage":"en","mainEntity":{{"@type":"Organization","name":"Field Note","url":"{SITE}/en/","description":"Practical travel and business information and calculators for Xi'an, Shanghai, Qingdao, Yantai and Kagoshima.","areaServed":["Xi'an","Shanghai","Qingdao","Yantai","Kagoshima"]}}}}</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"{SITE}/en/"}},{{"@type":"ListItem","position":2,"name":"About","item":"{SITE}/en/about/"}}]}}</script>
 </body>
 </html>

@@ -1,0 +1,178 @@
+{
+  "sh-g-hidden": {
+    "more2": [
+      "A sensible shape for the Jing'an and Hongkou group is Yufo Temple at 09:00, Jing'an Temple at 10:30, lunch and coffee in the Jufuchang lanes, 1933 Laochangfang mid-afternoon, then Duolun Road and Tian'ai Road towards evening. It is four metro stops end to end and none of it costs an entrance fee.",
+      "For the Pudong and outskirts group, start at the China Art Museum at 10:00, eat in Pudong, and choose one of Qibao or Panlong for the late afternoon — Qibao in the morning if you want it quiet, Panlong at dusk when the canal lights come on."
+    ],
+    "faq_extra": [
+      ["Can I do both groups in one day?", "No — the river and the travel between them eat three hours. Pick one group per day."]
+    ]
+  },
+  "g-localwalk": {
+    "more2": [
+      "The walk works because each stop is a different kind of street: a converted market with a wall view, a lane of cafes, a stretch of the rampart, then a factory quarter. Keep the coffee stops short and the walking steady, and the four hours pass without a single ticket.",
+      "If you only have an afternoon, cut it to Laocaichang, Shuncheng Lane and the wall at sunset. That is two hours and the best light of the day."
+    ],
+    "faq_extra": [
+      ["Is there anywhere to sit?", "Cafes at Laocaichang and Taiyangmiaomen, and benches along Shuncheng Lane."]
+    ],
+    "check_extra": ["Battery for evening photos"]
+  },
+  "g-food": {
+    "more2": [
+      "If you have one evening, eat your way down Dapiyuan rather than the Muslim Quarter's main street: the same dishes, fewer tour groups, and prices that do not assume you have just got off a bus.",
+      "Yangrou paomo is a meal rather than a snack — order it first, tear the bread while you wait, and let everything else follow."
+    ],
+    "faq_extra": [
+      ["How much for a full dinner?", "¥40–70 a person across three or four stalls, without drinks."]
+    ],
+    "check_extra": ["Cash for the smallest stalls"]
+  },
+  "g-winter": {
+    "more2": [
+      "The practical winter rhythm is outdoor sight in the morning, museum or mall after lunch, and something lit after dark. Xi'an's sights are spread out, so plan two outdoor stops at most and put the rest indoors.",
+      "The city is at its quietest in January, which is the best time to see the warriors and the wall without crowds — at the cost of short days and cold hands."
+    ],
+    "faq_extra": [
+      ["Is the wall worth it in winter?", "Yes at sunset, but the wind on top is severe. Go up at 15:30 and come down by 17:00."]
+    ],
+    "check_extra": ["Thermal flask for hot water"]
+  },
+  "g-shopping": {
+    "more2": [
+      "Two things are worth carrying home from Xi'an: tea from a proper shop rather than a tourist street, and calligraphy supplies near the Beilin Museum, where brushes and ink are sold by people who use them.",
+      "Terracotta figures are the obvious souvenir and the quality varies wildly. The museum shop is the reliable choice; the market figures are cheaper and often painted badly."
+    ],
+    "faq_extra": [
+      ["Where is the cheapest souvenir street?", "Deep in the Muslim Quarter's lanes, two blocks in from the main road."]
+    ]
+  },
+  "g-luoyang": {
+    "more2": [
+      "The grottoes reward an early start twice over: the light comes from the east in the morning, and the tour groups arrive from Luoyang station around ten. Walking the west hill first and crossing to the east side later keeps you ahead of them.",
+      "If the day is clear, the walk from Xiangshan Temple back along the river is worth the extra twenty minutes."
+    ],
+    "faq_extra": [
+      ["Is the shuttle inside the site worth it?", "Yes — the gate to the ticket check is 20–25 minutes on foot and the shuttle saves it both ways."]
+    ],
+    "check_extra": ["Battery for the cave photographs"]
+  },
+  "g-scam": {
+    "more2": [
+      "Two habits prevent almost every problem: buy tickets only in the official WeChat account or on bmy.com.cn, and book every car through DiDi so the plate and the fare are recorded before you get in.",
+      "At the site itself, the staffed information desk left of Pit 1 is the only place to arrange a guide. Anyone outside offering a tour is running their own business."
+    ],
+    "faq_extra": [
+      ["Someone says the museum entrance has moved. What now?", "It has not. Walk to the North Gate; the only free shuttle runs to the Lishan garden."]
+    ],
+    "check_extra": ["Official account opened before leaving the hotel"]
+  },
+  "g-pay": {
+    "more2": [
+      "Set both wallets up before you fly, while you still have home Wi-Fi and a card that receives SMS. Verification, card linking and the first small payment are all easier to debug at home than at a night market counter.",
+      "If a payment fails in front of a queue, switch to cash and sort it out later; arguing with the terminal in a busy shop rarely ends well."
+    ],
+    "faq_extra": [
+      ["Do I need a Chinese bank account?", "No. A foreign card linked to Alipay or WeChat Pay is enough for almost everything."]
+    ],
+    "check_extra": ["Both wallets tested with a small payment"]
+  },
+  "g-hiddenxian": {
+    "more2": [
+      "The two that need bookings are also the two worth planning around: the Xi'an Museum releases tickets at 18:00 five days ahead, and the Shaanxi Archaeology Museum at 08:00. Set both alarms on the same evening and you have a free, quiet half of the day.",
+      "Everything else on this list is walk-in, which is why it works as a second visit rather than a first."
+    ],
+    "faq_extra": [
+      ["Is it all free?", "Most of it. Daming Palace's core and Banpo charge, and the two museums are free but booked."]
+    ]
+  },
+  "g-metro": {
+    "more2": [
+      "The five lines that matter cover almost every itinerary: 2 for the north station and the Bell Tower, 4 for the pagoda, 9 for the warriors, 14 for the airport, 8 to loop the city.",
+      "Buy the QR in Alipay before you reach the gate — the machines take coins and small notes, and at a busy station the queue is longer than the ride."
+    ],
+    "faq_extra": [
+      ["Is the 3-day pass good value?", "Only if you ride three or more times a day. Most sightseeing days do not."]
+    ],
+    "check_extra": ["Metro QR added before leaving the hotel"]
+  },
+  "g-exit": {
+    "more2": [
+      "Pack the power bank in the cabin bag the night before, not at the airport. Security in China is strict about it being accessible, and repacking at the belt delays everyone behind you.",
+      "If you bought tea or alcohol, put it in the hold with the receipt. Duty-free purchases must stay sealed if you are connecting."
+    ],
+    "faq_extra": [
+      ["Can I take a lighter home?", "No — lighters and matches are banned in both cabin and hold."]
+    ],
+    "check_extra": ["Bag packed for the security tray"]
+  },
+  "g-food": {
+    "more2": [
+      "Three dishes cover the essentials: yangrou paomo, biangbiang noodles and roujiamo. Add liangpi for something cold and sharp between them.",
+      "The Muslim Quarter is at its best before 18:00, when the stalls are working and the crowd has not arrived; Dapiyuan is better after seven."
+    ],
+    "faq_extra": [
+      ["Where do locals eat?", "Dapiyuan and Sajinqiao, not the main tourist street."]
+    ],
+    "check_extra": ["Small notes for street stalls"]
+  },
+  "g-tangnight": {
+    "more2": [
+      "Two hours is enough if you go one way: from the pagoda's north square south along the avenue, then back on the metro rather than retracing the crowd.",
+      "The best photographs come in the twenty minutes after the lights go on, before the sky turns black and the neon flattens everything."
+    ],
+    "faq_extra": [
+      ["Is the avenue free?", "Yes, all of it. Only the pagoda and the temple charge."]
+    ]
+  },
+  "g-museum": {
+    "more2": [
+      "The booking releases in one burst at 17:00 five days ahead, and the popular weekend slots go in a couple of minutes. Have the passport details typed in before the hour rather than during it.",
+      "If you miss it, the Xi'an Museum at the Small Wild Goose Pagoda is free, smaller and much easier to enter."
+    ],
+    "faq_extra": [
+      ["Can one account book for a family?", "Yes, up to the visitor limit, with each passport number entered."]
+    ],
+    "check_extra": ["Passport numbers saved in a note"]
+  },
+  "g-work": {
+    "more2": [
+      "The practical kit for a Xi'an business day is small: passport, company name and tax number in Chinese, a PDF of anything you need printed, and WeChat on the phone.",
+      "If a meeting runs long, move dinner rather than cancelling it — restaurants take bookings late in the evening and the walk from the wall to Dapiyuan is ten minutes."
+    ],
+    "faq_extra": [
+      ["Do I need cash for taxis?", "No, DiDi charges the app, but a little cash helps at small shops."]
+    ],
+    "check_extra": ["Company tax number in Chinese"]
+  },
+  "g-wall": {
+    "more2": [
+      "The loop is 13.7 km and the renting rules matter: a single bike is ¥45 for three hours, and overtime is charged by the ten minutes. Start at 15:30 in winter and the sunset arrives while you are on the western stretch.",
+      "If you only want the view, walk the South Gate to the West Gate stretch and come down — an hour, no bike, same light."
+    ],
+    "faq_extra": [
+      ["Can I rent near the station?", "Bike stations are at the gates; the South Gate has the largest choice."]
+    ],
+    "check_extra": ["Deposit in cash or Alipay"]
+  },
+  "g-outer": {
+    "more2": [
+      "The western day works as a loop: Qianling in the morning while the light is flat, lunch in Qianxian, then Famensi in the afternoon. A driver for the day costs ¥300–400 and saves two hours of bus changes.",
+      "For the southern mountains, pick one and start early. Nanwutai's steps ice over in winter, and Cuihuashan's lake is only safe to walk with spikes."
+    ],
+    "faq_extra": [
+      ["Can I do Qianling by train?", "Yes — a high-speed train to Qianxian takes 40 minutes, then a taxi."]
+    ],
+    "check_extra": ["Driver's return time agreed"]
+  },
+  "g-huashan": {
+    "more2": [
+      "Book the train before the cable car: trains from Xi'an North run from 06:26, and the 07:00 departure lines up with the 08:30 opening.",
+      "In winter, check whether the west cable car is running before you buy. If it is closed for inspection, the north car up and down is the only route."
+    ],
+    "faq_extra": [
+      ["Is there food on the mountain?", "Basic noodles and water at high prices; bring snacks from the city."]
+    ],
+    "check_extra": ["Cable car status checked the day before"]
+  }
+}

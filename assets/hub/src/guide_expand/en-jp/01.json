@@ -1,0 +1,302 @@
+{
+ "g-airport": {
+  "img": "airport",
+  "cap": "Stand 8 at Kagoshima Airport — the limousine bus needs no booking",
+  "more": [
+   "Kagoshima Airport is small enough that arrivals to bus takes ten minutes. Collect your bag, walk to stand 8, and the Nankoku and Kagoshima City buses alternate every ten minutes through the day. Buy the ticket at the stand or from the driver — cash, contactless card or Rapica. Suica does not work.",
+   "The fare is ¥1,500 to any stop: 38 minutes to Kagoshima-Chuo, 46 to Tenmonkan, 55 to the high-speed ferry terminal. If you are staying in Tenmonkan with light luggage, get off at Chuo and take the tram one stop rather than staying on the bus.",
+   "The first bus from the airport is 08:40 and the last 21:30. Departures marked ★ after 20:45 wait for the 22:10 landing, so a late arrival can still catch one if the flight is on time. If it slips, a taxi takes 30 to 40 minutes with a night surcharge.",
+   "Going out, the Tenmonkan bus leaves before the station. From Tenmonkan be at the stop 55 minutes before departure; from Chuo, 40 minutes is enough.",
+   "Baggage check-in closes thirty minutes before departure, and forty is safer at busy times. On the second floor of the terminal there is a free foot bath — twenty minutes there before a flight is well spent.",
+   "For a departure before 09:00, the 08:40 first bus is too late. Stay near the airport the night before or book a taxi; there are few airport hotels, so check early."
+  ],
+  "facts": [
+   [
+    "Airport → Chuo",
+    "about 38 min · ¥1,500"
+   ],
+   [
+    "Airport → Tenmonkan",
+    "about 46 min · ¥1,500"
+   ],
+   [
+    "First / last bus",
+    "08:40 / 21:30"
+   ],
+   [
+    "Payment",
+    "cash, contactless card, Rapica (no Suica)"
+   ],
+   [
+    "Baggage closes",
+    "30 minutes before departure"
+   ]
+  ],
+  "check": [
+   "Hotel in Tenmonkan or near Chuo",
+   "Rapica or cash ready",
+   "★ departures checked for night arrivals",
+   "55 min (Tenmonkan) or 40 min (Chuo) before departure",
+   "Early flight: move the night before"
+  ],
+  "tips": [
+   "Buy the ticket at the stand before boarding — queues at the machine are what make people miss the bus.",
+   "The second-floor foot bath is free and worth twenty minutes before security."
+  ],
+  "faq": [
+   [
+    "Is there a bus at 22:00?",
+    "The ★ services wait for the 22:10 arrival. If the flight is delayed, take a taxi."
+   ],
+   [
+    "Does it go to Tenmonkan directly?",
+    "Yes, 46 minutes at the same fare."
+   ],
+   [
+    "What about large luggage?",
+    "The hold is small; with two big cases a taxi is easier."
+   ]
+  ],
+  "replace": true
+ },
+ "g-budget": {
+  "img": "hotel-room",
+  "cap": "A business hotel in town — lodging is half of a four-day budget",
+  "more": [
+   "For four days and three nights, budget ¥72,000 per person excluding flights, about ₩590,000 at ¥100 = ₩820.10. That is ¥12,000 a night for three nights, ¥4,000 a day for food over four days, ¥9,000 transport, ¥7,000 entries and experiences and ¥4,000 of extras.",
+   "Adding a return flight from Seoul or Busan at ₩250,000–350,000 brings the total to ₩840,000–940,000. Including Yakushima adds the ferry or flight and a night, so ₩250,000–350,000 more.",
+   "Transport is where passes pay. Four or more tram rides in a day justifies the ¥700 day pass, and a day covering Sakurajima plus the city comes to ¥630 less on the ¥1,400 CUTE pass than on single tickets.",
+   "Food: keep lunch to a teishoku at ¥900–1,200 and spend on black pork at dinner, and the day comes in at ¥3,000. A convenience-store breakfast is ¥600–900.",
+   "Entry fees stay under ¥2,000 a day if you mix in the free sights — Shiroyama and Yunohira lookouts, Akamizu observatory, Ikeda Lake, Nagasakibana, Maruo Falls and the Takachiho farm are all free.",
+   "The classic first four-day combination is Sengan-en ¥1,600, ferry return ¥500, Island View day pass ¥500, Saraku ¥1,500, Tamatebako ¥900 and the City View day pass ¥700, which is ¥5,700. Adding Kirishima or two spots in Ijūin brings it to ¥6,000–7,000."
+  ],
+  "facts": [
+   [
+    "Lodging",
+    "¥12,000 × 3 = ¥36,000"
+   ],
+   [
+    "Food",
+    "¥4,000 × 4 = ¥16,000"
+   ],
+   [
+    "Transport",
+    "¥9,000"
+   ],
+   [
+    "Entries",
+    "¥7,000"
+   ],
+   [
+    "Total without flights",
+    "¥72,000 (about ₩590,000)"
+   ]
+  ],
+  "check": [
+   "Seasonal room rates",
+   "Tram pass and CUTE maths",
+   "Lunch as teishoku",
+   "Free sights mixed in",
+   "Flight added to the total"
+  ],
+  "tips": [
+   "Forty-seven of the eighty-one places are free; capping paid entries at two a day changes the budget.",
+   "Most of the cost is movement — bundle ferry, JR and taxis with passes."
+  ],
+  "faq": [
+   [
+    "What about two people?",
+    "A twin room brings lodging to ¥8,000–10,000 each; food is unchanged."
+   ],
+   [
+    "With Yakushima?",
+    "Add ₩250,000–350,000, mostly the crossing and a night."
+   ],
+   [
+    "How do I cut food further?",
+    "Convenience breakfast, teishoku lunch and one izakaya dinner is ¥3,000 a day."
+   ]
+  ],
+  "replace": true
+ },
+ "g-car": {
+  "img": "jp-tram",
+  "cap": "The tram covers the city — a rental car is not an option on a Korean licence",
+  "more": [
+   "The first decision in Kagoshima is the car, and the answer is simple: a Korean licence and the international permit issued with it do not allow you to drive in Japan. Japan recognises only 1949 Geneva Convention permits, and the Korean-issued one is not among them.",
+   "Unless you have converted to a Japanese licence, renting a car is not on the table. If someone in the party holds a Japanese licence or an accepted international permit, a car becomes convenient for them.",
+   "In town, the tram and City View bus are enough. Trams are a flat ¥200 with a ¥700 day pass and no parking to worry about; Sakurajima is a 15-minute ferry with a loop bus on the island.",
+   "Ibusuki and Ijūin go by the Ibusutama express and then bus or taxi; Ijūin is 40–50 minutes by bus from Ibusuki. Kirishima's core is reachable on the airport limousine and the shrine access bus, but Ebino plateau and Sogi Falls run a few buses a day, so a half-day taxi is the realistic option.",
+   "For the Osumi peninsula, cross on the Sakurajima ferry and take the Tarumizu bus, or use the Kagoshima–Nejime and Yamagawa–Nejime ferries. From Nejime to Cape Sata and Ogawa Falls is 30 to 60 minutes by car, so mix a bus tour with a taxi.",
+   "Everything essential is reachable without a car, but the travel time argues for three nights rather than two. Winter mountain roads ice over — if a car is involved, ask the rental company about winter tyres."
+  ],
+  "facts": [
+   [
+    "Korean licence",
+    "not valid in Japan"
+   ],
+   [
+    "City",
+    "tram ¥200 flat · ¥700 day pass"
+   ],
+   [
+    "Sakurajima",
+    "ferry plus Island View"
+   ],
+   [
+    "Ijūin",
+    "40–50 min by bus from Ibusuki"
+   ],
+   [
+    "Kirishima",
+    "airport limousine plus shrine bus"
+   ]
+  ],
+  "check": [
+   "Licences in the party",
+   "Tram pass maths",
+   "Kirishima bus times",
+   "Half-day taxi price",
+   "Winter tyres"
+  ],
+  "tips": [
+   "The Kirishima shrine access bus runs at 9:30, 12:30 and 14:30, with a 17:20 weekend service. If the times do not fit, take a taxi.",
+   "Buses around Nejime are sparse; booking a day tour is easier than stitching them together."
+  ],
+  "faq": [
+   [
+    "Is an international permit really not enough?",
+    "The Korean-issued one is not accepted in Japan; a Japanese licence or conversion is required."
+   ],
+   [
+    "Kirishima without a car?",
+    "The airport limousine and shrine bus cover the shrine and Maruo Falls."
+   ],
+   [
+    "How much is a half-day taxi?",
+    "Around ¥20,000 for four hours depending on the route — worth it for four people."
+   ]
+  ],
+  "replace": true
+ },
+ "g-food": {
+  "img": "jp-food",
+  "cap": "Black pork teishoku — in at 11:30 and there is no queue",
+  "more": [
+   "Kagoshima cooking starts with pork and ends with pork: black pork tonkatsu and shabu-shabu, pork-bone ramen, and kibinago from the sea. At lunch the teishoku is the value order.",
+   "Black pork tonkatsu sets run ¥1,800–2,800. Be inside before 11:30 and the queue is short; popular places need a weekend dinner booking. Shabu-shabu starts at two people, ¥2,500–4,000, and is better booked for the evening.",
+   "Kagoshima ramen is pork bone with charred onion on top, ¥800–1,000, and suits lunch. Satsumaage is fried fish cake at ¥500–800, eaten as a snack or with a drink.",
+   "Kibinago is a small herring served raw or fried for ¥600–1,200, common on izakaya menus, often with Sakurajima radish.",
+   "Tenmonkan's alleys and the basement of Amu Plaza at Chuo Station have the widest choice. Keep breakfast to a convenience store (¥600–900) and put the money into a black pork dinner.",
+   "On Yakushima, Ibusuki and the Osumi peninsula restaurants are few and many shut by 19:00. Use the hotel breakfast and eat dinner early near where you sleep."
+  ],
+  "facts": [
+   [
+    "Black pork tonkatsu",
+    "¥1,800–2,800"
+   ],
+   [
+    "Shabu-shabu",
+    "¥2,500–4,000 for two"
+   ],
+   [
+    "Kagoshima ramen",
+    "¥800–1,000"
+   ],
+   [
+    "Satsumaage",
+    "¥500–800"
+   ],
+   [
+    "Kibinago",
+    "¥600–1,200"
+   ]
+  ],
+  "check": [
+   "Lunch before 11:30",
+   "Weekend dinner booking",
+   "Convenience-store breakfast",
+   "Dinner before 19:00 on the islands",
+   "Small cash"
+  ],
+  "tips": [
+   "Tonkatsu queues shorten after 13:30 — a 14:00 lunch fits sightseeing better.",
+   "Some izakaya charge an otoshi seating fee; check the bill."
+  ],
+  "faq": [
+   [
+    "Any vegetarian options?",
+    "Few. Stick to udon, soba and tofu, and check speciality restaurants ahead."
+   ],
+   [
+    "Good with children?",
+    "Tonkatsu and udon are safe; ask for a less salty ramen."
+   ],
+   [
+    "What if I do not drink?",
+    "Shochu dominates, but non-alcoholic drinks and tea are everywhere."
+   ]
+  ],
+  "replace": true
+ },
+ "g-ibusuki": {
+  "img": "sandbath",
+  "cap": "Sand bathing — ten to fifteen minutes buried, then rinse indoors",
+  "more": [
+   "Ibusuki is 51 minutes on the Ibusutama express, a panoramic reserved-seat train with only three return trips a day. Seats open at 10:00 one month ahead and need booking. The fare is ¥1,170 plus ¥1,780 for the reserved express, ¥2,950 in total.",
+   "With a Kyushu Rail Pass the base fare is covered and you pay only the ¥1,780 reserved seat. For a single day trip individual tickets are cheaper; adding Kirishima by train makes the pass worthwhile.",
+   "Saraku is open 08:30–21:00 with reception until 20:00, and sand bathing reception pauses from 12:00 to 13:00 on weekdays. There are no bookings — you queue — and it closes for maintenance from 14 to 18 December.",
+   "The sand bath set is ¥1,500, the set with the large bath, yukata and towel is ¥2,100, and the bath alone ¥800. You lie in the sand for ten to fifteen minutes and rinse in the bath afterwards, about an hour in total.",
+   "Drink water beforehand, and check with a doctor if you have heart or blood-pressure conditions. The sand is hot: keep the towel over your face and your hands outside.",
+   "In the afternoon add Tamatebako onsen (09:30–19:30, closed Thursdays, ¥900), Nagasakibana or Ikeda Lake. The 15:07 train back is the last comfortable one, so put the sand bath in the morning."
+  ],
+  "facts": [
+   [
+    "Ibusutama",
+    "51 min · ¥2,950"
+   ],
+   [
+    "Saraku",
+    "08:30–21:00 · reception to 20:00"
+   ],
+   [
+    "Sand bath set",
+    "¥1,500"
+   ],
+   [
+    "Closed",
+    "14–18 December 2026"
+   ],
+   [
+    "Alternative",
+    "Yamagawa Sayuri ¥1,100"
+   ]
+  ],
+  "check": [
+   "Ibusutama seat booked a month ahead",
+   "Saraku closure checked",
+   "Sand bath in the morning",
+   "Water before bathing",
+   "The 15:07 train"
+  ],
+  "tips": [
+   "If Saraku is closed or the queue is long, switch to Yamagawa Sayuri: ¥1,100, closed Wednesdays.",
+   "Sayuri and Tamatebako are five minutes apart, with a ¥2,000 combined ticket for both."
+  ],
+  "faq": [
+   [
+    "Do I need to book?",
+    "Saraku takes no bookings; entry is in arrival order."
+   ],
+   [
+    "Can children do it?",
+    "Young children struggle with the heat — shorter, or the bath only."
+   ],
+   [
+    "What do I wear?",
+    "A yukata is provided; a rental inner layer stops it slipping."
+   ]
+  ],
+  "replace": true
+ }
+}

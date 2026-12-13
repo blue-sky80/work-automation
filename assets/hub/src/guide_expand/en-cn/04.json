@@ -1,0 +1,234 @@
+{
+  "sh-g-bund": {
+    "img": "sh-bund",
+    "cap": "The Bund — the half hour after sunset is the best of it",
+    "more": [
+      "The Bund is two layers, not one. There is the riverside promenade and there is the grid of streets behind it — Nanjing East Road, Zhouzhou Road and the lanes between the old banks. On a crowded evening, come off the water, walk a block inland to see the stone facades from behind, and rejoin the river further along. Two or three short walks work better than one continuous 1.5 km.",
+      "Arrive at 17:10. Sunset in December is 16:55, so the sky still holds colour, and around 17:30 the building lights come on as the water changes tone. By 18:00 the sky is black and your photographs lose their background, so aim for that thirty-minute window.",
+      "For the Lujiazui skyline, the north end near Waibaidu Bridge is quieter than the centre in front of the Peace Hotel, with a wider angle from the bridge rail. Tripods are sometimes restricted, so a small grip or mini tripod is safer.",
+      "From the water, the 45-minute cruise from Pier 16 runs with a winter evening fare of ¥120 between 26 November and 25 February; a 19:00–20:00 sailing catches both banks lit. If that is too much, the ¥2 ferry across to Lujiazui and a look back from the far bank is nearly as good.",
+      "Winter wind on the Bund is serious. The promenade funnels it, and it feels several degrees colder than the streets behind, so bring a scarf and gloves. Toilets are in the public facilities on the waterfront and in hotel lobbies nearby; check last trains at Nanjing East Road (Line 2) and Yuyuan (Line 10) before you settle in."
+    ],
+    "facts": [
+      ["December sunset", "about 16:55"],
+      ["Building lights", "around 17:30"],
+      ["Walk", "40 min return · 1 h 30 with photos"],
+      ["Cruise from Pier 16", "45 min · ¥120 in winter"],
+      ["Ferry", "¥2 across to Lujiazui"]
+    ],
+    "check": [
+      "Timings built around a 17:10 arrival",
+      "Scarf and gloves for the wind",
+      "Tripod rules checked",
+      "Cruise time booked",
+      "Last metro on Lines 2 and 10"
+    ],
+    "tips": [
+      "Walk from the southern Jingling Road pier north to Waibaidu Bridge and back, and you see the light change twice.",
+      "Cross on the ferry and walk the Lujiazui waterfront: the whole Bund facade is in front of you for almost nothing."
+    ],
+    "faq": [
+      ["Is there an entrance fee?", "The promenade is free. Only the cruise and the observation decks charge."],
+      ["When is the best time?", "Arrive thirty minutes before sunset and stay until the lights are fully on."],
+      ["What about rain?", "Rain thins the crowd and improves the photographs, but with wind it is bitterly cold."]
+    ]
+  },
+  "sh-g-disney": {
+    "img": "night-lights",
+    "cap": "In front of the castle at dusk — parade and lights overlap early",
+    "more": [
+      "Shanghai Disneyland sells dated tickets, and the price moves with the date. On the official December 2026 calendar, weekdays are ¥475, weekends ¥569, 24–26 December ¥539–599 and 31 December ¥689. Booking ten days ahead brings an early-bird discount of about ¥50, at the cost of a fixed date.",
+      "Entry is the QR in the official app. On an 08:30 opening, be at security by 07:30. Small amounts of food are allowed; glass bottles and strong-smelling food are not. Water up to 500 ml is fine and refill stations are inside.",
+      "The first hour has the shortest queues. Go Tron, then Soaring, then Guardians, take the 15:30 parade in front of the castle, and finish with the castle lighting and the night show. Watch live waits in the app and enter when a headline ride drops under thirty minutes.",
+      "Premier Access costs around ¥120 per ride and sells by date. On a busy day buy one or two rather than trying to buy the whole day. Strollers, wheelchairs and lockers are just inside the gate, with locations in the app.",
+      "Refunds are free until 23:59 seven days out, then ¥80 per ticket from six days to the day before, and nothing on the day. Rain stops some outdoor rides but does not trigger a refund, so bring a poncho and shift to indoor attractions."
+    ],
+    "facts": [
+      ["December weekday", "¥475"],
+      ["Weekend", "¥569"],
+      ["24–26 December", "¥539–599"],
+      ["31 December", "¥689"],
+      ["Refunds", "free 7 days out · ¥80 after"]
+    ],
+    "check": [
+      "Date prices checked in the official app",
+      "Early-bird window checked",
+      "At security by 07:30",
+      "Premier Access decision made",
+      "Poncho and power bank packed"
+    ],
+    "tips": [
+      "The parade is easier to see from the middle of the main street than in front of the castle. Claim a spot twenty minutes early.",
+      "After the night show the station fills at once. Leaving ten minutes early gets you the same train with room to stand."
+    ],
+    "faq": [
+      ["Can I buy on the day?", "Many dates sell out. Buy a dated ticket in the app in advance."],
+      ["Can I see it all with children?", "Three headline rides, the parade and the night show is a full day. Build in a nap."],
+      ["Can I bring food?", "Small amounts, yes; glass and strong-smelling food, no."]
+    ]
+  },
+  "sh-g-esim": {
+    "img": "esim-phone",
+    "cap": "Sort the data before you land — it decides how the day goes",
+    "more": [
+      "Shanghai has the same restrictions as Xi'an. On a mainland connection, KakaoTalk, Google, YouTube and Instagram do not open. If your eSIM routes through Hong Kong or Singapore, data leaves abroad and works without a VPN; mainland routing inherits the block.",
+      "Check both lines on the product page: mainland China covered, and no VPN needed. If only one appears, ask the seller which country the traffic routes through. On a business trip, check whether your company's security policy allows a VPN at all before you rely on one.",
+      "Data: maps, translation and photo uploads for two or three hours a day run 500 MB to 1 GB. Four days on 3 GB is comfortable, and video calls want 5 GB or more. A Hong Kong-routed 3 GB / 5 day product usually costs ₩10,000–15,000; mainland unlimited for five days runs ₩12,000–20,000.",
+      "Install before you leave Korea. On the mainland the app store and Google are unreachable and the profile is hard to re-download. Turn on data roaming and keep your Korean SIM on the voice line for SMS codes.",
+      "Hotel Wi-Fi is on the mainland network: Google and KakaoTalk fail, Alipay, WeChat and Amap work. Tether from the eSIM for laptop work, and test the connection thirty minutes before any meeting."
+    ],
+    "facts": [
+      ["Hong Kong-routed 3 GB / 5 days", "₩10,000–15,000"],
+      ["Mainland unlimited, 5 days", "₩12,000–20,000"],
+      ["Daily use", "500 MB–1 GB"],
+      ["When to install", "before leaving Korea"],
+      ["Video calls", "5 GB or more"]
+    ],
+    "check": [
+      "Routing country confirmed",
+      "Installed and activated before the flight",
+      "Voice line on the Korean SIM",
+      "Backup roaming arranged",
+      "Connection tested before meetings"
+    ],
+    "tips": [
+      "SIM counters at the airport charge more and take time to register your passport. An eSIM bought in advance skips the queue.",
+      "Maps and translation inside Alipay or WeChat cover most needs without extra apps."
+    ],
+    "faq": [
+      ["Do I need a VPN?", "With mainland routing, yes — and it must be installed before you fly."],
+      ["Does hotel Wi-Fi reach Google?", "Usually not. Do your work over the eSIM."],
+      ["What if I run out?", "Buy a local SIM at the airport or a convenience store, or switch on roaming."]
+    ]
+  },
+  "sh-g-french": {
+    "img": "sh-city",
+    "cap": "Plane-tree streets of the former French concession",
+    "more": [
+      "The former French concession is easier to remember as plane-tree streets than as an administrative district. Start at Shanghai Library on Line 10 and walk Wukang Road, Wukang Mansion, Anfu Road and Tianzifang — three kilometres, three hours with two coffee stops, four if you photograph everything.",
+      "Wukang Road keeps 1920s and 1930s apartment blocks and villas, with the mansion the obvious photo stop. The famous angle is from the bridge, in the middle of the road, so wait for the light. Anfu Road is cafes and independent shops; Tianzifang is a shikumen lane turned craft quarter.",
+      "Coffee is ¥30–45 and brunch around ¥90. Weekend afternoons from 14:00 to 17:00 mean a wait; weekday mornings and after 17:00 are calm. For coffee alone, use the takeaway window rather than queueing for a table.",
+      "These are homes, not a theme park. Keep voices low, do not photograph doorways at length, and stay off the bicycle lane. Rubbish goes in the shop bins.",
+      "In winter the plane trees are bare and the lanes look different, but there are fewer people and window seats are easier to find. Rain is no reason to cut the walk — the lanes under umbrellas are the attraction."
+    ],
+    "facts": [
+      ["Route", "3 km · 3 hours with two cafes"],
+      ["Coffee", "¥30–45"],
+      ["Brunch", "around ¥90"],
+      ["Quietest", "weekday mornings · after 17:00"],
+      ["Start", "Shanghai Library, Line 10"]
+    ],
+    "check": [
+      "Weekday morning if possible",
+      "Comfortable shoes",
+      "Cafe reservation checked",
+      "Photography etiquette",
+      "Winter layers"
+    ],
+    "tips": [
+      "Wukang Mansion photographs best from the opposite pavement, where the whole block fits. The bridge never empties.",
+      "Tianzifang is better after the lights come on. Split the day into a daytime walk and an evening return."
+    ],
+    "faq": [
+      ["Is there an entrance fee?", "None. You only pay in cafes and shops."],
+      ["Good with children?", "The lanes are narrow for a stroller; a carrier is easier."],
+      ["What if it rains?", "Cafes and shops make a half day of it."]
+    ]
+  },
+  "sh-g-hidden": {
+    "img": "china-garden",
+    "cap": "Shanghai beyond the Bund — temples, lanes and water towns",
+    "more": [
+      "These ten are spread across the city, so do not try them in one day. Split them into a Jing'an and Hongkou group (Yufo Temple, Jing'an Temple, the Jufuchang lanes, 1933, Duolun Road) and a Pudong and outskirts group (China Art Museum, Qibao, Panlong, Guangfulin). One group a day. Guangfulin is three hours return and will eat any day it joins."
+    ],
+    "facts": [
+      ["Jing'an Temple", "¥50 incense ticket · 07:30–17:00"],
+      ["Yufo Temple", "free · 08:00–16:30"],
+      ["1933 Laochangfang", "free · 09:00–22:00"],
+      ["China Art Museum", "free permanent collection · closed Monday"],
+      ["Qibao old town", "free · Qibao station on Line 9"]
+    ],
+    "check": [
+      "One district a day",
+      "Monday closure at the China Art Museum",
+      "Qibao and Panlong early or midweek",
+      "December sunset at 16:55",
+      "Metro exit numbers noted"
+    ],
+    "tips": [
+      "Qibao is quiet before 09:00; on a weekend afternoon the bridge is solid with people.",
+      "1933 Laochangfang photographs best between 14:00 and 17:00 when light falls through the concrete ramps."
+    ],
+    "faq": [
+      ["How many places in a day?", "Three or four. Beyond five, you spend the day travelling."],
+      ["With children?", "Qibao and Panlong Tiandi are easy walking with plenty to eat."],
+      ["On a rainy day?", "1933 and the China Art Museum are indoors and hold up well."]
+    ]
+  },
+  "sh-g-metro": {
+    "img": "metro-cn",
+    "cap": "Shanghai metro — get the exit number right and half the trip is solved",
+    "more": [
+      "Twenty lines, but visitors use three. Line 2 links Hongqiao airport, People's Square, Nanjing East Road, Lujiazui and Pudong airport. Line 10 runs from Hongqiao through Xintiandi, Yuyuan and Nanjing East Road. Line 1 connects People's Square and Shanghai station.",
+      "Fares are distance-based, ¥3–10. A 24-hour pass is ¥18 and a three-day pass ¥45, so four or more rides makes them pay. Gates take the Alipay Transport QR; station machines sometimes accept only ¥1 coins, which is why the app is easier.",
+      "People's Square is the big interchange for Lines 1, 2 and 8, with close to twenty exits — check your exit before you go down. Towards Pudong airport, some Line 2 trains require a change at Guanglan Road, so listen to the announcements.",
+      "Last trains generally run 22:30–23:30, earlier towards Pudong airport. For a late return, open DiDi as a backup and work out the street-level walk to the hotel. Avoid 08:00–09:00 and 18:00–19:00 with luggage."
+    ],
+    "facts": [
+      ["Lines", "20"],
+      ["Fare", "¥3–10 by distance"],
+      ["1-day / 3-day pass", "¥18 / ¥45"],
+      ["Main axes", "Lines 2, 10 and 1"],
+      ["Last trains", "generally 22:30–23:30"]
+    ],
+    "check": [
+      "Alipay → Transport → Shanghai → metro QR",
+      "Exit numbers checked",
+      "Pass worth it or not",
+      "Guanglan Road change towards Pudong airport",
+      "Last train time"
+    ],
+    "tips": [
+      "The wrong exit at People's Square adds ten minutes at street level. Follow the exit number in your map app exactly.",
+      "The maglev connects to Line 2 at Longyang Road, but needs its own ticket — buy it before the transfer."
+    ],
+    "faq": [
+      ["Do I need a transport card?", "No. The Alipay QR or a day pass is enough."],
+      ["Metro straight from the airport?", "Line 2 links both airports, with a change at Guanglan Road towards Pudong."],
+      ["What about luggage?", "Avoid rush hours and check lift locations at the big stations in your map app."]
+    ]
+  },
+  "sh-g-museum": {
+    "img": "museum",
+    "cap": "Shanghai Museum — East is free, the main building shows only the special exhibition",
+    "more": [
+      "Shanghai Museum is three buildings and the easiest to get wrong. The East building (1952 Century Avenue, Pudong) has the permanent collection, free, with no booking for individuals: 10:00–18:00, last entry 17:00, closed Tuesdays, entry with a passport at the B1 east door.",
+      "The main building on People's Square is given over from 9 July 2026 to 14 November 2027 to one ticketed exhibition on the Americas, at ¥135 for a dated ticket, ¥148 open, ¥74 concession. Hours 09:00–17:00, last entry 15:00, closed Mondays.",
+      "The Astronomy Museum at Lingang is ¥30, with the dome theatre a separate ¥40. Real-name bookings open at 09:30 seven days ahead and weekend slots go in minutes. It is fifteen minutes on foot from Dishui Lake on Line 16, and 1.5 to 2 hours from the centre. Closed Mondays, last entry 16:00.",
+      "Do not put all three in one day: East and the main building are forty minutes apart across the river, and the Astronomy Museum is two hours out. Choose one — East for a free, easy visit, the main building for the exhibition, the Astronomy Museum with children."
+    ],
+    "facts": [
+      ["East building", "free · closed Tuesday · last entry 17:00"],
+      ["Main building exhibition", "¥135–148 · closed Monday"],
+      ["Astronomy Museum", "¥30 · dome ¥40"],
+      ["Astronomy booking", "09:30, seven days ahead"],
+      ["Getting there", "Line 16 to Dishui Lake + 15 min walk"]
+    ],
+    "check": [
+      "East: passport, no booking",
+      "Main building: dated ticket",
+      "Astronomy: alarm at 09:30 seven days out",
+      "Monday and Tuesday closures kept apart",
+      "Travel time of 40 min to 2 hours"
+    ],
+    "tips": [
+      "Weekend Astronomy tickets vanish in minutes. Set the alarm and pre-fill the visitor details.",
+      "The East building entrance is at B1 on the east side; you have to walk around and down, so allow ten minutes."
+    ],
+    "faq": [
+      ["Does the East building need a booking?", "Not for individuals. Groups pre-book."],
+      ["When does the main building reopen?", "After the exhibition closes in November 2027, with a new schedule announced then."],
+      ["Best with children?", "The Astronomy Museum, though the journey makes it a half day."]
+    ]
+  }
+}

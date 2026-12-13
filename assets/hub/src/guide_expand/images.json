@@ -1,0 +1,226 @@
+{
+  "airport": {
+    "file": "airport.jpg", "w": 1100, "h": 733,
+    "cap_ko": "출국장에서 안내판을 확인하는 여행자 — 시간대에 따라 선택지가 달라집니다",
+    "alt_ko": "공항 출국장에서 짐을 끌고 안내판을 보는 여행자",
+    "cap_en": "Checking the boards in a departure hall — the right choice depends on the hour",
+    "alt_en": "A traveller with a suitcase looking at departure boards in an airport terminal"
+  },
+  "business-cn": {
+    "file": "business-cn.jpg", "w": 1100, "h": 733,
+    "cap_ko": "중국 사무실의 미팅 — 회의 장소가 숙소와 이동 시간을 정합니다",
+    "alt_ko": "중국 사무실에서 노트북과 서류를 두고 회의하는 네 사람",
+    "cap_en": "A meeting in a Chinese office — where it is decides where you stay",
+    "alt_en": "Four colleagues in a meeting around a table with notebooks and laptops"
+  },
+  "china-eat": {
+    "file": "china-eat.jpg", "w": 1100, "h": 733,
+    "cap_ko": "실내 푸드홀 — 메뉴판이 어려우면 사진과 손가락으로 주문합니다",
+    "alt_ko": "만두와 면 요리가 차려진 중국 실내 식당 카운터",
+    "cap_en": "An indoor food hall — a photo and a finger will do when the menu is all Chinese",
+    "alt_en": "Trays of dumplings and noodles at the counter of a Chinese food hall"
+  },
+  "taxi-cn": {
+    "file": "taxi-cn.jpg", "w": 1100, "h": 733,
+    "cap_ko": "택시·디디 — 핀을 정확히 찍고 번호판을 확인하는 것이 승차의 절반입니다",
+    "alt_ko": "밤 거리에 서 있는 흰색 택시와 운전자",
+    "cap_en": "Taxi or DiDi — dropping the pin precisely is half the ride",
+    "alt_en": "A white taxi waiting on a Chinese city street at night"
+  },
+  "china-garden": {
+    "file": "china-garden.jpg", "w": 1100, "h": 733,
+    "cap_ko": "겨울 연못과 정자 — 사람이 적은 시간대에 가장 조용합니다",
+    "alt_ko": "겨울 연못과 돌다리, 정자가 물에 비친 중국 정원",
+    "cap_en": "A garden pond in winter — quietest outside the midday rush",
+    "alt_en": "A Chinese classical garden pond with a stone bridge and a pavilion reflected in still water"
+  },
+  "esim-phone": {
+    "file": "esim-phone.jpg", "w": 1100, "h": 880,
+    "cap_ko": "여권·탑승권과 함께 챙기는 통신 준비 — 도착 전에 미리 설치해 두세요",
+    "alt_ko": "카페 탁자 위의 휴대폰과 여권, 커피잔",
+    "cap_en": "Data sorted before you fly — install it while the phone still has home Wi-Fi",
+    "alt_en": "A phone, passport and coffee cup on a cafe table"
+  },
+  "hotel-room": {
+    "file": "hotel-room.jpg", "w": 1100, "h": 733,
+    "cap_ko": "도시의 호텔 객실 — 위치와 조식 시간이 하루 동선을 바꿉니다",
+    "alt_ko": "창밖으로 도시가 보이는 호텔 객실",
+    "cap_en": "A city hotel room — location and breakfast hours shape the day",
+    "alt_en": "A hotel room with a desk and a window onto the evening city"
+  },
+  "island-ferry": {
+    "file": "island-ferry.jpg", "w": 1100, "h": 733,
+    "cap_ko": "섬으로 가는 페리 — 배 위에서 보는 능선이 그날의 하이라이트가 됩니다",
+    "alt_ko": "화산섬을 향해 항해하는 페리의 갑판",
+    "cap_en": "The ferry out — the ridge from the water is half the trip",
+    "alt_en": "The deck of a small ferry crossing a bay toward a volcano island"
+  },
+  "jp-food": {
+    "file": "jp-food.jpg", "w": 1100, "h": 880,
+    "cap_ko": "흑돼지 정식 — 점심은 11시 30분에 들어가면 기다리지 않습니다",
+    "alt_ko": "흑돼지 튀김과 밥, 된장국이 차려진 일본 정식",
+    "cap_en": "Black pork teishoku — go in at 11:30 and you will not queue",
+    "alt_en": "A Japanese set meal with black pork cutlet, rice and miso soup"
+  },
+  "jp-shop": {
+    "file": "jp-shop.jpg", "w": 1100, "h": 733,
+    "cap_ko": "공예품 가게 — 유리·흑당·차는 무게가 있어 마지막 날 사는 편이 낫습니다",
+    "alt_ko": "유리잔과 흑당, 차가 진열된 일본 공예품 가게",
+    "cap_en": "Craft shops — glass and jars are heavy, so buy them on the last day",
+    "alt_en": "Shelves of glassware and jars of brown sugar and tea in a Japanese craft shop"
+  },
+  "jp-tram": {
+    "file": "jp-tram.jpg", "w": 1100, "h": 733,
+    "cap_ko": "가고시마 시덴 — 시내는 200엔 균일, 1일권은 700엔입니다",
+    "alt_ko": "가고시마 시내를 달리는 노면전차",
+    "cap_en": "The Kagoshima tram — a flat ¥200 in the city, ¥700 for a day pass",
+    "alt_en": "A small green tram running along a quiet street in Kagoshima"
+  },
+  "kagoshima-volcano": {
+    "file": "kagoshima-volcano.jpg", "w": 1100, "h": 733,
+    "cap_ko": "사쿠라지마 — 시내 어디서나 보이는 화산이 이 도시의 기준점입니다",
+    "alt_ko": "바다 건너로 보이는 사쿠라지마 화산",
+    "cap_en": "Sakurajima — the volcano you can see from anywhere in town sets the scale of the day",
+    "alt_en": "Sakurajima volcano seen across the bay from a waterfront promenade"
+  },
+  "metro-cn": {
+    "file": "metro-cn.jpg", "w": 1100, "h": 733,
+    "cap_ko": "중국 지하철 승강장 — QR 한 장으로 개찰구를 통과합니다",
+    "alt_ko": "안전문 앞에서 열차를 기다리는 승객들",
+    "cap_en": "A Chinese metro platform — one QR code gets you through the gates",
+    "alt_en": "Passengers waiting behind platform safety doors as a metro train arrives"
+  },
+  "mountain": {
+    "file": "mountain.jpg", "w": 1100, "h": 733,
+    "cap_ko": "산길의 계단 — 오전에 오르고 오후에 내려오는 순서가 안전합니다",
+    "alt_ko": "소나무 사이로 이어지는 중국 산의 돌계단",
+    "cap_en": "Stone steps — climb in the morning, come down before the light goes",
+    "alt_en": "A steep stone stairway winding up a mountain through pine trees at sunrise"
+  },
+  "museum": {
+    "file": "museum.jpg", "w": 1100, "h": 733,
+    "cap_ko": "박물관 전시실 — 예약 시간에 맞춰 들어가면 두 시간이면 충분합니다",
+    "alt_ko": "조명 아래 청동기를 보는 관람객",
+    "cap_en": "A museum gallery — two hours is enough if you enter at your slot",
+    "alt_en": "A visitor looking at bronze vessels on lit plinths in a dim museum gallery"
+  },
+  "night-lights": {
+    "file": "night-lights.jpg", "w": 1100, "h": 733,
+    "cap_ko": "해가 진 뒤의 당풍 거리 — 조명이 켜지는 시간에 맞춰 도착하세요",
+    "alt_ko": "홍등이 켜진 당풍의 누각과 거리",
+    "cap_en": "A Tang-style street after dark — arrive as the lights come on",
+    "alt_en": "A Tang dynasty style street with wooden towers and red lanterns lit at night"
+  },
+  "onsen": {
+    "file": "onsen.jpg", "w": 1100, "h": 733,
+    "cap_ko": "노천온천 — 입욕 전 샤워와 수건 챙기기가 기본입니다",
+    "alt_ko": "김과 등불이 어린 일본 노천온천",
+    "cap_en": "An outdoor bath — shower first, and bring the small towel",
+    "alt_en": "Steam rising over dark stones at a traditional Japanese outdoor hot spring"
+  },
+  "pay-cn": {
+    "file": "pay-cn.jpg", "w": 1100, "h": 733,
+    "cap_ko": "QR 결제 — 알리페이·위챗페이 중 하나만 되어도 대부분 해결됩니다",
+    "alt_ko": "편의점 카운터에서 휴대폰 QR 결제를 하는 모습",
+    "cap_en": "QR payment — one working wallet is usually enough",
+    "alt_en": "A hand holding a phone showing a payment code toward a shop counter scanner"
+  },
+  "qd-beer": {
+    "file": "qd-beer.jpg", "w": 1100, "h": 733,
+    "cap_ko": "생맥주 한 잔 — 맥주거리는 저녁 6시 이후에 사람이 몰립니다",
+    "alt_ko": "생맥주와 해산물 꼬치가 놓인 탁자",
+    "cap_en": "A glass of draft — the beer street fills up after six",
+    "alt_en": "Glasses of golden draft beer and grilled seafood skewers on a wooden table"
+  },
+  "qd-coast": {
+    "file": "qd-coast.jpg", "w": 1100, "h": 733,
+    "cap_ko": "노성의 붉은 지붕 — 언덕에서 바다까지 한눈에 들어옵니다",
+    "alt_ko": "붉은 지붕이 이어지고 교회 첨탑이 보이는 칭다오 노성",
+    "cap_en": "Red rooftops of the old town, with the sea at the end of the hill",
+    "alt_en": "Red tile rooftops sloping down to the sea with a church spire in the distance"
+  },
+  "sandbath": {
+    "file": "sandbath.jpg", "w": 1100, "h": 880,
+    "cap_ko": "모래찜질 — 시오야 우미가 검역 여유분까지 계산해 예약하세요",
+    "alt_ko": "해변에서 모래에 묻혀 찜질하는 사람과 안내하는 직원",
+    "cap_en": "Sand bathing — book it with room in the day for the ferry back",
+    "alt_en": "A person buried in warm dark sand on a beach with an attendant nearby"
+  },
+  "seafood-market": {
+    "file": "seafood-market.jpg", "w": 1100, "h": 733,
+    "cap_ko": "수산시장 — 값과 무게를 눈으로 확인하고 주문하세요",
+    "alt_ko": "수조와 진열대에 해산물을 갖춘 시장",
+    "cap_en": "A seafood market — watch the scale and confirm the price first",
+    "alt_en": "Rows of tanks and stalls with crabs and shellfish in a wet market"
+  },
+  "sh-bund": {
+    "file": "sh-bund.jpg", "w": 1100, "h": 732,
+    "cap_ko": "와이탄의 저녁 — 해가 지고 조명이 켜지는 30분이 가장 좋습니다",
+    "alt_ko": "석조 건물과 강 건너 마천루가 함께 보이는 와이탄 산책로",
+    "cap_en": "The Bund at dusk — the half hour between sunset and full light-up is the best of it",
+    "alt_en": "Historic stone buildings along the Bund promenade with the skyline across the river"
+  },
+  "sh-city": {
+    "file": "sh-city.jpg", "w": 1100, "h": 733,
+    "cap_ko": "프랑스조계의 가로수길 — 평일 오전이 가장 한적합니다",
+    "alt_ko": "플라타너스 가로수 아래 자전거가 세워진 상하이 골목",
+    "cap_en": "Plane-tree streets of the former French concession — quietest on a weekday morning",
+    "alt_en": "A quiet plane-tree lined street with parked bicycles and small cafes in Shanghai"
+  },
+  "streetfood-cn": {
+    "file": "streetfood-cn.jpg", "w": 1100, "h": 733,
+    "cap_ko": "야시장 — 한 접시씩 나눠 먹어야 여러 가지를 맛볼 수 있습니다",
+    "alt_ko": "김이 오르는 포장마차가 이어진 중국 야시장",
+    "cap_en": "A night market — order one plate at a time to taste more",
+    "alt_en": "Steaming food stalls under red lanterns on a busy Chinese night market street"
+  },
+  "train-gate": {
+    "file": "train-gate.jpg", "w": 1100, "h": 733,
+    "cap_ko": "개찰구 — 여권 실명 확인 뒤 탑승 15분 전에 도착하세요",
+    "alt_ko": "여권으로 자동 개찰구를 통과하는 승객들",
+    "cap_en": "Ticket gates — passport check first, so be there 15 minutes before departure",
+    "alt_en": "Travellers scanning passports at automated gates in a Chinese station hall"
+  },
+  "train-hsr": {
+    "file": "train-hsr.jpg", "w": 1100, "h": 733,
+    "cap_ko": "고속철 역사 — 표에 적힌 역 이름을 먼저 확인하세요",
+    "alt_ko": "넓은 지붕 아래 짐을 끌고 걷는 승객들",
+    "cap_en": "A high-speed rail hall — check which station your ticket names before you leave",
+    "alt_en": "Travellers with luggage walking under a vast steel roof in a modern station concourse"
+  },
+  "wine": {
+    "file": "wine.jpg", "w": 1100, "h": 733,
+    "cap_ko": "와이너리 시음 — 이동 시간을 넣어 반나절로 잡으세요",
+    "alt_ko": "오크통과 와인잔이 있는 시음실",
+    "cap_en": "A winery tasting — budget half a day once travel is counted",
+    "alt_en": "Oak barrels along a stone wall and glasses of red wine in a winery tasting room"
+  },
+  "winter-city": {
+    "file": "winter-city.jpg", "w": 1100, "h": 733,
+    "cap_ko": "북방의 12월 — 바람막이 한 겹이 실내 난방과의 차이를 만듭니다",
+    "alt_ko": "두꺼운 외투를 입은 사람들이 걷는 겨울 거리",
+    "cap_en": "December in the north — one windproof layer makes the indoor heating bearable",
+    "alt_en": "People in long padded coats walking a northern Chinese street in winter"
+  },
+  "xian-bmy": {
+    "file": "xian-bmy.jpg", "w": 1100, "h": 732,
+    "cap_ko": "병마용 갱 — 개장 직후 1호갱부터 보면 사람이 가장 적습니다",
+    "alt_ko": "흙빛 갱 안에 늘어선 병마용 도용",
+    "cap_en": "The terracotta pits — start with Pit 1 at opening and you will have it almost to yourself",
+    "alt_en": "Rows of life-size terracotta warriors receding into a dim museum hall"
+  },
+  "xian-tower": {
+    "file": "xian-tower.jpg", "w": 1100, "h": 733,
+    "cap_ko": "종루 — 해가 진 뒤 30분이 사진과 눈으로 보기 모두 좋습니다",
+    "alt_ko": "조명이 켜진 종루와 아래로 흐르는 차량 불빛",
+    "cap_en": "The Bell Tower — the half hour after sunset suits both eyes and camera",
+    "alt_en": "A Chinese bell tower lit with warm floodlights at blue hour with traffic trails below"
+  },
+  "xian-wall": {
+    "file": "xian-wall.jpg", "w": 1100, "h": 733,
+    "cap_ko": "성벽 위 자전거길 — 13.7km 한 바퀴는 90분 안팎입니다",
+    "alt_ko": "성벽 위에서 자전거를 타고 가는 사람들",
+    "cap_en": "The wall cycle path — the 13.7 km loop takes about ninety minutes",
+    "alt_en": "Cyclists riding along the top of the Xi'an city wall at golden hour"
+  }
+}

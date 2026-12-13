@@ -925,8 +925,38 @@ def words_min(text):
     return max(1, round(n / 260))
 
 
+def load_guide_expand(lang, country):
+    """가이드 보강 데이터(대표 이미지·문단·FAQ) — 개별 페이지와 같은 원본."""
+    folder = os.path.join(SRC, "guide_expand", f"{lang}-{country}")
+    out = {}
+    if os.path.isdir(folder):
+        for name in sorted(os.listdir(folder)):
+            if not name.endswith(".json"):
+                continue
+            with open(os.path.join(folder, name), encoding="utf-8") as fh:
+                for gid, entry in json.load(fh).items():
+                    merged = out.setdefault(gid, {})
+                    for key, value in entry.items():
+                        if key in ("more", "more2", "facts", "facts_extra", "check", "check_extra",
+                                   "tips", "tips_extra", "faq", "faq_extra") and isinstance(value, list):
+                            merged[key] = (merged.get(key) or []) + value
+                        else:
+                            merged[key] = value
+    return out
+
+
+IMAGES_MANIFEST = os.path.join(SRC, "guide_expand", "images.json")
+
+
 def build_guides(raw, lang, country, cities):
     """guide entries with city attribution and category label."""
+    expand = load_guide_expand(lang, country)
+    try:
+        with open(IMAGES_MANIFEST, encoding="utf-8") as fh:
+            images = json.load(fh)
+    except (OSError, ValueError):
+        images = {}
+
     items = raw.get(f"{lang}-{country}", [])
     en_items = {g["id"]: g for g in raw.get(f"en-{country}", [])}
     ko_items = {g["id"]: g for g in raw.get(f"ko-{country}", [])}
@@ -954,7 +984,12 @@ def build_guides(raw, lang, country, cities):
             cat = tag.split("·")[-1].strip()
         elif tag:
             cat = tag.strip()
-        body = " ".join(g.get("paras") or [])[:700]
+        ex = expand.get(gid) or {}
+        paras = (g.get("paras") or []) + (ex.get("more") or []) + (ex.get("more2") or [])
+        body = " ".join(paras)[:700]
+        img_meta = images.get(ex.get("img", "")) or {}
+        img = "/assets/hub/img/" + img_meta["file"] if img_meta else ""
+        img_alt = img_meta.get(f"alt_{lang}", "") if img_meta else ""
         title = re.sub(r"\s+[—-]\s+(China|Japan|Kagoshima)\s*$", "", g["title"])
         summary = g["desc"] or (g.get("paras") or [""])[0][:160]
         summary = re.sub(r"\s*(중국|일본|가고시마|시안|상하이|칭다오|옌타이)?\s*실전 가이드\s*·.*$", "", summary).strip()
@@ -966,6 +1001,8 @@ def build_guides(raw, lang, country, cities):
             "title": title,
             "summary": summary,
             "body": body,
+            "img": img,
+            "imgAlt": img_alt,
             "page": "/" + g["page"].replace("index.html", ""),
             "date": (g.get("published") or "")[:7].replace("-", "."),
             "read": words_min(g["desc"] + " " + body),

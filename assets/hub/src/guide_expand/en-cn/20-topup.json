@@ -1,0 +1,222 @@
+{
+  "g-qd-business": {
+    "img": "business-cn",
+    "cap": "A Qingdao business trip — Korean firms cluster in Chengyang and Shibei",
+    "replace": true,
+    "more": [
+      "Qingdao has a large Korean business community, concentrated in Chengyang and Shibei, with Korean restaurants, marts and shops and some Korean-speaking staff. Line 1 reaches downtown in 40 minutes and the airport is 40 minutes by bus.",
+      "Exhibitions run at the Qingdao International Convention Centre and the Hongdao Expo Centre. During a big fair, hotel rates rise and taxis vanish, so stay near a Line 2 station.",
+      "Invoices are 发票: ask 可以开发票吗? before paying and give the company name and tax number. Pre-approve a corporate card for overseas use and most payment failures disappear.",
+      "If the meeting is in Chengyang, a Chengyang hotel saves the commute. If dinner is downtown, plan the day so the meeting comes first and the city in the evening.",
+      "Printing and interpreting are handled at hotel business centres. For urgent documents, send the PDF over WeChat and a nearby print shop turns it round in ten minutes.",
+      "With an hour spare, the pier and Zhongshan Road in the old town are close to most hotels — a walk with no transport attached."
+    ],
+    "facts": [
+      ["Chengyang and Shibei", "Korean firms and restaurants"],
+      ["Line 1", "40 minutes downtown"],
+      ["Exhibition halls", "Convention Centre, Hongdao Expo"],
+      ["Invoice", "company name and tax number"],
+      ["Airport", "40 minutes by bus"]
+    ],
+    "check": [
+      "Fair badge and registration",
+      "Company tax number",
+      "Corporate card permission",
+      "Hotel to venue distance",
+      "PDFs sent to print early"
+    ],
+    "tips": [
+      "Hotels near the convention centre sell out first during fairs — book as soon as the dates are fixed.",
+      "Chengyang has many Korean-speaking restaurants, which makes choosing a dinner venue easier."
+    ],
+    "faq": [
+      ["Airport to Chengyang?", "About forty minutes by taxi; buses run but are infrequent."],
+      ["What if I cannot get an invoice?", "Without a tax number you get a personal receipt. Get it before you fly."],
+      ["How do I arrange interpreting?", "A hotel business centre or local agency; send the materials ahead."]
+    ],
+    "more2": [
+      "Winter winds off the sea make the coast several degrees colder than the streets behind it. A windproof layer helps if you walk the waterfront after a meeting, and thin layers are better than one heavy shirt indoors.",
+      "Alipay is the easiest way to pay: link the corporate card and taxis, restaurants and convenience stores are covered, with 3% on amounts above ¥200. On a heavy entertaining day, work out the fee in advance.",
+      "With two hours after a meeting, the old town is closest. The pier to Zhongshan Road is forty minutes on foot, and moving on to dinner from there is easy."
+    ],
+    "faq_extra": [
+      ["Is staying in Chengyang inconvenient?", "If the meeting is there, it is easier. Downtown is 40 minutes on Line 1."],
+      ["Is it worth visiting outside fair season?", "Yes — the Korean restaurants and marts in Chengyang and Shibei run all year."]
+    ],
+    "check_extra": [
+      "Windproof jacket in winter",
+      "Card linked in Alipay"
+    ],
+    "tips_extra": [
+      "Start a business dinner at 18:00–19:00; after 20:00 the popular restaurants queue."
+    ]
+  },
+  "g-yt-zhifu": {
+    "more2": [
+      "Three paths climb Yantai Hill. The east entrance is the gentlest, the west has more steps but brings you close to the consulate buildings, and the lighthouse stands near the summit — go up at dusk and the harbour lights come on below.",
+      "Chaoyang Street and Suocheng are best once the lights are on, but in winter shops shut by 21:00, so eat first and walk afterwards.",
+      "Wind decides how you walk the coast. Binhai Square is sheltered by buildings; Moon Bay is open and feels much colder. In winter, take a car between them.",
+      "There is paid parking at the hill entrance that fills at weekends; by bus the stop is five minutes from the gate."
+    ],
+    "facts_extra": [
+      ["Lighthouse", "best at dusk"],
+      ["Chaoyang Street", "shops close by 21:00 in winter"],
+      ["Parking", "paid, at the entrance"]
+    ],
+    "check_extra": [
+      "East entrance for the gentler climb",
+      "Eat before the evening walk"
+    ],
+    "tips_extra": [
+      "Photograph the consulate buildings between 15:00 and 16:00 — mornings are backlit and the roofs go flat."
+    ],
+    "faq_extra": [
+      ["Do I need the lighthouse?", "The view is good but the stairs are many; the hilltop alone gives you the harbour."],
+      ["Is it walkable in rain?", "The stone gets slippery — cut it to the indoor shops on Chaoyang Street."]
+    ]
+  },
+  "g-yt-yangmadao": {
+    "more2": [
+      "The coast road starts right after the bridge. Clockwise puts the sea on your right and makes photography easier; anticlockwise brings the fishing villages first. On a bike, go clockwise.",
+      "Toilets are scarce on the island and there are almost no shops — buy water and snacks before crossing. Summer opens kiosks at the beaches; winter closes them.",
+      "Swimming is July and August only. Outside that, keep off the rocks: the tide range is large and people get cut off.",
+      "By car the road is narrow enough that you slow for oncoming traffic, and each beach has a small parking area."
+    ],
+    "facts_extra": [
+      ["Best direction", "clockwise, sea on the right"],
+      ["Facilities", "few shops on the island"],
+      ["Swimming", "July–August only"]
+    ],
+    "check_extra": [
+      "Water and snacks bought",
+      "Tide times checked"
+    ],
+    "tips_extra": [
+      "The hire shop at the bridge has the most bikes in the morning; by afternoon the choice is thin."
+    ],
+    "faq_extra": [
+      ["Are there restaurants?", "Seafood places in the fishing villages, though many close in winter — call ahead."],
+      ["How long is a hire?", "Usually two to three hours; late returns cost extra."]
+    ]
+  },
+  "g-yt-winter": {
+    "more2": [
+      "The winter wind comes straight off the Yellow Sea. The same temperature feels different on the coast and inland, so alternating outdoor and indoor stops makes the day bearable.",
+      "Winter is actually good for seafood: oysters and clams fatten up and the market is quiet enough to choose properly. Restaurants close early, so be inside by 20:00.",
+      "A bathhouse or an indoor market fills the afternoon and keeps you out of the wind; city bathhouses run around ¥100.",
+      "Snow makes the coast road slippery and delays buses — add thirty minutes on the way to the airport."
+    ],
+    "facts_extra": [
+      ["Winter seafood", "oysters and clams"],
+      ["Indoor option", "bathhouse about ¥100"],
+      ["Restaurants", "close around 20:00"]
+    ],
+    "check_extra": [
+      "Outdoor and indoor stops alternated",
+      "Thirty minutes extra to the airport in snow"
+    ],
+    "tips_extra": [
+      "Coastal light is best from 10:00 to 11:00; by afternoon it is backlit and faces go dark."
+    ],
+    "faq_extra": [
+      ["Is Penglai cold in December?", "Very windy — move between the pavilion interior and the Water City walls rather than standing."],
+      ["Do night markets run in winter?", "Nanhong Street runs mostly indoors with fewer stalls."]
+    ]
+  },
+  "g-yt-seafood": {
+    "more2": [
+      "Restaurants beside the market will cook what you buy, but some take only certain ingredients. Ask 可以加工吗? and confirm the per-plate charge before handing anything over.",
+      "Clams live or die on purging: choose a tank with clear water and clams opening and closing, and skip the dead ones. A crab should move its claws.",
+      "Winter oysters are the best of the year. Raw oysters come with lemon and a shot of baijiu, but if your stomach is delicate, take them cooked.",
+      "When you order at a restaurant, both the weight and the cooking charge appear on the bill — check that both are there."
+    ],
+    "facts_extra": [
+      ["Cooking agreed", "ask 可以加工吗?"],
+      ["Clams", "clear water, moving shells"],
+      ["Winter", "oyster season"]
+    ],
+    "check_extra": [
+      "Cooking accepted before buying",
+      "Both charges on the bill"
+    ],
+    "tips_extra": [
+      "Stalls deeper in the market are 20–30% cheaper; walk a full loop and compare before buying."
+    ],
+    "faq_extra": [
+      ["Can I eat it raw?", "Freshness decides; eat at a high-turnover stall."],
+      ["With children?", "Steamed and congee-style dishes are safest; order chilli separately."]
+    ]
+  },
+  "g-yt-nightmarket": {
+    "more2": [
+      "Nanhong Street is not only grilled seafood: noodle shops, dumplings, skewers and fruit stalls sit together, and eating across several stalls is the normal way to have dinner.",
+      "In winter outdoor tables disappear, so claim an inside seat early. Before 18:00 most places have room; after 19:00 you queue.",
+      "Yanda is student pricing with wider hygiene variation — the same rule applies: busy stalls, visible cooking.",
+      "Taxis are hard to find outside the markets. Walk to the main road, call a DiDi, and know the distance back to the hotel."
+    ],
+    "facts_extra": [
+      ["Nanhong Street", "mixed stalls"],
+      ["Seating", "before 18:00"],
+      ["Yanda", "student prices, variable hygiene"]
+    ],
+    "check_extra": [
+      "Inside seat by 18:00",
+      "DiDi called from the main road"
+    ],
+    "tips_extra": [
+      "Check whether skewers are priced per stick or per bundle — many are sold in bundles."
+    ],
+    "faq_extra": [
+      ["Can I eat outside in winter?", "Fewer tables, though some have heaters. Inside is better."],
+      ["Good with children?", "Nanhong Street has more seating and is quiet before 18:00."]
+    ]
+  },
+  "g-yt-business": {
+    "more2": [
+      "The development zone has wide roads and new hotels, which suits a business stay, but there is little to walk to in the evening and restaurants involve a car or the hotel.",
+      "If the fair is in Laishan, you travel from either district — ask the organiser whether a shuttle runs.",
+      "Korean-firm meetings often start after 10:00, break for a long lunch between 12:00 and 13:30, and resume after 14:30. Plan around that rhythm rather than against it.",
+      "Dinner is usually seafood; agree a budget in advance and collect the invoice."
+    ],
+    "facts_extra": [
+      ["Development zone", "new hotels, wide roads"],
+      ["Meetings", "from 10:00"],
+      ["Lunch", "12:00–13:30"]
+    ],
+    "check_extra": [
+      "Fair shuttle checked",
+      "Dinner budget agreed"
+    ],
+    "tips_extra": [
+      "Avoid 17:30–18:30 going into town from the development zone; thirty minutes becomes fifty."
+    ],
+    "faq_extra": [
+      ["Can I book a meeting room at the hotel?", "Most business centres have one — reserve the day before."],
+      ["What does a taxi cost?", "¥40–60 from the development zone to the centre."]
+    ]
+  },
+  "g-yt-city": {
+    "more2": [
+      "Coastal light changes through the day: mornings leave the sea backlit and bring out the roof colours, afternoons turn the water blue. For photographs, go in the afternoon.",
+      "Board buses at the front and often exit at the back; tap the Alipay QR at the front reader, with a flat ¥1–2 fare.",
+      "Binhai Square to the Fisherman's Wharf is forty minutes on foot with few cafes between, so carry water and use the park toilets.",
+      "The coast road jams in the evening. When you call a DiDi, drop the pin on the main road so the driver can reach you."
+    ],
+    "facts_extra": [
+      ["Photography", "afternoon better"],
+      ["Buses", "board at the front, ¥1–2"],
+      ["Binhai to the wharf", "40 minutes on foot"]
+    ],
+    "check_extra": [
+      "Water and toilets located",
+      "Pin dropped on the main road"
+    ],
+    "tips_extra": [
+      "Bus stop names are Chinese only — save them in a map app and show the screen to the driver."
+    ],
+    "faq_extra": [
+      ["What is the taxi flag fall?", "About ¥7, with city rides at ¥10–20."],
+      ["Can I use a shared bike?", "They exist, but the coast road is windy enough that I would not."]
+    ]
+  }
+}

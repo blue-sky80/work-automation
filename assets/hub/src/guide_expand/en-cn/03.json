@@ -1,0 +1,186 @@
+{
+  "g-night": {
+    "img": "night-lights",
+    "cap": "The pagoda quarter at seven — the half hour when the lights come on",
+    "more": [
+      "Plan the four hours as one direction: start inside the wall and finish in Qujiang. Bell Tower square at 17:00 for the last daylight, snacks in the Muslim Quarter by 17:30, dinner at Dapiyuan around 18:20, the South Gate at 19:10, Line 3 or 4 to the pagoda by 19:50, and Datang Everbright City from 20:20. At weekends the centre of the night city is packed from 20:00 to 21:00, so walk south from the pagoda square and the lights face you.",
+      "Decide the way home before you go. After 21:00 a DiDi takes ten to fifteen minutes to arrive, the last Line 2 train is around 23:00 and Lines 3 and 4 around 22:40. If you are staying inside the wall, keep the walk under twenty minutes and the last leg takes care of itself."
+    ],
+    "facts": [
+      ["Bell Tower square", "free · lit after sunset"],
+      ["Climbing the Bell Tower", "¥50"],
+      ["South Gate of the wall", "¥54 · closes 20:00"],
+      ["Datang Everbright City", "free · lights about 19:00–22:00"],
+      ["Music fountain", "19:00 and 21:00 Mar–Nov · off Dec–Feb"]
+    ],
+    "check": [
+      "Timings built back from a 17:00 start",
+      "Wall closes at 20:00",
+      "Last metro checked (Line 2 around 23:00)",
+      "Alipay QR ready",
+      "Winter: lights instead of the fountain"
+    ],
+    "tips": [
+      "Lanes off the Muslim Quarter's main street are 20–30% cheaper, and haggling is normal.",
+      "Anyone offering to take your photo usually wants paying. Wallet and phone in a front pocket."
+    ],
+    "faq": [
+      ["Is the fountain running in winter?", "No — it is shut from December to February to protect the pipes. Watch the lights and street performances instead."],
+      ["How long for both quarters?", "Four hours is enough, though climbing the wall adds thirty minutes."],
+      ["Is it too late for children?", "Around 20:00 the crowd is dense and carrying a child is hard. Finish by 19:00 instead."]
+    ]
+  },
+  "g-outer": {
+    "img": "china-garden",
+    "cap": "A day out of the city — one site, one to two hours each way",
+    "more": [
+      "One place a day is the rule. In the west, Qianling and Famensi pair into a single loop: leave at 07:30, Qianling in the morning, lunch, Famensi in the afternoon, back in the city around 19:00. The southern Qinling sites — Nanwutai, Cuihuashan, the wildlife park — each take a full day. Sunset is at 17:40 in December, so start descending from any mountain by 15:00.",
+      "If you go by DiDi, agree the return and waiting time with the driver up front; ¥300–400 buys a driver for the day. By bus, the last departure sets your schedule. Qinling roads can close after snow, so check the notice before leaving."
+    ],
+    "facts": [
+      ["Yuanjiacun", "free · 65 km northwest · 3–5 hours"],
+      ["Qianling", "¥80 in winter · 80 km northwest"],
+      ["Famensi", "¥58 in winter + ¥20 shuttle · 120 km west"],
+      ["Nanwutai", "¥25 in winter · 30 km south"],
+      ["Qinling wildlife park", "¥80 in winter · 25 km south"]
+    ],
+    "check": [
+      "Winter prices and hours confirmed",
+      "Day built back from a 15:00 descent",
+      "DiDi return and waiting agreed",
+      "Road closures checked after snow",
+      "Buddha relic dates at Famensi checked"
+    ],
+    "tips": [
+      "The Famensi relic is not always on display — it is shown in May and October only. If that is why you are going, check the month.",
+      "Qianling's monuments are spread out; the ¥20 shuttle saves a lot of walking."
+    ],
+    "faq": [
+      ["Can I go without a car?", "By bus and metro, with changes. One site is realistic, two are not."],
+      ["Best with children?", "The Qinling wildlife park, where a safari bus covers the predator zone."],
+      ["Can I hike in December?", "Yes, but ice is serious. Without spikes and gloves it is not worth it."]
+    ]
+  },
+  "g-pay": {
+    "img": "pay-cn",
+    "cap": "Paying by QR in a convenience store — no fee under ¥200",
+    "more": [
+      "When a payment fails, work through it in order. First the direction of the QR: showing your payment code and scanning the shop's code are different actions, and 扫我还是我扫你? (do I scan you or you scan me?) settles it. Second, the ¥200 line — above it the fee applies to the excess, which can look like a refusal.",
+      "Third, identity verification: limits are low until your passport is verified, then rise sharply. Fourth, your card issuer — the first payment often triggers an SMS check, and a slow reply cancels the payment. Fifth, the network. As a last resort draw small cash from an ATM and ask the hotel front desk about card payment."
+    ],
+    "facts": [
+      ["Up to ¥200", "no fee"],
+      ["Over ¥200", "3% on the excess"],
+      ["Before passport verification", "lower limit; much higher after"],
+      ["New WeChat Pay cards", "fee waiver promotions at times"],
+      ["Cash", "works in markets and temples, not on buses"]
+    ],
+    "check": [
+      "QR direction checked (付款码 vs 扫码)",
+      "Whether the total passes ¥200",
+      "Passport verification completed",
+      "Card issuer's overseas use and limit",
+      "Small cash and a backup card"
+    ],
+    "tips": [
+      "If the shop agrees, split a large payment into amounts under ¥200. It is the surest way to avoid the fee.",
+      "If a restaurant asks you to transfer to a personal WeChat, check the amount and the name — a personal QR is not the shop's."
+    ],
+    "faq": [
+      ["My card keeps being declined.", "Check Alipay → Me → Wallet → international cards, then your bank's overseas permission and limit."],
+      ["Is cash enough?", "Fine in restaurants and hotels, hard at stalls and in taxis. Draw small notes from an ATM."],
+      ["Who pays the fee?", "You do. ¥300 costs ¥9, ¥1,000 costs ¥30."]
+    ]
+  },
+  "g-entry": {
+    "img": "airport",
+    "cap": "Arrivals at T5 — fingerprints, interview, then check the stamp",
+    "more": [
+      "Three things trip people up at the border. Walking past the fingerprint and face registration desks straight to the interview; not keeping the arrival QR offline and trying to rebuild it without Wi-Fi; and counting the thirty visa-free days from the arrival date. Day one is the day after you enter, and a flight home on the last night is one cancellation away from overstaying — book it a day early."
+    ],
+    "facts": [
+      ["Visa-free stay", "30 days · until 31 Dec 2028"],
+      ["Counting", "the day after arrival is day one"],
+      ["Arrival card", "free online · one QR per entry"],
+      ["Xi'an international flights", "all at T5"],
+      ["T5 to the city", "Line 14, 06:04–22:24, ¥7–8"]
+    ],
+    "check": [
+      "Passport validity for the stay",
+      "Arrival QR saved offline",
+      "Return ticket and hotel booking to hand",
+      "Entry stamp checked",
+      "Cash over ¥20,000 to declare"
+    ],
+    "tips": [
+      "Copycat sites charge for the arrival card. The official one is free and the address has to be typed in directly.",
+      "A QR from a previous trip will not work. One card covers one entry."
+    ],
+    "faq": [
+      ["How many times can I enter visa-free?", "There is no current limit on entries or total days, but a stay beyond 30 days needs a visa."],
+      ["Does an emergency passport work?", "No. Only ordinary passports qualify for the waiver."],
+      ["I am staying with a friend.", "You must register the temporary address at a local police station within 24 hours."]
+    ]
+  },
+  "g-rail": {
+    "img": "train-gate",
+    "cap": "Passport gates — use the staffed lane if the machine will not read it",
+    "more": [
+      "The first wall at 12306 is not payment but passport verification. Your name must match the machine-readable line exactly, and if automatic matching fails a manual review takes three to five working days. If departure is close, verify in person with the original passport at a station ticket counter."
+    ],
+    "facts": [
+      ["Booking opens", "15 days ahead"],
+      ["Passport verification", "instant, or 3–5 working days manually"],
+      ["Refund", "free at 8+ days · 20% under 24 hours"],
+      ["Changes", "one per ticket"],
+      ["Xi'an stations", "North, Xi'an, and East"]
+    ],
+    "check": [
+      "Passport verification done",
+      "Name typed as on the MRZ",
+      "At the station 45–60 minutes early",
+      "Station name on the ticket checked",
+      "Company receipt method confirmed"
+    ],
+    "tips": [
+      "At Xi'an North, Line 2 arrives at the south square and Lines 4 and 14 at the north square. Crossing between them takes nearly twenty minutes.",
+      "Agencies add fees and restrict refunds. For several journeys, book direct on 12306."
+    ],
+    "faq": [
+      ["Do I need a paper ticket?", "No. The passport you booked with is the ticket, and you show it again at the arrival station."],
+      ["What if it is sold out?", "Join the 候补 waitlist and pay in advance; a cancellation is issued to you automatically."],
+      ["How do I book for a child?", "Children need real-name registration too. Book with their passport details."]
+    ]
+  },
+  "g-wechat-book": {
+    "img": "museum",
+    "cap": "A passport booking — the same passport gets you in",
+    "more": [
+      "Face verification is the usual dead end. WeChat's in-app face check still supports only mainland ID cards, so if the screen keeps returning to it, that mini program cannot be completed with a passport. Fall back to the official English site, Trip.com or Meituan, the ticket window, or a hotel front-desk booking.",
+      "Entry is by passport, not QR. At the terracotta army you lay the photo page on the scanner; at the City Wall QR entry was dropped in July 2026, so take the passport you booked with to a window, swap the booking for a paper ticket and enter with a face scan. Keep a QR screenshot only as a spare."
+    ],
+    "facts": [
+      ["Terracotta Army", "¥120 · 65,000 a day"],
+      ["Shaanxi History Museum", "free · released 17:00, five days ahead"],
+      ["Huaqing Palace", "¥120 · one per ID per day · valid two days"],
+      ["City Wall", "¥54 · QR entry dropped 1 July 2026"],
+      ["WeChat Pay fee", "3% above ¥200"]
+    ],
+    "check": [
+      "ID type switched to 护照",
+      "Name typed as on the MRZ",
+      "A number that receives SMS",
+      "Original passport carried",
+      "No-show blocks reviewed"
+    ],
+    "tips": [
+      "At the Shaanxi History Museum a saved 'visit plan' is not a booking — you must press reserve at 17:00.",
+      "Popular restaurants take remote numbers through Dianping. Before 11:30 or after 13:30 the wait is far shorter."
+    ],
+    "faq": [
+      ["Can I pay with a Korean number?", "Yes, though some mini programs still accept +86 only. Have another channel ready."],
+      ["Are cancellations refunded?", "At the terracotta army until the gate scan, in 3–5 working days. A no-show blocks you for 180 days."],
+      ["Can I enter the wall with a QR?", "No — since July 2026 you swap the booking for a paper ticket at the window with your passport."]
+    ]
+  }
+}
