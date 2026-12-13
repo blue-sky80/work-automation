@@ -1,0 +1,128 @@
+{
+ "g-exit": {
+  "more2": [
+   "The last hour before an international flight from Xi'an is mostly queue: check-in, security, exit immigration. Three hours ahead covers a slow evening and leaves time to eat after immigration, where the food is better than before it."
+  ]
+ },
+ "g-food": {
+  "more2": [
+   "If you have only one meal in Xi'an, make it yangrou paomo and eat it slowly — the bread softens as you go and the bowl changes halfway through. Ordering a second dish before finishing the first is how tables end up with cold food.",
+   "Two people can share one paomo and add a plate of liangpi, which keeps the table varied without over-ordering.",
+   "Dapiyuan is where locals eat on a weeknight, so the tables turn fast and nobody minds a short wait."
+  ],
+  "faq_extra": [
+   [
+    "Is street food safe to eat?",
+    "Choose stalls where the food is cooked in front of you and turnover is high; avoid anything sitting cold."
+   ]
+  ]
+ },
+ "g-localwalk": {
+  "more2": [
+   "The walk is at its best on a weekday afternoon when the lanes belong to residents rather than visitors. Bring cash for the small shops and keep an eye on the light: the wall is the last stop, and it closes at 20:00."
+  ]
+ },
+ "g-night": {
+  "more2": [
+   "Two hours is enough for the lights if you walk one direction only: from the Bell Tower into the Muslim Quarter, out at the South Gate, then a taxi or Line 2 to the pagoda. Retracing your steps is what makes the evening feel long."
+  ]
+ },
+ "g-qd-nightmarket": {
+  "more2": [
+   "The night markets are loudest between 19:00 and 21:00, which is also when the queues are longest. Going at 18:00 gets you a table and the first batch off the grill, and the food is better for it."
+  ]
+ },
+ "g-qd-snacks": {
+  "more2": [
+   "Breakfast in Qingdao is a market affair: dumplings, congee, pancakes and soy milk, eaten standing or on a low stool. Go before 09:00 while the griddles are hot and the regulars are still there."
+  ]
+ },
+ "g-shopping": {
+  "more2": [
+   "For gifts that survive the flight, buy tea and dried fruit rather than anything ceramic or liquid. The supermarket aisles near the hotel do the same job as the tourist shops at half the price."
+  ]
+ },
+ "g-tangnight": {
+  "more2": [
+   "The avenue is a walk, not a destination: enter at the north end by the pagoda and let the crowd carry you south. If it is too dense, step one street east and walk parallel — you still see the lights from an angle."
+  ]
+ },
+ "g-winter": {
+  "more2": [
+   "Winter days in Xi'an are short and dry, so the useful routine is one outdoor sight before lunch, a museum or market in the afternoon, and something lit after dark. Two outdoor stops a day is the realistic maximum."
+  ]
+ },
+ "g-yt-golf-onsen": {
+  "more2": [
+   "Allow the trip out and back: courses and springs sit outside the city and a DiDi back can take fifteen minutes to arrive. Agree a pickup time with the driver before you tee off, not after the round."
+  ]
+ },
+ "g-yt-penglai-go": {
+  "more2": [
+   "The return buses thin out after 18:00, so leave the pavilion by 15:30 if you want dinner in Zhifu. Within Penglai itself a taxi takes ten minutes and beats waiting for a bus."
+  ]
+ },
+ "g-yt-wine": {
+  "more2": [
+   "The Changyu museum is central and makes a good rainy-afternoon stop; the cellars are cool, so bring a light layer. Tastings come at the end of the tour, which means you should not plan to drive afterwards."
+  ]
+ },
+ "sh-g-french": {
+  "more2": [
+   "Walk Wukang Road before 11:00, when the cafes are opening and the pavements are clear. The lanes behind Anfu Road have the smaller shops, and the light through bare plane trees in winter is the reason to come in December."
+  ]
+ },
+ "sh-g-hidden": {
+  "more2": [
+   "Both routes work better as three or four stops than as a checklist. Pick the temple you want, one lane, one museum, and leave the rest — the city rewards wandering more than completion."
+  ]
+ },
+ "sh-g-metro": {
+  "more2": [
+   "The metro is the fastest way across Shanghai, but the exits decide how long the last hundred metres take. Note the exit number before you go underground; People's Square alone has close to twenty."
+  ],
+  "faq_extra": [
+   [
+    "Can I use one QR for two people?",
+    "No — one code per person, so each phone needs its own ticket or transport QR."
+   ]
+  ]
+ },
+ "sh-g-museum": {
+  "more2": [
+   "The East building needs only a passport, which makes it the easy choice on a rainy day when the Bund is empty. Allow two hours and go straight to the top floor, then work down."
+  ]
+ },
+ "sh-g-pay": {
+  "more2": [
+   "Set up Alipay at home, where you can fix a failed card verification with Wi-Fi and your bank's app. A small test payment before you fly saves the queue at a convenience store on the first night."
+  ]
+ },
+ "sh-g-rail": {
+  "more2": [
+   "Hongqiao is large enough that the exit matters: check the number in your map app before you surface. For a day trip, use the station lockers rather than dragging a case through a water town."
+  ],
+  "faq_extra": [
+   [
+    "Do I need to print the ticket?",
+    "No. Your passport is the ticket at the gate, and the same passport lets you out at the arrival station."
+   ]
+  ]
+ },
+ "sh-g-stay": {
+  "more2": [
+   "Two nights in Shanghai are best split by purpose: the Bund and the old town on one side of the river, Pudong or the concession on the other. A hotel between them, at People's Square, keeps both within twenty minutes."
+  ]
+ },
+ "sh-g-taxi": {
+  "more2": [
+   "Shanghai taxis are plentiful outside rush hour, and the fare is close to what the app quotes. The difference is the queue at airports; a DiDi pickup often costs one floor and five minutes more."
+  ],
+  "faq_extra": [
+   [
+    "Do taxis take cards?",
+    "Some do, but the app is simpler: DiDi charges the stored card and gives you a receipt."
+   ]
+  ]
+ }
+}
