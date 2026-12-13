@@ -103,7 +103,8 @@
         search: "장소·키워드 검색", clear: "지우기",
         views: { cat: "카테고리", area: "지역", grade: "등급", rate: "별점", name: "이름순" },
         all: "전체", free: "무료만",
-        browseHint: "그룹 이름을 누르면 그 목록이 펼쳐집니다.",
+        browseHint: "그룹 이름을 누르면 그 목록이 펼쳐지고, 아래 장소 목록은 카테고리별로 접혀 있습니다. 그룹을 누르면 그 장소들이 펼쳐집니다.",
+        expandAll: "모두 펼치기", collapseAll: "모두 접기",
         rate4: "★4 이상", rate3: "★3 이상",
         bookKlook: "클룩 예약", bookTrip: "트립닷컴 예약",
         detailMap: "위치", mapOpen: "지도 앱에서 열기",
@@ -325,7 +326,8 @@
         search: "Search places or keywords", clear: "Clear",
         views: { cat: "Category", area: "Area", grade: "Grade", rate: "Rating", name: "A–Z" },
         all: "All", free: "Free only",
-        browseHint: "Tap a group to open its list.",
+        browseHint: "Tap a group to open its filters. In the list below, each place group stays folded — tap one to open its places.",
+        expandAll: "Expand all", collapseAll: "Collapse all",
         rate4: "★4 and up", rate3: "★3 and up",
         bookKlook: "Book on Klook", bookTrip: "Book on Trip.com",
         detailMap: "Where it is", mapOpen: "Open in maps",
@@ -559,6 +561,8 @@
     state.grade = lsGet("grade", "all");
     state.rateMin = parseInt(lsGet("rateMin", "0"), 10) || 0;
     state.openGroup = "";        /* every filter list starts folded */
+    state.openGroups = {};       /* which place groups the reader opened (tab 04) */
+    state.grpSig = "";           /* the conditions those open groups belong to */
     state.q = lsGet("q", "");
     state.trans = lsGet("trans", "transit");
     /* tab 06 has two views: the dotted route map and the subway map */
@@ -1100,7 +1104,12 @@
         '<p class="tiny browse-hint">' + esc(T.places.browseHint) + "</p>" +
         '<div class="browse-lists" id="filterHost"></div>' +
       "</div>" +
-      '<div class="metabar"><span id="spotCount"></span><span class="tiny">' + (LANG === "en" ? "Dec 2026 prices · adult, one person" : "2026년 12월 요금 · 성인 1인") + "</span></div>" +
+        '<div class="metabar"><span id="spotCount"></span>' +
+          '<span class="grpbtns" id="grpBtns" hidden>' +
+            '<button type="button" class="btn sm" data-grp="open">' + esc(T.places.expandAll) + "</button>" +
+            '<button type="button" class="btn sm" data-grp="close">' + esc(T.places.collapseAll) + "</button>" +
+          "</span>" +
+          '<span class="tiny">' + (LANG === "en" ? "Dec 2026 prices · adult, one person" : "2026년 12월 요금 · 성인 1인") + "</span></div>" +
       '<div id="spotList"></div>' +
       '<div class="selbar" id="selBar"></div>' +
       klookCard();
@@ -1255,24 +1264,87 @@
     });
     host.innerHTML = html;
   }
+  /* ---------------------------------------------------------------- accordion list */
+  /* 200곳이 넘는 목록을 한 번에 펼쳐 두면 찾기가 어렵다(2026-12-13 요청). 그래서
+     카테고리·지역·등급으로 보는 목록은 그룹 머리만 늘어놓고, 머리를 누른 그룹만
+     장소 카드를 펼친다. 그룹 이름·개수는 지금 걸린 조건의 목록에서 매번 세므로
+     장소를 추가하면 개수도 저절로 따라온다. */
+  function spotGroupKey(p) {
+    if (state.view === "cat") return p.cat;
+    if (state.view === "area") return p.area;
+    if (state.view === "grade") return String(p.grade);
+    return "";
+  }
+  function spotGroupName(k) {
+    if (state.view === "cat") return catName(k);
+    if (state.view === "area") return areaName(k);
+    if (state.view === "grade") return D.grades[k] || (T.places.grade(k));
+    return "";
+  }
+  function spotGroupIcon(k) {
+    if (state.view === "cat") return catIcon(k);
+    if (state.view === "grade") return "★";
+    return "";
+  }
+  /* 검색어·필터·보기가 바뀌면 그 전에 접고 펼친 기억은 버린다 — 새 결과는
+     바로 보여야 하고, 같은 목록을 다시 그릴 때(동선 담기·별점)만 기억을 쓴다 */
+  function groupSig() {
+    return [state.view, state.q || "", state.cat, state.area, state.grade, state.rateMin].join("|");
+  }
+  function openGroupsRemembered(k) {
+    return Object.prototype.hasOwnProperty.call(state.openGroups, k) ? state.openGroups[k] : null;
+  }
+  function paintGroupButtons(grouped) {
+    var box = $("#grpBtns");
+    if (box) box.hidden = !grouped;
+  }
+  function setAllGroups(open) {
+    $$("#spotList details.spot-group").forEach(function (d) {
+      d.open = open;
+      state.openGroups[d.getAttribute("data-group-key")] = open;
+    });
+  }
   function renderSpots() {
     var host = $("#spotList");
     if (!host) return;
     var list = sorted(state.places.filter(matches));
-    var html = "", last = null;
-    list.forEach(function (p) {
-      var k = state.view === "cat" ? catName(p.cat) : state.view === "area" ? areaName(p.area) :
-        state.view === "grade" ? D.grades[p.grade] : null;
-      if (k && k !== last) {
-        var n = list.filter(function (x) {
-          return (state.view === "cat" ? catName(x.cat) : state.view === "area" ? areaName(x.area) : D.grades[x.grade]) === k;
-        }).length;
-        html += '<div class="grouplabel">' + esc(k) + '<span class="badge">' + n + "</span></div>";
-        last = k;
-      }
-      html += spotCard(p);
-    });
+    var grouped = state.view === "cat" || state.view === "area" || state.view === "grade";
+    var sig = groupSig();
+    if (state.grpSig !== sig) { state.grpSig = sig; state.openGroups = {}; }
+    var html = "";
+    if (grouped) {
+      /* 걸러 낸 목록에 실제로 있는 그룹만, 정렬된 순서대로 */
+      var keys = [], byKey = {};
+      list.forEach(function (p) {
+        var k = spotGroupKey(p);
+        if (!byKey[k]) { byKey[k] = []; keys.push(k); }
+        byKey[k].push(p);
+      });
+      var forceOpen = !!(state.q && state.q.trim()) || state.cat !== "all" ||
+        state.area !== "all" || state.grade !== "all" || !!state.rateMin;
+      keys.forEach(function (k) {
+        var remembered = openGroupsRemembered(k);
+        var open = remembered === null ? forceOpen : remembered;
+        html += '<details class="spot-group" data-group-key="' + esc(k) + '"' + (open ? " open" : "") + ">" +
+          '<summary class="grouplabel">' +
+            '<span class="gic" aria-hidden="true">' + esc(spotGroupIcon(k)) + "</span>" +
+            '<span class="gname">' + esc(spotGroupName(k)) + "</span>" +
+            '<span class="badge">' + byKey[k].length + "</span>" +
+            '<span class="caret" aria-hidden="true">▾</span>' +
+          "</summary>" +
+          '<div class="spot-group-body">' + byKey[k].map(spotCard).join("") + "</div></details>";
+      });
+    } else {
+      html = list.map(spotCard).join("");
+    }
     host.innerHTML = html || '<div class="emptyhint">' + T.places.empty + "</div>";
+    /* 접고 펼친 상태를 기억한다 — 다시 그려도 열어 둔 그룹은 열린 채로 남는다 */
+    $$("#spotList details.spot-group").forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        state.openGroups[d.getAttribute("data-group-key")] = d.open;
+      });
+    });
+    paintGroupButtons(grouped);
     $("#spotCount").textContent = T.places.count(list.length, state.places.length);
     paintSelBar();
     /* 평균 별점 배지(장소별 별점·후기 API) — fn-ratings.js 가 없으면 그냥 넘어간다 */
@@ -4329,7 +4401,7 @@
 
   function bindDoc() {
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open]") : null;
+      var t = e.target.closest ? e.target.closest("[data-grp],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open]") : null;
       if (!t) return;
       if (t.hasAttribute("data-fb-open")) { openFeedback(); return; }
       if (t.hasAttribute("data-mview")) { setMView(t.getAttribute("data-mview")); return; }
@@ -4354,6 +4426,7 @@
         return;
       }
       if (t.hasAttribute("data-amt")) { var am = $("#amount"); if (am) { am.value = t.getAttribute("data-amt"); paintMoney(); } return; }
+      if (t.hasAttribute("data-grp")) { setAllGroups(t.getAttribute("data-grp") === "open"); return; }
       if (t.hasAttribute("data-view")) {
         if (t.hasAttribute("data-group")) {
           var grp = t.getAttribute("data-group");

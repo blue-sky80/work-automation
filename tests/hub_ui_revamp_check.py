@@ -89,6 +89,27 @@ PROBE = """() => {
   };
 }"""
 
+# 장소 목록의 그룹 아코디언 상태 — 그룹 수·열림 여부·펼친 그룹 안의 카드 수
+GROUPS = """() => {
+  const gs = [...document.querySelectorAll('#spotList details.spot-group')];
+  const open = gs.filter(g => g.open);
+  const vis = e => !!(e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+  return {
+    groups: gs.length,
+    groupList: gs.map(g => ({k: g.dataset.groupKey, open: g.open,
+      n: g.querySelectorAll('.spot').length,
+      label: (g.querySelector('.grouplabel') || {}).innerText || '',
+      caret: !!g.querySelector('.grouplabel .caret'),
+      badge: (g.querySelector('.grouplabel .badge') || {}).textContent || ''})),
+    openKeys: open.map(g => g.dataset.groupKey),
+    cardsInOpen: open.reduce((a, g) => a + g.querySelectorAll('.spot-body, .spot-d').length, 0),
+    spotsInOpen: open.reduce((a, g) => a + g.querySelectorAll('.spot').length, 0),
+    visibleSpots: [...document.querySelectorAll('#spotList .spot')].filter(vis).length,
+    btns: document.querySelectorAll('#grpBtns [data-grp]').length,
+    btnsHidden: document.querySelector('#grpBtns') ? document.querySelector('#grpBtns').hidden : null
+  };
+}"""
+
 
 def open_page(b, base, path):
     ctx = b.new_context(viewport={"width": 390, "height": 844})
@@ -159,9 +180,66 @@ def run_ui(b, base, lang, country, path):
     page.wait_for_timeout(250)
     check(page.locator("#spotList .spot").count() == d["spots"], f"[{tag}] 카테고리 전체로 되돌리기")
 
-    # ② 이름순 — 실제로 정렬되는지 (페이지의 collation 으로)
+    # ② 목록은 카테고리별 아코디언 — 처음엔 접힘, 머리를 누르면 그 그룹만 펼쳐진다 (2026-12-13)
+    page.click('[data-view="cat"]')          # 필터 목록은 닫고 장소 목록만 본다
+    page.wait_for_timeout(250)
+    acc = page.evaluate(GROUPS)
+    check(acc["groups"] >= 3, f"[{tag}] 카테고리 그룹 {acc['groups']}개")
+    check(all(not g["open"] for g in acc["groupList"]), f"[{tag}] 그룹이 처음부터 펼쳐져 있다 {acc}")
+    check(acc["cardsInOpen"] == 0 and acc["spotsInOpen"] == 0, f"[{tag}] 접힌 그룹의 카드가 화면에 있다 {acc}")
+    check(sum(g["n"] for g in acc["groupList"]) == d["spots"], f"[{tag}] 그룹 개수 합계 {acc}")
+    check(acc["btns"] == 2, f"[{tag}] 모두 펼치기·접기 버튼 {acc['btns']}")
+    page.locator("#spotList details.spot-group > summary").first.click()
+    page.wait_for_timeout(250)
+    acc2 = page.evaluate(GROUPS)
+    check(acc2["openKeys"] == [acc["groupList"][0]["k"]], f"[{tag}] 그룹 하나만 펼쳐지지 않는다 {acc2['openKeys']}")
+    check(acc2["cardsInOpen"] == acc["groupList"][0]["n"],
+          f"[{tag}] 펼친 그룹의 카드 {acc2['cardsInOpen']} / {acc['groupList'][0]['n']}")
+    check(page.locator("#spotList details.spot-group").first.locator(".spot").first.is_visible(),
+          f"[{tag}] 펼친 그룹의 첫 카드가 안 보인다")
+    # 동선에 담아 다시 그려져도 열어 둔 그룹은 열린 채로 남는다
+    page.locator("#spotList details.spot-group").first.locator("[data-sel]").first.click()
+    page.wait_for_timeout(300)
+    acc3 = page.evaluate(GROUPS)
+    check(acc3["openKeys"] == [acc["groupList"][0]["k"]], f"[{tag}] 동선에 담은 뒤 그룹이 접혔다 {acc3['openKeys']}")
+    page.locator("#spotList details.spot-group").first.locator("[data-sel]").first.click()   # 되돌리기
+    page.wait_for_timeout(250)
+    # 머리를 한 번 더 누르면 접힌다
+    page.locator("#spotList details.spot-group > summary").first.click()
+    page.wait_for_timeout(250)
+    check(page.evaluate("() => document.querySelectorAll('#spotList details.spot-group[open]').length") == 0,
+          f"[{tag}] 그룹을 다시 눌러도 접히지 않는다")
+    # 모두 펼치기 / 모두 접기
+    page.click("#grpBtns [data-grp=open]")
+    page.wait_for_timeout(250)
+    check(page.evaluate("() => document.querySelectorAll('#spotList details.spot-group[open]').length") == acc["groups"],
+          f"[{tag}] 모두 펼치기")
+    page.click("#grpBtns [data-grp=close]")
+    page.wait_for_timeout(250)
+    check(page.evaluate("() => document.querySelectorAll('#spotList details.spot-group[open]').length") == 0,
+          f"[{tag}] 모두 접기")
+    # 검색어를 넣으면 결과가 바로 보이도록 펼쳐진다
+    page.click("#fabSearch")
+    page.wait_for_timeout(250)
+    page.fill("#search", "museum" if lang == "en" else ("박물관" if country == "cn" else "전망"))
+    page.wait_for_timeout(450)
+    acc4 = page.evaluate(GROUPS)
+    check(acc4["groups"] > 0 and all(g["open"] for g in acc4["groupList"]),
+          f"[{tag}] 검색 결과 그룹이 접혀 있다 {acc4['groupList']}")
+    check(acc4["visibleSpots"] > 0, f"[{tag}] 검색 결과 카드가 안 보인다 {acc4}")
+    page.click("#searchClear")
+    page.wait_for_timeout(350)
+    page.click("#qClose")
+    page.wait_for_timeout(200)
+    check(page.evaluate("() => document.querySelectorAll('#spotList details.spot-group[open]').length") == 0,
+          f"[{tag}] 검색을 지우면 다시 접힌다")
+
+    # 이름순 — 그룹 없이 전체 목록이 평탄하게 나온다
     page.click('[data-view="name"]')
     page.wait_for_timeout(300)
+    check(page.evaluate("() => document.querySelectorAll('#spotList details.spot-group').length") == 0,
+          f"[{tag}] 이름순에 그룹이 남아 있다")
+    check(page.evaluate("() => document.querySelector('#grpBtns').hidden"), f"[{tag}] 이름순에 펼치기 버튼이 보인다")
     ok_sort = page.evaluate("""() => {
         const names = [...document.querySelectorAll('#spotList .spot .spot-name')].map(b => b.textContent.trim());
         const loc = document.documentElement.lang === 'en' ? 'en-US' : 'ko-KR';
