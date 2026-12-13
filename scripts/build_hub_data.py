@@ -368,6 +368,11 @@ CAT_CN = [
     ("cafe", "카페·골목", "Cafés & lanes", "☕"),
     ("theme", "테마파크·가족", "Theme parks & family", "🎡"),
     ("outer", "근교·당일치기", "Day trips & nearby", "🚄"),
+    # 2026-12-13: 여행의 나머지 절반 — 먹고 자는 곳. 중국 4개 도시에는 아직
+    # 등록된 식당·숙소가 없어 목록에 칩이 뜨지 않지만(빌더가 실제 장소가 있는
+    # 분류만 그린다), 데이터를 더하면 그대로 목록에 나타난다.
+    ("food", "식당·맛집", "Food & Dining", "🍽️"),
+    ("stay", "숙소·호텔", "Stays & Hotels", "🏨"),
 ]
 CAT_JP = [
     ("volcano", "화산·자연", "Volcanoes & nature", "🌋"),
@@ -375,7 +380,12 @@ CAT_JP = [
     ("onsen", "온천·휴양", "Onsen & hot springs", "♨"),
     ("history", "역사·유적", "History & heritage", "🏯"),
     ("museum", "박물관·전시", "Museums & exhibits", "🏛"),
-    ("food", "미식·시장", "Food & markets", "🍽"),
+    # 2026-12-13: '미식·시장'을 식당 중심으로 정리하고 카페·숙소를 더했다.
+    # 시장·거리 성격이 강한 기존 4곳(덴몬칸 거리·미치노에키·마쿠라자키 어시장 등)은
+    # 그대로 food에 남는다 — 여행자가 '먹으러 가는 곳'이라는 점은 같다.
+    ("food", "식당·맛집", "Food & Dining", "🍽️"),
+    ("cafe", "카페·골목", "Cafés & Alleys", "☕"),
+    ("stay", "숙소·호텔", "Stays & Hotels", "🏨"),
     ("move", "교통·체험", "Transport & experiences", "⛴"),
 ]
 
@@ -430,8 +440,8 @@ def cat_cn(old, tags):
 
 
 def cat_jp(old, tags):
-    """one of the seven Kagoshima groups a place belongs in."""
-    if old in ("onsen", "food", "move"):
+    """one of the Kagoshima groups a place belongs in."""
+    if old in ("onsen", "food", "cafe", "stay", "move"):
         return old
     if old == "history":
         if _has(tags, "museum") and not _has(tags, "shrine", "statue", "tomb", "history"):

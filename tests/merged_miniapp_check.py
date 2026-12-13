@@ -3,7 +3,7 @@
 
 2026-12-11에 두 미니앱(중국 9bc2bc88…, 일본 ba76e2a2…)을 하나로 합치면서,
 중국 미니앱 페이지(mini-apps/xian-hub/index.html)가
-  - <title>에 두 나라 이름과 합계(446곳 · 가이드 84편)를 달고,
+  - <title>에 두 나라 이름과 합계(장소·가이드 수)를 달고,
   - 상단 국가 토글로 중국 ↔ 일본을 새로고침 없이 오가며,
   - 두 나라의 저장값(fn.hub.cn.* / fn.hub.jp.*)을 같은 페이지에서 각각 읽는지
 를 네트워크를 끊은 상태(앱과 같은 조건)에서 본다.
@@ -124,7 +124,8 @@ def main() -> int:
                 jpCountryKey: localStorage.getItem('fn.hub.jp.ko.country')
             })""")
             check(jp["country"] == "jp" and jp["body"] == "jp", f"일본 전환 실패: {jp}")
-            check(jp["spots"] == 81, f"일본 장소 81곳 아님: {jp['spots']}")
+            want_jp = len(json.loads((ROOT / "repo/assets/hub/data/ko-jp.json").read_text(encoding="utf-8"))["places"])
+            check(jp["spots"] == want_jp, f"일본 장소 {want_jp}곳 아님: {jp['spots']}")
             check(jp["overflow"] == 0, f"일본 가로 넘침: {jp['overflow']}")
             check(jp["jpCountryKey"] == "jp", f"일본 국가 저장값: {jp['jpCountryKey']}")
             check("가고시마" in jp["hero"] or "Kagoshima" in jp["hero"], f"일본 상단 제목: {jp['hero']!r}")

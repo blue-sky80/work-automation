@@ -2,7 +2,7 @@
 """Functional check of the English hubs: tabs, search, four view modes, ratings,
 planner, map pins, checklist, guides and deep links.
 
-    python3 tests/en_hub_check.py /en/apps/japan/kagoshima/ --places 81 --guides 13
+    python3 tests/en_hub_check.py /en/apps/japan/kagoshima/ --places 92 --guides 13
 """
 from __future__ import annotations
 

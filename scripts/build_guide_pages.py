@@ -1251,14 +1251,20 @@ PRIVACY_BODY = """
 """
 
 
-def build_about_page(guide_counts: dict[str, int]) -> str:
+def build_about_page(guide_counts: dict[str, int], place_counts: dict[str, int] | None = None) -> str:
     url = f"{SITE}/about/"
     total = sum(guide_counts.values())
+    place_counts = place_counts or {}
     body_text = ABOUT_BODY.replace("글 51편", f"글 {total}편").replace(
         "실전 가이드 38편</b>", f"실전 가이드 {guide_counts.get('china', 38)}편</b>"
     ).replace("가이드 13편</b>", f"가이드 {guide_counts.get('japan', 13)}편</b>").replace(
         "중국 가이드 38편", f"중국 가이드 {guide_counts.get('china', 38)}편"
-    ).replace("가고시마 가이드 13편", f"가고시마 가이드 {guide_counts.get('japan', 13)}편")
+    ).replace("가고시마 가이드 13편", f"가고시마 가이드 {guide_counts.get('japan', 13)}편"
+    )
+    # 장소 수도 데이터에서 읽는다 — 장소를 더해도 소개 글이 낡지 않게
+    if place_counts.get("japan"):
+        body_text = body_text.replace("가고시마 허브는 81곳과",
+                                      f"가고시마 허브는 {place_counts['japan']}곳과")
     desc = (
         "필드노트(Field Note)는 중국 시안·상하이·칭다오·옌타이와 일본 가고시마의 여행·출장 정보를 현지 기준 숫자로 정리한 "
         "사이트입니다. 담긴 내용, 정보 검증 원칙, 면책, 광고·제휴, 문의 방법을 안내합니다."
@@ -1455,9 +1461,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  ! 허브에 없는 옛 페이지: {child.relative_to(root)} (필요하면 직접 정리)", file=sys.stderr)
 
     counts = {r["key"]: len(r["guides"]) for r in regions}
+    places_n = {k: len(load_places(root, cc)) for k, cc in (("china", "cn"), ("japan", "jp"))}
     if not keys or "china" in counts or "japan" in counts:
         (root / "about").mkdir(parents=True, exist_ok=True)
-        (root / "about" / "index.html").write_text(build_about_page(counts), encoding="utf-8")
+        (root / "about" / "index.html").write_text(build_about_page(counts, places_n), encoding="utf-8")
         (root / "privacy").mkdir(parents=True, exist_ok=True)
         (root / "privacy" / "index.html").write_text(build_privacy_page(), encoding="utf-8")
         (root / "sitemap.xml").write_text(build_sitemap(regions, today, counts, root), encoding="utf-8")
