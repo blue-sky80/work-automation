@@ -542,6 +542,11 @@ footer.sitefoot{margin-top:24px;border-top:1px solid var(--line);padding:16px 0 
 footer.sitefoot p{margin:5px 0}
 footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);border:1px solid var(--red);border-radius:6px;padding:1px 5px;font-size:10.5px;margin-right:6px}
 .totop{position:fixed;right:14px;bottom:16px;z-index:30;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;box-shadow:var(--shadow)}
+/* phones: the top button shrinks into the corner and the picked bar keeps clear of it */
+@media (max-width:520px){
+  .totop{width:32px;height:32px;right:8px;bottom:10px;font-size:13px}
+  .selbar{padding-right:46px}
+}
 @media print{.fn-sticky,.fn-top,.totop{display:none}}
 @media (max-width:479px){.fn-sub{display:none}}
 @media (prefers-color-scheme: dark){
