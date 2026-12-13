@@ -889,7 +889,10 @@ def build_guide_page(
         extra_html += f"<p>{esc(str(p))}</p>"
     extra_html += facts_table((extra.get("facts") or []) + (extra.get("facts_extra") or []))
     extra_html += checklist_block((extra.get("check") or []) + (extra.get("check_extra") or []))
-    extra_html += tips_block((extra.get("tips") or []) + (extra.get("tips_extra") or []))
+    base_text = text_of(base_html)
+    tips = [t for t in (extra.get("tips") or []) + (extra.get("tips_extra") or [])
+            if text_of(str(t))[:18] not in base_text]
+    extra_html += tips_block(tips)
     extra_html += faq_block((extra.get("faq") or []) + (extra.get("faq_extra") or []))
     guide_for_nearby = dict(guide)
     guide_for_nearby["_extra_text"] = (extra.get("more") or []) + (extra.get("more2") or [])
