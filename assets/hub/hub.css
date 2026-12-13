@@ -277,7 +277,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .grouplabel .badge{margin-left:auto;font-weight:700}
 .emptyhint{padding:16px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:12.5px}
 .selbar{position:sticky;bottom:0;z-index:20;margin-top:10px;border:1px solid var(--line);border-radius:12px;
-  background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(8px);padding:9px 11px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+  background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(8px);padding:9px 11px;display:flex;gap:8px;align-items:center;
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;box-shadow:var(--shadow)}
+.selbar::-webkit-scrollbar{display:none}
+.selbar > span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selbar .btn{flex:none}
 .selbar b{font-family:var(--mono);font-size:13px;color:var(--red2)}
 .opt{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:start;padding:6px 0;border-top:1px dashed var(--line);font-size:12.5px;cursor:pointer}
 .opt:first-child{border-top:0}
@@ -572,7 +576,7 @@ footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);
 @media (max-width:359px){.airrow{grid-template-columns:1fr;gap:4px}.airrow .arrow{display:none}}
 
 /* ---------- 대면 통역기 + 플로팅 장소 검색·의견 (한 곳에 모은 dock) ---------- */
-.fabdock{position:fixed;right:12px;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:32;
+.fabdock{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:32;
   display:flex;flex-direction:column;align-items:flex-end;gap:7px;max-width:calc(100vw - 24px)}
 /* a modal (place card, station card, interpreter, feedback) owns the screen while it is open */
 #app:has(dialog[open]) .fabdock{display:none}
