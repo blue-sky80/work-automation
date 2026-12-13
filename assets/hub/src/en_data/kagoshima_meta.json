@@ -3,7 +3,7 @@
  "cityName": "Kagoshima",
  "hubTitle": "Kagoshima Travel & Business Hub",
  "local": "鹿児島 旅帖",
- "lead": "Sakurajima, Ibusuki's sand baths, Kirishima and the Satsuma coast. 81 places with 2026 prices and hours, a yen budget sheet, a course planner, a route map and 13 field guides — checked on the ground.",
+ "lead": "Sakurajima, Ibusuki's sand baths, Kirishima and the Satsuma coast. 103 places with 2026 prices and hours, a yen budget sheet, a course planner, a route map and 14 field guides — checked on the ground.",
  "currency": {
   "code": "JPY",
   "symbol": "¥",
@@ -516,6 +516,19 @@
    "places": [
     "tenmonkan",
     "ferry"
+   ]
+  },
+  {
+   "id": "g-stay-areas",
+   "tag": "Stay",
+   "title": "Where to stay in Kagoshima: Chuo Station, Tenmonkan, Ibusuki or Kirishima",
+   "summary": "Station-side from ¥10,400, Tenmonkan from ¥7,800, Ibusuki from ¥23,374 with two meals — and how the airport bus, the tram and the rail passes decide it.",
+   "body": "Kagoshima is small enough that the area you sleep in decides your day. Chuo Station puts the trains and the airport bus at the door; Tenmonkan puts dinner on foot; Ibusuki and Kirishima exist for an onsen night. The tram runs a flat ¥200, so the station and the downtown are seven minutes apart and either choice works.",
+   "places": [
+    "kg-jrkyushu-hotel",
+    "kg-richmond-tenmonkan",
+    "kg-ibusuki-royal",
+    "senganen"
    ]
   }
  ],

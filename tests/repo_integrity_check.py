@@ -32,9 +32,9 @@ ADS_CLIENT = "ca-pub-6474545957773014"
 HUBS = [
     # (route, lang, country, places, guides)
     ("apps/china/xian-shanghai", "ko", "cn", 365, 71),
-    ("apps/japan/kagoshima", "ko", "jp", 92, 13),
+    ("apps/japan/kagoshima", "ko", "jp", 103, 14),
     ("en/apps/china/xian-shanghai", "en", "cn", 365, 71),
-    ("en/apps/japan/kagoshima", "en", "jp", 92, 13),
+    ("en/apps/japan/kagoshima", "en", "jp", 103, 14),
 ]
 
 FAILS: list[str] = []
@@ -102,8 +102,8 @@ def check_pages() -> None:
         for target in ("china/xian-shanghai/", "japan/kagoshima/"):
             ck(f"A {rel} 링크 {target}", bool(re.search(rf'href="[^"]*{re.escape(target)}"', s)))
 
-    # 옛 숫자가 남아 있지 않은지(통합 전 485/404/204/103/101곳)
-    stale = re.compile(r"(485|404|204|103|101)\s*(곳|places)")
+    # 옛 숫자가 남아 있지 않은지(통합 전 485/404/204/101곳 — 103은 2026-12-14 이후 가고시마 현재 값)
+    stale = re.compile(r"(485|404|204|101)\s*(곳|places)")
     for rel in [r for r in pages] + [f"{h[0]}/index.html" for h in HUBS]:
         s = read(ROOT / rel)
         found = sorted({m.group(0) for m in stale.finditer(s)})
@@ -227,7 +227,7 @@ def check_mini() -> None:
            f"중국·일본 여행·출장 허브 — {len(cn['places'])+len(jp['places'])}곳 · 가이드 {len(cn['guides'])+len(jp['guides'])}편")
         eq("D 미니앱 중국 장소", len(embedded(s, "hub-data")["places"]), 365)
         eq("D 미니앱 중국 가이드", len(embedded(s, "hub-data")["guides"]), len(cn["guides"]))
-        eq("D 미니앱 일본 장소", len(embedded(s, "hub-data-2")["places"]), 92)
+        eq("D 미니앱 일본 장소", len(embedded(s, "hub-data-2")["places"]), 103)
         eq("D 미니앱 일본 가이드", len(embedded(s, "hub-data-2")["guides"]), len(jp["guides"]))
         b = boot(s)
         eq("D 미니앱 offline", b.get("offline"), True)
