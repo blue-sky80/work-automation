@@ -18,6 +18,9 @@ ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "assets", "hub", "data")
 SITE = "https://opennoteworks.com"
 ADS = "ca-pub-6474545957773014"
+# 장소별 별점·후기 API (Apps Script 웹 앱) — assets/hub/fn-ratings.js 가 읽고 쓴다
+RATINGS_ENDPOINT = ("https://script.google.com/macros/s/"
+                    "AKfycbzy6eb42LvUh2YarVsm6QoyMSWhsAqdO-P7jXxKmnFD6aci2KCC1sX_eEVniyARH-BZ/exec")
 
 ROUTES = {
     ("ko", "cn"): "/apps/china/xian-shanghai/",
@@ -54,7 +57,7 @@ LABELS = {
 def asset_version():
     """short fingerprint of the shared engine, so a rebuilt page never serves a cached hub.js"""
     h = hashlib.sha1()
-    for name in ("hub.js", "hub.css", "manual.js"):
+    for name in ("hub.js", "hub.css", "manual.js", "fn-ratings.js"):
         with open(os.path.join(ROOT, "assets", "hub", name), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:8]
@@ -170,11 +173,21 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
         engine = f"<script>{manual_js}</script>\n<script>{js}</script>"
     else:
         engine = (f'<script src="/assets/hub/hub.js?v={asset_version()}" defer></script>')
+    # 장소별 별점·후기: 엔드포인트를 먼저 알려 주고 클라이언트를 engine 뒤에 붙인다.
+    # 미니앱은 밖에서 아무것도 불러올 수 없으므로 소스를 그대로 인라인한다.
+    ratings_js = open(os.path.join(ROOT, "assets", "hub", "fn-ratings.js"), encoding="utf-8").read()
+    # 인라인할 때는 소스 안의 <\/script> (설명 주석에 들어 있다)가 태그를 닫지 않게 막아 둔다
+    ratings_js = ratings_js.replace("</script", "<\\/script")
+    ep_tag = f"<script>window.FN_RATINGS_ENDPOINT='{RATINGS_ENDPOINT}';</script>\n"
+    if mini:
+        ratings = ep_tag + f"<script>{ratings_js}</script>\n"
+    else:
+        ratings = ep_tag + '<script src="/assets/hub/fn-ratings.js?v=%s" defer></script>\n' % asset_version()
     # every page now carries the pre-flight manual (top of tab 02); hub.js draws it when it is loaded
     manual = f"<script>{manual_js}</script>\n" if mini else '<script src="/assets/hub/manual.js?v=' + asset_version() + '" defer></script>\n'
     scripts = (f'<script id="hub-data" type="application/json">{payload}</script>\n'
                f'<script id="hub-data-2" type="application/json">{op}</script>\n'
-               f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + mjs + engine)
+               f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + mjs + engine + ratings)
 
     items = ",".join(json.dumps({"@type": "ListItem", "position": i + 1, "name": p["name"]}, ensure_ascii=False)
                      for i, p in enumerate(d["places"][:60]))

@@ -1246,6 +1246,8 @@
     host.innerHTML = html || '<div class="emptyhint">' + T.places.empty + "</div>";
     $("#spotCount").textContent = T.places.count(list.length, state.places.length);
     paintSelBar();
+    /* 평균 별점 배지(장소별 별점·후기 API) — fn-ratings.js 가 없으면 그냥 넘어간다 */
+    if (window.FN_RATINGS) FN_RATINGS.refresh();
   }
 
   /* ---------------------------------------------------------------- floating search */
@@ -1475,7 +1477,10 @@
     /* a partner opened from the list starts at the top of the new record */
     var body = $("#placeDlgBody");
     if (body) body.scrollTop = 0;
+    /* 장소별 별점·후기 API 가 이 팝업의 평균 배지를 붙일 수 있게 장소 id 를 남긴다 */
+    dlg.setAttribute("data-fn-place", p.id);
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    if (window.FN_RATINGS) FN_RATINGS.refresh();
   }
   function mapLink(p) {
     if (D.meta.key === "jp") {
