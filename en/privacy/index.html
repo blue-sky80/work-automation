@@ -151,6 +151,34 @@ figure{margin:0 0 16px}
 .btn:hover{text-decoration:none; background:var(--red2)}
 .btn.ghost{background:transparent; border:1px solid var(--line); color:var(--red2)}
 .btn.ghost:hover{border-color:var(--red); background:var(--card2)}
+/* 제휴 배너: 리본기프트 (광고) — 본문·CTA 아래, 푸터 바로 위 */
+.fnad{margin:26px auto 0; width:100%; max-width:780px; padding:0 18px}
+.fnad-in{display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:14px;
+  background:linear-gradient(180deg,var(--card),var(--card2)); color:var(--ink); text-decoration:none;
+  transition:border-color .15s ease}
+.fnad-in:hover{text-decoration:none; border-color:var(--red)}
+.fnad-logo{flex:none; display:flex; align-items:center; justify-content:center;
+  background:#ffffff; border:1px solid var(--line); border-radius:10px; padding:5px 10px}
+.fnad-logo img{display:block; height:32px; width:auto}
+.fnad-tx{flex:1 1 auto; min-width:0; display:block}
+.fnad-row{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.fnad-bd{flex:none; padding:0 4px; border:1px solid var(--line); border-radius:4px;
+  font-size:9.5px; font-weight:700; letter-spacing:.09em; line-height:1.55; color:var(--muted)}
+.fnad-h{font-size:13.5px; font-weight:700; line-height:1.45; color:var(--ink)}
+.fnad-s{display:block; margin-top:2px; font-size:11.5px; line-height:1.55; letter-spacing:-.02em; color:var(--muted)}
+.fnad-tel{white-space:nowrap}
+.fnad-cta{flex:none; padding:5px 11px; border:1px solid var(--line); border-radius:999px;
+  background:var(--card); color:var(--red2); font-size:12px; font-weight:700; line-height:1.5; white-space:nowrap}
+.fnad-in:hover .fnad-cta{border-color:var(--red)}
+@media (max-width:560px){
+  .fnad{margin-top:20px}
+  .fnad-in{flex-wrap:wrap; gap:9px 10px; padding:11px 12px}
+  .fnad-logo{padding:4px 8px}
+  .fnad-logo img{height:26px}
+  .fnad-tx{flex:1 1 100%; order:3}
+  .fnad-h{font-size:13px}
+  .fnad-cta{margin-left:auto; padding:4px 10px; font-size:11.5px}
+}
 .foot{margin-top:30px; padding:20px 0 36px; border-top:1px solid var(--line); color:var(--muted); font-size:12px}
 .foot p{margin:5px 0; line-height:1.65}
 .seal2{display:inline-block; margin-right:6px; padding:1px 5px; border:1px solid var(--red); border-radius:6px;
@@ -177,6 +205,26 @@ figure{margin:0 0 16px}
 .legal p,.legal li{font-size:14.5px; line-height:1.78; color:var(--ink2)}
 .legal ul,.legal ol{margin:0 0 14px; padding-left:20px}
 .legal .box{margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card2)}
+
+/* eSIM 제휴 카드 — 허브 02 탭과 가이드 본문이 같은 모양을 쓴다 (AD 배지 + 고지 + 할인 코드) */
+.esim-ad{margin:14px 0 16px}
+.esim-in{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid var(--line);
+  border-radius:12px;background:var(--card)}
+.esim-bd{flex:none;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.04em;
+  border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted);background:var(--card2)}
+.esim-tx{flex:1 1 auto;min-width:0}
+.esim-tx b{display:block;font-size:12.8px;line-height:1.4;color:var(--ink)}
+.esim-tx small{display:block;margin-top:1px;font-size:10.8px;line-height:1.45;color:var(--muted)}
+.esim-cta{flex:none;white-space:nowrap;font-size:11.8px;font-weight:700;color:var(--red2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--card2)}
+.esim-cta:hover{border-color:var(--red);text-decoration:none}
+.esim-note{margin:5px 2px 0;font-size:10.3px;line-height:1.5;color:var(--muted)}
+.esim-note a{font-weight:700}
+@media(max-width:420px){
+  .esim-in{flex-wrap:wrap;gap:7px}
+  .esim-tx{flex:1 1 calc(100% - 54px)}
+  .esim-cta{flex:1 1 100%;text-align:center}
+}
 
 .langswitch{display:inline-flex; gap:3px; border:1px solid var(--line); border-radius:999px; padding:3px; background:var(--card2); font-family:var(--mono); font-size:10.5px}
 .langswitch a{padding:3px 8px; border-radius:999px; color:var(--ink2); line-height:1.4}
@@ -219,7 +267,7 @@ figure{margin:0 0 16px}
     <li>Blocking cookies leaves the guides and tools fully usable, though ads may become unrelated to your interests.</li>
   </ul>
   <p>The site does not separately collect your name or contact details for advertising, or pass them to advertisers. Once you follow an affiliate link
-    (Klook, Trip.com), the destination site's own privacy policy applies.</p>
+    (Klook, Trip.com, Airalo), the destination site's own privacy policy applies.</p>
 
   <h4>3. Feedback</h4>
   <p>What you send through the <b>💬 private feedback</b> box at the bottom of each hub (your message and, optionally, contact details) is used
@@ -227,7 +275,7 @@ figure{margin:0 0 16px}
     connected, a message is not delivered and remains only temporarily in your browser. To have a message deleted, write again through the same box.</p>
 
   <h4>4. External services</h4>
-  <p>Map and directions buttons open Amap, Apple Maps or Google Maps; booking buttons open Klook or Trip.com. On those sites their own policies govern
+  <p>Map and directions buttons open Amap, Apple Maps or Google Maps; booking buttons open Klook or Trip.com, and the eSIM card opens Airalo. On those sites their own policies govern
     cookies, accounts and payment data, and this site receives none of it.</p>
 
   <h4>5. Changes and contact</h4>
