@@ -154,22 +154,25 @@ figure{margin:0 0 16px}
   background:linear-gradient(180deg,var(--card),var(--card2)); color:var(--ink); text-decoration:none;
   transition:border-color .15s ease}
 .fnad-in:hover{text-decoration:none; border-color:var(--red)}
-.fnad-ic{flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:10px;
-  border:1px solid var(--line2); background:var(--card); color:var(--red)}
-.fnad-ic svg{display:block; width:20px; height:20px}
+.fnad-logo{flex:none; display:flex; align-items:center; justify-content:center;
+  background:#ffffff; border:1px solid var(--line); border-radius:10px; padding:5px 10px}
+.fnad-logo img{display:block; height:32px; width:auto}
 .fnad-tx{flex:1 1 auto; min-width:0; display:block}
 .fnad-row{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
 .fnad-bd{flex:none; padding:0 4px; border:1px solid var(--line); border-radius:4px;
   font-size:9.5px; font-weight:700; letter-spacing:.09em; line-height:1.55; color:var(--muted)}
 .fnad-h{font-size:13.5px; font-weight:700; line-height:1.45; color:var(--ink)}
 .fnad-s{display:block; margin-top:2px; font-size:11.5px; line-height:1.55; color:var(--muted)}
+.fnad-tel{white-space:nowrap}
 .fnad-cta{flex:none; padding:5px 11px; border:1px solid var(--line); border-radius:999px;
   background:var(--card); color:var(--red2); font-size:12px; font-weight:700; line-height:1.5; white-space:nowrap}
 .fnad-in:hover .fnad-cta{border-color:var(--red)}
 @media (max-width:560px){
   .fnad{margin-top:20px}
-  .fnad-in{flex-wrap:wrap; gap:9px 11px}
-  .fnad-tx{flex:1 1 calc(100% - 47px)}
+  .fnad-in{flex-wrap:wrap; gap:9px 10px; padding:11px 12px}
+  .fnad-logo{padding:4px 8px}
+  .fnad-logo img{height:26px}
+  .fnad-tx{flex:1 1 100%; order:3}
   .fnad-h{font-size:13px}
   .fnad-cta{margin-left:auto; padding:4px 10px; font-size:11.5px}
 }
