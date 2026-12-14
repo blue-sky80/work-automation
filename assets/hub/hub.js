@@ -700,6 +700,25 @@
       '<p class="tiny" style="margin:6px 0 0">' + esc(T.aff.klookHint) + '</p>' + affNote() + "</div>";
   }
 
+  /* 제휴 배너 — 리본기프트(판촉물·기념품). 한국어 허브에만, 공통 푸터 바로 위에 한 번.
+     링크는 www 붙은 주소만 열린다(reborngift.com 은 502). */
+  function ribbonAd() {
+    if (LANG !== "ko") return "";
+    return '<aside class="fnad" aria-label="광고 · 리본기프트">' +
+      '<a class="fnad-in" href="https://www.reborngift.com/" target="_blank" rel="noopener sponsored">' +
+        '<span class="fnad-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><rect x="2.5" y="5.8" width="19" height="3.6" rx="1"/>' +
+          '<path d="M12 5.8v14.7"/>' +
+          '<path d="M12 5.8C11.2 3.2 9.6 2 8.2 2.5 6.9 3 6.8 4.8 8 5.5c1 .6 2.4.3 4 .3Z"/>' +
+          '<path d="M12 5.8c.8-2.6 2.4-3.8 3.8-3.3 1.3.5 1.4 2.3.2 3-1 .6-2.4.3-4 .3Z"/>' +
+        "</svg></span>" +
+        '<span class="fnad-tx"><span class="fnad-row"><span class="fnad-bd">AD</span>' +
+          '<b class="fnad-h">리본기프트 · 기업·관공서 판촉물·기념품</b></span>' +
+          '<span class="fnad-s">텀블러·에코백·타올·우산 등 로고 인쇄·시안 맞춤 제작 (070-4246-5300)</span></span>' +
+        '<span class="fnad-cta">구경하기<span aria-hidden="true"> ↗</span></span>' +
+      "</a></aside>";
+  }
+
   /* ---------------------------------------------------------------- shell */
   function renderShell() {
     var m = D.meta;
@@ -735,6 +754,7 @@
         '<div class="hero-meta" id="heroMeta"></div>' +
       '</div><div class="hero-art" id="heroArt" aria-hidden="true"></div></header>' +
       '<main class="wrap">' + panels() + "</main>" +
+      ribbonAd() +
       '<footer class="sitefoot"><div class="wrap">' +
         "<p><span class=\"seal2\">田帖</span>" + esc(T.foot.line1) + "</p>" +
         "<p>" + esc(T.foot.line2) + "</p>" +
