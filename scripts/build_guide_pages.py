@@ -854,7 +854,7 @@ def banner_block() -> str:
         'width="105" height="32" decoding="async"></span>'
         '<span class="fnad-tx"><span class="fnad-row"><span class="fnad-bd">AD</span>'
         '<b class="fnad-h">기업·관공서 판촉물·기념품 맞춤 제작</b></span>'
-        '<span class="fnad-s">텀블러·에코백·타올·우산 등 로고 인쇄·시안 무료 <span class="fnad-tel">(070-4246-5300)</span></span></span>'
+        '<span class="fnad-s">텀블러·우산·전자기기·생활용품 등 시안 무료 <span class="fnad-tel">(070-4246-5300)</span></span></span>'
         '<span class="fnad-cta">구경하기<span aria-hidden="true"> ↗</span></span>'
         "</a></aside>"
     )
