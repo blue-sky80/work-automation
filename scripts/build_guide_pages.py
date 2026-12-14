@@ -501,6 +501,31 @@ figure{margin:0 0 16px}
 .btn:hover{text-decoration:none; background:var(--red2)}
 .btn.ghost{background:transparent; border:1px solid var(--line); color:var(--red2)}
 .btn.ghost:hover{border-color:var(--red); background:var(--card2)}
+/* 제휴 배너: 리본기프트 (광고) — 본문·CTA 아래, 푸터 바로 위 */
+.fnad{margin:26px auto 0; width:100%; max-width:780px; padding:0 18px}
+.fnad-in{display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:14px;
+  background:linear-gradient(180deg,var(--card),var(--card2)); color:var(--ink); text-decoration:none;
+  transition:border-color .15s ease}
+.fnad-in:hover{text-decoration:none; border-color:var(--red)}
+.fnad-ic{flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:10px;
+  border:1px solid var(--line2); background:var(--card); color:var(--red)}
+.fnad-ic svg{display:block; width:20px; height:20px}
+.fnad-tx{flex:1 1 auto; min-width:0; display:block}
+.fnad-row{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.fnad-bd{flex:none; padding:0 4px; border:1px solid var(--line); border-radius:4px;
+  font-size:9.5px; font-weight:700; letter-spacing:.09em; line-height:1.55; color:var(--muted)}
+.fnad-h{font-size:13.5px; font-weight:700; line-height:1.45; color:var(--ink)}
+.fnad-s{display:block; margin-top:2px; font-size:11.5px; line-height:1.55; color:var(--muted)}
+.fnad-cta{flex:none; padding:5px 11px; border:1px solid var(--line); border-radius:999px;
+  background:var(--card); color:var(--red2); font-size:12px; font-weight:700; line-height:1.5; white-space:nowrap}
+.fnad-in:hover .fnad-cta{border-color:var(--red)}
+@media (max-width:560px){
+  .fnad{margin-top:20px}
+  .fnad-in{flex-wrap:wrap; gap:9px 11px}
+  .fnad-tx{flex:1 1 calc(100% - 47px)}
+  .fnad-h{font-size:13px}
+  .fnad-cta{margin-left:auto; padding:4px 10px; font-size:11.5px}
+}
 .foot{margin-top:30px; padding:20px 0 36px; border-top:1px solid var(--line); color:var(--muted); font-size:12px}
 .foot p{margin:5px 0; line-height:1.65}
 .seal2{display:inline-block; margin-right:6px; padding:1px 5px; border:1px solid var(--red); border-radius:6px;
@@ -816,6 +841,27 @@ def nav_block(current: str = "", guides_href: str = "../") -> str:
     )
 
 
+def banner_block() -> str:
+    """제휴 배너 — 동만 님의 판촉물 전문몰 리본기프트. 본문·CTA 아래, 푸터 바로 위.
+    링크는 www 붙은 주소만 열린다(reborngift.com 은 502)."""
+    return (
+        '<aside class="fnad" aria-label="광고 · 리본기프트">'
+        '<a class="fnad-in" href="https://www.reborngift.com/" target="_blank" rel="noopener sponsored">'
+        '<span class="fnad-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+        '<rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><rect x="2.5" y="5.8" width="19" height="3.6" rx="1"/>'
+        '<path d="M12 5.8v14.7"/>'
+        '<path d="M12 5.8C11.2 3.2 9.6 2 8.2 2.5 6.9 3 6.8 4.8 8 5.5c1 .6 2.4.3 4 .3Z"/>'
+        '<path d="M12 5.8c.8-2.6 2.4-3.8 3.8-3.3 1.3.5 1.4 2.3.2 3-1 .6-2.4.3-4 .3Z"/>'
+        "</svg></span>"
+        '<span class="fnad-tx"><span class="fnad-row"><span class="fnad-bd">AD</span>'
+        '<b class="fnad-h">리본기프트 · 기업·관공서 판촉물·기념품</b></span>'
+        '<span class="fnad-s">텀블러·에코백·타올·우산 등 로고 인쇄·시안 맞춤 제작 (070-4246-5300)</span></span>'
+        '<span class="fnad-cta">구경하기<span aria-hidden="true"> ↗</span></span>'
+        "</a></aside>"
+    )
+
+
 def footer_block() -> str:
     return (
         '<footer class="foot"><div class="wrap">'
@@ -962,6 +1008,7 @@ def build_guide_page(
         + f'<a class="btn ghost" href="{SITE}/{cross["dir"]}/guides/">{esc(cross["name"])} 가이드</a>'
         + "</div></section>"
         + "</main>"
+        + banner_block()
         + footer_block()
     )
 
