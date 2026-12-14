@@ -851,7 +851,7 @@ def banner_block() -> str:
         '<aside class="fnad" aria-label="광고 · 리본기프트">'
         '<a class="fnad-in" href="https://www.reborngift.com/" target="_blank" rel="noopener sponsored">'
         '<span class="fnad-logo"><img src="/assets/hub/img/reborngift-logo.png" alt="리본기프트" '
-        'width="105" height="32" loading="lazy" decoding="async"></span>'
+        'width="105" height="32" decoding="async"></span>'
         '<span class="fnad-tx"><span class="fnad-row"><span class="fnad-bd">AD</span>'
         '<b class="fnad-h">기업·관공서 판촉물·기념품 맞춤 제작</b></span>'
         '<span class="fnad-s">텀블러·에코백·타올·우산 등 로고 인쇄·시안 무료 <span class="fnad-tel">(070-4246-5300)</span></span></span>'
