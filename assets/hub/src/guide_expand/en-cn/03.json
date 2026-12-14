@@ -182,5 +182,40 @@
       ["Are cancellations refunded?", "At the terracotta army until the gate scan, in 3–5 working days. A no-show blocks you for 180 days."],
       ["Can I enter the wall with a QR?", "No — since July 2026 you swap the booking for a paper ticket at the window with your passport."]
     ]
+  },
+  "g-banquet": {
+    "img": "china-eat",
+    "cap": "A round table with a lazy Susan — send each new dish to the guest of honour first",
+    "more": [
+      "The thing that goes wrong at a hosted dinner is rarely the bill; it is the order. Wait for the host's opening remarks before lifting your glass, and leave the 回敬 until the host's side has finished. A guest who starts toasting first steps over the sequence the host has planned — one short toast after the opening three is the safe move. Offer and receive name cards with both hands, and put the card you receive away rather than leaving it on the table.",
+      "For a party of six to twelve in Xi'an, book a private room. 唐韵烟火 at Bell Tower has three rooms for 6–12 with a ¥2,000 minimum (029-87335999); 醉长安's Bell Tower branch needs three days' notice and runs ¥120–180 a head; the Chinese restaurant at 蓝溪国际酒店 has 17 rooms for 6–20 from ¥2,399 to ¥6,599 a table (029-87575555). 西安饭庄 (298 East Street, 029-87680618) at ¥100–200 a head is the easiest place to explain to a first-time guest, thanks to the 葫芦鸡 ceremony."
+    ],
+    "facts": [
+      ["Host's seat", "facing the door · guest of honour on his right"],
+      ["Xifeng 55% green bottle", "¥45–68 · Huashan Lun Jian 10 yr ¥130–220"],
+      ["Huanggui choujiu", "0.5–1% · served warm · 2023 state banquet"],
+      ["Dinner length", "1.5–3 hours · 8–16 dishes"],
+      ["Service charge", "10%, or a ¥2,000 room minimum"],
+      ["Shudian fapiao", "scan QR · title + 18-digit tax number"],
+      ["DiDi daijia in Xi'an", "¥35 per 8 km by day · ¥50 after 22:00"]
+    ],
+    "check": [
+      "Room booked, minimum spend and service charge confirmed",
+      "Know who the senior guest is",
+      "Say 以茶代酒 before the first glass if you do not drink",
+      "Company title and Chinese tax number saved on your phone",
+      "A 代驾 app installed, hotel address in Chinese"
+    ],
+    "tips": [
+      "\"I'm driving\" does not work — you will be offered a 代驾. Pick a reason you can repeat all evening, such as medication or an allergy.",
+      "A room minimum is often on top of the dishes you order. Ask 最低消费多少 and how much the 服务费 is when you book, and the bill will not surprise you.",
+      "Since November 2026 petrol stations invoice at the moment of payment, and restaurants and taxis are following. Walk past the QR at the till and the fapiao is much harder to get later."
+    ],
+    "faq": [
+      ["What if I cannot drink at all?", "Say 以茶代酒 before the first glass and lift tea at every round. Xi'an business tables drink far less than they used to."],
+      ["Who pays, and can I offer to split?", "The host pays in full. Offering to split can read as a challenge — say \"next time it is mine\". No tip is expected."],
+      ["Can I get a fapiao for a Korean company?", "Yes. Put the English company name in the 抬头 and leave the 纳税人识别号 blank; if you have a Chinese entity, use its 18-character code."],
+      ["How do I get home after drinking?", "Do not drive. DiDi's 代驾 takes you and your car (¥35 per 8 km by day in Xi'an); a DiDi into town is usually ¥10–20."]
+    ]
   }
 }
