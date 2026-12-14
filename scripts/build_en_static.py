@@ -128,7 +128,7 @@ ABOUT_BODY = """<body>
     payment, insurance or visa service and is not responsible for their outcomes.</p>
 
   <h4>Advertising and affiliates</h4>
-  <p>The site is supported by Google AdSense advertising and affiliate links to Klook and Trip.com. Ad slots and affiliate links are marked <b>AD</b>.
+  <p>The site is supported by Google AdSense advertising and affiliate links to Klook, Trip.com and Airalo (eSIM). Ad slots and affiliate links are marked <b>AD</b>.
     Booking through an affiliate link never changes the price you pay; the site receives a commission. Advertising and affiliates do not affect
     what a guide says or the order it says it in, and the non-affiliate option is always given alongside.</p>
 
@@ -183,7 +183,7 @@ PRIVACY_BODY = """<body>
     <li>Blocking cookies leaves the guides and tools fully usable, though ads may become unrelated to your interests.</li>
   </ul>
   <p>The site does not separately collect your name or contact details for advertising, or pass them to advertisers. Once you follow an affiliate link
-    (Klook, Trip.com), the destination site's own privacy policy applies.</p>
+    (Klook, Trip.com, Airalo), the destination site's own privacy policy applies.</p>
 
   <h4>3. Feedback</h4>
   <p>What you send through the <b>💬 private feedback</b> box at the bottom of each hub (your message and, optionally, contact details) is used
@@ -191,7 +191,7 @@ PRIVACY_BODY = """<body>
     connected, a message is not delivered and remains only temporarily in your browser. To have a message deleted, write again through the same box.</p>
 
   <h4>4. External services</h4>
-  <p>Map and directions buttons open Amap, Apple Maps or Google Maps; booking buttons open Klook or Trip.com. On those sites their own policies govern
+  <p>Map and directions buttons open Amap, Apple Maps or Google Maps; booking buttons open Klook or Trip.com, and the eSIM card opens Airalo. On those sites their own policies govern
     cookies, accounts and payment data, and this site receives none of it.</p>
 
   <h4>5. Changes and contact</h4>
