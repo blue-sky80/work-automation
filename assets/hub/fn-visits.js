@@ -34,15 +34,15 @@
 
   /* ---------- 모양: 사이트의 한지·먹 팔레트 변수를 그대로 쓴다 ------------- */
   var CSS = [
-    '.fnv{display:flex;width:max-content;max-width:calc(100% - 24px);margin:6px auto 8px;',
-    'padding:2px 9px;border:1px solid var(--line,#d7c6a7);border-radius:999px;',
+    '.fnv{display:flex;align-items:baseline;width:max-content;max-width:calc(100% - 24px);margin:7px auto 8px;',
+    'padding:2px 10px;border:1px solid var(--line,#d7c6a7);border-radius:999px;',
     'background:var(--card2,#f5edde);color:var(--muted,#7c6b55);',
-    'font:600 10.5px/1.6 var(--mono,"JetBrains Mono",ui-monospace,Menlo,monospace);',
-    'letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '.fnv b{color:var(--red2,#8b2b20);font-weight:700;font-variant-numeric:tabular-nums}',
-    '.fnv .fnv-d{opacity:.4;margin:0 4px}',
+    'font:600 11px/1.65 var(--mono,"JetBrains Mono",ui-monospace,Menlo,monospace);',
+    'letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.fnv b{color:var(--red2,#8b2b20);font-weight:700;font-size:12px;font-variant-numeric:tabular-nums;margin:0 1px 0 4px}',
+    '.fnv .fnv-d{opacity:.4;margin:0 6px}',
     '.fnv[hidden]{display:none}',
-    '@media (max-width:420px){.fnv{font-size:10px;padding:2px 8px}}'
+    '@media (max-width:420px){.fnv{font-size:10.5px;padding:2px 9px}.fnv b{font-size:11.5px}}'
   ].join('');
 
   function addStyle() {
