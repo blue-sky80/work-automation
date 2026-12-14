@@ -244,6 +244,25 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .ck-link{font-size:11.5px;font-weight:700;color:var(--red2);border:1px solid var(--line);border-radius:999px;
   padding:2px 8px;background:var(--card);text-decoration:none}
 .ck-link:hover{border-color:var(--red);text-decoration:none}
+/* eSIM 제휴 카드 — 02 체크리스트 맨 위 한 줄(AD 배지 + 고지 + 할인 코드) */
+.esim-ad{margin:0 0 10px}
+.esim-in{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid var(--line);
+  border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+.esim-bd{flex:none;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.04em;
+  border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted);background:var(--card2)}
+.esim-tx{flex:1 1 auto;min-width:0}
+.esim-tx b{display:block;font-size:12.8px;line-height:1.4;color:var(--ink)}
+.esim-tx small{display:block;margin-top:1px;font-size:10.8px;line-height:1.45;color:var(--muted)}
+.esim-cta{flex:none;white-space:nowrap;font-size:11.8px;font-weight:700;color:var(--red2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--card2)}
+.esim-cta:hover{border-color:var(--red);text-decoration:none}
+.esim-note{margin:5px 2px 0;font-size:10.3px;line-height:1.5;color:var(--muted)}
+.esim-note a{font-weight:700}
+@media(max-width:420px){
+  .esim-in{flex-wrap:wrap;gap:7px}
+  .esim-tx{flex:1 1 calc(100% - 54px)}
+  .esim-cta{flex:1 1 100%;text-align:center}
+}
 
 /* ---------- tickets / places ---------- */
 .findbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}

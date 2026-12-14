@@ -693,6 +693,25 @@
     return withAid(a.search + encodeURIComponent(q), a.aid);
   }
   function affNote() { return '<p class="tiny aff-note">' + esc(T.aff.note) + "</p>"; }
+  function affEsim() { return (D.affiliate && D.affiliate.esim) || {}; }
+  /* eSIM — a one-row affiliate card at the top of the checklist tab (02).
+     Airalo (Impact account 8439579) pays 10–15% after a 30-day cookie; the links and the
+     wording are built from assets/hub/src/esim_aff.json so the guide pages carry the same card. */
+  function esimCard() {
+    var e = affEsim();
+    if (!e.u) return "";
+    return '<aside class="esim-ad" aria-label="' + esc(T.aff.label + " · " + (e.sub || "eSIM")) + '">' +
+      '<div class="esim-in"><span class="esim-bd">' + esc(T.aff.label) + "</span>" +
+        '<span class="esim-tx"><b>' + esc(e.title || "") + "</b>" +
+          '<small>' + esc(e.sub || "") + " · " + esc((e.codeLabel || "") + " " + (e.code || "")) + "</small></span>" +
+        '<a class="esim-cta" href="' + esc(e.u) + '" target="_blank" rel="noopener sponsored">' +
+          esc(e.cta || "eSIM") + ' ↗</a>' +
+      "</div>" +
+      '<p class="esim-note">' + esc(T.aff.note) +
+        (e.promo ? ' <a href="' + esc(e.promo) + '" target="_blank" rel="noopener sponsored">' +
+          esc(e.promoLabel || "") + " ↗</a>" : "") +
+      "</p></aside>";
+  }
   /* one place, one Klook link: the search for its local name, carrying aid=147698 */
   function klookPlaceBlock(p) {
     var url = klookPlaceUrl(p);
@@ -1784,8 +1803,9 @@
           esc(s.no || (si + 1)) + "</span>" + esc(s.t) + '<span class="mc">' + s.items.length +
           (LANG === "en" ? " items" : "항목") + "</span></summary>" +
           '<div class="mitems">' + s.items.map(function (it) {
+            var rel = "noopener" + (it.ad ? " sponsored" : "");
             var links = (it.links || []).map(function (k) {
-              return '<a class="btn sm" href="' + esc(k.u) + '" target="_blank" rel="noopener">' + esc(k.l || openLabel) + "</a>";
+              return '<a class="btn sm" href="' + esc(k.u) + '" target="_blank" rel="' + rel + '">' + esc(k.l || openLabel) + "</a>";
             }).join("");
             return '<div class="mitem"><div class="mim"><b>' + esc(it.t) + "</b>" +
               (it.d ? "<p>" + esc(it.d) + "</p>" : "") +
@@ -1807,7 +1827,7 @@
   function renderCheck() {
     var host = $("#ckList");
     if (!host) return;
-    host.innerHTML = (D.checklist || []).map(function (g) {
+    host.innerHTML = esimCard() + (D.checklist || []).map(function (g) {
       var done = g.items.filter(function (it) { return state.ck[it.id]; }).length;
       return '<section class="ckgrp"><h4>' + esc(g.group) + "<small>" + done + " / " + g.items.length + "</small></h4>" +
         g.items.map(function (it) {

@@ -26,6 +26,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from esim_aff import CSS as ESIM_CSS, card as esim_card  # noqa: E402
+
 SITE = "https://opennoteworks.com"
 ADS_CLIENT = "ca-pub-6474545957773014"
 ADS_SNIPPET = (
@@ -64,6 +67,9 @@ CAT_ORDER = {
     "china": ["transit", "entry", "sight", "stay", "work", "cafe"],
     "japan": ["transit", "food", "onsen", "prep", "money", "shop"],
 }
+
+# 제휴(eSIM) 데이터는 국가 키 cn/jp 로 적혀 있다
+REGION_COUNTRY = {"china": "cn", "japan": "jp"}
 
 # ---------------------------------------------------------------------------
 # 문자열 도구
@@ -557,6 +563,8 @@ figure{margin:0 0 16px}
 .legal .box{margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card2)}
 """
 
+# eSIM 제휴 카드 스타일 — 허브 02 탭과 같은 모양(hub.css 와 같은 규칙)
+CSS += ESIM_CSS
 
 # ---------------------------------------------------------------------------
 # 가이드 확장 콘텐츠 — 대표 이미지 · 요약 표 · 체크리스트 · 팁 · FAQ
@@ -942,7 +950,7 @@ def build_guide_page(
     if extra.get("replace") or len(text_of(guide["body"])) < 800:
         # 짧은 요약형 본문은 확장 글이 이미 내용을 더 자세히 담고 있으므로 겹쳐 쓰지 않는다
         base_html = ""
-    extra_html = lead + base_html
+    extra_html = lead + esim_card(REGION_COUNTRY.get(region["key"], region["key"]), "ko", guide["id"]) + base_html
     for p in (extra.get("more") or []) + (extra.get("more2") or []):
         extra_html += f"<p>{esc(str(p))}</p>"
     extra_html += facts_table((extra.get("facts") or []) + (extra.get("facts_extra") or []))

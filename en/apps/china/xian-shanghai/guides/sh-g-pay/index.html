@@ -55,6 +55,27 @@
 .gbody details.faq .a{padding:0 0 10px 16px;font-size:13.6px;line-height:1.7;color:var(--ink2)}
 .gbody ul{padding-left:20px;margin:0 0 14px}
 .gbody li{margin:0 0 6px}
+
+/* eSIM 제휴 카드 — 허브 02 탭과 가이드 본문이 같은 모양을 쓴다 (AD 배지 + 고지 + 할인 코드) */
+.esim-ad{margin:14px 0 16px}
+.esim-in{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid var(--line);
+  border-radius:12px;background:var(--card)}
+.esim-bd{flex:none;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.04em;
+  border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted);background:var(--card2)}
+.esim-tx{flex:1 1 auto;min-width:0}
+.esim-tx b{display:block;font-size:12.8px;line-height:1.4;color:var(--ink)}
+.esim-tx small{display:block;margin-top:1px;font-size:10.8px;line-height:1.45;color:var(--muted)}
+.esim-cta{flex:none;white-space:nowrap;font-size:11.8px;font-weight:700;color:var(--red2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--card2)}
+.esim-cta:hover{border-color:var(--red);text-decoration:none}
+.esim-note{margin:5px 2px 0;font-size:10.3px;line-height:1.5;color:var(--muted)}
+.esim-note a{font-weight:700}
+@media(max-width:420px){
+  .esim-in{flex-wrap:wrap;gap:7px}
+  .esim-tx{flex:1 1 calc(100% - 54px)}
+  .esim-cta{flex:1 1 100%;text-align:center}
+}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6474545957773014" crossorigin="anonymous"></script>
 </head>
@@ -74,6 +95,7 @@
 <p class="lead">Alipay, cards and the places that still want cash.</p></section>
 <article class="card gbody">
 <figure class="lead-fig"><img src="/assets/hub/img/pay-cn.jpg" alt="A hand holding a phone showing a payment code toward a shop counter scanner" width="1100" height="733" loading="eager" decoding="async"><figcaption>A checkout QR — above ¥200 the 3% applies · Field Note original image</figcaption></figure>
+
 <p>Alipay with a foreign card covers almost everything, with a 3% fee above ¥200. Cards work in hotels and malls; markets, temples and small restaurants prefer Alipay or cash.</p>
 <p>Paying by QR is the default in Shanghai. Link a foreign card directly in Alipay and you do not need Tour Pass; verifying your passport raises the limits. Verification is two photos in Alipay → Me → account verification.</p><p>The fee is the same in Alipay and WeChat Pay: nothing up to ¥200 per payment, then 3% of the whole amount. A ¥500 payment costs ¥15, while three payments of ¥167 cost nothing. Shops have to agree, so ask 可以分开付吗? (can I pay separately?) at the counter.</p><p>For the metro and buses, switch Alipay Transport to Shanghai and use the same QR in and out. Buses work the same way, though on some routes the reader is only at the front door.</p><p>DiDi runs as an Alipay mini program. Enter the destination in Chinese; the driver may call, so save the hotel&#x27;s Chinese address and send your location in the app chat instead of answering.</p><p>A few shops do not take Alipay, so register WeChat Pay as well. UnionPay cards work in most stores, and hotels and department stores accept foreign cards directly. Assume street stalls take QR only.</p><p>Set up Alipay at home, where you can fix a failed card verification with Wi-Fi and your bank&#x27;s app. A small test payment before you fly saves the queue at a convenience store on the first night.</p>
 <p></p>
