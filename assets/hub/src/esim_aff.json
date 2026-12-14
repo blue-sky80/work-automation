@@ -1,0 +1,56 @@
+{
+  "_note": "Airalo eSIM partner links for Fieldnote (Impact account 8439579, 10-15% commission, 30-day cookie). Verified 2026-12-14: the China deep link lands on /china-esim, the promo link lands on airalo.com with code=NEWTOAIRALO15 applied, and the Japan '?u=' deep link is ignored by Impact (it opens airalo.com), so Japan uses the base link.",
+  "account": "8439579",
+  "code": "NEWTOAIRALO15",
+  "countries": {
+    "cn": {
+      "u": "https://airalo.pxf.io/c/8439579/1818044/15608?u=https%3A%2F%2Fwww.airalo.com%2Fchina-esim",
+      "promo": "https://airalo.pxf.io/c/8439579/2071037/15608"
+    },
+    "jp": {
+      "u": "https://airalo.pxf.io/c/8439579/1386718/15608",
+      "promo": "https://airalo.pxf.io/c/8439579/2071037/15608"
+    }
+  },
+  "guides": {
+    "cn": [
+      "g-esim",
+      "sh-g-esim"
+    ],
+    "jp": [
+      "g-pay"
+    ]
+  },
+  "text": {
+    "ko": {
+      "cn": {
+        "title": "중국 eSIM — 도착하면 바로 데이터",
+        "sub": "에어알로(Airalo) 중국 eSIM",
+        "cta": "중국 eSIM 요금 보기",
+        "promo": "신규 가입 15% 할인 링크"
+      },
+      "jp": {
+        "title": "일본 eSIM — 도착하면 바로 데이터",
+        "sub": "에어알로(Airalo) 일본 eSIM",
+        "cta": "일본 eSIM 요금 보기",
+        "promo": "신규 가입 15% 할인 링크"
+      },
+      "code": "신규 가입 15% 할인 코드"
+    },
+    "en": {
+      "cn": {
+        "title": "China eSIM — data when you land",
+        "sub": "Airalo China eSIM",
+        "cta": "See China eSIM plans",
+        "promo": "15% off for new customers"
+      },
+      "jp": {
+        "title": "Japan eSIM — data when you land",
+        "sub": "Airalo Japan eSIM",
+        "cta": "See Japan eSIM plans",
+        "promo": "15% off for new customers"
+      },
+      "code": "15% off for new customers, code"
+    }
+  }
+}

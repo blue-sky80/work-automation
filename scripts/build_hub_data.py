@@ -519,6 +519,21 @@ CITY_CN = [
      "blurb_en": "Yantai Hill, Penglai Pavilion, wineries, Yangma Island and Changdao."},
 ]
 # ---------------------------------------------------------------- affiliate
+def esim_affiliate(country, lang):
+    """Airalo (Impact) eSIM links for one country and language.
+
+    The links and the card wording live in assets/hub/src/esim_aff.json, which the
+    guide page builders read too, so the hub card and the guide card never drift apart.
+    """
+    cfg = load("esim_aff.json")
+    links = cfg["countries"][country]
+    text = cfg["text"][lang]
+    return {"u": links["u"], "promo": links["promo"], "code": cfg["code"],
+            "title": text[country]["title"], "sub": text[country]["sub"],
+            "cta": text[country]["cta"], "promoLabel": text[country]["promo"],
+            "codeLabel": text["code"]}
+
+
 def klook_affiliate(lang, cities):
     """Klook partner links for one language.
 
@@ -1145,6 +1160,7 @@ def build_cn(lang):
                    "airportNames": HOME_NAMES[lang],
                    "entry": entry_rows(lang, CITY_CN), "dest": dest_rows(lang, "cn", CITY_CN)},
         "affiliate": {"klook": klook_affiliate(lang, CITY_CN),
+                      "esim": esim_affiliate("cn", lang),
                       "trip": {"allianceid": "", "sid": "fieldnote-hub"}},
     }
     # checklist
@@ -1280,6 +1296,7 @@ def build_jp(lang):
                    "airportNames": HOME_NAMES[lang],
                    "entry": entry_rows(lang, CITY_JP), "dest": dest_rows(lang, "jp", CITY_JP)},
         "affiliate": {"klook": klook_affiliate(lang, CITY_JP),
+                      "esim": esim_affiliate("jp", lang),
                       "trip": {"allianceid": "", "sid": "fieldnote-hub"}},
     }
     if lang == "ko":

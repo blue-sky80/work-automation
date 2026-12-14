@@ -14,6 +14,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from esim_aff import CSS as ESIM_CSS, card as esim_card  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 # English guide source (meta + place files) lives inside the repo, so a fresh clone
 # can rebuild every English guide page without anything from the workspace
@@ -158,6 +161,7 @@ def head(title: str, desc: str, canonical: str, ko: str, en: str, city: str, ima
 .gbody details.faq .a{{padding:0 0 10px 16px;font-size:13.6px;line-height:1.7;color:var(--ink2)}}
 .gbody ul{{padding-left:20px;margin:0 0 14px}}
 .gbody li{{margin:0 0 6px}}
+{ESIM_CSS}
 </style>
 {ADS}
 </head>
@@ -230,6 +234,8 @@ def build(hub: str) -> None:
         title = f'{g["title"]} — {cfg["city"]} | Field Note'
         desc = g["summary"]
         e = exp.get(g["id"]) or {}
+        cc = "jp" if hub == "kagoshima" else "cn"
+        esim = esim_card(cc, "en", g["id"])
         figure = figure_block(e, imgs)
         more = "".join(f"<p>{esc(str(p))}</p>" for p in (e.get("more") or []) + (e.get("more2") or []))
         base = "" if e.get("replace") else paras(g.get("body", ""))
@@ -242,6 +248,7 @@ def build(hub: str) -> None:
 <p class="lead">{esc(g["summary"])}</p></section>
 <article class="card gbody">
 {figure}
+{esim}
 {base}
 {more}
 {paras(g.get("more", ""))}
