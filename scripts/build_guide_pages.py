@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import hashlib
 import html as _html
 import json
 import re
@@ -31,6 +32,9 @@ from esim_aff import CSS as ESIM_CSS, card as esim_card  # noqa: E402
 
 SITE = "https://opennoteworks.com"
 ADS_CLIENT = "ca-pub-6474545957773014"
+# 방문 기록·상단 접속자 배지 — 허브와 같은 웹 앱(공개 집계 숫자만 돌려준다)
+VISITS_ENDPOINT = ("https://script.google.com/macros/s/"
+                   "AKfycbzy6eb42LvUh2YarVsm6QoyMSWhsAqdO-P7jXxKmnFD6aci2KCC1sX_eEVniyARH-BZ/exec")
 ADS_SNIPPET = (
     '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
     f'?client={ADS_CLIENT}" crossorigin="anonymous"></script>'
@@ -898,6 +902,14 @@ def jsonld(payload: dict | list) -> str:
     return "\n".join(blocks)
 
 
+def visits_tag() -> str:
+    """방문 기록 클라이언트 — 파일이 바뀌면 브라우저 캐시도 함께 바뀌도록 지문을 붙인다."""
+    p = Path(__file__).resolve().parents[1] / "assets" / "hub" / "fn-visits.js"
+    v = hashlib.sha1(p.read_bytes()).hexdigest()[:8]
+    return ('<script>window.FN_VISITS_ENDPOINT=\'%s\';</script>\n'
+            '<script src="/assets/hub/fn-visits.js?v=%s" defer></script>' % (VISITS_ENDPOINT, v))
+
+
 def page(title: str, description: str, canonical: str, body: str, ld: list, **head_kw) -> str:
     return (
         "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n"
@@ -906,6 +918,8 @@ def page(title: str, description: str, canonical: str, body: str, ld: list, **he
         + body
         + "\n"
         + jsonld(ld)
+        + "\n"
+        + visits_tag()
         + "\n</body>\n</html>\n"
     )
 

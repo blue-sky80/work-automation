@@ -17,6 +17,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from esim_aff import CSS as ESIM_CSS, card as esim_card  # noqa: E402
 
+import hashlib
+from pathlib import Path as _Path
+
+_VISITS_JS = _Path(__file__).resolve().parents[1] / "assets" / "hub" / "fn-visits.js"
+VISITS_TAG = ('<script>window.FN_VISITS_ENDPOINT=\'https://script.google.com/macros/s/'
+              'AKfycbzy6eb42LvUh2YarVsm6QoyMSWhsAqdO-P7jXxKmnFD6aci2KCC1sX_eEVniyARH-BZ/exec\';</script>\n'
+              '<script src="/assets/hub/fn-visits.js?v=%s" defer></script>'
+              % hashlib.sha1(_VISITS_JS.read_bytes()).hexdigest()[:8])
+
+
 ROOT = Path(__file__).resolve().parents[1]
 # English guide source (meta + place files) lives inside the repo, so a fresh clone
 # can rebuild every English guide page without anything from the workspace
@@ -187,6 +197,7 @@ def page(hub: str, cfg: dict, *, title: str, desc: str, canonical: str, ko: str,
 <a href="{cfg["ko_base"]}/guides/" hreflang="ko" lang="ko">한국어 가이드</a> · <a href="/en/about/">About</a> · <a href="/en/privacy/">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></p>
 </div></footer>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
+{VISITS_TAG}
 </body>
 </html>'''
     return out

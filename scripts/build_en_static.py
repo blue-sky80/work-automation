@@ -14,6 +14,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://opennoteworks.com"
 
+import hashlib as _hashlib
+
+_VISITS_JS = ROOT / "assets" / "hub" / "fn-visits.js"
+VISITS_TAG = ('<script>window.FN_VISITS_ENDPOINT=\'https://script.google.com/macros/s/'
+              'AKfycbzy6eb42LvUh2YarVsm6QoyMSWhsAqdO-P7jXxKmnFD6aci2KCC1sX_eEVniyARH-BZ/exec\';</script>\n'
+              '<script src="/assets/hub/fn-visits.js?v=%s" defer></script>'
+              % _hashlib.sha1(_VISITS_JS.read_bytes()).hexdigest()[:8])
+
+
 LANG_SWITCH_CSS = """
 .langswitch{display:inline-flex; gap:3px; border:1px solid var(--line); border-radius:999px; padding:3px; background:var(--card2); font-family:var(--mono); font-size:10.5px}
 .langswitch a{padding:3px 8px; border-radius:999px; color:var(--ink2); line-height:1.4}
@@ -146,6 +155,7 @@ ABOUT_BODY = """<body>
 </main>{foot}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"AboutPage","name":"About Field Note","url":"{SITE}/en/about/","description":"Field Note organizes travel and business information for Xi'an, Shanghai, Qingdao, Yantai and Kagoshima into local, numbers-first notes. What it contains, how it is checked, disclaimer, advertising and contact.","inLanguage":"en","mainEntity":{{"@type":"Organization","name":"Field Note","url":"{SITE}/en/","description":"Practical travel and business information and calculators for Xi'an, Shanghai, Qingdao, Yantai and Kagoshima.","areaServed":["Xi'an","Shanghai","Qingdao","Yantai","Kagoshima"]}}}}</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"{SITE}/en/"}},{{"@type":"ListItem","position":2,"name":"About","item":"{SITE}/en/about/"}}]}}</script>
+{VISITS_TAG}
 </body>
 </html>
 """
@@ -209,6 +219,7 @@ PRIVACY_BODY = """<body>
 </main>{foot}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"Privacy policy — Field Note","url":"{SITE}/en/privacy/","description":"Field Note privacy policy: no accounts, browser local storage only, Google AdSense cookies and personalized-ad settings, and use of private feedback.","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09"}}</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"{SITE}/en/"}},{{"@type":"ListItem","position":2,"name":"Privacy","item":"{SITE}/en/privacy/"}}]}}</script>
+{VISITS_TAG}
 </body>
 </html>
 """
@@ -234,7 +245,7 @@ def build_page(kind: str) -> None:
     shell_head = src[: src.index("<body>")]
     jp_data = ROOT / "assets" / "hub" / "data" / "ko-jp.json"
     jp_places = len(json.loads(jp_data.read_text(encoding="utf-8"))["places"]) if jp_data.is_file() else 92
-    new = shell_head + body.format(header=header, foot=FOOT, SITE=SITE, jp_places=jp_places)
+    new = shell_head + body.format(header=header, foot=FOOT, SITE=SITE, jp_places=jp_places, VISITS_TAG=VISITS_TAG)
     out = ROOT / "en" / kind / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(new, encoding="utf-8")
