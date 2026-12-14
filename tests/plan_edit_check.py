@@ -107,9 +107,11 @@ def tickets(page):
 
 
 def legs(page):
-    return page.evaluate("""() => [...document.querySelectorAll('#mpLegs .row .v')].map(v =>
-        [...v.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ')
-          .replace(/\\s+/g, ' ').trim())""")
+    # 이동수단·시간·거리는 .legstat 안에 들어 있고 선택박스는 밖에 있다 (2026-12-14 정렬 수정)
+    return page.evaluate("""() => [...document.querySelectorAll('#mpLegs .row .v')].map(v => {
+        const st = v.querySelector('.legstat');
+        return (st ? st.textContent : v.textContent).replace(/\\s+/g, ' ').trim();
+    })""")
 
 
 def plan_state(page):

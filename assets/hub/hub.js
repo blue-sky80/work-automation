@@ -2235,17 +2235,32 @@
     if (mode === "drive") return Math.max(4, Math.round(km / 24 * 60 + 4));
     return km < 1.3 ? Math.max(2, Math.round(km / 4.8 * 60)) : Math.max(6, Math.round(km / 17 * 60 + 8));
   }
-  /* how to get from a to b: the hop's own choice if it has one, else the course default */
+  /* how to get from a to b: the hop's own choice if it has one, else what the distance
+     suggests — a 465 m hop is walked, a cross-town hop is ridden, and the course-wide
+     대중교통/도보/차 chip still speaks for everything it can (동만 님 요청 2026-12-14) */
   function legKey(a, b) { return a.id + "|" + b.id; }
+  function recommendedLegMode(a, b, km) {
+    if (km <= 1.2) return "walk";
+    if (state.trans === "walk") return "walk";
+    if (state.trans === "drive") return "drive";
+    /* Kagoshima's places are spread over Sakurajima, Kirishima and Yakushima, so a 20 km+ hop
+       there is a car ride — the city key in the data is "kg" */
+    if (km >= 20 && (a.city === "kg" || b.city === "kg")) return "drive";
+    return "transit";
+  }
   function legModeOf(a, b) {
     var m = (state.legMode || {})[legKey(a, b)];
-    return m === "walk" || m === "drive" ? m : state.trans;
+    if (m === "walk" || m === "drive" || m === "transit") return m;
+    return recommendedLegMode(a, b, haversine(a, b));
   }
   function setLegMode(idA, idB, mode) {
     var a = byId[idA], b = byId[idB];
     if (!a || !b) return;
     if (!state.legMode) state.legMode = {};
-    if (mode === "transit") delete state.legMode[legKey(a, b)];
+    /* only a choice that differs from what the distance recommends is remembered, so a hop
+       whose recommendation is 도보 stays 대중교통 once the traveller picks it */
+    var rec = recommendedLegMode(a, b, haversine(a, b));
+    if (mode === rec) delete state.legMode[legKey(a, b)];
     else state.legMode[legKey(a, b)] = mode;
     lsSet("legMode", JSON.stringify(state.legMode));
     syncPlanViews();
@@ -3056,7 +3071,7 @@
     var order = routeIds();
     var stops = order.map(function (id) { return byId[id]; }).filter(Boolean);
     if (stops.length < 2) { host.innerHTML = '<p class="tiny">' + T.map.addTwo + "</p>"; return; }
-    var html = "", total = 0, totalKm = 0, rowsOut = 0;
+    var html = "", total = 0, totalKm = 0, rowsOut = 0, modeUsed = {};
     if (V2 && planIds().length) {
       /* one block per day, each hop with its distance, minutes and transport */
       var per = activePeriod();
@@ -3073,9 +3088,10 @@
             rowsOut++;
             html += '<div class="row"><span class="n">' + i + " → " + (i + 1) + " <small>" + esc(prev.name) + " → " + esc(p.name) +
               '</small></span><span class="v">' + (l.inter
-                ? "🚄 " + esc(l.rail ? T.planner.rail + " " + l.rail : T.planner.air + " " + l.air)
-                : legIcon(l.mode) + " " + l.mins + " " + T.map.min + " · " + esc(distText(l.km)) +
-                legModeSelect(prev.id, p.id, l.mode)) + "</span></div>";
+                ? '<span class="legstat inter">' + "🚄 " + esc(l.rail ? T.planner.rail + " " + l.rail : T.planner.air + " " + l.air) + "</span>"
+                : '<span class="legstat">' + legIcon(l.mode) + " " + l.mins + " " + T.map.min + " · " + esc(distText(l.km)) + "</span>" +
+                  legModeSelect(prev.id, p.id, l.mode)) + "</span></div>";
+            modeUsed[l.mode] = 1;
           }
           prev = p;
         });
@@ -3086,8 +3102,11 @@
                     : { km: haversine(stops[i - 1], stops[i]), mins: legTime(haversine(stops[i - 1], stops[i])), mode: state.trans };
         total += l2.mins; totalKm += l2.km;
         html += '<div class="row"><span class="n">' + i + " → " + (i + 1) + " <small>" + esc(stops[i - 1].name) + " → " + esc(stops[i].name) +
-          '</small></span><span class="v">' + (V2 ? legIcon(l2.mode) + " " + l2.mins + " " + T.map.min + " · " + esc(distText(l2.km))
-            : esc(distText(l2.km)) + " · " + l2.mins + " " + T.map.min) + "</span></div>";
+          '</small></span><span class="v">' + (V2
+            ? '<span class="legstat">' + legIcon(l2.mode) + " " + l2.mins + " " + T.map.min + " · " + esc(distText(l2.km)) + "</span>" +
+              legModeSelect(stops[i - 1].id, stops[i].id, l2.mode)
+            : '<span class="legstat">' + esc(distText(l2.km)) + " · " + l2.mins + " " + T.map.min + "</span>") + "</span></div>";
+        modeUsed[l2.mode] = 1;
         rowsOut++;
       }
     }
@@ -3098,13 +3117,22 @@
         var l3 = legInfo(stops[j - 1], stops[j]);
         total += l3.mins; totalKm += l3.km;
         html += '<div class="row"><span class="n">' + j + " → " + (j + 1) + " <small>" + esc(stops[j - 1].name) + " → " + esc(stops[j].name) +
-          '</small></span><span class="v">' + (l3.inter ? "🚄 " + esc(l3.from) + " → " + esc(l3.to)
-            : legIcon(l3.mode) + " " + l3.mins + " " + T.map.min + " · " + esc(distText(l3.km))) + "</span></div>";
+          '</small></span><span class="v">' + (l3.inter
+            ? '<span class="legstat inter">' + "🚄 " + esc(l3.from) + " → " + esc(l3.to) + "</span>"
+            : '<span class="legstat">' + legIcon(l3.mode) + " " + l3.mins + " " + T.map.min + " · " + esc(distText(l3.km)) + "</span>" +
+              legModeSelect(stops[j - 1].id, stops[j].id, l3.mode)) + "</span></div>";
+        modeUsed[l3.mode] = 1;
         rowsOut++;
       }
     }
     html += '<div class="totalrow"><span>' + T.map.totalMove + "</span><b>" + HMath(total) + "</b></div>";
-    if (V2) html += '<p class="tiny" style="margin:4px 0 0">' + esc(distText(totalKm)) + " · " + esc(T.map.trans[state.trans]) + "</p>";
+    if (V2) {
+      /* the hops are no longer all one mode, so the line under the total names the ones used */
+      var usedModes = ["transit", "walk", "drive"].filter(function (k) { return modeUsed[k]; })
+        .map(function (k) { return T.map.trans[k]; });
+      html += '<p class="tiny" style="margin:4px 0 0">' + esc(distText(totalKm)) +
+        (usedModes.length ? " · " + esc(usedModes.join(" · ")) : "") + "</p>";
+    }
     host.innerHTML = html;
   }
 
