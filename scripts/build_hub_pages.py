@@ -21,6 +21,8 @@ ADS = "ca-pub-6474545957773014"
 # 장소별 별점·후기 API (Apps Script 웹 앱) — assets/hub/fn-ratings.js 가 읽고 쓴다
 RATINGS_ENDPOINT = ("https://script.google.com/macros/s/"
                     "AKfycbzy6eb42LvUh2YarVsm6QoyMSWhsAqdO-P7jXxKmnFD6aci2KCC1sX_eEVniyARH-BZ/exec")
+# 방문 기록·비공개 접속 통계 — 같은 웹 앱의 action=visit / visit_count (공개 집계 숫자만)
+VISITS_ENDPOINT = RATINGS_ENDPOINT
 
 ROUTES = {
     ("ko", "cn"): "/apps/china/xian-shanghai/",
@@ -57,7 +59,7 @@ LABELS = {
 def asset_version():
     """short fingerprint of the shared engine, so a rebuilt page never serves a cached hub.js"""
     h = hashlib.sha1()
-    for name in ("hub.js", "hub.css", "manual.js", "fn-ratings.js"):
+    for name in ("hub.js", "hub.css", "manual.js", "fn-ratings.js", "fn-visits.js"):
         with open(os.path.join(ROOT, "assets", "hub", name), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:8]
@@ -181,13 +183,16 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
     ep_tag = f"<script>window.FN_RATINGS_ENDPOINT='{RATINGS_ENDPOINT}';</script>\n"
     if mini:
         ratings = ep_tag + f"<script>{ratings_js}</script>\n"
+        visits = ""          # 앱 안 오프라인 미니앱은 바깥으로 요청할 수 없다
     else:
         ratings = ep_tag + '<script src="/assets/hub/fn-ratings.js?v=%s" defer></script>\n' % asset_version()
+        visits = (f"<script>window.FN_VISITS_ENDPOINT='{VISITS_ENDPOINT}';</script>\n"
+                  '<script src="/assets/hub/fn-visits.js?v=%s" defer></script>\n' % asset_version())
     # every page now carries the pre-flight manual (top of tab 02); hub.js draws it when it is loaded
     manual = f"<script>{manual_js}</script>\n" if mini else '<script src="/assets/hub/manual.js?v=' + asset_version() + '" defer></script>\n'
     scripts = (f'<script id="hub-data" type="application/json">{payload}</script>\n'
                f'<script id="hub-data-2" type="application/json">{op}</script>\n'
-               f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + mjs + engine + ratings)
+               f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + mjs + engine + ratings + visits)
 
     items = ",".join(json.dumps({"@type": "ListItem", "position": i + 1, "name": p["name"]}, ensure_ascii=False)
                      for i, p in enumerate(d["places"][:60]))
