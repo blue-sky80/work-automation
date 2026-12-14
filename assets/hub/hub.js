@@ -26,6 +26,9 @@
      take the dates from a calendar; the live hubs keep the earlier planner */
   var V2 = !!BOOT.planner2;
   var OFFLINE = !!BOOT.offline;   /* in the app nothing outside the page loads: skip the CDN map */
+  /* the affiliate banner shows the shop's own logo: the site serves it from /assets,
+     the mini-app carries it in its own folder (relative to the page) */
+  var AD_LOGO = (OFFLINE ? "img/" : "/assets/hub/img/") + "reborngift-logo.png";
   var MAX_DAYS = 30;       /* the calendar decides the length, so the counter follows it up here */
   var LOCALE = LANG === "en" ? "en-US" : "ko-KR";
   var nf = function (n, d) {
@@ -706,15 +709,10 @@
     if (LANG !== "ko") return "";
     return '<aside class="fnad" aria-label="광고 · 리본기프트">' +
       '<a class="fnad-in" href="https://www.reborngift.com/" target="_blank" rel="noopener sponsored">' +
-        '<span class="fnad-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
-          '<rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><rect x="2.5" y="5.8" width="19" height="3.6" rx="1"/>' +
-          '<path d="M12 5.8v14.7"/>' +
-          '<path d="M12 5.8C11.2 3.2 9.6 2 8.2 2.5 6.9 3 6.8 4.8 8 5.5c1 .6 2.4.3 4 .3Z"/>' +
-          '<path d="M12 5.8c.8-2.6 2.4-3.8 3.8-3.3 1.3.5 1.4 2.3.2 3-1 .6-2.4.3-4 .3Z"/>' +
-        "</svg></span>" +
+        '<span class="fnad-logo"><img src="' + AD_LOGO + '" alt="리본기프트" width="105" height="32" decoding="async"></span>' +
         '<span class="fnad-tx"><span class="fnad-row"><span class="fnad-bd">AD</span>' +
-          '<b class="fnad-h">리본기프트 · 기업·관공서 판촉물·기념품</b></span>' +
-          '<span class="fnad-s">텀블러·에코백·타올·우산 등 로고 인쇄·시안 맞춤 제작 (070-4246-5300)</span></span>' +
+          '<b class="fnad-h">기업·관공서 판촉물·기념품 맞춤 제작</b></span>' +
+          '<span class="fnad-s">텀블러·에코백·타올·우산 등 로고 인쇄·시안 무료 <span class="fnad-tel">(070-4246-5300)</span></span></span>' +
         '<span class="fnad-cta">구경하기<span aria-hidden="true"> ↗</span></span>' +
       "</a></aside>";
   }
