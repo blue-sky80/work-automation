@@ -131,9 +131,10 @@ def run_ui(b, base, lang, country, path):
     got = [re.sub(r"^\d\d", "", t) for t in d["tabs"]]
     check(got == want, f"[{tag}] 메뉴 순서 {got} != {want}")
     check(all(d["panels"]), f"[{tag}] 6개 패널 {d['panels']}")
-    check(d["heads"] and [h["v"] for h in d["heads"]] == ["cat", "area", "grade", "rate", "name"],
+    # 2026-12-15: 계절 머리가 등급과 별점 사이에 들어왔다 (중국·일본 같은 자리)
+    check(d["heads"] and [h["v"] for h in d["heads"]] == ["cat", "area", "grade", "season", "rate", "name"],
           f"[{tag}] 보기 버튼 {d['heads']}")
-    check(d["lists"] and len(d["lists"]) == 4 and all(l["hidden"] for l in d["lists"]),
+    check(d["lists"] and len(d["lists"]) == 5 and all(l["hidden"] for l in d["lists"]),
           f"[{tag}] 그룹 목록이 처음부터 펼쳐져 있다 {d['lists']}")
     check(all(h["exp"] != "true" for h in d["heads"]), f"[{tag}] 접힌 그룹의 aria-expanded")
     check(d["dock"] and d["fabb"] == 3, f"[{tag}] 플로팅 묶음 {d['dock']}/{d['fabb']}")
@@ -327,7 +328,10 @@ def run_ui(b, base, lang, country, path):
         const ckLinks = [...document.querySelectorAll('#ckList a.ck-link')].map(x => x.getAttribute('href'));
         return {manualLinks: a, ckLinks};
     }""")
-    check(ESIM[lang] in esim["manualLinks"] and ESIM[lang] not in esim["ckLinks"], f"[{tag}] eSIM 구매 링크 위치 {esim}")
+    # 2026-12-14 이후 eSIM 링크는 Airalo 제휴 주소다 — airalo 주소가 통신 매뉴얼에만 있는지 본다
+    has_airalo = any("airalo" in (u or "") for u in esim["manualLinks"])
+    ck_airalo = any("airalo" in (u or "") for u in esim["ckLinks"])
+    check(has_airalo and not ck_airalo, f"[{tag}] eSIM 구매 링크 위치 {esim}")
 
     # ⑦ 대가성 문구 — 페이지 하단과 클룩 카드
     foot = page.evaluate("() => document.querySelector('.sitefoot').innerText.replace(/\\s+/g,' ')")
@@ -375,7 +379,7 @@ def run_mini(b):
     page = ctx.new_page()
     errs: list[str] = []
     page.on("pageerror", lambda e: errs.append(str(e)))
-    page.goto(f"http://127.0.0.1:{MINI_PORT}/mini-apps/xian-hub/index.html", wait_until="load")
+    page.goto(f"http://127.0.0.1:{MINI_PORT}/mini-apps/global-hub/index.html", wait_until="load")
     page.wait_for_timeout(900)
     d = page.evaluate(PROBE)
     check([re.sub(r"^\d\d", "", t) for t in d["tabs"]] == TABS["ko"], f"[mini] 메뉴 순서 {d['tabs']}")

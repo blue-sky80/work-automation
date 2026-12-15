@@ -610,7 +610,7 @@ def run_miniapp(browser, base):
     errs: list[str] = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
-    url = base + "/mini-apps/xian-hub/index.html"
+    url = base + "/mini-apps/global-hub/index.html"
     page.goto(url + "?t=4", wait_until="load")
     page.wait_for_selector(".tabbar #tab-4", timeout=25000)
     page.wait_for_timeout(800)
@@ -628,7 +628,7 @@ def run_miniapp(browser, base):
         return Object.keys(c).map(k => [k, ((c[k] || {}).stays || []).length]); }""")
     check(dict(cat).get("jp", 0) >= 25 and dict(cat).get("cn", 0) >= 60, f"[{tag}] 숙소 목록 {cat}")
     # 플래너에서 숙소 목록으로 고르기 → 🏨 줄과 지도 핀 (담은 곳이 있어야 동선이 선다)
-    add_places(page, base, "/mini-apps/xian-hub/index.html", [0, 5])
+    add_places(page, base, "/mini-apps/global-hub/index.html", [0, 5])
     page.goto(url + "?t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(700)

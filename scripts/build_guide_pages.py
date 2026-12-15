@@ -48,7 +48,7 @@ REGIONS = [
         "short": "중국",
         "han": "西安 上海 青岛 烟台",
         "hub_title": "중국 여행·출장 허브",
-        "hub_desc": "시안·상하이·칭다오·옌타이 404곳 — 환율·알리페이 수수료 계산, 티켓·체험, 체크리스트, 코스 플래너, 번호 핀 동선 지도",
+        "hub_desc": "시안·상하이·칭다오·옌타이 371곳 — 환율·알리페이 수수료 계산, 티켓·체험, 체크리스트, 코스 플래너, 번호 핀 동선 지도",
         "seal": "西安<br>手帖",
         "seal_text": "西安手帖",
         "source": "static",
@@ -1194,8 +1194,8 @@ ABOUT_BODY = """
 
 <article class="note legal">
   <h4>무엇을 하는 곳인가</h4>
-  <p>필드노트는 두 개의 지역 허브로 이루어져 있습니다. 중국 허브는 시안 98곳·상하이 91곳·칭다오 87곳·옌타이 89곳의
-    명소와 식당, <b>실전 가이드 73편</b>을, 가고시마 허브는 81곳과 <b>가이드 13편</b>을 담고 있습니다.
+  <p>필드노트는 두 개의 지역 허브로 이루어져 있습니다. 중국 허브는 시안 CN_XIAN곳·상하이 CN_SH곳·칭다오 CN_QD곳·옌타이 CN_YT곳의
+    명소와 식당, <b>실전 가이드 CN_GUIDES편</b>을, 가고시마 허브는 JP_PLACES곳과 <b>가이드 JP_GUIDES편</b>을 담고 있습니다.
     각 허브에는 여섯 가지 도구가 붙어 있습니다 — 경비·환율(알리페이 200위안 초과 3% 수수료 포함),
     티켓·체험, 준비 체크리스트, 코스 플래너, 번호 핀 동선 지도, 가이드·FAQ.</p>
   <p>가이드는 허브 안에서 펼쳐 읽을 수도 있고, 각 글의 <b>개별 페이지</b>로 따로 열 수도 있습니다.
@@ -1247,8 +1247,8 @@ ABOUT_BODY = """
     <p style="margin:0 0 8px"><b>바로 가기</b></p>
     <p style="margin:0"><a href="https://opennoteworks.com/apps/china/xian-shanghai/">중국 허브</a> ·
       <a href="https://opennoteworks.com/apps/japan/kagoshima/">가고시마 허브</a> ·
-      <a href="https://opennoteworks.com/apps/china/xian-shanghai/guides/">중국 가이드 73편</a> ·
-      <a href="https://opennoteworks.com/apps/japan/kagoshima/guides/">가고시마 가이드 13편</a></p>
+      <a href="https://opennoteworks.com/apps/china/xian-shanghai/guides/">중국 가이드 CN_GUIDES편</a> ·
+      <a href="https://opennoteworks.com/apps/japan/kagoshima/guides/">가고시마 가이드 JP_GUIDES편</a></p>
   </div>
 </article>
 """
@@ -1323,16 +1323,15 @@ def build_about_page(guide_counts: dict[str, int], place_counts: dict[str, int] 
     url = f"{SITE}/about/"
     total = sum(guide_counts.values())
     place_counts = place_counts or {}
-    body_text = ABOUT_BODY.replace("글 51편", f"글 {total}편").replace(
-        "실전 가이드 38편</b>", f"실전 가이드 {guide_counts.get('china', 38)}편</b>"
-    ).replace("가이드 13편</b>", f"가이드 {guide_counts.get('japan', 13)}편</b>").replace(
-        "중국 가이드 38편", f"중국 가이드 {guide_counts.get('china', 38)}편"
-    ).replace("가고시마 가이드 13편", f"가고시마 가이드 {guide_counts.get('japan', 13)}편"
-    )
+    body_text = (ABOUT_BODY.replace("글 51편", f"글 {total}편")
+                 .replace("CN_GUIDES", str(guide_counts.get("china", 0)))
+                 .replace("JP_GUIDES", str(guide_counts.get("japan", 0))))
     # 장소 수도 데이터에서 읽는다 — 장소를 더해도 소개 글이 낡지 않게
     if place_counts.get("japan"):
-        body_text = body_text.replace("가고시마 허브는 81곳과",
-                                      f"가고시마 허브는 {place_counts['japan']}곳과")
+        body_text = body_text.replace("JP_PLACES", str(place_counts["japan"]))
+    for token, key in (("CN_XIAN", "xian"), ("CN_SH", "sh"), ("CN_QD", "qd"), ("CN_YT", "yt")):
+        if place_counts.get(key):
+            body_text = body_text.replace(token, str(place_counts[key]))
     desc = (
         "필드노트(Field Note)는 중국 시안·상하이·칭다오·옌타이와 일본 가고시마의 여행·출장 정보를 현지 기준 숫자로 정리한 "
         "사이트입니다. 담긴 내용, 정보 검증 원칙, 면책, 광고·제휴, 문의 방법을 안내합니다."
@@ -1530,6 +1529,9 @@ def main(argv: list[str] | None = None) -> int:
 
     counts = {r["key"]: len(r["guides"]) for r in regions}
     places_n = {k: len(load_places(root, cc)) for k, cc in (("china", "cn"), ("japan", "jp"))}
+    # 도시별 장소 수도 함께 넘긴다 — 소개 글의 '시안 N곳'이 데이터를 따라간다
+    for city in ("xian", "sh", "qd", "yt"):
+        places_n[city] = sum(1 for p in load_places(root, "cn") if p.get("city") == city)
     if not keys or "china" in counts or "japan" in counts:
         (root / "about").mkdir(parents=True, exist_ok=True)
         (root / "about" / "index.html").write_text(build_about_page(counts, places_n), encoding="utf-8")

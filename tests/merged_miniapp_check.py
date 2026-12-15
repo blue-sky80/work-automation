@@ -2,7 +2,7 @@
 """통합 미니앱(중국+일본 한 개)이 한 페이지에서 두 나라를 모두 여는지 확인한다.
 
 2026-12-11에 두 미니앱(중국 9bc2bc88…, 일본 ba76e2a2…)을 하나로 합치면서,
-중국 미니앱 페이지(mini-apps/xian-hub/index.html)가
+중국 미니앱 페이지(mini-apps/global-hub/index.html)가
   - <title>에 두 나라 이름과 합계(장소·가이드 수)를 달고,
   - 상단 국가 토글로 중국 ↔ 일본을 새로고침 없이 오가며,
   - 두 나라의 저장값(fn.hub.cn.* / fn.hub.jp.*)을 같은 페이지에서 각각 읽는지
@@ -20,7 +20,7 @@ os.environ["LD_LIBRARY_PATH"] = (
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = Path("/workspace")
-PAGE = "mini-apps/xian-hub/index.html"
+PAGE = "mini-apps/global-hub/index.html"
 PORT = 8798
 
 

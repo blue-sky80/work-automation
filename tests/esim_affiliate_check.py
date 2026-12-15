@@ -107,7 +107,7 @@ def check_data() -> None:
                 fail(f"{p.relative_to(ROOT)}: 카드 {has} (기대 {want})")
 
     # 통합 미니앱도 같은 카드·같은 링크를 쓰는지
-    mini = ROOT.parent / "mini-apps" / "xian-hub" / "index.html"
+    mini = ROOT.parent / "mini-apps" / "global-hub" / "index.html"
     if not mini.exists():
         fail("통합 미니앱 페이지가 없다")
     else:

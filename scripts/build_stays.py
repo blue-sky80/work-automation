@@ -142,6 +142,27 @@ def enrich(rows, country):
     print("  %s 주소 보충 %d곳 (전화 %d곳)" % (country, hits, sum(1 for r in rows if r["tel"])))
 
 
+# 공식 홈페이지에서 직접 확인한 전화번호(src/stays_tel.json) — OSM에 태그가 없을 때만 채운다.
+# 지어낸 번호는 넣지 않는다. 2026-12-15 확인분.
+TEL_PATH = os.path.join(CACHE, "stays_tel.json")
+
+
+def apply_phones(rows, country):
+    if not os.path.exists(TEL_PATH):
+        return 0
+    with open(TEL_PATH, encoding="utf-8") as f:
+        table = (json.load(f) or {}).get(country) or {}
+    n = 0
+    for r in rows:
+        if r.get("tel"):
+            continue
+        got = table.get(r.get("name"))
+        if got:
+            r["tel"] = got
+            n += 1
+    return n
+
+
 def main():
     os.makedirs(CACHE, exist_ok=True)
     catalogs = {}
@@ -203,6 +224,7 @@ def main():
             out.extend(keep)
         catalogs[country] = out
         enrich(out, country)
+        print("  %s 공식 홈페이지 전화번호 %d곳 보충" % (country, apply_phones(out, country)))
     for country, rows in catalogs.items():
         p = os.path.join(OUT, "stays-%s.json" % country)
         payload = {"meta": {"country": country, "count": len(rows), "source": "OpenStreetMap (ODbL)",

@@ -308,7 +308,7 @@ def run_mini(b):
     page = ctx.new_page()
     errs: list[str] = []
     page.on("pageerror", lambda e: errs.append(str(e)))
-    page.goto(f"http://127.0.0.1:{MINI_PORT}/mini-apps/xian-hub/index.html", wait_until="load")
+    page.goto(f"http://127.0.0.1:{MINI_PORT}/mini-apps/global-hub/index.html", wait_until="load")
     page.wait_for_timeout(900)
     page.click('.fn-country[data-country="jp"]')      # 통합 미니앱은 중국으로 열린다
     page.wait_for_timeout(800)

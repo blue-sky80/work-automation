@@ -442,7 +442,7 @@ def run_miniapp(browser, mini_base):
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-    page.goto(mini_base + "/mini-apps/xian-hub/index.html?t=5&r=xian", wait_until="load")
+    page.goto(mini_base + "/mini-apps/global-hub/index.html?t=5&r=xian", wait_until="load")
     page.wait_for_selector("#mpMeBtn", timeout=20000)
     page.wait_for_timeout(700)
     page.click("#mpMeBtn")

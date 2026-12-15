@@ -34,6 +34,36 @@ def load(name):
         return json.load(f)
 
 
+# ---------------------------------------------------------------- seasons
+# 계절 추천 — 2026-12-15 요청. 표에 적힌 곳만 '그 계절에 특히 좋은 곳'으로 두고,
+# 나머지는 사계절(all)이다. 목록에 없는 곳에 계절을 지어내지 않는다.
+SEASON_OK = ("spring", "summer", "autumn", "winter", "all")
+
+
+def load_seasons():
+    path = os.path.join(SRC, "seasons.json")
+    if not os.path.exists(path):
+        return {"cn": {}, "jp": {}}
+    with open(path, encoding="utf-8") as f:
+        raw = json.load(f)
+    out = {}
+    for country in ("cn", "jp"):
+        table = {}
+        for pid, tags in (raw.get(country) or {}).items():
+            keep = [t for t in tags if t in SEASON_OK]
+            if keep:
+                table[pid] = keep
+        out[country] = table
+    return out
+
+
+SEASONS = load_seasons()
+
+
+def season_of(country, pid):
+    return list(SEASONS.get(country, {}).get(pid) or ["all"])
+
+
 def en_opts(opts, tr):
     """The ticket options were read off the Korean hub pages; the English hub shows
     the same priced options with their English text from src/opts_en.json."""
@@ -1124,6 +1154,7 @@ def build_cn(lang):
             base["mins"] = base["mins"] or 0
             base["desc"] = dedupe_sents(base["desc"])
             base["opts"] = en_opts(opts.get(pid, []), OPT_EN["cn"])
+        base["season"] = season_of("cn", pid)
         base["kq"] = klook_query(lang, pid, base["name"], base.get("city") and
                                  next(c[lang] for c in CITY_CN if c["key"] == base["city"]))
         places.append(base)
@@ -1262,6 +1293,7 @@ def build_jp(lang):
             base["opts"] = en_opts([{"id": pid + "-" + str(i), "l": o.get("l", ""), "note": "",
                                      "f": o.get("f", 0), "feeText": ""}
                                     for i, o in enumerate(t.get("opts") or [])], OPT_EN["jp"])
+        base["season"] = season_of("jp", pid)
         base["kq"] = klook_query(lang, pid, base["name"], c[lang])
         places.append(base)
     refine_cats(places, "jp")

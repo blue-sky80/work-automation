@@ -80,9 +80,9 @@ def check_data() -> None:
             fail(f"{page} 에 {word} 안내가 없다")
 
     # 통합 미니앱(앱 안 화면)도 같은 페이지·같은 데이터를 쓰는지
-    mini = ROOT.parent / "mini-apps" / "xian-hub" / "index.html"
+    mini = ROOT.parent / "mini-apps" / "global-hub" / "index.html"
     if not mini.exists():
-        fail("통합 미니앱 페이지가 없다: mini-apps/xian-hub/index.html")
+        fail("통합 미니앱 페이지가 없다: mini-apps/global-hub/index.html")
     else:
         page = mini.read_text(encoding="utf-8")
         for needle in ('"klook":{"aid":"147698"', "klookPlaceBlock", "klookCityUrl", NOTE["ko"], NOTE["en"]):
