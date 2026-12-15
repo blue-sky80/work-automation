@@ -199,7 +199,15 @@
         stayCopy: "이전 날 숙소 그대로",
         stayName: "숙소 이름", stayNamePh: "예: 시로야마 호텔 가고시마",
         stayAddr: "주소 (호텔명·도로명)", stayAddrPh: "예: 시안시 옌타구 자오창로 12호",
-        stayPickTitle: "허브 숙소에서 고르기", staySearch: "숙소 이름 검색",
+        stayPickTitle: "허브 숙소에서 고르기", staySearch: "숙소명·지역 입력 후 조회 (예: 힐튼, 텐몬칸)",
+        stayLookup: "숙소 조회", stayLookupHint: "가까운 숙소부터 보여 줍니다 — 목록에서 고르면 바로 지도에 적용됩니다.",
+        staySearchBtn: "숙소 조회", staySavedTitle: "내 저장 숙소",
+        staySearching: "숙소를 찾는 중…",
+        stayNoResult: "찾은 숙소가 없습니다 — 아래에 이름과 주소로 등록하세요.",
+        staySrcSaved: "저장됨", staySrcNear: "추천", staySrcHub: "추천", staySrcSearch: "검색",
+        stayForget: "저장한 숙소 지우기",
+        stayManual: "목록에 없으면 직접 등록하세요.",
+        stayTel: "전화번호", stayTelPh: "예: +81-99-224-2211",
         stayNone: "허브 목록에 숙소가 없으면 아래에 이름과 주소로 등록하세요.",
         stayHint: "주소로 등록하면 좌표를 찾아 이동 시간과 06 동선 지도에 함께 넣습니다.",
         staySave: "저장", stayCancel: "취소",
@@ -215,11 +223,24 @@
         firstRoute: "첫날 경로", lastRoute: "마지막 날 경로",
         firstStay: "공항 → 숙소 → 첫 일정", firstDirect: "공항 → 첫 일정 (바로)",
         lastStay: "마지막 일정 → 숙소 → 공항", lastDirect: "마지막 일정 → 공항 (바로)",
-        routeNeedStay: "숙소를 등록하면 숙소 경유를 고를 수 있습니다."
+        routeNeedStay: "숙소를 등록하면 숙소 경유를 고를 수 있습니다.",
+        /* 추천 코스 — 지금 고른 여행기간·숙소에 맞춘 한 벌 (2026-12-15 요청) */
+        fitTitle: function (p, byStay) {
+          var name = !p || p.days === 1 ? "당일치기 맞춤 코스" : p.nights + "박 " + p.days + "일 맞춤 코스";
+          return "✨ " + name + (byStay ? " · 숙소 기준" : "");
+        },
+        fitSub: function (byStay, p) {
+          var span = p && p.days > 1 ? "출발일·귀국일" : "고른 기간";
+          return byStay ? "등록한 숙소에서 가까운 곳부터 " + span + "에 맞춰 골랐습니다 — 누르면 날짜·숙소는 그대로 일정만 채웁니다."
+                        : span + "에 맞춰 날마다 가까운 곳끼리 골랐습니다 — 누르면 일정을 채웁니다.";
+        },
+        fitDone: "맞춤 코스를 일정에 채웠습니다."
       },
       map: {
         trans: { transit: "대중교통", walk: "도보", drive: "차" },
         pins: "지도 핀", chips: "지도 밖에서 고르기", legs: "구간별 이동",
+        dayFilter: "일자별", allDays: "전체",
+        dayN: function (i) { return (i + 1) + "일차"; },
         addTwo: "두 곳 이상 담으면 구간 이동 시간이 나옵니다. 담은 순서가 동선 순서입니다.",
         recBtn: "추천 동선으로 정리", orderBtn: "순서·출발 바꾸기",
         totalMove: "총 이동 시간", reset: "동선 비우기", fit: "전체 보기",
@@ -449,7 +470,15 @@
         stayCopy: "Same as the day before",
         stayName: "Stay name", stayNamePh: "e.g. SHIROYAMA HOTEL Kagoshima",
         stayAddr: "Address (hotel or street)", stayAddrPh: "e.g. 12 Jiaochang Road, Yanta, Xi'an",
-        stayPickTitle: "Pick from the hub stays", staySearch: "Search stays",
+        stayPickTitle: "Pick from the hub stays", staySearch: "Search hotel or area (e.g. Hilton, Tenmonkan)",
+        stayLookup: "Find a stay", stayLookupHint: "Nearest stays first — pick one and it lands on the map at once.",
+        staySearchBtn: "Search stays", staySavedTitle: "My saved stays",
+        staySearching: "Looking for stays…",
+        stayNoResult: "No stay found — register it below by name and address.",
+        staySrcSaved: "saved", staySrcNear: "nearby", staySrcHub: "hub", staySrcSearch: "web",
+        stayForget: "Remove this saved stay",
+        stayManual: "Not in the list? Add it yourself.",
+        stayTel: "Phone", stayTelPh: "e.g. +81-99-224-2211",
         stayNone: "No stay in the hub list? Register it below by name and address.",
         stayHint: "An address is looked up once, so its distance and time reach the route and the map.",
         staySave: "Save", stayCancel: "Cancel",
@@ -465,11 +494,23 @@
         firstRoute: "Day 1 route", lastRoute: "Last day route",
         firstStay: "Airport → stay → first stop", firstDirect: "Airport → first stop",
         lastStay: "Last stop → stay → airport", lastDirect: "Last stop → airport",
-        routeNeedStay: "Add a stay to route through it."
+        routeNeedStay: "Add a stay to route through it.",
+        fitTitle: function (p, byStay) {
+          var name = !p || p.days === 1 ? "Day trip tailored" : p.nights + "N " + p.days + "D tailored";
+          return "✨ " + name + (byStay ? " · by stay" : "");
+        },
+        fitSub: function (byStay, p) {
+          var span = p && p.days > 1 ? "your dates" : "your length";
+          return byStay ? "Picked by " + span + ", nearest to the stay first — tapping fills the days and keeps the dates and the stay."
+                        : "Picked by " + span + ", a cluster of nearby places each day — tapping fills the days.";
+        },
+        fitDone: "The tailored course is in your days."
       },
       map: {
         trans: { transit: "Transit", walk: "Walk", drive: "Car" },
         pins: "Map pins", chips: "Pick away from the map", legs: "Legs",
+        dayFilter: "By day", allDays: "All",
+        dayN: function (i) { return "Day " + (i + 1); },
         addTwo: "Add two or more places to see leg times. The order you add them is the route.",
         recBtn: "Sort into the best order", orderBtn: "Change order & start",
         totalMove: "Moving time", reset: "Clear route", fit: "Fit all",
@@ -645,9 +686,14 @@
        through it (동만 님 요청 2026-12-15: "코스플레너에 일자별 숙소를 등록할 수 있도록") */
     state.stays = lsJson("dayStays", "{}");
     if (!state.stays || typeof state.stays !== "object" || Array.isArray(state.stays)) state.stays = {};
+    /* 내 저장 숙소 — 숙소 목록(stays-*.json)에서 고른 곳도, 주소로 등록한 곳도 여기에 모인다 */
+    state.savedStays = lsJson("savedStays", "[]");
+    if (!Array.isArray(state.savedStays)) state.savedStays = [];
     state.day1Route = lsGet("day1Route", "") === "direct" ? "direct" : (lsGet("day1Route", "") === "stay" ? "stay" : "");
     state.lastDayRoute = lsGet("lastDayRoute", "") === "direct" ? "direct" : (lsGet("lastDayRoute", "") === "stay" ? "stay" : "");
     state.stayEdit = null;        /* the day whose stay form is open (not saved) */
+    /* 06 동선 지도 — 어느 날의 동선만 볼지. -1 = 전체 (2026-12-15 요청) */
+    state.mapDay = -1;
     state.cityData = D.cities.filter(function (c) { return c.key === state.city; })[0] || D.cities[0];
     state.places = D.places.filter(function (p) { return state.cities.indexOf(p.city) >= 0; });
     /* 대중교통·도보·차 중 하나만 — 예전 검사식이 도보·차를 몰라 새로 고칠 때마다 대중교통으로 돌렸다 */
@@ -2233,6 +2279,72 @@
       return p.mode === state.mode && (!p.city || state.cities.indexOf(p.city) >= 0);
     });
   }
+  /* 추천 코스 — 지금 고른 출발일·귀국일(일수)과 등록한 숙소에 맞춘 한 별.
+     동만 님 요청 (2026-12-15): "추천 코스에 여행기간 추가해줘 — 출발일 귀국일 선택하면
+     해당 일자에 맞는 추천코스를 만들어줘. 숙소가 등록이 되면 숙소를 기준으로 해서" */
+  function fitCourse() {
+    var days = state.planDays.length;
+    var pool = (state.places || []).filter(function (p) { return p.cat !== "stay" && hasCoords(p); });
+    if (!days || !pool.length) return null;
+    var rank = function (p) { var g = parseInt(p.grade, 10); return g >= 1 && g <= 3 ? g : 4; };
+    var left = pool.slice().sort(function (a, b) { return rank(a) - rank(b); });
+    var traveller = !V2 || state.mode === "traveler";
+    var apIn = traveller ? airportNode(airportOf(state.arrAp, false)) : null;
+    var apOut = (traveller && state.retOn) ? airportNode(airportOf(state.retAp, true)) : null;
+    var per = activePeriod(), dow0 = per ? per.dep.getDay() : (state.dow || 0);
+    /* a resident has no calendar, so the day count itself is the period named on the card */
+    var period = per || { nights: Math.max(0, days - 1), days: days };
+    var want = days <= 4 ? 4 : 3;      /* 하루에 너무 많이 넣으면 여행이 아니라 이동만 남는다 */
+    var outDays = [], used = {}, stops = 0, byStay = false;
+    for (var di = 0; di < days; di++) {
+      var isFirst = di === 0, isLast = di === days - 1;
+      var tonight = nightStay(di), lastNight = di > 0 ? nightStay(di - 1) : null;
+      var from = null, to = null;
+      if (!traveller) { from = tonight; to = tonight; }
+      else if (isFirst) { from = (tonight && routeChoice("first") === "stay") ? tonight : (apIn || tonight); to = tonight || apOut; }
+      else if (isLast) { from = lastNight || tonight; to = routeChoice("last") === "stay" ? lastNight : (apOut || lastNight); }
+      else { from = lastNight || tonight; to = tonight; }
+      if (from && !hasCoords(from)) from = null;
+      if (to && !hasCoords(to)) to = null;
+      if ((from && from.stay) || (to && to.stay)) byStay = true;
+      /* the day starts where the traveller starts it and walks to the nearest place that is
+         open that weekday, then to the nearest of what is left: one tight cluster a day */
+      var dow = (dow0 + di) % 7, picked = [], cur = from || to, guard = 0;
+      while (picked.length < want && guard++ < 60) {
+        var best = null, bd = Infinity;
+        for (var i = 0; i < left.length; i++) {
+          var p = left[i];
+          if (used[p.id] || isClosed(p, dow)) continue;
+          var d = cur ? haversine(cur, p) : 0;
+          if (d < bd) { bd = d; best = p; }
+        }
+        if (!best) break;
+        used[best.id] = 1; picked.push(best.id); cur = best;
+      }
+      stops += picked.length;
+      outDays.push(picked);
+    }
+    if (!stops) return null;
+    return { id: "__custom_fit__", days: outDays, stops: stops, byStay: byStay, period: period };
+  }
+  function fitCardHtml() {
+    var c = fitCourse();
+    if (!c) return "";
+    return '<button type="button" class="course fit" data-course="' + c.id + '"><b>' +
+      esc(T.planner.fitTitle(c.period, c.byStay)) + "</b><small>" + esc(T.planner.fitSub(c.byStay, c.period)) + "</small>" +
+      '<span class="cf">' + c.days.length + " " + T.planner.day + " · " + c.stops + " " + T.planner.stops + "</span></button>";
+  }
+  /* the course list — the tailored course first, then the hub's own presets */
+  function courseListHtml() {
+    var head = fitCardHtml();
+    var cards = presetList().map(function (p) {
+      var stops = p.days.reduce(function (a, d) { return a + d.items.filter(function (id) { return byId[id]; }).length; }, 0);
+      return '<button type="button" class="course" data-course="' + esc(p.id) + '"><b>' + esc(p.title) + "</b><small>" + esc(p.sub) + "</small>" +
+        '<span class="cf">' + p.days.length + " " + T.planner.day + " · " + stops + " " + T.planner.stops + "</span></button>";
+    }).join("");
+    if (!head && !cards) return '<div class="emptyhint">' + T.guides.empty + "</div>";
+    return head + cards;
+  }
   function renderPlanner() {
     $$("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === state.mode ? "true" : "false"); });
     if (V2) {
@@ -2251,13 +2363,7 @@
       if (dowRow) dowRow.style.display = activePeriod() ? "none" : "";
     }
     var host = $("#courseList");
-    if (host) {
-      host.innerHTML = presetList().map(function (p) {
-        var stops = p.days.reduce(function (a, d) { return a + d.items.filter(function (id) { return byId[id]; }).length; }, 0);
-        return '<button type="button" class="course" data-course="' + esc(p.id) + '"><b>' + esc(p.title) + "</b><small>" + esc(p.sub) + "</small>" +
-          '<span class="cf">' + p.days.length + " " + T.planner.day + " · " + stops + " " + T.planner.stops + "</span></button>";
-      }).join("") || '<div class="emptyhint">' + T.guides.empty + "</div>";
-    }
+    if (host) host.innerHTML = courseListHtml();
     var sel = $("#daySelect");
     if (sel) {
       var per = activePeriod();
@@ -2404,6 +2510,131 @@
     return (s.name || s.addr) ? s : null;
   }
   function saveStays() { lsSet("dayStays", JSON.stringify(state.stays || {})); }
+  /* ------------------------------------------------ 숙소 목록과 내 저장 숙소
+     숙소는 관광지처럼 D.places 에 섮지 않는다: 지도 데이터(OSM)에서 뽑아 둔 목록을 따로 두고
+     (assets/hub/stays-cn.json · stays-jp.json), 고른 숙소는 이 기기에 저장해 둔다.
+     동만 님 요청 (2026-12-15): "근처 장소의 숙박집을 리스트화 해서 보관해줘" */
+  function stayCatalog() {
+    var all = window.STAY_CATALOG || {};
+    var d = all[D.meta.key];
+    return (d && d.stays) || [];
+  }
+  function savedStays() {
+    if (!Array.isArray(state.savedStays)) state.savedStays = [];
+    return state.savedStays;
+  }
+  function saveSavedStays() { lsSet("savedStays", JSON.stringify(savedStays().slice(0, 50))); }
+  function upsertSaved(rec) {
+    if (!rec || !rec.name || rec.lat == null || rec.lon == null) return;
+    var lat = Number(rec.lat), lon = Number(rec.lon);
+    if (!isFinite(lat) || !isFinite(lon)) return;
+    var list = savedStays().filter(function (s) {
+      return !(String(s.name) === String(rec.name) && Math.abs(Number(s.lat) - lat) < 0.0002 &&
+               Math.abs(Number(s.lon) - lon) < 0.0002);
+    });
+    list.unshift({ id: rec.id || ("mine-" + Date.now().toString(36)), name: rec.name, addr: rec.addr || "",
+                   tel: rec.tel || "", lat: lat, lon: lon, city: rec.city || "", country: D.meta.key });
+    state.savedStays = list.slice(0, 50);
+    saveSavedStays();
+  }
+  function forgetSaved(id) {
+    state.savedStays = savedStays().filter(function (s) { return String(s.id) !== String(id); });
+    saveSavedStays();
+  }
+  /* 숙소를 고를 때의 기준점 — 그 날 첫 담은 곳, 없으면 그 날 숙소, 그것도 없으면 도시 중심 */
+  function stayAnchor(di) {
+    var ids = (state.planDays[di] || []).filter(function (id) { return byId[id]; });
+    var first = ids.length ? byId[ids[0]] : null;
+    if (first && hasCoords(first)) return first;
+    var night = stayNode(di) || (di > 0 ? stayNode(di - 1) : null);
+    if (night && hasCoords(night)) return night;
+    return cityCentroid(state.cities[0] || state.city);
+  }
+  var STAY_HIT = {};        /* data-stay-take="<di>:<n>" → 숙소 기록 (다시 그릴 때마다 새로 채운다) */
+  function stayHits(di, q, extra) {
+    var ql = String(q || "").trim().toLowerCase(), anchor = stayAnchor(di), out = [], seen = {};
+    var add = function (r, src) {
+      var name = String((r && r.name) || "").trim();
+      if (!name) return;
+      if (ql && (name + " " + (r.nameEn || "") + " " + (r.addr || "") + " " + (r.area || "") + " " +
+                 (r.city || "")).toLowerCase().indexOf(ql) < 0) return;
+      var key = name.replace(/\s+/g, "").toLowerCase() + "|" + (r.lat != null ? Math.round(Number(r.lat) * 1000) : "");
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push({ rec: r, src: src });
+    };
+    savedStays().forEach(function (s) { if (!s.country || s.country === D.meta.key) add(s, "saved"); });
+    stayCatalog().forEach(function (s) { if (state.cities.indexOf(s.city) >= 0) add(s, "near"); });
+    stayPlaces().forEach(function (p) {
+      add({ id: p.id, name: p.name, addr: p.access || p.local || "", tel: "", lat: p.lat, lon: p.lon,
+            city: p.city, area: cityName(p.city) }, "hub");
+    });
+    (extra || []).forEach(function (s) { add(s, "search"); });
+    var rank = { saved: 0, near: 1, hub: 2, search: 3 };
+    var dist = function (r) {
+      return (anchor && r.lat != null && r.lon != null) ? haversine(anchor, { lat: Number(r.lat), lon: Number(r.lon) }) : 9999;
+    };
+    out.sort(function (a, b) { return (rank[a.src] - rank[b.src]) || (dist(a.rec) - dist(b.rec)); });
+    return out;
+  }
+  function stayRowHtml(di, hit, idx) {
+    var r = hit.rec;
+    STAY_HIT[di + ":" + idx] = r;
+    var tag = hit.src === "saved" ? T.planner.staySrcSaved : hit.src === "search" ? T.planner.staySrcSearch
+            : hit.src === "hub" ? T.planner.staySrcHub : T.planner.staySrcNear;
+    return '<button type="button" class="stayrow" data-stay-take="' + di + ":" + idx + '">' +
+      '<span class="srn"><b>' + esc(r.name) + "</b>" +
+        (r.addr ? "<small>" + esc(r.addr) + "</small>" : "") +
+        (r.tel ? '<small class="tel">📞 ' + esc(r.tel) + "</small>" : "") + "</span>" +
+      '<span class="tag t-' + hit.src + '">' + esc(tag) + "</span></button>";
+  }
+  function stayRowsHtml(di, q, extra) {
+    Object.keys(STAY_HIT).forEach(function (k) { if (k.indexOf(di + ":") === 0) delete STAY_HIT[k]; });
+    var hits = stayHits(di, q, extra).slice(0, 14);
+    if (!hits.length) return '<p class="tiny" style="margin:3px 0 0">' + esc(T.planner.stayNoResult) + "</p>";
+    return hits.map(function (h, i) { return stayRowHtml(di, h, i); }).join("");
+  }
+  /* 목록에서 고른 숙소를 그 날의 숙소로 — 좌표가 있어야 지도와 이동 시간에 들어간다 */
+  function takeStay(di, rec) {
+    if (!rec) return;
+    var lat = rec.lat == null ? null : Number(rec.lat), lon = rec.lon == null ? null : Number(rec.lon);
+    var ok = lat != null && lon != null && isFinite(lat) && isFinite(lon);
+    var r = { name: rec.name || "", addr: rec.addr || "", tel: rec.tel || "",
+              placeId: rec.placeId && byId[rec.placeId] ? rec.placeId : "",
+              lat: ok ? lat : null, lon: ok ? lon : null, city: rec.city || "" };
+    finishStay(di, r);
+    if (ok) upsertSaved({ id: rec.id, name: r.name, addr: r.addr, tel: r.tel, lat: lat, lon: lon, city: r.city });
+  }
+  /* 이름·지역으로 찾기 — 목록·저장·허브에 없으면 Nominatim에도 물어본다(앱 안에서는 안 된다) */
+  function stayLookup(di) {
+    var q = $("#stayQ" + di), box = $("#stayResults" + di);
+    var qv = q ? String(q.value || "").trim() : "";
+    if (box) box.innerHTML = '<p class="tiny" style="margin:3px 0 0">' + esc(T.planner.staySearching) + "</p>";
+    if (OFFLINE || !qv) { if (box) box.innerHTML = stayRowsHtml(di, qv); return; }
+    var anchor = stayAnchor(di);
+    var url = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&extratags=1&limit=8" +
+      "&accept-language=" + (LANG === "en" ? "en" : "ko") +
+      "&countrycodes=" + (D.meta.key === "jp" ? "jp" : "cn") + "&q=" + encodeURIComponent(qv);
+    if (anchor) url += "&viewbox=" + [anchor.lon - 0.12, anchor.lat + 0.12, anchor.lon + 0.12, anchor.lat - 0.12].join(",");
+    fetch(url, { headers: { Accept: "application/json" }, mode: "cors" })
+      .then(function (r) { return r && r.ok ? r.json() : []; })
+      .then(function (list) {
+        var extra = (list || []).map(function (j) {
+          var a = j.address || {};
+          return { id: "nom-" + j.osm_type + (j.osm_id || ""),
+                   name: String(j.name || (j.display_name || "").split(",")[0] || "").trim(),
+                   addr: j.display_name || [a.city || a.town, a.road, a.house_number].filter(Boolean).join(" "),
+                   tel: (j.extratags && j.extratags.phone) || "",
+                   lat: Number(j.lat), lon: Number(j.lon), city: state.cities[0] || state.city };
+        }).filter(function (r) { return r.name && isFinite(r.lat) && isFinite(r.lon); });
+        var el = $("#stayResults" + di);
+        if (el) el.innerHTML = stayRowsHtml(di, qv, extra);
+      })
+      .catch(function () {
+        var el = $("#stayResults" + di);
+        if (el) el.innerHTML = stayRowsHtml(di, qv);
+      });
+  }
   function cityCentroid(k) {
     var pts = D.places.filter(function (p) { return p.city === k && hasCoords(p); });
     if (!pts.length) return null;
@@ -2432,6 +2663,7 @@
     return { id: "__stay" + di + "__", kind: "stay", stay: true, virtual: true, day: di,
              name: s.name || (base && base.name) || s.addr || "",
              addr: base ? "" : (s.addr || ""), placeId: s.placeId || "",
+             tel: s.tel || "",
              city: base ? base.city : (s.city || nearestCity(ok ? lat : null, ok ? lon : null)),
              lat: ok ? lat : null, lon: ok ? lon : null };
   }
@@ -2467,37 +2699,71 @@
     }
     return null;
   }
+  /* a trip of D days holds D-1 nights: the night of day di is the bed the traveller
+     checks into that day, and the last day has no night of its own — it ends at the
+     airport (or at home, for a resident). A day trip (D=1) books no night at all. */
+  function hasNight(di) {
+    if (!V2) return false;
+    if (state.mode !== "traveler") return true;   /* a resident sleeps at home every night */
+    return state.planDays.length > 1 && di >= 0 && di < state.planDays.length - 1;
+  }
+  /* the bed of a given night (null on the last day, and on a day trip) */
+  function nightStay(di) { return hasNight(di) ? stayNode(di) : null; }
+  /* the stay the first / last day's route choice is about: the first night's bed, and
+     on the way home the bed of the night before — the last day has no stay of its own */
+  function routeStay(kind) {
+    if (state.planDays.length <= 1) return null;
+    return stayOf(kind === "first" ? 0 : state.planDays.length - 2);
+  }
   /* what the traveller picked on day 1 / the last day; with nothing picked the
      registered stay decides, so adding a stay is enough to route through it */
   function routeChoice(kind) {
-    if (kind === "first") return state.day1Route || (stayOf(0) ? "stay" : "direct");
-    var last = Math.max(0, state.planDays.length - 1);
-    return state.lastDayRoute || (stayOf(last) ? "stay" : "direct");
+    if (kind === "first") return state.day1Route || (routeStay("first") ? "stay" : "direct");
+    return state.lastDayRoute || (routeStay("last") ? "stay" : "direct");
   }
-  /* what the stay row says: arriving there, or leaving it */
-  function staySideLabel(di, side) {
-    var isFirst = di === 0, isLast = di === state.planDays.length - 1;
-    /* a resident lives here: no check-in, no flight — the day starts and ends at the stay */
-    if (!V2 || state.mode !== "traveler") return side === "start" ? T.planner.leaveStay : T.planner.arriveStay;
-    if (side === "start") return isFirst ? T.planner.checkIn : T.planner.leaveStay;
-    return isLast ? T.planner.checkOut : T.planner.arriveStay;
+  /* what the stay row says: checking in, arriving for the night, leaving in the
+     morning, or checking out to catch the flight */
+  function stayRoleLabel(role) {
+    if (role === "checkIn") return T.planner.checkIn;
+    if (role === "checkOut") return T.planner.checkOut;
+    if (role === "leave") return T.planner.leaveStay;
+    return T.planner.arriveStay;
   }
+  function stayTok(side, role, node) { return { k: "stay", side: side, role: role, node: node }; }
   /* one day as the nodes its route runs through:
-     [airport in] [stay] stops… [stay] [airport out] */
+     [airport in] [bed of last night] stops… [bed of tonight] [airport out] */
   function dayTokens(di, valid) {
     var out = [], days = state.planDays.length;
     var isFirst = di === 0, isLast = di === days - 1;
     var traveller = !V2 || state.mode === "traveler";
     var apIn = (V2 && traveller && isFirst) ? airportNode(airportOf(state.arrAp, false)) : null;
     var apOut = (V2 && traveller && isLast && state.retOn) ? airportNode(airportOf(state.retAp, true)) : null;
-    var stay = stayNode(di);
-    /* a day keeps its stay only while both ends of the trip agree to route through it */
-    var stayOn = !!stay && (!isFirst || routeChoice("first") === "stay") &&
-                          (!isLast || routeChoice("last") === "stay");
+    var tonight = nightStay(di);                        /* where this day ends */
+    var lastNight = di > 0 ? nightStay(di - 1) : null;  /* where it starts */
+    var from = null, to = null;
+    if (!V2) {
+      /* v1 keeps its plain stop list */
+    } else if (!traveller) {
+      /* a resident lives here: no check-in, no flight — the day leaves home and returns */
+      if (tonight) { from = stayTok("start", "leave", tonight); to = stayTok("end", "arrive", tonight); }
+    } else if (isFirst) {
+      /* day 1: the route choice settles only airport → stay → first stop; the day still
+         ends at the bed of its night */
+      if (tonight && routeChoice("first") === "stay") from = stayTok("start", "checkIn", tonight);
+      if (tonight) to = stayTok("end", "arrive", tonight);
+    } else if (isLast) {
+      /* the last day starts at the bed of the night before and has no night of its own;
+         routing through it again before the airport is the traveller's choice */
+      if (lastNight) from = stayTok("start", "leave", lastNight);
+      if (lastNight && routeChoice("last") === "stay") to = stayTok("end", "checkOut", lastNight);
+    } else {
+      if (lastNight || tonight) from = stayTok("start", "leave", lastNight || tonight);
+      if (tonight) to = stayTok("end", "arrive", tonight);
+    }
     if (apIn) out.push({ k: "ap", side: "start", node: apIn });
-    if (stayOn) out.push({ k: "stay", side: "start", node: stay });
+    if (from) out.push(from);
     (valid || []).forEach(function (id) { if (byId[id]) out.push({ k: "stop", id: id, node: byId[id] }); });
-    if (stayOn) out.push({ k: "stay", side: "end", node: stay });
+    if (to) out.push(to);
     if (apOut) out.push({ k: "ap", side: "end", node: apOut });
     /* a day with no stops yet has its stay once, and no hop from a node to itself */
     var clean = [];
@@ -2515,9 +2781,11 @@
   function routeNodes() {
     if (V2 && planIds().length) {
       var out = [];
+      var only = (state.mapDay >= 0 && state.mapDay < state.planDays.length) ? state.mapDay : -1;
       state.planDays.forEach(function (ids, di) {
+        if (only >= 0 && di !== only) return;
         var valid = ids.filter(function (id) { return byId[id]; });
-        if (!valid.length) return;
+        if (!valid.length && di !== only) return;   /* 보는 날은 담은 곳이 없어도 숙소·공항을 보여 준다 */
         dayTokens(di, valid).forEach(function (tk) {
           if (!hasCoords(tk.node)) return;
           var last = out[out.length - 1];
@@ -2536,20 +2804,8 @@
       return state.cities.indexOf(p.city) >= 0 && p.cat === "stay";
     });
   }
-  function stayChoices(di, q) {
-    var s = stayOf(di) || {}, ql = String(q || "").trim().toLowerCase();
-    var list = stayPlaces().filter(function (p) {
-      if (!ql) return true;
-      return (String(p.name) + " " + String(p.local || "")).toLowerCase().indexOf(ql) >= 0;
-    }).slice(0, 12);
-    return list.map(function (p) {
-      var on = s.placeId === p.id;
-      return '<button type="button" class="chip staypick" data-stay-pick="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-        esc(p.name) + (state.cities.length > 1 ? ' <span class="tiny">' + esc(cityName(p.city)) + "</span>" : "") + "</button>";
-    }).join("") || '<p class="tiny" style="margin:3px 0 0">' + esc(T.planner.stayNone) + "</p>";
-  }
   function routeSelect(kind, label) {
-    var has = !!stayOf(kind === "first" ? 0 : Math.max(0, state.planDays.length - 1));
+    var has = !!routeStay(kind);
     var cur = routeChoice(kind);
     if (!has) cur = "direct";
     return '<label class="stayroute"><span class="tiny">' + esc(label) + "</span>" +
@@ -2562,15 +2818,34 @@
   }
   function stayForm(di) {
     var s = stayOf(di) || {};
-    var has = stayPlaces().length > 0;
+    var rows = stayRowsHtml(di, "");
+    var mine = savedStays().filter(function (x) { return !x.country || x.country === D.meta.key; });
+    var chips = "";
+    if (mine.length) {
+      chips = '<div class="chips saverow" id="staySaved' + di + '">' +
+        '<span class="tiny" style="flex:none">' + esc(T.planner.staySavedTitle) + "</span>" +
+        mine.slice(0, 8).map(function (x, i) {
+          STAY_HIT[di + ":s" + i] = x;
+          return '<span class="savedpick"><button type="button" data-stay-take="' + di + ":s" + i + '">' +
+            esc(x.name) + '</button><button type="button" class="sf" data-stay-forget="' + esc(x.id || "") +
+            '" aria-label="' + esc(T.planner.stayForget) + '">✕</button></span>';
+        }).join("") + "</div>";
+    }
     return '<div class="stayedit" data-stayform="' + di + '" data-place-id="' + esc(s.placeId || "") + '">' +
-      (has ? '<p class="tiny" style="margin:0 0 5px"><b>' + esc(T.planner.stayPickTitle) + "</b></p>" +
-        '<input class="stayq" id="stayQ' + di + '" type="search" autocomplete="off" placeholder="' + esc(T.planner.staySearch) + '">' +
-        '<div class="staylist" id="stayList' + di + '">' + stayChoices(di, "") + "</div>" : "") +
+      '<p class="tiny" style="margin:0 0 5px"><b>🔍 ' + esc(T.planner.stayLookup) + '</b> <span class="tiny">' +
+        esc(T.planner.stayLookupHint) + "</span></p>" +
+      '<div class="stayq-row"><input class="stayq" id="stayQ' + di + '" type="search" autocomplete="off" placeholder="' +
+        esc(T.planner.staySearch) + '"><button type="button" class="btn sm primary" data-stay-lookup="' + di + '">' +
+        esc(T.planner.staySearchBtn) + "</button></div>" +
+      chips +
+      '<div class="staylist" id="stayResults' + di + '">' + rows + "</div>" +
+      '<p class="tiny" style="margin:8px 0 0">' + esc(T.planner.stayManual) + "</p>" +
       '<label class="field" style="margin-top:6px"><span>' + esc(T.planner.stayName) + "</span>" +
         '<input class="stayname" id="stayName' + di + '" type="text" autocomplete="off" placeholder="' + esc(T.planner.stayNamePh) + '" value="' + esc(s.name || "") + '"></label>' +
       '<label class="field" style="margin-top:6px"><span>' + esc(T.planner.stayAddr) + "</span>" +
         '<input class="stayaddr" id="stayAddr' + di + '" type="text" autocomplete="off" placeholder="' + esc(T.planner.stayAddrPh) + '" value="' + esc(s.addr || "") + '"></label>' +
+      '<label class="field" style="margin-top:6px"><span>' + esc(T.planner.stayTel) + "</span>" +
+        '<input class="staytel" id="stayTel' + di + '" type="tel" autocomplete="off" placeholder="' + esc(T.planner.stayTelPh) + '" value="' + esc(s.tel || "") + '"></label>' +
       '<p class="tiny stayhint">' + esc(OFFLINE ? T.planner.stayGeoOff : T.planner.stayHint) + "</p>" +
       '<div class="chips"><button type="button" class="btn sm primary" data-stay-save="' + di + '">' + esc(T.planner.staySave) + "</button>" +
         '<button type="button" class="btn sm" data-stay-cancel="' + di + '">' + esc(T.planner.stayCancel) + "</button></div>" +
@@ -2582,10 +2857,10 @@
     var s = stayOf(di), node = stayNode(di);
     var html = '<div class="staybar' + (s ? " on" : " none") + '" data-day="' + di + '">';
     if (s) {
-      var addr = stayAddrText(s), noPos = node && !hasCoords(node);
+      var addr = stayAddrText(s), noPos = node && !hasCoords(node), tel = s.tel || "";
       html += '<span class="sic" aria-hidden="true">🏨</span><span class="sn"><b>' + esc(s.name || s.addr) + "</b>" +
         (addr ? "<small>" + esc(addr) + "</small>" : (noPos ? "<small>" + esc(T.planner.stayNoCoord) + "</small>" : "")) +
-        "</span>" +
+        (tel ? '<small class="tel">📞 ' + esc(tel) + "</small>" : "") + "</span>" +
         (noPos ? '<span class="badge g3">' + esc(T.planner.stayNoCoord) + "</span>" : "") +
         '<span class="sb">' +
         '<button type="button" class="btn sm" data-stay-edit="' + di + '">' + esc(T.planner.stayChange) + "</button>" +
@@ -2599,9 +2874,15 @@
     }
     html += "</div>";
     if (state.stayEdit === di) html += stayForm(di);
-    if (V2 && state.mode === "traveler") {
-      if (di === 0) html += routeSelect("first", T.planner.firstRoute);
-      else if (di === state.planDays.length - 1) html += routeSelect("last", T.planner.lastRoute);
+    if (V2 && state.mode === "traveler" && di === 0) html += routeSelect("first", T.planner.firstRoute);
+    return html;
+  }
+  /* the stay line above a day's rows: a night's bed on every day that has one, and on
+     the last day only the choice of how the way home runs (nothing to book that night) */
+  function stayUi(di) {
+    var html = hasNight(di) ? stayBar(di) : "";
+    if (V2 && state.mode === "traveler" && state.planDays.length > 1 && di === state.planDays.length - 1) {
+      html += routeSelect("last", T.planner.lastRoute);
     }
     return html;
   }
@@ -2683,8 +2964,8 @@
           /* 숙소 — a lodging, not a stop: no number, no entrance fee, no dwell time */
           var stAddr = nodeAddrText(p);
           rows += '<div class="planitem vnode stay"><span class="no" aria-hidden="true">🏨</span><div class="n"><b>' +
-            esc(p.name) + '</b><small>' + hhmm(clock) + " · " + esc(staySideLabel(di, tk.side)) +
-            (stAddr ? " · " + esc(stAddr) : "") + "</small></div></div>";
+            esc(p.name) + '</b><small>' + hhmm(clock) + " · " + esc(stayRoleLabel(tk.role)) +
+            (stAddr ? " · " + esc(stAddr) : "") + (p.tel ? " · 📞 " + esc(p.tel) : "") + "</small></div></div>";
           return;
         }
         if (tk.k === "ap") return;   /* the flight row above/below already names the airport */
@@ -2733,7 +3014,7 @@
                        : " · " + HMath(dayMins);
       html += '<section class="day"><div class="day-h"><h4>' + dayNo + "</h4><small>" +
         (per ? esc(dayLabel(di)) : DOW[dow]) + " · " + valid.length + " " + T.planner.stops +
-        moveTxt + "</small></div>" + (V2 ? stayBar(di) : "") + rows + ret + "</section>";
+        moveTxt + "</small></div>" + (V2 ? stayUi(di) : "") + rows + ret + "</section>";
     });
     html += '<div class="card mt"><div class="totalrow"><span>' + T.planner.entryTotal + " (" + planIds().length + " " + T.planner.stops + ')</span><b>' + money(entry) + " · " + krw(entry) + "</b></div>" +
       '<div class="totalrow"><span>' + T.planner.movingTime + "</span><b>" + HMath(V2 ? totalMove : totalTime) + "</b></div>" +
@@ -2790,7 +3071,7 @@
             lines.push("  " + n + ". " + p.name + (p.price ? " — " + money(p.price) : ""));
           } else if (tk.k === "stay") {
             lines.push("  🏨 " + p.name + (nodeAddrText(p) ? " — " + nodeAddrText(p) : "") +
-              " (" + staySideLabel(di, tk.side) + ")");
+              " (" + stayRoleLabel(tk.role) + ")");
           } else if (tk.k === "ap") {
             lines.push("  ✈ " + p.name);
           }
@@ -2826,22 +3107,32 @@
       if ((b = t.closest("[data-stay-clear]"))) { clearStay(parseInt(b.getAttribute("data-stay-clear"), 10) || 0); return; }
       if ((b = t.closest("[data-stay-copy]"))) { copyStay(parseInt(b.getAttribute("data-stay-copy"), 10) || 0); return; }
       if ((b = t.closest("[data-stay-cancel]"))) { state.stayEdit = null; renderPlan(); return; }
-      if ((b = t.closest("[data-stay-pick]"))) {
-        var form = b.closest("[data-stayform]"), pid = b.getAttribute("data-stay-pick"), p = byId[pid];
-        if (!form || !p) return;
-        form.setAttribute("data-place-id", pid);
-        var nm = form.querySelector(".stayname"), ad = form.querySelector(".stayaddr");
-        if (nm) nm.value = p.name;
-        if (ad) ad.value = "";
-        $$("[data-stay-pick]", form).forEach(function (x) {
-          x.setAttribute("aria-pressed", x === b ? "true" : "false");
-        });
+      if ((b = t.closest("[data-stay-take]"))) {
+        var tk = b.getAttribute("data-stay-take"), rec = STAY_HIT[tk];
+        if (rec) takeStay(parseInt(tk.split(":")[0], 10) || 0, rec);
+        return;
+      }
+      if ((b = t.closest("[data-stay-forget]"))) {
+        forgetSaved(b.getAttribute("data-stay-forget"));
+        renderPlan();
+        return;
+      }
+      if ((b = t.closest("[data-stay-lookup]"))) {
+        stayLookup(parseInt(b.getAttribute("data-stay-lookup"), 10) || 0);
         return;
       }
       if ((b = t.closest("[data-stay-save]"))) {
         saveStayForm(parseInt(b.getAttribute("data-stay-save"), 10) || 0, b.closest("[data-stayform]"));
         return;
       }
+    });
+    host.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (!t || !t.classList || !t.classList.contains("stayq") || e.key !== "Enter") return;
+      var form = t.closest("[data-stayform]");
+      if (!form) return;
+      e.preventDefault();
+      stayLookup(parseInt(form.getAttribute("data-stayform"), 10) || 0);
     });
     host.addEventListener("input", function (e) {
       var t = e.target;
@@ -2850,12 +3141,11 @@
       if (!form) return;
       var di = parseInt(form.getAttribute("data-stayform"), 10) || 0;
       if (t.classList.contains("stayq")) {
-        var list = $("#stayList" + di);
-        if (list) list.innerHTML = stayChoices(di, t.value);
+        var list = $("#stayResults" + di);
+        if (list) list.innerHTML = stayRowsHtml(di, t.value);
       } else if (t.classList.contains("stayaddr")) {
-        /* a typed address is not the picked hub stay any more */
+        /* a typed address is not a stay picked from the list any more */
         form.setAttribute("data-place-id", "");
-        $$("[data-stay-pick]", form).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
       }
     });
     host.addEventListener("change", function (e) {
@@ -2886,13 +3176,15 @@
   function saveStayForm(di, form) {
     var nameEl = form ? form.querySelector(".stayname") : null;
     var addrEl = form ? form.querySelector(".stayaddr") : null;
+    var telEl = form ? form.querySelector(".staytel") : null;
     var name = nameEl ? String(nameEl.value || "").trim() : "";
     var addr = addrEl ? String(addrEl.value || "").trim() : "";
+    var tel = telEl ? String(telEl.value || "").trim() : "";
     var pid = form ? (form.getAttribute("data-place-id") || "") : "";
     var msg = $("#stayMsg" + di);
     if (!name && !addr) { if (msg) msg.textContent = T.planner.stayNeed; return; }
     var prev = stayOf(di) || {};
-    var rec = { name: name || addr, addr: addr, placeId: pid && byId[pid] ? pid : "" };
+    var rec = { name: name || addr, addr: addr, tel: tel, placeId: pid && byId[pid] ? pid : "" };
     if (rec.placeId) {
       var base = byId[rec.placeId];
       rec.city = base.city;
@@ -2920,6 +3212,8 @@
     if (!state.stays) state.stays = {};
     state.stays[String(di)] = rec;
     saveStays();
+    /* 고른 숙소는 다음에 또 쓰도록 저장해 둔다 (좌표가 있는 것만) */
+    if (rec && rec.lat != null && rec.lon != null) upsertSaved(rec);
     if (!note) state.stayEdit = null;
     syncPlanViews();
     if (note) {
@@ -2965,6 +3259,9 @@
   function syncPlanViews() {
     renderPlan(); renderMap(); renderSpots(); paintBudget();
     paintPlannerCount(); paintSelBar(); paintPlanTools();
+    /* 날짜·일수·숙소가 바뀌면 맞춤 코스도 다시 골라야 한다 */
+    var cl = $("#courseList");
+    if (cl) cl.innerHTML = courseListHtml();
   }
   /* 동선 비우기 — the ticket tab, the planner and the map all read state.planDays,
      so one clear empties every one of them */
@@ -3137,7 +3434,8 @@
         '<button type="button" class="btn sm" id="mpFit">' + T.map.fit + "</button>" +
         '<button type="button" class="btn sm" id="mpReset">' + T.map.reset + "</button>" +
       "</div>" +
-      '<div class="chips" id="mpJumps" style="margin:0 0 8px"></div></div>' +
+      '<div class="chips" id="mpJumps" style="margin:0 0 8px"></div>' +
+      '<div class="chips" id="mpDayChips" style="margin:0 0 8px"></div></div>' +
       (hasMetro ? '<div id="mvMetroTop"' + (state.mview === "metro" ? "" : " hidden") + '>' +
         '<div class="chips" id="mcCities" role="group" aria-label="' + esc(T.metro.city) + '"></div>' +
         '<div class="mlinebar"><span class="tiny" id="mcCount"></span><span style="flex:1"></span>' +
@@ -3295,6 +3593,7 @@
     if (state.mview === "metro") { renderMetro(force); return; }
     var stage = $("#mpStage");
     if (!stage) return;
+    if (state.mapDay >= state.planDays.length) state.mapDay = -1;   /* 일수가 줄었다 */
     var list = state.places.filter(function (p) { return p.lat && p.lon; });
     if (!list.length) return;
     var order = routeIds();
@@ -3308,7 +3607,8 @@
       vsel.push(p);
     });
     var vb;
-    if (mpViewport) vb = mpViewport;
+    if (state.mapDay >= 0 && nodeSeq.length) vb = padBounds(nodeSeq);   /* 그 날만 크게 */
+    else if (mpViewport) vb = mpViewport;
     else if (sel.length === 1 && vsel.length) vb = padBounds(list.concat(sel, vsel));
     else if (sel.length === 1) vb = padBounds(list.concat(sel));
     else vb = padBounds(list);
@@ -3322,16 +3622,23 @@
     mpProj = { W: W, H: H, X: X, Y: Y };   /* the drawn map's own projection */
     /* pins for every selected region */
     $$(".pin", stage).forEach(function (p) { p.remove(); });
+    /* 일자별 보기: 그 날의 담은 곳만 1·2·3 으로 번호를 달고, 나머지는 번호 없이 남긴다 */
+    var numOf = {};
+    if (V2 && state.mapDay >= 0 && state.planDays[state.mapDay]) {
+      state.planDays[state.mapDay].forEach(function (id, i) { if (byId[id]) numOf[id] = i + 1; });
+    } else {
+      order.forEach(function (id, i) { numOf[id] = i + 1; });
+    }
     list.forEach(function (p) {
       var b = document.createElement("button");
-      var idx = order.indexOf(p.id);
+      var no = numOf[p.id] || 0;
       b.type = "button";
-      b.className = "pin" + (idx < 0 ? " unnumbered" : "");
+      b.className = "pin" + (no ? "" : " unnumbered");
       b.setAttribute("data-grade", p.grade || 3);
       b.setAttribute("data-pin", p.id);
-      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.setAttribute("aria-pressed", no ? "true" : "false");
       b.setAttribute("aria-label", p.name);
-      b.textContent = idx >= 0 ? String(idx + 1) : "";
+      b.textContent = no ? String(no) : "";
       b.addEventListener("click", function () {
         if (V2) { if (planIds().indexOf(p.id) < 0) togglePlan(p.id); }
         else if (!state.sel[p.id]) toggleSel(p.id);
@@ -3350,6 +3657,18 @@
       d.textContent = p.kind === "ap" ? "✈" : "🏨";
       stage.appendChild(d);
     });
+    /* 일자별 동선 고르기 — 전체 · 1일차 · 2일차 … */
+    var dchips = $("#mpDayChips");
+    if (dchips) {
+      if (!V2 || !planIds().length) dchips.innerHTML = "";
+      else dchips.innerHTML = '<span class="tiny" style="flex:none">' + esc(T.map.dayFilter) + "</span>" +
+        '<button type="button" class="chip" data-mapday="-1" aria-pressed="' + (state.mapDay < 0) + '">' +
+          esc(T.map.allDays) + "</button>" +
+        state.planDays.map(function (ids, di) {
+          return '<button type="button" class="chip" data-mapday="' + di + '" aria-pressed="' +
+            (state.mapDay === di) + '">' + esc(T.map.dayN(di)) + "</button>";
+        }).join("");
+    }
     /* quick jumps: whole selection, then each city */
     var jumps = $("#mpJumps");
     if (jumps) {
@@ -3555,9 +3874,12 @@
          so those hops are listed here as well (a stand-in id names the node). */
       var per = activePeriod();
       state.planDays.forEach(function (ids, di) {
+        if (state.mapDay >= 0 && di !== state.mapDay) return;   /* 일자별 보기 */
         var valid = ids.filter(function (id) { return byId[id]; });
-        if (!valid.length) return;
-        var tokens = dayTokens(di, valid);
+        if (!valid.length && di !== state.mapDay) return;
+        /* 숙소를 좌표 없이 등록했다면 그 노드는 잴 수 없다 — 그대로 이어 붙이면 양쪽 담은 곳 사이의
+           구간이 사라지므로, 좌표 있는 노드만으로 줄을 잇는다 (routeNodes()가 선을 그리는 것과 같게) */
+        var tokens = dayTokens(di, valid).filter(function (tk) { return hasCoords(tk.node); });
         var nums = {}, n = 0;
         tokens.forEach(function (tk) {
           if (tk.k === "stop") { n++; nums[tk.node.id] = String(n); }
@@ -3567,7 +3889,6 @@
         var block = "", use = {};
         for (var k = 1; k < tokens.length; k++) {
           var a = tokens[k - 1], b = tokens[k];
-          if (!hasCoords(a.node) || !hasCoords(b.node)) continue;
           var l = legInfo(a.node, b.node);
           if (!l) continue;
           total += l.mins; totalKm += l.km;
@@ -4344,6 +4665,33 @@
     } catch (e) { done(); msMeMsg(T.map.meUnavailable); }
   }
 
+  /* the station map's tiles can be blocked too (China): the drawn map stays until they
+     really arrive, and a run of errors hands the stage back to it instead of a grey box */
+  function msGoDrawn(m, map) {
+    if (MS.live || MS.map !== m) return;
+    /* hand the gestures back before the map goes: a touch still in flight would
+       otherwise move a removed map (reading a pane that no longer exists) */
+    try { m.dragging.disable(); } catch (e) {}
+    try { m.touchZoom.disable(); } catch (e) {}
+    try { m.scrollWheelZoom.disable(); } catch (e) {}
+    try { m.remove(); } catch (e) {}
+    MS.map = null; MS.ring = null;
+    window.FN_MS_MAP = null;
+    if (map) map.classList.remove("ms-live");
+    msPaint();
+  }
+
+  function msGoLive(m, map, st) {
+    if (MS.live || MS.map !== m) return;
+    MS.live = true;
+    map.classList.add("ms-live");
+    m.invalidateSize({ animate: false, pan: false });
+    MS.ring = L.circle([st.ll[0], st.ll[1]], { radius: MS_R, color: "#35504a", weight: 1,
+      opacity: 0.55, dashArray: "5 6", fill: false }).addTo(m);
+    m.setView([st.ll[0], st.ll[1]], msFitZoom(), { animate: false });
+    msPaint();
+  }
+
   function msBuildMap() {
     var map = $("#msMap");
     if (!map || !MS.st) return;
@@ -4366,14 +4714,15 @@
           maxZoom: 19, crossOrigin: true,
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
         });
-        tl.once("tileload", function () {
-          MS.live = true;
-          map.classList.add("ms-live");
-          m.invalidateSize({ animate: false, pan: false });
-          MS.ring = L.circle([st.ll[0], st.ll[1]], { radius: MS_R, color: "#35504a", weight: 1,
-            opacity: 0.55, dashArray: "5 6", fill: false }).addTo(m);
-          m.setView([st.ll[0], st.ll[1]], msFitZoom(), { animate: false });
-          msPaint();
+        var loads = 0, errs = 0;
+        tl.on("tileload", function () {
+          loads++;
+          if (MS.live) return;
+          if (loads >= 2 || (loads >= 1 && errs === 0)) msGoLive(m, map, st);
+        });
+        tl.on("tileerror", function () {
+          errs++;
+          if (errs >= 3 && loads < 2) msGoDrawn(m, map);
         });
         tl.addTo(m);
         MS.map = m;
@@ -4381,16 +4730,7 @@
         m.setView([st.ll[0], st.ll[1]], msFitZoom(), { animate: false });
         m.on("move zoom resize", msPaintSoon);
         setTimeout(function () {
-          if (!MS.live) {
-            /* hand the gestures back before the map goes: a touch still in flight would
-               otherwise move a removed map (reading a pane that no longer exists) */
-            try { m.dragging.disable(); } catch (e) {}
-            try { m.touchZoom.disable(); } catch (e) {}
-            try { m.scrollWheelZoom.disable(); } catch (e) {}
-            try { m.remove(); } catch (e) {}
-            if (MS.map === m) MS.map = null;
-            msPaint();
-          }
+          if (!MS.live) msGoDrawn(m, map);
         }, 2600);
       } catch (e) { MS.map = null; }
     }
@@ -5076,6 +5416,7 @@
     readState();
     state.tab = keepTab;
     try { lsSet("country", k); } catch (e) {}
+    try { localStorage.setItem("fn.hub.country", k); } catch (e) {}
     try {
       var u = new URL(location.href);
       u.searchParams.delete("c"); u.searchParams.delete("r"); u.searchParams.set("t", String(keepTab));
@@ -5095,7 +5436,7 @@
 
   function bindDoc() {
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-grp],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open]") : null;
+      var t = e.target.closest ? e.target.closest("[data-grp],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday]") : null;
       if (!t) return;
       if (t.hasAttribute("data-fb-open")) { openFeedback(); return; }
       if (t.hasAttribute("data-mview")) { setMView(t.getAttribute("data-mview")); return; }
@@ -5170,8 +5511,30 @@
       if (t.hasAttribute("data-plan-up")) { movePlanItem(t.getAttribute("data-plan-up"), -1); return; }
       if (t.hasAttribute("data-plan-down")) { movePlanItem(t.getAttribute("data-plan-down"), 1); return; }
       if (t.hasAttribute("data-plan-start")) { setPlanStart(t.getAttribute("data-plan-start")); return; }
+      if (t.hasAttribute("data-mapday")) {
+        var md = parseInt(t.getAttribute("data-mapday"), 10);
+        state.mapDay = isNaN(md) ? -1 : md;
+        if (state.mapDay >= state.planDays.length) state.mapDay = -1;
+        mpViewport = null;                    /* 보는 날에 맞춰 다시 맞춘다 */
+        mpView = { scale: 1, tx: 0, ty: 0 };
+        renderMap(true);
+        return;
+      }
       if (t.hasAttribute("data-course")) {
         var pid = t.getAttribute("data-course");
+        /* 지금 고른 기간·숙소에 맞춘 코스: 날짜와 숙소는 그대로 두고 일정만 채운다 */
+        if (pid === "__custom_fit__") {
+          var fit = fitCourse();
+          if (!fit) return;
+          state.planDays = fit.days;
+          state.days = fit.days.length;
+          if (V2) addPlanToSel();
+          savePlan(); renderPlanner(); renderMap();
+          if (V2) paintBudget();
+          planNote(T.planner.fitDone);
+          var pfit = $("#planOut"); if (pfit) pfit.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
         var preset = (D.presets || []).filter(function (p) { return p.id === pid; })[0];
         if (!preset) return;
         var courseDays = preset.days.map(function (d) { return d.items.filter(function (id) { return byId[id]; }); });
@@ -5350,17 +5713,44 @@
         map.on("moveend zoomend", syncOverlay);
         var tl = L.tileLayer(TILE, { maxZoom: 19, attribution: ATTR, crossOrigin: true });
         tl.addTo(map);
-        tl.on("tileload", function () {
-          var first = !document.documentElement.classList.contains("map-live");
-          if (first) document.documentElement.classList.add("map-live");
+        /* Tiles can be blocked or throttled (China): one load used to hide the drawn map
+           for good and leave a grey box. Now the drawn map stays until tiles really
+           arrive, and a run of errors hands the stage back to it. */
+        var loads = 0, errs = 0, gone = false;
+        function goDrawn() {
+          if (gone || !map) return;
+          gone = true;
+          document.documentElement.classList.remove("map-live");
+          try { map.dragging.disable(); } catch (e) {}
+          try { map.touchZoom.disable(); } catch (e) {}
+          try { map.scrollWheelZoom.disable(); } catch (e) {}
+          try { map.remove(); } catch (e) {}
+          map = null;
+          applyTransform();
+          syncOverlay();
+        }
+        function goLive() {
+          if (gone || !map || document.documentElement.classList.contains("map-live")) return;
+          document.documentElement.classList.add("map-live");
           applyTransform();                            /* drop the drawn map's transform for good */
-          if (first && pending) show(pending, true);   /* the drawn map and the tiles are in step from here on */
+          if (pending) show(pending, true);             /* the drawn map and the tiles are in step from here on */
+          syncOverlay();
+        }
+        tl.on("tileload", function () {
+          loads++;
+          if (!document.documentElement.classList.contains("map-live")) {
+            if (loads >= 2 || (loads >= 1 && errs === 0)) goLive();
+            return;
+          }
+          applyTransform();
           syncOverlay();
         });
+        tl.on("tileerror", function () {
+          errs++;
+          if (errs >= 3 && loads < 2) goDrawn();
+        });
         setTimeout(function () {
-          if (!document.documentElement.classList.contains("map-live")) {
-            try { map.remove(); } catch (e) {} map = null;
-          }
+          if (!document.documentElement.classList.contains("map-live")) goDrawn();
         }, 3500);
         if (pending) show(pending);
       } catch (e) { map = null; }
@@ -5423,7 +5813,12 @@
     byId = {};
     D.places.forEach(function (p) { byId[p.id] = p; });
     var params = new URLSearchParams(location.search);
-    var wantCountry = params.get("c");
+    /* 마지막으로 보던 나라로 돌아온다 — 미니앱에서 일본을 보다 새로고침(리셋)해도 중국으로 튀지 않게.
+       switchCountry()는 그 나라 네임스페이스에 값을 쓰므로 나라와 상관없는 열쇠도 함께 남긴다.
+       (한 나라만 있는 본 사이트 페이지에서는 kCountry()가 null이라 그 페이지 나라 그대로) */
+    var lastCountry = "";
+    try { lastCountry = localStorage.getItem("fn.hub.country") || ""; } catch (e) {}
+    var wantCountry = params.get("c") || lastCountry || lsGet("country", "");
     if (wantCountry && wantCountry !== D.meta.key && kCountry(wantCountry)) {
       D = kCountry(wantCountry);
       byId = {};

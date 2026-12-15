@@ -387,6 +387,9 @@ details.spot-group[open] .grouplabel .caret{transform:rotate(180deg)}
 .course b{display:block;font-size:14px}
 .course small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.45}
 .course .cf{font-family:var(--mono);font-size:10.5px;color:var(--red2);margin-top:4px}
+/* 지금 고른 기간·숙소에 맞춘 추천 코스 — 목록 맨 앞에 서므로 조금 두둑하게 */
+.course.fit{border-color:var(--gold);background:color-mix(in srgb,var(--gold-soft) 42%,var(--card))}
+.course.fit b{color:var(--ink)}
 .day{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:11px 12px;margin-top:8px}
 .day-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:0 0 6px}
 .day-h h4{margin:0;font-size:14px}
@@ -778,9 +781,26 @@ footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);
 .staybar .btn.sm{min-height:30px;padding:4px 9px}
 .staybar .sx{min-width:30px;padding:4px 6px}
 .stayedit{margin:0 0 8px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);min-width:0}
-.stayedit .stayq,.stayedit .stayname,.stayedit .stayaddr{font-size:13.5px;padding:7px 9px;background:var(--card)}
-.staylist{display:flex;gap:4px;flex-wrap:wrap;max-height:112px;overflow-y:auto;margin:5px 0 0}
-.staylist .staypick{font-size:11px;padding:4px 9px}
+.stayedit .stayq,.stayedit .stayname,.stayedit .stayaddr,.stayedit .staytel{font-size:13.5px;padding:7px 9px;background:var(--card)}
+.stayq-row{display:flex;gap:5px;align-items:center;min-width:0}
+.stayq-row .stayq{flex:1 1 auto;min-width:0}
+.stayq-row .btn.sm{flex:none;min-height:34px;padding:5px 10px;white-space:nowrap}
+.staylist{display:flex;flex-direction:column;gap:4px;max-height:196px;overflow-y:auto;margin:6px 0 0}
+.stayrow{display:flex;align-items:center;gap:6px;width:100%;text-align:left;font-family:inherit;cursor:pointer;
+  border:1px solid var(--line);border-radius:9px;background:var(--card);padding:6px 8px;min-width:0}
+.stayrow:hover{border-color:var(--red)}
+.stayrow .srn{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.stayrow .srn b{font-size:12.5px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stayrow .srn small{color:var(--muted);font-size:10.5px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stayrow .srn small.tel{color:var(--ink2);font-family:var(--mono);font-size:10.5px}
+.stayrow .tag{flex:none;font-size:9.5px;padding:2px 6px;border-radius:999px;background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.stayrow .tag.t-saved{background:color-mix(in srgb,var(--gold-soft) 70%,var(--card));color:var(--ink)}
+.stayrow .tag.t-search{background:var(--card2);color:var(--sea)}
+.saverow{margin:6px 0 0;gap:4px}
+.saverow .savedpick{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden}
+.saverow .savedpick button{border:0;background:none;font-family:inherit;font-size:11px;padding:4px 8px;cursor:pointer;color:var(--ink)}
+.saverow .savedpick .sf{padding:4px 7px;color:var(--muted);font-size:10.5px}
+.staybar .sn small.tel{color:var(--ink2);font-family:var(--mono)}
 .stayhint{margin:6px 0 0}
 .stayroute{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 7px;min-width:0}
 .stayroute select{width:auto;max-width:100%;font-size:11.5px;padding:4px 7px;background:var(--card)}
