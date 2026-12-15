@@ -528,7 +528,9 @@ html.map-live .msthit{pointer-events:all}
 .ms-n{position:absolute;left:6px;top:6px;z-index:7;font-family:var(--mono);font-size:10px;color:var(--ink2);
   background:rgba(255,255,255,.88);border-radius:5px;padding:1px 5px;pointer-events:none}
 #msPins{position:absolute;inset:0;z-index:6;pointer-events:none}
-#msPins>*{pointer-events:auto}
+/* only the place buttons take taps: everything else (the station dot and its names)
+   lets the touch through, so a pinch or drag that starts on them reaches the map */
+#msPins>button{pointer-events:auto}
 .ms-st{position:absolute;width:16px;height:16px;transform:translate(-50%,-50%);z-index:8;pointer-events:none}
 .ms-st i{display:block;width:16px;height:16px;border-radius:999px;background:#1b1612;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.55)}
 .ms-st span{position:absolute;left:19px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:11px;font-weight:800;
@@ -760,3 +762,35 @@ footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);
 @media print{.fabdock{display:none}}
 
 .gbody .gthumb{display:block;width:100%;height:auto;max-height:220px;object-fit:cover;border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--card2)}
+
+/* ---------------------------------------------- 일자별 숙소 (2026-12-15)
+   A day card carries its own lodging: a strip under the day heading, the form that
+   registers it, and the day-1 / last-day route choice. The airport and the stay also
+   get their own small pins on 06, outside the numbered place pins. */
+.staybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;padding:5px 8px;
+  border:1px dashed var(--line);border-radius:9px;background:var(--card2);font-size:11.5px;min-width:0}
+.staybar.on{border-style:solid;background:color-mix(in srgb,var(--gold-soft) 60%,var(--card))}
+.staybar .sic{font-size:13px;line-height:1;flex:none}
+.staybar .sn{display:flex;flex-direction:column;min-width:0;flex:1 1 90px}
+.staybar .sn b{font-size:12px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.staybar .sn small{color:var(--muted);font-size:10.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.staybar .sb{display:inline-flex;gap:4px;flex:none}
+.staybar .btn.sm{min-height:30px;padding:4px 9px}
+.staybar .sx{min-width:30px;padding:4px 6px}
+.stayedit{margin:0 0 8px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);min-width:0}
+.stayedit .stayq,.stayedit .stayname,.stayedit .stayaddr{font-size:13.5px;padding:7px 9px;background:var(--card)}
+.staylist{display:flex;gap:4px;flex-wrap:wrap;max-height:112px;overflow-y:auto;margin:5px 0 0}
+.staylist .staypick{font-size:11px;padding:4px 9px}
+.stayhint{margin:6px 0 0}
+.stayroute{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 7px;min-width:0}
+.stayroute select{width:auto;max-width:100%;font-size:11.5px;padding:4px 7px;background:var(--card)}
+.stayroute .tiny{color:var(--muted)}
+.planitem.vnode{border-top:1px dashed var(--line2)}
+.planitem.vnode .no{color:var(--gold);font-size:12px}
+.planitem.vnode.stay .n b{color:var(--ink2);font-weight:700}
+.planitem.vnode.ap .n b{color:var(--sea);font-weight:700}
+.vpin{position:absolute;transform:translate(-50%,-50%);width:21px;height:21px;border-radius:7px;
+  border:2px solid #fff;display:grid;place-items:center;font-size:10.5px;line-height:1;
+  box-shadow:0 2px 6px rgba(0,0,0,.34);z-index:3;pointer-events:none;background:var(--sea);color:#fff}
+.vpin.stay{background:var(--gold)}
+html.map-live .vpin{z-index:4}

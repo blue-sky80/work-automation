@@ -7,7 +7,7 @@
    선택안된노선은 흐리게"
   그리고 2026-12-12 고도화 요청:
    "체크된 호선 선로 위에 노선명·번호 배지를 / 역을 누르면 역 주변 지도 팝업 —
-    역 마커, 반경 1.5km 허브 장소 핀과 거리 목록, 내 위치 파란 점까지"
+    역 마커, 반경 2km 허브 장소 핀과 거리 목록, 내 위치 파란 점까지"
 
 확인하는 것
   ① 데이터: 도시별 노선·역·좌표·공식 색이 실제 범위 안에 있고, 역은 노선에 속한다
@@ -18,7 +18,7 @@
   ⑤ 노선 배지: 체크된 노선마다 공식 색 캡슐에 노선 번호가 선로 위에 붙고,
      체크를 풀면 그 배지가 사라지며, 다시 체크하면 돌아온다 (역명과 겹치지 않는다)
   ⑥ 역 클릭 → 역 주변 지도 모달: 역명(한글 읽기+현지어·영어)과 정차 노선 배지,
-     역 마커가 지도 한가운데, 반경 1.5km 허브 장소 핀이 등급 색으로, 목록은 거리순
+     역 마커가 지도 한가운데, 반경 2km 허브 장소 핀이 등급 색으로, 목록은 거리순
   ⑦ 목록의 장소를 누르면 그 장소 상세가 위에 열리고, + 담기로 동선에 담긴다
   ⑧ 내 위치: 메인 지도에서 잡아 둔 파란 점이 모달에도 그대로 뜨고, 모달 안 버튼으로
      다시 잡으면 오차 안내와 함께 파란 점이 따라온다 (모달 지도 좌표와 함께 움직인다)
@@ -60,8 +60,8 @@ PNG = bytes.fromhex(
     "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
     "1f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082"
 )
-NEAR_R = 1500          # 역 주변 반경(m) — hub.js 의 MS_R 과 같아야 한다
-NEAR_MAX = 10          # 목록에 올리는 최대 곳 — hub.js 의 MS_MAX 와 같아야 한다
+NEAR_R = 2000          # 역 주변 반경(m) — hub.js 의 MS_R 과 같아야 한다 (2026-12-15: 1.5km → 2km)
+NEAR_MAX = 12          # 목록에 올리는 최대 곳 — hub.js 의 MS_MAX 와 같아야 한다
 
 PAGES = [
     ("ko", "cn", "/apps/china/xian-shanghai/"),
@@ -391,7 +391,12 @@ def modal_checks(tag, p, metro, places, key, st_i, st, expect_near, expect_lines
         check(want in row["sub"], f"[{tag}] {name} 거리 {row['sub']!r} / 기대 {want!r}")
     if expect_near:
         check(len(m["pins"]) and all(pin["title"] for pin in m["pins"]), f"[{tag}] 장소 핀에 이름이 없다")
-        check(m["labelled"] >= max(3, (len(expect_near) + 1) // 2),
+        # 이름은 겹치지 않는 자리에만 붙는다: 좁은 지도(폰)에서는 핀이 늘어난 만큼
+        # (2026-12-15 반경 2km) 이름이 덜 붙고, 나머지는 핀 title 과 아래 목록이 맡는다
+        need = max(3, (len(expect_near) + 1) // 2)
+        if (m["map"] or {}).get("w", 999) < 420:
+            need = min(need, 4)
+        check(m["labelled"] >= need,
               f"[{tag}] 지도에 붙은 장소명 {m['labelled']}개 / 핀 {len(m['pins'])}개")
         dists = [pin for pin in m["pins"]]
         check(len({(round(pin["left"]), round(pin["top"])) for pin in dists}) >= min(3, len(dists)),

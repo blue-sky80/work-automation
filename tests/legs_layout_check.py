@@ -161,13 +161,21 @@ def run_one(browser, base, run, shots):
     page.wait_for_timeout(1200)
 
     rows = rows_of(page)
-    check(len(rows) == len(run["plan"]) - 1, f"[{tag}] 구간 {len(rows)}줄 / 기대 {len(run['plan']) - 1}")
+    # 2026-12-15: 하루의 동선에 공항(✈)과 숙소(🏨) 구간이 함께 들어간다 — 담은 곳끼리의
+    # 구간은 그대로 (n-1)줄이어야 하고, 그 밖의 줄은 공항·숙소 이름을 단 구간이다
+    def is_place(i):
+        return bool(i) and i in keep
+    place_rows = [r for r in rows if is_place(r["from"]) and is_place(r["to"])]
+    virtual = [r for r in rows if not (is_place(r["from"]) and is_place(r["to"]))]
+    check(len(place_rows) == len(run["plan"]) - 1,
+          f"[{tag}] 담은 곳 사이 구간 {len(place_rows)}줄 / 기대 {len(run['plan']) - 1}")
+    check(all(v["from"] and v["to"] for v in virtual), f"[{tag}] 이름 없는 구간 {virtual}")
     check(all(r["mode"] for r in rows), f"[{tag}] 선택박스 없는 줄 {[r for r in rows if not r['mode']]}")
 
     # ① ② 추천값
     for r in rows:
         km = km_of(r["stat"])
-        if km is None or not (r["from"] and r["to"]):
+        if km is None or not (r["from"] and r["to"]) or not is_place(r["from"]) or not is_place(r["to"]):
             continue
         exp = expected_mode(keep[r["from"]], keep[r["to"]], km, "transit")
         check(r["mode"] == exp, f"[{tag}] {r['name'].strip()} {r['stat']} → {r['mode']} (기대 {exp})")
@@ -176,6 +184,8 @@ def run_one(browser, base, run, shots):
     check(short and all(r["mode"] == "walk" for r in short),
           f"[{tag}] 짧은 구간 기본 도보 {[(r['stat'], r['mode']) for r in short]}")
     for r in long_:
+        if not (is_place(r["from"]) and is_place(r["to"])):
+            continue
         exp = expected_mode(keep[r["from"]], keep[r["to"]], km_of(r["stat"]), "transit")
         check(r["mode"] == exp, f"[{tag}] 먼 구간 {r['stat']} → {r['mode']} (기대 {exp})")
 
