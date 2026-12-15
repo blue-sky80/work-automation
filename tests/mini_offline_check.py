@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = Path("/workspace")
 PORT = 8799
-PAGE = "mini-apps/xian-hub/index.html"
+PAGE = "mini-apps/global-hub/index.html"
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):

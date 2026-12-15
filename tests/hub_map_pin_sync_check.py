@@ -158,34 +158,45 @@ ROUTE = (139, 43, 32)     # var(--red2) — the dotted route
 
 
 def red_along(img, a, b, scale):
-    """세그먼트를 따라 동선 색(짙은 빨강) 픽셀이 몇 개 찍히는지."""
+    """세그먼트를 따라 동선 색(짙은 빨강)이 있는 표본점이 몇 개인지.
+
+    동선은 2.8px 짜리 점선이라 1px 어긋나면 한 줄 표본으로는 거의 잡히지 않는다.
+    그래서 점마다 선에 수직으로 ±2px 띠를 보고, 그 안에 동선 색이 하나라도 있으면
+    '그 자리에 선이 있다'로 센다(표본점 101개 기준). 그림 밖으로 나간 표본은 세지 않는다."""
     hits = 0
     n = 100
+    w, h = img.size
     for i in range(n + 1):
         x = a["x"] + (b["x"] - a["x"]) * i / n
         y = a["y"] + (b["y"] - a["y"]) * i / n
-        for d in (-0.6, 0, 0.6):
-            px = img.getpixel((int((x) * scale), int((y + d) * scale)))
+        for d in (-2, -1, 0, 1, 2):
+            ix, iy = int(x * scale), int((y + d) * scale)
+            if ix < 1 or iy < 1 or ix >= w - 1 or iy >= h - 1:
+                continue
+            px = img.getpixel((ix, iy))
             if all(abs(px[k] - ROUTE[k]) < 40 for k in range(3)):
                 hits += 1
+                break
     return hits
 
 
-def route_drawn(page):
-    """지도 위에 동선이 실제로 칠해졌는가 — 같은 길이의 옆 선(대조군)과 비교한다."""
+def route_drawn(page, ids):
+    """지도 위에 동선이 실제로 칠해졌는가 — 같은 길이의 옆 선(대조군)과 비교한다.
+
+    기준점은 화면에 실제로 놓인 핀이다. SVG 안의 좌표를 getScreenCTM 으로 옮기면
+    지도 라이브러리가 다시 그리는 순간과 어긋날 수 있어, 사용자가 보는 '핀과 핀 사이의
+    빨간 점선'을 그대로 따라가며 센다."""
     from PIL import Image
     import io, math
     box = page.locator("#mpStage").bounding_box()
     img = Image.open(io.BytesIO(page.locator("#mpStage").screenshot())).convert("RGB")
     scale = img.width / box["width"]
-    pts = page.evaluate("""() => {
-      const poly = [...document.querySelectorAll('#mpWorld polyline')].pop();
-      if (!poly) return [];
-      const st = document.getElementById('mpStage').getBoundingClientRect();
-      return poly.getAttribute('points').trim().split(/\\s+/).map(s => s.split(',').map(Number))
-        .map(([x, y]) => { const q = new DOMPoint(x, y).matrixTransform(poly.getScreenCTM());
-                           return { x: q.x - st.left, y: q.y - st.top }; });
-    }""")
+    pts = page.evaluate("""(ids) => ids.map(id => {
+      const b = document.querySelector('#mpStage .pin[data-pin="' + id + '"]');
+      if (!b) return null;
+      /* 핀은 translate(-50%,-50%) 로 가운데를 좌표에 맞춘다 — offsetLeft/Top 이 곧 중심이다 */
+      return { x: b.offsetLeft, y: b.offsetTop };
+    }).filter(Boolean)""", ids)
     out = []
     for i in range(len(pts) - 1):
         a, b = pts[i], pts[i + 1]
@@ -194,7 +205,7 @@ def route_drawn(page):
         L = math.hypot(dx, dy) or 1
         off = {"x": 30 * -dy / L, "y": 30 * dx / L}
         ctrl = red_along(img, {"x": a["x"] + off["x"], "y": a["y"] + off["y"]},
-                         {"x": b["x"] + off["x"], "y": b["y"] + off["y"]}, scale)
+                            {"x": b["x"] + off["x"], "y": b["y"] + off["y"]}, scale)
         out.append({"len": round(L), "on": n, "off": ctrl})
     return out
 
@@ -252,10 +263,10 @@ def run_live(browser, libs, base, ids):
     check(m0["nPins"] > 50, f"[live] 핀이 너무 적다: {m0['nPins']}")
     check(not m0["badParent"], f"[live] 핀의 기준 상자가 #mpStage가 아니다: {m0['badParent']}")
     check(m0["worst"] <= 1.5, f"[live] 처음부터 핀이 좌표에서 {m0['worst']:.1f}px 벗어남")
-    drawn = route_drawn(page)
+    drawn = route_drawn(page, ids)
     notes.append(f"[live] 동선 픽셀 검사 {drawn}")
     far = [d for d in drawn if d["len"] >= 15] or drawn
-    check(far and all(d["on"] > 8 and d["on"] > d["off"] + 5 for d in far),
+    check(far and all(d["on"] >= 40 and d["on"] > d["off"] + 30 for d in far),
           f"[live] 지도 위에 동선이 그려지지 않았다: {drawn}")
     g0 = pinch(ids, m0)
     check(g0 is not None and g0 <= 1.5, f"[live] 동선이 핀과 {g0}px 어긋남")
@@ -341,7 +352,7 @@ def run_fallback(browser, libs, base, ids):
     m0 = measure(page)
     check(not m0["live"], "[fallback] 타일이 없는데 map-live가 켜졌다")
     check(m0["nPins"] > 50, f"[fallback] 핀이 너무 적다: {m0['nPins']}")
-    drawn = route_drawn(page)
+    drawn = route_drawn(page, ids)
     notes.append(f"[live] 동선 픽셀 검사 {drawn}")
     far = [d for d in drawn if d["len"] >= 15] or drawn
     check(far and all(d["on"] > 8 and d["on"] > d["off"] + 5 for d in far),

@@ -104,8 +104,12 @@
       },
       places: {
         search: "장소·키워드 검색", clear: "지우기",
-        views: { cat: "카테고리", area: "지역", grade: "등급", rate: "별점", name: "이름순" },
+        views: { cat: "카테고리", area: "지역", grade: "등급", season: "계절", rate: "별점", name: "이름순" },
         all: "전체", free: "무료만",
+        /* 계절 추천 — 2026-12-15 요청 */
+        seasons: { all: "사계절", spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" },
+        seasonIcons: { all: "🗓", spring: "🌸", summer: "☀️", autumn: "🍂", winter: "❄️" },
+        seasonHint: "그 계절에 특히 좋은 곳만 골라 봅니다. 계절 표시가 없는 곳은 사계절 언제나 좋습니다.",
         browseHint: "그룹 이름을 누르면 그 목록이 펼쳐지고, 아래 장소 목록은 카테고리별로 접혀 있습니다. 그룹을 누르면 그 장소들이 펼쳐집니다.",
         expandAll: "모두 펼치기", collapseAll: "모두 접기",
         rate4: "★4 이상", rate3: "★3 이상",
@@ -220,6 +224,8 @@
         stayNoCoord: "좌표 없음",
         checkIn: "체크인 · 짐 맡기기", checkOut: "체크아웃 · 짐 찾기",
         leaveStay: "숙소에서 출발", arriveStay: "숙소 도착",
+        /* 🚗 차량 유무 — 2026-12-15 요청 */
+        carLabel: "차량", carNo: "없음 · 대중교통", carYes: "있음 · 자차·렌터카", carAll: "모든 일차에도 적용",
         firstRoute: "첫날 경로", lastRoute: "마지막 날 경로",
         firstStay: "공항 → 숙소 → 첫 일정", firstDirect: "공항 → 첫 일정 (바로)",
         lastStay: "마지막 일정 → 숙소 → 공항", lastDirect: "마지막 일정 → 공항 (바로)",
@@ -375,8 +381,12 @@
       },
       places: {
         search: "Search places or keywords", clear: "Clear",
-        views: { cat: "Category", area: "Area", grade: "Grade", rate: "Rating", name: "A–Z" },
+        views: { cat: "Category", area: "Area", grade: "Grade", season: "Season", rate: "Rating", name: "A–Z" },
         all: "All", free: "Free only",
+        /* best season — requested 2026-12-15 */
+        seasons: { all: "All year", spring: "Spring", summer: "Summer", autumn: "Autumn", winter: "Winter" },
+        seasonIcons: { all: "🗓", spring: "🌸", summer: "☀️", autumn: "🍂", winter: "❄️" },
+        seasonHint: "Show only the places at their best in that season. A place with no season badge is good all year.",
         browseHint: "Tap a group to open its filters. In the list below, each place group stays folded — tap one to open its places.",
         expandAll: "Expand all", collapseAll: "Collapse all",
         rate4: "★4 and up", rate3: "★3 and up",
@@ -491,6 +501,8 @@
         stayNoCoord: "no coordinates",
         checkIn: "Check in · drop bags", checkOut: "Check out · collect bags",
         leaveStay: "Leave the stay", arriveStay: "Back at the stay",
+        /* car availability — requested 2026-12-15 */
+        carLabel: "Car", carNo: "No car · transit", carYes: "Car · rental", carAll: "Apply to all days",
         firstRoute: "Day 1 route", lastRoute: "Last day route",
         firstStay: "Airport → stay → first stop", firstDirect: "Airport → first stop",
         lastStay: "Last stop → stay → airport", lastDirect: "Last stop → airport",
@@ -657,6 +669,9 @@
     state.cat = lsGet("cat", "all");
     state.area = lsGet("area", "all");
     state.grade = lsGet("grade", "all");
+    /* 계절 필터 — 2026-12-15 요청. 데이터에 적힌 계절만 고를 수 있고 기본은 전체 */
+    state.season = lsGet("season", "all");
+    if (["all", "spring", "summer", "autumn", "winter", "year"].indexOf(state.season) < 0) state.season = "all";
     state.rateMin = parseInt(lsGet("rateMin", "0"), 10) || 0;
     state.openGroup = "";        /* every filter list starts folded */
     state.openGroups = {};       /* which place groups the reader opened (tab 04) */
@@ -682,6 +697,9 @@
     while (state.planDays.length < state.days) state.planDays.push([]);
     /* a single hop may be walked or driven even when the course is by transit */
     state.legMode = lsJson("legMode", "{}");
+    /* 일자별 차량 유무 — 2026-12-15 요청. {"0":"car"} 처럼 그날만 기억하고 기본은 없음(대중교통) */
+    state.car = lsJson("dayCar", "{}");
+    if (!state.car || typeof state.car !== "object" || Array.isArray(state.car)) state.car = {};
     /* 일자별 숙소 — one record per day index, and whether day 1 / the last day route
        through it (동만 님 요청 2026-12-15: "코스플레너에 일자별 숙소를 등록할 수 있도록") */
     state.stays = lsJson("dayStays", "{}");
@@ -1259,10 +1277,23 @@
       klookCard();
   }
 
+  /* a place's seasons are the ones the data lists; "all" means good any time of year */
+  function seasonsOf(p) {
+    var arr = p && p.season;
+    if (!arr || !arr.length) return ["all"];
+    return arr;
+  }
+  function seasonOk(p) {
+    if (state.season === "all") return true;
+    var arr = seasonsOf(p);
+    if (state.season === "year") return arr.indexOf("all") >= 0;
+    return arr.indexOf(state.season) >= 0;
+  }
   function matches(p) {
     if (state.cat !== "all" && p.cat !== state.cat) return false;
     if (state.area !== "all" && p.area !== state.area) return false;
     if (state.grade !== "all" && String(p.grade) !== state.grade) return false;
+    if (!seasonOk(p)) return false;
     if (state.rateMin && (state.rating[p.id] || 0) < state.rateMin) return false;
     if (!state.q) return true;
     var hay = [p.name, p.local, p.desc, p.tip, p.area, p.cat, (p.tags || []).join(" "), p.priceNote].join(" ").toLowerCase();
@@ -1296,6 +1327,13 @@
         return '<button type="button" data-star="' + esc(id) + '" data-v="' + n + '" class="' + (n <= v ? "on" : "") + '" aria-label="' + n + '">★</button>';
       }).join("") + "</span>";
   }
+  /* 계절 표시 — 사계절(all)만인 곳에는 붙이지 않는다(카드가 지저분해진다) */
+  function seasonBadges(p) {
+    var arr = seasonsOf(p).filter(function (k) { return k !== "all" && T.places.seasons[k]; });
+    return arr.map(function (k) {
+      return '<span class="badge season">' + T.places.seasonIcons[k] + " " + esc(T.places.seasons[k]) + "</span>";
+    }).join("");
+  }
   function priceText(p) {
     if (p.price) return money(p.price);
     if (p.priceNote) return p.priceNote;
@@ -1313,6 +1351,7 @@
         (state.cities.length > 1 ? '<span class="badge city">' + esc(cityName(p.city)) + "</span>" : "") +
         '<span class="badge g' + (p.grade || 3) + '">' + esc(D.grades[p.grade] || "") + "</span>" +
         '<span class="badge">' + esc(catName(p.cat)) + "</span>" +
+        seasonBadges(p) +
         (p.hours ? '<span class="badge">' + esc(p.hours) + "</span>" : "") +
         (p.mins ? '<span class="badge">' + p.mins + " " + T.places.min + "</span>" : "") +
         (p.closed && !/^(없음|무휴|None|none|-)$/i.test(p.closed) ? '<span class="badge">' + esc(p.closed) + "</span>" : "") +
@@ -1343,12 +1382,15 @@
     }
     return out;
   }
-  var BROWSE_GROUPS = ["cat", "area", "grade", "rate"];
+  var BROWSE_GROUPS = ["cat", "area", "grade", "season", "rate"];
   /* what the closed header shows on its right: the filter it is holding */
   function groupValue(k) {
     if (k === "cat") return state.cat === "all" ? T.places.all : catName(state.cat);
     if (k === "area") return state.area === "all" ? T.places.all : areaName(state.area);
     if (k === "grade") return state.grade === "all" ? T.places.all : String(state.grade) + "";
+    if (k === "season") return state.season === "all" ? T.places.all
+      : T.places.seasonIcons[state.season === "year" ? "all" : state.season] + " " +
+        T.places.seasons[state.season === "year" ? "all" : state.season];
     if (state.rateMin === 4) return T.places.rate4;
     if (state.rateMin === 3) return T.places.rate3;
     return T.places.all;
@@ -1398,6 +1440,17 @@
           var n = pool.filter(function (p) { return String(p.grade) === g; }).length;
           if (n) chips += chip("data-grade", g, D.grades[g], n, state.grade === g);
         });
+      } else if (k === "season") {
+        /* 전체 · 🌸 봄 · ☀️ 여름 · 🍂 가을 · ❄️ 겨울 · 🗓 사계절 — 중국·일본 같은 줄 */
+        chips = chip("data-season", "all", T.places.all, pool.length, state.season === "all");
+        ["spring", "summer", "autumn", "winter", "year"].forEach(function (s) {
+          var key = s === "year" ? "all" : s;
+          var n = pool.filter(function (p) {
+            var arr = seasonsOf(p);
+            return s === "year" ? arr.indexOf("all") >= 0 : arr.indexOf(s) >= 0;
+          }).length;
+          if (n) chips += chip("data-season", s, T.places.seasonIcons[key] + " " + T.places.seasons[key], n, state.season === s);
+        });
       } else {
         chips = chip("data-rate", "0", T.places.all, null, !state.rateMin);
         chips += chip("data-rate", "4", T.places.rate4, pool.filter(function (p) { return (state.rating[p.id] || 0) >= 4; }).length, state.rateMin === 4);
@@ -1417,23 +1470,26 @@
     if (state.view === "cat") return p.cat;
     if (state.view === "area") return p.area;
     if (state.view === "grade") return String(p.grade);
+    if (state.view === "season") return seasonsOf(p)[0] || "all";
     return "";
   }
   function spotGroupName(k) {
     if (state.view === "cat") return catName(k);
     if (state.view === "area") return areaName(k);
     if (state.view === "grade") return D.grades[k] || (T.places.grade(k));
+    if (state.view === "season") return T.places.seasons[k] || T.places.seasons.all;
     return "";
   }
   function spotGroupIcon(k) {
     if (state.view === "cat") return catIcon(k);
     if (state.view === "grade") return "★";
+    if (state.view === "season") return T.places.seasonIcons[k] || "";
     return "";
   }
   /* 검색어·필터·보기가 바뀌면 그 전에 접고 펼친 기억은 버린다 — 새 결과는
      바로 보여야 하고, 같은 목록을 다시 그릴 때(동선 담기·별점)만 기억을 쓴다 */
   function groupSig() {
-    return [state.view, state.q || "", state.cat, state.area, state.grade, state.rateMin].join("|");
+    return [state.view, state.q || "", state.cat, state.area, state.grade, state.season, state.rateMin].join("|");
   }
   function openGroupsRemembered(k) {
     return Object.prototype.hasOwnProperty.call(state.openGroups, k) ? state.openGroups[k] : null;
@@ -1452,7 +1508,7 @@
     var host = $("#spotList");
     if (!host) return;
     var list = sorted(state.places.filter(matches));
-    var grouped = state.view === "cat" || state.view === "area" || state.view === "grade";
+    var grouped = state.view === "cat" || state.view === "area" || state.view === "grade" || state.view === "season";
     var sig = groupSig();
     if (state.grpSig !== sig) { state.grpSig = sig; state.openGroups = {}; }
     var html = "";
@@ -1465,7 +1521,7 @@
         byKey[k].push(p);
       });
       var forceOpen = !!(state.q && state.q.trim()) || state.cat !== "all" ||
-        state.area !== "all" || state.grade !== "all" || !!state.rateMin;
+        state.area !== "all" || state.grade !== "all" || state.season !== "all" || !!state.rateMin;
       keys.forEach(function (k) {
         var remembered = openGroupsRemembered(k);
         var open = remembered === null ? forceOpen : remembered;
@@ -2404,27 +2460,51 @@
      suggests — a 465 m hop is walked, a cross-town hop is ridden, and the course-wide
      대중교통/도보/차 chip still speaks for everything it can (동만 님 요청 2026-12-14) */
   function legKey(a, b) { return a.id + "|" + b.id; }
-  function recommendedLegMode(a, b, km) {
+  /* 🚗 그날 차가 있는가 — 없으면(기본) 대중교통, 있으면 가까운 곳만 걷고 나머지는 차로 간다.
+     동만 님 요청 (2026-12-15): "차량 있음/없음 선택에 따라 이동수단이 자동으로" */
+  function carOn(di) {
+    /* 하루씩 고른 값이 기준이고, 날이 없는(예전 저장값) 동선은 첫날 값을 따른다 */
+    var k = di == null ? "0" : String(di);
+    return String((state.car || {})[k]) === "car";
+  }
+  function setCarDay(di, on) {
+    if (!state.car || typeof state.car !== "object") state.car = {};
+    if (on) state.car[String(di)] = "car";
+    else delete state.car[String(di)];
+    lsSet("dayCar", JSON.stringify(state.car));
+    syncPlanViews();
+  }
+  function setCarAll(on) {
+    if (!state.car || typeof state.car !== "object") state.car = {};
+    for (var i = 0; i < state.planDays.length; i++) {
+      if (on) state.car[String(i)] = "car";
+      else delete state.car[String(i)];
+    }
+    lsSet("dayCar", JSON.stringify(state.car));
+    syncPlanViews();
+  }
+  function recommendedLegMode(a, b, km, di) {
     if (km <= 1.2) return "walk";
+    /* 그날 차가 있으면 1.2km 넘는 구간은 차로 — 개별 구간 선택은 그대로 이긴다 */
+    if (carOn(di)) return "drive";
     if (state.trans === "walk") return "walk";
     if (state.trans === "drive") return "drive";
-    /* Kagoshima's places are spread over Sakurajima, Kirishima and Yakushima, so a 20 km+ hop
-       there is a car ride — the city key in the data is "kg" */
+    /* 차가 없는 날, Kagoshima 의 20km 넘는 구간은 택시·버스로 본다 — 도시 키는 "kg" */
     if (km >= 20 && (a.city === "kg" || b.city === "kg")) return "drive";
     return "transit";
   }
-  function legModeOf(a, b) {
+  function legModeOf(a, b, di) {
     var m = (state.legMode || {})[legKey(a, b)];
     if (m === "walk" || m === "drive" || m === "transit") return m;
-    return recommendedLegMode(a, b, haversine(a, b));
+    return recommendedLegMode(a, b, haversine(a, b), di);
   }
-  function setLegMode(idA, idB, mode) {
+  function setLegMode(idA, idB, mode, di) {
     var a = nodeOf(idA), b = nodeOf(idB);
     if (!a || !b || !hasCoords(a) || !hasCoords(b)) return;
     if (!state.legMode) state.legMode = {};
     /* only a choice that differs from what the distance recommends is remembered, so a hop
        whose recommendation is 도보 stays 대중교통 once the traveller picks it */
-    var rec = recommendedLegMode(a, b, haversine(a, b));
+    var rec = recommendedLegMode(a, b, haversine(a, b), di);
     if (mode === rec) delete state.legMode[legKey(a, b)];
     else state.legMode[legKey(a, b)] = mode;
     lsSet("legMode", JSON.stringify(state.legMode));
@@ -2448,7 +2528,7 @@
       return (x.a === a && x.b === b) || (x.a === b && x.b === a);
     })[0] || null;
   }
-  function legInfo(a, b) {
+  function legInfo(a, b, di) {
     if (!hasCoords(a) || !hasCoords(b)) return null;
     var km = haversine(a, b);
     if (a.city !== b.city) {
@@ -2462,7 +2542,7 @@
                rail: rail ? hText(rail.h[0]) + "~" + hText(rail.h[1]) : "",
                air: air ? hText(air.h[0]) : "" };
     }
-    var mode = legModeOf(a, b);
+    var mode = legModeOf(a, b, di);
     return { km: km, mins: legTime(km, mode), mode: mode };
   }
   function distText(km) {
@@ -2471,7 +2551,7 @@
   }
   function legIcon(mode) { return mode === "walk" ? "🚶" : mode === "drive" ? "🚕" : mode === "inter" ? "🚄" : "🚇"; }
   /* the small line that sits between two stops in the day list */
-  function legRow(l, fromId, toId) {
+  function legRow(l, fromId, toId, di) {
     if (l.inter) {
       var by = [];
       if (l.rail) by.push(T.planner.rail + " " + l.rail);
@@ -2483,12 +2563,13 @@
     return '<div class="legrow"><span class="li" aria-hidden="true">' + legIcon(l.mode) + "</span>" +
       '<span class="ln">' + esc(T.map.trans[l.mode]) + "</span>" +
       '<b class="lv">' + esc(distText(l.km)) + " · " + l.mins + " " + T.map.min + "</b>" +
-      (fromId && toId ? legModeSelect(fromId, toId, l.mode) : "") + "</div>";
+      (fromId && toId ? legModeSelect(fromId, toId, l.mode, di) : "") + "</div>";
   }
   /* a hop can be walked or driven even when the course is by transit */
-  function legModeSelect(fromId, toId, mode) {
+  function legModeSelect(fromId, toId, mode, di) {
     return '<select class="legsel" data-legfrom="' + esc(fromId) + '" data-legto="' + esc(toId) +
-      '" aria-label="' + esc(T.planner.legMode) + '">' +
+      '"' + (di == null ? "" : ' data-legday="' + di + '"') +
+      ' aria-label="' + esc(T.planner.legMode) + '">' +
       ["transit", "walk", "drive"].map(function (k) {
         return '<option value="' + k + '"' + (mode === k ? " selected" : "") + ">" + esc(T.map.trans[k]) + "</option>";
       }).join("") + "</select>";
@@ -2877,10 +2958,24 @@
     if (V2 && state.mode === "traveler" && di === 0) html += routeSelect("first", T.planner.firstRoute);
     return html;
   }
+  /* 🚗 차량 유무 — 그날 자차·렌터카가 있는지만 고르면 05의 구간 이동수단과 06의 구간·합계가
+     함께 바뀐다. 기본은 없음(대중교통)이고, 날마다 따로 기억한다. (동만 님 요청 2026-12-15) */
+  function carBar(di) {
+    var on = carOn(di), many = state.planDays.length > 1;
+    return '<div class="carbar" data-carday="' + di + '">' +
+      '<span class="carl"><span aria-hidden="true">🚗</span> ' + esc(T.planner.carLabel) + "</span>" +
+      '<button type="button" class="chip' + (on ? "" : " on") + '" data-car="' + di + ':no" aria-pressed="' + (on ? "false" : "true") + '">' +
+        esc(T.planner.carNo) + "</button>" +
+      '<button type="button" class="chip' + (on ? " on" : "") + '" data-car="' + di + ':yes" aria-pressed="' + (on ? "true" : "false") + '">' +
+        esc(T.planner.carYes) + "</button>" +
+      (many && on ? '<button type="button" class="carbtn" data-car-all="1">' + esc(T.planner.carAll) + "</button>" : "") +
+      "</div>";
+  }
   /* the stay line above a day's rows: a night's bed on every day that has one, and on
      the last day only the choice of how the way home runs (nothing to book that night) */
   function stayUi(di) {
-    var html = hasNight(di) ? stayBar(di) : "";
+    var html = carBar(di);
+    if (hasNight(di)) html += stayBar(di);
     if (V2 && state.mode === "traveler" && state.planDays.length > 1 && di === state.planDays.length - 1) {
       html += routeSelect("last", T.planner.lastRoute);
     }
@@ -2950,11 +3045,11 @@
         var p = tk.node;
         if (!p) return;
         if (prev && hasCoords(prev) && hasCoords(p)) {
-          var l = V2 ? legInfo(prev, p)
+          var l = V2 ? legInfo(prev, p, di)
                      : { km: haversine(prev, p), mins: legTime(haversine(prev, p)), mode: state.trans };
           if (l) {
             clock += l.mins; dayMins += l.mins; moveMins += l.mins; dayKm += l.km;
-            if (V2) rows += legRow(l, prev.id, p.id);   /* A → B: distance, minutes and how you get there */
+            if (V2) rows += legRow(l, prev.id, p.id, di);   /* A → B: distance, minutes and how you get there */
           }
         }
         /* a stay without coordinates is still shown, but it is not measured: the next hop
@@ -3061,7 +3156,7 @@
           var p = tk.node;
           if (!p) return;
           if (V2 && prev && hasCoords(prev) && hasCoords(p)) {
-            var lp = legInfo(prev, p);
+            var lp = legInfo(prev, p, di);
             if (lp) lines.push("     ↓ " + (lp.inter ? lp.from + " → " + lp.to + (lp.rail ? " · " + T.planner.rail + " " + lp.rail : "")
                                                     : T.map.trans[lp.mode] + " " + lp.mins + " " + T.map.min + " · " + distText(lp.km)));
           }
@@ -3270,10 +3365,10 @@
     state.planDays = [];
     for (var i = 0; i < keep; i++) state.planDays.push([]);
     state.days = keep;
-    state.sel = {}; state.order = []; state.legMode = {};
+    state.sel = {}; state.order = []; state.legMode = {}; state.car = {};
     planUndo = null;
     savePlan();
-    lsSet("sel", "{}"); lsSet("selOrder", ""); lsSet("legMode", "{}");
+    lsSet("sel", "{}"); lsSet("selOrder", ""); lsSet("legMode", "{}"); lsSet("dayCar", "{}");
     renderPlan(); renderMap(); renderSpots(); paintBudget();
     paintPlannerCount(); paintSelBar(); paintPlanTools();
     planNote("");
@@ -3889,7 +3984,7 @@
         var block = "", use = {};
         for (var k = 1; k < tokens.length; k++) {
           var a = tokens[k - 1], b = tokens[k];
-          var l = legInfo(a.node, b.node);
+          var l = legInfo(a.node, b.node, di);
           if (!l) continue;
           total += l.mins; totalKm += l.km;
           rowsOut++;
@@ -3898,7 +3993,7 @@
             '<span class="v">' + (l.inter
               ? '<span class="legstat inter">' + "🚄 " + esc(l.rail ? T.planner.rail + " " + l.rail : T.planner.air + " " + l.air) + "</span>"
               : '<span class="legstat">' + legIcon(l.mode) + " " + l.mins + " " + T.map.min + " · " + esc(distText(l.km)) + "</span>" +
-                legModeSelect(a.node.id, b.node.id, l.mode)) + "</span></div>";
+                legModeSelect(a.node.id, b.node.id, l.mode, di)) + "</span></div>";
           use[l.mode] = 1;
         }
         if (!block) return;
@@ -5436,7 +5531,7 @@
 
   function bindDoc() {
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-grp],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday]") : null;
+      var t = e.target.closest ? e.target.closest("[data-grp],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all]") : null;
       if (!t) return;
       if (t.hasAttribute("data-fb-open")) { openFeedback(); return; }
       if (t.hasAttribute("data-mview")) { setMView(t.getAttribute("data-mview")); return; }
@@ -5480,6 +5575,7 @@
         lsSet("rateMin", String(state.rateMin)); paintBrowse(); renderSpots(); return;
       }
       if (t.hasAttribute("data-grade")) { state.grade = t.getAttribute("data-grade"); lsSet("grade", state.grade); paintBrowse(); renderSpots(); return; }
+      if (t.hasAttribute("data-season")) { state.season = t.getAttribute("data-season"); lsSet("season", state.season); paintBrowse(); renderSpots(); return; }
       if (t.hasAttribute("data-sel")) {
         var sid = t.getAttribute("data-sel");
         if (V2) togglePlan(sid); else toggleSel(sid);
@@ -5511,6 +5607,12 @@
       if (t.hasAttribute("data-plan-up")) { movePlanItem(t.getAttribute("data-plan-up"), -1); return; }
       if (t.hasAttribute("data-plan-down")) { movePlanItem(t.getAttribute("data-plan-down"), 1); return; }
       if (t.hasAttribute("data-plan-start")) { setPlanStart(t.getAttribute("data-plan-start")); return; }
+      if (t.hasAttribute("data-car")) {
+        var carArg = t.getAttribute("data-car").split(":");
+        setCarDay(parseInt(carArg[0], 10) || 0, carArg[1] === "yes");
+        return;
+      }
+      if (t.hasAttribute("data-car-all")) { setCarAll(true); return; }
       if (t.hasAttribute("data-mapday")) {
         var md = parseInt(t.getAttribute("data-mapday"), 10);
         state.mapDay = isNaN(md) ? -1 : md;
@@ -5579,7 +5681,9 @@
       var el = e.target;
       /* 한 구간만 도보·차로 바꾸기 */
       if (el.matches && el.matches("select[data-legfrom]")) {
-        setLegMode(el.getAttribute("data-legfrom"), el.getAttribute("data-legto"), el.value);
+        var legDay = el.getAttribute("data-legday");
+        setLegMode(el.getAttribute("data-legfrom"), el.getAttribute("data-legto"), el.value,
+                   legDay == null ? undefined : parseInt(legDay, 10));
         return;
       }
       if (V2 && (el.id === "depDate" || el.id === "retDate")) {

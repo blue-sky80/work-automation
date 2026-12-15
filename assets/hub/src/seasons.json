@@ -1,0 +1,304 @@
+{
+  "cn": {
+    "qinglong": [
+      "spring"
+    ],
+    "xq": [
+      "spring"
+    ],
+    "xa-lishan": [
+      "spring",
+      "autumn"
+    ],
+    "xa-xingjiao": [
+      "spring"
+    ],
+    "nanwutai": [
+      "summer",
+      "autumn"
+    ],
+    "cuihuashan": [
+      "summer",
+      "autumn"
+    ],
+    "xa-taibai": [
+      "summer",
+      "autumn"
+    ],
+    "xa-chanba": [
+      "summer"
+    ],
+    "jingyugou": [
+      "summer"
+    ],
+    "gepai": [
+      "summer"
+    ],
+    "huashan": [
+      "autumn"
+    ],
+    "xa-meibei": [
+      "autumn"
+    ],
+    "hanyangling": [
+      "autumn"
+    ],
+    "xa-louguantai": [
+      "autumn"
+    ],
+    "xa-zhongyang": [
+      "autumn"
+    ],
+    "guanyinsi": [
+      "autumn"
+    ],
+    "tangyu": [
+      "winter"
+    ],
+    "qd-taipingshan": [
+      "spring"
+    ],
+    "qd-badaguan": [
+      "spring",
+      "autumn"
+    ],
+    "qd-xiaoyushan": [
+      "spring"
+    ],
+    "qd-luxun": [
+      "spring"
+    ],
+    "qd-zhongshan": [
+      "spring"
+    ],
+    "qd-beach1": [
+      "summer"
+    ],
+    "qd-shilaoren": [
+      "summer"
+    ],
+    "qd-shazikou": [
+      "summer"
+    ],
+    "qd-yangkou-beach": [
+      "summer"
+    ],
+    "qd-jinshatan": [
+      "summer"
+    ],
+    "qd-yinshatan": [
+      "summer"
+    ],
+    "qd-tangdaowan": [
+      "summer"
+    ],
+    "qd-fangte": [
+      "summer"
+    ],
+    "qd-jimo-hotspring": [
+      "winter"
+    ],
+    "qd-haiquan": [
+      "winter"
+    ],
+    "yt-yantaishan": [
+      "spring"
+    ],
+    "yt-laizhou-coast": [
+      "spring"
+    ],
+    "yt-beach1": [
+      "summer"
+    ],
+    "yt-jinshatan": [
+      "summer"
+    ],
+    "yt-yangmadao": [
+      "summer"
+    ],
+    "yt-changdao": [
+      "summer"
+    ],
+    "yt-haiyang": [
+      "summer"
+    ],
+    "yt-waterpark": [
+      "summer"
+    ],
+    "yt-kunyu": [
+      "summer"
+    ],
+    "yt-sangdao": [
+      "summer"
+    ],
+    "yt-cishan": [
+      "winter"
+    ],
+    "yt-kunlong": [
+      "winter"
+    ],
+    "yt-tangbo": [
+      "winter"
+    ],
+    "sh-chenshan": [
+      "spring"
+    ],
+    "sh-botanic": [
+      "spring"
+    ],
+    "sh-daning": [
+      "spring"
+    ],
+    "sh-lvzhou": [
+      "summer"
+    ],
+    "sh-happyvalley": [
+      "summer"
+    ],
+    "sh-haichang": [
+      "summer"
+    ],
+    "sh-hangzhou": [
+      "spring",
+      "autumn"
+    ],
+    "sh-wukang": [
+      "autumn"
+    ],
+    "sh-hengshan": [
+      "autumn"
+    ]
+  },
+  "jp": {
+    "senganen": [
+      "spring",
+      "autumn"
+    ],
+    "shiroyama": [
+      "spring",
+      "autumn"
+    ],
+    "ishibashi": [
+      "spring"
+    ],
+    "yoshino": [
+      "spring"
+    ],
+    "terukuni": [
+      "spring"
+    ],
+    "jigenji": [
+      "spring"
+    ],
+    "kanoyabara": [
+      "spring",
+      "autumn"
+    ],
+    "kagojingu": [
+      "spring"
+    ],
+    "kaimonsanroku": [
+      "spring"
+    ],
+    "flowerpark": [
+      "winter",
+      "spring"
+    ],
+    "nagata": [
+      "summer"
+    ],
+    "fukiage": [
+      "summer"
+    ],
+    "mangrove": [
+      "summer"
+    ],
+    "shiratani": [
+      "summer"
+    ],
+    "jomon": [
+      "summer"
+    ],
+    "ohko": [
+      "summer"
+    ],
+    "chihiro": [
+      "summer"
+    ],
+    "hirauchi": [
+      "summer"
+    ],
+    "ogawa": [
+      "summer"
+    ],
+    "chiringashima": [
+      "summer"
+    ],
+    "takachiho": [
+      "summer",
+      "autumn"
+    ],
+    "ebino": [
+      "summer",
+      "autumn"
+    ],
+    "kaimondake": [
+      "spring",
+      "autumn"
+    ],
+    "karakuni": [
+      "autumn"
+    ],
+    "onami": [
+      "autumn"
+    ],
+    "sogi": [
+      "autumn"
+    ],
+    "maruo": [
+      "autumn"
+    ],
+    "artmori": [
+      "autumn"
+    ],
+    "takachihogawara": [
+      "autumn"
+    ],
+    "kirishima-onsen": [
+      "winter"
+    ],
+    "izumitsuru": [
+      "winter"
+    ],
+    "tamatebako": [
+      "winter"
+    ],
+    "sayuri": [
+      "winter"
+    ],
+    "magma": [
+      "winter"
+    ],
+    "hinatayama": [
+      "winter"
+    ],
+    "onoaida": [
+      "winter"
+    ],
+    "kg-hakusuikan": [
+      "winter"
+    ],
+    "kg-kirishima-hotel": [
+      "winter"
+    ],
+    "kg-ibusuki-royal": [
+      "winter"
+    ],
+    "saraku": [
+      "winter"
+    ],
+    "nagisa": [
+      "winter"
+    ]
+  }
+}

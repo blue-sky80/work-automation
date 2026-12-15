@@ -1201,7 +1201,7 @@
         "시안 시내에서 지하철이 끊기는 밤 11시 이후나 공항·시안북역·대당불야성에서 나올 때는 택시나 디디추싱(滴滴)을 타게 됩니다. 시안 정규 택시(주간 기본 3km 8.5위안, km당 2.0위안 / 야간 23:00~06:00 기본 9.5위안, km당 2.3위안)는 미터기 요금이 투명한 편이지만, 역·관광지 출구에서 정액(一口价)을 부르는 무등록 黑车(헤이처)만 피하면 불필요한 분쟁을 막을 수 있습니다.",
         "12km를 넘는 편도 장거리(공항·린퉁 병마용 방면 등)는 12km 초과 구간에 기본운임 50% 공차 할증(주간 3.0위안/km, 야간 3.45위안/km)이 자동으로 붙고 고속도로 통행료는 승객 부담입니다. 미터기를 켜지 않거나 합승·부당 요금을 요구하면 승차 전 거절하고, 이미 탑승했다면 하차 전 번호판(陕A·...)과 차내 감독 QR을 찍어 12328(교통운수)·12345로 신고할 수 있습니다."
       ],
-      "page": "guides/g-taxi/"
+      "page": "apps/china/xian-shanghai/guides/g-taxi/index.html"
     }
   ],
   "en-cn": [
@@ -2254,6 +2254,21 @@
         "The host pays and there is no tip, but private rooms may carry a minimum spend or 10% service charge. Scan the till QR for a 数电发票: the 抬头 needs the company name and an 18-digit Chinese tax number, which a foreign company leaves blank. After drinking, take a 代驾 (¥35 for 8 km by day)."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-banquet/index.html"
+    },
+    {
+      "id": "g-taxi",
+      "lang": "en",
+      "country": "cn",
+      "title": "Xi'an taxis and getting around at night — fares, official ranks, 12328 — China",
+      "og_title": "Xi'an taxis and getting around at night — fares, official ranks, 12328",
+      "desc": "Xi'an taxi fares (daytime ¥8.5 for the first 3 km, ¥2.0/km; 23:00–06:00 ¥9.5 and ¥2.3), the 50% surcharge beyond 12 km, how to use the official ranks at Xi'an North, the airport and Datang Everbright City, and how to deal with flat-price touts and report a ride on 12328.",
+      "tag": "Xi'an · taxis",
+      "published": "2026-12-15",
+      "paras": [
+        "After the last metro around 23:00, or when you come out of the airport, Xi'an North station or Datang Everbright City with bags, you take a taxi or DiDi. A licensed Xi'an taxi is metered and transparent (daytime ¥8.5 for the first 3 km then ¥2.0/km; 23:00–06:00 ¥9.5 and ¥2.3/km). The trouble is almost always the unlicensed 黑车 driver at a station or sight exit quoting a flat 一口价.",
+        "One-way rides over 12 km — the airport, the Terracotta Warriors at Lintong — add a 50% empty-run surcharge on the distance beyond 12 km (daytime ¥3.0/km, 23:00–06:00 ¥3.45/km), and motorway tolls are on the passenger. If the meter is not started, or the driver wants to share the car or a fixed price, get out before you move; if you are already moving, photograph the licence plate (陕A…) and the supervision QR on the dashboard and report it on 12328 (transport) or 12345."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-taxi/index.html"
     }
   ],
   "ko-jp": [

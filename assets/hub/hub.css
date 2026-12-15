@@ -770,6 +770,16 @@ footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);
    A day card carries its own lodging: a strip under the day heading, the form that
    registers it, and the day-1 / last-day route choice. The airport and the stay also
    get their own small pins on 06, outside the numbered place pins. */
+/* 🚗 차량 유무 — 05 코스 플래너의 날마다 한 줄 (2026-12-15) */
+.carbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 5px;padding:4px 8px;
+  border:1px solid var(--line2);border-radius:9px;background:var(--card2);font-size:11px;min-width:0}
+.carbar .carl{font-weight:700;color:var(--ink2);flex:none}
+.carbar .chip{font-size:11px;padding:3px 9px;min-height:26px}
+.carbar .carbtn{border:0;background:none;font-family:inherit;font-size:10.5px;color:var(--sea);
+  text-decoration:underline;cursor:pointer;padding:2px 4px}
+/* 계절 표시 — 카드에서 눈에 띄지 않게 종이색 배지로 */
+.badge.season{background:color-mix(in srgb,var(--gold-soft) 55%,var(--card));border-color:#e2d2a8;color:#6f5a2a}
+@media(prefers-color-scheme:dark){.badge.season{background:#3a3222;border-color:#5a4720;color:#d6b779}}
 .staybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;padding:5px 8px;
   border:1px dashed var(--line);border-radius:9px;background:var(--card2);font-size:11.5px;min-width:0}
 .staybar.on{border-style:solid;background:color-mix(in srgb,var(--gold-soft) 60%,var(--card))}

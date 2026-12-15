@@ -31,9 +31,9 @@ ADS_CLIENT = "ca-pub-6474545957773014"
 
 HUBS = [
     # (route, lang, country, places, guides)
-    ("apps/china/xian-shanghai", "ko", "cn", 365, 71),
+    ("apps/china/xian-shanghai", "ko", "cn", 371, 71),
     ("apps/japan/kagoshima", "ko", "jp", 103, 14),
-    ("en/apps/china/xian-shanghai", "en", "cn", 365, 71),
+    ("en/apps/china/xian-shanghai", "en", "cn", 371, 71),
     ("en/apps/japan/kagoshima", "en", "jp", 103, 14),
 ]
 
@@ -216,7 +216,7 @@ def check_guides() -> None:
 
 # ---------------------------------------------------------------- D. 미니앱
 def check_mini() -> None:
-    mini = WORKSPACE / "mini-apps" / "xian-hub"
+    mini = WORKSPACE / "mini-apps" / "global-hub"
     page = mini / "index.html"
     ck("D 통합 미니앱 페이지", page.is_file())
     if page.is_file():
@@ -225,7 +225,7 @@ def check_mini() -> None:
         jp = json.loads(read(ROOT / "assets" / "hub" / "data" / "ko-jp.json"))
         eq("D 미니앱 제목", re.search(r"<title>(.*?)</title>", s, re.S).group(1),
            f"중국·일본 여행·출장 허브 — {len(cn['places'])+len(jp['places'])}곳 · 가이드 {len(cn['guides'])+len(jp['guides'])}편")
-        eq("D 미니앱 중국 장소", len(embedded(s, "hub-data")["places"]), 365)
+        eq("D 미니앱 중국 장소", len(embedded(s, "hub-data")["places"]), 371)
         eq("D 미니앱 중국 가이드", len(embedded(s, "hub-data")["guides"]), len(cn["guides"]))
         eq("D 미니앱 일본 장소", len(embedded(s, "hub-data-2")["places"]), 103)
         eq("D 미니앱 일본 가이드", len(embedded(s, "hub-data-2")["guides"]), len(jp["guides"]))

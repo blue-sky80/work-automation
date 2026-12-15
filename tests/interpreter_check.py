@@ -185,7 +185,7 @@ def main() -> int:
                     r.abort()
 
             page.route("**/*", route)
-            page.goto(f"http://127.0.0.1:{MINI_PORT}/mini-apps/xian-hub/index.html", wait_until="load")
+            page.goto(f"http://127.0.0.1:{MINI_PORT}/mini-apps/global-hub/index.html", wait_until="load")
             page.wait_for_selector("#itrOpen", timeout=15000)
             page.click("#itrOpen")
             page.wait_for_timeout(200)

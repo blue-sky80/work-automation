@@ -305,7 +305,7 @@ def main():
     cn, jp = load("ko", "cn"), load("ko", "jp")
     merged_title = ("중국·일본 여행·출장 허브 — "
                     f"{len(cn['places']) + len(jp['places'])}곳 · 가이드 {len(cn['guides']) + len(jp['guides'])}편")
-    mini = "/workspace/mini-apps/xian-hub"
+    mini = "/workspace/mini-apps/global-hub"
     if os.path.isdir(mini):
         d = os.path.join(mini, "index.html")
         with open(d, "w", encoding="utf-8") as f:
