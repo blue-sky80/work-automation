@@ -2643,7 +2643,7 @@
       driveRouteFetch(a, b);
     });
   }
-  function driveRouteFetch(a, b) {
+  function driveRouteFetch(a, b, attempt) {
     var key = legKey(a, b);
     if (driveRouteCache[key] || driveRouteBusy[key]) return;
     driveRouteBusy[key] = 1;
@@ -2654,6 +2654,12 @@
       if (done) return;
       done = true;
       if (timer) clearTimeout(timer);
+      if (!res && !attempt) {
+        /* 한 번은 다시 물어본다 — 공용 OSRM이 잠깐 느리거나 한 요청만 막힐 때가 있다.
+           그동안은 busy 로 표시해 다른 재렌더가 같은 요청을 또 보내지 않게 한다 */
+        setTimeout(function () { delete driveRouteBusy[key]; driveRouteFetch(a, b, 1); }, 1500);
+        return;
+      }
       delete driveRouteBusy[key];
       if (!res) return;             /* 조용히 접는다: 점선과 직선 거리 추정만 남는다 */
       driveRouteCache[key] = res;
