@@ -250,6 +250,8 @@
         addTwo: "두 곳 이상 담으면 구간 이동 시간이 나옵니다. 담은 순서가 동선 순서입니다.",
         recBtn: "추천 동선으로 정리", orderBtn: "순서·출발 바꾸기",
         totalMove: "총 이동 시간", reset: "동선 비우기", fit: "전체 보기",
+        /* 차로 가는 구간의 노선 안내 — 2026-12-15 요청 */
+        driveRoute: "차량 노선", driveAria: "지도 앱에서 차량 길찾기 열기",
         km: "km", m: "m", min: "분", zoomIn: "확대", zoomOut: "축소",
         originLabel: "출발", openInMaps: "지도 앱에서 열기",
         me: "내 위치", meAria: "내 위치로 지도 이동", meLocating: "내 위치를 확인하는 중…",
@@ -526,6 +528,8 @@
         addTwo: "Add two or more places to see leg times. The order you add them is the route.",
         recBtn: "Sort into the best order", orderBtn: "Change order & start",
         totalMove: "Moving time", reset: "Clear route", fit: "Fit all",
+        /* driving route for car legs — requested 2026-12-15 */
+        driveRoute: "Route", driveAria: "Open the driving route in a map app",
         km: "km", m: "m", min: "min", zoomIn: "Zoom in", zoomOut: "Zoom out",
         originLabel: "Start", openInMaps: "Open in maps",
         me: "My location", meAria: "Move the map to my location", meLocating: "Finding your location…",
@@ -2467,11 +2471,24 @@
     var k = di == null ? "0" : String(di);
     return String((state.car || {})[k]) === "car";
   }
+  /* 차량 유무를 바꾸면 그날 구간에 남아 있던 손수 고른 이동수단도 함께 지운다 —
+     예전에 "차"로 고쳐 둔 구간이 남아 "차량 없음"인데 차로 보이는 일이 없게.
+     (동만 님 지적 2026-12-15: "차량이 없음인데 이동수단으로 차가 선택이 되고 있고") */
+  function clearLegModeForDay(di) {
+    if (!state.legMode || typeof state.legMode !== "object") return;
+    var valid = ((state.planDays || [])[di] || []).filter(function (id) { return byId[id]; });
+    var toks = dayTokens(di, valid).filter(function (tk) { return hasCoords(tk.node); });
+    for (var k = 1; k < toks.length; k++) {
+      delete state.legMode[legKey(toks[k - 1].node, toks[k].node)];
+    }
+    lsSet("legMode", JSON.stringify(state.legMode));
+  }
   function setCarDay(di, on) {
     if (!state.car || typeof state.car !== "object") state.car = {};
     if (on) state.car[String(di)] = "car";
     else delete state.car[String(di)];
     lsSet("dayCar", JSON.stringify(state.car));
+    clearLegModeForDay(di);
     syncPlanViews();
   }
   function setCarAll(on) {
@@ -2481,6 +2498,8 @@
       else delete state.car[String(i)];
     }
     lsSet("dayCar", JSON.stringify(state.car));
+    state.legMode = {};                 /* 모든 일차에 적용 — 구간별 손수 고른 값도 함께 비운다 */
+    lsSet("legMode", "{}");
     syncPlanViews();
   }
   function recommendedLegMode(a, b, km, di) {
@@ -2489,8 +2508,8 @@
     if (carOn(di)) return "drive";
     if (state.trans === "walk") return "walk";
     if (state.trans === "drive") return "drive";
-    /* 차가 없는 날, Kagoshima 의 20km 넘는 구간은 택시·버스로 본다 — 도시 키는 "kg" */
-    if (km >= 20 && (a.city === "kg" || b.city === "kg")) return "drive";
+    /* 차량 없음(기본)이면 멀어도 대중교통이다. 가고시마 20km 이상을 차로 잡던 옛 규칙은
+       2026-12-15에 걷어냈다 — "차량 없음"인데 구간이 차로 뜨던 원인. */
     return "transit";
   }
   function legModeOf(a, b, di) {
@@ -2563,7 +2582,8 @@
     return '<div class="legrow"><span class="li" aria-hidden="true">' + legIcon(l.mode) + "</span>" +
       '<span class="ln">' + esc(T.map.trans[l.mode]) + "</span>" +
       '<b class="lv">' + esc(distText(l.km)) + " · " + l.mins + " " + T.map.min + "</b>" +
-      (fromId && toId ? legModeSelect(fromId, toId, l.mode, di) : "") + "</div>";
+      (fromId && toId ? legModeSelect(fromId, toId, l.mode, di) : "") + "</div>" +
+      (l.mode === "drive" ? driveRowHtml(nodeOf(fromId), nodeOf(toId)) : "");
   }
   /* a hop can be walked or driven even when the course is by transit */
   function legModeSelect(fromId, toId, mode, di) {
@@ -2575,6 +2595,134 @@
       }).join("") + "</select>";
   }
   function isClosed(p, dow) { return (p.closedDows || []).indexOf(dow) >= 0; }
+
+  /* ------------------------------------------------------------ 차량 노선
+     🚕 차로 가는 구간에는 실제 도로 경로를 붙인다. 지도 앱 길찾기 버튼은 늘 있고
+     (일본 Google 지도 · 중국 高德/Amap), 인터넷이 되면 OSRM(OpenStreetMap 길찾기)이
+     돌려준 주요 도로명·실거리·예상 시간을 한 줄로 보여 주고 06 동선 지도에 도로 모양을
+     그대로 그린다. 안 되면 조용히 접고 점선·직선 거리만 남긴다(중국 망·앱 안).
+     (동만 님 요청 2026-12-15: "차량 노선도 같이 알려줘") */
+  var driveRouteCache = {};      /* legKey → { km, min, roads, geom } */
+  var driveRouteBusy = {};
+  var DRIVE_MS = 3500;
+  function driveMapUrl(a, b) {
+    if (D.meta.key === "cn") {
+      return "https://uri.amap.com/navigation?from=" + a.lon + "," + a.lat + "," + encodeURIComponent(a.name || "") +
+        "&to=" + b.lon + "," + b.lat + "," + encodeURIComponent(b.name || "") + "&mode=car";
+    }
+    return "https://www.google.com/maps/dir/?api=1&origin=" + a.lat + "," + a.lon +
+      "&destination=" + b.lat + "," + b.lon + "&travelmode=driving";
+  }
+  function driveInfoText(c) {
+    var parts = [];
+    if (c.roads && c.roads.length) parts.push(c.roads.slice(0, 3).join(" · "));
+    parts.push(distText(c.km));
+    parts.push(c.min + " " + T.map.min);
+    return "🛣️ " + parts.join(" · ");
+  }
+  /* the small line under a car hop: the map-app route button and, once OSRM answers,
+     what roads the drive really takes */
+  function driveRowHtml(a, b) {
+    if (!a || !b || !hasCoords(a) || !hasCoords(b)) return "";
+    var key = legKey(a, b), c = driveRouteCache[key];
+    return '<div class="driverow" data-drive="' + esc(key) + '">' +
+      '<a class="drivego" href="' + esc(driveMapUrl(a, b)) + '" target="_blank" rel="noopener" aria-label="' +
+        esc(T.map.driveAria) + '"><span aria-hidden="true">🗺️</span> ' + esc(T.map.driveRoute) + "</a>" +
+      '<span class="drivetxt">' + (c ? esc(driveInfoText(c)) : "") + "</span></div>";
+  }
+  /* every car hop on screen asks for its road once; the answer lands in the cache and
+     repaints the words and the map, never a console error when it does not come */
+  function hydrateDriveRoutes() {
+    if (OFFLINE) return;        /* 앱 안에서는 바깥 요청이 막힌다 — 길찾기 버튼만 쓴다 */
+    $$("[data-drive]").forEach(function (el) {
+      var key = el.getAttribute("data-drive");
+      if (!key || driveRouteCache[key] || driveRouteBusy[key]) return;
+      var parts = key.split("|");
+      var a = nodeOf(parts[0]), b = nodeOf(parts[1]);
+      if (!a || !b || !hasCoords(a) || !hasCoords(b)) return;
+      driveRouteFetch(a, b);
+    });
+  }
+  function driveRouteFetch(a, b) {
+    var key = legKey(a, b);
+    if (driveRouteCache[key] || driveRouteBusy[key]) return;
+    driveRouteBusy[key] = 1;
+    var url = "https://router.project-osrm.org/route/v1/driving/" + a.lon + "," + a.lat + ";" + b.lon + "," + b.lat +
+      "?overview=simplified&geometries=geojson&steps=true";
+    var done = false, timer = null, ctl = null;
+    var finish = function (res) {
+      if (done) return;
+      done = true;
+      if (timer) clearTimeout(timer);
+      delete driveRouteBusy[key];
+      if (!res) return;             /* 조용히 접는다: 점선과 직선 거리 추정만 남는다 */
+      driveRouteCache[key] = res;
+      refreshDriveRoutes();
+    };
+    try {
+      if (window.AbortController) {
+        ctl = new AbortController();
+        timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} finish(null); }, DRIVE_MS);
+      } else {
+        timer = setTimeout(function () { finish(null); }, DRIVE_MS);
+      }
+      fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) { return r && r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || j.code !== "Ok" || !j.routes || !j.routes.length) { finish(null); return; }
+          var r0 = j.routes[0], refs = [], names = [];
+          (r0.legs || []).forEach(function (lg) {
+            (lg.steps || []).forEach(function (st) {
+              var ref = String(st.ref || "").trim(), nm = String(st.name || "").trim();
+              if (ref && refs.indexOf(ref) < 0) refs.push(ref);
+              if (nm && names.indexOf(nm) < 0) names.push(nm);
+            });
+          });
+          var roads = refs.slice(0, 2);        /* 고속도로·국도 번호 먼저, 그다음 큰길 이름 */
+          for (var i = 0; i < names.length && roads.length < 3; i++) {
+            if (roads.indexOf(names[i]) < 0) roads.push(names[i]);
+          }
+          finish({ km: Math.max(0.1, Math.round((r0.distance || 0) / 100) / 10),
+                   min: Math.max(1, Math.round((r0.duration || 0) / 60)),
+                   roads: roads,
+                   geom: (r0.geometry && r0.geometry.coordinates) || [] });
+        })
+        .catch(function () { finish(null); });
+    } catch (e) { finish(null); }
+  }
+  function refreshDriveRoutes() {
+    $$("[data-drive]").forEach(function (el) {
+      var c = driveRouteCache[el.getAttribute("data-drive")];
+      var txt = el.querySelector(".drivetxt");
+      if (c && txt && !txt.textContent) txt.textContent = driveInfoText(c);
+    });
+    var t6 = document.getElementById("tab-6");
+    if (t6 && t6.classList.contains("on")) { try { paintWorld(); } catch (e) {} }
+  }
+  /* the real roads of every car hop on screen, drawn in the map's own pixels — the dotted
+     route is drawn after this, so it stays the last line of #mpWorld */
+  function drivePolylines(project) {
+    if (!(V2 && planIds().length)) return "";
+    var out = "", only = (state.mapDay >= 0 && state.mapDay < state.planDays.length) ? state.mapDay : -1;
+    state.planDays.forEach(function (ids, di) {
+      if (only >= 0 && di !== only) return;
+      var valid = ids.filter(function (id) { return byId[id]; });
+      if (!valid.length && di !== only) return;
+      var toks = dayTokens(di, valid).filter(function (tk) { return hasCoords(tk.node); });
+      for (var k = 1; k < toks.length; k++) {
+        var a = toks[k - 1].node, b = toks[k].node;
+        if (a.city !== b.city) continue;
+        if (legModeOf(a, b, di) !== "drive") continue;
+        var c = driveRouteCache[legKey(a, b)];
+        if (!c || !c.geom || c.geom.length < 2) continue;
+        var pts = c.geom.map(function (g) { return project(g[1], g[0]); }).join(" ");
+        out += '<polyline points="' + pts + '" fill="none" stroke="#fff" stroke-width="4.6" stroke-linejoin="round" ' +
+          'stroke-linecap="round" opacity=".7"/>';
+        out += '<polyline points="' + pts + '" fill="none" stroke="var(--sea)" stroke-width="2.4" stroke-linejoin="round" ' +
+          'stroke-linecap="round" opacity=".95"/>';
+      }
+    });
+    return out;
+  }
 
   /* ------------------------------------------------------------ per-day stay
      Each day of the course may carry one accommodation — a place from the hub, or a
@@ -3120,6 +3268,7 @@
       '<textarea class="sharebox mt" id="planShareOut" rows="3" readonly></textarea></div>';
     host.innerHTML = html;
     bindStay(host);
+    hydrateDriveRoutes();      /* 차 구간에 도로명·실거리·예상 시간을 붙인다 */
     $("#planShare").addEventListener("click", function () {
       var link = "";
       try {
@@ -3831,8 +3980,13 @@
         var q = m.latLngToContainerPoint([p.lat, p.lon]);
         return q.x.toFixed(1) + "," + q.y.toFixed(1);
       }).join(" ") : "";
-      world.innerHTML = line ? '<polyline points="' + line + '" fill="none" stroke="#fff" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>' +
-        '<polyline points="' + line + '" fill="none" stroke="var(--red2)" stroke-width="2.8" stroke-dasharray="8 7" stroke-linecap="round" opacity=".95"/>' : "";
+      /* 차량 노선(실제 도로)은 점선 동선보다 먼저 그린다 — 점선은 늘 마지막 줄 */
+      var roads = drivePolylines(function (lat, lon) {
+        var q = m.latLngToContainerPoint([lat, lon]);
+        return q.x.toFixed(1) + "," + q.y.toFixed(1);
+      });
+      world.innerHTML = roads + (line ? '<polyline points="' + line + '" fill="none" stroke="#fff" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>' +
+        '<polyline points="' + line + '" fill="none" stroke="var(--red2)" stroke-width="2.8" stroke-dasharray="8 7" stroke-linecap="round" opacity=".95"/>' : "");
       return;
     }
     var W = mpProj.W, H = mpProj.H, X = mpProj.X, Y = mpProj.Y;
@@ -3846,7 +4000,9 @@
       route = '<polyline points="' + pts.map(function (p) { return X(p.lon) + "," + Y(p.lat); }).join(" ") +
         '" fill="none" stroke="var(--red2)" stroke-width="2.2" stroke-dasharray="6 5" opacity=".85"/>';
     }
-    world.innerHTML = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="rgba(210,226,224,.55)"/>' + grid + route;
+    /* 차량 노선도 도면 모드에서 같은 투영으로 그린다 */
+    var drawnRoads = drivePolylines(function (lat, lon) { return X(lon) + "," + Y(lat); });
+    world.innerHTML = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="rgba(210,226,224,.55)"/>' + grid + drawnRoads + route;
     /* static picture: the region we are looking at, when one exists for it */
     var img = $("#mpImg");
     var pick = pickMapImage();
@@ -3994,6 +4150,7 @@
               ? '<span class="legstat inter">' + "🚄 " + esc(l.rail ? T.planner.rail + " " + l.rail : T.planner.air + " " + l.air) + "</span>"
               : '<span class="legstat">' + legIcon(l.mode) + " " + l.mins + " " + T.map.min + " · " + esc(distText(l.km)) + "</span>" +
                 legModeSelect(a.node.id, b.node.id, l.mode, di)) + "</span></div>";
+          if (!l.inter && l.mode === "drive") block += driveRowHtml(a.node, b.node);
           use[l.mode] = 1;
         }
         if (!block) return;
@@ -4010,7 +4167,8 @@
           '</small></span><span class="v">' + (V2
             ? '<span class="legstat">' + legIcon(l2.mode) + " " + l2.mins + " " + T.map.min + " · " + esc(distText(l2.km)) + "</span>" +
               legModeSelect(stops[i - 1].id, stops[i].id, l2.mode)
-            : '<span class="legstat">' + esc(distText(l2.km)) + " · " + l2.mins + " " + T.map.min + "</span>") + "</span></div>";
+            : '<span class="legstat">' + esc(distText(l2.km)) + " · " + l2.mins + " " + T.map.min + "</span>") + "</span></div>" +
+          (!l2.inter && l2.mode === "drive" ? driveRowHtml(stops[i - 1], stops[i]) : "");
         modeUsed[l2.mode] = 1;
         rowsOut++;
       }
@@ -4025,7 +4183,8 @@
           '</small></span><span class="v">' + (l3.inter
             ? '<span class="legstat inter">' + "🚄 " + esc(l3.from) + " → " + esc(l3.to) + "</span>"
             : '<span class="legstat">' + legIcon(l3.mode) + " " + l3.mins + " " + T.map.min + " · " + esc(distText(l3.km)) + "</span>" +
-              legModeSelect(stops[j - 1].id, stops[j].id, l3.mode)) + "</span></div>";
+              legModeSelect(stops[j - 1].id, stops[j].id, l3.mode)) + "</span></div>" +
+          (!l3.inter && l3.mode === "drive" ? driveRowHtml(stops[j - 1], stops[j]) : "");
         modeUsed[l3.mode] = 1;
         rowsOut++;
       }
@@ -4040,6 +4199,7 @@
         (usedModes.length ? " · " + esc(usedModes.join(" · ")) : "") + "</p>";
     }
     host.innerHTML = html;
+    hydrateDriveRoutes();      /* 차 구간에 도로명·실거리·예상 시간을 붙인다 */
   }
 
   /* ---------------------------------------------------------------- metro (tab 5, second view) */

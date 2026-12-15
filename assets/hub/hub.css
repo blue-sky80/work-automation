@@ -418,6 +418,14 @@ details.spot-group[open] .grouplabel .caret{transform:rotate(180deg)}
 #mpChips .chip .ord{display:inline-grid;place-items:center;min-width:14px;height:14px;padding:0 3px;border-radius:999px;
   background:var(--red);color:#fff;font-family:var(--mono);font-size:9px;font-weight:700;line-height:1}
 .legrow.inter .lv{color:var(--red2)}
+/* 차로 가는 구간의 노선 — 지도 앱 길찾기 버튼과, 실제 도로명·실거리·예상 시간 */
+.driverow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 2px 22px;padding:0;font-size:10.5px;color:var(--muted)}
+.driverow .drivego{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);color:var(--sea);font-size:10.5px;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1.5}
+.driverow .drivego:hover,.driverow .drivego:focus-visible{border-color:var(--sea);color:var(--sea)}
+.driverow .drivetxt{font-family:var(--mono);font-size:10px;letter-spacing:-.1px;min-width:0;color:var(--ink2)}
+.driverow .drivetxt:empty{display:none}
+#mpLegs .driverow{margin:-2px 0 6px;padding:0 0 0 2px}
 .legday{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:8px 0 2px;font-size:12px}
 .legday b{font-family:var(--mono);font-size:11px;color:var(--red2)}
 .legday .tiny{font-size:10.5px}
