@@ -2477,6 +2477,8 @@
   /* what the stay row says: arriving there, or leaving it */
   function staySideLabel(di, side) {
     var isFirst = di === 0, isLast = di === state.planDays.length - 1;
+    /* a resident lives here: no check-in, no flight — the day starts and ends at the stay */
+    if (!V2 || state.mode !== "traveler") return side === "start" ? T.planner.leaveStay : T.planner.arriveStay;
     if (side === "start") return isFirst ? T.planner.checkIn : T.planner.leaveStay;
     return isLast ? T.planner.checkOut : T.planner.arriveStay;
   }
