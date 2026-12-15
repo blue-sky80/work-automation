@@ -65,6 +65,16 @@ def asset_version():
     return h.hexdigest()[:8]
 
 
+def stay_catalog_blob():
+    """window.STAY_CATALOG = {cn: [...], jp: [...]} — 앱 안에서는 밖으로 나갈 수 없어 인라인한다."""
+    parts = []
+    for c in ("cn", "jp"):
+        p = os.path.join(ROOT, "assets", "hub", "stays-%s.json" % c)
+        with open(p, encoding="utf-8") as f:
+            parts.append('%s:%s' % (c, f.read()))
+    return "window.STAY_CATALOG={" + ",".join(parts) + "};".replace("</", "<\\/")
+
+
 def metro_blob(country):
     """the subway data as a <script> body: window.METRO_DATA[<country>] = …"""
     with open(os.path.join(ROOT, "assets", "hub", "metro-%s.js" % country), encoding="utf-8") as f:
@@ -171,6 +181,11 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
         mjs = "<script>" + metro_blob("cn") + metro_blob("jp") + "</script>\n"
     else:
         mjs = '<script src="/assets/hub/metro-%s.js?v=%s" defer></script>\n' % (country, asset_version())
+    # 숙소 목록(stays-cn/jp.json)은 관광지 목록과 따로 둔다 — 사이트는 파일로, 앱은 인라인으로
+    if mini:
+        mjs += "<script>" + stay_catalog_blob() + "</script>\n"
+    else:
+        mjs += '<script src="/assets/hub/stays-%s.js?v=%s" defer></script>\n' % (country, asset_version())
     if mini:
         engine = f"<script>{manual_js}</script>\n<script>{js}</script>"
     else:
