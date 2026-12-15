@@ -861,7 +861,7 @@ DEST = {
     "cn": {
         "xian": {
             "slug": "xian",
-            "airports": [{"code": "XIY", "local": "西安咸阳", "ko": "시안셴양", "en": "Xianyang"}],
+            "airports": [{"code": "XIY", "local": "西安咸阳", "ko": "시안셴양", "en": "Xianyang", "lat": 34.4469, "lon": 108.7511}],
             "routes": {
                 "ICN": {"XIY": {"h": 2.5, "direct": True,
                                  "ko": "직항 약 2시간 30분 · 하루 여러 편",
@@ -873,8 +873,8 @@ DEST = {
         },
         "sh": {
             "slug": "shanghai",
-            "airports": [{"code": "PVG", "local": "浦东", "ko": "푸동", "en": "Pudong"},
-                         {"code": "SHA", "local": "虹桥", "ko": "홍차오", "en": "Hongqiao"}],
+            "airports": [{"code": "PVG", "local": "浦东", "ko": "푸동", "en": "Pudong", "lat": 31.1433, "lon": 121.8053},
+                         {"code": "SHA", "local": "虹桥", "ko": "홍차오", "en": "Hongqiao", "lat": 31.1981, "lon": 121.3364}],
             "routes": {
                 "ICN": {"PVG": {"h": 2.1, "direct": True,
                                  "ko": "직항 약 2시간 · 푸동은 자기부상열차·2호선으로 시내 45분",
@@ -892,7 +892,7 @@ DEST = {
         },
         "qd": {
             "slug": "qingdao",
-            "airports": [{"code": "TAO", "local": "胶东", "ko": "칭다오자오둥", "en": "Jiaodong"}],
+            "airports": [{"code": "TAO", "local": "胶东", "ko": "칭다오자오둥", "en": "Jiaodong", "lat": 36.3611, "lon": 120.0883}],
             "routes": {
                 "ICN": {"TAO": {"h": 1.5, "direct": True,
                                  "ko": "직항 약 1시간 30분", "en": "nonstop about 1h30m"}},
@@ -903,7 +903,7 @@ DEST = {
         },
         "yt": {
             "slug": "yantai",
-            "airports": [{"code": "YNT", "local": "蓬莱", "ko": "옌타이펑라이", "en": "Penglai"}],
+            "airports": [{"code": "YNT", "local": "蓬莱", "ko": "옌타이펑라이", "en": "Penglai", "lat": 37.6572, "lon": 120.9786}],
             "routes": {
                 "ICN": {"YNT": {"h": 1.4, "direct": True,
                                  "ko": "직항 약 1시간 25분", "en": "nonstop about 1h25m"}},
@@ -916,7 +916,7 @@ DEST = {
     "jp": {
         "kg": {
             "slug": "kagoshima",
-            "airports": [{"code": "KOJ", "local": "鹿児島", "ko": "가고시마", "en": "Kagoshima"}],
+            "airports": [{"code": "KOJ", "local": "鹿児島", "ko": "가고시마", "en": "Kagoshima", "lat": 31.8033, "lon": 130.7189}],
             "routes": {
                 "ICN": {"KOJ": {"h": 1.4, "direct": True,
                                  "ko": "직항 약 1시간 20분 · 하루 여러 편",
@@ -938,7 +938,8 @@ def dest_rows(lang, country, cities):
             continue
         out[c["key"]] = {
             "slug": d["slug"],
-            "airports": [{"code": a["code"], "label": a[lang], "local": a["local"]} for a in d["airports"]],
+            "airports": [{"code": a["code"], "label": a[lang], "local": a["local"],
+                              "lat": a["lat"], "lon": a["lon"]} for a in d["airports"]],
             "routes": {home: {code: {"h": r["h"], "direct": r["direct"], "n": r[lang]}
                               for code, r in by_arr.items()}
                        for home, by_arr in d["routes"].items()},

@@ -193,7 +193,29 @@
         direct: "직항", transfer: "환승",
         noRoute: "이 조합의 직항 정보가 없습니다. 검색에서 확인하세요.",
         dayTrip: "당일치기", dayTripDay: "당일 일정",
-        returnLeg: "귀국", dateUnknown: "날짜 미지정"
+        returnLeg: "귀국", dateUnknown: "날짜 미지정",
+        /* 일자별 숙소 — 2026-12-15 요청 */
+        stayAdd: "🏨 숙소 등록", stayChange: "변경", stayClear: "숙소 지우기",
+        stayCopy: "이전 날 숙소 그대로",
+        stayName: "숙소 이름", stayNamePh: "예: 시로야마 호텔 가고시마",
+        stayAddr: "주소 (호텔명·도로명)", stayAddrPh: "예: 시안시 옌타구 자오창로 12호",
+        stayPickTitle: "허브 숙소에서 고르기", staySearch: "숙소 이름 검색",
+        stayNone: "허브 목록에 숙소가 없으면 아래에 이름과 주소로 등록하세요.",
+        stayHint: "주소로 등록하면 좌표를 찾아 이동 시간과 06 동선 지도에 함께 넣습니다.",
+        staySave: "저장", stayCancel: "취소",
+        stayGeo: "주소를 찾는 중…",
+        stayGeoNone: "주소를 찾지 못했습니다 — 이름과 주소는 저장하고, 지도·이동 시간에는 넣지 않습니다.",
+        stayGeoOff: "앱 안에서는 주소 검색이 되지 않습니다 — 이름과 주소만 저장합니다.",
+        staySaved: "숙소를 저장했습니다.", stayCleared: "숙소를 지웠습니다.",
+        stayCopied: "이전 날 숙소를 그대로 가져왔습니다.",
+        stayNeed: "숙소 이름이나 주소를 넣어 주세요.",
+        stayNoCoord: "좌표 없음",
+        checkIn: "체크인 · 짐 맡기기", checkOut: "체크아웃 · 짐 찾기",
+        leaveStay: "숙소에서 출발", arriveStay: "숙소 도착",
+        firstRoute: "첫날 경로", lastRoute: "마지막 날 경로",
+        firstStay: "공항 → 숙소 → 첫 일정", firstDirect: "공항 → 첫 일정 (바로)",
+        lastStay: "마지막 일정 → 숙소 → 공항", lastDirect: "마지막 일정 → 공항 (바로)",
+        routeNeedStay: "숙소를 등록하면 숙소 경유를 고를 수 있습니다."
       },
       map: {
         trans: { transit: "대중교통", walk: "도보", drive: "차" },
@@ -222,9 +244,9 @@
         src: "노선·역 데이터 © OpenStreetMap 기여자 · 노선 색은 각 도시 공식 색",
         close: "닫기", empty: "노선 정보를 불러오지 못했습니다.",
         stopMap: function (n) { return n + " 역 주변 지도"; },
-        stopNear: "역 주변 장소", stopNearHint: "반경 1.5km · 가까운 순",
-        stopNone: "반경 1.5km 안에 허브에 등록된 장소가 없습니다. 지도를 옮겨 주변을 살펴보세요.",
-        stopRadius: "반경 1.5km", stopCenter: "🚇 역 중심",
+        stopNear: "역 주변 장소", stopNearHint: "반경 2km · 가까운 순",
+        stopNone: "반경 2km 안에 허브에 등록된 장소가 없습니다. 지도를 옮겨 주변을 살펴보세요.",
+        stopRadius: "반경 2km", stopCenter: "🚇 역 중심",
         stopAdd: "+ 담기", stopAdded: "✓ 담김"
       },
       guides: {
@@ -421,7 +443,29 @@
         direct: "Nonstop", transfer: "1 stop",
         noRoute: "No nonstop data for this pair — check the search.",
         dayTrip: "Day trip", dayTripDay: "Day trip",
-        returnLeg: "Return", dateUnknown: "no date yet"
+        returnLeg: "Return", dateUnknown: "no date yet",
+        /* a stay per day — requested 2026-12-15 */
+        stayAdd: "🏨 Add a stay", stayChange: "Change", stayClear: "Remove stay",
+        stayCopy: "Same as the day before",
+        stayName: "Stay name", stayNamePh: "e.g. SHIROYAMA HOTEL Kagoshima",
+        stayAddr: "Address (hotel or street)", stayAddrPh: "e.g. 12 Jiaochang Road, Yanta, Xi'an",
+        stayPickTitle: "Pick from the hub stays", staySearch: "Search stays",
+        stayNone: "No stay in the hub list? Register it below by name and address.",
+        stayHint: "An address is looked up once, so its distance and time reach the route and the map.",
+        staySave: "Save", stayCancel: "Cancel",
+        stayGeo: "Looking up the address…",
+        stayGeoNone: "Address not found — the name and address are saved, but no pin or travel time is added.",
+        stayGeoOff: "Address lookup does not work inside the app — only the name and address are saved.",
+        staySaved: "Stay saved.", stayCleared: "Stay removed.",
+        stayCopied: "Copied the previous day's stay.",
+        stayNeed: "Enter a stay name or an address.",
+        stayNoCoord: "no coordinates",
+        checkIn: "Check in · drop bags", checkOut: "Check out · collect bags",
+        leaveStay: "Leave the stay", arriveStay: "Back at the stay",
+        firstRoute: "Day 1 route", lastRoute: "Last day route",
+        firstStay: "Airport → stay → first stop", firstDirect: "Airport → first stop",
+        lastStay: "Last stop → stay → airport", lastDirect: "Last stop → airport",
+        routeNeedStay: "Add a stay to route through it."
       },
       map: {
         trans: { transit: "Transit", walk: "Walk", drive: "Car" },
@@ -450,9 +494,9 @@
         src: "Lines & stations © OpenStreetMap contributors · colours are each city's official line colours",
         close: "Close", empty: "The line data did not load.",
         stopMap: function (n) { return "Map around " + n + " station"; },
-        stopNear: "Places around the station", stopNearHint: "within 1.5 km · nearest first",
-        stopNone: "No hub places are registered within 1.5 km of this station. Move the map to look around.",
-        stopRadius: "1.5 km radius", stopCenter: "🚇 Centre on station",
+        stopNear: "Places around the station", stopNearHint: "within 2 km · nearest first",
+        stopNone: "No hub places are registered within 2 km of this station. Move the map to look around.",
+        stopRadius: "2 km radius", stopCenter: "🚇 Centre on station",
         stopAdd: "+ Add", stopAdded: "✓ Added"
       },
       guides: {
@@ -597,6 +641,13 @@
     while (state.planDays.length < state.days) state.planDays.push([]);
     /* a single hop may be walked or driven even when the course is by transit */
     state.legMode = lsJson("legMode", "{}");
+    /* 일자별 숙소 — one record per day index, and whether day 1 / the last day route
+       through it (동만 님 요청 2026-12-15: "코스플레너에 일자별 숙소를 등록할 수 있도록") */
+    state.stays = lsJson("dayStays", "{}");
+    if (!state.stays || typeof state.stays !== "object" || Array.isArray(state.stays)) state.stays = {};
+    state.day1Route = lsGet("day1Route", "") === "direct" ? "direct" : (lsGet("day1Route", "") === "stay" ? "stay" : "");
+    state.lastDayRoute = lsGet("lastDayRoute", "") === "direct" ? "direct" : (lsGet("lastDayRoute", "") === "stay" ? "stay" : "");
+    state.stayEdit = null;        /* the day whose stay form is open (not saved) */
     state.cityData = D.cities.filter(function (c) { return c.key === state.city; })[0] || D.cities[0];
     state.places = D.places.filter(function (p) { return state.cities.indexOf(p.city) >= 0; });
     /* 대중교통·도보·차 중 하나만 — 예전 검사식이 도보·차를 몰라 새로 고칠 때마다 대중교통으로 돌렸다 */
@@ -1939,7 +1990,8 @@
       if (!di) return;
       (di.airports || []).forEach(function (a) {
         out.push({ city: k, cityName: c ? c.name : k, code: a.code, label: a.label,
-                   local: a.local || "", key: k + ":" + a.code });
+                   local: a.local || "", key: k + ":" + a.code,
+                   lat: a.lat == null ? null : Number(a.lat), lon: a.lon == null ? null : Number(a.lon) });
       });
     });
     if (out.length || !D.origin || !D.origin.entry) return out;
@@ -2020,6 +2072,13 @@
       });
     }
     savePlan();
+    /* a day that no longer exists keeps no stay either */
+    if (state.stays) {
+      Object.keys(state.stays).forEach(function (k) {
+        if (parseInt(k, 10) >= state.planDays.length) delete state.stays[k];
+      });
+      saveStays();
+    }
   }
   /* the calendar and the day count are one value: retDate is always depDate + days - 1.
      Every entry point (days −/+, either date, a suggested course) goes through these. */
@@ -2254,8 +2313,8 @@
     return recommendedLegMode(a, b, haversine(a, b));
   }
   function setLegMode(idA, idB, mode) {
-    var a = byId[idA], b = byId[idB];
-    if (!a || !b) return;
+    var a = nodeOf(idA), b = nodeOf(idB);
+    if (!a || !b || !hasCoords(a) || !hasCoords(b)) return;
     if (!state.legMode) state.legMode = {};
     /* only a choice that differs from what the distance recommends is remembered, so a hop
        whose recommendation is 도보 stays 대중교통 once the traveller picks it */
@@ -2284,6 +2343,7 @@
     })[0] || null;
   }
   function legInfo(a, b) {
+    if (!hasCoords(a) || !hasCoords(b)) return null;
     var km = haversine(a, b);
     if (a.city !== b.city) {
       var l = linkBetween(a.city, b.city);
@@ -2328,6 +2388,241 @@
       }).join("") + "</select>";
   }
   function isClosed(p, dow) { return (p.closedDows || []).indexOf(dow) >= 0; }
+
+  /* ------------------------------------------------------------ per-day stay
+     Each day of the course may carry one accommodation — a place from the hub, or a
+     name and address looked up once with OpenStreetMap Nominatim. A stay is a virtual
+     node: it is not a stop, so the numbering, 🚩 출발 and the entrance fees stay exactly
+     as they were, while the hops to and from it count in the day's moving time and on
+     06 동선 지도. (동만 님 요청 2026-12-15) */
+  function hasCoords(p) {
+    return !!p && p.lat != null && p.lon != null && isFinite(Number(p.lat)) && isFinite(Number(p.lon));
+  }
+  function stayOf(di) {
+    var s = state.stays ? state.stays[String(di)] : null;
+    if (!s || typeof s !== "object") return null;
+    return (s.name || s.addr) ? s : null;
+  }
+  function saveStays() { lsSet("dayStays", JSON.stringify(state.stays || {})); }
+  function cityCentroid(k) {
+    var pts = D.places.filter(function (p) { return p.city === k && hasCoords(p); });
+    if (!pts.length) return null;
+    var s = pts.reduce(function (a, p) { return { lat: a.lat + Number(p.lat), lon: a.lon + Number(p.lon) }; }, { lat: 0, lon: 0 });
+    return { lat: s.lat / pts.length, lon: s.lon / pts.length };
+  }
+  function nearestCity(lat, lon) {
+    if (lat == null || lon == null || !isFinite(lat) || !isFinite(lon)) return state.city;
+    var best = state.city, bd = Infinity, me = { lat: lat, lon: lon };
+    D.cities.filter(function (c) { return state.cities.indexOf(c.key) >= 0; }).forEach(function (c) {
+      var q = cityCentroid(c.key);
+      if (!q) return;
+      var d = haversine(me, q);
+      if (d < bd) { bd = d; best = c.key; }
+    });
+    return best;
+  }
+  /* the stay as a node the leg code can measure against */
+  function stayNode(di) {
+    var s = stayOf(di);
+    if (!s) return null;
+    var base = s.placeId && byId[s.placeId] ? byId[s.placeId] : null;
+    var lat = base ? Number(base.lat) : (s.lat == null || s.lat === "" ? null : Number(s.lat));
+    var lon = base ? Number(base.lon) : (s.lon == null || s.lon === "" ? null : Number(s.lon));
+    var ok = hasCoords({ lat: lat, lon: lon });
+    return { id: "__stay" + di + "__", kind: "stay", stay: true, virtual: true, day: di,
+             name: s.name || (base && base.name) || s.addr || "",
+             addr: base ? "" : (s.addr || ""), placeId: s.placeId || "",
+             city: base ? base.city : (s.city || nearestCity(ok ? lat : null, ok ? lon : null)),
+             lat: ok ? lat : null, lon: ok ? lon : null };
+  }
+  function stayAddrText(s) {
+    if (!s) return "";
+    var base = s.placeId && byId[s.placeId] ? byId[s.placeId] : null;
+    if (base) return base.access || base.local || "";
+    return s.addr || "";
+  }
+  function nodeAddrText(n) {
+    if (!n) return "";
+    if (n.placeId && byId[n.placeId]) { var b = byId[n.placeId]; return b.access || b.local || ""; }
+    return n.addr || (hasCoords(n) ? "" : T.planner.stayNoCoord);
+  }
+  /* the airport as a node — real coordinates come from the hub data */
+  function airportNode(ap) {
+    if (!ap) return null;
+    var ok = hasCoords(ap);
+    return { id: "__ap__" + ap.code, kind: "ap", air: true, virtual: true, code: ap.code,
+             name: ap.code + (ap.label ? " " + ap.label : ""), local: ap.local || "",
+             city: ap.city, lat: ok ? Number(ap.lat) : null, lon: ok ? Number(ap.lon) : null };
+  }
+  /* an id from the page (a hop's select, a pin) may be a place or a virtual node */
+  function nodeOf(id) {
+    if (!id) return null;
+    if (byId[id]) return byId[id];
+    var m = /^__stay(\d+)__$/.exec(id);
+    if (m) return stayNode(parseInt(m[1], 10));
+    m = /^__ap__(.+)$/.exec(id);
+    if (m) {
+      var found = airportList().filter(function (a) { return a.code === m[1]; })[0];
+      return found ? airportNode(found) : null;
+    }
+    return null;
+  }
+  /* what the traveller picked on day 1 / the last day; with nothing picked the
+     registered stay decides, so adding a stay is enough to route through it */
+  function routeChoice(kind) {
+    if (kind === "first") return state.day1Route || (stayOf(0) ? "stay" : "direct");
+    var last = Math.max(0, state.planDays.length - 1);
+    return state.lastDayRoute || (stayOf(last) ? "stay" : "direct");
+  }
+  /* what the stay row says: arriving there, or leaving it */
+  function staySideLabel(di, side) {
+    var isFirst = di === 0, isLast = di === state.planDays.length - 1;
+    if (side === "start") return isFirst ? T.planner.checkIn : T.planner.leaveStay;
+    return isLast ? T.planner.checkOut : T.planner.arriveStay;
+  }
+  /* one day as the nodes its route runs through:
+     [airport in] [stay] stops… [stay] [airport out] */
+  function dayTokens(di, valid) {
+    var out = [], days = state.planDays.length;
+    var isFirst = di === 0, isLast = di === days - 1;
+    var traveller = !V2 || state.mode === "traveler";
+    var apIn = (V2 && traveller && isFirst) ? airportNode(airportOf(state.arrAp, false)) : null;
+    var apOut = (V2 && traveller && isLast && state.retOn) ? airportNode(airportOf(state.retAp, true)) : null;
+    var stay = stayNode(di);
+    /* a day keeps its stay only while both ends of the trip agree to route through it */
+    var stayOn = !!stay && (!isFirst || routeChoice("first") === "stay") &&
+                          (!isLast || routeChoice("last") === "stay");
+    if (apIn) out.push({ k: "ap", side: "start", node: apIn });
+    if (stayOn) out.push({ k: "stay", side: "start", node: stay });
+    (valid || []).forEach(function (id) { if (byId[id]) out.push({ k: "stop", id: id, node: byId[id] }); });
+    if (stayOn) out.push({ k: "stay", side: "end", node: stay });
+    if (apOut) out.push({ k: "ap", side: "end", node: apOut });
+    /* a day with no stops yet has its stay once, and no hop from a node to itself */
+    var clean = [];
+    out.forEach(function (tk) {
+      var last = clean[clean.length - 1];
+      if (last && last.node.id === tk.node.id) {
+        if (tk.k === "stay" && tk.side === "end") clean[clean.length - 1] = tk;
+        return;
+      }
+      clean.push(tk);
+    });
+    return clean;
+  }
+  /* the node sequence of the whole course, for the map's line and its pins */
+  function routeNodes() {
+    if (V2 && planIds().length) {
+      var out = [];
+      state.planDays.forEach(function (ids, di) {
+        var valid = ids.filter(function (id) { return byId[id]; });
+        if (!valid.length) return;
+        dayTokens(di, valid).forEach(function (tk) {
+          if (!hasCoords(tk.node)) return;
+          var last = out[out.length - 1];
+          if (last && last.id === tk.node.id) return;
+          out.push(tk.node);
+        });
+      });
+      return out;
+    }
+    return routeIds().map(function (id) { return byId[id]; })
+      .filter(function (p) { return p && hasCoords(p); });
+  }
+  /* hub stays the picker may offer (China hubs have none yet, so the address form matters) */
+  function stayPlaces() {
+    return D.places.filter(function (p) {
+      return state.cities.indexOf(p.city) >= 0 && p.cat === "stay";
+    });
+  }
+  function stayChoices(di, q) {
+    var s = stayOf(di) || {}, ql = String(q || "").trim().toLowerCase();
+    var list = stayPlaces().filter(function (p) {
+      if (!ql) return true;
+      return (String(p.name) + " " + String(p.local || "")).toLowerCase().indexOf(ql) >= 0;
+    }).slice(0, 12);
+    return list.map(function (p) {
+      var on = s.placeId === p.id;
+      return '<button type="button" class="chip staypick" data-stay-pick="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        esc(p.name) + (state.cities.length > 1 ? ' <span class="tiny">' + esc(cityName(p.city)) + "</span>" : "") + "</button>";
+    }).join("") || '<p class="tiny" style="margin:3px 0 0">' + esc(T.planner.stayNone) + "</p>";
+  }
+  function routeSelect(kind, label) {
+    var has = !!stayOf(kind === "first" ? 0 : Math.max(0, state.planDays.length - 1));
+    var cur = routeChoice(kind);
+    if (!has) cur = "direct";
+    return '<label class="stayroute"><span class="tiny">' + esc(label) + "</span>" +
+      '<select data-stayroute="' + kind + '">' +
+        '<option value="stay"' + (cur === "stay" ? " selected" : "") + (has ? "" : " disabled") + ">" +
+          esc(kind === "first" ? T.planner.firstStay : T.planner.lastStay) + "</option>" +
+        '<option value="direct"' + (cur === "direct" ? " selected" : "") + ">" +
+          esc(kind === "first" ? T.planner.firstDirect : T.planner.lastDirect) + "</option>" +
+      "</select>" + (has ? "" : '<span class="tiny">' + esc(T.planner.routeNeedStay) + "</span>") + "</label>";
+  }
+  function stayForm(di) {
+    var s = stayOf(di) || {};
+    var has = stayPlaces().length > 0;
+    return '<div class="stayedit" data-stayform="' + di + '" data-place-id="' + esc(s.placeId || "") + '">' +
+      (has ? '<p class="tiny" style="margin:0 0 5px"><b>' + esc(T.planner.stayPickTitle) + "</b></p>" +
+        '<input class="stayq" id="stayQ' + di + '" type="search" autocomplete="off" placeholder="' + esc(T.planner.staySearch) + '">' +
+        '<div class="staylist" id="stayList' + di + '">' + stayChoices(di, "") + "</div>" : "") +
+      '<label class="field" style="margin-top:6px"><span>' + esc(T.planner.stayName) + "</span>" +
+        '<input class="stayname" id="stayName' + di + '" type="text" autocomplete="off" placeholder="' + esc(T.planner.stayNamePh) + '" value="' + esc(s.name || "") + '"></label>' +
+      '<label class="field" style="margin-top:6px"><span>' + esc(T.planner.stayAddr) + "</span>" +
+        '<input class="stayaddr" id="stayAddr' + di + '" type="text" autocomplete="off" placeholder="' + esc(T.planner.stayAddrPh) + '" value="' + esc(s.addr || "") + '"></label>' +
+      '<p class="tiny stayhint">' + esc(OFFLINE ? T.planner.stayGeoOff : T.planner.stayHint) + "</p>" +
+      '<div class="chips"><button type="button" class="btn sm primary" data-stay-save="' + di + '">' + esc(T.planner.staySave) + "</button>" +
+        '<button type="button" class="btn sm" data-stay-cancel="' + di + '">' + esc(T.planner.stayCancel) + "</button></div>" +
+      '<p class="tiny" id="stayMsg' + di + '" role="status" aria-live="polite"></p>' +
+      "</div>";
+  }
+  /* one day's stay bar — the row that shows the registered stay (or registers one) */
+  function stayBar(di) {
+    var s = stayOf(di), node = stayNode(di);
+    var html = '<div class="staybar' + (s ? " on" : " none") + '" data-day="' + di + '">';
+    if (s) {
+      var addr = stayAddrText(s), noPos = node && !hasCoords(node);
+      html += '<span class="sic" aria-hidden="true">🏨</span><span class="sn"><b>' + esc(s.name || s.addr) + "</b>" +
+        (addr ? "<small>" + esc(addr) + "</small>" : (noPos ? "<small>" + esc(T.planner.stayNoCoord) + "</small>" : "")) +
+        "</span>" +
+        (noPos ? '<span class="badge g3">' + esc(T.planner.stayNoCoord) + "</span>" : "") +
+        '<span class="sb">' +
+        '<button type="button" class="btn sm" data-stay-edit="' + di + '">' + esc(T.planner.stayChange) + "</button>" +
+        '<button type="button" class="btn sm sx" data-stay-clear="' + di + '" aria-label="' + esc(T.planner.stayClear) + '">✕</button>' +
+        "</span>";
+    } else {
+      html += '<button type="button" class="btn sm" data-stay-edit="' + di + '">' + esc(T.planner.stayAdd) + "</button>";
+      if (di > 0 && stayOf(di - 1)) {
+        html += '<button type="button" class="btn sm" data-stay-copy="' + di + '">' + esc(T.planner.stayCopy) + "</button>";
+      }
+    }
+    html += "</div>";
+    if (state.stayEdit === di) html += stayForm(di);
+    if (V2 && state.mode === "traveler") {
+      if (di === 0) html += routeSelect("first", T.planner.firstRoute);
+      else if (di === state.planDays.length - 1) html += routeSelect("last", T.planner.lastRoute);
+    }
+    return html;
+  }
+  /* 주소 → 좌표: Nominatim (OpenStreetMap). In the app nothing outside the page loads,
+     so there the stay is kept by name and address alone. */
+  function geocode(q, cb) {
+    var done = false, finish = function (v) { if (done) return; done = true; cb(v); };
+    if (!q || OFFLINE) { finish(null); return; }
+    var to = setTimeout(function () { finish(null); }, 9000);
+    try {
+      fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(q),
+            { headers: { Accept: "application/json" }, mode: "cors" })
+        .then(function (r) { return r && r.ok ? r.json() : null; })
+        .then(function (j) {
+          clearTimeout(to);
+          var hit = j && j.length ? j[0] : null;
+          var lat = hit ? Number(hit.lat) : null, lon = hit ? Number(hit.lon) : null;
+          finish(hasCoords({ lat: lat, lon: lon }) ? { lat: lat, lon: lon, label: hit.display_name || "" } : null);
+        })
+        .catch(function () { clearTimeout(to); finish(null); });
+    } catch (e) { clearTimeout(to); finish(null); }
+  }
+
   function renderPlan() {
     var host = $("#planOut");
     if (!host) return;
@@ -2365,13 +2660,33 @@
       if (!valid.length && !per && !(V2 && state.planDays.length > 1)) return;
       var dow = (dowBase + di) % 7;
       var clock = 9 * 60, prev = null, dayMins = 0, moveMins = 0, dayFee = 0, dayKm = 0, rows = "";
-      valid.forEach(function (id, i) {
-        var p = byId[id];
-        if (prev) {
-          var l = V2 ? legInfo(prev, p) : { km: haversine(prev, p), mins: legTime(haversine(prev, p)), mode: state.trans };
-          clock += l.mins; dayMins += l.mins; moveMins += l.mins; dayKm += l.km;
-          if (V2) rows += legRow(l, prev.id, id);   /* A → B: distance, minutes and how you get there */
+      var tokens = V2 ? dayTokens(di, valid)
+                      : valid.map(function (id) { return { k: "stop", id: id, node: byId[id] }; });
+      var stopIdx = 0;
+      tokens.forEach(function (tk) {
+        var p = tk.node;
+        if (!p) return;
+        if (prev && hasCoords(prev) && hasCoords(p)) {
+          var l = V2 ? legInfo(prev, p)
+                     : { km: haversine(prev, p), mins: legTime(haversine(prev, p)), mode: state.trans };
+          if (l) {
+            clock += l.mins; dayMins += l.mins; moveMins += l.mins; dayKm += l.km;
+            if (V2) rows += legRow(l, prev.id, p.id);   /* A → B: distance, minutes and how you get there */
+          }
         }
+        /* a stay without coordinates is still shown, but it is not measured: the next hop
+           is counted from the last node that has a position */
+        if (tk.k !== "stop" && hasCoords(p)) prev = p;
+        if (tk.k === "stay") {
+          /* 숙소 — a lodging, not a stop: no number, no entrance fee, no dwell time */
+          var stAddr = nodeAddrText(p);
+          rows += '<div class="planitem vnode stay"><span class="no" aria-hidden="true">🏨</span><div class="n"><b>' +
+            esc(p.name) + '</b><small>' + hhmm(clock) + " · " + esc(staySideLabel(di, tk.side)) +
+            (stAddr ? " · " + esc(stAddr) : "") + "</small></div></div>";
+          return;
+        }
+        if (tk.k === "ap") return;   /* the flight row above/below already names the airport */
+        var id = tk.id, i = stopIdx;
         var start = clock;
         clock += (p.mins || 45);
         dayMins += (p.mins || 45);
@@ -2379,7 +2694,7 @@
         dayFee += fee;
         var w = isClosed(p, dow) ? '<span class="warn">' + esc(T.planner.closedWarn(DOW[dow], p.closed || "")) + "</span>" : "";
         var isStart = (di === 0 && i === 0);
-        prev = p;
+        prev = p; stopIdx++;
         rows += '<div class="planitem"><span class="no">' + (i + 1) + '</span><div class="n"><b>' + esc(p.name) +
           (isStart ? ' <span class="badge pstart">🚩 ' + esc(T.planner.startBadge) + "</span>" : "") + "</b><small>" +
           (state.cities.length > 1 ? esc(cityName(p.city)) + " · " : "") + hhmm(start) + "–" + hhmm(clock) + " · " + esc(catName(p.cat)) +
@@ -2393,7 +2708,7 @@
           '<button type="button" class="x" data-plan-x="' + esc(id) + '" aria-label="' + esc(T.planner.remove) + '">✕</button></div>';
       });
       totalTime += dayMins; totalMove += moveMins; entry += dayFee; totalKm += dayKm;
-      if (!valid.length) rows = '<p class="tiny" style="margin:2px 0 0">' + (LANG === "en" ? "Nothing here yet — add stops from tab 04." : "아직 담은 곳이 없습니다 — 04 탭에서 담아 보세요.") + "</p>";
+      if (!rows) rows = '<p class="tiny" style="margin:2px 0 0">' + (LANG === "en" ? "Nothing here yet — add stops from tab 04." : "아직 담은 곳이 없습니다 — 04 탭에서 담아 보세요.") + "</p>";
       var isLast = di === state.planDays.length - 1;
       var ret = "";
       if (isLast && traveller) {
@@ -2412,10 +2727,11 @@
         }
       }
       var dayNo = (per && per.days === 1) ? T.planner.dayTripDay : T.planner.day + " " + (di + 1);
+      var moveTxt = V2 ? (moveMins ? " · " + esc(T.planner.move) + " " + HMath(moveMins) + (dayKm ? " · " + esc(distText(dayKm)) : "") : "")
+                       : " · " + HMath(dayMins);
       html += '<section class="day"><div class="day-h"><h4>' + dayNo + "</h4><small>" +
         (per ? esc(dayLabel(di)) : DOW[dow]) + " · " + valid.length + " " + T.planner.stops +
-        (V2 ? (valid.length > 1 ? " · " + esc(T.planner.move) + " " + HMath(moveMins) + (dayKm ? " · " + esc(distText(dayKm)) : "") : "")
-            : " · " + HMath(dayMins)) + "</small></div>" + rows + ret + "</section>";
+        moveTxt + "</small></div>" + (V2 ? stayBar(di) : "") + rows + ret + "</section>";
     });
     html += '<div class="card mt"><div class="totalrow"><span>' + T.planner.entryTotal + " (" + planIds().length + " " + T.planner.stops + ')</span><b>' + money(entry) + " · " + krw(entry) + "</b></div>" +
       '<div class="totalrow"><span>' + T.planner.movingTime + "</span><b>" + HMath(V2 ? totalMove : totalTime) + "</b></div>" +
@@ -2425,6 +2741,7 @@
       '<button class="btn sm" id="planClear" type="button">' + T.planner.clear + "</button></div>" +
       '<textarea class="sharebox mt" id="planShareOut" rows="3" readonly></textarea></div>';
     host.innerHTML = html;
+    bindStay(host);
     $("#planShare").addEventListener("click", function () {
       var link = "";
       try {
@@ -2454,14 +2771,27 @@
         if (!valid.length) return;
         lines.push(((per && per.days === 1) ? T.planner.dayTripDay : T.planner.day + " " + (di + 1)) +
           " (" + (per ? dayLabel(di) : DOW[(dowBase + di) % 7]) + ")");
-        valid.forEach(function (id, i) {
-          var p = byId[id];
-          if (V2 && i > 0) {
-            var lp = legInfo(byId[valid[i - 1]], p);
-            lines.push("     ↓ " + (lp.inter ? lp.from + " → " + lp.to + (lp.rail ? " · " + T.planner.rail + " " + lp.rail : "")
-                                               : T.map.trans[lp.mode] + " " + lp.mins + " " + T.map.min + " · " + distText(lp.km)));
+        var tokens = V2 ? dayTokens(di, valid)
+                        : valid.map(function (id) { return { k: "stop", id: id, node: byId[id] }; });
+        var prev = null, n = 0;
+        tokens.forEach(function (tk) {
+          var p = tk.node;
+          if (!p) return;
+          if (V2 && prev && hasCoords(prev) && hasCoords(p)) {
+            var lp = legInfo(prev, p);
+            if (lp) lines.push("     ↓ " + (lp.inter ? lp.from + " → " + lp.to + (lp.rail ? " · " + T.planner.rail + " " + lp.rail : "")
+                                                    : T.map.trans[lp.mode] + " " + lp.mins + " " + T.map.min + " · " + distText(lp.km)));
           }
-          lines.push("  " + (i + 1) + ". " + p.name + (p.price ? " — " + money(p.price) : ""));
+          if (hasCoords(p)) prev = p;   /* a stay without coordinates is named, not measured */
+          if (tk.k === "stop") {
+            n++;
+            lines.push("  " + n + ". " + p.name + (p.price ? " — " + money(p.price) : ""));
+          } else if (tk.k === "stay") {
+            lines.push("  🏨 " + p.name + (nodeAddrText(p) ? " — " + nodeAddrText(p) : "") +
+              " (" + staySideLabel(di, tk.side) + ")");
+          } else if (tk.k === "ap") {
+            lines.push("  ✈ " + p.name);
+          }
         });
         lines.push("");
       });
@@ -2473,6 +2803,129 @@
     var prec = $("#planRec");
     if (prec) prec.addEventListener("click", recommendPlanOrder);
     paintPlanTools();
+  }
+  /* ------------------------------------------------------ stay form events
+     The planner is rebuilt on every change, so these listen once on the host and
+     work out which day and which control the tap belongs to. */
+  function bindStay(host) {
+    if (host.__stayBound) return;
+    host.__stayBound = true;
+    host.addEventListener("click", function (e) {
+      var t = e.target, b;
+      if (!t || !t.closest) return;
+      if ((b = t.closest("[data-stay-edit]"))) {
+        var di = parseInt(b.getAttribute("data-stay-edit"), 10) || 0;
+        state.stayEdit = (state.stayEdit === di) ? null : di;
+        renderPlan();
+        var f = $("#stayName" + di);
+        if (f && state.stayEdit === di) { try { f.focus(); } catch (err) {} }
+        return;
+      }
+      if ((b = t.closest("[data-stay-clear]"))) { clearStay(parseInt(b.getAttribute("data-stay-clear"), 10) || 0); return; }
+      if ((b = t.closest("[data-stay-copy]"))) { copyStay(parseInt(b.getAttribute("data-stay-copy"), 10) || 0); return; }
+      if ((b = t.closest("[data-stay-cancel]"))) { state.stayEdit = null; renderPlan(); return; }
+      if ((b = t.closest("[data-stay-pick]"))) {
+        var form = b.closest("[data-stayform]"), pid = b.getAttribute("data-stay-pick"), p = byId[pid];
+        if (!form || !p) return;
+        form.setAttribute("data-place-id", pid);
+        var nm = form.querySelector(".stayname"), ad = form.querySelector(".stayaddr");
+        if (nm) nm.value = p.name;
+        if (ad) ad.value = "";
+        $$("[data-stay-pick]", form).forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        return;
+      }
+      if ((b = t.closest("[data-stay-save]"))) {
+        saveStayForm(parseInt(b.getAttribute("data-stay-save"), 10) || 0, b.closest("[data-stayform]"));
+        return;
+      }
+    });
+    host.addEventListener("input", function (e) {
+      var t = e.target;
+      if (!t || !t.classList) return;
+      var form = t.closest && t.closest("[data-stayform]");
+      if (!form) return;
+      var di = parseInt(form.getAttribute("data-stayform"), 10) || 0;
+      if (t.classList.contains("stayq")) {
+        var list = $("#stayList" + di);
+        if (list) list.innerHTML = stayChoices(di, t.value);
+      } else if (t.classList.contains("stayaddr")) {
+        /* a typed address is not the picked hub stay any more */
+        form.setAttribute("data-place-id", "");
+        $$("[data-stay-pick]", form).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      }
+    });
+    host.addEventListener("change", function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute || !t.getAttribute("data-stayroute")) return;
+      var kind = t.getAttribute("data-stayroute");
+      if (kind === "first") { state.day1Route = t.value === "stay" ? "stay" : "direct"; lsSet("day1Route", state.day1Route); }
+      else { state.lastDayRoute = t.value === "stay" ? "stay" : "direct"; lsSet("lastDayRoute", state.lastDayRoute); }
+      renderPlan();
+      renderMap();
+    });
+  }
+  function clearStay(di) {
+    if (state.stays) delete state.stays[String(di)];
+    state.stayEdit = null;
+    saveStays();
+    syncPlanViews();
+    planNote(T.planner.stayCleared);
+  }
+  function copyStay(di) {
+    var s = stayOf(di - 1);
+    if (!s) return;
+    state.stays[String(di)] = JSON.parse(JSON.stringify(s));
+    saveStays();
+    syncPlanViews();
+    planNote(T.planner.stayCopied);
+  }
+  function saveStayForm(di, form) {
+    var nameEl = form ? form.querySelector(".stayname") : null;
+    var addrEl = form ? form.querySelector(".stayaddr") : null;
+    var name = nameEl ? String(nameEl.value || "").trim() : "";
+    var addr = addrEl ? String(addrEl.value || "").trim() : "";
+    var pid = form ? (form.getAttribute("data-place-id") || "") : "";
+    var msg = $("#stayMsg" + di);
+    if (!name && !addr) { if (msg) msg.textContent = T.planner.stayNeed; return; }
+    var prev = stayOf(di) || {};
+    var rec = { name: name || addr, addr: addr, placeId: pid && byId[pid] ? pid : "" };
+    if (rec.placeId) {
+      var base = byId[rec.placeId];
+      rec.city = base.city;
+      finishStay(di, rec);
+      return;
+    }
+    /* the same address as last time keeps the coordinates it already resolved to */
+    var reuse = prev.lat != null && String(prev.addr || "") === addr && !pid;
+    if (reuse) { rec.lat = prev.lat; rec.lon = prev.lon; rec.city = prev.city; finishStay(di, rec); return; }
+    if (!addr) { finishStay(di, rec); return; }
+    if (msg) msg.textContent = T.planner.stayGeo;
+    var btn = form ? form.querySelector("[data-stay-save]") : null;
+    if (btn) { btn.disabled = true; btn.setAttribute("aria-busy", "true"); }
+    geocode(addr, function (hit) {
+      if (hit) {
+        rec.lat = hit.lat; rec.lon = hit.lon;
+        rec.city = nearestCity(hit.lat, hit.lon);
+        finishStay(di, rec);
+      } else {
+        finishStay(di, rec, T.planner.stayGeoNone);
+      }
+    });
+  }
+  function finishStay(di, rec, note) {
+    if (!state.stays) state.stays = {};
+    state.stays[String(di)] = rec;
+    saveStays();
+    if (!note) state.stayEdit = null;
+    syncPlanViews();
+    if (note) {
+      var m = $("#stayMsg" + di);
+      if (m) m.textContent = note;
+    } else {
+      planNote(T.planner.staySaved);
+    }
   }
   function HMath(mins) {
     var h = Math.floor(mins / 60), m = Math.round(mins % 60);
@@ -2843,10 +3296,18 @@
     var list = state.places.filter(function (p) { return p.lat && p.lon; });
     if (!list.length) return;
     var order = routeIds();
+    var nodeSeq = routeNodes();
     var sel = order.map(function (id) { return byId[id]; }).filter(Boolean)
       .filter(function (p) { return p.lat && p.lon; });
+    var vsel = [], seenV = {};
+    nodeSeq.forEach(function (p) {
+      if (!p || !p.virtual || !hasCoords(p) || seenV[p.id]) return;
+      seenV[p.id] = 1;
+      vsel.push(p);
+    });
     var vb;
     if (mpViewport) vb = mpViewport;
+    else if (sel.length === 1 && vsel.length) vb = padBounds(list.concat(sel, vsel));
     else if (sel.length === 1) vb = padBounds(list.concat(sel));
     else vb = padBounds(list);
     var lat0 = vb.lat0, lat1 = vb.lat1, lon0 = vb.lon0, lon1 = vb.lon1;
@@ -2875,6 +3336,17 @@
         openPlace(p.id);
       });
       stage.appendChild(b);
+    });
+    /* the airport and the stays of the course: their own pins, outside the numbering */
+    $$(".vpin", stage).forEach(function (p) { p.remove(); });
+    vsel.forEach(function (p) {
+      var d = document.createElement("div");
+      d.className = "vpin " + (p.kind === "ap" ? "ap" : "stay");
+      d.setAttribute("data-node", p.id);
+      d.setAttribute("aria-hidden", "true");
+      d.title = p.name;
+      d.textContent = p.kind === "ap" ? "✈" : "🏨";
+      stage.appendChild(d);
     });
     /* quick jumps: whole selection, then each city */
     var jumps = $("#mpJumps");
@@ -2920,8 +3392,8 @@
   }
   /* the stops of the dotted route, in the order they were picked */
   function routePoints() {
-    return routeIds().map(function (id) { return byId[id]; })
-      .filter(function (p) { return p && p.lat && p.lon; });
+    /* the line follows the whole route: airport, stays and stops in the order they run */
+    return routeNodes();
   }
 
   /* Draw the drawn map: background, grid, dotted route, and the baked picture of
@@ -2985,13 +3457,18 @@
     if (!stage) return;
     if (state.mview === "metro") { placeMe(); return; }
     placeMe();                 /* the blue dot follows the map with the pins */
-    var pins = $$(".pin", stage);
+    /* place pins and the airport/stay pins (two different markers, same coordinates) */
+    var pins = $$(".pin, .vpin", stage);
     if (!pins.length) return;
+    var nodeOfPin = function (b) {
+      var id = b.getAttribute("data-pin");
+      return id ? byId[id] : nodeOf(b.getAttribute("data-node"));
+    };
     if (mapLive()) {
       var m = window.MPT.map;
       pins.forEach(function (b) {
-        var p = byId[b.getAttribute("data-pin")];
-        if (!p || !p.lat || !p.lon) return;
+        var p = nodeOfPin(b);
+        if (!p || p.lat == null || p.lon == null) return;
         var q = m.latLngToContainerPoint([p.lat, p.lon]);
         b.style.left = q.x.toFixed(1) + "px";
         b.style.top = q.y.toFixed(1) + "px";
@@ -3008,13 +3485,12 @@
     var h = sr && sr.height ? sr.height / sc : stage.clientHeight;
     if (w < 2 || h < 2) return;       /* the tab is still hidden: place them when it is shown */
     pins.forEach(function (b) {
-      var p = byId[b.getAttribute("data-pin")];
-      if (!p || !p.lat || !p.lon) return;
+      var p = nodeOfPin(b);
+      if (!p || p.lat == null || p.lon == null) return;
       b.style.left = (mpProj.X(p.lon) / mpProj.W * w * sc + mpView.tx).toFixed(1) + "px";
       b.style.top = (mpProj.Y(p.lat) / mpProj.H * h * sc + mpView.ty).toFixed(1) + "px";
     });
   }
-
   /* the map moved: put the route and every pin back on its coordinates */
   function syncOverlay() {
     applyTransform();     /* with tiles the drawn map's translate/scale must be off: it would
@@ -3070,31 +3546,42 @@
     if (!host) return;
     var order = routeIds();
     var stops = order.map(function (id) { return byId[id]; }).filter(Boolean);
-    if (stops.length < 2) { host.innerHTML = '<p class="tiny">' + T.map.addTwo + "</p>"; return; }
     var html = "", total = 0, totalKm = 0, rowsOut = 0, modeUsed = {};
     if (V2 && planIds().length) {
-      /* one block per day, each hop with its distance, minutes and transport */
+      /* one block per day, each hop with its distance, minutes and transport.
+         A day's route runs through its stay and the airport too when they are on it,
+         so those hops are listed here as well (a stand-in id names the node). */
       var per = activePeriod();
       state.planDays.forEach(function (ids, di) {
-        var day = ids.map(function (id) { return byId[id]; }).filter(function (p) { return p && p.lat && p.lon; });
-        if (day.length < 2) return;
-        html += '<div class="legday"><b>' + ((per && per.days === 1) ? T.planner.dayTripDay : T.planner.day + " " + (di + 1)) + "</b>" +
-          '<span class="tiny">' + (per ? esc(dayLabel(di)) : "") + " · " + day.length + " " + T.planner.stops + "</span></div>";
-        var prev = null;
-        day.forEach(function (p, i) {
-          if (prev) {
-            var l = legInfo(prev, p);
-            total += l.mins; totalKm += l.km;
-            rowsOut++;
-            html += '<div class="row"><span class="n">' + i + " → " + (i + 1) + " <small>" + esc(prev.name) + " → " + esc(p.name) +
-              '</small></span><span class="v">' + (l.inter
-                ? '<span class="legstat inter">' + "🚄 " + esc(l.rail ? T.planner.rail + " " + l.rail : T.planner.air + " " + l.air) + "</span>"
-                : '<span class="legstat">' + legIcon(l.mode) + " " + l.mins + " " + T.map.min + " · " + esc(distText(l.km)) + "</span>" +
-                  legModeSelect(prev.id, p.id, l.mode)) + "</span></div>";
-            modeUsed[l.mode] = 1;
-          }
-          prev = p;
+        var valid = ids.filter(function (id) { return byId[id]; });
+        if (!valid.length) return;
+        var tokens = dayTokens(di, valid);
+        var nums = {}, n = 0;
+        tokens.forEach(function (tk) {
+          if (tk.k === "stop") { n++; nums[tk.node.id] = String(n); }
+          else if (tk.k === "stay") nums[tk.node.id] = "🏨";
+          else nums[tk.node.id] = "✈";
         });
+        var block = "", use = {};
+        for (var k = 1; k < tokens.length; k++) {
+          var a = tokens[k - 1], b = tokens[k];
+          if (!hasCoords(a.node) || !hasCoords(b.node)) continue;
+          var l = legInfo(a.node, b.node);
+          if (!l) continue;
+          total += l.mins; totalKm += l.km;
+          rowsOut++;
+          block += '<div class="row"><span class="n">' + nums[a.node.id] + " → " + nums[b.node.id] + " <small>" +
+            esc(a.node.name + " → " + b.node.name) + "</small></span>" +
+            '<span class="v">' + (l.inter
+              ? '<span class="legstat inter">' + "🚄 " + esc(l.rail ? T.planner.rail + " " + l.rail : T.planner.air + " " + l.air) + "</span>"
+              : '<span class="legstat">' + legIcon(l.mode) + " " + l.mins + " " + T.map.min + " · " + esc(distText(l.km)) + "</span>" +
+                legModeSelect(a.node.id, b.node.id, l.mode)) + "</span></div>";
+          use[l.mode] = 1;
+        }
+        if (!block) return;
+        html += '<div class="legday"><b>' + ((per && per.days === 1) ? T.planner.dayTripDay : T.planner.day + " " + (di + 1)) + "</b>" +
+          '<span class="tiny">' + (per ? esc(dayLabel(di)) : "") + " · " + valid.length + " " + T.planner.stops + "</span></div>" + block;
+        Object.keys(use).forEach(function (m) { modeUsed[m] = 1; });
       });
     } else {
       for (var i = 1; i < stops.length; i++) {
@@ -3125,6 +3612,7 @@
         rowsOut++;
       }
     }
+    if (!rowsOut) { host.innerHTML = '<p class="tiny">' + T.map.addTwo + "</p>"; return; }
     html += '<div class="totalrow"><span>' + T.map.totalMove + "</span><b>" + HMath(total) + "</b></div>";
     if (V2) {
       /* the hops are no longer all one mode, so the line under the total names the ones used */
@@ -3558,15 +4046,15 @@
 
   /* ------------------------------------------------------------ station card (modal) */
   /* A tap on a station opens a close-up of it instead of a balloon: the station in the
-     middle, the hub places within 1.5 km on the map in their grade colours and the same
+     middle, the hub places within 2 km on the map in their grade colours and the same
      places listed by distance underneath, each opening its own card or joining the
      course. Real OSM tiles when they arrive; the baked city picture with distance rings
      when they do not (the in-app copy runs with no network at all). My location comes
      along from the main map and can be fetched again from inside the card. */
   var MS = { i: -1, st: null, city: null, key: null, near: [], live: false, map: null, ring: null,
              view: { scale: 1, tx: 0, ty: 0 }, ctr: null, dlgEl: null, msg: "" };
-  var MS_R = 1500, MS_MAX = 10;
-  var MS_UNIT = 0.132;                       /* SVG units per metre: 1.5 km = 198 of 600 × 420 */
+  var MS_R = 2000, MS_MAX = 12;              /* 2 km around the station (2026-12-15 요청) */
+  var MS_UNIT = 0.132;                       /* SVG units per metre: 2 km = 264 of 600 × 420 */
 
   function closeStop() {
     var dlg = $("#mStopDlg");
@@ -3576,8 +4064,13 @@
   }
 
   function msTeardown() {
-    if (MS.map) { try { MS.map.remove(); } catch (e) {} }
+    if (MS.map) {
+      try { MS.map.dragging.disable(); } catch (e) {}
+      try { MS.map.touchZoom.disable(); } catch (e) {}
+      try { MS.map.remove(); } catch (e) {}
+    }
     MS.map = null; MS.ring = null; MS.live = false;
+    window.FN_MS_MAP = null;
   }
 
   /* metres between the station and a place */
@@ -3675,21 +4168,70 @@
     if (x) x.addEventListener("click", closeStop);
     var map = $("#msMap");
     if (map) {
-      var down = null;
+      /* one finger drags, two fingers pinch — on the drawn map the same way a phone's
+         map app does (동만 님 요청 2026-12-15: "핸드폰에서 손가락으로 축소 확대") */
+      var down = null, pinch = null, live = {};
+      var W = function () { return map.clientWidth || 600; };
+      var H = function () { return map.clientHeight || 420; };
+      var gap = function (a, b) { return Math.hypot(a.x - b.x, a.y - b.y); };
+      var mid = function (a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+      var two = function () {
+        var ids = Object.keys(live);
+        return ids.length >= 2 ? [live[ids[0]], live[ids[1]]] : null;
+      };
       map.addEventListener("pointerdown", function (e) {
-        if (MS.live || (e.target.closest && e.target.closest("button,.mpzoom"))) return;
-        down = { x: e.clientX, y: e.clientY, tx: MS.view.tx, ty: MS.view.ty };
+        if (MS.live) return;                        /* real tiles: Leaflet owns the gestures */
+        if (e.target.closest && e.target.closest(".mpzoom")) return;
+        live[e.pointerId] = { x: e.clientX, y: e.clientY };
         try { map.setPointerCapture(e.pointerId); } catch (err) {}
+        var q = two();
+        if (q) {
+          pinch = { d: Math.max(1, gap(q[0], q[1])), scale: MS.view.scale, tx: MS.view.tx, ty: MS.view.ty,
+                    mid: mid(q[0], q[1]) };
+          down = null;
+        } else {
+          down = { x: e.clientX, y: e.clientY, tx: MS.view.tx, ty: MS.view.ty };
+        }
       });
       map.addEventListener("pointermove", function (e) {
+        if (MS.live || !live[e.pointerId]) return;
+        live[e.pointerId] = { x: e.clientX, y: e.clientY };
+        var q = two();
+        if (q && pinch) {
+          /* scale about the two fingers' midpoint, and follow that midpoint */
+          var d = Math.max(1, gap(q[0], q[1]));
+          var sc = clamp(pinch.scale * (d / pinch.d), 1, 3.4, 1);
+          var k = sc / pinch.scale;
+          var r = map.getBoundingClientRect();
+          var px = (pinch.mid.x - r.left) * 600 / W();
+          var py = (pinch.mid.y - r.top) * 420 / H();
+          var m2 = mid(q[0], q[1]);
+          MS.view.scale = sc;
+          MS.view.tx = px * (1 - k) + pinch.tx * k + (m2.x - pinch.mid.x) * 600 / W();
+          MS.view.ty = py * (1 - k) + pinch.ty * k + (m2.y - pinch.mid.y) * 420 / H();
+          msPaintSoon();
+          return;
+        }
         if (!down) return;
-        var w = map.clientWidth || 1;
-        MS.view.tx = down.tx + (e.clientX - down.x) * 600 / w;
-        MS.view.ty = down.ty + (e.clientY - down.y) * 600 / w;
+        MS.view.tx = down.tx + (e.clientX - down.x) * 600 / W();
+        MS.view.ty = down.ty + (e.clientY - down.y) * 420 / H();
         msPaintSoon();
       });
-      map.addEventListener("pointerup", function () { down = null; });
-      map.addEventListener("pointercancel", function () { down = null; });
+      var lift = function (e) {
+        delete live[e.pointerId];
+        pinch = null;
+        var ids = Object.keys(live);
+        if (ids.length === 1) {
+          /* a finger stays down after a pinch: it carries on as a drag from here */
+          var p = live[ids[0]];
+          down = { x: p.x, y: p.y, tx: MS.view.tx, ty: MS.view.ty };
+        } else {
+          down = null;
+        }
+      };
+      map.addEventListener("pointerup", lift);
+      map.addEventListener("pointercancel", lift);
+      map.addEventListener("pointerleave", function (e) { if (live[e.pointerId] && !MS.live) lift(e); });
     }
     /* the shell (and with it this dialog) is rebuilt when the country changes,
        so the listeners follow whichever element is on the page now */
@@ -3740,7 +4282,7 @@
     });
     return best ? best.im : null;
   }
-  /* how far in the tiles go: every pin of the 1.5 km list inside, the station in the middle */
+  /* how far in the tiles go: every pin of the 2 km list inside, the station in the middle */
   function msFitZoom() {
     var map = $("#msMap"), st = MS.st;
     if (!st) return 15;
@@ -3813,8 +4355,9 @@
         var m = L.map(box, {
           zoomControl: false, attributionControl: true, zoomSnap: 0, zoomDelta: 0.25,
           dragging: true, touchZoom: true, scrollWheelZoom: true, doubleClickZoom: true,
-          boxZoom: false, keyboard: false, inertia: true, zoomAnimation: false,
-          fadeAnimation: false, markerZoomAnimation: false, minZoom: 3, maxZoom: 18
+          boxZoom: false, keyboard: false, inertia: true,
+          zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false,
+          minZoom: 3, maxZoom: 18
         });
         if (m.attributionControl) m.attributionControl.setPrefix("");
         var tl = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -3832,10 +4375,16 @@
         });
         tl.addTo(m);
         MS.map = m;
+        window.FN_MS_MAP = m;      /* the station map, so a check can ask it its zoom */
         m.setView([st.ll[0], st.ll[1]], msFitZoom(), { animate: false });
         m.on("move zoom resize", msPaintSoon);
         setTimeout(function () {
           if (!MS.live) {
+            /* hand the gestures back before the map goes: a touch still in flight would
+               otherwise move a removed map (reading a pane that no longer exists) */
+            try { m.dragging.disable(); } catch (e) {}
+            try { m.touchZoom.disable(); } catch (e) {}
+            try { m.scrollWheelZoom.disable(); } catch (e) {}
             try { m.remove(); } catch (e) {}
             if (MS.map === m) MS.map = null;
             msPaint();
@@ -3872,7 +4421,7 @@
           '" preserveAspectRatio="none" opacity=".92"/>';
       }
       var cp = msXY(c.lat, c.lon);
-      [500, 1000, 1500].forEach(function (m) {
+      [500, 1000, 2000].forEach(function (m) {
         var r = m * MS_UNIT * (MS.view.scale || 1);
         svg += '<circle cx="' + cp[0].toFixed(1) + '" cy="' + cp[1].toFixed(1) + '" r="' + r.toFixed(1) +
           '" fill="none" stroke="rgba(46,68,64,.4)" stroke-width="1" stroke-dasharray="4 5"/>';
