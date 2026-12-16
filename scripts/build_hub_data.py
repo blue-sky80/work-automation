@@ -20,6 +20,14 @@ OUT = os.path.join(ROOT, "assets", "hub", "data")
 # English text for the ticket options, keyed the same way the Korean options are
 OPT_EN = {"cn": {"labels": {}, "notes": {}}, "jp": {"labels": {}, "notes": {}}}
 
+# 장소 사진 — 위키미디어 공용에서 실제 그 장소로 확인한 사진만 담은 표(place_photos_jp.json).
+# 파일 이름·출처·라이선스를 여기에 두고, 빌드가 ko-jp.json·en-jp.json 의 img 로 옮긴다.
+PLACE_PHOTOS_PATH = os.path.join(SRC, "place_photos_jp.json")
+PLACE_PHOTOS = {}
+if os.path.exists(PLACE_PHOTOS_PATH):
+    with open(PLACE_PHOTOS_PATH, encoding="utf-8") as f:
+        PLACE_PHOTOS = json.load(f)
+
 
 def load_opts_en():
     global OPT_EN
@@ -1236,6 +1244,7 @@ def build_cn(lang):
 def build_jp(lang):
     en = load("en_jp.json")
     ko = load("ko_jp.json")
+    photos = PLACE_PHOTOS
     tickets = {t["id"]: t for t in ko["KGTICKETS"]}
     pd = ko.get("KGPD", {})
     pdv = ko.get("KGPDV", {})
@@ -1294,6 +1303,13 @@ def build_jp(lang):
                                      "f": o.get("f", 0), "feeText": ""}
                                     for i, o in enumerate(t.get("opts") or [])], OPT_EN["jp"])
         base["season"] = season_of("jp", pid)
+        # 장소 사진 — 공용(Wikimedia)에서 실제 그 장소로 확인한 것만. 없으면 비워 두고 팝업에서 숨긴다.
+        ph = photos.get(pid)
+        if ph and ph.get("file"):
+            base["img"] = "/assets/hub/img/places/kg/" + ph["file"]
+            base["imgCred"] = ph.get("credit", "")
+            base["imgSrc"] = ph.get("page", "")
+            base["imgAlt"] = base["name"] + (" 사진" if lang == "ko" else " photo")
         base["kq"] = klook_query(lang, pid, base["name"], c[lang])
         places.append(base)
     refine_cats(places, "jp")

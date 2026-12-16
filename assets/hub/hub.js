@@ -125,6 +125,7 @@
         optTitle: "티켓 옵션", optHint: "필요한 것만 체크하면 금액이 합산됩니다.",
         revTitle: "내 별점·후기", revPh: "한 줄 후기 (이 기기에만 저장됩니다)", revSave: "저장", revEmpty: "아직 후기가 없습니다.",
         detailWhat: "무엇인가", detailView: "무엇을 보나", detailTip: "현장 팁", detailPractical: "실전 정보",
+        photo: "사진",
         hours: "운영", closed: "휴무", access: "가는 길", allow: "권장 시간", booking: "예약", best: "추천 시간", note: "메모",
         openMaps: "지도 앱에서 열기", bookmark: "클룩·트립닷컴", close: "닫기",
         recTitle: "🧭 함께 가면 좋은 추천 코스",
@@ -404,6 +405,7 @@
         optTitle: "Ticket options", optHint: "Tick what you need and the total follows.",
         revTitle: "Your rating & note", revPh: "One line, stored on this device only", revSave: "Save", revEmpty: "No notes yet.",
         detailWhat: "What it is", detailView: "What to see", detailTip: "Local tip", detailPractical: "Practical",
+        photo: "Photo",
         hours: "Hours", closed: "Closed", access: "Getting there", allow: "Allow", booking: "Booking", best: "Best time", note: "Note",
         openMaps: "Open in maps", bookmark: "Klook · Trip.com", close: "Close",
         recTitle: "🧭 Recommended Pairings / Add to Route",
@@ -1806,7 +1808,9 @@
     var opts = (p.opts || []);
     var chosen = state.opt[id] || {};
     $("#placeDlg .k").textContent = catName(p.cat) + " · " + areaName(p.area);
-    $("#placeDlg h3").innerHTML = esc(p.name) + "<small>" + esc(p.local || "") + "</small>";    $("#placeDlgBody").innerHTML =
+    $("#placeDlg h3").innerHTML = esc(p.name) + "<small>" + esc(p.local || "") + "</small>";
+    $("#placeDlgBody").innerHTML =
+      photoBlock(p) +
       '<p><span class="badge g' + (p.grade || 3) + '">' + esc(D.grades[p.grade] || "") + "</span> <b>" + esc(priceText(p)) +
         (p.price ? " · " + krw(p.price) : "") + "</b></p>" +
       "<h4>" + T.places.detailWhat + "</h4><p>" + esc(p.desc) + "</p>" +
@@ -1852,6 +1856,7 @@
     /* a partner opened from the list starts at the top of the new record */
     var body = $("#placeDlgBody");
     if (body) body.scrollTop = 0;
+    hideBrokenPhoto();
     /* 장소별 별점·후기 API 가 이 팝업의 평균 배지를 붙일 수 있게 장소 id 를 남긴다 */
     dlg.setAttribute("data-fn-place", p.id);
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
@@ -1865,6 +1870,38 @@
       "&name=" + encodeURIComponent(p.name) + "&coordinate=gaode&callnative=0";
   }
   function closeDlg(d) { if (!d) return; if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); }
+  /* 장소 사진 — 데이터에 img 가 있는 곳만. 사진이 없거나 못 불러오면 영역째로 조용히 사라진다.
+     앱 안에서는 사진 한 장을 낱개 파일로 올릴 수 없어(80개 제한) 접촉판(imgSheet) 한 칸을 잘라 쓴다. */
+  function photoBlock(p) {
+    if (!p.img && !p.imgSheet) return "";
+    var alt = p.imgAlt || p.name;
+    var cred = p.imgCred || "";
+    var cap = T.places.photo + (cred ? " · " + cred : "");
+    var src = p.imgSrc
+      ? '<a href="' + esc(p.imgSrc) + '" target="_blank" rel="noopener nofollow">' + esc(cap) + "</a>"
+      : esc(cap);
+    var media;
+    if (p.imgSheet) {
+      var s = p.imgSheet;
+      var style = "background-image:url('" + esc(s.f) + "');" +
+        "background-size:" + (s.cols * 100) + "% " + (s.rows * 100) + "%;" +
+        "background-position:" + (s.cols > 1 ? (s.c * 100 / (s.cols - 1)) : 0) + "% " +
+        (s.rows > 1 ? (s.r * 100 / (s.rows - 1)) : 0) + "%";
+      media = '<div class="ph-sprite" role="img" aria-label="' + esc(alt) + '" style="' + style + '"></div>';
+    } else {
+      media = '<img src="' + esc(p.img) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">';
+    }
+    return '<figure class="ph">' + media + '<figcaption>' + src + "</figcaption></figure>";
+  }
+  function hideBrokenPhoto() {
+    var fig = $("#placeDlgBody .ph");
+    if (!fig) return;
+    var im = fig.querySelector("img");
+    if (!im) return;                      /* 접촉판 배경은 브라우저가 알아서 비운다 */
+    var hide = function () { fig.style.display = "none"; };
+    im.addEventListener("error", hide);
+    if (im.complete && im.naturalWidth === 0) hide();
+  }
   function openFeedback() {
     var d = $("#fbDlg");
     if (!d) return;
