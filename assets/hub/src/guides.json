@@ -1218,6 +1218,22 @@
         "공식 오디오가이드(약 30위안)와 공식 해설(1~5인 중국어 300위안·외국어 500위안)은 1호갱 안내데스크에서 신청합니다. 출장 영수증은 당일 09:00~17:30 동문 출구 단말기에서 여권으로 뽑을 수 있습니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-bmy-tips/"
+    },
+    {
+      "id": "g-pay-limit",
+      "lang": "ko",
+      "country": "cn",
+      "title": "중국 알리페이·위챗페이 한도와 200위안 수수료 절약법",
+      "og_title": "중국 알리페이·위챗페이 한도와 200위안 수수료 절약법 | 필드노트",
+      "desc": "해외 카드 연결 시 미인증 $2,000·여권 인증 후 1회 $5,000·연간 $50,000 한도, 200위안 초과 3% 수수료 기준과 위챗페이 신규 90일 면제·분할 결제 요령을 정리했습니다.",
+      "tag": "FIELD NOTE · 중국 · 입국·결제",
+      "published": "2026-12-17",
+      "paras": [
+        "해외 카드를 알리페이·위챗페이에 연결하면 여권 실명인증 전에는 누적 $2,000, 인증 후에는 1회 $5,000·연간 $50,000까지 결제할 수 있습니다.",
+        "단건 200위안(약 4만 원) 이하 결제는 3% 수수료가 면제되지만, 201위안 이상은 전체 금액에 3%가 붙습니다. 위챗페이는 2026년 12월 31일까지 첫 해외 카드를 등록한 사용자에게 90일 연속 하루 1,000위안까지 3% 수수료(건당 최대 30위안)를 면제합니다.",
+        "호텔·식사처럼 큰 금액이 한 번에 200위안을 넘기면 직원에게 200위안 이하로 분할 결제를 요청하거나(\"分开扫两次\"), 한국 트래블카드·유니폼페이 카드로 나눠 결제해 3% 수수료를 줄일 수 있습니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-pay-limit/index.html"
     }
   ],
   "en-cn": [
@@ -2301,6 +2317,22 @@
         "Rent audio guides (~¥30) or official guides (¥300 CN / ¥500 foreign language for 1–5 people) at the Pit 1 desk. Keep your passport handy—there are 3 ticket checks."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-bmy-tips/"
+    },
+    {
+      "id": "g-pay-limit",
+      "lang": "en",
+      "country": "cn",
+      "title": "Alipay & WeChat Pay Limits — How to Avoid the 3% Fee Over ¥200",
+      "og_title": "Alipay & WeChat Pay Limits — How to Avoid the 3% Fee Over ¥200 | Field Note",
+      "desc": "Updated 2026 limits for foreign cards ($2,000 unverified, $5,000/tx & $50,000/yr verified), the ¥200 fee-free threshold, WeChat Pay's 90-day promo, and split-payment tips.",
+      "tag": "Xi'an · payments",
+      "published": "2026-12-17",
+      "paras": [
+        "Foreign cards linked to Alipay or WeChat Pay are capped at $2,000 total before passport verification, rising to $5,000 per transaction and $50,000 per year once verified.",
+        "Single payments of ¥200 or less are exempt from the 3% international card fee. Above ¥200 the 3% applies to the full amount. Weixin Pay waives it on up to ¥1,000 a day for 90 consecutive days after a first card link (sign-ups through 31 December 2026, max ¥30 saved per transaction).",
+        "For hotel bills or group dinners over ¥200, ask the cashier to split the charge into payments of ¥200 or less (\"分开扫两次\"), or pay with a travel card or UnionPay card to cut the 3%."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-pay-limit/index.html"
     }
   ],
   "ko-jp": [
