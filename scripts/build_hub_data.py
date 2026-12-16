@@ -593,6 +593,20 @@ KLOOK_SEARCH = {
 }
 KLOOK_HOME = {"ko": "https://www.klook.com/ko/", "en": "https://www.klook.com/en-US/"}
 
+# 실제 클룩 상품이 확인된 장소만 상품 상세 페이지로 바로 연결한다(2026-12-16 전수 확인).
+# 장소 id → {"ko": 한국어 상품 URL, "en": 영문 상품 URL}. 여기 없는 장소는 클룩 버튼을
+# 아예 보여 주지 않는다 — 검색 결과 페이지로 보내면 대부분 0건이 떴다.
+KLOOK_PRODUCTS_PATH = os.path.join(SRC, "klook_products.json")
+KLOOK_PRODUCTS = {}
+if os.path.exists(KLOOK_PRODUCTS_PATH):
+    with open(KLOOK_PRODUCTS_PATH, encoding="utf-8") as f:
+        KLOOK_PRODUCTS = json.load(f)
+
+
+def klook_product_url(lang, pid):
+    row = KLOOK_PRODUCTS.get(pid) or {}
+    return row.get(lang) or ""
+
 CITY_JP = [
     {"key": "kg", "ko": "가고시마", "en": "Kagoshima", "local": "鹿児島", "chip_ko": "🌋 가고시마", "chip_en": "🌋 Kagoshima",
      "blurb_ko": "긴코만 건너 사쿠라지마, 이부스키·사쓰마반도, 기리시마와 야쿠시마.",
@@ -1165,6 +1179,9 @@ def build_cn(lang):
         base["season"] = season_of("cn", pid)
         base["kq"] = klook_query(lang, pid, base["name"], base.get("city") and
                                  next(c[lang] for c in CITY_CN if c["key"] == base["city"]))
+        kurl = klook_product_url(lang, pid)
+        if kurl:
+            base["klook"] = kurl
         places.append(base)
     refine_cats(places, "cn")
     # the daily rate job only appends to RATE_HISTORY; the hub's rate follows its
@@ -1311,6 +1328,9 @@ def build_jp(lang):
             base["imgSrc"] = ph.get("page", "")
             base["imgAlt"] = base["name"] + (" 사진" if lang == "ko" else " photo")
         base["kq"] = klook_query(lang, pid, base["name"], c[lang])
+        kurl = klook_product_url(lang, pid)
+        if kurl:
+            base["klook"] = kurl
         places.append(base)
     refine_cats(places, "jp")
     data = {

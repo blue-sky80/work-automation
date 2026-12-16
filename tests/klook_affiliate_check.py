@@ -68,6 +68,34 @@ def check_data() -> None:
     for needle in ('"aid=" + encodeURIComponent', "klookPlaceUrl", "klookCityUrl", "T.aff.note"):
         if needle not in js:
             fail(f"hub.js 에 {needle} 가 없다")
+
+    # 장소별 클룩 링크 — 실제 상품이 확인된 장소만 상품 상세 페이지로, 나머지는 링크 없음
+    products_path = ROOT / "assets" / "hub" / "src" / "klook_products.json"
+    if not products_path.exists():
+        fail("assets/hub/src/klook_products.json 이 없다")
+    else:
+        products = json.loads(products_path.read_text(encoding="utf-8"))
+        if not products:
+            fail("klook_products.json 이 비어 있다")
+        for pid, row in products.items():
+            for lang in ("ko", "en"):
+                url = (row or {}).get(lang) or ""
+                host = "https://www.klook.com/ko/" if lang == "ko" else "https://www.klook.com/en-US/"
+                if not url.startswith(host) or "/activity/" not in url and "/hotels/detail/" not in url:
+                    fail(f"klook_products {pid}:{lang} 상품 URL 이 아니다 {url!r}")
+                if "search/result" in url or "aid=" in url:
+                    fail(f"klook_products {pid}:{lang} 검색 URL 이거나 aid 가 미리 붙어 있다 {url!r}")
+        for name in DATA:
+            d = json.loads((ROOT / "assets" / "hub" / "data" / f"{name}.json").read_text(encoding="utf-8"))
+            lang = name.split("-")[0]
+            attached = {p["id"] for p in d["places"] if p.get("klook")}
+            ids = {p["id"] for p in d["places"]}
+            want = {pid for pid in products if pid in ids and (products[pid] or {}).get(lang)}
+            if attached != want:
+                fail(f"{name}: klook 이 붙은 장소 {len(attached)}곳 != 매핑 {len(want)}곳")
+            for p in d["places"]:
+                if p.get("klook") and p["klook"] != products.get(p["id"], {}).get(lang):
+                    fail(f"{name}: {p['id']} klook URL 불일치 {p.get('klook')!r}")
     for lang, note in NOTE.items():
         if note not in js:
             fail(f"hub.js 에 {lang} 대가성 문구가 없다")
@@ -189,9 +217,10 @@ def run_ui() -> None:
                 # 장소 상세의 클룩 버튼 — 장소 목록은 그룹별로 접혀 있으니 먼저 모두 펼친다
                 page.click("#grpBtns [data-grp=open]")
                 page.wait_for_timeout(250)
-                opener = page.query_selector("#spotList [data-open]")
+                # 실제 클룩 상품이 확인된 장소: 상품 상세 페이지로 바로 연결된다
+                opener = page.query_selector('#spotList .spot:has(a[href*="klook.com"]) [data-open]')
                 if not opener:
-                    fail(f"{name}: 장소 카드가 없다")
+                    fail(f"{name}: 클룩 상품이 연결된 장소 카드가 없다")
                 else:
                     opener.click()
                     page.wait_for_timeout(350)
@@ -202,10 +231,26 @@ def run_ui() -> None:
                         fail(f"{name}: 장소 상세에 클룩 링크가 없다")
                     elif f"aid={AID}" not in dlg["href"]:
                         fail(f"{name}: 장소 상세 클룩 링크에 aid 가 없다 {dlg['href']}")
-                    elif "search/result/?query=" not in dlg["href"]:
-                        fail(f"{name}: 장소 상세 클룩 링크가 검색 URL 이 아니다 {dlg['href']}")
+                    elif "/activity/" not in dlg["href"] or "search/result" in dlg["href"]:
+                        fail(f"{name}: 장소 상세 클룩 링크가 상품 URL 이 아니다 {dlg['href']}")
                     if NOTE[lang] not in (dlg["body"] or ""):
                         fail(f"{name}: 장소 상세에 대가성 문구가 없다")
+                    page.evaluate("() => document.getElementById('placeDlg').close()")
+                    page.wait_for_timeout(200)
+                # 클룩 상품이 없는 장소: 카드에도 상세에도 클룩 버튼이 없어야 한다
+                plain = page.query_selector('#spotList .spot:not(:has(a[href*="klook.com"])) [data-open]')
+                if not plain:
+                    fail(f"{name}: 클룩 링크 없는 장소 카드가 없다")
+                else:
+                    has_card_link = page.evaluate("""(el) => !!el.closest('.spot').querySelector('.spot-act a[href*=\"klook.com\"]')""", plain)
+                    plain.click()
+                    page.wait_for_timeout(350)
+                    dlg = page.evaluate(DIALOG)
+                    if has_card_link or dlg["href"]:
+                        fail(f"{name}: 클룩 상품 없는 장소에 클룩 링크가 남아 있다 {dlg['href']}")
+                    if NOTE[lang] in (dlg["body"] or ""):
+                        fail(f"{name}: 클룩 상품 없는 장소 상세에 대가성 문구가 남아 있다")
+                    page.evaluate("() => document.getElementById('placeDlg').close()")
                 ctx.close()
             b.close()
     finally:

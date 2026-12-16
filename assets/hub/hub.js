@@ -149,7 +149,7 @@
         },
         klookCity: function (c) { return "클룩 " + c; },
         klookFind: "클룩에서 찾기",
-        klookHint: "장소 이름으로 클룩 검색 결과가 열립니다. 요금·재고·일정은 클룩에서 확인하세요."
+        klookHint: "이 장소에서 실제로 예약할 수 있는 클룩 상품 페이지가 열립니다. 요금·재고·일정은 클룩에서 확인하세요."
       },
       check: {
         progress: "진행률", next: "다음 할 일", allDone: "모두 완료 — 여권과 결제 수단만 다시 확인하세요.",
@@ -429,7 +429,7 @@
         },
         klookCity: function (c) { return "Klook " + c; },
         klookFind: "Find on Klook",
-        klookHint: "Opens Klook's search results for this place. Prices, availability and schedules are confirmed on Klook."
+        klookHint: "Opens the Klook product page for this place. Prices, availability and schedules are confirmed on Klook."
       },
       check: {
         progress: "Progress", next: "Next", allDone: "All done — check your passport and payment once more.",
@@ -803,15 +803,14 @@
     var url = (a.city || {})[key] || (a.search ? a.search + encodeURIComponent(cityName(key)) : "");
     return withAid(url, a.aid);
   }
-  /* A place opens Klook's search for the words the Korean (or English) Klook page
-     actually uses. The build writes that query into p.kq: the old code sent the
-     Chinese/Japanese characters of the place to the Korean search, which found
-     almost nothing. */
+  /* Only places with a verified Klook product (ticket, tour, pass…) carry a
+     booking link, and it goes straight to that product page. The build writes
+     the checked product URL into p.klook; places without one get no button at all
+     rather than a search page that returns zero results. */
   function klookPlaceUrl(p) {
     var a = affKlook();
-    if (!a.search) return "";
-    var q = p.kq || p.name || p.local || "";
-    return withAid(a.search + encodeURIComponent(q), a.aid);
+    if (!a.aid || !p.klook) return "";
+    return withAid(p.klook, a.aid);
   }
   function affNote() { return '<p class="tiny aff-note">' + esc(T.aff.note) + "</p>"; }
   function affEsim() { return (D.affiliate && D.affiliate.esim) || {}; }
