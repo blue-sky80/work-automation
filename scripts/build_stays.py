@@ -166,7 +166,15 @@ def apply_phones(rows, country):
 def main():
     os.makedirs(CACHE, exist_ok=True)
     catalogs = {}
+    # 가고시마 숙소는 2026-12-16 직접 정리한 목록(src/stays-jp-curated.json, 102곳 — 한글·영문·일본어 이름,
+    # 주소·전화번호·좌표를 かごしま市観光ナビ·공식 사이트·OSM 으로 확인)을 그대로 쓴다.
+    CURATED_JP = os.path.join(CACHE, "stays-jp-curated.json")
     for country, cities in CITIES.items():
+        if country == "jp" and os.path.exists(CURATED_JP):
+            cur = json.load(open(CURATED_JP, encoding="utf-8"))
+            catalogs[country] = cur["stays"]
+            print("jp  curated %d곳 (%s)" % (len(cur["stays"]), CURATED_JP))
+            continue
         d = json.load(open(os.path.join(DATA, "ko-%s.json" % country), encoding="utf-8"))
         places = [p for p in d["places"] if p.get("lat") and p.get("lon")]
         out = []
