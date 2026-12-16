@@ -251,8 +251,8 @@ def run_ui(b, base, lang, country, path):
     }""")
     check(ok_sort == "", f"[{tag}] 이름순 정렬이 아니다: {ok_sort}")
 
-    # ② 장소 이름 클릭 → 상세
-    page.locator("#spotList .spot .spot-name").first.click()
+    # ② 장소 이름 클릭 → 상세 (실제 클룩 상품이 연결된 장소로 연다)
+    page.locator('#spotList .spot:has(.spot-act a[href*="klook.com"]) .spot-name').first.click()
     page.wait_for_timeout(400)
     dlg = page.evaluate("""() => {
         const d = document.getElementById('placeDlg');
@@ -275,16 +275,24 @@ def run_ui(b, base, lang, country, path):
     check(len(dlg["footKids"]) >= 2 and KLOOK_FIND[lang] in dlg["footKids"][-2] and
           dlg["footKids"][-1] in ("닫기", "Close"),
           f"[{tag}] 클룩 버튼이 닫기 왼쪽이 아니다 {dlg['footKids']}")
-    q = page.evaluate("() => decodeURIComponent(new URL(document.querySelector('#placeDlgFoot a[href*=\"klook.com\"]').href).searchParams.get('query'))")
-    if lang == "ko":
-        check(not CJK.search(q), f"[{tag}] 한국어 클룩 검색어에 한자·가나 {q!r}")
+    check("/activity/" in dlg["href"] and "search/result" not in dlg["href"],
+          f"[{tag}] 클룩 장소 링크가 상품 페이지가 아니다 {dlg['href']}")
     check(AFF_NOTE[lang] in (dlg["note"] or ""), f"[{tag}] 상세 대가성 문구 {dlg['note']!r}")
     page.evaluate("() => document.getElementById('placeDlg').close()")
     page.wait_for_timeout(200)
 
+    # 클룩 상품이 없는 장소는 상세에도 카드에도 클룩 버튼이 없다
+    plain = page.evaluate("""() => {
+        const s = document.querySelector('#spotList .spot:not(:has(.spot-act a[href*="klook.com"]))');
+        if (!s) return null;
+        return {card: !!s.querySelector('a[href*="klook.com"]')};
+    }""")
+    if plain is not None:
+        check(not plain["card"], f"[{tag}] 상품 없는 장소 카드에 클룩 링크가 남아 있다")
+
     # ② 카드의 클룩 예약 링크 — 동선에 담기 바로 옆
     card = page.evaluate("""() => {
-        const s = document.querySelector('#spotList .spot');
+        const s = document.querySelector('#spotList .spot:has(.spot-act a[href*="klook.com"])');
         const kids = [...s.querySelector('.spot-act').children].map(e => e.textContent.trim());
         const a = s.querySelector('.spot-act a[href*="klook.com"]');
         return {kids: kids, href: a ? a.href : '', ad: a ? a.textContent.includes('AD') : false};
@@ -397,14 +405,15 @@ def run_mini(b):
         return '';
     }""")
     check(ok == "", f"[mini] 이름순 {ok}")
-    page.locator("#spotList .spot-name").first.click()
+    page.locator('#spotList .spot:has(.spot-act a[href*="klook.com"]) .spot-name').first.click()
     page.wait_for_timeout(400)
     m = page.evaluate("""() => { const d = document.getElementById('placeDlg');
         const map = d.querySelector('.placemap'); const img = map ? map.querySelector('img') : null;
         return {open: d.open, map: !!map, loaded: img ? img.naturalWidth > 0 : false,
-                klook: [...d.querySelectorAll('#placeDlgFoot a[href*="klook.com"]')].length}; }""")
+                klook: [...d.querySelectorAll('#placeDlgFoot a[href*="klook.com"]')].length,
+                href: (d.querySelector('#placeDlgFoot a[href*="klook.com"]') || {}).href || ''}; }""")
     check(m["open"] and m["map"] and m["loaded"], f"[mini] 상세 미니 지도 {m}")
-    check(m["klook"] == 1, f"[mini] 클룩 버튼 {m}")
+    check(m["klook"] == 1 and "/activity/" in m["href"] and "aid=147698" in m["href"], f"[mini] 클룩 버튼 {m}")
     page.evaluate("() => document.getElementById('placeDlg').close()")
     page.click("#tab-6")
     page.wait_for_timeout(400)
