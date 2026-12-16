@@ -1607,6 +1607,314 @@
   ],
   "kg4-hirakawa-marina": [
    "all"
+  ],
+  "kg5-iwaya-kannon": [
+   "all"
+  ],
+  "kg5-hanao-kakurenbutsu": [
+   "all"
+  ],
+  "kg5-onomuchi-jinja": [
+   "all"
+  ],
+  "kg5-daikoku-onsen": [
+   "all"
+  ],
+  "kg5-araikawa-ajisai": [
+   "summer"
+  ],
+  "kg5-tubu-ichigo": [
+   "all"
+  ],
+  "kg5-seika-ice-factory": [
+   "all"
+  ],
+  "kg5-kamoike-hie-jinja": [
+   "all"
+  ],
+  "kg5-shimazu-cemetery-fukushoji": [
+   "all"
+  ],
+  "kg5-saigo-birthplace": [
+   "all"
+  ],
+  "kg5-xavier-monument": [
+   "all"
+  ],
+  "kg5-imaizumi-shimazu-residence": [
+   "all"
+  ],
+  "kg5-tagayama-park": [
+   "all"
+  ],
+  "kg5-hidaka-viewpoint": [
+   "all"
+  ],
+  "kg5-suzuyama-viewpoint": [
+   "all"
+  ],
+  "kg5-lava-nagisa-walk": [
+   "all"
+  ],
+  "kg5-sakurajima-dinosaur-park": [
+   "all"
+  ],
+  "kg5-sakurajima-naval-base": [
+   "all"
+  ],
+  "kg5-boardwalk-shiokaze": [
+   "all"
+  ],
+  "kg5-kinpokwan-fishing": [
+   "all"
+  ],
+  "kg5-kamoike-tarumi-ferry": [
+   "all"
+  ],
+  "kg5-coffee-do-jamaica": [
+   "all"
+  ],
+  "kg5-kammuridake-onsen": [
+   "all"
+  ],
+  "kg5-kame-someya": [
+   "all"
+  ],
+  "kg5-katahira-farm": [
+   "winter",
+   "spring"
+  ],
+  "kg5-tokiwa-gorinto": [
+   "all"
+  ],
+  "kg5-tokukou-jinja": [
+   "all"
+  ],
+  "kg5-iwasaki-museum": [
+   "all"
+  ],
+  "kg5-golden-torii": [
+   "all"
+  ],
+  "kg5-shinnagayoshi-tanada": [
+   "spring",
+   "summer"
+  ],
+  "kg5-kosakiyama": [
+   "all"
+  ],
+  "kg5-kujira-no-nemuru-oka": [
+   "all"
+  ],
+  "kg5-myoken-jinja-makurazaki": [
+   "all"
+  ],
+  "kg5-matsunoshita-kamaboko": [
+   "all"
+  ],
+  "kg5-little-cafe": [
+   "all"
+  ],
+  "kg5-rinrin-road": [
+   "spring"
+  ],
+  "kg5-yamakawa-saltworks": [
+   "all"
+  ],
+  "kg5-sanasu-village": [
+   "winter",
+   "spring"
+  ],
+  "kg5-mori-no-kawanabe": [
+   "all"
+  ],
+  "kg5-outo-ishigaki": [
+   "all"
+  ],
+  "kg5-tamanoi": [
+   "all"
+  ],
+  "kg5-hinokami-distillery": [
+   "all"
+  ],
+  "kg5-shimizu-iwaya-park": [
+   "all"
+  ],
+  "kg5-ibusuki-jinja": [
+   "all"
+  ],
+  "kg5-onoan-somen": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg5-torinoyama-viewpoint": [
+   "summer"
+  ],
+  "kg5-harada-okudosan": [
+   "all"
+  ],
+  "kg5-hario-park": [
+   "all"
+  ],
+  "kg5-hyakuji-firefly": [
+   "spring",
+   "summer"
+  ],
+  "kg5-tawara-suiren": [
+   "summer"
+  ],
+  "kg5-yanagiyama-agriland": [
+   "all"
+  ],
+  "kg5-yohagi-maruyama": [
+   "all"
+  ],
+  "kg5-gyojindake": [
+   "all"
+  ],
+  "kg5-omiya-jinja": [
+   "all"
+  ],
+  "kg5-kimama-kitchen": [
+   "all"
+  ],
+  "kg5-ota-higanbana": [
+   "autumn"
+  ],
+  "kg5-ningyo-iwa": [
+   "all"
+  ],
+  "kg5-tokko-hi-park": [
+   "spring"
+  ],
+  "kg5-toshinbo-onsen": [
+   "all"
+  ],
+  "kg5-nomanoseki": [
+   "all"
+  ],
+  "kg5-terashima-memorial": [
+   "all"
+  ],
+  "kg5-teuchi-bukeyashiki": [
+   "all"
+  ],
+  "kg5-joba-kogen": [
+   "autumn"
+  ],
+  "kg5-nagasaki-bana-lighthouse": [
+   "summer"
+  ],
+  "kg5-kirakura-gakko": [
+   "all"
+  ],
+  "kg5-masudake-residence": [
+   "all"
+  ],
+  "kg5-kenmin-no-mori": [
+   "all"
+  ],
+  "kg5-okujuso-valley": [
+   "all"
+  ],
+  "kg5-fukuyama-railway-park": [
+   "all"
+  ],
+  "kg5-koda-tanada": [
+   "all"
+  ],
+  "kg5-sojin-ga-oka": [
+   "all"
+  ],
+  "kg5-kuniyama-hachiman": [
+   "all"
+  ],
+  "kg5-seihoko-jinja": [
+   "spring"
+  ],
+  "kg5-isao-cucina": [
+   "all"
+  ],
+  "kg5-shinrin-therapy-road": [
+   "all"
+  ],
+  "kg5-tsurumaru-onsen": [
+   "all"
+  ],
+  "kg5-fukei-elementary-school": [
+   "all"
+  ],
+  "kg5-gando-kannon": [
+   "all"
+  ],
+  "kg5-wakamisohana-walk": [
+   "all"
+  ],
+  "kg5-shirogane-zaka": [
+   "all"
+  ],
+  "kg5-kannonbuchi-cave": [
+   "all"
+  ],
+  "kg5-kishira-coast": [
+   "all"
+  ],
+  "kg5-misaki-jinja": [
+   "all"
+  ],
+  "kg5-yokusa-umi-no-gakko": [
+   "all"
+  ],
+  "kg5-doryuji-ato": [
+   "autumn"
+  ],
+  "kg5-saigo-lodging-house": [
+   "all"
+  ],
+  "kg5-shiroshikadake": [
+   "all"
+  ],
+  "kg5-cafe-sugar": [
+   "all"
+  ],
+  "kg5-hamada-grape-farm": [
+   "summer",
+   "autumn"
+  ],
+  "kg5-amiyaki-ajmoto": [
+   "all"
+  ],
+  "kg5-takenoyama": [
+   "all"
+  ],
+  "kg5-ushinoura-buried-torii": [
+   "all"
+  ],
+  "kg5-ueno-sweets": [
+   "all"
+  ],
+  "kg5-yukyu-no-mori": [
+   "all"
+  ],
+  "kg5-amerikan": [
+   "all"
+  ],
+  "kg5-kawahigashi-bunker": [
+   "all"
+  ],
+  "kg5-hirabou-firefly": [
+   "spring",
+   "summer"
+  ],
+  "kg5-matsuyama-castle": [
+   "spring"
+  ],
+  "kg5-ikoinosato-ajisai": [
+   "summer"
+  ],
+  "kg5-ozako-store": [
+   "all"
   ]
  }
 }
