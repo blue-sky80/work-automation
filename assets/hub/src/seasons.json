@@ -970,6 +970,333 @@
   ],
   "kg2-leciel": [
    "all"
+  ],
+  "kg3-bansho": [
+   "all"
+  ],
+  "kg3-isohiyo": [
+   "all"
+  ],
+  "kg3-nagasakibana-pg": [
+   "all"
+  ],
+  "kg3-museum-chiran": [
+   "all"
+  ],
+  "kg3-tomiya": [
+   "all"
+  ],
+  "kg3-cocco": [
+   "all"
+  ],
+  "kg3-yamagawa-geo": [
+   "all"
+  ],
+  "kg3-satsuma-denshokan": [
+   "all"
+  ],
+  "kg3-kaimon-herb": [
+   "spring",
+   "summer"
+  ],
+  "kg3-chiran-tea": [
+   "all"
+  ],
+  "kg3-takajoan": [
+   "all"
+  ],
+  "kg3-toji-sato": [
+   "all"
+  ],
+  "kg3-nanmeikan": [
+   "all"
+  ],
+  "kg3-katsuo-kosha": [
+   "all"
+  ],
+  "kg3-kaseda-fumoto": [
+   "all"
+  ],
+  "kg3-shimizu-magai": [
+   "spring",
+   "autumn"
+  ],
+  "kg3-nansatsu-rail": [
+   "all"
+  ],
+  "kg3-fukiage-beach-park": [
+   "spring",
+   "summer"
+  ],
+  "kg3-kamegaoka": [
+   "all"
+  ],
+  "kg3-hinokami": [
+   "summer",
+   "autumn"
+  ],
+  "kg3-ganjin": [
+   "all"
+  ],
+  "kg3-ryugu": [
+   "all"
+  ],
+  "kg3-hirakiki": [
+   "all"
+  ],
+  "kg3-nigatsuda": [
+   "winter"
+  ],
+  "kg3-yajigayu": [
+   "winter"
+  ],
+  "kg3-makurazaki-nagisa": [
+   "winter"
+  ],
+  "kg3-kaimon-leisure": [
+   "all"
+  ],
+  "kg3-mango-forest": [
+   "summer"
+  ],
+  "kg3-mojo-cafe": [
+   "all"
+  ],
+  "kg3-ochaya": [
+   "winter"
+  ],
+  "kg3-kanosuke": [
+   "all"
+  ],
+  "kg3-komasa": [
+   "all"
+  ],
+  "kg3-hamadaya": [
+   "all"
+  ],
+  "kg3-osako": [
+   "all"
+  ],
+  "kg3-ichiki-onsen": [
+   "winter"
+  ],
+  "kg3-tanoyu": [
+   "winter"
+  ],
+  "kg3-nakamura": [
+   "all"
+  ],
+  "kg3-satsuma-students": [
+   "all"
+  ],
+  "kg3-reimei-cruise": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg3-coconotsu": [
+   "spring",
+   "autumn"
+  ],
+  "kg3-tsukihi": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg3-jigenji-somen": [
+   "summer"
+  ],
+  "kg3-yanagawa": [
+   "summer"
+  ],
+  "kg3-inaokan": [
+   "all"
+  ],
+  "kg3-kiire-fumoto": [
+   "all"
+  ],
+  "kg3-fukuyama-kurozu": [
+   "all"
+  ],
+  "kg3-kirishima-mingeimura": [
+   "all"
+  ],
+  "kg3-takachiho-vc": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg3-kirishima-distillery": [
+   "all"
+  ],
+  "kg3-maruike": [
+   "spring",
+   "summer"
+  ],
+  "kg3-hattandaijigoku": [
+   "all"
+  ],
+  "kg3-sogi-power": [
+   "all"
+  ],
+  "kg3-wake": [
+   "all"
+  ],
+  "kg3-kamou-fumoto": [
+   "all"
+  ],
+  "kg3-yokogawa-kito": [
+   "all"
+  ],
+  "kg3-yasouan": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg3-yokogawa-eki": [
+   "all"
+  ],
+  "kg3-saigo-park": [
+   "all"
+  ],
+  "kg3-tsurunoyu": [
+   "winter"
+  ],
+  "kg3-kirishima-fumoto": [
+   "all"
+  ],
+  "kg3-ryumon": [
+   "spring",
+   "autumn"
+  ],
+  "kg3-kurino-makura": [
+   "spring",
+   "autumn"
+  ],
+  "kg3-airport-ashiyu": [
+   "all"
+  ],
+  "kg3-hakozaki": [
+   "all"
+  ],
+  "kg3-yasaka-jizo": [
+   "all"
+  ],
+  "kg3-mandarin": [
+   "autumn",
+   "winter"
+  ],
+  "kg3-shinonome": [
+   "summer",
+   "autumn"
+  ],
+  "kg3-sokouji": [
+   "spring"
+  ],
+  "kg3-shibi": [
+   "winter"
+  ],
+  "kg3-marutake": [
+   "all"
+  ],
+  "kg3-gyusha": [
+   "spring",
+   "autumn"
+  ],
+  "kg3-daikokuya": [
+   "all"
+  ],
+  "kg3-mansaku": [
+   "all"
+  ],
+  "kg3-eirakuso": [
+   "all"
+  ],
+  "kg3-yoshimune": [
+   "all"
+  ],
+  "kg3-marukin": [
+   "all"
+  ],
+  "kg3-tarumizu-fumoto": [
+   "all"
+  ],
+  "kg3-tarumizu-hamabira": [
+   "all"
+  ],
+  "kg3-morinocki": [
+   "summer",
+   "autumn"
+  ],
+  "kg3-radon": [
+   "winter"
+  ],
+  "kg3-hananoki": [
+   "all"
+  ],
+  "kg3-narunoo": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg3-komatsu": [
+   "all"
+  ],
+  "kg3-fukudome": [
+   "all"
+  ],
+  "kg3-todoroki": [
+   "summer"
+  ],
+  "kg3-jingawa": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg3-daiba": [
+   "all"
+  ],
+  "kg3-tsukazaki": [
+   "all"
+  ],
+  "kg3-mecena": [
+   "winter"
+  ],
+  "kg3-kushira-bunker": [
+   "all"
+  ],
+  "kg3-koshiki-museum": [
+   "all"
+  ],
+  "kg3-kanoko": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg3-koshiki-bridge": [
+   "all"
+  ],
+  "kg3-tomboro": [
+   "all"
+  ],
+  "kg3-sokenishi": [
+   "all"
+  ],
+  "kg3-kodama": [
+   "spring",
+   "autumn"
+  ],
+  "kg3-hayatozuka": [
+   "all"
+  ],
+  "kg3-sendaishi": [
+   "all"
+  ],
+  "kg3-mukuhachi": [
+   "all"
+  ],
+  "kg3-ichijou": [
+   "spring"
   ]
  }
 }
