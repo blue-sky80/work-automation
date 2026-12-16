@@ -650,6 +650,326 @@
   ],
   "kg1-yamakataya-shokudo": [
    "all"
+  ],
+  "kg2-wakashio": [
+   "all"
+  ],
+  "kg2-kojika": [
+   "all"
+  ],
+  "kg2-kihoku": [
+   "all"
+  ],
+  "kg2-nikaido": [
+   "all"
+  ],
+  "kg2-aira-sanryo": [
+   "spring",
+   "autumn"
+  ],
+  "kg2-kanoya-rail": [
+   "all"
+  ],
+  "kg2-nishikino-sato": [
+   "all"
+  ],
+  "kg2-yagoro-sato": [
+   "spring"
+  ],
+  "kg2-matsuyama-eki": [
+   "all"
+  ],
+  "kg2-kushira-onsen": [
+   "all"
+  ],
+  "kg2-yomogi": [
+   "all"
+  ],
+  "kg2-takarabe": [
+   "all"
+  ],
+  "kg2-masakari": [
+   "all"
+  ],
+  "kg2-enoshima": [
+   "all"
+  ],
+  "kg2-daguri": [
+   "winter",
+   "summer"
+  ],
+  "kg2-shibushi-fumoto": [
+   "spring",
+   "autumn"
+  ],
+  "kg2-hanaze": [
+   "spring",
+   "summer"
+  ],
+  "kg2-osumiko": [
+   "spring",
+   "summer"
+  ],
+  "kg2-damask": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg2-yuttari": [
+   "all"
+  ],
+  "kg2-anrakusanmiya": [
+   "all"
+  ],
+  "kg2-iri-fumoto": [
+   "spring",
+   "autumn"
+  ],
+  "kg2-iri-onsen": [
+   "all"
+  ],
+  "kg2-kyodoyu": [
+   "all"
+  ],
+  "kg2-yuyukan": [
+   "all"
+  ],
+  "kg2-shibi-so": [
+   "autumn"
+  ],
+  "kg2-izumi-fumoto": [
+   "all"
+  ],
+  "kg2-crane-center": [
+   "winter"
+  ],
+  "kg2-crane-park": [
+   "winter",
+   "all"
+  ],
+  "kg2-izumi-shuzo": [
+   "all"
+  ],
+  "kg2-iza-denshokan": [
+   "all"
+  ],
+  "kg2-miyanojo-craft": [
+   "all"
+  ],
+  "kg2-satsuma-bidoro": [
+   "all"
+  ],
+  "kg2-uchukan": [
+   "all"
+  ],
+  "kg2-miyama-toyukan": [
+   "all"
+  ],
+  "kg2-akune-oshima": [
+   "summer",
+   "autumn"
+  ],
+  "kg2-kuronoseto": [
+   "all"
+  ],
+  "kg2-bougainvillea": [
+   "winter",
+   "spring"
+  ],
+  "kg2-nukumorinoyu": [
+   "all"
+  ],
+  "kg2-miyake": [
+   "all"
+  ],
+  "kg2-furusato-kouko": [
+   "all"
+  ],
+  "kg2-jigenryu": [
+   "all"
+  ],
+  "kg2-miraikan": [
+   "all"
+  ],
+  "kg2-bungeimura": [
+   "all"
+  ],
+  "kg2-yaeno-tanada": [
+   "summer",
+   "autumn"
+  ],
+  "kg2-hanaosan": [
+   "spring",
+   "autumn"
+  ],
+  "kg2-tamasato": [
+   "spring",
+   "autumn"
+  ],
+  "kg2-tsurikoen": [
+   "all"
+  ],
+  "kg2-fujino-acou": [
+   "all"
+  ],
+  "kg2-kurokami-tenbo": [
+   "all"
+  ],
+  "kg2-sabou-center": [
+   "all"
+  ],
+  "kg2-greenfarm-kiire": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg2-nougyo-center": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg2-kenko-mori": [
+   "spring",
+   "summer"
+  ],
+  "kg2-kiire-yahata": [
+   "all"
+  ],
+  "kg2-shintoso": [
+   "all"
+  ],
+  "kg2-tanukiyu": [
+   "all"
+  ],
+  "kg2-yunoyama": [
+   "all"
+  ],
+  "kg2-senkanpe": [
+   "spring",
+   "autumn"
+  ],
+  "kg2-muso": [
+   "all"
+  ],
+  "kg2-sara": [
+   "all"
+  ],
+  "kg2-kaya-cafe": [
+   "all"
+  ],
+  "kg2-kurozu-farm": [
+   "all"
+  ],
+  "kg2-chin-jukan": [
+   "all"
+  ],
+  "kg2-akashiya": [
+   "all"
+  ],
+  "kg2-festivalo": [
+   "all"
+  ],
+  "kg2-garyu": [
+   "all"
+  ],
+  "kg2-hareya": [
+   "all"
+  ],
+  "kg2-asanoumi": [
+   "all"
+  ],
+  "kg2-senti-u": [
+   "all"
+  ],
+  "kg2-tokimi": [
+   "all"
+  ],
+  "kg2-oukan": [
+   "all"
+  ],
+  "kg2-taketei-kanoya": [
+   "all"
+  ],
+  "kg2-minato-shokudo": [
+   "all"
+  ],
+  "kg2-sazanami": [
+   "all"
+  ],
+  "kg2-maruchon": [
+   "all"
+  ],
+  "kg2-unaginoeki": [
+   "all"
+  ],
+  "kg2-katsumasa": [
+   "all"
+  ],
+  "kg2-donyawaka": [
+   "all"
+  ],
+  "kg2-ainosato": [
+   "all"
+  ],
+  "kg2-yagoroutei": [
+   "all"
+  ],
+  "kg2-kai": [
+   "all"
+  ],
+  "kg2-nozaki": [
+   "all"
+  ],
+  "kg2-joguuan": [
+   "all"
+  ],
+  "kg2-gyushun-saburo": [
+   "all"
+  ],
+  "kg2-misono": [
+   "all"
+  ],
+  "kg2-shoeiken": [
+   "all"
+  ],
+  "kg2-maguroya": [
+   "all"
+  ],
+  "kg2-nagashima-taīriku": [
+   "all"
+  ],
+  "kg2-chinman-torai": [
+   "all"
+  ],
+  "kg2-iwashichaya": [
+   "all"
+  ],
+  "kg2-yamaguchi": [
+   "all"
+  ],
+  "kg2-koara": [
+   "all"
+  ],
+  "kg2-ju-ponmatsu": [
+   "all"
+  ],
+  "kg2-zenkei": [
+   "all"
+  ],
+  "kg2-buenkan": [
+   "all"
+  ],
+  "kg2-hisui-tei": [
+   "all"
+  ],
+  "kg2-stinger": [
+   "all"
+  ],
+  "kg2-bar-obara": [
+   "all"
+  ],
+  "kg2-leciel": [
+   "all"
   ]
  }
 }
