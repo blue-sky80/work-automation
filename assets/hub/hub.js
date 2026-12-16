@@ -2799,11 +2799,13 @@
     if (!rec || !rec.name || rec.lat == null || rec.lon == null) return;
     var lat = Number(rec.lat), lon = Number(rec.lon);
     if (!isFinite(lat) || !isFinite(lon)) return;
+    var loc = rec.nameLocal || rec.name || "";
     var list = savedStays().filter(function (s) {
-      return !(String(s.name) === String(rec.name) && Math.abs(Number(s.lat) - lat) < 0.0002 &&
+      return !(String(s.nameLocal || s.name) === String(loc) && Math.abs(Number(s.lat) - lat) < 0.0002 &&
                Math.abs(Number(s.lon) - lon) < 0.0002);
     });
-    list.unshift({ id: rec.id || ("mine-" + Date.now().toString(36)), name: rec.name, addr: rec.addr || "",
+    list.unshift({ id: rec.id || ("mine-" + Date.now().toString(36)), name: rec.name, nameKo: rec.nameKo || "",
+                   nameEn: rec.nameEn || "", nameLocal: loc, addr: rec.addr || "",
                    tel: rec.tel || "", lat: lat, lon: lon, city: rec.city || "", country: D.meta.key });
     state.savedStays = list.slice(0, 50);
     saveSavedStays();
@@ -2821,23 +2823,48 @@
     if (night && hasCoords(night)) return night;
     return cityCentroid(state.cities[0] || state.city);
   }
+  /* 숙소 이름 표기 — 한국어 허브는 nameKo(한글)를 크게, 일본어 원문은 보조로; 영문 허브는 nameEn(영문)을 크게, 일본어 원문은 보조로.
+     중국 숙소처럼 nameKo/nameEn 이 없는 항목은 기존처럼 name 을 그대로 쓴다. */
+  function stayPrimary(r) {
+    if (!r) return "";
+    if (LANG === "ko" && r.nameKo) return String(r.nameKo);
+    if (LANG === "en" && r.nameEn) return String(r.nameEn);
+    return String(r.name || "");
+  }
+  function staySub(r) {
+    if (!r) return "";
+    var p = stayPrimary(r);
+    var local = r.nameLocal || (String(r.name || "") !== p ? r.name : "");
+    return (local && String(local) !== p) ? String(local) : "";
+  }
   var STAY_HIT = {};        /* data-stay-take="<di>:<n>" → 숙소 기록 (다시 그릴 때마다 새로 채운다) */
   function stayHits(di, q, extra) {
     var ql = String(q || "").trim().toLowerCase(), anchor = stayAnchor(di), out = [], seen = {};
+    var qn = ql.replace(/\s+/g, ""), qt = ql.replace(/[^0-9]/g, "");
     var add = function (r, src) {
-      var name = String((r && r.name) || "").trim();
+      var name = String((r && (r.name || r.nameKo || r.nameEn)) || "").trim();
       if (!name) return;
-      if (ql && (name + " " + (r.nameEn || "") + " " + (r.addr || "") + " " + (r.area || "") + " " +
-                 (r.city || "")).toLowerCase().indexOf(ql) < 0) return;
-      var key = name.replace(/\s+/g, "").toLowerCase() + "|" + (r.lat != null ? Math.round(Number(r.lat) * 1000) : "");
+      /* 한글·영어·일본어·주소·권역·전화번호 어느 것으로도 찾는다 — 띄어쓰기 유무와 대소문자는 가리지 않는다 */
+      var hay = [r.name, r.nameKo, r.nameEn, r.nameLocal, r.addr, r.area, r.tel, r.city].join(" ").toLowerCase();
+      var hayNs = hay.replace(/\s+/g, ""), hayTel = hay.replace(/[^0-9]/g, "");
+      if (ql && hay.indexOf(ql) < 0 && hayNs.indexOf(qn) < 0 && !(qt.length >= 3 && hayTel.indexOf(qt) >= 0)) return;
+      var localName = String(r.nameLocal || r.name || "").replace(/\s+/g, "").toLowerCase();
+      var key = (localName || name.replace(/\s+/g, "").toLowerCase()) + "|" + (r.lat != null ? Math.round(Number(r.lat) * 1000) : "");
       if (seen[key]) return;
       seen[key] = 1;
       out.push({ rec: r, src: src });
     };
     savedStays().forEach(function (s) { if (!s.country || s.country === D.meta.key) add(s, "saved"); });
-    stayCatalog().forEach(function (s) { if (state.cities.indexOf(s.city) >= 0) add(s, "near"); });
+    var catStays = [];
+    stayCatalog().forEach(function (s) { if (state.cities.indexOf(s.city) >= 0) { catStays.push(s); add(s, "near"); } });
     stayPlaces().forEach(function (p) {
-      add({ id: p.id, name: p.name, addr: p.access || p.local || "", tel: "", lat: p.lat, lon: p.lon,
+      /* 이미 숙소 목록(stays-*.json)에 있는 호텔을 허브 장소로 한 번 더 보여 주지 않는다 (80m 안이면 같은 숙소) */
+      var same = catStays.some(function (s) {
+        return s.lat != null && s.lon != null && p.lat != null && p.lon != null &&
+               haversine({ lat: Number(s.lat), lon: Number(s.lon) }, { lat: Number(p.lat), lon: Number(p.lon) }) < 0.08;
+      });
+      if (same) return;
+      add({ id: p.id, name: p.name, nameLocal: p.local || "", addr: p.access || p.local || "", tel: "", lat: p.lat, lon: p.lon,
             city: p.city, area: cityName(p.city) }, "hub");
     });
     (extra || []).forEach(function (s) { add(s, "search"); });
@@ -2853,8 +2880,10 @@
     STAY_HIT[di + ":" + idx] = r;
     var tag = hit.src === "saved" ? T.planner.staySrcSaved : hit.src === "search" ? T.planner.staySrcSearch
             : hit.src === "hub" ? T.planner.staySrcHub : T.planner.staySrcNear;
+    var nm = stayPrimary(r), sub = staySub(r);
     return '<button type="button" class="stayrow" data-stay-take="' + di + ":" + idx + '">' +
-      '<span class="srn"><b>' + esc(r.name) + "</b>" +
+      '<span class="srn"><b>' + esc(nm) + "</b>" +
+        (sub ? '<small class="loc">' + esc(sub) + "</small>" : "") +
         (r.addr ? "<small>" + esc(r.addr) + "</small>" : "") +
         (r.tel ? '<small class="tel">📞 ' + esc(r.tel) + "</small>" : "") + "</span>" +
       '<span class="tag t-' + hit.src + '">' + esc(tag) + "</span></button>";
@@ -2870,11 +2899,14 @@
     if (!rec) return;
     var lat = rec.lat == null ? null : Number(rec.lat), lon = rec.lon == null ? null : Number(rec.lon);
     var ok = lat != null && lon != null && isFinite(lat) && isFinite(lon);
-    var r = { name: rec.name || "", addr: rec.addr || "", tel: rec.tel || "",
+    var disp = stayPrimary(rec) || rec.name || "", local = rec.nameLocal || rec.name || "";
+    var r = { name: disp, nameKo: rec.nameKo || "", nameEn: rec.nameEn || "", nameLocal: local,
+              addr: rec.addr || "", tel: rec.tel || "",
               placeId: rec.placeId && byId[rec.placeId] ? rec.placeId : "",
               lat: ok ? lat : null, lon: ok ? lon : null, city: rec.city || "" };
     finishStay(di, r);
-    if (ok) upsertSaved({ id: rec.id, name: r.name, addr: r.addr, tel: r.tel, lat: lat, lon: lon, city: r.city });
+    if (ok) upsertSaved({ id: rec.id, name: disp, nameKo: rec.nameKo, nameEn: rec.nameEn, nameLocal: local,
+                          addr: r.addr, tel: r.tel, lat: lat, lon: lon, city: r.city });
   }
   /* 이름·지역으로 찾기 — 목록·저장·허브에 없으면 Nominatim에도 물어본다(앱 안에서는 안 된다) */
   function stayLookup(di) {
@@ -2933,6 +2965,7 @@
     var ok = hasCoords({ lat: lat, lon: lon });
     return { id: "__stay" + di + "__", kind: "stay", stay: true, virtual: true, day: di,
              name: s.name || (base && base.name) || s.addr || "",
+             nameLocal: s.nameLocal || "",
              addr: base ? "" : (s.addr || ""), placeId: s.placeId || "",
              tel: s.tel || "",
              city: base ? base.city : (s.city || nearestCity(ok ? lat : null, ok ? lon : null)),
@@ -3130,6 +3163,7 @@
     if (s) {
       var addr = stayAddrText(s), noPos = node && !hasCoords(node), tel = s.tel || "";
       html += '<span class="sic" aria-hidden="true">🏨</span><span class="sn"><b>' + esc(s.name || s.addr) + "</b>" +
+        (staySub(s) ? '<small class="loc">' + esc(staySub(s)) + "</small>" : "") +
         (addr ? "<small>" + esc(addr) + "</small>" : (noPos ? "<small>" + esc(T.planner.stayNoCoord) + "</small>" : "")) +
         (tel ? '<small class="tel">📞 ' + esc(tel) + "</small>" : "") + "</span>" +
         (noPos ? '<span class="badge g3">' + esc(T.planner.stayNoCoord) + "</span>" : "") +
@@ -3249,7 +3283,8 @@
           /* 숙소 — a lodging, not a stop: no number, no entrance fee, no dwell time */
           var stAddr = nodeAddrText(p);
           rows += '<div class="planitem vnode stay"><span class="no" aria-hidden="true">🏨</span><div class="n"><b>' +
-            esc(p.name) + '</b><small>' + hhmm(clock) + " · " + esc(stayRoleLabel(tk.role)) +
+            esc(p.name) + '</b><small>' + (staySub(p) ? esc(staySub(p)) + " · " : "") +
+            hhmm(clock) + " · " + esc(stayRoleLabel(tk.role)) +
             (stAddr ? " · " + esc(stAddr) : "") + (p.tel ? " · 📞 " + esc(p.tel) : "") + "</small></div></div>";
           return;
         }
