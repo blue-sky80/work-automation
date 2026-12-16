@@ -1203,21 +1203,6 @@
    "spring",
    "autumn"
   ],
-  "kg3-daikokuya": [
-   "all"
-  ],
-  "kg3-mansaku": [
-   "all"
-  ],
-  "kg3-eirakuso": [
-   "all"
-  ],
-  "kg3-yoshimune": [
-   "all"
-  ],
-  "kg3-marukin": [
-   "all"
-  ],
   "kg3-tarumizu-fumoto": [
    "all"
   ],
@@ -1297,6 +1282,21 @@
   ],
   "kg3-ichijou": [
    "spring"
+  ],
+  "kg3-takeda": [
+   "spring"
+  ],
+  "kg3-yamakawa-port": [
+   "all"
+  ],
+  "kg3-eguchi": [
+   "all"
+  ],
+  "kg3-daikokuya": [
+   "all"
+  ],
+  "kg3-mansaku": [
+   "all"
   ]
  }
 }

@@ -10396,116 +10396,6 @@
    ]
   },
   {
-   "id": "kg3-daikokuya",
-   "name": "Daikokuya (soba)",
-   "local": "大黒屋",
-   "cat": "north",
-   "grade": 2,
-   "price": 1500,
-   "hours": "9:00~15:00",
-   "closed": "월요일·일요일",
-   "access": "가고시마 자동차도 가지키IC에서 차로 1분 · JR 가지키역 도보 6분",
-   "lat": 31.743137,
-   "lon": 130.668411,
-   "mins": 60,
-   "desc": "A 22-seat soba and udon shop a minute from Kajiki IC, rated 3.75 on Tabelog; open from 9:00.",
-   "tip": "Open 9:00-15:00, closed Sun and Mon; cash only.",
-   "tags": [
-    "soba",
-    "food",
-    "kagoshima",
-    "local"
-   ]
-  },
-  {
-   "id": "kg3-mansaku",
-   "name": "Nadai Katsuya Mansaku",
-   "local": "名代かつ屋 万さく",
-   "cat": "north",
-   "grade": 2,
-   "price": 2500,
-   "hours": "11:00~21:00 (L.O. 20:30, 금·토·연휴 전날 21:30)",
-   "closed": "없음(연말연시 제외)",
-   "access": "JR 니치난선 갓사역 도보 9분 · 가지키IC에서 차로 10분",
-   "lat": 31.727709,
-   "lon": 130.626999,
-   "mins": 60,
-   "desc": "A tonkatsu specialist in Aira with thick local pork, rated 3.74 on Tabelog with 306 reviews.",
-   "tip": "Go before noon on weekends; large car park.",
-   "tags": [
-    "tonkatsu",
-    "food",
-    "aira",
-    "family"
-   ]
-  },
-  {
-   "id": "kg3-eirakuso",
-   "name": "Jidorinosato Eirakuso",
-   "local": "地鶏の里 永楽荘",
-   "cat": "north",
-   "grade": 1,
-   "price": 4000,
-   "hours": "11:00~15:00 (L.O. 14:00) · 17:00~22:00 (L.O. 21:00)",
-   "closed": "화요일",
-   "access": "가고시마 공항에서 차로 15분 · JR 하야토역에서 차로 15분 (내비게이션이 좁은 산길로 안내하니 간판을 따라가세요)",
-   "lat": 31.79047,
-   "lon": 130.764771,
-   "mins": 60,
-   "desc": "A hidden charcoal-grilled free-range chicken restaurant in the hills of Kirishima, a Tabelog yakiniku west hundred-best pick for five years (3.74, 585 reviews).",
-   "tip": "Book ahead on weekends; follow the signs, not the satnav.",
-   "tags": [
-    "chicken",
-    "yakiniku",
-    "food",
-    "kirishima"
-   ]
-  },
-  {
-   "id": "kg3-yoshimune",
-   "name": "Unagi Yoshimune",
-   "local": "うなぎ料理 よし宗",
-   "cat": "north",
-   "grade": 2,
-   "price": 4000,
-   "hours": "10:30~13:30 (일·공휴일 10:00~)",
-   "closed": "화요일",
-   "access": "기리시마 신궁 대도리이에서 기리시마 신궁역 방면 도보 3분 · 신궁역에서 차로 10분",
-   "lat": 31.877493,
-   "lon": 130.870361,
-   "mins": 60,
-   "desc": "An eel restaurant by the great torii of Kirishima Shrine, rated 3.64 with 208 reviews; no seat reservations.",
-   "tip": "Arrive at the 10:30 opening; closed Tuesdays.",
-   "tags": [
-    "eel",
-    "food",
-    "kirishima",
-    "shrine"
-   ]
-  },
-  {
-   "id": "kg3-marukin",
-   "name": "Yakiniku no Marukin",
-   "local": "焼肉のまる金",
-   "cat": "north",
-   "grade": 2,
-   "price": 4500,
-   "hours": "17:00~21:00 (L.O. 20:00)",
-   "closed": "부정휴",
-   "access": "JR 기리시마 신궁역 도보 2~3분",
-   "lat": 31.824184,
-   "lon": 130.859497,
-   "mins": 60,
-   "desc": "A small yakiniku house by Kirishima Jingu station, a 2023 Tabelog yakiniku west hundred-best pick (3.64).",
-   "tip": "Dinner only; cash only, so call ahead.",
-   "tags": [
-    "yakiniku",
-    "food",
-    "kirishima",
-    "shochu"
-   ]
-  },
-  {
    "id": "kg3-tarumizu-fumoto",
    "name": "Tarumizu Fumoto",
    "local": "垂水麓",
@@ -11031,6 +10921,116 @@
     "history",
     "view",
     "hioki"
+   ]
+  },
+  {
+   "id": "kg3-takeda",
+   "name": "Takeda Shrine & Inishie no Michi",
+   "local": "竹田神社といにしへの道（日新公いろは歌歌碑）",
+   "cat": "south",
+   "grade": 2,
+   "price": 0,
+   "hours": "참배 자유",
+   "closed": "없음",
+   "access": "［車］ ・鹿児島空港から九州自動車道―指宿スカイライン―県道20号鹿児島加世田線経由で約60分 ・鹿児島市街地より約45分 ・南さつま市街地より国道270号線沿を南へ約2分",
+   "lat": 31.410473,
+   "lon": 130.315681,
+   "mins": 50,
+   "desc": "A shrine to Shimazu Tadayoshi with 47 iroha poems carved on stones and a 200 m podocarpus avenue.",
+   "tip": "Five minutes by car from the Kaseda samurai quarter.",
+   "tags": [
+    "shrine",
+    "history",
+    "avenue",
+    "kaseda"
+   ]
+  },
+  {
+   "id": "kg3-yamakawa-port",
+   "name": "Michi-no-eki Yamakawa-ko Katsuokaidou",
+   "local": "道の駅山川港 活お海道",
+   "cat": "south",
+   "grade": 2,
+   "price": 1500,
+   "hours": "매장 8:30~17:30 · 식당 11:00~15:00",
+   "closed": "셋째 수요일(공휴일이면 다음 날)",
+   "access": "JR山川駅から車で5分",
+   "lat": 31.203021,
+   "lon": 130.634774,
+   "mins": 60,
+   "desc": "A roadside station at Yamakawa harbour, known for bonito, sashimi and dried fish.",
+   "tip": "Restaurant 11:00-15:00; closed 3rd Wednesday.",
+   "tags": [
+    "roadside station",
+    "seafood",
+    "bonito",
+    "ibusuki"
+   ]
+  },
+  {
+   "id": "kg3-eguchi",
+   "name": "Eguchi Houraikan",
+   "local": "江口蓬莱館",
+   "cat": "city",
+   "grade": 3,
+   "price": 1500,
+   "hours": "물산관 9:00~17:30 · 식당 11:00~15:00",
+   "closed": "연말연시",
+   "access": "●JR鹿児島中央駅より自動車で約30分 鹿児島空港より自動車で約60分 ●南九州自動車道をご利用の場合 福岡・熊本方面からは｢市来IC｣より約8分 鹿児島市街方面からは｢美山IC｣より約7分 ●国道270号線沿い、江口浜海浜公園の南側にあります",
+   "lat": 31.645315,
+   "lon": 130.32298,
+   "mins": 60,
+   "desc": "A seafood market and restaurant by Eguchi beach in Hioki, with fish straight from the local co-op.",
+   "tip": "Lunch 11:00-15:00; shop until 17:30.",
+   "tags": [
+    "seafood",
+    "market",
+    "food",
+    "hioki"
+   ]
+  },
+  {
+   "id": "kg3-daikokuya",
+   "name": "Daikokuya (soba)",
+   "local": "大黒屋",
+   "cat": "north",
+   "grade": 2,
+   "price": 1500,
+   "hours": "9:00~15:00",
+   "closed": "월요일·일요일",
+   "access": "가고시마 자동차도 가지키IC에서 차로 1분 · JR 가지키역 도보 6분",
+   "lat": 31.743137,
+   "lon": 130.668411,
+   "mins": 60,
+   "desc": "A 22-seat soba and udon shop a minute from Kajiki IC, rated 3.75 on Tabelog with 62 reviews; open from 9:00.",
+   "tip": "Open 9:00-15:00, closed Sun and Mon; cash only.",
+   "tags": [
+    "soba",
+    "food",
+    "kagoshima",
+    "local"
+   ]
+  },
+  {
+   "id": "kg3-mansaku",
+   "name": "Nadai Katsuya Mansaku",
+   "local": "名代かつ屋 万さく",
+   "cat": "north",
+   "grade": 2,
+   "price": 2500,
+   "hours": "11:00~21:00 (L.O. 20:30 · 금·토·연휴 전날 21:30)",
+   "closed": "없음(연말연시 제외)",
+   "access": "JR 니치난선 갓사역 도보 9분 · 가지키IC에서 차로 10분",
+   "lat": 31.727709,
+   "lon": 130.626999,
+   "mins": 60,
+   "desc": "A tonkatsu specialist in Aira with thick local pork, rated 3.74 on Tabelog with 306 reviews.",
+   "tip": "Go before noon on weekends; large car park.",
+   "tags": [
+    "tonkatsu",
+    "food",
+    "aira",
+    "family"
    ]
   }
  ]
