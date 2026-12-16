@@ -1297,6 +1297,316 @@
   ],
   "kg3-mansaku": [
    "all"
+  ],
+  "kg4-kasasa-museum": [
+   "all"
+  ],
+  "kg4-aoryuji": [
+   "spring",
+   "autumn"
+  ],
+  "kg4-tsunuki": [
+   "all"
+  ],
+  "kg4-shimizu-spring": [
+   "all"
+  ],
+  "kg4-seto-park": [
+   "all"
+  ],
+  "kg4-sehira-park": [
+   "all"
+  ],
+  "kg4-chiran-deck": [
+   "all"
+  ],
+  "kg4-kinkodai": [
+   "all"
+  ],
+  "kg4-ibusuki-michinoeki": [
+   "all"
+  ],
+  "kg4-kawanabe-butudan": [
+   "all"
+  ],
+  "kg4-kiyattamonse": [
+   "all"
+  ],
+  "kg4-kinpo-museum": [
+   "all"
+  ],
+  "kg4-toyotamahime": [
+   "all"
+  ],
+  "kg4-minamikata": [
+   "all"
+  ],
+  "kg4-chiran-soba": [
+   "all"
+  ],
+  "kg4-aizomeya": [
+   "all"
+  ],
+  "kg4-tounoike": [
+   "spring"
+  ],
+  "kg4-kaseda-onsen": [
+   "all"
+  ],
+  "kg4-muranoyu": [
+   "all"
+  ],
+  "kg4-ikeda-kayak": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg4-yoshii-museum": [
+   "all"
+  ],
+  "kg4-bontanyu": [
+   "all"
+  ],
+  "kg4-shiroki-kawauchi": [
+   "all"
+  ],
+  "kg4-shimonoyu": [
+   "all"
+  ],
+  "kg4-fujikawa": [
+   "spring"
+  ],
+  "kg4-kanzeiji": [
+   "all"
+  ],
+  "kg4-miyanojo-museum": [
+   "all"
+  ],
+  "kg4-satokoshi": [
+   "all"
+  ],
+  "kg4-aquaim": [
+   "all"
+  ],
+  "kg4-nagashima-museum": [
+   "all"
+  ],
+  "kg4-nagashima-michinoeki": [
+   "all"
+  ],
+  "kg4-shishijima-fossil": [
+   "all"
+  ],
+  "kg4-koshiki-bridge": [
+   "all"
+  ],
+  "kg4-shochu-museum": [
+   "all"
+  ],
+  "kg4-sendai-market": [
+   "all"
+  ],
+  "kg4-akune-sunset-coffee": [
+   "all"
+  ],
+  "kg4-iwashi-building": [
+   "all"
+  ],
+  "kg4-seo-kannon": [
+   "all"
+  ],
+  "kg4-nagano-falls": [
+   "all"
+  ],
+  "kg4-konokuchi": [
+   "all"
+  ],
+  "kg4-nouen-garden-sora": [
+   "all"
+  ],
+  "kg4-kiroku-castle": [
+   "all"
+  ],
+  "kg4-kanoko-bridge": [
+   "all"
+  ],
+  "kg4-kaminoyu": [
+   "all"
+  ],
+  "kg4-matsushita-museum": [
+   "all"
+  ],
+  "kg4-shiragane": [
+   "all"
+  ],
+  "kg4-praha-gen": [
+   "all"
+  ],
+  "kg4-suzuki-craft": [
+   "all"
+  ],
+  "kg4-sl-museum": [
+   "all"
+  ],
+  "kg4-starland-aira": [
+   "all"
+  ],
+  "kg4-nagisa-museum": [
+   "all"
+  ],
+  "kg4-mizobe-onsen": [
+   "all"
+  ],
+  "kg4-oide-mizunami": [
+   "all"
+  ],
+  "kg4-shinkawa-valley": [
+   "autumn"
+  ],
+  "kg4-takenaka-ike": [
+   "summer"
+  ],
+  "kg4-kirishima-riding": [
+   "all"
+  ],
+  "kg4-kirishima-kodomo": [
+   "all"
+  ],
+  "kg4-daimyoji-valley": [
+   "summer"
+  ],
+  "kg4-kamou-gokari": [
+   "all"
+  ],
+  "kg4-miyaura-gu": [
+   "autumn"
+  ],
+  "kg4-kokubu-shiroyama": [
+   "all"
+  ],
+  "kg4-miyama-concerte": [
+   "all"
+  ],
+  "kg4-yamada-arch": [
+   "all"
+  ],
+  "kg4-takaya": [
+   "all"
+  ],
+  "kg4-yugoya": [
+   "all"
+  ],
+  "kg4-yasura": [
+   "all"
+  ],
+  "kg4-daguri-park": [
+   "all"
+  ],
+  "kg4-mochidome-todoroki": [
+   "all"
+  ],
+  "kg4-fa-osumi": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg4-kanoya-minzoku": [
+   "all"
+  ],
+  "kg4-izumita": [
+   "all"
+  ],
+  "kg4-okuhanaze": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg4-hojicha": [
+   "all"
+  ],
+  "kg4-kuninomatsubara-segway": [
+   "all"
+  ],
+  "kg4-kushira-peace": [
+   "spring"
+  ],
+  "kg4-yunotani": [
+   "all"
+  ],
+  "kg4-shinodan": [
+   "all"
+  ],
+  "kg4-kirihara": [
+   "all"
+  ],
+  "kg4-shikinomori-torchka": [
+   "all"
+  ],
+  "kg4-oshikiri-torchka": [
+   "all"
+  ],
+  "kg4-fuyo-tower": [
+   "all"
+  ],
+  "kg4-nejime-michinoeki": [
+   "all"
+  ],
+  "kg4-fun-bakery": [
+   "all"
+  ],
+  "kg4-sueyoshi-michinoeki": [
+   "all"
+  ],
+  "kg4-takarabe-michinoeki": [
+   "all"
+  ],
+  "kg4-hallelujah": [
+   "all"
+  ],
+  "kg4-daguri-beach": [
+   "summer"
+  ],
+  "kg4-nantan-market": [
+   "all"
+  ],
+  "kg4-kanmachia": [
+   "all"
+  ],
+  "kg4-kinzanso": [
+   "all"
+  ],
+  "kg4-izaku-washi": [
+   "all"
+  ],
+  "kg4-murayama-toge": [
+   "all"
+  ],
+  "kg4-tsurezure": [
+   "all"
+  ],
+  "kg4-yuyu": [
+   "all"
+  ],
+  "kg4-chikabi": [
+   "all"
+  ],
+  "kg4-agricia": [
+   "winter",
+   "spring"
+  ],
+  "kg4-fa-fukiage": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "kg4-takacha": [
+   "all"
+  ],
+  "kg4-terayama": [
+   "all"
+  ],
+  "kg4-hirakawa-marina": [
+   "all"
   ]
  }
 }
