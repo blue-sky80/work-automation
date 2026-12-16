@@ -1504,6 +1504,17 @@
       "places": [
         "bmy"
       ]
+    },
+    {
+      "id": "g-pay-limit",
+      "tag": "Xi'an · payments",
+      "title": "Alipay & WeChat Pay Limits — Beating the 3% Fee Above ¥200",
+      "summary": "Verified limits ($2,000 unverified, $5,000/tx and $50,000/yr verified), the ¥200 fee threshold, WeChat Pay’s 90-day waiver and split-payment tactics.",
+      "body": "Visa, Mastercard, JCB and Amex cards work in Alipay and Weixin Pay without a Chinese bank account: sign up with a +82 number, add the card, then verify your passport (photo page plus selfie). Verification lifts the ceiling from roughly US$2,000 a year to US$5,000 per transaction and US$50,000 a year — the payment screen, and your own bank, can still set less. Both apps charge no platform fee on a single payment of ¥200 or less; above ¥200 the 3% applies to the whole amount, so a ¥300 bill costs ¥9 and a ¥1,000 hotel night ¥30. Split big bills by asking the cashier for two payments under ¥200 (\"分开扫两次\"). Weixin Pay waives the 3% on up to ¥1,000 a day for 90 consecutive days after a first-time card link (sign-ups through 31 December 2026, max ¥30 saved per transaction) — raised from 60 days on 27 May 2026; Alipay has no equivalent. Fees return pro rata when a payment is refunded. Foreign cards cannot transfer money to individuals, send red packets or top up the wallet balance, so carry cash or a UnionPay card for paying a friend.",
+      "places": [
+        "xa-huimin",
+        "tower"
+      ]
     }
   ],
   "faq": [
