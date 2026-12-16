@@ -714,6 +714,13 @@ footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);
 .fltbox .fh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
 .fltbox .loc{font-size:10.5px;color:var(--muted)}
 .fltbox.off{background:transparent;border-style:dashed}
+/* ---------- 항공기 출발시간 — 2026-12-16 요청 ---------- */
+.fltbox .ftrow{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:7px}
+.fltbox .ftfield{flex:0 0 auto;min-width:136px}
+.fltbox .ftfield input[type=time]{font-family:var(--mono);font-size:13px;padding:6px 8px}
+.ftnote{margin:5px 0 0;font-size:11px;line-height:1.5;color:var(--ink2);background:var(--card2);
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.ftnote.warn{color:var(--red2);background:var(--red-soft);border-color:var(--red-soft)}
 @media (max-width:359px){.airrow{grid-template-columns:1fr;gap:4px}.airrow .arrow{display:none}}
 
 /* ---------- 대면 통역기 + 플로팅 장소 검색·의견 (한 곳에 모은 dock) ---------- */

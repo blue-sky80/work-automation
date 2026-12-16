@@ -232,16 +232,37 @@
         lastStay: "마지막 일정 → 숙소 → 공항", lastDirect: "마지막 일정 → 공항 (바로)",
         routeNeedStay: "숙소를 등록하면 숙소 경유를 고를 수 있습니다.",
         /* 추천 코스 — 지금 고른 여행기간·숙소에 맞춘 한 벌 (2026-12-15 요청) */
-        fitTitle: function (p, byStay) {
+        fitTitle: function (p, byStay, ft) {
           var name = !p || p.days === 1 ? "당일치기 맞춤 코스" : p.nights + "박 " + p.days + "일 맞춤 코스";
-          return "✨ " + name + (byStay ? " · 숙소 기준" : "");
+          var t = [];
+          if (ft && ft.dep) t.push("출발 " + ft.dep);
+          if (ft && ft.ret) t.push("귀국 " + ft.ret);
+          return "✨ " + name + (byStay ? " · 숙소 기준" : "") + (t.length ? " · " + t.join("·") + " 맞춤" : "");
         },
-        fitSub: function (byStay, p) {
+        fitSub: function (byStay, p, ft) {
           var span = p && p.days > 1 ? "출발일·귀국일" : "고른 기간";
-          return byStay ? "등록한 숙소에서 가까운 곳부터 " + span + "에 맞춰 골랐습니다 — 누르면 날짜·숙소는 그대로 일정만 채웁니다."
-                        : span + "에 맞춰 날마다 가까운 곳끼리 골랐습니다 — 누르면 일정을 채웁니다.";
+          var base = byStay ? "등록한 숙소에서 가까운 곳부터 " + span + "에 맞춰 골랐습니다 — 누르면 날짜·숙소는 그대로 일정만 채웁니다."
+                            : span + "에 맞춰 날마다 가까운 곳끼리 골랐습니다 — 누르면 일정을 채웁니다.";
+          if (!ft) return base;
+          var bits = [];
+          if (ft.startTxt) bits.push("첫날 " + ft.startTxt + " 시작 " + (ft.first ? ft.first + "곳" : "체크인만"));
+          if (ft.arriveByTxt && ft.last != null) bits.push("마지막 날 " + ft.arriveByTxt + " 공항 도착 " + (ft.last ? ft.last + "곳" : "이동만"));
+          return bits.length ? base + " 항공 시간에 맞춰 " + bits.join(" · ") + "입니다." : base;
         },
-        fitDone: "맞춤 코스를 일정에 채웠습니다."
+        fitDone: "맞춤 코스를 일정에 채웠습니다.",
+        /* 항공기 출발시간 — 2026-12-16 요청: "일정 추천 시 항공기 출발시간을 입력하고
+           그 시간에 맞게 추천일정을 만들어줘" */
+        depTimeL: "출발시간 (선택)", retTimeL: "귀국 출발시간 (선택)",
+        timeHint: "비워 두면 09:00 시작 기준으로 짭니다.",
+        depTimeNote: function (arrive, start) { return "현지 도착 약 " + arrive + " · 일정 시작 " + start + " 기준"; },
+        retTimeNote: function (by) { return "공항 도착 권장 " + by + " (출발 2시간 30분 전)"; },
+        planStartNote: function (arrive, start) {
+          return "✈ 현지 도착 약 " + arrive + " · 일정은 " + start + "부터 (입국·수하물·이동 여유 75분 포함)";
+        },
+        retOk: function (by, end) { return "✈ 공항 도착 권장 " + by + " — 일정이 " + end + "에 끝나 여유가 있습니다."; },
+        retLate: function (leaveBy, by) {
+          return "⚠ 일정이 늦습니다 — 공항 이동은 " + leaveBy + "까지 시작해야 합니다 (도착 권장 " + by + "). 마지막 날 일정을 줄여 주세요.";
+        }
       },
       map: {
         trans: { transit: "대중교통", walk: "도보", drive: "차" },
@@ -511,16 +532,36 @@
         firstStay: "Airport → stay → first stop", firstDirect: "Airport → first stop",
         lastStay: "Last stop → stay → airport", lastDirect: "Last stop → airport",
         routeNeedStay: "Add a stay to route through it.",
-        fitTitle: function (p, byStay) {
+        fitTitle: function (p, byStay, ft) {
           var name = !p || p.days === 1 ? "Day trip tailored" : p.nights + "N " + p.days + "D tailored";
-          return "✨ " + name + (byStay ? " · by stay" : "");
+          var t = [];
+          if (ft && ft.dep) t.push("from " + ft.dep);
+          if (ft && ft.ret) t.push("back " + ft.ret);
+          return "✨ " + name + (byStay ? " · by stay" : "") + (t.length ? " · " + t.join(" / ") + " fit" : "");
         },
-        fitSub: function (byStay, p) {
+        fitSub: function (byStay, p, ft) {
           var span = p && p.days > 1 ? "your dates" : "your length";
-          return byStay ? "Picked by " + span + ", nearest to the stay first — tapping fills the days and keeps the dates and the stay."
-                        : "Picked by " + span + ", a cluster of nearby places each day — tapping fills the days.";
+          var base = byStay ? "Picked by " + span + ", nearest to the stay first — tapping fills the days and keeps the dates and the stay."
+                            : "Picked by " + span + ", a cluster of nearby places each day — tapping fills the days.";
+          if (!ft) return base;
+          var bits = [];
+          if (ft.startTxt) bits.push("day one from " + ft.startTxt + " — " + (ft.first ? ft.first + " stops" : "check-in only"));
+          if (ft.arriveByTxt && ft.last != null) bits.push("last day at the airport by " + ft.arriveByTxt + " — " + (ft.last ? ft.last + " stops" : "travel only"));
+          return bits.length ? base + " Fitted to your flight: " + bits.join("; ") + "." : base;
         },
-        fitDone: "The tailored course is in your days."
+        fitDone: "The tailored course is in your days.",
+        /* flight departure time — requested 2026-12-16 */
+        depTimeL: "Departure time (optional)", retTimeL: "Return departure time (optional)",
+        timeHint: "Leave it empty and the plan starts at 09:00.",
+        depTimeNote: function (arrive, start) { return "Lands about " + arrive + " · plans start " + start; },
+        retTimeNote: function (by) { return "Be at the airport by " + by + " (2h 30m before departure)"; },
+        planStartNote: function (arrive, start) {
+          return "✈ Lands about " + arrive + " · the day starts at " + start + " (75 min for immigration, bags and the ride in)";
+        },
+        retOk: function (by, end) { return "✈ Be at the airport by " + by + " — the day ends at " + end + ", so there is room."; },
+        retLate: function (leaveBy, by) {
+          return "⚠ The day runs late — leave for the airport by " + leaveBy + " (be there by " + by + "). Trim the last day.";
+        }
       },
       map: {
         trans: { transit: "Transit", walk: "Walk", drive: "Car" },
@@ -733,6 +774,9 @@
     state.datesManual = lsGet("v2.datesManual", "0") === "1";
     state.depDate = lsGet("v2.depDate", "");
     state.retDate = lsGet("v2.retDate", "");
+    /* 항공기 출발시간 — "HH:MM", 비어 있으면 09:00 시작 기준 (2026-12-16 요청) */
+    state.depFlightTime = lsGet("v2.depFlightTime", "");
+    state.retFlightTime = lsGet("v2.retFlightTime", "");
     if (V2) {
       var homes = homeList().map(function (h) { return h.code; });
       if (homes.indexOf(state.depHome) < 0) state.depHome = homes[0];
@@ -2168,6 +2212,43 @@
     return back ? "https://www.trip.com/flights/" + slug + "-to-seoul/tickets-" + b + "-" + a + "/"
                 : "https://www.trip.com/flights/seoul-to-" + slug + "/tickets-" + a + "-" + b + "/";
   }
+  /* ------------------------------------------------------- flight times
+     동만 님 요청 (2026-12-16): "일정 추천 시 항공기 출발시간을 입력하고 그 시간에 맞게
+     추천일정을 만들어줘" — 입력한 출발시간 하나로 현지 도착·일정 시작 시각과 마지막 날
+     공항 마감 시간을 구해 추천 코스의 장소 수와 타임라인을 실제 시각에 맞춘다. */
+  var FT_ARRIVE_BUF = 75;      /* 입국심사·수하물·시내 이동 여유 (분) */
+  var FT_AIRPORT_LEAD = 150;   /* 국제선은 출발 2시간 30분 전 공항 도착 */
+  var FT_AIRPORT_HOP = 45;     /* 공항 ↔ 시내 이동 (분) */
+  var FT_DAY_END = 20 * 60 + 30;   /* 저녁 20:30 이후에는 일정을 넣지 않는다 */
+  function parseClock(s) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || "").trim());
+    if (!m) return null;
+    var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
+    return (h > 23 || mi > 59) ? null : h * 60 + mi;
+  }
+  /* 값은 늘 "HH:MM" 아니면 ""로 — <input type="time">이 주는 형식을 그대로 저장한다 */
+  function clockText(s) { var t = parseClock(s); return t == null ? "" : hhmm(t); }
+  /* 가는 편: 출발시각 + 비행시간 + 시차(중국 -1시간) + 입국·이동 여유 75분 */
+  function outFlight() {
+    if (!V2 || state.mode !== "traveler") return null;
+    var dep = parseClock(state.depFlightTime);
+    if (dep == null) return null;
+    var out = airportOf(state.arrAp, false);
+    var r = out ? routeOf(state.depHome, out) : null;
+    var flight = Math.round((r && r.h ? r.h : 2) * 60);   /* 노선 정보가 없으면 2시간으로 본다 */
+    var tz = (D.meta && D.meta.key === "cn") ? -60 : 0;   /* 중국은 한국보다 1시간 느리다 */
+    var arrive = dep + flight + tz;
+    return { dep: dep, flight: flight, tz: tz, arrive: arrive, start: arrive + FT_ARRIVE_BUF, ap: out };
+  }
+  /* 오는 편: 출발 2시간 30분 전 공항 도착, 이동 45분을 더 빼면 공항 이동 마지노선 */
+  function retFlight() {
+    var dep = parseClock(state.retFlightTime);
+    if (dep == null) return null;
+    return { dep: dep, arriveBy: dep - FT_AIRPORT_LEAD, leaveBy: dep - FT_AIRPORT_LEAD - FT_AIRPORT_HOP };
+  }
+  /* 남은 시간만큼만 장소를 넣는다 — 하루에 너무 많이 넣으면 여행이 아니라 이동만 남는다 */
+  function stopsInDay(min) { return min <= 60 ? 0 : min <= 150 ? 1 : min <= 260 ? 2 : min <= 380 ? 3 : 4; }
+  function stopsOnLastDay(min) { return min <= 45 ? 0 : min <= 150 ? 1 : min <= 270 ? 2 : min <= 390 ? 3 : 4; }
   function parseDay(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
     if (!m) return null;
@@ -2301,6 +2382,16 @@
     if (off) return '<div class="fltbox off"><span class="tiny">' + esc(T.planner.retOff) + "</span></div>";
     if (!ap) return "";
     var r = routeOf(homeCode, ap);
+    /* 항공 시간 — 2026-12-16 요청: 출발시간을 넣으면 이 박스 안에서 현지 도착·공항 마감을 계산한다 */
+    var ft = back ? retFlight() : outFlight();
+    var timeTxt = ft ? (back ? T.planner.retTimeNote(hhmm(ft.arriveBy))
+                             : T.planner.depTimeNote(hhmm(ft.arrive), hhmm(ft.start)))
+                     : T.planner.timeHint;
+    var timePart = '<div class="ftrow"><label class="field ftfield"><span>' +
+        esc(back ? T.planner.retTimeL : T.planner.depTimeL) + '</span><input type="time" id="' +
+        (back ? "retFlightTime" : "depFlightTime") + '" value="' +
+        esc(back ? state.retFlightTime : state.depFlightTime) + '"></label></div>' +
+      '<p class="ftnote" id="' + (back ? "retTimeNote" : "depTimeNote") + '">' + esc(timeTxt) + "</p>";
     /* the return leg reads in the direction it is flown: SHA 홍차오 → 인천 ICN */
     var apTxt = esc(ap.code + " " + ap.label) + (ap.local ? ' <span class="loc">' + esc(ap.local) + "</span>" : "");
     var head = back ? apTxt + " → " + esc(homeCode) : esc(homeCode) + " → " + apTxt;
@@ -2308,12 +2399,12 @@
       '" target="_blank" rel="noopener sponsored">' + T.money.bookAir + "</a>";
     if (!r) {
       return '<div class="fltbox"><div class="fh"><b>' + head + "</b></div>" +
-        '<p class="tiny" style="margin:4px 0 6px">' + esc(T.planner.noRoute) + "</p>" + link + "</div>";
+        '<p class="tiny" style="margin:4px 0 6px">' + esc(T.planner.noRoute) + "</p>" + link + timePart + "</div>";
     }
     return '<div class="fltbox"><div class="fh"><b>' + head + "</b>" +
       '<span class="badge ' + (r.direct ? "g1" : "g3") + '">' + (r.direct ? T.planner.direct : T.planner.transfer) + "</span></div>" +
       '<p class="tiny" style="margin:4px 0 1px"><b class="mono">' + esc(HMath(Math.round(r.h * 60))) + "</b></p>" +
-      '<p class="tiny" style="margin:0 0 6px">' + esc(r.n) + "</p>" + link + "</div>";
+      '<p class="tiny" style="margin:0 0 6px">' + esc(r.n) + "</p>" + link + timePart + "</div>";
   }
   function travelerCard() {
     var p = tripPeriod();
@@ -2390,8 +2481,21 @@
     var per = activePeriod(), dow0 = per ? per.dep.getDay() : (state.dow || 0);
     /* a resident has no calendar, so the day count itself is the period named on the card */
     var period = per || { nights: Math.max(0, days - 1), days: days };
-    var want = days <= 4 ? 4 : 3;      /* 하루에 너무 많이 넣으면 여행이 아니라 이동만 남는다 */
-    var outDays = [], used = {}, stops = 0, byStay = false;
+    var baseWant = days <= 4 ? 4 : 3;      /* 하루에 너무 많이 넣으면 여행이 아니라 이동만 남는다 */
+    /* 항공 시간이 들어오면 그날 실제로 쓸 수 있는 시간만큼만 장소를 고른다 (2026-12-16 요청) */
+    var oFt = traveller ? outFlight() : null;
+    var rFt = (traveller && state.retOn) ? retFlight() : null;
+    var firstStart = oFt ? oFt.start : 9 * 60;
+    var firstEnd = (days === 1 && rFt) ? rFt.leaveBy : FT_DAY_END;
+    var firstWant = (oFt || (days === 1 && rFt)) ? stopsInDay(firstEnd - firstStart) : baseWant;
+    var lastWant = rFt ? stopsOnLastDay(rFt.leaveBy - 9 * 60) : baseWant;
+    var wantAt = function (di) {
+      if (days === 1 && (oFt || rFt)) return firstWant;
+      if (di === 0 && oFt) return firstWant;
+      if (di === days - 1 && rFt) return lastWant;
+      return baseWant;
+    };
+    var outDays = [], used = {}, stops = 0, byStay = false, firstStops = 0;
     for (var di = 0; di < days; di++) {
       var isFirst = di === 0, isLast = di === days - 1;
       var tonight = nightStay(di), lastNight = di > 0 ? nightStay(di - 1) : null;
@@ -2406,7 +2510,7 @@
       /* the day starts where the traveller starts it and walks to the nearest place that is
          open that weekday, then to the nearest of what is left: one tight cluster a day */
       var dow = (dow0 + di) % 7, picked = [], cur = from || to, guard = 0;
-      while (picked.length < want && guard++ < 60) {
+      while (picked.length < wantAt(di) && guard++ < 60) {
         var best = null, bd = Infinity;
         for (var i = 0; i < left.length; i++) {
           var p = left[i];
@@ -2418,17 +2522,33 @@
         used[best.id] = 1; picked.push(best.id); cur = best;
       }
       stops += picked.length;
+      if (di === 0) firstStops = picked.length;
       outDays.push(picked);
     }
     if (!stops) return null;
-    return { id: "__custom_fit__", days: outDays, stops: stops, byStay: byStay, period: period };
+    return { id: "__custom_fit__", days: outDays, stops: stops, byStay: byStay, period: period,
+             ft: { dep: oFt ? hhmm(oFt.dep) : "", ret: rFt ? hhmm(rFt.dep) : "",
+                   startTxt: oFt ? hhmm(oFt.start) : "", arriveByTxt: rFt ? hhmm(rFt.arriveBy) : "",
+                   first: firstStops,
+                   last: (outDays.length > 1 && rFt) ? outDays[outDays.length - 1].length : null } };
   }
   function fitCardHtml() {
     var c = fitCourse();
     if (!c) return "";
     return '<button type="button" class="course fit" data-course="' + c.id + '"><b>' +
-      esc(T.planner.fitTitle(c.period, c.byStay)) + "</b><small>" + esc(T.planner.fitSub(c.byStay, c.period)) + "</small>" +
+      esc(T.planner.fitTitle(c.period, c.byStay, c.ft)) + "</b><small>" + esc(T.planner.fitSub(c.byStay, c.period, c.ft)) + "</small>" +
       '<span class="cf">' + c.days.length + " " + T.planner.day + " · " + c.stops + " " + T.planner.stops + "</span></button>";
+  }
+  /* 출발시간만 바꿨을 때는 입력 칸을 다시 그리지 않고 안내·추천 카드·타임라인만 새로 칠한다
+     (입력 중에 커서를 잃지 않도록) */
+  function syncFlightTimes() {
+    var o = outFlight(), r = retFlight();
+    var nd = $("#depTimeNote"), nr = $("#retTimeNote");
+    if (nd) nd.textContent = o ? T.planner.depTimeNote(hhmm(o.arrive), hhmm(o.start)) : T.planner.timeHint;
+    if (nr) nr.textContent = r ? T.planner.retTimeNote(hhmm(r.arriveBy)) : T.planner.timeHint;
+    var host = $("#courseList");
+    if (host) host.innerHTML = courseListHtml();
+    renderPlan();
   }
   /* the course list — the tailored course first, then the hub's own presets */
   function courseListHtml() {
@@ -3237,6 +3357,9 @@
     var traveller = !V2 || state.mode === "traveler";
     var outAp = (V2 && traveller) ? airportOf(state.arrAp, false) : null;
     var outRoute = outAp ? routeOf(state.depHome, outAp) : null;
+    /* 항공기 시간 — 있으면 첫날 시작 시각과 마지막 날 공항 마감을 타임라인에 반영한다 */
+    var oFt = (V2 && traveller) ? outFlight() : null;
+    var rFt = (V2 && traveller && state.retOn) ? retFlight() : null;
     if (V2) {
       if (traveller && outAp) {
         html += '<section class="day"><div class="day-h"><h4>' + T.money.departRow + " · " + esc(homeLabel(state.depHome)) + " → " + esc(outAp.code) +
@@ -3261,7 +3384,10 @@
       var valid = ids.filter(function (id) { return byId[id]; });
       if (!valid.length && !per && !(V2 && state.planDays.length > 1)) return;
       var dow = (dowBase + di) % 7;
-      var clock = 9 * 60, prev = null, dayMins = 0, moveMins = 0, dayFee = 0, dayKm = 0, rows = "";
+      var isLast = di === state.planDays.length - 1;
+      /* 첫날은 비행기가 닿은 뒤부터 시작한다 — 출발시간을 넣었을 때만 */
+      var clock = (di === 0 && oFt) ? oFt.start : 9 * 60;
+      var prev = null, dayMins = 0, moveMins = 0, dayFee = 0, dayKm = 0, rows = "";
       var tokens = V2 ? dayTokens(di, valid)
                       : valid.map(function (id) { return { k: "stop", id: id, node: byId[id] }; });
       var stopIdx = 0;
@@ -3312,7 +3438,17 @@
       });
       totalTime += dayMins; totalMove += moveMins; entry += dayFee; totalKm += dayKm;
       if (!rows) rows = '<p class="tiny" style="margin:2px 0 0">' + (LANG === "en" ? "Nothing here yet — add stops from tab 04." : "아직 담은 곳이 없습니다 — 04 탭에서 담아 보세요.") + "</p>";
-      var isLast = di === state.planDays.length - 1;
+      /* 항공 시간 안내: 첫날 시작 시각, 마지막 날 공항 마감과의 여유·경고 (2026-12-16 요청) */
+      var ftNote = "";
+      if (di === 0 && oFt) {
+        ftNote += '<p class="ftnote">' + esc(T.planner.planStartNote(hhmm(oFt.arrive), hhmm(oFt.start))) + "</p>";
+      }
+      if (isLast && rFt) {
+        var late = clock > rFt.leaveBy;
+        ftNote += '<p class="ftnote' + (late ? " warn" : "") + '">' +
+          esc(late ? T.planner.retLate(hhmm(rFt.leaveBy), hhmm(rFt.arriveBy))
+                   : T.planner.retOk(hhmm(rFt.arriveBy), hhmm(clock))) + "</p>";
+      }
       var ret = "";
       if (isLast && traveller) {
         if (V2) {
@@ -3334,7 +3470,7 @@
                        : " · " + HMath(dayMins);
       html += '<section class="day"><div class="day-h"><h4>' + dayNo + "</h4><small>" +
         (per ? esc(dayLabel(di)) : DOW[dow]) + " · " + valid.length + " " + T.planner.stops +
-        moveTxt + "</small></div>" + (V2 ? stayUi(di) : "") + rows + ret + "</section>";
+        moveTxt + "</small></div>" + (V2 ? stayUi(di) : "") + ftNote + rows + ret + "</section>";
     });
     html += '<div class="card mt"><div class="totalrow"><span>' + T.planner.entryTotal + " (" + planIds().length + " " + T.planner.stops + ')</span><b>' + money(entry) + " · " + krw(entry) + "</b></div>" +
       '<div class="totalrow"><span>' + T.planner.movingTime + "</span><b>" + HMath(V2 ? totalMove : totalTime) + "</b></div>" +
@@ -5952,6 +6088,14 @@
       if (V2 && el.id === "retOn") {
         state.retOn = el.checked; lsSet("v2.retOn", el.checked ? "1" : "0");
         renderPlanner();
+        return;
+      }
+      /* 항공기 출발시간 — 입력하는 즉시 박스 안내·추천 코스·타임라인이 함께 바뀐다 */
+      if (V2 && (el.id === "depFlightTime" || el.id === "retFlightTime")) {
+        var ftv = clockText(el.value);
+        if (el.id === "depFlightTime") { state.depFlightTime = ftv; lsSet("v2.depFlightTime", ftv); }
+        else { state.retFlightTime = ftv; lsSet("v2.retFlightTime", ftv); }
+        syncFlightTimes();
         return;
       }
       if (el.matches("[data-ck]")) {
