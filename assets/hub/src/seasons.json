@@ -1,1 +1,655 @@
-{"cn": {"qinglong": ["spring"], "xq": ["spring"], "xa-lishan": ["spring", "autumn"], "xa-xingjiao": ["spring"], "nanwutai": ["summer", "autumn"], "cuihuashan": ["summer", "autumn"], "xa-taibai": ["summer", "autumn"], "xa-chanba": ["summer"], "jingyugou": ["summer"], "gepai": ["summer"], "huashan": ["autumn"], "xa-meibei": ["autumn"], "hanyangling": ["autumn"], "xa-louguantai": ["autumn"], "xa-zhongyang": ["autumn"], "guanyinsi": ["autumn"], "tangyu": ["winter"], "qd-taipingshan": ["spring"], "qd-badaguan": ["spring", "autumn"], "qd-xiaoyushan": ["spring"], "qd-luxun": ["spring"], "qd-zhongshan": ["spring"], "qd-beach1": ["summer"], "qd-shilaoren": ["summer"], "qd-shazikou": ["summer"], "qd-yangkou-beach": ["summer"], "qd-jinshatan": ["summer"], "qd-yinshatan": ["summer"], "qd-tangdaowan": ["summer"], "qd-fangte": ["summer"], "qd-jimo-hotspring": ["winter"], "qd-haiquan": ["winter"], "yt-yantaishan": ["spring"], "yt-laizhou-coast": ["spring"], "yt-beach1": ["summer"], "yt-jinshatan": ["summer"], "yt-yangmadao": ["summer"], "yt-changdao": ["summer"], "yt-haiyang": ["summer"], "yt-waterpark": ["summer"], "yt-kunyu": ["summer"], "yt-sangdao": ["summer"], "yt-cishan": ["winter"], "yt-kunlong": ["winter"], "yt-tangbo": ["winter"], "sh-chenshan": ["spring"], "sh-botanic": ["spring"], "sh-daning": ["spring"], "sh-lvzhou": ["summer"], "sh-happyvalley": ["summer"], "sh-haichang": ["summer"], "sh-hangzhou": ["spring", "autumn"], "sh-wukang": ["autumn"], "sh-hengshan": ["autumn"]}, "jp": {"senganen": ["spring", "autumn"], "shiroyama": ["spring", "autumn"], "ishibashi": ["spring"], "yoshino": ["spring"], "terukuni": ["spring"], "jigenji": ["spring"], "kanoyabara": ["spring", "autumn"], "kagojingu": ["spring"], "kaimonsanroku": ["spring"], "flowerpark": ["winter", "spring"], "nagata": ["summer"], "fukiage": ["summer"], "mangrove": ["summer"], "shiratani": ["summer"], "jomon": ["summer"], "ohko": ["summer"], "chihiro": ["summer"], "hirauchi": ["summer"], "ogawa": ["summer"], "chiringashima": ["summer"], "takachiho": ["summer", "autumn"], "ebino": ["summer", "autumn"], "kaimondake": ["spring", "autumn"], "karakuni": ["autumn"], "onami": ["autumn"], "sogi": ["autumn"], "maruo": ["autumn"], "artmori": ["autumn"], "takachihogawara": ["autumn"], "kirishima-onsen": ["winter"], "izumitsuru": ["winter"], "tamatebako": ["winter"], "sayuri": ["winter"], "magma": ["winter"], "hinatayama": ["winter"], "onoaida": ["winter"], "kg-hakusuikan": ["winter"], "kg-kirishima-hotel": ["winter"], "kg-ibusuki-royal": ["winter"], "saraku": ["winter"], "nagisa": ["winter"], "kg500-umeya": ["winter"], "kg500-yamashita": ["winter"], "kg500-misonoya": ["winter"], "kg500-mujaki-amu": ["summer"], "kg500-theroof": ["autumn"], "kg500-kazuna": ["summer"], "kg500-kawatsune": ["summer"], "kg500-matsujyu": ["summer"], "kg500-fujii": ["summer"], "kg500-kiri-onsen": ["winter"], "kg500-nishida-onsen": ["winter"], "kg500-miyako-onsen": ["winter"], "kg500-masago-onsen": ["winter"], "kg500-kasuga-onsen": ["winter"], "kg500-takesako-onsen": ["winter"], "kg500-koorimoto-onsen": ["winter"], "kg500-kotsuki": ["spring"]}}
+{
+ "cn": {
+  "qinglong": [
+   "spring"
+  ],
+  "xq": [
+   "spring"
+  ],
+  "xa-lishan": [
+   "spring",
+   "autumn"
+  ],
+  "xa-xingjiao": [
+   "spring"
+  ],
+  "nanwutai": [
+   "summer",
+   "autumn"
+  ],
+  "cuihuashan": [
+   "summer",
+   "autumn"
+  ],
+  "xa-taibai": [
+   "summer",
+   "autumn"
+  ],
+  "xa-chanba": [
+   "summer"
+  ],
+  "jingyugou": [
+   "summer"
+  ],
+  "gepai": [
+   "summer"
+  ],
+  "huashan": [
+   "autumn"
+  ],
+  "xa-meibei": [
+   "autumn"
+  ],
+  "hanyangling": [
+   "autumn"
+  ],
+  "xa-louguantai": [
+   "autumn"
+  ],
+  "xa-zhongyang": [
+   "autumn"
+  ],
+  "guanyinsi": [
+   "autumn"
+  ],
+  "tangyu": [
+   "winter"
+  ],
+  "qd-taipingshan": [
+   "spring"
+  ],
+  "qd-badaguan": [
+   "spring",
+   "autumn"
+  ],
+  "qd-xiaoyushan": [
+   "spring"
+  ],
+  "qd-luxun": [
+   "spring"
+  ],
+  "qd-zhongshan": [
+   "spring"
+  ],
+  "qd-beach1": [
+   "summer"
+  ],
+  "qd-shilaoren": [
+   "summer"
+  ],
+  "qd-shazikou": [
+   "summer"
+  ],
+  "qd-yangkou-beach": [
+   "summer"
+  ],
+  "qd-jinshatan": [
+   "summer"
+  ],
+  "qd-yinshatan": [
+   "summer"
+  ],
+  "qd-tangdaowan": [
+   "summer"
+  ],
+  "qd-fangte": [
+   "summer"
+  ],
+  "qd-jimo-hotspring": [
+   "winter"
+  ],
+  "qd-haiquan": [
+   "winter"
+  ],
+  "yt-yantaishan": [
+   "spring"
+  ],
+  "yt-laizhou-coast": [
+   "spring"
+  ],
+  "yt-beach1": [
+   "summer"
+  ],
+  "yt-jinshatan": [
+   "summer"
+  ],
+  "yt-yangmadao": [
+   "summer"
+  ],
+  "yt-changdao": [
+   "summer"
+  ],
+  "yt-haiyang": [
+   "summer"
+  ],
+  "yt-waterpark": [
+   "summer"
+  ],
+  "yt-kunyu": [
+   "summer"
+  ],
+  "yt-sangdao": [
+   "summer"
+  ],
+  "yt-cishan": [
+   "winter"
+  ],
+  "yt-kunlong": [
+   "winter"
+  ],
+  "yt-tangbo": [
+   "winter"
+  ],
+  "sh-chenshan": [
+   "spring"
+  ],
+  "sh-botanic": [
+   "spring"
+  ],
+  "sh-daning": [
+   "spring"
+  ],
+  "sh-lvzhou": [
+   "summer"
+  ],
+  "sh-happyvalley": [
+   "summer"
+  ],
+  "sh-haichang": [
+   "summer"
+  ],
+  "sh-hangzhou": [
+   "spring",
+   "autumn"
+  ],
+  "sh-wukang": [
+   "autumn"
+  ],
+  "sh-hengshan": [
+   "autumn"
+  ]
+ },
+ "jp": {
+  "senganen": [
+   "spring",
+   "autumn"
+  ],
+  "shiroyama": [
+   "spring",
+   "autumn"
+  ],
+  "ishibashi": [
+   "spring"
+  ],
+  "yoshino": [
+   "spring"
+  ],
+  "terukuni": [
+   "spring"
+  ],
+  "jigenji": [
+   "spring"
+  ],
+  "kanoyabara": [
+   "spring",
+   "autumn"
+  ],
+  "kagojingu": [
+   "spring"
+  ],
+  "kaimonsanroku": [
+   "spring"
+  ],
+  "flowerpark": [
+   "winter",
+   "spring"
+  ],
+  "nagata": [
+   "summer"
+  ],
+  "fukiage": [
+   "summer"
+  ],
+  "mangrove": [
+   "summer"
+  ],
+  "shiratani": [
+   "summer"
+  ],
+  "jomon": [
+   "summer"
+  ],
+  "ohko": [
+   "summer"
+  ],
+  "chihiro": [
+   "summer"
+  ],
+  "hirauchi": [
+   "summer"
+  ],
+  "ogawa": [
+   "summer"
+  ],
+  "chiringashima": [
+   "summer"
+  ],
+  "takachiho": [
+   "summer",
+   "autumn"
+  ],
+  "ebino": [
+   "summer",
+   "autumn"
+  ],
+  "kaimondake": [
+   "spring",
+   "autumn"
+  ],
+  "karakuni": [
+   "autumn"
+  ],
+  "onami": [
+   "autumn"
+  ],
+  "sogi": [
+   "autumn"
+  ],
+  "maruo": [
+   "autumn"
+  ],
+  "artmori": [
+   "autumn"
+  ],
+  "takachihogawara": [
+   "autumn"
+  ],
+  "kirishima-onsen": [
+   "winter"
+  ],
+  "izumitsuru": [
+   "winter"
+  ],
+  "tamatebako": [
+   "winter"
+  ],
+  "sayuri": [
+   "winter"
+  ],
+  "magma": [
+   "winter"
+  ],
+  "hinatayama": [
+   "winter"
+  ],
+  "onoaida": [
+   "winter"
+  ],
+  "kg-hakusuikan": [
+   "winter"
+  ],
+  "kg-kirishima-hotel": [
+   "winter"
+  ],
+  "kg-ibusuki-royal": [
+   "winter"
+  ],
+  "saraku": [
+   "winter"
+  ],
+  "nagisa": [
+   "winter"
+  ],
+  "kg500-umeya": [
+   "winter"
+  ],
+  "kg500-yamashita": [
+   "winter"
+  ],
+  "kg500-misonoya": [
+   "winter"
+  ],
+  "kg500-mujaki-amu": [
+   "summer"
+  ],
+  "kg500-theroof": [
+   "autumn"
+  ],
+  "kg500-kazuna": [
+   "summer"
+  ],
+  "kg500-kawatsune": [
+   "summer"
+  ],
+  "kg500-matsujyu": [
+   "summer"
+  ],
+  "kg500-fujii": [
+   "summer"
+  ],
+  "kg500-kiri-onsen": [
+   "winter"
+  ],
+  "kg500-nishida-onsen": [
+   "winter"
+  ],
+  "kg500-miyako-onsen": [
+   "winter"
+  ],
+  "kg500-masago-onsen": [
+   "winter"
+  ],
+  "kg500-kasuga-onsen": [
+   "winter"
+  ],
+  "kg500-takesako-onsen": [
+   "winter"
+  ],
+  "kg500-koorimoto-onsen": [
+   "winter"
+  ],
+  "kg500-kotsuki": [
+   "spring"
+  ],
+  "kg1-sushi-kimiya": [
+   "all"
+  ],
+  "kg1-shirokuma-kohi": [
+   "all"
+  ],
+  "kg1-taketei-tagami": [
+   "all"
+  ],
+  "kg1-gyuchan": [
+   "all"
+  ],
+  "kg1-maruman": [
+   "all"
+  ],
+  "kg1-janbomochi": [
+   "all"
+  ],
+  "kg1-kanmachi": [
+   "all"
+  ],
+  "kg1-kihoumaru": [
+   "all"
+  ],
+  "kg1-unagi-saisyo": [
+   "all"
+  ],
+  "kg1-senmyo": [
+   "all"
+  ],
+  "kg1-yokomura": [
+   "all"
+  ],
+  "kg1-ucchan": [
+   "all"
+  ],
+  "kg1-nagazuki": [
+   "all"
+  ],
+  "kg1-vagabond": [
+   "all"
+  ],
+  "kg1-senganen-saryo": [
+   "all"
+  ],
+  "kg1-mateno": [
+   "all"
+  ],
+  "kg1-akane": [
+   "all"
+  ],
+  "kg1-izumi": [
+   "all"
+  ],
+  "kg1-oshushi": [
+   "all"
+  ],
+  "kg1-kamichiku": [
+   "all"
+  ],
+  "kg1-nanakamado": [
+   "all"
+  ],
+  "kg1-yakushima-yadomeshi": [
+   "all"
+  ],
+  "kg1-kiritsu": [
+   "all"
+  ],
+  "kg1-torikura": [
+   "all"
+  ],
+  "kg1-rintan": [
+   "all"
+  ],
+  "kg1-gyushun": [
+   "all"
+  ],
+  "kg1-automne": [
+   "all"
+  ],
+  "kg1-jamboya": [
+   "all"
+  ],
+  "kg1-ishizue": [
+   "all"
+  ],
+  "kg1-buen": [
+   "all"
+  ],
+  "kg1-sushikotokatsuo": [
+   "all"
+  ],
+  "kg1-satsumajokiya": [
+   "all"
+  ],
+  "kg1-kisetsu-yaku": [
+   "all"
+  ],
+  "kg1-riceman": [
+   "all"
+  ],
+  "kg1-kusunoki": [
+   "all"
+  ],
+  "kg1-zenbeian": [
+   "all"
+  ],
+  "kg1-roppaku": [
+   "all"
+  ],
+  "kg1-okan": [
+   "all"
+  ],
+  "kg1-kurobuta-fukuta": [
+   "all"
+  ],
+  "kg1-egoya": [
+   "all"
+  ],
+  "kg1-gyudo": [
+   "all"
+  ],
+  "kg1-hidemomoya": [
+   "all"
+  ],
+  "kg1-katsuju": [
+   "all"
+  ],
+  "kg1-daloro": [
+   "all"
+  ],
+  "kg1-yokomura-bekkan": [
+   "all"
+  ],
+  "kg1-tsukiyomi": [
+   "spring"
+  ],
+  "kg1-yataimura": [
+   "all"
+  ],
+  "kg1-meizanbori": [
+   "all"
+  ],
+  "kg1-ijinkan": [
+   "all"
+  ],
+  "kg1-amaminosato": [
+   "spring"
+  ],
+  "kg1-kinkowan": [
+   "spring"
+  ],
+  "kg1-waterfront": [
+   "all"
+  ],
+  "kg1-gionnosu": [
+   "spring"
+  ],
+  "kg1-prefmuseum": [
+   "all"
+  ],
+  "kg1-kagomma-onsen": [
+   "winter"
+  ],
+  "kg1-shiroyama-onsen": [
+   "winter"
+  ],
+  "kg1-yoshino-onsen": [
+   "winter"
+  ],
+  "kg1-takeoka-onsen": [
+   "winter"
+  ],
+  "kg1-yakushi-onsen": [
+   "winter"
+  ],
+  "kg1-midorionsen": [
+   "winter"
+  ],
+  "kg1-asakari-onsen": [
+   "winter"
+  ],
+  "kg1-iso-beach": [
+   "summer"
+  ],
+  "kg1-saigo-shuen": [
+   "all"
+  ],
+  "kg1-yokado": [
+   "all"
+  ],
+  "kg1-marinport": [
+   "all"
+  ],
+  "kg1-yojiro": [
+   "spring"
+  ],
+  "kg1-central-market": [
+   "all"
+  ],
+  "kg1-ushijima": [
+   "all"
+  ],
+  "kg1-shirahama": [
+   "winter"
+  ],
+  "kg1-keikokuen": [
+   "winter"
+  ],
+  "kg1-furusato-onsen": [
+   "winter"
+  ],
+  "kg1-tarumizu-icho": [
+   "autumn"
+  ],
+  "kg1-uomidake": [
+   "spring"
+  ],
+  "kg1-kamafuta": [
+   "all"
+  ],
+  "kg1-unagi-onsen": [
+   "winter"
+  ],
+  "kg1-kinpo": [
+   "autumn"
+  ],
+  "kg1-onodake": [
+   "spring"
+  ],
+  "kg1-tsukasaki": [
+   "all"
+  ],
+  "kg1-mizonokuchi": [
+   "all"
+  ],
+  "kg1-arahira": [
+   "all"
+  ],
+  "kg1-kanoya-museum": [
+   "all"
+  ],
+  "kg1-shintoku": [
+   "all"
+  ],
+  "kg1-meijigura": [
+   "all"
+  ],
+  "kg1-shibushi-kusu": [
+   "all"
+  ],
+  "kg1-kawanabe-kusu": [
+   "all"
+  ],
+  "kg1-uenohara": [
+   "spring"
+  ],
+  "kg1-myoken": [
+   "autumn"
+  ],
+  "kg1-shiobitashi": [
+   "winter"
+  ],
+  "kg1-gamo-kusu": [
+   "all"
+  ],
+  "kg1-kareigawa": [
+   "all"
+  ],
+  "kg1-kurozu": [
+   "all"
+  ],
+  "kg1-imuta": [
+   "spring"
+  ],
+  "kg1-nitta": [
+   "spring"
+  ],
+  "kg1-ryumonji": [
+   "autumn"
+  ],
+  "kg1-ushinoura": [
+   "summer"
+  ],
+  "kg1-inukai": [
+   "summer"
+  ],
+  "kg1-yuon-onsen": [
+   "winter"
+  ],
+  "kg1-kurino-onsen": [
+   "autumn"
+  ],
+  "kg1-shinmoeso": [
+   "autumn"
+  ],
+  "kg1-yamakataya-shokudo": [
+   "all"
+  ]
+ }
+}
