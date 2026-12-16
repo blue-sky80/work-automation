@@ -1202,6 +1202,22 @@
         "12km를 넘는 편도 장거리(공항·린퉁 병마용 방면 등)는 12km 초과 구간에 기본운임 50% 공차 할증(주간 3.0위안/km, 야간 3.45위안/km)이 자동으로 붙고 고속도로 통행료는 승객 부담입니다. 미터기를 켜지 않거나 합승·부당 요금을 요구하면 승차 전 거절하고, 이미 탑승했다면 하차 전 번호판(陕A·...)과 차내 감독 QR을 찍어 12328(교통운수)·12345로 신고할 수 있습니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-taxi/index.html"
+    },
+    {
+      "id": "g-bmy-tips",
+      "lang": "ko",
+      "country": "cn",
+      "title": "병마용 현장 편의시설 — 무료 짐보관·5위안 카트·오디오가이드·리산원 셔틀",
+      "og_title": "병마용 현장 편의시설 — 무료 짐보관·5위안 카트·오디오가이드·리산원 셔틀 | 필드노트",
+      "desc": "병마용 매표소 뒤 무료 짐보관 규정, 1·2차 전동카트(5·15위안), 공식 해설·오디오가이드 요금, 유모차·휠체어 대여, 동문 영수증 출력까지 현장 동선대로 정리했습니다.",
+      "tag": "관광·명소",
+      "published": "2026-12-16",
+      "paras": [
+        "매표소 동쪽 LED 전광판 뒤 무료 유인 짐보관소가 있습니다. 보안검색을 통과한 일반 가방만 맡길 수 있고 현금·여권·전자기기·보조배터리·음식·음료는 보관 불가입니다.",
+        "1차 검표문 안쪽 동쪽에서 2차 검표구까지 전동카트 5위안(도보 10~15분), 리산원 내부 전동카트는 15위안입니다. 병마용↔리산원(동차마 전시관) 셔틀버스는 무료예요.",
+        "공식 오디오가이드(약 30위안)와 공식 해설(1~5인 중국어 300위안·외국어 500위안)은 1호갱 안내데스크에서 신청합니다. 출장 영수증은 당일 09:00~17:30 동문 출구 단말기에서 여권으로 뽑을 수 있습니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-bmy-tips/"
     }
   ],
   "en-cn": [
@@ -2269,6 +2285,22 @@
         "One-way rides over 12 km — the airport, the Terracotta Warriors at Lintong — add a 50% empty-run surcharge on the distance beyond 12 km (daytime ¥3.0/km, 23:00–06:00 ¥3.45/km), and motorway tolls are on the passenger. If the meter is not started, or the driver wants to share the car or a fixed price, get out before you move; if you are already moving, photograph the licence plate (陕A…) and the supervision QR on the dashboard and report it on 12328 (transport) or 12345."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-taxi/index.html"
+    },
+    {
+      "id": "g-bmy-tips",
+      "lang": "en",
+      "country": "cn",
+      "title": "Terracotta Warriors On-Site Tips — Free Luggage Desk, ¥5 Carts, Audio Guides & Free Shuttle",
+      "og_title": "Terracotta Warriors On-Site Tips — Free Luggage Desk, ¥5 Carts, Audio Guides & Free Shuttle | Field Note",
+      "desc": "Exact on-site logistics at the Terracotta Army Museum: free bag drop rules, ¥5/¥15 electric carts, official audio guide & tour rates, strollers, and Lishan Garden shuttle.",
+      "tag": "Sights",
+      "published": "2026-12-16",
+      "paras": [
+        "Free manual luggage storage sits east of the ticket hall behind the LED wall (after security). Passports, cash, electronics, power banks, food, and drinks are not accepted.",
+        "Electric carts cost ¥5 inside the first gate (saves a 10–15 min walk) and ¥15 inside Lishan Garden. The shuttle bus linking the pits and Lishan Garden (Bronze Chariots) is free.",
+        "Rent audio guides (~¥30) or official guides (¥300 CN / ¥500 foreign language for 1–5 people) at the Pit 1 desk. Keep your passport handy—there are 3 ticket checks."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-bmy-tips/"
     }
   ],
   "ko-jp": [
