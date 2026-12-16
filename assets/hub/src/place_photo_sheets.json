@@ -251,298 +251,333 @@
   "rows": 3,
   "sheet": "kg-04.jpg"
  },
- "kg-kirishima-hotel": {
+ "kg-centerrace-tenmonkan": {
   "col": 0,
   "cols": 3,
   "row": 0,
+  "rows": 3,
+  "sheet": "kg-05.jpg"
+ },
+ "kg-frespo-jungle": {
+  "col": 1,
+  "cols": 3,
+  "row": 0,
+  "rows": 3,
+  "sheet": "kg-05.jpg"
+ },
+ "kg-kamoike-park": {
+  "col": 2,
+  "cols": 3,
+  "row": 0,
+  "rows": 3,
+  "sheet": "kg-05.jpg"
+ },
+ "kg-kirishima-hotel": {
+  "col": 0,
+  "cols": 3,
+  "row": 1,
+  "rows": 3,
+  "sheet": "kg-05.jpg"
+ },
+ "kg-kuroiwa-honten": {
+  "col": 1,
+  "cols": 3,
+  "row": 1,
   "rows": 3,
   "sheet": "kg-05.jpg"
  },
  "kg-mujaki": {
-  "col": 1,
+  "col": 2,
   "cols": 3,
-  "row": 0,
+  "row": 1,
   "rows": 3,
   "sheet": "kg-05.jpg"
  },
  "kg-shiroyama-hotel": {
-  "col": 2,
+  "col": 0,
   "cols": 3,
-  "row": 0,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-05.jpg"
  },
  "kg-solaria": {
-  "col": 0,
+  "col": 1,
   "cols": 3,
-  "row": 1,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-05.jpg"
  },
  "kg-starbucks-senganen": {
-  "col": 1,
-  "cols": 3,
-  "row": 1,
-  "rows": 3,
-  "sheet": "kg-05.jpg"
- },
- "kurokami": {
-  "col": 2,
-  "cols": 3,
-  "row": 1,
-  "rows": 3,
-  "sheet": "kg-05.jpg"
- },
- "makurazaki": {
-  "col": 0,
-  "cols": 3,
-  "row": 2,
-  "rows": 3,
-  "sheet": "kg-05.jpg"
- },
- "mangrove": {
-  "col": 1,
-  "cols": 3,
-  "row": 2,
-  "rows": 3,
-  "sheet": "kg-05.jpg"
- },
- "maruo": {
   "col": 2,
   "cols": 3,
   "row": 2,
   "rows": 3,
   "sheet": "kg-05.jpg"
  },
- "michisakura": {
+ "kg-tempozan-park": {
   "col": 0,
   "cols": 3,
   "row": 0,
+  "rows": 3,
+  "sheet": "kg-06.jpg"
+ },
+ "kurokami": {
+  "col": 1,
+  "cols": 3,
+  "row": 0,
+  "rows": 3,
+  "sheet": "kg-06.jpg"
+ },
+ "makurazaki": {
+  "col": 2,
+  "cols": 3,
+  "row": 0,
+  "rows": 3,
+  "sheet": "kg-06.jpg"
+ },
+ "mangrove": {
+  "col": 0,
+  "cols": 3,
+  "row": 1,
+  "rows": 3,
+  "sheet": "kg-06.jpg"
+ },
+ "maruo": {
+  "col": 1,
+  "cols": 3,
+  "row": 1,
+  "rows": 3,
+  "sheet": "kg-06.jpg"
+ },
+ "michisakura": {
+  "col": 2,
+  "cols": 3,
+  "row": 1,
   "rows": 3,
   "sheet": "kg-06.jpg"
  },
  "miyama": {
-  "col": 1,
+  "col": 0,
   "cols": 3,
-  "row": 0,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-06.jpg"
  },
  "nagasakibana": {
-  "col": 2,
+  "col": 1,
   "cols": 3,
-  "row": 0,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-06.jpg"
  },
  "nagata": {
-  "col": 0,
+  "col": 2,
   "cols": 3,
-  "row": 1,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-06.jpg"
  },
  "nagisa": {
-  "col": 1,
-  "cols": 3,
-  "row": 1,
-  "rows": 3,
-  "sheet": "kg-06.jpg"
- },
- "nishioyama": {
-  "col": 2,
-  "cols": 3,
-  "row": 1,
-  "rows": 3,
-  "sheet": "kg-06.jpg"
- },
- "ogawa": {
-  "col": 0,
-  "cols": 3,
-  "row": 2,
-  "rows": 3,
-  "sheet": "kg-06.jpg"
- },
- "ohko": {
-  "col": 1,
-  "cols": 3,
-  "row": 2,
-  "rows": 3,
-  "sheet": "kg-06.jpg"
- },
- "onami": {
-  "col": 2,
-  "cols": 3,
-  "row": 2,
-  "rows": 3,
-  "sheet": "kg-06.jpg"
- },
- "onoaida": {
   "col": 0,
   "cols": 3,
   "row": 0,
+  "rows": 3,
+  "sheet": "kg-07.jpg"
+ },
+ "nishioyama": {
+  "col": 1,
+  "cols": 3,
+  "row": 0,
+  "rows": 3,
+  "sheet": "kg-07.jpg"
+ },
+ "ogawa": {
+  "col": 2,
+  "cols": 3,
+  "row": 0,
+  "rows": 3,
+  "sheet": "kg-07.jpg"
+ },
+ "ohko": {
+  "col": 0,
+  "cols": 3,
+  "row": 1,
+  "rows": 3,
+  "sheet": "kg-07.jpg"
+ },
+ "onami": {
+  "col": 1,
+  "cols": 3,
+  "row": 1,
+  "rows": 3,
+  "sheet": "kg-07.jpg"
+ },
+ "onoaida": {
+  "col": 2,
+  "cols": 3,
+  "row": 1,
   "rows": 3,
   "sheet": "kg-07.jpg"
  },
  "reimeikan": {
-  "col": 1,
+  "col": 0,
   "cols": 3,
-  "row": 0,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-07.jpg"
  },
  "saigo": {
-  "col": 2,
+  "col": 1,
   "cols": 3,
-  "row": 0,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-07.jpg"
  },
  "saigodokutsu": {
-  "col": 0,
+  "col": 2,
   "cols": 3,
-  "row": 1,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-07.jpg"
  },
  "saraku": {
-  "col": 1,
-  "cols": 3,
-  "row": 1,
-  "rows": 3,
-  "sheet": "kg-07.jpg"
- },
- "sata": {
-  "col": 2,
-  "cols": 3,
-  "row": 1,
-  "rows": 3,
-  "sheet": "kg-07.jpg"
- },
- "senganen": {
-  "col": 0,
-  "cols": 3,
-  "row": 2,
-  "rows": 3,
-  "sheet": "kg-07.jpg"
- },
- "shinwa": {
-  "col": 1,
-  "cols": 3,
-  "row": 2,
-  "rows": 3,
-  "sheet": "kg-07.jpg"
- },
- "shiratani": {
-  "col": 2,
-  "cols": 3,
-  "row": 2,
-  "rows": 3,
-  "sheet": "kg-07.jpg"
- },
- "shiroyama": {
   "col": 0,
   "cols": 3,
   "row": 0,
+  "rows": 3,
+  "sheet": "kg-08.jpg"
+ },
+ "sata": {
+  "col": 1,
+  "cols": 3,
+  "row": 0,
+  "rows": 3,
+  "sheet": "kg-08.jpg"
+ },
+ "senganen": {
+  "col": 2,
+  "cols": 3,
+  "row": 0,
+  "rows": 3,
+  "sheet": "kg-08.jpg"
+ },
+ "shinwa": {
+  "col": 0,
+  "cols": 3,
+  "row": 1,
+  "rows": 3,
+  "sheet": "kg-08.jpg"
+ },
+ "shiratani": {
+  "col": 1,
+  "cols": 3,
+  "row": 1,
+  "rows": 3,
+  "sheet": "kg-08.jpg"
+ },
+ "shiroyama": {
+  "col": 2,
+  "cols": 3,
+  "row": 1,
   "rows": 3,
   "sheet": "kg-08.jpg"
  },
  "sogi": {
-  "col": 1,
+  "col": 0,
   "cols": 3,
-  "row": 0,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-08.jpg"
  },
  "takachiho": {
-  "col": 2,
+  "col": 1,
   "cols": 3,
-  "row": 0,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-08.jpg"
  },
  "takachihogawara": {
-  "col": 0,
+  "col": 2,
   "cols": 3,
-  "row": 1,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-08.jpg"
  },
  "tenmonkan": {
-  "col": 1,
-  "cols": 3,
-  "row": 1,
-  "rows": 3,
-  "sheet": "kg-08.jpg"
- },
- "terukuni": {
-  "col": 2,
-  "cols": 3,
-  "row": 1,
-  "rows": 3,
-  "sheet": "kg-08.jpg"
- },
- "tnsc": {
-  "col": 0,
-  "cols": 3,
-  "row": 2,
-  "rows": 3,
-  "sheet": "kg-08.jpg"
- },
- "tosenkyo": {
-  "col": 1,
-  "cols": 3,
-  "row": 2,
-  "rows": 3,
-  "sheet": "kg-08.jpg"
- },
- "tsurumaru": {
-  "col": 2,
-  "cols": 3,
-  "row": 2,
-  "rows": 3,
-  "sheet": "kg-08.jpg"
- },
- "uchinoura": {
   "col": 0,
   "cols": 3,
   "row": 0,
+  "rows": 3,
+  "sheet": "kg-09.jpg"
+ },
+ "terukuni": {
+  "col": 1,
+  "cols": 3,
+  "row": 0,
+  "rows": 3,
+  "sheet": "kg-09.jpg"
+ },
+ "tnsc": {
+  "col": 2,
+  "cols": 3,
+  "row": 0,
+  "rows": 3,
+  "sheet": "kg-09.jpg"
+ },
+ "tosenkyo": {
+  "col": 0,
+  "cols": 3,
+  "row": 1,
+  "rows": 3,
+  "sheet": "kg-09.jpg"
+ },
+ "tsurumaru": {
+  "col": 1,
+  "cols": 3,
+  "row": 1,
+  "rows": 3,
+  "sheet": "kg-09.jpg"
+ },
+ "uchinoura": {
+  "col": 2,
+  "cols": 3,
+  "row": 1,
   "rows": 3,
   "sheet": "kg-09.jpg"
  },
  "visitor": {
-  "col": 1,
+  "col": 0,
   "cols": 3,
-  "row": 0,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-09.jpg"
  },
  "xavier": {
-  "col": 2,
+  "col": 1,
   "cols": 3,
-  "row": 0,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-09.jpg"
  },
  "yakusugimuseum": {
-  "col": 0,
+  "col": 2,
   "cols": 3,
-  "row": 1,
+  "row": 2,
   "rows": 3,
   "sheet": "kg-09.jpg"
  },
  "yoshino": {
-  "col": 1,
+  "col": 0,
   "cols": 3,
-  "row": 1,
+  "row": 0,
   "rows": 3,
-  "sheet": "kg-09.jpg"
+  "sheet": "kg-10.jpg"
  },
  "yunohira": {
-  "col": 2,
+  "col": 1,
   "cols": 3,
-  "row": 1,
+  "row": 0,
   "rows": 3,
-  "sheet": "kg-09.jpg"
+  "sheet": "kg-10.jpg"
  }
 }
