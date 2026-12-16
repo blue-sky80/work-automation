@@ -11,7 +11,7 @@ and the data block differ, so the form is literally identical everywhere.
 
 Run:  python3 scripts/build_hub_pages.py
 """
-import json, os, re, html, hashlib
+import json, os, re, html, hashlib, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -86,6 +86,18 @@ def load(lang, country):
         return json.load(f)
 
 
+def load_sheets():
+    """미니앱용 장소 사진 접촉판 배치 — build_place_photo_sheets.py 가 만든 표"""
+    p = os.path.join(ROOT, "assets", "hub", "src", "place_photo_sheets.json")
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+SHEETS = load_sheets()
+
+
 def noscript(d, L):
     places = [p for p in d["places"]]
     by_city = {}
@@ -144,6 +156,15 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
             for im in imgs:
                 im["file"] = "map/" + os.path.basename(im["file"])
             c["map"] = {"img": imgs}
+        # 장소 사진도 사이트 주소 대신 미니앱 폴더의 상대 경로로 (mini-apps/global-hub/img/places/)
+        # 앱은 폴더 파일을 80개까지만 올려서, 장소 사진은 9칸짜리 접촉판(sheet) 한 칸을 잘라 쓴다.
+        for p in d["places"]:
+            if (p.get("img") or "").startswith("/assets/hub/img/"):
+                sh = SHEETS.get(p["id"])
+                if sh:
+                    p["imgSheet"] = {"f": "img/places/" + sh["sheet"], "c": sh["col"],
+                                     "r": sh["row"], "cols": sh["cols"], "rows": sh["rows"]}
+                    p.pop("img", None)
         payload = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         css = open(os.path.join(ROOT, "assets", "hub", "hub.css"), encoding="utf-8").read()
         js = open(os.path.join(ROOT, "assets", "hub", "hub.js"), encoding="utf-8").read()
@@ -167,6 +188,13 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
             for im in imgs:
                 im["file"] = "map/" + os.path.basename(im["file"])
             c["map"] = {"img": imgs}
+        for p in od["places"]:
+            if (p.get("img") or "").startswith("/assets/hub/img/"):
+                sh = SHEETS.get(p["id"])
+                if sh:
+                    p["imgSheet"] = {"f": "img/places/" + sh["sheet"], "c": sh["col"],
+                                     "r": sh["row"], "cols": sh["cols"], "rows": sh["rows"]}
+                    p.pop("img", None)
     op = json.dumps(od, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     b = {"lang": lang, "country": country, "city": default_city, "routes": routes, "site": SITE,
          "manual": True, "planner2": True}
@@ -311,6 +339,17 @@ def main():
         with open(d, "w", encoding="utf-8") as f:
             f.write(page("ko", "cn", mini=True, mini_title=merged_title))
         written.append((d, os.path.getsize(d)))
+        # 장소 사진도 앱 안에서 뜨도록 접촉판(sheet)을 미니앱 폴더로 복사한다
+        src_img = os.path.join(ROOT, "assets", "hub", "img", "places", "kg", "sheets")
+        if os.path.isdir(src_img):
+            dst_img = os.path.join(mini, "img", "places")
+            os.makedirs(dst_img, exist_ok=True)
+            n = 0
+            for name in sorted(os.listdir(src_img)):
+                if name.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                    shutil.copy2(os.path.join(src_img, name), os.path.join(dst_img, name))
+                    n += 1
+            print(f"{dst_img}  {n} photo sheets")
     for p, n in written:
         print(f"{p}  {n//1024}KB")
 
