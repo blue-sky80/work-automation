@@ -1249,7 +1249,7 @@
         "언어는 한국어·영어 등 다국어를 지원하지만 작은 골목 식당이나 상가 지점은 중국어 간체자로 검색해야 정확합니다. 예약 내역이나 지도에서 한자 이름을 복사해 붙여 넣고, 같은 이름의 다른 지점이 많으므로 구(区) 이름과 핀 주변 도로를 꼭 대조하세요.",
         "대중교통 탭에서는 지하철 환승역·요금·도착 예정 시각은 물론 내려야 할 출구 번호(Exit)와 실시간 버스 위치, 하차 알림(Get-off reminder)까지 확인할 수 있습니다. 2026년 하반기부터는 한국(+82) 등 65개국 번호 로그인과 알리페이·위챗페이 결제를 통한 택시 다중 호출(Ride)도 지원하니 출국 전 오프라인 지도를 내려두고 가면 든든합니다."
       ],
-      "page": "../../apps/china/xian-shanghai/guides/g-amap/"
+      "page": "apps/china/xian-shanghai/guides/g-amap/index.html"
     }
   ],
   "en-cn": [
@@ -2364,7 +2364,7 @@
         "While menus and major landmarks appear in English, smaller restaurants and local shops are best searched by pasting their Chinese name or street address. Always verify the district (区) and surrounding streets around the pin before setting off.",
         "Transit directions show exact metro lines, transfer stations, fares, exit numbers, live bus tracking, and a get-off reminder before your stop. Since August 2026, AMap Global also supports sign-in with mobile numbers from 65 countries and regions so you can hail rides across operators and pay via Alipay or WeChat Pay."
       ],
-      "page": "../../../apps/china/xian-shanghai/guides/g-amap/"
+      "page": "en/apps/china/xian-shanghai/guides/g-amap/index.html"
     }
   ],
   "ko-jp": [
