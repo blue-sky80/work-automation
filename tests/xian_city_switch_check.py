@@ -23,7 +23,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = Path("/workspace/repo")
 PORT = 8777
-BASE = f"http://127.0.0.1:{PORT}/apps/china/xian-shanghai/"
+BASE = f"http://127.0.0.1:{PORT}/apps/global/"
 
 CITIES = [("xian", "시안"), ("sh", "상하이"), ("qd", "칭다오"), ("yt", "옌타이")]
 

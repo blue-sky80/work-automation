@@ -34,10 +34,10 @@ PROMO = "https://airalo.pxf.io/c/8439579/2071037/15608"
 
 DATA = ["ko-cn", "ko-jp", "en-cn", "en-jp"]
 PAGES = [
-    ("/apps/china/xian-shanghai/", "ko", "cn"),
-    ("/apps/japan/kagoshima/", "ko", "jp"),
-    ("/en/apps/china/xian-shanghai/", "en", "cn"),
-    ("/en/apps/japan/kagoshima/", "en", "jp"),
+    ("/apps/global/", "ko", "cn"),
+    ("/apps/global/?c=jp", "ko", "jp"),
+    ("/en/apps/global/", "en", "cn"),
+    ("/en/apps/global/?c=jp", "en", "jp"),
 ]
 GUIDE_PAGES = [
     "apps/china/xian-shanghai/guides/g-esim/index.html",

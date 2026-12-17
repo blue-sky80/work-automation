@@ -6,8 +6,9 @@
     python3 scripts/build_guide_pages.py --site-root . --date 2026-12-09
 
 하는 일
-  1. apps/china/xian-shanghai/index.html  → apps/china/xian-shanghai/guides/{id}/index.html (38편)
-  2. apps/japan/kagoshima/index.html      → apps/japan/kagoshima/guides/{id}/index.html (13편)
+  1. (허브 데이터) → apps/china/xian-shanghai/guides/{id}/index.html (중국 77편)
+     가이드 주소는 2026-12-17 허브 통합 뒤에도 그대로 둔다(색인된 URL 보호).
+  2. (허브 데이터) → apps/japan/kagoshima/guides/{id}/index.html (가고시마 14편)
   3. 각 지역 guides/index.html 목록 페이지
   4. about/index.html · privacy/index.html
   5. sitemap.xml (대문·앱 목록·두 허브·두 가이드 목록·전체 가이드·소개·개인정보)
@@ -47,8 +48,11 @@ REGIONS = [
         "name": "중국",
         "short": "중국",
         "han": "西安 上海 青岛 烟台",
-        "hub_title": "중국 여행·출장 허브",
-        "hub_desc": "시안·상하이·칭다오·옌타이 371곳 — 환율·알리페이 수수료 계산, 티켓·체험, 체크리스트, 코스 플래너, 번호 핀 동선 지도",
+        "hub_title": "중국·일본 여행·출장 허브",
+        # 2026-12-17 통합: 허브 본체는 /apps/global/ 하나이고, 일본은 그 안의 ?c=jp 화면이다.
+        # 가이드 페이지 자체의 주소(dir)는 그대로 두어 이미 색인된 186개 URL이 흔들리지 않게 한다.
+        "hub": "apps/global",
+        "hub_country": "cn",
         "seal": "西安<br>手帖",
         "seal_text": "西安手帖",
         "source": "static",
@@ -59,8 +63,9 @@ REGIONS = [
         "name": "가고시마",
         "short": "일본",
         "han": "鹿児島",
-        "hub_title": "가고시마 여행·출장 허브",
-        "hub_desc": "엔화 환율·경비 계산, 티켓·패스, 체크리스트, 코스 플래너, 동선 지도",
+        "hub_title": "중국·일본 여행·출장 허브",
+        "hub": "apps/global",
+        "hub_country": "jp",
         "seal": "鹿児島<br>旅帖",
         "seal_text": "鹿児島旅帖",
         "source": "static",
@@ -779,8 +784,7 @@ def hreflang_block(url: str) -> str:
         f"{SITE}/apps/": f"{SITE}/en/apps/",
         f"{SITE}/about/": f"{SITE}/en/about/",
         f"{SITE}/privacy/": f"{SITE}/en/privacy/",
-        f"{SITE}/apps/china/xian-shanghai/": f"{SITE}/en/apps/china/xian-shanghai/",
-        f"{SITE}/apps/japan/kagoshima/": f"{SITE}/en/apps/japan/kagoshima/",
+        f"{SITE}/apps/global/": f"{SITE}/en/apps/global/",
     }
     en = pairs.get(url)
     if not en:
@@ -848,8 +852,8 @@ def nav_block(current: str = "", guides_href: str = "../") -> str:
         f'<a class="brand" href="{SITE}/"><span class="seal" aria-hidden="true">田<br>帖</span>필드노트</a>'
         '<nav class="nav" aria-label="사이트 이동">'
         + item(f"{SITE}/", "대문", "home")
-        + item(f"{SITE}/apps/china/xian-shanghai/", "중국 허브", "china")
-        + item(f"{SITE}/apps/japan/kagoshima/", "일본 허브", "japan")
+        + item(f"{SITE}/apps/global/", "중국 허브", "china")
+        + item(f"{SITE}/apps/global/?c=jp", "일본 허브", "japan")
         + item(guides_href, "가이드 목록", "guides")
         + f'<a href="{SITE}/en/" hreflang="en" lang="en" style="margin-left:6px">🇺🇸 English</a>'
         + "</nav></div></header>"
@@ -928,6 +932,17 @@ def page(title: str, description: str, canonical: str, body: str, ld: list, **he
 # 개별 가이드 페이지
 # ---------------------------------------------------------------------------
 
+def hub_url(region: dict) -> str:
+    """허브의 정식 주소 — 통합 후에는 나라가 달라도 한 주소다."""
+    return f"{SITE}/{region['hub']}/"
+
+
+def hub_link(region: dict) -> str:
+    """사람이 누르는 링크 — 일본 가이드에서 나가면 일본 화면으로 열린다."""
+    q = "" if region.get("hub_country", "cn") == "cn" else "?c=" + region["hub_country"]
+    return f"{SITE}/{region['hub']}/{q}"
+
+
 def guide_url(region: dict, gid: str) -> str:
     return f"{SITE}/{region['dir']}/guides/{gid}/"
 
@@ -991,7 +1006,7 @@ def build_guide_page(
     crumbs = (
         '<nav class="crumb" aria-label="위치">'
         f'<a href="{SITE}/">대문</a><span class="sep">›</span>'
-        f'<a href="{SITE}/{region["dir"]}/">{esc(region["hub_title"])}</a><span class="sep">›</span>'
+        f'<a href="{hub_link(region)}">{esc(region["hub_title"])}</a><span class="sep">›</span>'
         '<a href="../">가이드 목록</a><span class="sep">›</span>'
         f"<span>{esc(clip(h1, 40))}</span></nav>"
     )
@@ -1024,7 +1039,7 @@ def build_guide_page(
         + f"<p>{esc(region['hub_title'])}에서 환율 계산, 티켓·체험, 체크리스트, 코스 플래너, 번호 핀 동선 지도를 "
         "한 화면에서 쓸 수 있습니다.</p>"
         + '<div class="btns">'
-        + f'<a class="btn" href="{SITE}/{region["dir"]}/">{esc(region["name"])} 허브 열기 →</a>'
+        + f'<a class="btn" href="{hub_link(region)}">{esc(region["name"])} 허브 열기 →</a>'
         + '<a class="btn ghost" href="../">가이드 전체 목록</a>'
         + f'<a class="btn ghost" href="{SITE}/{cross["dir"]}/guides/">{esc(cross["name"])} 가이드</a>'
         + "</div></section>"
@@ -1049,7 +1064,7 @@ def build_guide_page(
         "isPartOf": {
             "@type": "WebSite",
             "name": region["hub_title"],
-            "url": f"{SITE}/{region['dir']}/",
+            "url": hub_url(region),
         },
     }
     crumb_ld = {
@@ -1057,7 +1072,7 @@ def build_guide_page(
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "대문", "item": f"{SITE}/"},
-            {"@type": "ListItem", "position": 2, "name": region["hub_title"], "item": f"{SITE}/{region['dir']}/"},
+            {"@type": "ListItem", "position": 2, "name": region["hub_title"], "item": hub_url(region)},
             {"@type": "ListItem", "position": 3, "name": "가이드 목록", "item": f"{SITE}/{region['dir']}/guides/"},
             {"@type": "ListItem", "position": 4, "name": h1, "item": url},
         ],
@@ -1129,7 +1144,7 @@ def build_index_page(region: dict, guides: list[dict]) -> str:
         + '<h2 id="cta-h">도구와 함께 쓰기</h2>'
         + "<p>환율·수수료 계산, 티켓·체험, 체크리스트, 코스 플래너, 동선 지도는 허브에서 바로 쓸 수 있습니다.</p>"
         + '<div class="btns">'
-        + f'<a class="btn" href="{SITE}/{region["dir"]}/">{esc(region["name"])} 허브 열기 →</a>'
+        + f'<a class="btn" href="{hub_link(region)}">{esc(region["name"])} 허브 열기 →</a>'
         + f'<a class="btn ghost" href="{SITE}/{cross["dir"]}/guides/">{esc(cross["name"])} 가이드 목록</a>'
         + "</div></section>"
         + "</main>"
@@ -1144,7 +1159,7 @@ def build_index_page(region: dict, guides: list[dict]) -> str:
             "url": url,
             "description": desc,
             "inLanguage": "ko-KR",
-            "isPartOf": {"@type": "WebSite", "name": region["hub_title"], "url": f"{SITE}/{region['dir']}/"},
+            "isPartOf": {"@type": "WebSite", "name": region["hub_title"], "url": hub_url(region)},
             "hasPart": [
                 {"@type": "Article", "headline": g["title"], "url": guide_url(region, g["id"])} for g in guides
             ],
@@ -1158,7 +1173,7 @@ def build_index_page(region: dict, guides: list[dict]) -> str:
                     "@type": "ListItem",
                     "position": 2,
                     "name": region["hub_title"],
-                    "item": f"{SITE}/{region['dir']}/",
+                    "item": hub_url(region),
                 },
                 {"@type": "ListItem", "position": 3, "name": "가이드 목록", "item": url},
             ],
@@ -1245,8 +1260,8 @@ ABOUT_BODY = """
     경우에만 답을 드립니다. 제보가 반영되면 해당 글의 확인 날짜를 갱신합니다.</p>
   <div class="box">
     <p style="margin:0 0 8px"><b>바로 가기</b></p>
-    <p style="margin:0"><a href="https://opennoteworks.com/apps/china/xian-shanghai/">중국 허브</a> ·
-      <a href="https://opennoteworks.com/apps/japan/kagoshima/">가고시마 허브</a> ·
+    <p style="margin:0"><a href="https://opennoteworks.com/apps/global/">중국 허브</a> ·
+      <a href="https://opennoteworks.com/apps/global/?c=jp">가고시마 허브</a> ·
       <a href="https://opennoteworks.com/apps/china/xian-shanghai/guides/">중국 가이드 CN_GUIDES편</a> ·
       <a href="https://opennoteworks.com/apps/japan/kagoshima/guides/">가고시마 가이드 JP_GUIDES편</a></p>
   </div>
@@ -1309,9 +1324,9 @@ PRIVACY_BODY = """
     열람·삭제 요청은 각 허브의 <b>비공개 제보함</b>으로 보내 주세요.</p>
   <div class="box">
     <p style="margin:0 0 8px"><b>문의·제보 창구</b></p>
-    <p style="margin:0"><a href="https://opennoteworks.com/apps/china/xian-shanghai/">중국 허브</a>
+    <p style="margin:0"><a href="https://opennoteworks.com/apps/global/">중국 허브</a>
       (하단 💬 비공개 의견·오류 제보) ·
-      <a href="https://opennoteworks.com/apps/japan/kagoshima/">가고시마 허브</a>
+      <a href="https://opennoteworks.com/apps/global/?c=jp">가고시마 허브</a>
       (하단 💬 비공개 의견·오류 제보)</p>
     <p style="margin:8px 0 0">운영: 필드노트 · Field Note — <a href="https://opennoteworks.com/">opennoteworks.com</a></p>
   </div>
@@ -1426,21 +1441,24 @@ def build_sitemap(regions: list[dict], today: str, guide_counts: dict[str, int],
         (f"{SITE}/about/", today, "monthly", "0.5"),
         (f"{SITE}/privacy/", today, "monthly", "0.4"),
     ]
+    # 허브 본체는 언어당 하나 — 두 나라가 한 페이지에 있으므로 주소도 하나만 넣는다.
+    entries.append((f"{SITE}/apps/global/", today, "daily", "0.9"))
     for region in regions:
-        entries.append((f"{SITE}/{region['dir']}/", today, "daily", "0.9"))
         entries.append((f"{SITE}/{region['dir']}/guides/", today, "daily", "0.8"))
         for g in region["guides"]:
             entries.append((guide_url(region, g["id"]), g["date_published"], "weekly", "0.7"))
 
-    # 영어 페이지 — en/ 아래 모든 index.html (대문·앱·허브·가이드 개별 페이지)
+    # 영어 페이지 — en/ 아래 모든 index.html (대문·앱·허브·가이드 개별 페이지).
+    # 통합으로 리다이렉트 표지판이 된 옛 허브 주소는 색인 대상에서 뺀다(중복 색인 방지).
+    redirect_stubs = {"/en/apps/china/xian-shanghai", "/en/apps/japan/kagoshima"}
     en_root = (root or Path(".")) / "en"
     if en_root.is_dir():
         for page in sorted(en_root.rglob("index.html")):
             rel = "/" + page.parent.relative_to(en_root.parent).as_posix()
-            if "unified-draft" in rel:
-                continue      # the draft address only redirects to the live hub now
+            if "unified-draft" in rel or rel in redirect_stubs:
+                continue      # 표지판 페이지만 있는 주소는 사이트맵에 넣지 않는다
             loc = f"{SITE}{rel}/"
-            hub = rel in ("/en/apps/china/xian-shanghai", "/en/apps/japan/kagoshima")
+            hub = rel == "/en/apps/global"
             freq = "daily" if hub or rel in ("/en", "/en/apps") else "weekly"
             prio = "0.9" if rel == "/en" else ("0.8" if hub or rel == "/en/apps" else "0.7")
             entries.append((loc, today, freq, prio))
@@ -1538,6 +1556,12 @@ def main(argv: list[str] | None = None) -> int:
         (root / "privacy").mkdir(parents=True, exist_ok=True)
         (root / "privacy" / "index.html").write_text(build_privacy_page(), encoding="utf-8")
         (root / "sitemap.xml").write_text(build_sitemap(regions, today, counts, root), encoding="utf-8")
+        # 대문·앱 목록의 장소·가이드 수와 허브 링크도 같은 데이터로 맞춘다(손으로 적은 숫자 방지)
+        try:
+            import sync_front_pages  # 같은 scripts/ 폴더
+            sync_front_pages.main([])
+        except Exception as exc:  # noqa: BLE001 — 숫자 동기화가 실패해도 페이지 생성은 끝낸다
+            print(f"  ! 대문 숫자 동기화 실패: {exc}", file=sys.stderr)
 
     if not args.quiet:
         print(f"site root: {root}")

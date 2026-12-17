@@ -41,7 +41,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "map-pinch"
 PORT = 8902
-PAGE = "/apps/china/xian-shanghai/?t=6&v=2"
+PAGE = "/apps/global/?t=6&v=2"
 PNG = bytes.fromhex(
     "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
     "1f15c4890000000d49444154789c636000000002000001e221bc330000000049454e44ae426082"

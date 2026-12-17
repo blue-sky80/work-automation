@@ -44,8 +44,8 @@ PNG = bytes.fromhex(
     "1f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082"
 )
 PAGES = [
-    ("ko", "/apps/china/xian-shanghai/", (1280, 1000)),
-    ("en", "/en/apps/japan/kagoshima/", (390, 844)),
+    ("ko", "/apps/global/", (1280, 1000)),
+    ("en", "/en/apps/global/?c=jp", (390, 844)),
 ]
 TXT = {
     "ko": {"add": "담기", "on": "있음", "start": "출발", "undo": "되돌리기", "rec": "추천", "empty": "아직 담은 곳이 없습니다"},
@@ -140,7 +140,7 @@ def run_page(browser, base, lang, path, size):
     page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
 
     # ① 티켓 탭에서 네 곳 담기 — 목록은 카테고리별로 접혀 있으니 모두 펼친 뒤 고른다
-    page.goto(base + path + "?t=4&v=2", wait_until="load")
+    page.goto(base + path + ("&" if "?" in path else "?") + "t=4&v=2", wait_until="load")
     page.wait_for_selector("#spotList details.spot-group", timeout=25000)
     page.wait_for_timeout(500)
     page.click("#grpBtns [data-grp=open]")
@@ -160,7 +160,7 @@ def run_page(browser, base, lang, path, size):
     check("4" in bar, f"[{tag}] 고른 곳 바 {bar[:60]!r}")
 
     # ② 지도: 핀·지도 밖에서 고르기·번호
-    page.goto(base + path + "?t=6&v=2", wait_until="load")
+    page.goto(base + path + ("&" if "?" in path else "?") + "t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpChips [data-pin-chip]", timeout=25000)
     page.wait_for_timeout(1200)
     ch = chips(page)
@@ -171,7 +171,7 @@ def run_page(browser, base, lang, path, size):
     check(len(legs(page)) >= 3, f"[{tag}] 구간별 이동 {len(legs(page))}줄")
 
     # ③ 플래너: 순서·출발·이동수단
-    page.goto(base + path + "?t=5&v=2", wait_until="load")
+    page.goto(base + path + ("&" if "?" in path else "?") + "t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(600)
     r0 = rows(page)
@@ -213,16 +213,16 @@ def run_page(browser, base, lang, path, size):
     check(len(plan_order(page)) == 4, f"[{tag}] 되돌린 뒤 담은 곳 {len(plan_order(page))}")
 
     # ⑤ 이동수단 — 플래너에서 바꾸면 지도 버튼·이동 시간이 따라온다
-    page.goto(base + path + "?t=6&v=2", wait_until="load")
+    page.goto(base + path + ("&" if "?" in path else "?") + "t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpLegs .row", timeout=25000)
     page.wait_for_timeout(1200)
     leg_before = legs(page)
-    page.goto(base + path + "?t=5&v=2", wait_until="load")
+    page.goto(base + path + ("&" if "?" in path else "?") + "t=5&v=2", wait_until="load")
     page.wait_for_selector("#planEdit [data-trans]", timeout=25000)
     page.click('#planEdit [data-trans="walk"]')
     page.wait_for_timeout(600)
     check(page.get_attribute('#planEdit [data-trans="walk"]', "aria-pressed") == "true", f"[{tag}] 플래너 도보 눌림")
-    page.goto(base + path + "?t=6&v=2", wait_until="load")
+    page.goto(base + path + ("&" if "?" in path else "?") + "t=6&v=2", wait_until="load")
     page.wait_for_timeout(1200)
     check(page.get_attribute('#mvRouteTop [data-trans="walk"]', "aria-pressed") == "true",
           f"[{tag}] 지도 쪽 도보 버튼도 눌림")
@@ -246,13 +246,13 @@ def run_page(browser, base, lang, path, size):
     page.wait_for_timeout(700)
     check(len(legs(page)) == 0, f"[{tag}] 비운 뒤 구간 {legs(page)[:2]}")
     check(len(chips(page)) == 0, f"[{tag}] 비운 뒤 고르기 선택")
-    page.goto(base + path + "?t=4&v=2", wait_until="load")
+    page.goto(base + path + ("&" if "?" in path else "?") + "t=4&v=2", wait_until="load")
     page.wait_for_selector("#spotList details.spot-group", state="attached", timeout=25000)
     page.wait_for_timeout(500)
     left = [r for r in tickets(page) if r["on"]]
     check(not left, f"[{tag}] 비운 뒤 티켓에 남은 선택 {[r['id'] for r in left]}")
     check("0" in page.inner_text("#selBar"), f"[{tag}] 비운 뒤 고른 곳 바 {page.inner_text('#selBar')[:40]!r}")
-    page.goto(base + path + "?t=5&v=2", wait_until="load")
+    page.goto(base + path + ("&" if "?" in path else "?") + "t=5&v=2", wait_until="load")
     page.wait_for_timeout(900)
     check(rows(page) == [], f"[{tag}] 비운 뒤 플래너 {[r['name'] for r in rows(page)]}")
     check(t["empty"] in page.inner_text("#planOut"), f"[{tag}] 비운 뒤 안내 문구")

@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Build the four hub pages (and the two in-app mini-app copies) from one template.
+"""Build the unified hub — one page per language — and the redirect stubs of the old
+addresses, from one template.
 
-Every page is the same engine (assets/hub/hub.js + hub.css); only the boot block
-and the data block differ, so the form is literally identical everywhere.
+Every page is the same engine (assets/hub/hub.js + hub.css); the two countries' data are
+both embedded, and the country toggle switches in place (`?c=jp`). Since 2026-12-17 there
+is one address per language, so nothing is duplicated and canonical never disagrees:
 
-    /apps/china/xian-shanghai/        Korean, China     (default: Xi'an)
-    /apps/japan/kagoshima/            Korean, Japan     (default: Kagoshima)
-    /en/apps/china/xian-shanghai/     English, China
-    /en/apps/japan/kagoshima/         English, Japan
+    /apps/global/          Korean   (China by default, Japan behind the toggle)
+    /en/apps/global/       English
+
+The 2026-12-11~12-17 addresses (/apps/china/xian-shanghai/, /apps/japan/kagoshima/ and
+their /en/ twins) are now light redirect pages, so old links and search traffic land on
+the one hub. Only two hub bodies are ever built.
 
 Run:  python3 scripts/build_hub_pages.py
 """
@@ -24,27 +28,34 @@ RATINGS_ENDPOINT = ("https://script.google.com/macros/s/"
 # 방문 기록·비공개 접속 통계 — 같은 웹 앱의 action=visit / visit_count (공개 집계 숫자만)
 VISITS_ENDPOINT = RATINGS_ENDPOINT
 
-ROUTES = {
-    ("ko", "cn"): "/apps/china/xian-shanghai/",
-    ("ko", "jp"): "/apps/japan/kagoshima/",
-    ("en", "cn"): "/en/apps/china/xian-shanghai/",
-    ("en", "jp"): "/en/apps/japan/kagoshima/",
-}
+# 한 언어에 한 주소 — 두 나라 데이터를 모두 담고 ?c=jp 로 나라를 바꾼다
+HUB = {"ko": "/apps/global/", "en": "/en/apps/global/"}
+ROUTES = {(lang, country): HUB[lang] for lang in ("ko", "en") for country in ("cn", "jp")}
+# 페이지가 처음 열릴 때의 나라(주소에 ?c= 가 없을 때)
+DEFAULT_COUNTRY = "cn"
+# 2026-12-17 통합 이전 주소 — 무거운 복제본 대신 가벼운 리다이렉트 페이지만 둔다
+OLD_ROUTES = [
+    # (옛 주소, 통합 후 같은 화면을 열기 위해 붙일 나라)
+    ("/apps/china/xian-shanghai/", "cn"),
+    ("/apps/japan/kagoshima/", "jp"),
+    ("/en/apps/china/xian-shanghai/", "cn"),
+    ("/en/apps/japan/kagoshima/", "jp"),
+    # 2026-12-09 의 첫 시안 허브 주소
+    ("/apps/xian-hub/", "cn"),
+]
 
 # titles carry the counts of the data they are built from, so a data rebuild never
 # leaves a stale number in the page head
-def titles(lang, country, n_places, n_guides):
-    if lang == "ko" and country == "cn":
-        return ("중국 여행·출장 허브",
-                f"중국 여행·출장 수첩 — 시안·상하이·칭다오·옌타이 {n_places}곳의 2026년 12월 요금과 운영시간, 위안 경비 계산(3% 수수료 포함), 티켓·체험, 출발 전 준비 매뉴얼, 준비 체크리스트, 코스 플래너, 동선 지도, 실전 가이드 {n_guides}편.")
-    if lang == "ko" and country == "jp":
-        return ("가고시마 여행·출장 허브",
-                f"가고시마 여행·출장 수첩 — 2026년 12월 엔화 환율, {n_places}곳 티켓·체험 요금과 운영시간, 출발 전 준비 매뉴얼, 준비 체크리스트, 권역별 코스 플래너, 동선 지도, 실전 가이드 {n_guides}편.")
-    if lang == "en" and country == "cn":
-        return ("China Travel & Business Hub",
-                f"China travel and business hub in English: {n_places} places across Xi'an, Shanghai, Qingdao and Yantai with December 2026 prices and hours, a yuan budget sheet, tickets, a pre-flight manual, a checklist, course planner, route map and {n_guides} field guides.")
-    return ("Kagoshima Travel & Business Hub",
-            f"Kagoshima in English: {n_places} places with 2026 prices and hours — Sakurajima, Ibusuki sand baths, Kirishima and Yakushima — plus a yen budget sheet, a pre-flight manual, course planner, route map and {n_guides} field guides.")
+def titles(lang, cn, jp):
+    """The one hub page covers both countries, so its title and description count both."""
+    n_cn, n_jp = len(cn["places"]), len(jp["places"])
+    n_total = n_cn + n_jp
+    g_total = len(cn["guides"]) + len(jp["guides"])
+    if lang == "ko":
+        return ("중국·일본 여행·출장 허브",
+                f"중국 여행·출장 수첩 — 시안·상하이·칭다오·옌타이 {n_cn}곳과 가고시마 {n_jp:,}곳, 모두 {n_total:,}곳의 2026년 12월 요금과 운영시간, 위안·엔 경비 계산(수수료 포함), 티켓·체험, 출발 전 준비 매뉴얼, 준비 체크리스트, 코스 플래너, 동선 지도, 실전 가이드 {g_total}편.")
+    return ("China & Japan Travel & Business Hub",
+            f"China and Japan travel and business hub in English: {n_cn} places across Xi'an, Shanghai, Qingdao and Yantai and {n_jp:,} in Kagoshima — {n_total:,} places with December 2026 prices and hours, a yuan/yen budget sheet, tickets, a pre-flight manual, a checklist, a course planner, a route map and {g_total} field guides.")
 
 LABELS = {
     "ko": {"brand": "여행·출장 허브", "menu": "메뉴", "where": "국가·지역", "city": "지역",
@@ -107,7 +118,7 @@ def noscript(d, L):
              f'<p style="font-size:13px;color:#6b5d49">{html.escape(L["noscript"])}</p>']
     for c in d["cities"]:
         rows = by_city.get(c["key"], [])
-        parts.append(f'<h2 style="font-family:sans-serif;font-size:18px;margin:20px 0 6px">{html.escape(c["name"])} · {len(rows)}{L["sp"]}{L["places"]}</h2>')
+        parts.append(f'<h2 style="font-family:sans-serif;font-size:18px;margin:20px 0 6px">{html.escape(c["name"])} · {len(rows):,}{L["sp"]}{L["places"]}</h2>')
         parts.append('<ul style="font-size:13px;line-height:1.7;padding-left:18px">')
         for p in rows[:400]:
             desc = (p.get("desc") or "")[:90]
@@ -116,7 +127,7 @@ def noscript(d, L):
         parts.append("</ul>")
     guides = [g for g in d["guides"]]
     if guides:
-        parts.append(f'<h2 style="font-family:sans-serif;font-size:18px;margin:20px 0 6px">{L["guidesH"]} {len(guides)}{L["sp"]}{L["guides"]}</h2><ul style="font-size:13px;line-height:1.7;padding-left:18px">')
+        parts.append(f'<h2 style="font-family:sans-serif;font-size:18px;margin:20px 0 6px">{L["guidesH"]} {len(guides):,}{L["sp"]}{L["guides"]}</h2><ul style="font-size:13px;line-height:1.7;padding-left:18px">')
         for g in guides:
             parts.append(f'<li><a href="{SITE}{g["page"]}">{html.escape(g["title"])}</a> — {html.escape(g["summary"])}</li>')
         parts.append("</ul>")
@@ -130,19 +141,27 @@ def noscript(d, L):
     return "".join(parts)
 
 
-def page(lang, country, mini=False, draft_routes=None, mini_title=None):
+def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
     d = load(lang, country)
     L = LABELS[lang]
     other_country = "jp" if country == "cn" else "cn"
     routes = {"ko": {"cn": ROUTES[("ko", "cn")], "jp": ROUTES[("ko", "jp")]},
               "en": {"cn": ROUTES[("en", "cn")], "jp": ROUTES[("en", "jp")]}}
-    if draft_routes:
-        routes = {"ko": {"cn": draft_routes["ko"], "jp": draft_routes["ko"]},
-                  "en": {"cn": draft_routes["en"], "jp": draft_routes["en"]}}
     url = SITE + ROUTES[(lang, country)]
+    cn, jp = (d, load(lang, other_country)) if country == "cn" else (load(lang, other_country), d)
     n_places = len(d["places"])
     n_guides = len(d["guides"])
-    title, desc = titles(lang, country, n_places, n_guides)
+    n_total = len(cn["places"]) + len(jp["places"])
+    g_total = len(cn["guides"]) + len(jp["guides"])
+    title, desc = titles(lang, cn, jp)
+    # in the app the page's <title> is the mini-app's name in the tab list; the merged copy
+    # carries both countries, so it gets a both-country name. On the site the one hub page
+    # names both countries too, and hub.js keeps that title on a country switch.
+    plain_title = (mini_title if (mini and mini_title) else
+                   (f"{title} — {n_total:,}곳 · 가이드 {g_total}편" if mini else
+                    (f"{title} — {n_total:,}곳 · 가이드 {g_total}편 · Field Note" if lang == "ko" else
+                     f"{title} — {n_total:,} places · {g_total} guides · Field Note")))
+    head_title = html.escape(plain_title)
     # Korean units attach to the number (365곳); English ones stand apart
     default_city = d["cities"][0]["key"]
     payload = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -202,18 +221,23 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
         b["offline"] = True          # no CDN map library inside the app; the drawn map is the map
         if mini_title:
             b["miniTitle"] = mini_title   # the merged app keeps one name on both countries
+    else:
+        b["pageTitle"] = plain_title   # 사이트 허브는 나라를 바꿔도 제목이 두 나라를 함께 가리킨다
     boot = json.dumps(b, ensure_ascii=False)
     manual_js = open(os.path.join(ROOT, "assets", "hub", "manual.js"), encoding="utf-8").read()
     # the subway map data: a separate cacheable file on the site, inlined in the mini-app
     if mini:
         mjs = "<script>" + metro_blob("cn") + metro_blob("jp") + "</script>\n"
     else:
-        mjs = '<script src="/assets/hub/metro-%s.js?v=%s" defer></script>\n' % (country, asset_version())
+        # 한 페이지에서 나라를 바꾸므로 두 나라 노선도·숙소 목록을 모두 불러 둔다
+        mjs = "".join('<script src="/assets/hub/metro-%s.js?v=%s" defer></script>\n' % (c, asset_version())
+                      for c in ("cn", "jp"))
     # 숙소 목록(stays-cn/jp.json)은 관광지 목록과 따로 둔다 — 사이트는 파일로, 앱은 인라인으로
     if mini:
         mjs += "<script>" + stay_catalog_blob() + "</script>\n"
     else:
-        mjs += '<script src="/assets/hub/stays-%s.js?v=%s" defer></script>\n' % (country, asset_version())
+        mjs += "".join('<script src="/assets/hub/stays-%s.js?v=%s" defer></script>\n' % (c, asset_version())
+                       for c in ("cn", "jp"))
     if mini:
         engine = f"<script>{manual_js}</script>\n<script>{js}</script>"
     else:
@@ -237,13 +261,10 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
                f'<script id="hub-data-2" type="application/json">{op}</script>\n'
                f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + mjs + engine + ratings + visits)
 
+    # 한 페이지에 두 나라가 있으므로 색인 목록도 두 나라를 함께 담는다(합계·순번은 이어서)
+    listed = cn["places"][:40] + jp["places"][:40]
     items = ",".join(json.dumps({"@type": "ListItem", "position": i + 1, "name": p["name"]}, ensure_ascii=False)
-                     for i, p in enumerate(d["places"][:60]))
-    # in the app the page's <title> is the mini-app's name in the tab list; the China copy
-    # is the one merged mini-app that carries both countries, so it gets a both-country name
-    head_title = (mini_title if (mini and mini_title) else
-                  (f"{title} — {n_places}곳 · 가이드 {n_guides}편" if mini else
-                  f"{html.escape(title)} — {n_places}{' ' if lang == 'en' else ''}{L['places']} · {n_guides}{' ' if lang == 'en' else ''}{L['guides']} · Field Note"))
+                     for i, p in enumerate(listed))
     head = f"""<!DOCTYPE html>
 <html lang="{lang}" data-country="{country}"{" data-wide" if mini else ""}>
 <head>
@@ -256,12 +277,12 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
 <meta name="author" content="Field Note">
 <meta name="theme-color" content="#f4ecdc">
 {"" if mini else f"""<link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="ko" href="{SITE + ROUTES[('ko', country)]}">
-<link rel="alternate" hreflang="en" href="{SITE + ROUTES[('en', country)]}">
-<link rel="alternate" hreflang="x-default" href="{SITE + ROUTES[('ko', country)]}">"""}
+<link rel="alternate" hreflang="ko" href="{SITE + HUB['ko']}">
+<link rel="alternate" hreflang="en" href="{SITE + HUB['en']}">
+<link rel="alternate" hreflang="x-default" href="{SITE + HUB['ko']}">"""}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Field Note">
-<meta property="og:title" content="{html.escape(title)} — {n_places}{' ' if lang == 'en' else ''}{L['places']}, {n_guides}{' ' if lang == 'en' else ''}{L['guides']}">
+<meta property="og:title" content="{html.escape(title)} — {n_total:,}{' ' if lang == 'en' else ''}{L['places']}, {g_total}{' ' if lang == 'en' else ''}{L['guides']}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{'ko_KR' if lang == 'ko' else 'en_US'}">
@@ -271,11 +292,11 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
 <meta name="twitter:description" content="{html.escape(desc)}">
 {assets}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Field Note","url":"{SITE}/","inLanguage":"{lang}"}}</script>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ItemList","name":"{html.escape(title)}","numberOfItems":{n_places},"itemListElement":[{items}]}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ItemList","name":"{html.escape(title)}","numberOfItems":{n_total},"itemListElement":[{items}]}}</script>
 </head>
 <body data-city="{default_city}" data-country="{country}">
 <div id="app"></div>
-{noscript(d, L) if not mini else ''}
+{'' if mini else noscript(cn, L) + noscript(jp, L)}
 {scripts}
 </body>
 </html>
@@ -283,17 +304,30 @@ def page(lang, country, mini=False, draft_routes=None, mini_title=None):
     return head
 
 
-DRAFTS = {"ko": "/apps/unified-draft/", "en": "/en/apps/unified-draft/"}
+def redirect_page(lang, target, country=None, note=None):
+    """옛 주소는 이제 통합 허브로 보내는 표지판만 남긴다.
 
-
-def redirect_page(lang, route, target):
-    """The draft address was the review copy; now it points at the real hub so the
-    two never drift apart and search engines keep one address per page."""
+    무겁게 복제하던 허브 HTML을 지우고(이중 관리·이중 색인의 원인) meta refresh + JS 로
+    옮긴다. 색인은 canonical 로 통합 주소에 모으고, ?t= 같은 나머지 파라미터는 그대로
+    넘겨 예전에 공유된 링크가 같은 탭을 열게 한다. 나라가 기본값이 아니면 ?c= 를 붙인다.
+    """
     home = "/" if lang == "ko" else "/en/"
-    label = "본 사이트로 이동" if lang == "ko" else "Open the live hub"
-    note = ("통합 폼 초안은 본 사이트에 그대로 반영되었습니다."
-            if lang == "ko" else
-            "The unified draft is now the live hub.")
+    label = "통합 허브로 이동" if lang == "ko" else "Open the live hub"
+    if note is None:
+        note = ("이 주소는 통합 허브로 옮겼습니다. 중국과 일본을 한 화면에서 봅니다."
+                if lang == "ko" else
+                "This address moved to the unified hub — China and Japan in one screen.")
+    q = ("?c=" + country) if country and country != DEFAULT_COUNTRY else ""
+    href = target + q
+    if q:
+        # 넘겨받은 query 에서 옛 ?c= 는 나라 값으로 바꿔 중복을 막는다
+        set_country = ("var p=new URLSearchParams(location.search);p.set('c','%s');"
+                       "location.replace('%s'+(p.toString()?'?'+p.toString():'')+location.hash);"
+                       % (country, target))
+        js = set_country
+    else:
+        js = ("var p=new URLSearchParams(location.search);p.delete('c');"
+              "location.replace('%s'+(p.toString()?'?'+p.toString():'')+location.hash);" % target)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -302,12 +336,12 @@ def redirect_page(lang, route, target):
 <title>{html.escape(note)}</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="{SITE + target}">
-<meta http-equiv="refresh" content="0; url={SITE + target}">
-<script>location.replace("{SITE + target}" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url={SITE + href}">
+<script>{js}</script>
 </head>
 <body style="font-family:sans-serif;padding:24px;line-height:1.6">
 <p>{html.escape(note)}</p>
-<p><a href="{SITE + target}">{label} →</a> · <a href="{home}">Field Note</a></p>
+<p><a href="{SITE + href}">{label} →</a> · <a href="{home}">Field Note</a></p>
 </body>
 </html>
 """
@@ -315,17 +349,20 @@ def redirect_page(lang, route, target):
 
 def main():
     written = []
-    for (lang, country), route in ROUTES.items():
+    # 본체는 언어당 한 벌뿐 — 두 나라 데이터를 모두 담고 ?c= 로 나라를 바꾼다
+    for lang, route in HUB.items():
         path = os.path.join(ROOT, route.strip("/"), "index.html")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
-            f.write(page(lang, country))
+            f.write(page(lang, DEFAULT_COUNTRY))
         written.append((route, os.path.getsize(path)))
-    for lang, route in DRAFTS.items():
+    # 옛 주소 → 가벼운 리다이렉트 표지판(예전 링크·검색 유입 보호)
+    for route, country in OLD_ROUTES:
+        lang = "en" if route.startswith("/en/") else "ko"
         path = os.path.join(ROOT, route.strip("/"), "index.html")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
-            f.write(redirect_page(lang, route, ROUTES[(lang, "cn")]))
+            f.write(redirect_page(lang, HUB[lang], country))
         written.append((route, os.path.getsize(path)))
     # One mini-app carries both countries behind the country toggle, so only the
     # merged copy is written; the old Japan-only mini-app was retired 2026-12-11

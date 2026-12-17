@@ -28,10 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PORT = 8795
 
 PAGES = [
-    ("/apps/china/xian-shanghai/", "ko-cn", 5),
-    ("/apps/japan/kagoshima/", "ko-jp", 1),
-    ("/en/apps/china/xian-shanghai/", "en-cn", 5),
-    ("/en/apps/japan/kagoshima/", "en-jp", 1),
+    ("/apps/global/", "ko-cn", 5),
+    ("/apps/global/?c=jp", "ko-jp", 1),
+    ("/en/apps/global/", "en-cn", 5),
+    ("/en/apps/global/?c=jp", "en-jp", 1),
 ]
 
 PROPS = ("font-size", "font-weight", "padding-top", "padding-bottom", "padding-left", "padding-right",

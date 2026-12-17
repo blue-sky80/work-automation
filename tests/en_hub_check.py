@@ -169,11 +169,11 @@ def run(base: str, path: str, places: int, guides: int, screenshots: list[str], 
 
             # deep link + language + SOS + feedback
             # deep link: an old ?t=2 link (before the 2026-12-13 menu change) still opens places
-            page.goto(url + "?t=2", wait_until="load")
+            page.goto(url + ("&" if "?" in url else "?") + "t=2", wait_until="load")
             page.wait_for_timeout(400)
             if not page.evaluate("document.querySelector('#panel-4').classList.contains('on')"):
                 fails.append("old deep link ?t=2 did not open places")
-            page.goto(url + "?t=4&v=2", wait_until="load")
+            page.goto(url + ("&" if "?" in url else "?") + "t=4&v=2", wait_until="load")
             page.wait_for_timeout(400)
             if not page.evaluate("document.querySelector('#panel-4').classList.contains('on')"):
                 fails.append("deep link ?t=4&v=2 did not open places")

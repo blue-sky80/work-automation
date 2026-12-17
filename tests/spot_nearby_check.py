@@ -341,9 +341,9 @@ def main() -> int:
             b = p.chromium.launch()
             for width in (390, 1280):
                 for lang, country, path in (
-                    ("ko", "jp", "/apps/japan/kagoshima/"),
-                    ("en", "jp", "/en/apps/japan/kagoshima/"),
-                    ("ko", "cn", "/apps/china/xian-shanghai/"),
+                    ("ko", "jp", "/apps/global/?c=jp"),
+                    ("en", "jp", "/en/apps/global/?c=jp"),
+                    ("ko", "cn", "/apps/global/"),
                 ):
                     run_page(b, base, lang, country, path, width)
             run_mini(b)

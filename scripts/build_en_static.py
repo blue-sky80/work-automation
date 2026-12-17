@@ -101,8 +101,8 @@ ABOUT_BODY = """<body>
 
 <article class="note legal">
   <h4>What this site is</h4>
-  <p>Field Note is built from two regional hubs. The China hub holds 365 places — 98 in Xi'an, 91 in Shanghai, 87 in Qingdao and 89 in Yantai —
-    with <b>73 field guides</b>. The Kagoshima hub holds {jp_places} places with <b>13 guides</b>. Every guide exists in Korean and in English,
+  <p>Field Note is one hub with two countries. China holds {cn_places} places — {xian} in Xi'an, {sh} in Shanghai, {qd} in Qingdao and {yt} in Yantai —
+    with <b>{cn_guides} field guides</b>; Kagoshima in Japan holds {jp_places} places with <b>{jp_guides} guides</b>. Every guide exists in Korean and in English,
     and each one carries a lead image, a fact table, a pre-departure checklist, on-the-ground tips and a short FAQ.</p>
   <p>Each hub carries six tools: money and currency (including the 3% Alipay fee above ¥200), tickets and experiences,
     a preparation checklist, a course planner, a numbered-pin route map, and guides with an FAQ. Guides can be read inside a hub,
@@ -240,12 +240,17 @@ def build_page(kind: str) -> None:
     canonical = f"{SITE}/en/{kind}/"
     src = head_replace(ko_src, title=title, desc=desc, canonical=canonical,
                        ko=f"{SITE}/{kind}/", en=canonical)
-    header = header_nav(f"{SITE}/", f"{SITE}/en/", f"{SITE}/en/apps/china/xian-shanghai/",
-                        f"{SITE}/en/apps/japan/kagoshima/", f"{SITE}/en/apps/china/xian-shanghai/guides/")
+    header = header_nav(f"{SITE}/", f"{SITE}/en/", f"{SITE}/en/apps/global/",
+                        f"{SITE}/en/apps/global/?c=jp", f"{SITE}/en/apps/china/xian-shanghai/guides/")
     shell_head = src[: src.index("<body>")]
-    jp_data = ROOT / "assets" / "hub" / "data" / "ko-jp.json"
-    jp_places = len(json.loads(jp_data.read_text(encoding="utf-8"))["places"]) if jp_data.is_file() else 92
-    new = shell_head + body.format(header=header, foot=FOOT, SITE=SITE, jp_places=jp_places, VISITS_TAG=VISITS_TAG)
+    # 장소·가이드 수는 데이터에서 (통합 뒤 대문·소개 페이지가 낡은 숫자를 들지 않게)
+    cn = json.loads((ROOT / "assets" / "hub" / "data" / "ko-cn.json").read_text(encoding="utf-8"))
+    jp = json.loads((ROOT / "assets" / "hub" / "data" / "ko-jp.json").read_text(encoding="utf-8"))
+    city = {k: sum(1 for x in cn["places"] if x.get("city") == k) for k in ("xian", "sh", "qd", "yt")}
+    new = shell_head + body.format(header=header, foot=FOOT, SITE=SITE, VISITS_TAG=VISITS_TAG,
+                                   cn_places=len(cn["places"]), jp_places=len(jp["places"]),
+                                   cn_guides=len(cn["guides"]), jp_guides=len(jp["guides"]),
+                                   xian=city["xian"], sh=city["sh"], qd=city["qd"], yt=city["yt"])
     out = ROOT / "en" / kind / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(new, encoding="utf-8")

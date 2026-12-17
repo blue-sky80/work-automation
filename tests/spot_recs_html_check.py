@@ -33,10 +33,10 @@ WS = ROOT.parent
 PORT = 8811
 
 PAGES = [
-    ("/apps/china/xian-shanghai/", "ko-cn", 372),
-    ("/apps/japan/kagoshima/", "ko-jp", 1000),
-    ("/en/apps/china/xian-shanghai/", "en-cn", 372),
-    ("/en/apps/japan/kagoshima/", "en-jp", 1000),
+    ("/apps/global/", "ko-cn", 372),
+    ("/apps/global/?c=jp", "ko-jp", 1000),
+    ("/en/apps/global/", "en-cn", 372),
+    ("/en/apps/global/?c=jp", "en-jp", 1000),
 ]
 MINI = ("/mini-apps/global-hub/index.html", "mini")
 

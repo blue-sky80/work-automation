@@ -37,10 +37,10 @@ MINI_PORT = 8880
 SHOTS = Path("/workspace/handoffs/🛠️-필드노트-허브-미니앱-ui-대개편-및-버그-수정/shots")
 
 PAGES = [
-    ("ko", "cn", "/apps/china/xian-shanghai/"),
-    ("ko", "jp", "/apps/japan/kagoshima/"),
-    ("en", "cn", "/en/apps/china/xian-shanghai/"),
-    ("en", "jp", "/en/apps/japan/kagoshima/"),
+    ("ko", "cn", "/apps/global/"),
+    ("ko", "jp", "/apps/global/?c=jp"),
+    ("en", "cn", "/en/apps/global/"),
+    ("en", "jp", "/en/apps/global/?c=jp"),
 ]
 TABS = {
     "ko": ["경비·환율", "체크리스트", "가이드·FAQ", "티켓·체험", "코스 플래너", "동선 지도"],
@@ -462,7 +462,7 @@ def main() -> int:
             for width in (390, 1280):
                 ctx = b.new_context(viewport={"width": width, "height": 900})
                 page = ctx.new_page()
-                page.goto(base + "/apps/china/xian-shanghai/?t=4&v=2", wait_until="load")
+                page.goto(base + "/apps/global/?t=4&v=2", wait_until="load")
                 page.wait_for_timeout(800)
                 page.click('[data-view="cat"]')
                 page.wait_for_timeout(300)
@@ -473,7 +473,7 @@ def main() -> int:
                 page.wait_for_timeout(500)
                 page.screenshot(path=str(SHOTS / f"place-{width}.png"))
                 page.evaluate("() => document.getElementById('placeDlg').close()")
-                page.goto(base + "/apps/china/xian-shanghai/?t=6&v=2", wait_until="load")
+                page.goto(base + "/apps/global/?t=6&v=2", wait_until="load")
                 page.wait_for_timeout(900)
                 page.click('[data-mview="metro"]')
                 page.wait_for_timeout(700)

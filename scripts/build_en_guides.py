@@ -40,12 +40,15 @@ HUBS = {
         "city": "Kagoshima", "local": "鹿児島",
         "en_base": "/en/apps/japan/kagoshima",
         "ko_base": "/apps/japan/kagoshima",
+        # 2026-12-17 통합: 허브로 돌아가는 링크만 통합 주소로 (가이드 주소는 그대로 둔다)
+        "hub_home": "/en/apps/global/?c=jp", "hub_places": "/en/apps/global/?c=jp&t=2",
         "meta": "kagoshima_meta.json",
     },
     "china": {
         "city": "China", "local": "西安 · 上海 · 青岛 · 烟台",
         "en_base": "/en/apps/china/xian-shanghai",
         "ko_base": "/apps/china/xian-shanghai",
+        "hub_home": "/en/apps/global/", "hub_places": "/en/apps/global/?t=2",
         "meta": "china_meta.json",
     },
 }
@@ -139,7 +142,7 @@ def head(title: str, desc: str, canonical: str, ko: str, en: str, city: str, ima
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-{og_image}<link rel="icon" type="image/svg+xml" href="/apps/china/xian-shanghai/favicon.svg">
+{og_image}<link rel="icon" type="image/svg+xml" href="/assets/hub/favicon.svg">
 <link rel="stylesheet" href="/en/assets/hub.css">
 <style>
 .guidewrap{{max-width:760px;margin:0 auto;padding:0 15px}}
@@ -193,7 +196,7 @@ def page(hub: str, cfg: dict, *, title: str, desc: str, canonical: str, ko: str,
     out += f'''<footer class="sitefoot"><div class="wrap">
 <p><span class="seal2">田帖</span>Field Note — {esc(cfg["city"])} travel &amp; business hub. Figures checked December 2026, last updated 2026-12-09.</p>
 <p>Prices, hours and policies change. Check the official channel before you book or pay.</p>
-<p><a href="{cfg["en_base"]}/">The hub</a> · <a href="{cfg["en_base"]}/guides/">All guides</a> ·
+<p><a href="{cfg["hub_home"]}">The hub</a> · <a href="{cfg["en_base"]}/guides/">All guides</a> ·
 <a href="{cfg["ko_base"]}/guides/" hreflang="ko" lang="ko">한국어 가이드</a> · <a href="/en/about/">About</a> · <a href="/en/privacy/">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></p>
 </div></footer>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
@@ -253,7 +256,7 @@ def build(hub: str) -> None:
         og_image = f"{SITE}{IMG}/{imgs[e['img']]['file']}" if e.get("img") and imgs.get(e["img"]) else ""
         en_url = f'{SITE}{cfg["en_base"]}/guides/{g["id"]}/'
         ko_url = f'{SITE}{cfg["ko_base"]}/guides/{g["id"]}/'
-        body = f'''<p class="crumb"><a href="/en/">Field Note</a> / <a href="{cfg["en_base"]}/">{esc(cfg["city"])}</a> / <a href="{cfg["en_base"]}/guides/">Guides</a> / {esc(g.get("tag", ""))}</p>
+        body = f'''<p class="crumb"><a href="/en/">Field Note</a> / <a href="{cfg["hub_home"]}">{esc(cfg["city"])}</a> / <a href="{cfg["en_base"]}/guides/">Guides</a> / {esc(g.get("tag", ""))}</p>
 <section class="ghero"><span class="tag">{esc(g.get("tag", "Guide"))}</span>
 <h1>{esc(g["title"])}</h1>
 <p class="lead">{esc(g["summary"])}</p></section>
@@ -269,13 +272,13 @@ def build(hub: str) -> None:
 {place_cards(g.get("places", []))}
 <div class="card" style="margin-top:14px"><p class="tiny" style="margin:0 0 6px">The full guide, with every table and phone number, is also on the Korean page.</p>
 <a class="btn" href="{ko_url}" hreflang="ko" lang="ko">Read the full guide in Korean →</a>
-<a class="btn" href="{cfg["en_base"]}/?t=2">Browse all places →</a></div>
+<a class="btn" href="{cfg["hub_places"]}">Browse all places →</a></div>
 <div class="glist" style="margin-top:16px"><a href="{cfg["en_base"]}/guides/">← All {len(guides)} guides</a></div>'''
         jsonld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"],
                   "description": g["summary"], "inLanguage": "en", "url": en_url,
                   "datePublished": "2026-12-09", "dateModified": "2026-12-09",
                   "author": {"@type": "Organization", "name": "Field Note"},
-                  "isPartOf": {"@type": "WebSite", "name": f'{cfg["city"]} hub', "url": SITE + cfg["en_base"] + "/"}}
+                  "isPartOf": {"@type": "WebSite", "name": 'Field Note travel & business hub', "url": SITE + "/en/apps/global/"}}
         htmlout = page(hub, cfg, title=title, desc=desc, canonical=en_url, ko=ko_url, en=en_url, body=body, jsonld=jsonld, image=og_image)
         d = outdir / g["id"]
         d.mkdir(parents=True, exist_ok=True)
@@ -287,12 +290,12 @@ def build(hub: str) -> None:
     items = "".join(
         f'<a href="{cfg["en_base"]}/guides/{g["id"]}/">{esc(g["title"])}<small>{esc(g["summary"])}</small></a>'
         for g in guides)
-    body = f'''<p class="crumb"><a href="/en/">Field Note</a> / <a href="{cfg["en_base"]}/">{esc(cfg["city"])}</a> / Guides</p>
+    body = f'''<p class="crumb"><a href="/en/">Field Note</a> / <a href="{cfg["hub_home"]}">{esc(cfg["city"])}</a> / Guides</p>
 <section class="ghero"><span class="tag">Field guides</span>
 <h1>{len(guides)} guides to {esc(cfg["city"])}</h1>
 <p class="lead">Money, transport, tickets and the practical things that decide a day — each on its own page, with the places it covers and their current prices and hours.</p></section>
 <article class="card glist">{items}</article>
-<div class="card" style="margin-top:14px"><a class="btn" href="{cfg["en_base"]}/">← Back to the hub</a>
+<div class="card" style="margin-top:14px"><a class="btn" href="{cfg["hub_home"]}">← Back to the hub</a>
 <a class="btn" href="{ko_url}" hreflang="ko" lang="ko">한국어 가이드</a></div>'''
     jsonld = {"@context": "https://schema.org", "@type": "CollectionPage",
               "name": f'{len(guides)} guides to {cfg["city"]}', "url": en_url, "inLanguage": "en",
