@@ -241,14 +241,29 @@ def _tr(s, words=None):
 
 def _tidy(s):
     s = s.replace("~", "–")
-    s = re.sub(r"\(\s+", "(", s)
+    s = re.sub(r"\(\s*", "(", s)
     s = re.sub(r"\s+\)", ")", s)
+    s = re.sub(r"\(\(", " (", s)
+    s = re.sub(r"\)\)", ")", s)
+    s = re.sub(r"(?<=[A-Za-z0-9])\(", " (", s)
+    s = re.sub(r"\)(?=[A-Za-z0-9])", ") ", s)
     s = re.sub(r"\s*·\s*", " · ", s)
     s = re.sub(r"\s{2,}", " ", s)
     s = re.sub(r"\(\s*\)", "", s)
     s = re.sub(r"\s+([,.;:])", r"\1", s)
     s = re.sub(r"([,;])\s*([·,;])", r"\1", s)
     s = s.strip(" ·,;-")
+    # a piece of a phrase we could not translate leaves a paren unbalanced
+    while s.count("(") > s.count(")"):
+        i = s.rfind("(")
+        if i < 0:
+            break
+        s = (s[:i] + s[i + 1:]).strip(" ·,;-")
+    while s.count(")") > s.count("("):
+        i = s.rfind(")")
+        if i < 0:
+            break
+        s = (s[:i] + s[i + 1:]).strip(" ·,;-")
     s = re.sub(r"^([a-z])", lambda m: m.group(1).upper(), s)
     return s
 
@@ -410,6 +425,7 @@ def access(s):
 
 CLOSED_RULES = [
     (r"공휴일이면\s*영업", "(open on public holidays)"),
+    (r"확인\s*필요", "check before going"),
     (r"제\s*(\d)\s*(월|화|수|목|금|토|일)요일",
      lambda m: {"1": "first", "2": "second", "3": "third", "4": "fourth", "5": "fifth"}
      .get(m.group(1), m.group(1)) + " " + DAY[m.group(2)]),
@@ -430,18 +446,26 @@ CLOSED_RULES = [
 ]
 
 
+def _days(s):
+    """'every Mondays' -> 'every Monday'."""
+    return re.sub(r"\b([Ee]very) (Mondays|Tuesdays|Wednesdays|Thursdays|Fridays|Saturdays|Sundays)\b",
+                  lambda m: m.group(1) + " " + m.group(2)[:-1], s)
+
+
 def hours(s):
     if not s or not HAN.search(s):
         return _tidy(s)
     t = re.sub(r"(\d+)\s*시간", r"\1 h", s)
     t = re.sub(r"(\d+)\s*전까지", r"\1 days before", t)
     t = _dates(t)
+    t = re.sub(r"확인\s*필요", "check before going", t)
     t = re.sub(r"예약만", "by reservation only", t)
     t = re.sub(r"(?<=[0-9가-힣)])\s*까지", "", t)
     t = _tr(t, WORDS_H)
     t = _tidy(t)
     if HAN.search(t):
         t = _drop_korean(t)
+    t = _days(t)
     return t or "Hours vary — check the official site"
 
 
@@ -454,6 +478,7 @@ def closed(s):
     t = _tidy(t)
     if HAN.search(t):
         t = _drop_korean(t)
+    t = _days(t)
     if not t:
         return "Check before visiting"
     return t
