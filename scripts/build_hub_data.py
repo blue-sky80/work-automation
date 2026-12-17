@@ -12,6 +12,8 @@ all countries, cities and languages share exactly one form.
 import json, os, re, html
 from urllib.parse import quote
 
+import en_text
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, "assets", "hub", "src")
@@ -91,6 +93,33 @@ def strip_html(s):
     s = re.sub(r"<br\s*/?>", " ", s)
     s = re.sub(r"<[^>]+>", "", s)
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def ck_items(ck, prefix, start=1):
+    """Checklist rows in the shape the engine stores them.
+
+    The engine keeps one tick per `items[].id` (state.ck[it.id]), so every row needs
+    its own stable id: an empty id made all 28 Kagoshima rows share one tick, and one
+    press filled the bar to 100%. The Japanese source also had each row's note pasted
+    onto the end of its label, which the page then printed twice (title + note), so the
+    title is split off its note here as well.
+    """
+    out, seen = [], set()
+    for i, it in enumerate(ck or []):
+        iid = (it.get("id") or "").strip()
+        label = strip_html(it.get("label") or "")
+        note = strip_html(it.get("note") or "")
+        if note and label.endswith(note):
+            label = label[: -len(note)].strip()
+        if not iid or iid in seen:
+            iid = f"{prefix}-ck-{start + i:02d}"
+            n = 2
+            while iid in seen:
+                iid = f"{prefix}-ck-{start + i:02d}-{n}"
+                n += 1
+        seen.add(iid)
+        out.append({"id": iid, "label": label, "note": note})
+    return out
 
 
 def clean_tree(obj, key=""):
@@ -432,6 +461,86 @@ def _has(tags, *names):
     return bool(set(tags or []) & set(names))
 
 
+# ---------------------------------------------------------------- guide topics
+# 2026-12-17: 03 가이드·FAQ 카테고리 칩이 30개까지 벌어졌다 (대소문자만 다른 money/Money,
+# 일회성 태그 warriors·Disney·Mount Hua). 가이드마다 붙던 자유 태그 대신 열두 개의 공통
+# 분류 하나로 모은다 — 한국어판과 영문판이 같은 가이드를 같은 칩에 넣는다.
+GUIDE_CATS = [
+    ("airport", "공항·입국", "Airports & arrival"),
+    ("transport", "교통·이동", "Getting around"),
+    ("money", "결제·환전", "Money & payment"),
+    ("connect", "통신·인터넷", "SIM & data"),
+    ("stay", "숙소", "Stays"),
+    ("food", "미식·시장", "Food & markets"),
+    ("sight", "명소·자연", "Sights & nature"),
+    ("onsen", "온천·휴양", "Onsen & wellness"),
+    ("culture", "생활·문화", "Local life"),
+    ("safety", "안전", "Safety"),
+    ("business", "비즈니스", "Business"),
+    ("plan", "일정·코스", "Plans & day trips"),
+]
+GUIDE_CAT_BY_ID = {
+    "g-airport": "airport", "g-bizhotel": "stay", "g-bmy": "sight", "g-changhen": "culture",
+    "g-chengdu": "plan", "g-delivery": "culture", "g-didi": "transport", "g-esim": "connect",
+    "g-exit": "airport", "g-food": "food", "g-hiddenxian": "sight", "g-hotels": "stay",
+    "g-hotspring": "onsen", "g-huashan": "sight", "g-localwalk": "culture", "g-luoyang": "plan",
+    "g-metro": "transport", "g-museum": "sight", "g-night": "culture", "g-outer": "plan",
+    "g-pay": "money", "g-scam": "safety", "g-shopping": "culture", "g-tangnight": "culture",
+    "g-wall": "sight", "g-winter": "plan", "g-work": "business",
+    "g-qd-2n3d": "plan", "g-qd-airport": "airport", "g-qd-badaguan": "sight", "g-qd-beer": "food",
+    "g-qd-business": "business", "g-qd-hotel": "stay", "g-qd-huangdao": "sight", "g-qd-laoshan": "sight",
+    "g-qd-metro": "transport", "g-qd-nightmarket": "food", "g-qd-oldtown": "sight",
+    "g-qd-seafood": "food", "g-qd-snacks": "food", "g-qd-stations": "transport", "g-qd-winter": "plan",
+    "g-yt-2n3d": "plan", "g-yt-airport": "airport", "g-yt-business": "business", "g-yt-changdao": "plan",
+    "g-yt-city": "transport", "g-yt-golf-onsen": "onsen", "g-yt-hotel": "stay",
+    "g-yt-nightmarket": "food", "g-yt-penglai": "sight", "g-yt-penglai-go": "transport",
+    "g-yt-seafood": "food", "g-yt-wine": "food", "g-yt-winter": "plan", "g-yt-yangmadao": "sight",
+    "g-yt-zhifu": "sight",
+    "sh-g-bund": "sight", "sh-g-disney": "sight", "sh-g-esim": "connect", "sh-g-french": "culture",
+    "sh-g-hidden": "sight", "sh-g-metro": "transport", "sh-g-museum": "sight", "sh-g-pay": "money",
+    "sh-g-pvg": "airport", "sh-g-rail": "transport", "sh-g-stay": "stay", "sh-g-taxi": "transport",
+    "sh-g-work": "business",
+    "g-entry": "airport", "g-rail": "transport", "g-wechat-book": "sight", "g-banquet": "business",
+    "g-taxi": "transport", "g-bmy-tips": "sight", "g-pay-limit": "money",
+    "g-budget": "money", "g-car": "transport", "g-ibusuki": "onsen", "g-onsen": "onsen",
+    "g-sakura": "sight", "g-shiden": "transport", "g-volcano": "safety", "g-yakushima": "plan",
+    "g-stay-areas": "stay",
+}
+# a guide added later (the morning job adds one nearly every day) has no row above yet:
+# its free tag is read against these words, then its title, before it lands in 명소·자연.
+GUIDE_CAT_WORDS = [
+    ("airport", "airport arrival departure flight 터미널 공항 입국 도착 출국 비행기"),
+    ("transport", "taxi didi metro bus tram train rail tram station transport driving car ferry "
+                  "택시 디디 지하철 버스 전철 기차 철도 렌터카 운전 페리 교통 이동"),
+    ("money", "money pay payment cash card budget fee exchange atm 결제 환전 현금 카드 수수료 예산"),
+    ("connect", "esim sim data phone wifi internet roaming 통신 데이터 유심 로밍 인터넷"),
+    ("stay", "stay hotel hostel ryokan guesthouse 숙소 호텔 료칸 게스트하우스 묵을"),
+    ("food", "food eat restaurant market seafood beer wine cafe snack breakfast dinner "
+             "미식 맛집 식당 시장 해산물 맥주 와인 카페 야시장 아침"),
+    ("onsen", "onsen hot spring sand bath spa wellness 온천 휴양 모래찜질 노천탕"),
+    ("safety", "safety scam volcano typhoon earthquake emergency 안전 사기 화산 태풍 지진 재해"),
+    ("business", "business work invoice fapiao banquet meeting 출장 비즈니스 회의 영수증 회식 접대"),
+    ("plan", "itinerary plan course day trip season weather december january winter spring summer "
+             "autumn 일정 코스 당일치기 계절 날씨 겨울 봄 여름 가을"),
+    ("culture", "daily shopping life night walk hidden culture living 생활 쇼핑 야경 산책 골목"),
+]
+
+
+def guide_cat(gid, tag, lang="ko"):
+    """one of the twelve guide topics, as the page's own label plus a stable key."""
+    key = GUIDE_CAT_BY_ID.get(gid)
+    if not key:
+        hay = " ".join(x for x in (str(tag or ""), str(gid or ""))).lower()
+        for k, words in GUIDE_CAT_WORDS:
+            if any(w and w in hay for w in words.split()):
+                key = k
+                break
+    if not key:
+        key = "sight"
+    row = next((r for r in GUIDE_CATS if r[0] == key), GUIDE_CATS[6])
+    return key, (row[1] if lang == "ko" else row[2])
+
+
 def cat_cn(old, tags):
     """one of the eleven China groups a place belongs in."""
     if old == "theme":
@@ -632,6 +741,37 @@ BUDGET = {
            "move": 1500, "airport": [[1300, "공항 리무진"], [12000, "택시"]], "nights": 2},
 }
 
+# The same price options in English. The English hub used to print the Korean labels
+# straight into its budget dropdowns, so it gets its own table here, keyed the same way.
+BUDGET_EN = {
+    "xian": {"hotel": [[150, "Economy · guesthouse"], [300, "3-star · business"], [450, "4-star"], [750, "5-star · luxury"]],
+             "food": [[50, "Quick bite"], [100, "Local restaurant"], [180, "A proper dinner"]],
+             "airport": [[16, "Metro line 14"], [300, "Taxi · DiDi"]]},
+    "sh": {"hotel": [[250, "Economy · guesthouse"], [450, "3-star · business"], [600, "4-star"], [900, "5-star · luxury"]],
+           "food": [[120, "Quick bite"], [180, "Local restaurant"], [260, "A proper dinner"]],
+           "airport": [[16, "Metro line 2"], [100, "Maglev + metro"]]},
+    "qd": {"hotel": [[220, "Economy · guesthouse"], [360, "3-star · business"], [520, "4-star"], [800, "5-star · beach resort"]],
+           "food": [[100, "Quick bite"], [160, "Local restaurant"], [240, "Seafood dinner"]],
+           "airport": [[7, "Metro line 8"], [260, "Taxi · DiDi"]]},
+    "yt": {"hotel": [[200, "Economy · guesthouse"], [320, "3-star · business"], [480, "4-star"], [760, "5-star · beach resort"]],
+           "food": [[100, "Quick bite"], [150, "Local restaurant"], [230, "Seafood dinner"]],
+           "airport": [[20, "Airport bus"], [250, "Taxi · DiDi"]]},
+    "kg": {"hotel": [[9000, "Business hotel"], [14000, "3–4 star"], [22000, "Onsen ryokan"], [35000, "Premium ryokan"]],
+           "food": [[2500, "Quick bite"], [4000, "Local restaurant"], [7000, "A proper dinner"]],
+           "airport": [[1300, "Airport limousine bus"], [12000, "Taxi"]]},
+}
+
+
+def budget_of(lang, city_key):
+    """one city's budget block in the page's own language."""
+    b = BUDGET[city_key]
+    if lang != "en":
+        return {"hotel": b["hotel"], "food": b["food"], "move": b["move"],
+                "airport": b["airport"], "nights": b["nights"]}
+    e = BUDGET_EN[city_key]
+    return {"hotel": e["hotel"], "food": e["food"], "move": b["move"],
+            "airport": e["airport"], "nights": b["nights"]}
+
 MAP_BOUNDS_CN = {
     "xian": [("map/xian-wide.jpg", 107.49725, 33.73333, 110.36275, 34.84445),
              ("map/xian-mid.jpg", 108.53000, 34.03000, 109.36000, 34.47000),
@@ -794,18 +934,17 @@ CITY_PREFIX = ("sh-", "qd-", "yt-", "kgh-", "koj-")
 
 
 def guide_scope(guides, cities, lang="ko"):
-    """Tag each guide's subject and reach — no card is folded away, so every guide
-    page the site publishes has a card here in both languages. A country-wide
-    subject (payments, data, safety) stays visible whichever city is selected."""
+    """Tag each guide's reach — no card is folded away, so every guide page the site
+    publishes has a card here in both languages. A country-wide subject (payments,
+    data, safety) stays visible whichever city is selected. The category chip itself
+    is already set by guide_cat() when the guide is built."""
     for g in guides:
         gid = g["id"]
         topic = GUIDE_TOPIC.get(gid.rsplit("-", 1)[-1])
         g["scope"] = "city"
         g["alts"] = []
-        if topic:
-            g["cat"] = TOPIC_CAT[lang][topic]
-            if not gid.startswith(CITY_PREFIX):
-                g["scope"] = "country"
+        if topic and not gid.startswith(CITY_PREFIX):
+            g["scope"] = "country"
     return guides
 
 # ---------------------------------------------------------------- city-to-city travel
@@ -1057,11 +1196,12 @@ def build_guides(raw, lang, country, cities):
             else:
                 city = cities[0]["key"]
         tag = g.get("tag", "")
-        cat = ""
+        raw_cat = ""
         if "·" in tag:
-            cat = tag.split("·")[-1].strip()
+            raw_cat = tag.split("·")[-1].strip()
         elif tag:
-            cat = tag.strip()
+            raw_cat = tag.strip()
+        cat_key, cat = guide_cat(gid, raw_cat, lang)
         ex = expand.get(gid) or {}
         paras = (g.get("paras") or []) + (ex.get("more") or []) + (ex.get("more2") or [])
         body = " ".join(paras)[:700]
@@ -1076,6 +1216,7 @@ def build_guides(raw, lang, country, cities):
             "id": gid,
             "city": city,
             "cat": cat,
+            "catKey": cat_key,
             "title": title,
             "summary": summary,
             "body": body,
@@ -1108,7 +1249,6 @@ def build_cn(lang):
     fk = load("ko_faq_ck.json")["cn"]
     cities = []
     for c in CITY_CN:
-        b = BUDGET[c["key"]]
         faq_items = []
         if lang == "ko":
             seen = set()
@@ -1127,8 +1267,7 @@ def build_cn(lang):
             "blurb": c["blurb_" + lang],
             "hero": hero.get(c["key"], ""),
             "map": city_map(c["key"], MAP_BOUNDS_CN[c["key"]], "apps/china/xian-shanghai"),
-            "budget": {"hotel": b["hotel"], "food": b["food"], "move": b["move"],
-                       "airport": b["airport"], "nights": b["nights"]},
+            "budget": budget_of(lang, c["key"]),
             "faq": [],
         })
     prefix = {"xian": "xa-", "sh": "sh-", "qd": "qd-", "yt": "yt-"}
@@ -1228,9 +1367,7 @@ def build_cn(lang):
         per = {0: (0, 15), 1: (15, 20), 2: (20, 25)}
         for gi, nm in enumerate(names):
             a, b = per[gi]
-            items = [{"id": it["id"], "label": strip_html(it["label"]), "note": strip_html(it["note"])}
-                     for it in ck[a:b]]
-            groups.append({"group": nm, "items": items})
+            groups.append({"group": nm, "items": ck_items(ck[a:b], "cn")})
         data["checklist"] = groups
         data["sos"] = [{"number": n, "label": l, "note": nt} for n, l, nt in SOS_KO["cn"]]
         data["phrases"] = [{"local": p["local"], "say": p["say"], "meaning": QUICK_KO and PHRASE_KO["cn"][i]}
@@ -1261,6 +1398,7 @@ def build_cn(lang):
 def build_jp(lang):
     en = load("en_jp.json")
     ko = load("ko_jp.json")
+    rj = load("rate_history_jp.json").get("RATE_HISTORY") or []
     photos = PLACE_PHOTOS
     tickets = {t["id"]: t for t in ko["KGTICKETS"]}
     pd = ko.get("KGPD", {})
@@ -1269,13 +1407,11 @@ def build_jp(lang):
     hero = load("hero_jp.json")
     fk = load("ko_faq_ck.json")["jp"]["main"]
     c = CITY_JP[0]
-    b = BUDGET["kg"]
     city = {
         "key": "kg", "name": c[lang], "local": c["local"], "chip": c["chip_" + lang],
         "blurb": c["blurb_" + lang], "hero": hero.get("kg", ""),
         "map": city_map("kg", MAP_BOUNDS_JP["kg"], "apps/japan/kagoshima"),
-        "budget": {"hotel": b["hotel"], "food": b["food"], "move": b["move"],
-                   "airport": b["airport"], "nights": b["nights"]},
+        "budget": budget_of(lang, "kg"),
         "faq": [],
     }
     places = []
@@ -1336,7 +1472,9 @@ def build_jp(lang):
     data = {
         "lang": lang, "country": "jp",
         "meta": {"key": "jp", "flag": "🇯🇵", "name": "일본" if lang == "ko" else "Japan",
-                 "currency": {"code": "JPY", "symbol": "¥", "rate": 8.35, "label": "엔" if lang == "ko" else "yen"},
+                 "currency": {"code": "JPY", "symbol": "¥",
+                              "rate": round(rj[-1]["r"] / 100, 2) if rj else 8.35,
+                              "per": 100, "label": "엔" if lang == "ko" else "yen"},
                  "fee": {"mode": "card", "threshold": 0, "rate": 0.015},
                  "title": "일본 여행·출장 허브" if lang == "ko" else "Japan Travel & Business Hub",
                  "local": "鹿児島 旅帖"},
@@ -1359,7 +1497,7 @@ def build_jp(lang):
         "faq": [],
         "sos": [],
         "phrases": [],
-        "rateHistory": [],
+        "rateHistory": [{"d": r["d"], "r": r["r"]} for r in rj],
         "links": link_rows(lang, CITY_JP),
         "origin": {"key": ORIGIN["key"], "label": ORIGIN[lang], "airports": ORIGIN["airportCodes"],
                    "airportNames": HOME_NAMES[lang],
@@ -1370,16 +1508,14 @@ def build_jp(lang):
     }
     if lang == "ko":
         ck = fk["ck"]
-        half = len(ck) // 2
         data["checklist"] = [
-            {"group": "출발 전", "items": [{"id": i["id"], "label": strip_html(i["label"]), "note": strip_html(i["note"])} for i in ck[:22]]},
-            {"group": "도착 후", "items": [{"id": i["id"], "label": strip_html(i["label"]), "note": strip_html(i["note"])} for i in ck[22:]]},
+            {"group": "출발 전", "items": ck_items(ck[:22], "jp", 1)},
+            {"group": "도착 후", "items": ck_items(ck[22:], "jp", 23)},
         ]
         data["sos"] = [{"number": n, "label": l, "note": nt} for n, l, nt in SOS_KO["jp"]]
         data["phrases"] = [{"local": p["local"], "say": p["say"], "meaning": PHRASE_KO["jp"][i]}
                            for i, p in enumerate(en["phrases"])]
         data["faq"] = [{"q": q, "a": a} for q, a in FAQ_KO["jp"]]
-        data["rateHistory"] = []
     else:
         data["checklist"] = en["checklist"]
         data["sos"] = en["sos"]
@@ -1411,11 +1547,44 @@ def add_check_links(data):
     return data
 
 
+def en_clean(data):
+    """Every line an English reader can see, in English.
+
+    The English pages are built from sources that carry Korean hours, closing days and
+    directions (see en_text), and some of it used to reach the page as it was. This pass
+    runs on both English data files, so nothing Korean is left from whatever branch
+    filled the field in.
+    """
+    HERO_ALT = {"긴코만 건너 보이는 사쿠라지마 화산": "Sakurajima seen across Kinko Bay"}
+    for c in data["cities"]:
+        for ko, en in HERO_ALT.items():
+            c["hero"] = (c.get("hero") or "").replace(f'aria-label="{ko}"', f'aria-label="{en}"')
+        # the drawings keep Korean notes for whoever edits them; they are not visible
+        c["hero"] = re.sub(r"<!--.*?-->", "", c.get("hero") or "")
+    for p in data["places"]:
+        p["hours"] = en_text.hours(p.get("hours") or "")
+        p["closed"] = en_text.closed(p.get("closed") or "")
+        p["access"] = en_text.access(p.get("access") or "")
+        if p["id"] in en_text.PLACE_DESC:
+            p["desc"] = en_text.PLACE_DESC[p["id"]]
+        if p.get("desc"):
+            p["desc"] = en_text.plain(p["desc"])
+        if p.get("tip"):
+            p["tip"] = en_text.plain(p["tip"])
+        for o in p.get("opts") or []:
+            o["l"] = en_text.option(o.get("l") or "")
+            if o.get("feeText"):
+                o["feeText"] = en_text.option(o["feeText"])
+    return data
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for lang in ("ko", "en"):
         for country, fn in (("cn", build_cn), ("jp", build_jp)):
             data = fn(lang)
+            if lang == "en":
+                data = en_clean(data)
             add_recs(data)
             data = clean_tree(data)
             path = os.path.join(OUT, f"{lang}-{country}.json")
