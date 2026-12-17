@@ -117,7 +117,7 @@ def overflow(page):
 
 
 def open_planner(page, base, path):
-    page.goto(base + path + "?t=5&v=2", wait_until="load")
+    page.goto(base + path + ("&" if "?" in path else "?") + "t=5&v=2", wait_until="load")
     page.wait_for_selector("#startHost #depFlightTime", timeout=25000)
     page.wait_for_timeout(350)
 
@@ -132,7 +132,7 @@ def set_dates(page, dep, ret):
 def run(lang):
     tag = lang
     ko = lang == "ko"
-    path = "/apps/japan/kagoshima/" if ko else "/en/apps/japan/kagoshima/"
+    path = "/apps/global/?c=jp" if ko else "/en/apps/global/?c=jp"
     arrive = 14 * 60 + FLIGHT_MIN
     start = arrive + 75
     with sync_playwright() as p:
@@ -281,7 +281,7 @@ def run_cn_tz(port):
         errs: list[str] = []
         page.on("pageerror", lambda e: errs.append(str(e)))
         page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
-        open_planner(page, "http://127.0.0.1:%d" % port, "/apps/china/xian-shanghai/")
+        open_planner(page, "http://127.0.0.1:%d" % port, "/apps/global/")
         set_dates(page, "2026-12-20", "2026-12-22")
         page.fill("#depFlightTime", "09:00")
         page.wait_for_timeout(450)

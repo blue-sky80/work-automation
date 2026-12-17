@@ -70,7 +70,7 @@ def serve(ctx):
 
 
 def add_places(page, base, url, picks=(0, 5, 9)):
-    page.goto(base + url + "?t=4&v=2", wait_until="load")
+    page.goto(base + url + ("&" if "?" in url else "?") + "t=4&v=2", wait_until="load")
     page.wait_for_selector("#spotList details.spot-group", timeout=25000)
     page.click("#grpBtns [data-grp=open]")
     page.wait_for_timeout(400)
@@ -103,8 +103,8 @@ def run_ko(browser, base):
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
 
-    add_places(page, base, "/apps/japan/kagoshima/")
-    page.goto(base + "/apps/japan/kagoshima/?t=5&v=2", wait_until="load")
+    add_places(page, base, "/apps/global/?c=jp")
+    page.goto(base + "/apps/global/?c=jp&t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(400)
 
@@ -197,7 +197,7 @@ def run_ko(browser, base):
     check("리치몬드 호텔 가고시마 텐몬칸" in plan_stay and "リッチモンドホテル鹿児島天文館" in plan_stay,
           f"[{tag}] 코스 플래너 숙소 줄 한글+일본어 {plan_stay[:120]!r}")
 
-    page.goto(base + "/apps/japan/kagoshima/?t=6&v=2", wait_until="load")
+    page.goto(base + "/apps/global/?c=jp&t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpLegs .row", timeout=25000)
     page.wait_for_timeout(900)
     m = page.evaluate("""() => ({
@@ -219,8 +219,8 @@ def run_en(browser, base):
     errs: list[str] = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
-    add_places(page, base, "/en/apps/japan/kagoshima/")
-    page.goto(base + "/en/apps/japan/kagoshima/?t=5&v=2", wait_until="load")
+    add_places(page, base, "/en/apps/global/?c=jp")
+    page.goto(base + "/en/apps/global/?c=jp&t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(400)
     page.locator("[data-stay-edit='0']").first.click()
@@ -270,8 +270,8 @@ def run_cn(browser, base):
     errs: list[str] = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
-    add_places(page, base, "/apps/china/xian-shanghai/")
-    page.goto(base + "/apps/china/xian-shanghai/?t=5&v=2", wait_until="load")
+    add_places(page, base, "/apps/global/")
+    page.goto(base + "/apps/global/?t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(400)
     page.locator("[data-stay-edit='0']").first.click()
@@ -295,7 +295,7 @@ def run_miniapp(browser, base_ws):
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
     url = base_ws + "/mini-apps/global-hub/index.html"
-    page.goto(url + "?t=4", wait_until="load")
+    page.goto(url + ("&" if "?" in url else "?") + "t=4", wait_until="load")
     page.wait_for_selector(".tabbar #tab-4", timeout=25000)
     page.wait_for_timeout(700)
     page.click(".fn-countries [data-country='jp']")
@@ -304,7 +304,7 @@ def run_miniapp(browser, base_ws):
     check(len(cat) >= 100, f"[{tag}] 미니앱 일본 숙소 {len(cat)}곳")
     check(all(s.get("nameKo") for s in cat), f"[{tag}] 미니앱 목록에 nameKo 빠짐")
     add_places(page, base_ws, "/mini-apps/global-hub/index.html", (0, 5))
-    page.goto(url + "?t=5&v=2", wait_until="load")
+    page.goto(url + ("&" if "?" in url else "?") + "t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(500)
     page.locator("[data-stay-edit='0']").first.click()

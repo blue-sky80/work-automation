@@ -1230,8 +1230,11 @@ def build_guides(raw, lang, country, cities):
 
 
 def city_map(city, bounds, root):
+    """정적 지도 파일 — 경계 표의 이름은 예전 폴더 기준("map/x.jpg")이라 앞의 map/만 떼어
+    root(assets/hub/map) 아래에 붙인다. 통합 허브는 나라별 주소가 없어 그림도 공용 폴더에 둔다."""
     return {"img": [
-        {"file": "/" + root + "/" + b[0], "lon0": b[1], "lat0": b[2], "lon1": b[3], "lat1": b[4]}
+        {"file": "/" + root + "/" + b[0][len("map/"):] if b[0].startswith("map/") else "/" + root + "/" + b[0],
+         "lon0": b[1], "lat0": b[2], "lon1": b[3], "lat1": b[4]}
         for b in bounds
     ]}
 
@@ -1266,7 +1269,7 @@ def build_cn(lang):
             "chip": c["chip_" + lang],
             "blurb": c["blurb_" + lang],
             "hero": hero.get(c["key"], ""),
-            "map": city_map(c["key"], MAP_BOUNDS_CN[c["key"]], "apps/china/xian-shanghai"),
+            "map": city_map(c["key"], MAP_BOUNDS_CN[c["key"]], "assets/hub/map"),
             "budget": budget_of(lang, c["key"]),
             "faq": [],
         })
@@ -1410,7 +1413,7 @@ def build_jp(lang):
     city = {
         "key": "kg", "name": c[lang], "local": c["local"], "chip": c["chip_" + lang],
         "blurb": c["blurb_" + lang], "hero": hero.get("kg", ""),
-        "map": city_map("kg", MAP_BOUNDS_JP["kg"], "apps/japan/kagoshima"),
+        "map": city_map("kg", MAP_BOUNDS_JP["kg"], "assets/hub/map"),
         "budget": budget_of(lang, "kg"),
         "faq": [],
     }
@@ -1498,7 +1501,7 @@ def build_jp(lang):
         "sos": [],
         "phrases": [],
         "rateHistory": [{"d": r["d"], "r": r["r"]} for r in rj],
-        "links": link_rows(lang, CITY_JP),
+        "links": [],   # 일본은 도시가 하나 — 도시 간 이동 표는 없다(중국 구간이 섞여 들어오던 것 제거)
         "origin": {"key": ORIGIN["key"], "label": ORIGIN[lang], "airports": ORIGIN["airportCodes"],
                    "airportNames": HOME_NAMES[lang],
                    "entry": entry_rows(lang, CITY_JP), "dest": dest_rows(lang, "jp", CITY_JP)},

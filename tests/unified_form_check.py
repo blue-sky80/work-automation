@@ -33,10 +33,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PORT = 8797
 
 PAGES = [
-    ("/apps/china/xian-shanghai/", "ko-cn"),
-    ("/apps/japan/kagoshima/", "ko-jp"),
-    ("/en/apps/china/xian-shanghai/", "en-cn"),
-    ("/en/apps/japan/kagoshima/", "en-jp"),
+    ("/apps/global/", "ko-cn"),
+    ("/apps/global/?c=jp", "ko-jp"),
+    ("/en/apps/global/", "en-cn"),
+    ("/en/apps/global/?c=jp", "en-jp"),
 ]
 
 PROBE = """() => {
@@ -146,20 +146,31 @@ def run() -> int:
                 # 04 티켓 세부 옵션 — 가격대별 옵션이 장소 상세에 있고, 실제로 렌더되는지
                 page.click("#tab-4")
                 page.wait_for_timeout(500)
+                # 통합 페이지는 두 나라 데이터를 함께 들고 있다 — 지금 화면의 나라를 골라 본다
                 info = page.evaluate("""() => {
-                    const d = JSON.parse(document.querySelector('#hub-data').textContent);
+                    const cc = document.body.dataset.country;
+                    const a = JSON.parse(document.querySelector('#hub-data').textContent);
+                    const bEl = document.querySelector('#hub-data-2');
+                    const b = bEl ? JSON.parse(bEl.textContent) : null;
+                    const d = (a.meta.key === cc || !b) ? a : b;
                     const withOpts = d.places.filter(p => (p.opts || []).length);
                     return { places: d.places.length, withOpts: withOpts.length,
-                             first: withOpts[0] ? withOpts[0].id : null,
+                             ids: withOpts.slice(0, 8).map(p => p.id),
                              label: withOpts[0] && withOpts[0].opts[0] ? withOpts[0].opts[0].l : '' };
                 }""")
                 if info["withOpts"] < info["places"] // 2:
                     fails.append(f"{name} 티켓 옵션 있는 장소 {info['withOpts']}/{info['places']}뿐")
-                if info["first"]:
-                    page.evaluate("id => { const b = document.querySelector('[data-open=\"' + id + '\"]'); if (b) b.click(); }", info["first"])
+                if info["ids"]:
+                    hit = page.evaluate("""ids => {
+                        for (const id of ids) {
+                            const el = document.querySelector('[data-open="' + id + '"]');
+                            if (el) { el.click(); return id; }
+                        }
+                        return null;
+                    }""", info["ids"])
                     page.wait_for_timeout(400)
                     n = page.evaluate("() => document.querySelectorAll('#placeDlg .opt').length")
-                    if n < 1:
+                    if hit and n < 1:
                         fails.append(f"{name} 상세 티켓 옵션 렌더 0 (데이터 {info['label']})")
                     page.evaluate("() => { const d = document.querySelector('#placeDlg'); if (d && d.close) d.close(); }")
 

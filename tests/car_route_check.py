@@ -99,7 +99,7 @@ def serve(ctx, osrm="ok"):
 
 def seed(page, path, country, lang, plan, dep="2026-12-20", ret="2026-12-21"):
     """담을 곳·날짜를 그 나라·언어의 열쇠에 직접 넣고 새로 연다 (빈 차로 시작)."""
-    page.goto(BASE + path + "?t=5&v=2", wait_until="load")
+    page.goto(BASE + path + ("&" if "?" in path else "?") + "t=5&v=2", wait_until="load")
     page.evaluate("""([c, lg, plan, dep, ret]) => {
         const p = 'fn.hub.' + c + '.' + lg + '.';
         localStorage.setItem(p + 'planDays', JSON.stringify(plan));
@@ -174,8 +174,8 @@ def run_jp_ko(browser, size=(1280, 1000)):
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
 
-    seed(page, "/apps/japan/kagoshima/", "jp", "ko", JP_PLAN)
-    page.goto(BASE + "/apps/japan/kagoshima/?t=5&v=2", wait_until="load")
+    seed(page, "/apps/global/?c=jp", "jp", "ko", JP_PLAN)
+    page.goto(BASE + "/apps/global/?c=jp&t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem", timeout=25000)
     page.wait_for_timeout(700)
 
@@ -234,7 +234,7 @@ def run_jp_ko(browser, size=(1280, 1000)):
     check(max(lefts) - min(lefts) <= 1.0, f"[{tag}] 선택박스 왼쪽 끝 {lefts}")
 
     # ④ 06 동선 지도 — 같은 구간에 차량 노선, 지도에 실제 도로
-    page.goto(BASE + "/apps/japan/kagoshima/?t=6&v=2", wait_until="load")
+    page.goto(BASE + "/apps/global/?c=jp&t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpLegs .row", timeout=25000)
     page.wait_for_timeout(2200)
     wait_drive_info(page, "#mpLegs")
@@ -251,7 +251,7 @@ def run_jp_ko(browser, size=(1280, 1000)):
     check(any("E3" in t for t in info), f"[{tag}] 06 도로명 {info}")
 
     # ② 모든 일차에도 적용 → 둘째 날도 차
-    page.goto(BASE + "/apps/japan/kagoshima/?t=5&v=2", wait_until="load")
+    page.goto(BASE + "/apps/global/?c=jp&t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .legsel", timeout=25000)
     page.wait_for_timeout(700)
     check(page.locator("[data-car-all='1']").count() == 1, f"[{tag}] 모든 일차에도 적용 버튼이 없다")
@@ -310,7 +310,7 @@ def run_cn(browser):
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
 
-    seed(page, "/apps/china/xian-shanghai/", "cn", "ko", CN_PLAN)
+    seed(page, "/apps/global/", "cn", "ko", CN_PLAN)
     page.click("[data-car='0:yes']")
     page.wait_for_timeout(1200)
     rows = leg_rows(page)
@@ -323,7 +323,7 @@ def run_cn(browser):
     check(all(not d["info"].strip() for d in drv),
           f"[{tag}] OSRM이 막혔는데 도로 정보가 붙었다 {[d['info'] for d in drv]}")
 
-    page.goto(BASE + "/apps/china/xian-shanghai/?t=6&v=2", wait_until="load")
+    page.goto(BASE + "/apps/global/?t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpLegs .row", timeout=25000)
     page.wait_for_timeout(1500)
     m = map_state(page)
@@ -345,7 +345,7 @@ def run_en(browser):
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
 
-    seed(page, "/en/apps/japan/kagoshima/", "jp", "en", JP_PLAN)
+    seed(page, "/en/apps/global/?c=jp", "jp", "en", JP_PLAN)
     page.click("[data-car='0:yes']")
     page.wait_for_timeout(900)
     rows = leg_rows(page)
@@ -375,7 +375,7 @@ def run_miniapp(browser, base_ws):
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
     hits0 = osrm_hits
     url = base_ws + "/mini-apps/global-hub/index.html"
-    page.goto(url + "?c=jp&t=5&v=2&p=senganen,shiroyama", wait_until="load")
+    page.goto(url + ("&" if "?" in url else "?") + "c=jp&t=5&v=2&p=senganen,shiroyama", wait_until="load")
     page.wait_for_selector("#planOut .legsel", timeout=25000)
     page.wait_for_timeout(900)
     check(page.evaluate("() => document.documentElement.getAttribute('data-country')") == "jp",

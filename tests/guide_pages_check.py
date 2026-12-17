@@ -142,11 +142,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--delay", type=float, default=0.25)
     args = ap.parse_args(argv)
 
-    expected_urls: set[str] = {f"{SITE}/", f"{SITE}/apps/", f"{SITE}/about/", f"{SITE}/privacy/"}
+    expected_urls: set[str] = {f"{SITE}/", f"{SITE}/apps/", f"{SITE}/about/", f"{SITE}/privacy/",
+                               f"{SITE}/apps/global/"}
 
+    # 허브 본체는 2026-12-17 통합 뒤 /apps/global/ 하나 — 두 나라 목록이 그 안에 있다
+    hub = read(ROOT / "apps" / "global" / "index.html")
     for region in REGIONS:
         base = ROOT / region["dir"]
-        hub = read(base / "index.html")
         ids = guide_ids(region)
         eq(f"{region['key']} 허브 가이드 수", len(ids), region["guides"])
 
@@ -170,7 +172,6 @@ def main(argv: list[str] | None = None) -> int:
         eq(f"{region['key']} 목록 링크 전수", linked, ids)
         ck(f"{region['key']} 목록에 전체 제목", all(plain(x) in plain(is_html) for x in re.findall(r"<b>(.*?)</b>", is_html)[:5]))
 
-        expected_urls.add(f"{SITE}/{region['dir']}/")
         # 허브에 개별 페이지로 가는 링크가 붙어 있는지
         ck(f"{region['key']} 허브 가이드 링크", "/guides/" in hub)
         engine = read(ROOT / "assets" / "hub" / "hub.js")

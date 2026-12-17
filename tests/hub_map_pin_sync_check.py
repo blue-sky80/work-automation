@@ -31,7 +31,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path("/workspace/.cache/leaflet-1.9.4")
 PORT = 8846
-PAGE = "/apps/china/xian-shanghai/?r=xian&t=5"
+PAGE = "/apps/global/?r=xian&t=5"
 CDN = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/"
 PNG = bytes.fromhex(
     "89504e470d0a1a0a0000000d4948445200000001000000010806000000"

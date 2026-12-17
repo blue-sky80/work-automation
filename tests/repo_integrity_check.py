@@ -29,13 +29,23 @@ WORKSPACE = ROOT.parent
 SITE = "https://opennoteworks.com"
 ADS_CLIENT = "ca-pub-6474545957773014"
 
+# 2026-12-17 통합: 본체는 언어당 한 페이지(/apps/global/, /en/apps/global/)이고 두 나라 데이터를
+# 모두 담는다. 그래서 (주소, 언어, 기본 나라, 중국 장소, 일본 장소, 가이드 하한)으로 적는다.
 HUBS = [
-    # (route, lang, country, places, guides)
-    ("apps/china/xian-shanghai", "ko", "cn", 372, 71),
-    ("apps/japan/kagoshima", "ko", "jp", 1000, 14),
-    ("en/apps/china/xian-shanghai", "en", "cn", 372, 71),
-    ("en/apps/japan/kagoshima", "en", "jp", 1000, 14),
+    ("apps/global", "ko", "cn", 372, 1000, 91),
+    ("en/apps/global", "en", "cn", 372, 1000, 91),
 ]
+# 통합 전 주소 — 이제 가벼운 리다이렉트 표지판만 있어야 한다
+REDIRECTS = [
+    ("apps/china/xian-shanghai", "cn"),
+    ("apps/japan/kagoshima", "jp"),
+    ("en/apps/china/xian-shanghai", "cn"),
+    ("en/apps/japan/kagoshima", "jp"),
+    ("apps/xian-hub", "cn"),
+]
+# 가이드 페이지는 통합 뒤에도 옛 폴더 주소를 그대로 쓴다(색인된 URL 보호)
+GUIDE_DIRS = {"cn": ("apps/china/xian-shanghai", "en/apps/china/xian-shanghai"),
+              "jp": ("apps/japan/kagoshima", "en/apps/japan/kagoshima")}
 
 FAILS: list[str] = []
 COUNT = 0
@@ -96,14 +106,14 @@ def check_pages() -> None:
             ck(f"A {rel} 애드센스", "adsbygoogle.js" in s and ADS_CLIENT in s)
         ck(f"A {rel} JSON-LD", "application/ld+json" in s)
 
-    # 대문·앱 목록이 4개 허브를 모두 가리키는지
+    # 대문·앱 목록이 통합 허브를 가리키는지(중국·가고시마 카드 모두)
     for rel in ("index.html", "apps/index.html", "en/index.html", "en/apps/index.html"):
         s = read(ROOT / rel)
-        for target in ("china/xian-shanghai/", "japan/kagoshima/"):
-            ck(f"A {rel} 링크 {target}", bool(re.search(rf'href="[^"]*{re.escape(target)}"', s)))
+        ck(f"A {rel} 통합 허브 링크", bool(re.search(r'href="[^"]*apps/global/"', s)))
+        ck(f"A {rel} 가고시마 화면 링크", bool(re.search(r'href="[^"]*apps/global/\?c=jp', s)))
 
     # 옛 숫자가 남아 있지 않은지(통합 전 404/204/101곳 — 119·185·285·385는 확장 단계 값)
-    stale = re.compile(r"(585|485|385|404|204|101)\s*(곳|places)")
+    stale = re.compile(r"(585|485|484|385|404|365|204|119|101)\s*(곳|places)")
     for rel in [r for r in pages] + [f"{h[0]}/index.html" for h in HUBS]:
         s = read(ROOT / rel)
         found = sorted({m.group(0) for m in stale.finditer(s)})
@@ -112,48 +122,55 @@ def check_pages() -> None:
 
 # ---------------------------------------------------------------- B. 허브
 def check_hubs() -> None:
-    for route, lang, country, n_places, n_guides in HUBS:
+    for route, lang, country, n_cn, n_jp, n_guides in HUBS:
         rel = f"{route}/index.html"
         p = ROOT / rel
         ck(f"B {rel} 존재", p.is_file())
         if not p.is_file():
             continue
         s = read(p)
-        data = json.loads(read(ROOT / "assets" / "hub" / "data" / f"{lang}-{country}.json"))
+        d = {c: json.loads(read(ROOT / "assets" / "hub" / "data" / f"{lang}-{c}.json"))
+             for c in ("cn", "jp")}
 
-        eq(f"B {route} 장소 수", len(data["places"]), n_places)
-        ck(f"B {route} 가이드 수", len(data["guides"]) >= n_guides, str(len(data["guides"])))
-        ck(f"B {route} 페이지 데이터 = 소스", embedded(s, "hub-data") == data,
+        eq(f"B {route} 중국 장소 수", len(d["cn"]["places"]), n_cn)
+        eq(f"B {route} 일본 장소 수", len(d["jp"]["places"]), n_jp)
+        ck(f"B {route} 가이드 수", len(d["cn"]["guides"]) + len(d["jp"]["guides"]) >= n_guides,
+           str(len(d["cn"]["guides"]) + len(d["jp"]["guides"])))
+        # 한 페이지에 두 나라 데이터가 그대로 박혀 있어야 나라 전환이 새로고침 없이 된다
+        ck(f"B {route} 페이지 데이터(중국) = 소스", embedded(s, "hub-data") == d["cn"],
            "페이지에 박힌 데이터가 assets/hub/data와 다름")
-        other = "jp" if country == "cn" else "cn"
-        other_data = json.loads(read(ROOT / "assets" / "hub" / "data" / f"{lang}-{other}.json"))
-        ck(f"B {route} 반대 국가 데이터", embedded(s, "hub-data-2") == other_data,
-           f"{other} 데이터가 페이지에 없거나 다름")
+        ck(f"B {route} 페이지 데이터(일본) = 소스", embedded(s, "hub-data-2") == d["jp"],
+           "두 번째 나라 데이터가 페이지에 없거나 다름")
 
         b = boot(s)
         eq(f"B {route} 부트 국가", b.get("country"), country)
         eq(f"B {route} 부트 언어", b.get("lang"), lang)
         eq(f"B {route} 매뉴얼 부트값", b.get("manual"), True)
         eq(f"B {route} 코스 플래너 부트값", b.get("planner2"), True)
-        ck(f"B {route} 국가 경로 2개", set((b.get("routes") or {}).get(lang, {})) == {"cn", "jp"},
+        ck(f"B {route} 나라별 경로", set((b.get("routes") or {}).get(lang, {})) == {"cn", "jp"},
            str(b.get("routes")))
+        # 통합 주소 하나 — 두 나라 모두 같은 페이지로 간다
+        eq(f"B {route} 국가 전환 주소 동일", len(set((b.get("routes") or {}).get(lang, {}).values())), 1)
+        ck(f"B {route} 제목(두 나라 합계)", str(b.get("pageTitle") or "").count(",") >= 1
+           or f"{n_cn + n_jp:,}" in str(b.get("pageTitle")), str(b.get("pageTitle")))
 
-        # 같은 엔진(hub.js) 한 벌을 쓰는지
+        # 같은 엔진(hub.js) 한 벌 + 두 나라 노선도·숙소 목록
         v = re.search(r'hub\.js\?v=([0-9a-f]+)', s)
         ck(f"B {route} 엔진 버전", bool(v), "hub.js?v= 없음")
         ck(f"B {route} 매뉴얼 스크립트", "manual.js" in s)
+        for asset in ("metro-cn.js", "metro-jp.js", "stays-cn.js", "stays-jp.js"):
+            ck(f"B {route} {asset}", asset in s)
         ck(f"B {route} 애드센스", "adsbygoogle.js" in s and ADS_CLIENT in s)
         ck(f"B {route} canonical", f'<link rel="canonical" href="{SITE}/{route}/"' in s)
-        ko_route = route[3:] if lang == "en" else route
-        en_route = route if lang == "en" else "en/" + route
-        ck(f"B {route} hreflang ko", f'hreflang="ko" href="{SITE}/{ko_route}/"' in s)
-        ck(f"B {route} hreflang en", f'hreflang="en" href="{SITE}/{en_route}/"' in s)
+        ck(f"B {route} hreflang ko", f'hreflang="ko" href="{SITE}/apps/global/"' in s)
+        ck(f"B {route} hreflang en", f'hreflang="en" href="{SITE}/en/apps/global/"' in s)
+        ck(f"B {route} hreflang x-default", f'hreflang="x-default" href="{SITE}/apps/global/"' in s)
 
-        # 도시: 히어로 일러스트 · 정적 지도
-        for c in data["cities"]:
+        # 도시: 히어로 일러스트 · 정적 지도 (두 나라 모두)
+        for c in d["cn"]["cities"] + d["jp"]["cities"]:
             hero = c.get("hero") or ""
-            ck(f"B {route} {c['key']} 히어로 일러스트", hero.strip().startswith("<svg>") or hero.strip().startswith("<svg "),
-               "hero svg 없음")
+            ck(f"B {route} {c['key']} 히어로 일러스트",
+               hero.strip().startswith("<svg>") or hero.strip().startswith("<svg "), "hero svg 없음")
             imgs = ((c.get("map") or {}).get("img") or [])
             ck(f"B {route} {c['key']} 정적 지도", bool(imgs), "map img 없음")
             for im in imgs:
@@ -161,49 +178,73 @@ def check_hubs() -> None:
                 target = ROOT / f.lstrip("/")
                 ck(f"B {route} 지도 파일 {os.path.basename(f)}", target.is_file(), str(f))
 
-        # 장소 id 중복 없음, 필수 필드
-        ids = [x.get("id") for x in data["places"]]
-        eq(f"B {route} 장소 id 중복 없음", len(ids), len(set(ids)))
-        bad = [x.get("id") for x in data["places"] if not (x.get("name") and x.get("city"))]
-        ck(f"B {route} 장소 필수 필드", not bad, str(bad[:3]))
+        for cc in ("cn", "jp"):
+            ids = [x.get("id") for x in d[cc]["places"]]
+            eq(f"B {route} {cc} 장소 id 중복 없음", len(ids), len(set(ids)))
+            bad = [x.get("id") for x in d[cc]["places"] if not (x.get("name") and x.get("city"))]
+            ck(f"B {route} {cc} 장소 필수 필드", not bad, str(bad[:3]))
 
-        # noscript 목록(자바스크립트 없이도 읽히는 색인)
-        ns = re.search(r"<noscript>(.*?)</noscript>", s, re.S)
-        ck(f"B {route} noscript 색인", bool(ns))
-        if ns:
-            body = ns.group(1)
-            for c in data["cities"]:
-                cnt = len([x for x in data["places"] if x.get("city") == c["key"]])
-                unit = " places" if lang == "en" else "곳"
-                ck(f"B {route} noscript {c['key']} {cnt}{unit}", f"{cnt}{unit}" in body,
-                   f"{cnt}{unit} 없음")
-            for g in data["guides"]:
-                ck(f"B {route} noscript 가이드 {g['id']}", g["page"] in body)
+        # noscript 목록 — 두 나라 모두(자바스크립트 없이도 읽히는 색인)
+        ns_all = re.findall(r"<noscript>(.*?)</noscript>", s, re.S)
+        ck(f"B {route} noscript 색인", bool(ns_all))
+        if ns_all:
+            body = "".join(ns_all)      # 두 나라 목록이 각각 들어 있다
+            for cc in ("cn", "jp"):
+                for c in d[cc]["cities"]:
+                    cnt = len([x for x in d[cc]["places"] if x.get("city") == c["key"]])
+                    unit = " places" if lang == "en" else "곳"
+                    label = f"{cnt:,}{unit}"
+                    ck(f"B {route} noscript {c['key']} {label}", label in body, f"{label} 없음")
+                for g in d[cc]["guides"]:
+                    ck(f"B {route} noscript 가이드 {g['id']}", g["page"] in body)
+
+
+# ---------------------------------------------------------------- B2. 옛 주소 표지판
+def check_redirects() -> None:
+    for route, country in REDIRECTS:
+        rel = f"{route}/index.html"
+        p = ROOT / rel
+        ck(f"B2 {rel} 존재", p.is_file())
+        if not p.is_file():
+            continue
+        s = read(p)
+        ck(f"B2 {route} 가벼운 표지판", len(s) < 6000, f"{len(s)} bytes — 무거운 복제본이 남아 있음")
+        ck(f"B2 {route} 허브 데이터 없음", 'id="hub-data"' not in s, "옛 허브 본문이 그대로 있음")
+        ck(f"B2 {route} noindex", "noindex" in s)
+        ck(f"B2 {route} canonical 통합 주소", f'<link rel="canonical" href="{SITE}/apps/global/"' in s
+           or f'<link rel="canonical" href="{SITE}/en/apps/global/"' in s)
+        want = f"{SITE}/apps/global/?c={country}" if country == "jp" else f"{SITE}/apps/global/"
+        if route.startswith("en/"):
+            want = want.replace(f"{SITE}/apps/global/", f"{SITE}/en/apps/global/")
+        ck(f"B2 {route} 이동 주소 {want}", f'url={want}"' in s, s.split("refresh")[1][:80] if "refresh" in s else "refresh 없음")
 
 
 # ---------------------------------------------------------------- C. 가이드
 def check_guides() -> None:
-    for route, lang, country, _, n_guides in HUBS:
-        data = json.loads(read(ROOT / "assets" / "hub" / "data" / f"{lang}-{country}.json"))
+    for country, dirs in GUIDE_DIRS.items():
+        data = json.loads(read(ROOT / "assets" / "hub" / "data" / f"ko-{country}.json"))
         ids = {g["id"] for g in data["guides"]}
-        ck(f"C {route} 가이드 id {n_guides}", len(ids) >= n_guides, str(len(ids)))
-        gdir = ROOT / route / "guides"
-        pages = {p.parent.name for p in gdir.glob("*/index.html")}
-        eq(f"C {route} 개별 페이지 = 데이터", pages, ids)
-        idx_path = gdir / "index.html"
-        eq(f"C {route} 목록 페이지", idx_path.is_file(), True)
-        if idx_path.is_file():
-            linked = set(re.findall(r'guides/([a-z0-9-]+)/"', read(idx_path)))
-            ck(f"C {route} 목록 링크 = 데이터", ids <= linked, str(sorted(ids - linked)[:3]))
-        for g in data["guides"]:
-            ck(f"C {route} {g['id']} 페이지", (gdir / g["id"] / "index.html").is_file())
-            ck(f"C {route} {g['id']} 링크 경로", g["page"] == f"/{route}/guides/{g['id']}/",
-               g["page"])
+        for route in dirs:
+            gdir = ROOT / route / "guides"
+            pages = {p.parent.name for p in gdir.glob("*/index.html")}
+            eq(f"C {route} 개별 페이지 = 데이터", pages, ids)
+            idx_path = gdir / "index.html"
+            eq(f"C {route} 목록 페이지", idx_path.is_file(), True)
+            if idx_path.is_file():
+                linked = set(re.findall(r'guides/([a-z0-9-]+)/"', read(idx_path)))
+                ck(f"C {route} 목록 링크 = 데이터", ids <= linked, str(sorted(ids - linked)[:3]))
+            for g in data["guides"]:
+                ck(f"C {route} {g['id']} 페이지", (gdir / g["id"] / "index.html").is_file())
+                ck(f"C {route} {g['id']} 링크 경로", g["page"] == f"/{dirs[0]}/guides/{g['id']}/",
+                   g["page"])
+                s = read(gdir / g["id"] / "index.html")
+                # 가이드에서 허브로 돌아가는 링크는 통합 주소를 가리킨다
+                ck(f"C {route} {g['id']} 허브 링크", f"apps/global/" in s, "통합 허브 링크 없음")
 
-    ko = {h[2]: {g["id"] for g in json.loads(read(ROOT / "assets" / "hub" / "data" / f"ko-{h[2]}.json"))["guides"]}
-          for h in HUBS if h[1] == "ko"}
-    en = {h[2]: {g["id"] for g in json.loads(read(ROOT / "assets" / "hub" / "data" / f"en-{h[2]}.json"))["guides"]}
-          for h in HUBS if h[1] == "en"}
+    ko = {c: {g["id"] for g in json.loads(read(ROOT / "assets" / "hub" / "data" / f"ko-{c}.json"))["guides"]}
+          for c in ("cn", "jp")}
+    en = {c: {g["id"] for g in json.loads(read(ROOT / "assets" / "hub" / "data" / f"en-{c}.json"))["guides"]}
+          for c in ("cn", "jp")}
     for country in ("cn", "jp"):
         eq(f"C {country} 한·영 가이드 id 동일", en[country], ko[country])
 
@@ -273,7 +314,11 @@ def check_ops() -> None:
         if not f.is_file():
             missing.append(u)
     ck("E sitemap 모든 URL 파일 존재", not missing, str(missing[:3]))
-    ck("E 허브 4종 사이트맵 포함", all(f"{SITE}/{h[0]}/" in locs for h in HUBS))
+    ck("E 통합 허브 사이트맵 포함", f"{SITE}/apps/global/" in locs)
+    ck("E 영문 통합 허브 사이트맵 포함", f"{SITE}/en/apps/global/" in locs)
+    ck("E 옛 허브 주소 사이트맵 제외",
+       not [u for u in locs if re.search(r"/apps/(china/xian-shanghai|japan/kagoshima)/$", u)],
+       str([u for u in locs if re.search(r"/apps/(china/xian-shanghai|japan/kagoshima)/$", u)][:3]))
 
 
 # ---------------------------------------------------------------- F. 워크스페이스
@@ -313,6 +358,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     check_pages()
     check_hubs()
+    check_redirects()
     check_guides()
     check_mini()
     check_ops()

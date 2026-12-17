@@ -904,12 +904,23 @@
       "</a></aside>";
   }
 
+  /* 두 언어의 주소가 하나로 합쳐져(/apps/global/ ↔ /en/apps/global/) 언어를 바꿔도 나라를 잃지 않는다.
+     지금 보는 나라가 그 페이지의 기본 나라가 아니면 ?c= 를 붙여 그 나라로 열리게 한다. */
+  function langHref(lang, country) {
+    var href = (BOOT.routes[lang] || {})[country] || "/";
+    if (country && country !== BOOT.country) {
+      href += (href.indexOf("?") >= 0 ? "&" : "?") + "c=" + encodeURIComponent(country);
+    }
+    return href;
+  }
+
   /* ---------------------------------------------------------------- shell */
   function renderShell() {
     var m = D.meta;
     document.documentElement.lang = LANG;
-    /* the merged mini-app carries both countries, so its name stays the same on either side */
-    document.title = BOOT.miniTitle || (m.title + " · " + state.cityData.name);
+    /* the merged mini-app carries both countries, so its name stays the same on either side;
+       the unified site page names both countries too, so its title does not flip on a switch */
+    document.title = BOOT.miniTitle || BOOT.pageTitle || (m.title + " · " + state.cityData.name);
     document.documentElement.setAttribute("data-country", m.key);
     document.body.setAttribute("data-country", m.key);
     var app = $("#app");
@@ -919,8 +930,8 @@
           '<span class="fn-seal" aria-hidden="true">田<br>帖</span>' +
           '<span class="fn-name">Field Note</span><span class="fn-sub">' + esc(T.brandSub) + '</span></a>' +
         '<nav class="fn-langs" aria-label="' + (LANG === "en" ? "Language" : "언어") + '">' +
-          '<a href="' + esc(BOOT.routes.ko[m.key]) + '"' + (LANG === "ko" ? ' class="on" aria-current="page"' : "") + '>🇰🇷 ' + T.langKo + '</a>' +
-          '<a href="' + esc(BOOT.routes.en[m.key]) + '"' + (LANG === "en" ? ' class="on" aria-current="page"' : "") + '>🇺🇸 ' + T.langEn + '</a>' +
+          '<a href="' + esc(langHref("ko", m.key)) + '"' + (LANG === "ko" ? ' class="on" aria-current="page"' : "") + '>🇰🇷 ' + T.langKo + '</a>' +
+          '<a href="' + esc(langHref("en", m.key)) + '"' + (LANG === "en" ? ' class="on" aria-current="page"' : "") + '>🇺🇸 ' + T.langEn + '</a>' +
         "</nav></div></div></div>" +
       '<div class="fn-sticky">' +
         '<nav class="tabbar" role="tablist" aria-label="' + (m.title) + '">' +
@@ -5907,7 +5918,9 @@
       var u = new URL(location.href);
       if (state.cities.length > 1) u.searchParams.set("r", state.cities.join(","));
       else u.searchParams.set("r", state.city);
-      u.searchParams.delete("c");
+      /* 통합 페이지는 나라가 주소가 아니라 상태다 — 지금 보는 나라를 주소에 남겨 둔다 */
+      if (D.meta.key !== BOOT.country) u.searchParams.set("c", D.meta.key);
+      else u.searchParams.delete("c");
       history.replaceState(null, "", u.toString());
     } catch (e) { /* the app frame has no address bar to update */ }
   }
@@ -5935,7 +5948,10 @@
     try { localStorage.setItem("fn.hub.country", k); } catch (e) {}
     try {
       var u = new URL(location.href);
-      u.searchParams.delete("c"); u.searchParams.delete("r"); u.searchParams.set("t", String(keepTab));
+      u.searchParams.delete("r"); u.searchParams.set("t", String(keepTab));
+      /* 기본 나라는 주소에 남기지 않고, 다른 나라는 ?c= 로 남겨 링크·새로고침에서도 유지한다 */
+      if (k && k !== BOOT.country) u.searchParams.set("c", k);
+      else u.searchParams.delete("c");
       history.replaceState(null, "", u.toString());
     } catch (e) {}
     renderShell();

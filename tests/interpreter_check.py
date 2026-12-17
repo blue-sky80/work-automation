@@ -32,10 +32,10 @@ PORT = 8801
 MINI_PORT = 8802
 
 PAGES = [
-    ("/apps/china/xian-shanghai/", "ko-cn", "🇰🇷 한국어 ↔ 🇨🇳 중국어", "한국어 → 중국어", "请带我去这里。", "여기로 가 주세요"),
-    ("/apps/japan/kagoshima/", "ko-jp", "🇰🇷 한국어 ↔ 🇯🇵 일본어", "한국어 → 일본어", "ここへ行ってください。", "여기로 가 주세요"),
-    ("/en/apps/china/xian-shanghai/", "en-cn", "🇺🇸 English ↔ 🇨🇳 Chinese", "English → Chinese", "请带我去这里。", "Please take me here"),
-    ("/en/apps/japan/kagoshima/", "en-jp", "🇺🇸 English ↔ 🇯🇵 Japanese", "English → Japanese", "ここへ行ってください。", "Please take me here"),
+    ("/apps/global/", "ko-cn", "🇰🇷 한국어 ↔ 🇨🇳 중국어", "한국어 → 중국어", "请带我去这里。", "여기로 가 주세요"),
+    ("/apps/global/?c=jp", "ko-jp", "🇰🇷 한국어 ↔ 🇯🇵 일본어", "한국어 → 일본어", "ここへ行ってください。", "여기로 가 주세요"),
+    ("/en/apps/global/", "en-cn", "🇺🇸 English ↔ 🇨🇳 Chinese", "English → Chinese", "请带我去这里。", "Please take me here"),
+    ("/en/apps/global/?c=jp", "en-jp", "🇺🇸 English ↔ 🇯🇵 Japanese", "English → Japanese", "ここへ行ってください。", "Please take me here"),
 ]
 
 PROBE = """() => {

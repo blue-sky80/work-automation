@@ -38,7 +38,7 @@ PNG = bytes.fromhex(
     "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
     "1f15c4890000000d49444154789c636000000002000001e221bc330000000049454e44ae426082"
 )
-PAGE = "/apps/china/xian-shanghai/?t=6&v=2"
+PAGE = "/apps/global/?t=6&v=2"
 MS_R = 2000        # hub.js 의 MS_R 과 같아야 한다
 
 fails: list[str] = []

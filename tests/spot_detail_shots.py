@@ -37,7 +37,7 @@ def main() -> int:
         ctx = b.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR",
                             device_scale_factor=2, is_mobile=True, has_touch=True)
         page = ctx.new_page()
-        page.goto(f"http://127.0.0.1:{PORT}/apps/china/xian-shanghai/", wait_until="load")
+        page.goto(f"http://127.0.0.1:{PORT}/apps/global/", wait_until="load")
         page.wait_for_timeout(700)
         page.click("#tab-2")
         page.wait_for_timeout(300)

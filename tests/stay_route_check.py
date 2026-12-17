@@ -196,7 +196,7 @@ def planner_chain(page, di, ap_in=False, ap_out=False):
 
 
 def add_places(page, base, path, picks):
-    page.goto(base + path + "?t=4&v=2", wait_until="load")
+    page.goto(base + path + ("&" if "?" in path else "?") + "t=4&v=2", wait_until="load")
     page.wait_for_selector("#spotList details.spot-group", timeout=25000)
     page.click("#grpBtns [data-grp=open]")
     page.wait_for_timeout(400)
@@ -216,8 +216,8 @@ def run_cn(browser, base):
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
 
-    add_places(page, base, "/apps/china/xian-shanghai/", [0, 6, 14, 23])
-    page.goto(base + "/apps/china/xian-shanghai/?t=5&v=2", wait_until="load")
+    add_places(page, base, "/apps/global/", [0, 6, 14, 23])
+    page.goto(base + "/apps/global/?t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(500)
 
@@ -306,7 +306,7 @@ def run_cn(browser, base):
     check(stays(page, 1)["on"], f"[{tag}] 새로 고친 뒤 숙소 칸")
 
     # ④ 06 동선 지도 — ✈·🏨 구간과 핀
-    page.goto(base + "/apps/china/xian-shanghai/?t=6&v=2", wait_until="load")
+    page.goto(base + "/apps/global/?t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpLegs .row", timeout=25000)
     page.wait_for_timeout(1200)
     m = map_info(page)
@@ -320,14 +320,14 @@ def run_cn(browser, base):
     check(m["pins"] == ["1", "2", "3", "4"], f"[{tag}] 지도 담은 곳 번호 {m['pins']}")
     check(m["poly"] >= 6, f"[{tag}] 동선 점 {m['poly']}개")
     # 05 플래너와 06 동선 지도의 날별 순서가 같은가 (✈·🏨 포함)
-    page.goto(base + "/apps/china/xian-shanghai/?t=6&v=2", wait_until="load")
+    page.goto(base + "/apps/global/?t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpLegs .row", timeout=25000)
     page.wait_for_timeout(600)
     chains = [b["chain"] for b in mp_chains(page)]
     # 2026-12-17: 담은 곳이 없는 마지막 날도 전날 숙소 → 공항 구간이 06에 선다 (05 플래너와 같게)
     check(chains == [["✈", "🏨", "1", "2", "3", "4", "🏨"], ["🏨", "✈"]],
           f"[{tag}] 06 날별 구간 체인 {chains}")
-    page.goto(base + "/apps/china/xian-shanghai/?t=5&v=2", wait_until="load")
+    page.goto(base + "/apps/global/?t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(500)
     plan_chain = planner_chain(page, 1, ap_in=True)
@@ -335,7 +335,7 @@ def run_cn(browser, base):
           f"[{tag}] 05 플래너 {plan_chain} / 06 지도 {chains[0] if chains else None} — 코스가 다르다")
 
     # ⑥' 06 일자별 보기 — 전체 · 1일차 · 2일차
-    page.goto(base + "/apps/china/xian-shanghai/?t=6&v=2", wait_until="load")
+    page.goto(base + "/apps/global/?t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpDayChips [data-mapday]", timeout=25000)
     page.wait_for_timeout(700)
     labels = page.evaluate("""() => [...document.querySelectorAll('#mpDayChips [data-mapday]')]
@@ -357,7 +357,7 @@ def run_cn(browser, base):
     check([b["chain"] for b in mp_chains(page)] == full, f"[{tag}] 전체로 돌아오기 {mp_chains(page)}")
 
     # ⑤ 마지막 날 — 숙소 등록 없이, 전날 숙소에서 출발 (경로 두 가지)
-    page.goto(base + "/apps/china/xian-shanghai/?t=5&v=2", wait_until="load")
+    page.goto(base + "/apps/global/?t=5&v=2", wait_until="load")
     page.wait_for_timeout(600)
     check(page.locator(".staybar").count() == 1, f"[{tag}] 마지막 날 숙소 칸 {page.locator('.staybar').count()}개")
     check(page.locator("[data-stay-copy='1']").count() == 0, f"[{tag}] 마지막 날에 숙소 등록 버튼이 있다")
@@ -399,7 +399,7 @@ def run_three_days(browser, base):
     errs: list[str] = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
-    url = "/apps/japan/kagoshima/"
+    url = "/apps/global/?c=jp"
     add_places(page, base, url, [0, 5, 9, 12])
     # 담은 곳을 3일에 나눠 싣는다 (첫날 2곳 · 둘째 날 1곳 · 마지막 날 1곳)
     ids = page.evaluate("""() => { const k = Object.keys(localStorage).find(k => /planDays$/.test(k));
@@ -413,7 +413,7 @@ def run_three_days(browser, base):
         localStorage.setItem(k.replace(/planDays$/, 'v2.depDate'), '2026-12-20');
         localStorage.setItem(k.replace(/planDays$/, 'v2.retDate'), '2026-12-22');
     }""", [flat[:2], flat[2:3], flat[3:]])
-    page.goto(base + url + "?t=5&v=2", wait_until="load")
+    page.goto(base + url + ("&" if "?" in url else "?") + "t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(600)
 
@@ -459,7 +459,7 @@ def run_three_days(browser, base):
     check(b in d3[0]["text"] and "숙소에서 출발" in d3[0]["text"],
           f"[{tag}] '바로 공항' 마지막 날 출발 {d3[0]['text']!r}")
     # 06 동선 지도 — 사흘 내내 숙소 두 곳을 지나는 선
-    page.goto(base + url + "?t=6&v=2", wait_until="load")
+    page.goto(base + url + ("&" if "?" in url else "?") + "t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpLegs .row", timeout=25000)
     page.wait_for_timeout(1200)
     m = map_info(page)
@@ -486,7 +486,7 @@ def run_three_days(browser, base):
     check([b["chain"] for b in mp_chains(page)] == chains, f"[{tag}] 전체로 돌아오기 {mp_chains(page)}")
 
     # ⑥' 맞춤 코스 — 출발일·귀국일·숙소에 맞춰 목록 맨 앞에
-    page.goto(base + url + "?t=5&v=2", wait_until="load")
+    page.goto(base + url + ("&" if "?" in url else "?") + "t=5&v=2", wait_until="load")
     page.wait_for_selector("#courseList .course.fit", timeout=25000)
     page.wait_for_timeout(600)
     first = page.locator("#courseList .course").first
@@ -540,8 +540,8 @@ def run_jp_mobile(browser, base):
     errs: list[str] = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
-    add_places(page, base, "/apps/japan/kagoshima/", [0, 5, 9])
-    page.goto(base + "/apps/japan/kagoshima/?t=5&v=2", wait_until="load")
+    add_places(page, base, "/apps/global/?c=jp", [0, 5, 9])
+    page.goto(base + "/apps/global/?c=jp&t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(500)
 
@@ -580,7 +580,7 @@ def run_jp_mobile(browser, base):
     page.wait_for_timeout(500)
     check(page.locator("#stayResults0 [data-stay-take]").count() >= 1, f"[{tag}] 검색 결과가 없다 ({name[:2]})")
     # 지도에 🏨 핀과 구간이 서는가
-    page.goto(base + "/apps/japan/kagoshima/?t=6&v=2", wait_until="load")
+    page.goto(base + "/apps/global/?c=jp&t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpLegs .row", timeout=25000)
     page.wait_for_timeout(900)
     m = map_info(page)
@@ -590,7 +590,7 @@ def run_jp_mobile(browser, base):
     check(ov <= 0, f"[{tag}] 가로 넘침 {ov}px")
     page.screenshot(path=str(OUT / "stay-kg-390.png"), full_page=True)
     # 모바일에서 숙소 조회 칸·결과 목록이 가로로 넘치지 않는가
-    page.goto(base + "/apps/japan/kagoshima/?t=5&v=2", wait_until="load")
+    page.goto(base + "/apps/global/?c=jp&t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(600)
     page.locator("[data-stay-edit='0']").first.click()
@@ -612,7 +612,7 @@ def run_miniapp(browser, base):
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
     url = base + "/mini-apps/global-hub/index.html"
-    page.goto(url + "?t=4", wait_until="load")
+    page.goto(url + ("&" if "?" in url else "?") + "t=4", wait_until="load")
     page.wait_for_selector(".tabbar #tab-4", timeout=25000)
     page.wait_for_timeout(800)
     # 일본으로 바꾸고 새로고침(리셋)해도 일본 그대로
@@ -630,7 +630,7 @@ def run_miniapp(browser, base):
     check(dict(cat).get("jp", 0) >= 25 and dict(cat).get("cn", 0) >= 60, f"[{tag}] 숙소 목록 {cat}")
     # 플래너에서 숙소 목록으로 고르기 → 🏨 줄과 지도 핀 (담은 곳이 있어야 동선이 선다)
     add_places(page, base, "/mini-apps/global-hub/index.html", [0, 5])
-    page.goto(url + "?t=5&v=2", wait_until="load")
+    page.goto(url + ("&" if "?" in url else "?") + "t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(700)
     jp3 = page.evaluate("() => document.documentElement.getAttribute('data-country')")
@@ -642,7 +642,7 @@ def run_miniapp(browser, base):
     rows.first.click()
     page.wait_for_timeout(900)
     check(page.locator("#planOut .planitem.vnode.stay").count() >= 1, f"[{tag}] 숙소 줄이 안 생겼다")
-    page.goto(url + "?t=6&v=2", wait_until="load")
+    page.goto(url + ("&" if "?" in url else "?") + "t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpLegs .row", timeout=25000)
     page.wait_for_timeout(1200)
     vp = page.evaluate("() => [...document.querySelectorAll('#mpStage .vpin')].map(v => v.textContent)")
@@ -662,8 +662,8 @@ def run_geo_fail(browser, base):
     errs: list[str] = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
-    add_places(page, base, "/apps/china/xian-shanghai/", [0, 6])
-    page.goto(base + "/apps/china/xian-shanghai/?t=5&v=2", wait_until="load")
+    add_places(page, base, "/apps/global/", [0, 6])
+    page.goto(base + "/apps/global/?t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(500)
     legs0 = page.locator("#planOut .legrow").count()
@@ -700,8 +700,8 @@ def run_en(browser, base):
     errs: list[str] = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if (m.type == "error" and "ERR_FAILED" not in m.text) else None)
-    add_places(page, base, "/en/apps/china/xian-shanghai/", [0, 6])
-    page.goto(base + "/en/apps/china/xian-shanghai/?t=5&v=2", wait_until="load")
+    add_places(page, base, "/en/apps/global/", [0, 6])
+    page.goto(base + "/en/apps/global/?t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
     page.wait_for_timeout(500)
     check(page.locator(".staybar [data-stay-edit]").first.inner_text().strip().startswith("🏨"),

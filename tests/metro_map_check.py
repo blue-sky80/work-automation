@@ -64,10 +64,10 @@ NEAR_R = 2000          # 역 주변 반경(m) — hub.js 의 MS_R 과 같아야 
 NEAR_MAX = 12          # 목록에 올리는 최대 곳 — hub.js 의 MS_MAX 와 같아야 한다
 
 PAGES = [
-    ("ko", "cn", "/apps/china/xian-shanghai/"),
-    ("ko", "jp", "/apps/japan/kagoshima/"),
-    ("en", "cn", "/en/apps/china/xian-shanghai/"),
-    ("en", "jp", "/en/apps/japan/kagoshima/"),
+    ("ko", "cn", "/apps/global/"),
+    ("ko", "jp", "/apps/global/?c=jp"),
+    ("en", "cn", "/en/apps/global/"),
+    ("en", "jp", "/en/apps/global/?c=jp"),
 ]
 # 시·도시 범위(대략) — 역·선로 좌표가 엉뚱한 곳에 찍히지 않았는지 보는 거친 울타리
 BOX = {
@@ -451,7 +451,7 @@ def run_page(browser, lang, country, path, wide):
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-    page.goto(BASE + path + "?t=6&v=2", wait_until="load")
+    page.goto(BASE + path + ("&" if "?" in path else "?") + "t=6&v=2", wait_until="load")
     page.wait_for_selector(".mtab", timeout=25000)
     page.wait_for_function("() => document.documentElement.classList.contains('map-live')", timeout=25000)
     page.wait_for_timeout(600)
@@ -911,8 +911,8 @@ def main() -> int:
             for lang, country, path in PAGES:
                 run_page(browser, lang, country, path, (1280, 1000))
                 notes.append(f"[{lang}/{country}] 1280px 통과 · 역 주변 지도·노선 배지")
-            run_page(browser, "ko", "cn", "/apps/china/xian-shanghai/", (390, 844))
-            run_page(browser, "en", "jp", "/en/apps/japan/kagoshima/", (390, 844))
+            run_page(browser, "ko", "cn", "/apps/global/", (390, 844))
+            run_page(browser, "en", "jp", "/en/apps/global/?c=jp", (390, 844))
             notes.append("[390px] 중국·일본 허브 넘침 0 · 겹침 0 · 역 카드 화면 안")
             run_miniapp(browser, mini_base)
             notes.append("[mini] 통합 미니앱 · 그려진 역 주변 지도 · 국가 전환 통과")

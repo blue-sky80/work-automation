@@ -205,7 +205,7 @@ def run_live(browser, libs, base):
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-    open_map(page, base, "/apps/china/xian-shanghai/?r=xian&t=5", ids=["tower", "bmy", "huaqing"])
+    open_map(page, base, "/apps/global/?r=xian&t=5", ids=["tower", "bmy", "huaqing"])
     page.wait_for_function("() => document.documentElement.classList.contains('map-live')", timeout=20000)
     page.wait_for_timeout(500)
 
@@ -291,7 +291,7 @@ def run_fallback(browser, libs, base):
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-    open_map(page, base, "/apps/china/xian-shanghai/?r=xian&t=5", ids=["tower", "bmy", "huaqing"])
+    open_map(page, base, "/apps/global/?r=xian&t=5", ids=["tower", "bmy", "huaqing"])
     page.wait_for_timeout(1200)
 
     m0 = probe(page)
@@ -353,10 +353,10 @@ Object.defineProperty(navigator, 'geolocation', { configurable: true, value: {
 
 def run_errors(browser, libs, base):
     cases = [
-        ("/apps/china/xian-shanghai/?r=xian&t=5", "ko", STUB_DENY, "권한"),
-        ("/apps/china/xian-shanghai/?r=xian&t=5", "ko", STUB_NONE, "브라우저"),
-        ("/apps/china/xian-shanghai/?r=xian&t=5", "ko", STUB_TIMEOUT, "확인하지 못했습니다"),
-        ("/en/apps/japan/kagoshima/?t=5", "en", STUB_DENY, "permission"),
+        ("/apps/global/?r=xian&t=5", "ko", STUB_DENY, "권한"),
+        ("/apps/global/?r=xian&t=5", "ko", STUB_NONE, "브라우저"),
+        ("/apps/global/?r=xian&t=5", "ko", STUB_TIMEOUT, "확인하지 못했습니다"),
+        ("/en/apps/global/?c=jp&t=5", "en", STUB_DENY, "permission"),
     ]
     for path, lg, stub, want in cases:
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="en-US" if lg == "en" else "ko-KR")
@@ -379,10 +379,10 @@ def run_errors(browser, libs, base):
         check(not errs, f"[{lg}/{want}] 콘솔 에러 {errs[:2]}")
         ctx.close()
     # 언어별 버튼 이름
-    for path, want in [("/apps/china/xian-shanghai/?t=5", "내 위치"),
-                       ("/apps/japan/kagoshima/?t=5", "내 위치"),
-                       ("/en/apps/china/xian-shanghai/?t=5", "My location"),
-                       ("/en/apps/japan/kagoshima/?t=5", "My location")]:
+    for path, want in [("/apps/global/?t=5", "내 위치"),
+                       ("/apps/global/?c=jp&t=5", "내 위치"),
+                       ("/en/apps/global/?t=5", "My location"),
+                       ("/en/apps/global/?c=jp&t=5", "My location")]:
         ctx = browser.new_context(viewport={"width": 390, "height": 844})
         serve_routes(ctx, libs, tiles=False)
         page = ctx.new_page()
@@ -406,7 +406,7 @@ def run_japan(browser, libs, base):
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-    open_map(page, base, "/apps/japan/kagoshima/?t=5")
+    open_map(page, base, "/apps/global/?c=jp&t=5")
     page.click("#mpMeBtn")
     page.wait_for_function("() => !!document.getElementById('mpMeDot')", timeout=15000)
     page.wait_for_timeout(600)

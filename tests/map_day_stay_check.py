@@ -129,7 +129,7 @@ def run_no_stay(browser, base):
     serve(ctx)
     page = ctx.new_page()
     errs = watch(page)
-    page.goto(base + "/apps/japan/kagoshima/?t=6&v=2", wait_until="load")
+    page.goto(base + "/apps/global/?c=jp&t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpDayChips [data-mapday]", timeout=25000)
     page.wait_for_timeout(900)
     chips = day_chips(page)
@@ -167,7 +167,7 @@ def run_no_stay(browser, base):
 def register_stay_only(page, base, path):
     """05 코스 플래너에서 장소는 한 곳도 담지 않고 숙소만 등록한다."""
     tag = path
-    page.goto(base + path + "?t=5&v=2", wait_until="load")
+    page.goto(base + path + ("&" if "?" in path else "?") + "t=5&v=2", wait_until="load")
     page.wait_for_selector(".staybar [data-stay-edit]", timeout=25000)
     page.wait_for_timeout(600)
     check(page.locator(".staybar").count() == 1,
@@ -194,9 +194,9 @@ def run_stay_only(browser, base):
     serve(ctx)
     page = ctx.new_page()
     errs = watch(page)
-    rec = register_stay_only(page, base, "/apps/japan/kagoshima/")
+    rec = register_stay_only(page, base, "/apps/global/?c=jp")
 
-    page.goto(base + "/apps/japan/kagoshima/?t=6&v=2", wait_until="load")
+    page.goto(base + "/apps/global/?c=jp&t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpStage .vpin", timeout=25000)
     page.wait_for_timeout(1300)
     chips = day_chips(page)
@@ -259,7 +259,7 @@ def run_en(browser, base):
     serve(ctx)
     page = ctx.new_page()
     errs = watch(page)
-    page.goto(base + "/en/apps/japan/kagoshima/?t=6&v=2", wait_until="load")
+    page.goto(base + "/en/apps/global/?c=jp&t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpDayChips [data-mapday]", timeout=25000)
     page.wait_for_timeout(800)
     labels = [c["label"] for c in day_chips(page)]
@@ -282,24 +282,24 @@ def run_miniapp(browser, base):
     page = ctx.new_page()
     errs = watch(page)
     url = base + "/mini-apps/global-hub/index.html"
-    page.goto(url + "?t=4", wait_until="load")
+    page.goto(url + ("&" if "?" in url else "?") + "t=4", wait_until="load")
     page.wait_for_selector(".tabbar #tab-4", timeout=25000)
     page.wait_for_timeout(600)
     page.click(".fn-countries [data-country='jp']")
     page.wait_for_timeout(1200)
-    page.goto(url + "?t=6&v=2", wait_until="load")
+    page.goto(url + ("&" if "?" in url else "?") + "t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpDayChips [data-mapday]", timeout=25000)
     page.wait_for_timeout(900)
     check([c["label"] for c in day_chips(page)] == ["전체", "1일차", "2일차"],
           f"[{tag}] 미니앱 일자별 버튼 {[c['label'] for c in day_chips(page)]}")
-    page.goto(url + "?t=5&v=2", wait_until="load")
+    page.goto(url + ("&" if "?" in url else "?") + "t=5&v=2", wait_until="load")
     page.wait_for_selector(".staybar [data-stay-edit]", timeout=25000)
     page.wait_for_timeout(700)
     page.locator("[data-stay-edit='0']").first.click()
     page.wait_for_timeout(500)
     page.locator("#stayResults0 [data-stay-take]").first.click()
     page.wait_for_timeout(1000)
-    page.goto(url + "?t=6&v=2", wait_until="load")
+    page.goto(url + ("&" if "?" in url else "?") + "t=6&v=2", wait_until="load")
     page.wait_for_selector("#mpStage .vpin", timeout=25000)
     page.wait_for_timeout(1200)
     vp = sorted(map_info(page)["vpins"])

@@ -45,11 +45,11 @@ PNG = bytes.fromhex(
 
 # 한 동선에 아주 짧은 구간과 먼 구간이 섞이게 고른 곳 (시안: 72m · 33.8km · 31.8km · 157m)
 RUNS = [
-    {"tag": "ko/china/1280", "path": "/apps/china/xian-shanghai/", "data": "ko-cn", "key": "cn",
+    {"tag": "ko/china/1280", "path": "/apps/global/", "data": "ko-cn", "key": "cn",
      "plan": ["mosque", "xa-dapiyuan", "bmy", "dxj", "xa-geming"], "size": (1280, 800), "lang": "ko"},
-    {"tag": "ko/china/390", "path": "/apps/china/xian-shanghai/", "data": "ko-cn", "key": "cn",
+    {"tag": "ko/china/390", "path": "/apps/global/", "data": "ko-cn", "key": "cn",
      "plan": ["mosque", "xa-dapiyuan", "bmy", "dxj", "xa-geming"], "size": (390, 844), "lang": "ko"},
-    {"tag": "ko/japan/1280", "path": "/apps/japan/kagoshima/", "data": "ko-jp", "key": "jp",
+    {"tag": "ko/japan/1280", "path": "/apps/global/?c=jp", "data": "ko-jp", "key": "jp",
      "plan": ["visitor", "islandview", "chirantokkou", "flowerpark"], "size": (1280, 800), "lang": "ko"},
 ]
 TXT = {
@@ -141,7 +141,7 @@ def km_of(stat):
 
 
 def seed(page, base, run):
-    page.goto(base + run["path"] + "?p=" + ",".join(run["plan"]) + "&v=2", wait_until="load")
+    page.goto(base + run["path"] + ("&" if "?" in run["path"] else "?") + "p=" + ",".join(run["plan"]) + "&v=2", wait_until="load")
     page.wait_for_timeout(900)
 
 
@@ -157,7 +157,7 @@ def run_one(browser, base, run, shots):
     page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
 
     seed(page, base, run)
-    page.goto(base + run["path"] + "?t=6&v=2&r=kg", wait_until="load")
+    page.goto(base + run["path"] + ("&" if "?" in run["path"] else "?") + "t=6&v=2&r=kg", wait_until="load")
     page.wait_for_selector("#mpLegs .row", timeout=25000)
     page.wait_for_timeout(1200)
 
@@ -279,7 +279,7 @@ def main() -> int:
             serve_routes(ctx)
             page = ctx.new_page()
             seed(page, base, RUNS[0])
-            page.goto(base + RUNS[0]["path"] + "?t=6&v=2&r=kg", wait_until="load")
+            page.goto(base + RUNS[0]["path"] + ("&" if "?" in RUNS[0]["path"] else "?") + "t=6&v=2&r=kg", wait_until="load")
             page.wait_for_selector("#mpLegs .row", timeout=25000)
             page.wait_for_timeout(1000)
             if shots:

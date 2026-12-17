@@ -28,10 +28,10 @@ AID = "147698"
 
 DATA = ["ko-cn", "ko-jp", "en-cn", "en-jp"]
 PAGES = [
-    ("/apps/china/xian-shanghai/", "ko"),
-    ("/apps/japan/kagoshima/", "ko"),
-    ("/en/apps/china/xian-shanghai/", "en"),
-    ("/en/apps/japan/kagoshima/", "en"),
+    ("/apps/global/", "ko"),
+    ("/apps/global/?c=jp", "ko"),
+    ("/en/apps/global/", "en"),
+    ("/en/apps/global/?c=jp", "en"),
 ]
 NOTE = {
     "ko": "이 링크를 통해 예약하시면 운영자에게 소정의 제휴 수수료가 지급됩니다.",

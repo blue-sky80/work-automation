@@ -232,7 +232,7 @@ def run_cn(b, base, tag, width):
     errs: list[str] = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-    page.goto(base + "/apps/china/xian-shanghai/", wait_until="load")
+    page.goto(base + "/apps/global/", wait_until="load")
     page.wait_for_timeout(900)
     page.click("#tab-4")
     page.wait_for_timeout(300)
@@ -315,8 +315,8 @@ def main() -> int:
         with sync_playwright() as p:
             b = p.chromium.launch()
             for width in (390, 1280):
-                run_page(b, base, f"ko/jp/{width}", "/apps/japan/kagoshima/", width, "ko")
-                run_page(b, base, f"en/jp/{width}", "/en/apps/japan/kagoshima/", width, "en")
+                run_page(b, base, f"ko/jp/{width}", "/apps/global/?c=jp", width, "ko")
+                run_page(b, base, f"en/jp/{width}", "/en/apps/global/?c=jp", width, "en")
                 run_cn(b, base, f"ko/cn/{width}", width)
             run_mini(b)
             b.close()
