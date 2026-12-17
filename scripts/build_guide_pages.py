@@ -805,7 +805,7 @@ def head_block(
     published: str | None = None,
     modified: str | None = None,
     image: str | None = None,
-    assets: str = "/apps/china/xian-shanghai/",
+    assets: str = "/assets/hub/",   # 아이콘은 나라 주소에 매이지 않는 공용 폴더에
 ) -> str:
     parts = [
         '<meta charset="utf-8">',
@@ -1087,7 +1087,7 @@ def build_guide_page(
         og_type="article",
         published=guide["date_published"],
         modified=guide["date_published"],
-        assets="../../",
+        assets="/assets/hub/",
         image=og_image,
     )
 
@@ -1186,7 +1186,7 @@ def build_index_page(region: dict, guides: list[dict]) -> str:
         body,
         ld,
         og_type="website",
-        assets="../",
+        assets="/assets/hub/",
     )
 
 

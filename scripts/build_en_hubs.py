@@ -179,8 +179,8 @@ def render(hub: str) -> None:
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{esc(cfg["title"])}">
 <meta name="twitter:description" content="{esc(cfg["desc"])}">
-<link rel="icon" type="image/svg+xml" href="/apps/china/xian-shanghai/favicon.svg">
-<link rel="apple-touch-icon" href="/apps/china/xian-shanghai/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/hub/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/hub/apple-touch-icon.png">
 <link rel="stylesheet" href="/en/assets/hub.css">
 {ADS}
 </head>
