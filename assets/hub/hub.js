@@ -86,7 +86,7 @@
         lodging: "숙박", eating: "식비", localMove: "시내 교통", tickets: "고른 티켓", total: "총 경비",
         ticketPickHint: "04 탭에서 고른 티켓이 여기 더해집니다.", nightsUnit: "박",
         pricesFrom: function (all, main) { return "물가 참고값은 " + main + " 기준이며, " + all + " 중 어느 도시든 04 탭에서 고른 티켓은 그대로 합산됩니다."; },
-        trendTitle: "최근 환율 추이", trendSub: "최근 10영업일", trendNote: "한국수출입은행 고시 매매기준율 참고값입니다.",
+        trendTitle: "최근 환율 추이", trendSub: "최근 10영업일", trendNote: "하나은행 고시 매매기준율 참고값입니다.",
         quickNoData: "값이 없습니다.",
         cities: "지역", allCities: "전체", pickCities: "지역은 여러 곳을 함께 켤 수 있습니다",
         multiNote: function (n, c) { return c + " " + n + "개 지역 통합"; },
@@ -389,7 +389,7 @@
         lodging: "Lodging", eating: "Food", localMove: "Local transport", tickets: "Picked tickets", total: "Total",
         ticketPickHint: "Tickets picked in tab 04 are added here.", nightsUnit: "nights",
         pricesFrom: function (all, main) { return "Prices are " + main + " references; tickets picked anywhere in " + all + " still add up here."; },
-        trendTitle: "Recent rate", trendSub: "Last 10 business days", trendNote: "Reference: Korea Eximbank base rate.",
+        trendTitle: "Recent rate", trendSub: "Last 10 business days", trendNote: "Reference: Hana Bank quoted base rate.",
         quickNoData: "No values.",
         cities: "Regions", allCities: "All", pickCities: "Turn on as many regions as you like",
         multiNote: function (n, c) { return n + " regions combined · " + c; },
@@ -1256,7 +1256,14 @@
     var last = vals[vals.length - 1], first = vals[0];
     var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
     var diff = last - first;
-    $("#rtNow").innerHTML = "<b>" + nf(last, 2) + "<em style=\"font-size:12px\">" + (LANG === "en" ? " KRW" : "원") + "</em></b>" +
+    /* 엔화는 100엔당 원화로 고시되므로 그 단위를 값 옆에 적는다 */
+    var cur = D.meta.currency || {}, per = cur.per || 1;
+    var unit = per > 1
+      ? (LANG === "en" ? " KRW / 100 " + (cur.label || "units") : "원 / 100" + (cur.label || ""))
+      : (LANG === "en" ? " KRW" : "원");
+    var sub = card.querySelector(".h3-sub");
+    if (sub) sub.textContent = LANG === "en" ? "Last " + hist.length + " business days" : "최근 " + hist.length + "영업일";
+    $("#rtNow").innerHTML = "<b>" + nf(last, 2) + "<em style=\"font-size:12px\">" + unit + "</em></b>" +
       '<span class="rt-delta ' + (diff < 0 ? "dn" : "up") + '">' + (diff < 0 ? "▼" : "▲") + " " + nf(Math.abs(diff), 2) + " (" + nf(Math.abs(diff / first * 100), 2) + "%)</span>";
     $("#rtStats").innerHTML =
       '<div class="rt-stat"><dt>' + (LANG === "en" ? "Low" : "최저") + "</dt><dd>" + nf(min, 2) + "</dd></div>" +
