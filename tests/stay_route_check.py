@@ -324,7 +324,8 @@ def run_cn(browser, base):
     page.wait_for_selector("#mpLegs .row", timeout=25000)
     page.wait_for_timeout(600)
     chains = [b["chain"] for b in mp_chains(page)]
-    check(chains == [["✈", "🏨", "1", "2", "3", "4", "🏨"]],
+    # 2026-12-17: 담은 곳이 없는 마지막 날도 전날 숙소 → 공항 구간이 06에 선다 (05 플래너와 같게)
+    check(chains == [["✈", "🏨", "1", "2", "3", "4", "🏨"], ["🏨", "✈"]],
           f"[{tag}] 06 날별 구간 체인 {chains}")
     page.goto(base + "/apps/china/xian-shanghai/?t=5&v=2", wait_until="load")
     page.wait_for_selector("#planOut .planitem .pctl", timeout=25000)
@@ -340,11 +341,11 @@ def run_cn(browser, base):
     labels = page.evaluate("""() => [...document.querySelectorAll('#mpDayChips [data-mapday]')]
         .map(b => b.textContent.trim())""")
     check(labels == ["전체", "1일차", "2일차"], f"[{tag}] 일자별 칩 {labels}")
+    full = [b["chain"] for b in mp_chains(page)]          # 전체 보기 — 두 날 모두
     page.click("#mpDayChips [data-mapday='0']")
     page.wait_for_timeout(800)
     chains = [b["chain"] for b in mp_chains(page)]
     check(chains == [["✈", "🏨", "1", "2", "3", "4", "🏨"]], f"[{tag}] 1일차만 보기 {chains}")
-    full = chains
     page.click("#mpDayChips [data-mapday='1']")
     page.wait_for_timeout(800)
     chains = [b["chain"] for b in mp_chains(page)]

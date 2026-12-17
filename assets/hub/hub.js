@@ -269,6 +269,8 @@
         pins: "지도 핀", chips: "지도 밖에서 고르기", legs: "구간별 이동",
         dayFilter: "일자별", allDays: "전체",
         dayN: function (i) { return (i + 1) + "일차"; },
+        dayEmpty: "이 날은 아직 동선이 없습니다",
+        dayEmptyHint: "05 코스 플래너에서 장소를 담거나 숙소를 등록하면 이 지도에 ✈·🏨와 함께 그려집니다.",
         addTwo: "두 곳 이상 담으면 구간 이동 시간이 나옵니다. 담은 순서가 동선 순서입니다.",
         recBtn: "추천 동선으로 정리", orderBtn: "순서·출발 바꾸기",
         totalMove: "총 이동 시간", reset: "동선 비우기", fit: "전체 보기",
@@ -568,6 +570,8 @@
         pins: "Map pins", chips: "Pick away from the map", legs: "Legs",
         dayFilter: "By day", allDays: "All",
         dayN: function (i) { return "Day " + (i + 1); },
+        dayEmpty: "This day has no route yet",
+        dayEmptyHint: "Add places in the 05 course planner, or register a stay, and the route appears here with ✈ and 🏨.",
         addTwo: "Add two or more places to see leg times. The order you add them is the route.",
         recBtn: "Sort into the best order", orderBtn: "Change order & start",
         totalMove: "Moving time", reset: "Clear route", fit: "Fit all",
@@ -2863,7 +2867,7 @@
   /* the real roads of every car hop on screen, drawn in the map's own pixels — the dotted
      route is drawn after this, so it stays the last line of #mpWorld */
   function drivePolylines(project) {
-    if (!(V2 && planIds().length)) return "";
+    if (!(V2 && (planIds().length || hasAnyStay()))) return "";
     var out = "", only = (state.mapDay >= 0 && state.mapDay < state.planDays.length) ? state.mapDay : -1;
     state.planDays.forEach(function (ids, di) {
       if (only >= 0 && di !== only) return;
@@ -3133,6 +3137,17 @@
   }
   /* the bed of a given night (null on the last day, and on a day trip) */
   function nightStay(di) { return hasNight(di) ? stayNode(di) : null; }
+  /* 숙소를 한 곳이라도 등록했는가 — 담은 곳이 0곳이어도 06 동선 지도에 🏨·✈ 핀과 일자별
+     구간이 서도록 하는 조건 (동만 님 요청 2026-12-17) */
+  function hasAnyStay() {
+    if (!V2) return false;
+    var days = (state.planDays || []).length;
+    for (var di = 0; di < days; di++) {
+      var n = nightStay(di);
+      if (n && hasCoords(n)) return true;
+    }
+    return false;
+  }
   /* the stay the first / last day's route choice is about: the first night's bed, and
      on the way home the bed of the night before — the last day has no stay of its own */
   function routeStay(kind) {
@@ -3203,14 +3218,18 @@
   }
   /* the node sequence of the whole course, for the map's line and its pins */
   function routeNodes() {
-    if (V2 && planIds().length) {
+    /* 담은 곳이 0곳이어도 숙소를 등록했으면 동선을 세운다 — 전체 보기에서도 🏨·✈가 지도에 선다
+       (동만 님 요청 2026-12-17) */
+    if (V2 && (planIds().length || hasAnyStay())) {
       var out = [];
       var only = (state.mapDay >= 0 && state.mapDay < state.planDays.length) ? state.mapDay : -1;
       state.planDays.forEach(function (ids, di) {
         if (only >= 0 && di !== only) return;
         var valid = ids.filter(function (id) { return byId[id]; });
-        if (!valid.length && di !== only) return;   /* 보는 날은 담은 곳이 없어도 숙소·공항을 보여 준다 */
-        dayTokens(di, valid).forEach(function (tk) {
+        /* 담은 곳이 없어도 그날 숙소·공항은 dayTokens가 돌려준다 — 세울 것이 없을 때만 건너뛴다 */
+        var toks = dayTokens(di, valid);
+        if (!toks.length) return;
+        toks.forEach(function (tk) {
           if (!hasCoords(tk.node)) return;
           var last = out[out.length - 1];
           if (last && last.id === tk.node.id) return;
@@ -3934,12 +3953,15 @@
   var mpViewport = null;          /* null = fit every selected region */
   var mpProj = null;              /* the linear projection the drawn map uses */
 
-  function padBounds(list) {
+  function padBounds(list, frac) {
     var lat0 = Math.min.apply(null, list.map(function (p) { return p.lat; }));
     var lat1 = Math.max.apply(null, list.map(function (p) { return p.lat; }));
     var lon0 = Math.min.apply(null, list.map(function (p) { return p.lon; }));
     var lon1 = Math.max.apply(null, list.map(function (p) { return p.lon; }));
-    var padX = Math.max(0.02, (lon1 - lon0) * 0.12), padY = Math.max(0.02, (lat1 - lat0) * 0.12);
+    /* 여백은 보는 범위의 비율 — 날 하나만 볼 때는 넓게 둬 핀이 화면 가장자리의
+       ＋/－·통역기 단추 밑에 깔리지 않게 한다 (동만 님 요청 2026-12-17) */
+    var f = frac == null ? 0.12 : frac;
+    var padX = Math.max(0.02, (lon1 - lon0) * f), padY = Math.max(0.02, (lat1 - lat0) * f);
     return { lat0: lat0 - padY, lat1: lat1 + padY, lon0: lon0 - padX, lon1: lon1 + padX };
   }
   function jumpToCity(k) {
@@ -4064,10 +4086,11 @@
       vsel.push(p);
     });
     var vb;
-    if (state.mapDay >= 0 && nodeSeq.length) vb = padBounds(nodeSeq);   /* 그 날만 크게 */
+    if (state.mapDay >= 0 && nodeSeq.length) vb = padBounds(nodeSeq, 0.3);   /* 그 날만 크게 — 핀이 단추 밑에 깔리지 않게 여백을 넓게 */
     else if (mpViewport) vb = mpViewport;
     else if (sel.length === 1 && vsel.length) vb = padBounds(list.concat(sel, vsel));
     else if (sel.length === 1) vb = padBounds(list.concat(sel));
+    else if (!sel.length && vsel.length) vb = padBounds(list.concat(vsel));   /* 담은 곳 0곳 — 숙소·공항이 들어오게 */
     else vb = padBounds(list);
     var lat0 = vb.lat0, lat1 = vb.lat1, lon0 = vb.lon0, lon1 = vb.lon1;
     mpBounds = { lat0: lat0, lat1: lat1, lon0: lon0, lon1: lon1, city: vb.city || null };
@@ -4114,10 +4137,24 @@
       d.textContent = p.kind === "ap" ? "✈" : "🏨";
       stage.appendChild(d);
     });
-    /* 일자별 동선 고르기 — 전체 · 1일차 · 2일차 … */
+    /* 그날 세울 것이 하나도 없을 때 — 빈 지도 대신 이유를 말한다 */
+    var emCard = $("#mpEmpty");
+    if (V2 && state.mapDay >= 0 && !nodeSeq.length) {
+      if (!emCard) {
+        emCard = document.createElement("div");
+        emCard.id = "mpEmpty";
+        emCard.className = "mp-empty";
+        emCard.setAttribute("role", "status");
+        stage.appendChild(emCard);
+      }
+      emCard.innerHTML = '<span class="emic" aria-hidden="true">🗺️</span>' + "<b>" + esc(T.map.dayEmpty) +
+        "</b><span>" + esc(T.map.dayEmptyHint) + "</span>";
+    } else if (emCard) emCard.remove();
+    /* 일자별 동선 고르기 — 전체 · 1일차 · 2일차 …  일정이 있으면 숙소·담은 곳이 없어도 늘 보여 준다
+       (동만 님 요청 2026-12-17: "호텔이 등록이 안되도 일정 버튼은 보이도록 해줘") */
     var dchips = $("#mpDayChips");
     if (dchips) {
-      if (!V2 || !planIds().length) dchips.innerHTML = "";
+      if (!V2 || !state.planDays.length) dchips.innerHTML = "";
       else dchips.innerHTML = '<span class="tiny" style="flex:none">' + esc(T.map.dayFilter) + "</span>" +
         '<button type="button" class="chip" data-mapday="-1" aria-pressed="' + (state.mapDay < 0) + '">' +
           esc(T.map.allDays) + "</button>" +
@@ -4332,7 +4369,7 @@
     var order = routeIds();
     var stops = order.map(function (id) { return byId[id]; }).filter(Boolean);
     var html = "", total = 0, totalKm = 0, rowsOut = 0, modeUsed = {};
-    if (V2 && planIds().length) {
+    if (V2 && (planIds().length || hasAnyStay())) {
       /* one block per day, each hop with its distance, minutes and transport.
          A day's route runs through its stay and the airport too when they are on it,
          so those hops are listed here as well (a stand-in id names the node). */
@@ -4340,10 +4377,11 @@
       state.planDays.forEach(function (ids, di) {
         if (state.mapDay >= 0 && di !== state.mapDay) return;   /* 일자별 보기 */
         var valid = ids.filter(function (id) { return byId[id]; });
-        if (!valid.length && di !== state.mapDay) return;
         /* 숙소를 좌표 없이 등록했다면 그 노드는 잴 수 없다 — 그대로 이어 붙이면 양쪽 담은 곳 사이의
            구간이 사라지므로, 좌표 있는 노드만으로 줄을 잇는다 (routeNodes()가 선을 그리는 것과 같게) */
         var tokens = dayTokens(di, valid).filter(function (tk) { return hasCoords(tk.node); });
+        /* 담은 곳이 0곳이어도 그날 숙소·공항 구간은 남긴다 (동만 님 요청 2026-12-17) */
+        if (!tokens.length) return;
         var nums = {}, n = 0;
         tokens.forEach(function (tk) {
           if (tk.k === "stop") { n++; nums[tk.node.id] = String(n); }
@@ -4368,7 +4406,7 @@
         }
         if (!block) return;
         html += '<div class="legday"><b>' + ((per && per.days === 1) ? T.planner.dayTripDay : T.planner.day + " " + (di + 1)) + "</b>" +
-          '<span class="tiny">' + (per ? esc(dayLabel(di)) : "") + " · " + valid.length + " " + T.planner.stops + "</span></div>" + block;
+          '<span class="tiny">' + (per ? esc(dayLabel(di)) : "") + (valid.length ? " · " + valid.length + " " + T.planner.stops : "") + "</span></div>" + block;
         Object.keys(use).forEach(function (m) { modeUsed[m] = 1; });
       });
     } else {
