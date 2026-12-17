@@ -279,6 +279,18 @@ def run_drawn(browser, base):
     y1 = page.evaluate("() => window.scrollY")
     check(abs(y1 - y0) > 40, f"[{tag}] 지도 밖에서 페이지가 스크롤되지 않는다 {y0} → {y1}")
 
+    # 노선도(같은 지도 칸 안의 다른 보기)도 손가락으로 확대된다
+    page.locator('[data-mview="metro"]').click()
+    page.wait_for_timeout(900)
+    page.locator("#mpStage").scroll_into_view_if_needed()
+    page.wait_for_timeout(500)
+    mv0, mp0 = view(page), page_state(page)
+    pinch(ctx, page, 1.6)
+    mv1, mp1 = view(page), page_state(page)
+    check(mv1["scale"] > mv0["scale"] * 1.2, f"[{tag}] 노선도가 손가락으로 확대되지 않는다 {mv0['scale']} → {mv1['scale']}")
+    check(abs(mp1["y"] - mp0["y"]) < 1, f"[{tag}] 노선도 확대할 때 페이지가 움직였다 {mp0['y']} → {mp1['y']}")
+    page.locator("#mpStage").screenshot(path=str(OUT / "metro-pinch-390.png"))
+
     ov = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
     check(ov <= 0, f"[{tag}] 가로 넘침 {ov}px")
     check(not errs, f"[{tag}] 콘솔 에러 {errs[:3]}")
