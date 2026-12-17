@@ -6178,27 +6178,131 @@
     placePins();
     if (state.mview === "metro") paintMetro();
   }
+  /* --------------------------------------------------- touch: drag and pinch */
+  /* One finger drags, two fingers spread or pinch around their own midpoint —
+     the way a phone's map app works. On a phone the page used to scroll and zoom
+     together with the map, so zooming the map was impossible (동만 님 요청
+     2026-12-17: "지도 확대/축소 할때 화면과 지도가 동시에 움직이는 현상").
+     The page's own move is stopped in three places: CSS touch-action:none on the
+     stage, iOS Safari's gesture events, and this handler which keeps two fingers
+     to itself instead of letting them reach the page. */
+  /* 단추·링크는 누르기 — 지도를 끌지 않는다. 핀과 역 표시는 끌 수 있고, 손가락이
+     움직이면 그 핀의 누르기는 먹지 않는다(핀은 지도 위를 빽빽이 덮고 있어서,
+     핀 위에서 시작한 끌기를 막으면 지도를 끌 수 있는 자리가 거의 없다) */
+  var MAP_HARD = "button:not(.pin),a,input,select,label,.mpzoom,.mp-empty";
+  var MAP_SOFT = ".pin,.vpin,.mst,.msthit";
+
   function dragMap() {
     var stage = $("#mpStage");
     if (!stage) return;
-    var down = null;
+    var live = {};        /* pointerId → { x, y } — every finger on the stage */
+    var down = null;      /* one finger: { x, y, tx, ty } */
+    var pinch = null;     /* two fingers: { d, mid, scale, tx, ty } */
+    var painting = 0;
+    var press = null;     /* 핀 위에 내려앉은 손가락: 8px 넘게 움직이면 끌기가 된다 */
+    var moved = 0;        /* 이번 손가락이 지도를 끌었나 — 그러면 핀의 누르기를 먹는다 */
+    var gap = function (a, b) { return Math.hypot(a.x - b.x, a.y - b.y); };
+    var midpoint = function (a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+    var two = function () {
+      var ids = Object.keys(live);
+      return ids.length >= 2 ? [live[ids[0]], live[ids[1]]] : null;
+    };
+    /* the drawn map moves by its own transform; the subway network is redrawn at the
+       new scale, once a frame, so its lines keep their weight */
+    var paint = function () {
+      applyTransform();
+      placePins();
+      if (state.mview !== "metro" || painting) return;
+      painting = (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(function () {
+        painting = 0;
+        paintMetro();
+      });
+    };
+    var startPinch = function (q) {
+      down = null;
+      pinch = { d: Math.max(1, gap(q[0], q[1])), mid: midpoint(q[0], q[1]),
+                scale: mpView.scale || 1, tx: mpView.tx, ty: mpView.ty };
+    };
+    var lift = function (e) {
+      delete live[e.pointerId];
+      pinch = null;
+      if (press && press.id === e.pointerId) press = null;
+      var ids = Object.keys(live);
+      if (ids.length === 1) {
+        /* a finger left down after a pinch carries on as a drag from here */
+        var p = live[ids[0]];
+        down = { x: p.x, y: p.y, tx: mpView.tx, ty: mpView.ty };
+      } else {
+        down = null;
+      }
+    };
     stage.addEventListener("pointerdown", function (e) {
-      /* a tap on a pin, a station or the zoom buttons is a tap, not a drag — the
-         station used to lose its click here because the capture ate it */
-      if (e.target.closest && e.target.closest("button,a,input,select,.pin,.mpzoom,.mst,.msthit")) return;
-      if (mapLive()) return;
+      if (mapLive()) return;               /* real tiles: Leaflet owns the gestures */
+      var el = e.target;
+      moved = 0;
+      press = null;
+      live[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var q = two();
+      if (q) { startPinch(q); return; }    /* the second finger turns it into a pinch */
+      if (el.closest && el.closest(MAP_HARD)) return;   /* a button or a link is a tap */
       down = { x: e.clientX, y: e.clientY, tx: mpView.tx, ty: mpView.ty };
+      if (el.closest && el.closest(MAP_SOFT)) {
+        /* no capture yet: a plain tap must still reach the pin's own click */
+        press = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        return;
+      }
       try { stage.setPointerCapture(e.pointerId); } catch (err) {}
     });
     stage.addEventListener("pointermove", function (e) {
+      if (!live[e.pointerId]) return;
+      live[e.pointerId].x = e.clientX; live[e.pointerId].y = e.clientY;
+      if (mapLive()) return;
+      var q = two();
+      if (q && pinch) {
+        /* scale about the midpoint the fingers started on, then follow that midpoint */
+        var d = Math.max(1, gap(q[0], q[1]));
+        var ns = clamp(pinch.scale * (d / pinch.d), 0.8, 4, 1);
+        var k = ns / pinch.scale;
+        var r = stage.getBoundingClientRect();
+        var m = midpoint(q[0], q[1]);
+        var mx = pinch.mid.x - r.left, my = pinch.mid.y - r.top;
+        mpView.scale = ns;
+        mpView.tx = mx - (mx - pinch.tx) * k + (m.x - pinch.mid.x);
+        mpView.ty = my - (my - pinch.ty) * k + (m.y - pinch.mid.y);
+        paint();
+        return;
+      }
       if (!down) return;
+      if (press && press.id === e.pointerId) {
+        if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < 8) return;
+        press = null;
+        moved = 1;                       /* 끌기로 바뀌었다: 손을 뗄 때 이 핀은 눌리지 않는다 */
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      }
       mpView.tx = down.tx + (e.clientX - down.x);
       mpView.ty = down.ty + (e.clientY - down.y);
-      applyTransform();
-      placePins();
+      paint();
     });
-    stage.addEventListener("pointerup", function () { down = null; });
-    stage.addEventListener("pointercancel", function () { down = null; });
+    /* 지도를 끈 손가락이 핀 위에서 끝나도 그 핀은 눌리지 않는다 */
+    stage.addEventListener("click", function (e) {
+      if (!moved) return;
+      moved = 0;
+      e.stopPropagation();
+      e.preventDefault();
+    }, true);
+    /* a finger can lift outside the stage: the document sees it either way */
+    document.addEventListener("pointerup", lift);
+    document.addEventListener("pointercancel", lift);
+    stage.addEventListener("pointerleave", function (e) { if (live[e.pointerId]) lift(e); });
+    /* iOS Safari starts its own page zoom over the stage whatever touch-action says;
+       its gesture events are the one place to stop it */
+    ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) {
+      stage.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+    });
+    /* old browsers without touch-action: keep two fingers from zooming the page */
+    stage.addEventListener("touchmove", function (e) {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
   }
 
   /* ---------------------------------------------------------------- leaflets */

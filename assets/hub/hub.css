@@ -452,13 +452,20 @@ details.spot-group[open] .grouplabel .caret{transform:rotate(180deg)}
 .maplayout.solo{grid-template-columns:minmax(0,1fr)}
 /* 이름순으로 늘어놓은 고르기 목록이 길어져도 구간별 이동을 밀어내지 않게 */
 #mpChips{max-height:190px;overflow-y:auto;overscroll-behavior:contain}
-.mpstage{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--sea-soft);overflow:hidden;aspect-ratio:600/420}
-.mpstage #mpSvg{display:block;width:100%;height:auto;touch-action:pan-x pan-y;position:relative;z-index:1}
+/* 지도 칸은 손가락을 붙잡는다 — 이 칸 위에서 끌거나 두 손가락으로 벌릴 때
+   페이지까지 함께 스크롤·확대되면 지도를 키울 수가 없다 (동만 님 요청 2026-12-17) */
+.mpstage{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--sea-soft);overflow:hidden;aspect-ratio:600/420;
+  touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mpstage #mpSvg{display:block;width:100%;height:auto;touch-action:none;position:relative;z-index:1}
 .mp-img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .3s}
 html.map-live .mp-img{opacity:0}
 .mp-map{position:absolute;inset:0;z-index:0;background:#e8eef0;opacity:0;transition:opacity .25s}
 html.map-live .mp-map{opacity:1;z-index:2}
 .mp-map .leaflet-container{width:100%;height:100%;background:transparent;font:inherit}
+/* Leaflet 은 두 손가락을 "pinch-zoom"(페이지 확대)으로 브라우저에 넘긴다 — 지도 칸
+   안에서는 지도만 확대되도록 라이브러리 규칙보다 세게 잠근다 */
+.mp-map .leaflet-container,.mp-map .leaflet-container.leaflet-touch-drag,
+.mp-map .leaflet-container.leaflet-touch-zoom,.mp-map .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{touch-action:none!important}
 .mp-map .leaflet-control-attribution{font-size:9.5px;line-height:1.35;background:rgba(255,255,255,.85);color:#3d4440;padding:1px 5px;white-space:nowrap}
 .mp-map .leaflet-control-attribution a{color:#8a3b2f}
 /* with real tiles the drawn map is hidden, but its route line stays: it is drawn in
