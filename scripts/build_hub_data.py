@@ -409,6 +409,7 @@ AREA_KO = {
     "sh-nanxiang": "상하이 · 난샹", "sh-xinchang": "상하이 · 신창",
     "qd-oldtown": "칭다오 · 노성", "qd-badaguan": "칭다오 · 팔대관", "qd-east": "칭다오 · 5·4광장",
     "qd-laoshan": "칭다오 · 라오산", "qd-sibei": "칭다오 · 스베이·북부", "qd-huangdao": "칭다오 · 황다오",
+    "qd-jiaodong": "칭다오 · 자오둥공항",
     "yt-zhifu": "옌타이 · 즈푸", "yt-laishan": "옌타이 · 라이산", "yt-kaifa": "옌타이 · 개발구",
     "yt-mouping": "옌타이 · 무핑", "yt-penglai": "옌타이 · 펑라이", "yt-changdao": "옌타이 · 창다오",
     "yt-qixia": "옌타이 · 치샤", "yt-longkou": "옌타이 · 룽커우", "yt-zhaoyuan": "옌타이 · 자오위안",
@@ -440,6 +441,8 @@ CAT_CN = [
     # 분류만 그린다), 데이터를 더하면 그대로 목록에 나타난다.
     ("food", "식당·맛집", "Food & Dining", "🍽️"),
     ("stay", "숙소·호텔", "Stays & Hotels", "🏨"),
+    # 2026-12-18: 중국 4개 도시에도 공항·기차역·항만 같은 교통 거점을 넣는다(일본의 move와 같은 칩).
+    ("move", "교통·거점", "Transport & hubs", "🚉"),
 ]
 CAT_JP = [
     ("volcano", "화산·자연", "Volcanoes & nature", "🌋"),
@@ -1244,6 +1247,7 @@ def build_cn(lang):
     ko = load("ko_cn.json")
     xh = ko.get("XH_INFO", {}).get("info", {})
     enr = ko.get("XH_ENRICH", {})
+    cnd = ko.get("XH_CN_DETAIL", {})
     grade = ko.get("SPOT_GRADE", {})
     dom = load("opts_dom.json") if os.path.exists(os.path.join(SRC, "opts_dom.json")) else {}
     opts = parse_opts(dom)
@@ -1308,16 +1312,27 @@ def build_cn(lang):
                 "access": prac.get("exit") or r.get("access") or r.get("walk") or "",
                 "best": prac.get("best") or "",
                 "booking": prac.get("book") or "",
+                "view": r.get("view") or e.get("view") or [],
                 "desc": dedupe_sents(r.get("see") or info.get("see") or ""),
                 "tip": dedupe_sents(r.get("tip") or info.get("tip") or ""),
                 "note": dedupe_sents(strip_html(r.get("note") or "")),
                 "mins": int(mm.group(1)) if mm else (base["mins"] or 0),
                 "opts": opts.get(pid, []),
             })
+            # 2026-12-18: 기존 중국 372곳은 설명을 한 줄 요약(desc)과 '무엇을 보나'(view) 목록으로 나눠 보여 준다.
+            dv = cnd.get(pid)
+            if dv:
+                base["desc"] = dv.get("desc", base["desc"])
+                base["view"] = dv.get("view") or []
         else:
             base["mins"] = base["mins"] or 0
             base["desc"] = dedupe_sents(base["desc"])
             base["opts"] = en_opts(opts.get(pid, []), OPT_EN["cn"])
+            # 2026-12-18: 영문 상세창에도 view·best·booking·note를 보여 준다(전에는 비어 있었다).
+            base["view"] = p.get("view") or []
+            base["best"] = p.get("best") or ""
+            base["booking"] = p.get("booking") or ""
+            base["note"] = p.get("note") or ""
         base["season"] = season_of("cn", pid)
         base["kq"] = klook_query(lang, pid, base["name"], base.get("city") and
                                  next(c[lang] for c in CITY_CN if c["key"] == base["city"]))
@@ -1458,6 +1473,10 @@ def build_jp(lang):
             base["opts"] = en_opts([{"id": pid + "-" + str(i), "l": o.get("l", ""), "note": "",
                                      "f": o.get("f", 0), "feeText": ""}
                                     for i, o in enumerate(t.get("opts") or [])], OPT_EN["jp"])
+            base["view"] = p.get("view") or []
+            base["best"] = p.get("best") or ""
+            base["booking"] = p.get("booking") or ""
+            base["note"] = p.get("note") or ""
         base["season"] = season_of("jp", pid)
         # 장소 사진 — 공용(Wikimedia)에서 실제 그 장소로 확인한 것만. 없으면 비워 두고 팝업에서 숨긴다.
         ph = photos.get(pid)
