@@ -1234,6 +1234,22 @@
         "호텔·식사처럼 큰 금액이 한 번에 200위안을 넘기면 직원에게 200위안 이하로 분할 결제를 요청하거나(\"分开扫两次\"), 한국 트래블카드·유니폼페이 카드로 나눠 결제해 3% 수수료를 줄일 수 있습니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-pay-limit/index.html"
+    },
+    {
+      "id": "g-amap",
+      "lang": "ko",
+      "country": "cn",
+      "title": "중국 지도 앱 고덕지도(Amap) 실전 사용법 — 구글맵 대신 길찾기·지하철·택시",
+      "og_title": "중국 지도 앱 고덕지도(Amap) 실전 사용법 | 필드노트",
+      "desc": "중국에서 구글맵 대신 쓰는 고덕지도(AMap Global) 설치와 한국어·영어 설정, 한자 주소 검색, 지하철 출구 확인, 65개국 번호 택시 호출과 오프라인 지도 준비 요령을 정리했습니다.",
+      "tag": "FIELD NOTE · 중국 · 교통·앱",
+      "published": "2026-12-18",
+      "paras": [
+        "중국에서는 구글맵 좌표가 어긋나고 대중교통·도보 길찾기가 되지 않아 고덕지도(高德地图, AMap Global)를 쓰는 것이 표준입니다. 해외 앱스토어·구글 플레이에서 AMap Global을 받으면 중국 내수용의 광고 피드 없이 깔끔한 인터페이스로 쓸 수 있으며, 지도 검색과 도보·지하철 길안내는 별도 로그인 없이도 바로 작동합니다.",
+        "언어는 한국어·영어 등 다국어를 지원하지만 작은 골목 식당이나 상가 지점은 중국어 간체자로 검색해야 정확합니다. 예약 내역이나 지도에서 한자 이름을 복사해 붙여 넣고, 같은 이름의 다른 지점이 많으므로 구(区) 이름과 핀 주변 도로를 꼭 대조하세요.",
+        "대중교통 탭에서는 지하철 환승역·요금·도착 예정 시각은 물론 내려야 할 출구 번호(Exit)와 실시간 버스 위치, 하차 알림(Get-off reminder)까지 확인할 수 있습니다. 2026년 하반기부터는 한국(+82) 등 65개국 번호 로그인과 알리페이·위챗페이 결제를 통한 택시 다중 호출(Ride)도 지원하니 출국 전 오프라인 지도를 내려두고 가면 든든합니다."
+      ],
+      "page": "../../apps/china/xian-shanghai/guides/g-amap/"
     }
   ],
   "en-cn": [
@@ -2333,6 +2349,22 @@
         "For hotel bills or group dinners over ¥200, ask the cashier to split the charge into payments of ¥200 or less (\"分开扫两次\"), or pay with a travel card or UnionPay card to cut the 3%."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-pay-limit/index.html"
+    },
+    {
+      "id": "g-amap",
+      "lang": "en",
+      "country": "cn",
+      "title": "How to Use Amap (Gaode Maps) in China — Metro Exits, Search & Rides",
+      "og_title": "How to Use Amap (Gaode Maps) in China | Fieldnote",
+      "desc": "Step-by-step guide to AMap Global in China: English setup, searching Chinese addresses, checking metro exits and live buses, and calling rides with a foreign phone number.",
+      "tag": "FIELD NOTE · CHINA · TRANSPORT",
+      "published": "2026-12-18",
+      "paras": [
+        "Google Maps has offset coordinates and lacks transit routing in mainland China, making AMap Global (高德地图) the essential navigation app. Download AMap Global from your home App Store or Google Play to avoid the domestic app ads; map browsing, walking, and metro/bus directions all work without signing in.",
+        "While menus and major landmarks appear in English, smaller restaurants and local shops are best searched by pasting their Chinese name or street address. Always verify the district (区) and surrounding streets around the pin before setting off.",
+        "Transit directions show exact metro lines, transfer stations, fares, exit numbers, live bus tracking, and a get-off reminder before your stop. Since August 2026, AMap Global also supports sign-in with mobile numbers from 65 countries and regions so you can hail rides across operators and pay via Alipay or WeChat Pay."
+      ],
+      "page": "../../../apps/china/xian-shanghai/guides/g-amap/"
     }
   ],
   "ko-jp": [
