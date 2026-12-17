@@ -1515,6 +1515,17 @@
         "xa-huimin",
         "tower"
       ]
+    },
+    {
+      "id": "g-amap",
+      "tag": "Xi’an · transport",
+      "title": "How to Use Amap (Gaode Maps) in China — Metro Exits, Search & Rides",
+      "summary": "Install AMap Global instead of Google Maps: English & multi-language setup, searching Chinese addresses, checking metro exits and live buses, offline maps and ride-hailing with a foreign number.",
+      "body": "Google Maps has offset coordinates and no live transit routing in mainland China, so install AMap Global (高德地图) from your home App Store or Google Play before flying. Unlike the domestic app, AMap Global skips promotional feeds and supports map browsing, walking, and metro/bus directions without an account. While menus and major sights appear in English, smaller restaurants and local shops are most reliably found by pasting their Chinese name or street address from your booking confirmation; always verify the district (区) and nearby streets around the pin. Under Transit, AMap displays exact metro lines, transfer stations, fares, exit numbers, real-time bus locations, and a get-off reminder before your stop. Download offline city maps under Me -> Offline Maps before departure. Since August 2026, AMap Global also lets foreign visitors sign in with mobile numbers from 65 countries and regions (omit the leading 0) to compare and hail rides across operators and pay with Alipay or WeChat Pay.",
+      "places": [
+        "tower",
+        "sh-bund"
+      ]
     }
   ],
   "faq": [
