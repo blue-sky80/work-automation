@@ -55,7 +55,7 @@
           return "<b>" + d.meta.currency.code + "</b> 환율과 " +
             (d.meta.fee && d.meta.fee.mode === "platform" ? "200위안 기준 결제 수수료" : "카드 해외이용 수수료") +
             ", 숙박·식비·고른 티켓을 한 장부에 모았습니다. " +
-            c.name + " " + d.countPlaces + "곳의 입장료가 04 탭과 그대로 연결됩니다.";
+            c.name + " " + nf(d.countPlaces) + "곳의 입장료가 04 탭과 그대로 연결됩니다.";
         },
         tickets: function (d, c) {
           return c.name + " " + d.countPlaces + "곳을 카테고리·지역·등급·별점·이름순 5가지로 보고, 고른 곳은 경비 계산서·코스·동선 지도에 바로 반영됩니다.";
@@ -115,7 +115,7 @@
         rate4: "★4 이상", rate3: "★3 이상",
         bookKlook: "클룩 예약", bookTrip: "트립닷컴 예약",
         detailMap: "위치", mapOpen: "지도 앱에서 열기",
-        count: function (n, m) { return n + " / " + m + "곳"; },
+        count: function (n, m) { return nf(n) + " / " + nf(m) + "곳"; },
         empty: "조건에 맞는 곳이 없습니다. 필터를 풀거나 다른 단어로 찾아보세요.",
         addRoute: "＋ 동선에 담기", onRoute: "✓ 동선에 있음", rec: "👍 추천", recOn: "👍 추천함", detail: "상세",
         grade: function (g) { return "등급 " + g; },
@@ -337,7 +337,7 @@
         none: "맞는 곳이 없습니다. 다른 단어로 찾아보세요.",
         found: function (n) { return n + "곳이 맞습니다."; },
         seeAll: function (n) { return "04 탭에서 " + n + "곳 보기"; },
-        more: function (n) { return "외 " + n + "곳"; },
+        more: function (n) { return "외 " + nf(n) + "곳"; },
         close: "닫기"
       },
       foot: {
@@ -358,7 +358,7 @@
       tabLeads: {
         money: function (d, c) {
           return "Exchange rate, the card fee rules, lodging and food, and the tickets you pick — all in one ledger. " +
-            c.name + "'s " + d.countPlaces + " places feed straight into it from tab 04.";
+            c.name + "'s " + nf(d.countPlaces) + " places feed straight into it from tab 04.";
         },
         tickets: function (d, c) {
           return "All " + d.countPlaces + " places in " + c.name + ", sorted five ways — category, area, grade, rating or name. Anything you pick lands on the budget sheet, the course and the map.";
@@ -418,7 +418,7 @@
         rate4: "★4 and up", rate3: "★3 and up",
         bookKlook: "Book on Klook", bookTrip: "Book on Trip.com",
         detailMap: "Where it is", mapOpen: "Open in maps",
-        count: function (n, m) { return n + " of " + m + " places"; },
+        count: function (n, m) { return nf(n) + " of " + nf(m) + " places"; },
         empty: "Nothing matches. Clear the filters or try another word.",
         addRoute: "＋ Add to route", onRoute: "✓ On your route", rec: "👍 Recommend", recOn: "👍 Recommended", detail: "Details",
         grade: function (g) { return "Grade " + g; },
@@ -1040,7 +1040,7 @@
       { meta: D.meta, countPlaces: n, countGuides: g }, c).replace(/^/, "");
     $("#heroMeta").innerHTML =
       '<span class="pill">' + esc(cityLabel) + "</span>" +
-      '<span class="pill"><b>' + n + "</b> " + (LANG === "en" ? "places" : "곳") + "</span>" +
+      '<span class="pill"><b>' + nf(n) + "</b> " + (LANG === "en" ? "places" : "곳") + "</span>" +
       '<span class="pill"><b>' + g + "</b> " + (LANG === "en" ? "guides" : "편") + "</span>" +
       '<span class="pill">' + (LANG === "en" ? "6 tools" : "6가지 도구") + "</span>" +
       '<span class="pill">' + D.meta.currency.code + " " + nf(rate(), 1) + " KRW</span>";
