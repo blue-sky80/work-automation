@@ -4343,15 +4343,18 @@
         return best || own[own.length - 1];
       }
     }
-    var cover = null;
+    var cover = null, widest = null, wideArea = 0;
     pool.forEach(function (im) {
+      var area = (im.lon1 - im.lon0) * (im.lat1 - im.lat0);
+      if (area > wideArea) { widest = im; wideArea = area; }
       if (im.lon0 <= mpBounds.lon0 + 1e-6 && im.lon1 >= mpBounds.lon1 - 1e-6 &&
           im.lat0 <= mpBounds.lat0 + 1e-6 && im.lat1 >= mpBounds.lat1 - 1e-6) {
-        var area = (im.lon1 - im.lon0) * (im.lat1 - im.lat0);
         if (!cover || area < cover.__area) { cover = im; cover.__area = area; }
       }
     });
-    return cover;   /* null = no single picture covers this view; the drawn grid does */
+    /* 어떤 그림도 이 화면을 다 덮지 못하면(가고시마 1000곳처럼 섬까지 넓어진 권역에서)
+       가장 넓은 그림을 제자리에 깔아 둔다 — 배경이 통째로 비는 것보다 낫다 */
+    return cover || widest;
   }
   function imageRect(im, X, Y) {
     /* picture drawn in map space; mercator handled through Y of its own corners */
