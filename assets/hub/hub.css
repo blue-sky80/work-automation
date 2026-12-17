@@ -462,10 +462,10 @@ html.map-live .mp-img{opacity:0}
 .mp-map{position:absolute;inset:0;z-index:0;background:#e8eef0;opacity:0;transition:opacity .25s}
 html.map-live .mp-map{opacity:1;z-index:2}
 .mp-map .leaflet-container{width:100%;height:100%;background:transparent;font:inherit}
-/* Leaflet 은 두 손가락을 "pinch-zoom"(페이지 확대)으로 브라우저에 넘긴다 — 지도 칸
-   안에서는 지도만 확대되도록 라이브러리 규칙보다 세게 잠근다 */
-.mp-map .leaflet-container,.mp-map .leaflet-container.leaflet-touch-drag,
-.mp-map .leaflet-container.leaflet-touch-zoom,.mp-map .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{touch-action:none!important}
+/* Leaflet 은 지도 상자(#mpMap) 자체에 leaflet-container 를 달고, 손가락 두 개를
+   "touch-action: pinch-zoom"(페이지 확대)으로 브라우저에 넘긴다 — 상자 안에서는
+   지도만 확대되도록 라이브러리 규칙보다 세게 잠근다 */
+.mp-map.leaflet-container,.mp-map .leaflet-container{touch-action:none!important}
 .mp-map .leaflet-control-attribution{font-size:9.5px;line-height:1.35;background:rgba(255,255,255,.85);color:#3d4440;padding:1px 5px;white-space:nowrap}
 .mp-map .leaflet-control-attribution a{color:#8a3b2f}
 /* with real tiles the drawn map is hidden, but its route line stays: it is drawn in
