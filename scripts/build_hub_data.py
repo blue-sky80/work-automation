@@ -1499,7 +1499,8 @@ def build_jp(lang):
             base["img"] = "/assets/hub/img/places/kg/" + ph["file"]
             base["imgCred"] = ph.get("credit", "")
             base["imgSrc"] = ph.get("page", "")
-            base["imgAlt"] = base["name"] + (" 사진" if lang == "ko" else " photo")
+            base["imgAlt"] = (ph.get("alt_ko" if lang == "ko" else "alt_en")
+                              or base["name"] + (" 사진" if lang == "ko" else " photo"))
         base["kq"] = klook_query(lang, pid, base["name"], c[lang])
         kurl = klook_product_url(lang, pid)
         if kurl:
