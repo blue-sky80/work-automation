@@ -1526,6 +1526,17 @@
         "tower",
         "sh-bund"
       ]
+    },
+    {
+      "id": "g-esim-vpn",
+      "tag": "Xi’an · entry",
+      "title": "China eSIM vs. Roaming vs. Local SIM — Internet Access Without a VPN & +86 Rules",
+      "summary": "How international roaming eSIMs bypass China's firewall without a VPN, when hotel Wi-Fi still blocks apps, and whether you actually need a +86 Chinese phone number.",
+      "body": "Hotel Wi-Fi, cafe networks, and domestic Chinese (+86) SIM cards sit behind the Great Firewall, blocking Google, WhatsApp, Instagram, and YouTube unless you have a working VPN. International roaming plans and travel eSIMs that route data through gateways outside mainland China (such as Airalo) let you access your usual apps on mobile data without a separate VPN—though connecting to hotel Wi-Fi puts you right back behind the firewall. Most short-term visitors do not need a +86 local number because Alipay, WeChat Pay, DiDi, AMap Global, and Railway 12306 all accept foreign numbers and passport verification. You only hit +86 prompts on local food delivery (Meituan), certain regional reservation mini-programs, or public Wi-Fi SMS logins. Keep your home SIM active with data roaming OFF for bank 3DS texts while setting your travel eSIM as the data line with data roaming ON. Always install your eSIM on home Wi-Fi before departure, verify whether Hong Kong-routed plans restrict ChatGPT or TikTok, and unlink any temporary +86 SIM from Alipay and WeChat before flying home.",
+      "places": [
+        "airport",
+        "sh-pudong"
+      ]
     }
   ],
   "faq": [

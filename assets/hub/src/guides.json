@@ -1250,6 +1250,22 @@
         "대중교통 탭에서는 지하철 환승역·요금·도착 예정 시각은 물론 내려야 할 출구 번호(Exit)와 실시간 버스 위치, 하차 알림(Get-off reminder)까지 확인할 수 있습니다. 2026년 하반기부터는 한국(+82) 등 65개국 번호 로그인과 알리페이·위챗페이 결제를 통한 택시 다중 호출(Ride)도 지원하니 출국 전 오프라인 지도를 내려두고 가면 든든합니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-amap/index.html"
+    },
+    {
+      "id": "g-esim-vpn",
+      "lang": "ko",
+      "country": "cn",
+      "title": "중국 eSIM·로밍·현지 유심 비교 — VPN 없이 카톡·구글 쓰기와 +86 번호 기준",
+      "og_title": "중국 eSIM·로밍·현지 유심 비교와 VPN·+86 기준 | 필드노트",
+      "desc": "중국에서 카카오톡·구글을 별도 VPN 없이 쓰는 해외 로밍 eSIM 원리, 호텔 와이파이·현지 유심 주의점, 한국 번호(+82)로 가능한 결제·호출 앱과 +86 번호가 필요한 예외 상황을 정리했습니다.",
+      "tag": "FIELD NOTE · 중국 · 입국·통신",
+      "published": "2026-12-19",
+      "paras": [
+        "중국 본토에서는 호텔·카페 와이파이와 현지 통신사(+86) 유심이 만리방화벽(GFW)의 영향을 받아 카카오톡 접속 불안정과 구글·유튜브·인스타그램 차단이 발생합니다. 반면 해외 로밍 망을 경유하는 여행용 eSIM(Airalo 등 해외 게이트웨이 상품)이나 한국 통신사 로밍 요금제를 모바일 데이터로 쓰면 별도 VPN 없이도 평소 쓰던 앱이 그대로 열립니다.",
+        "단기 여행·출장자 대부분은 +86 중국 번호가 없어도 한국 번호(+82)와 여권 인증만으로 알리페이·위챗페이·디디추싱·고덕지도·12306 고속열차 예매를 모두 쓸 수 있습니다. 다만 메이투안 배달·일부 지방 무료 명소·공공 와이파이 문자 인증·오지 미니버스 연락 등 +86 번호가 필요한 예외가 있어, 듀얼심 폰이라면 한국 유심(문자 수신용·데이터 로밍 OFF)과 여행 eSIM(데이터·로밍 ON) 조합이 가장 안전합니다.",
+        "eSIM은 중국 입국 후에는 판매처 앱·사이트가 막힐 수 있으므로 반드시 출국 전 한국 와이파이에서 구매·설치를 마쳐야 합니다. 또한 홍콩 IP를 경유하는 일부 eSIM은 ChatGPT·TikTok 접속이 제한될 수 있고, 공항에서 단기 +86 유심을 샀다면 귀국 전 결제 앱 연동을 원래 번호로 되돌려 두어야 번호 재할당으로 인한 계정 잠금을 막을 수 있습니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-esim-vpn/index.html"
     }
   ],
   "en-cn": [
@@ -2365,6 +2381,22 @@
         "Transit directions show exact metro lines, transfer stations, fares, exit numbers, live bus tracking, and a get-off reminder before your stop. Since August 2026, AMap Global also supports sign-in with mobile numbers from 65 countries and regions so you can hail rides across operators and pay via Alipay or WeChat Pay."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-amap/index.html"
+    },
+    {
+      "id": "g-esim-vpn",
+      "lang": "en",
+      "country": "cn",
+      "title": "China eSIM vs. Roaming vs. Local SIM — Internet Access Without a VPN & +86 Rules",
+      "og_title": "China eSIM vs. Roaming vs. Local SIM | Fieldnote",
+      "desc": "How international roaming eSIMs bypass China's firewall without a VPN, when hotel Wi-Fi still blocks apps, and whether you actually need a +86 Chinese phone number.",
+      "tag": "FIELD NOTE · CHINA · ENTRY & DATA",
+      "published": "2026-12-19",
+      "paras": [
+        "Hotel Wi-Fi, cafe networks, and domestic Chinese (+86) SIM cards sit behind the Great Firewall, blocking Google, WhatsApp, Instagram, and YouTube unless you run a working VPN. By contrast, international roaming plans and travel eSIMs that route traffic through gateways outside mainland China (such as Airalo) let you open your usual apps on mobile data without a separate VPN.",
+        "Most short-term visitors do not need a +86 local number: Alipay, WeChat Pay, DiDi, AMap Global, and Railway 12306 all accept foreign mobile numbers and passport verification. You only run into +86 prompts for local food delivery (Meituan), certain regional reservation mini-programs, or public Wi-Fi SMS logins—so keep your home SIM active with data roaming OFF for bank 3DS texts while using your travel eSIM for data.",
+        "Always purchase and install your eSIM on home Wi-Fi before boarding, as provider websites may be unreachable once you land. Check whether a Hong Kong-routed eSIM restricts services like ChatGPT or TikTok, and if you do buy a temporary +86 SIM at the airport, unlink it from Alipay and WeChat before flying home since carriers recycle expired tourist numbers."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-esim-vpn/index.html"
     }
   ],
   "ko-jp": [
