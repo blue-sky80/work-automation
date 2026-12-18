@@ -183,7 +183,7 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
                 if sh:
                     p["imgSheet"] = {"f": "img/places/" + sh["sheet"], "c": sh["col"],
                                      "r": sh["row"], "cols": sh["cols"], "rows": sh["rows"]}
-                    p.pop("img", None)
+                p.pop("img", None)   # 앱 폴더에 없는 사이트 경로는 남기지 않는다(접촉판이 있는 곳만 imgSheet)
         payload = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         css = open(os.path.join(ROOT, "assets", "hub", "hub.css"), encoding="utf-8").read()
         js = open(os.path.join(ROOT, "assets", "hub", "hub.js"), encoding="utf-8").read()
@@ -213,7 +213,7 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
                 if sh:
                     p["imgSheet"] = {"f": "img/places/" + sh["sheet"], "c": sh["col"],
                                      "r": sh["row"], "cols": sh["cols"], "rows": sh["rows"]}
-                    p.pop("img", None)
+                p.pop("img", None)   # 앱 폴더에 없는 사이트 경로는 남기지 않는다(접촉판이 있는 곳만 imgSheet)
     op = json.dumps(od, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     b = {"lang": lang, "country": country, "city": default_city, "routes": routes, "site": SITE,
          "manual": True, "planner2": True}

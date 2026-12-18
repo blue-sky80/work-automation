@@ -3,18 +3,19 @@
 
 동만 님이 승인한 것
   · 상세 팝업(openPlace) 맨 위에 그 장소의 실제 사진
-  · 사진이 없는 곳(중국 372곳, 사진을 못 구한 가고시마 식당·호텔 등)은 영역째 조용히 숨김
+  · 사진이 없는 곳(사진을 못 구한 가고시마 식당·호텔 등)은 영역째 조용히 숨김
+  · 중국 410곳은 2026-12-19에 1:1 실사·도시 대표 사진을 모두 채움
   · 사진을 못 불러와도(onerror) 빈 상자를 남기지 않음
   · 한·영·중국·미니앱까지 같은 폼
 
 확인하는 것
-  ① 데이터: 가고시마 184곳 중 사진 있는 곳(기존 83곳 + 신규 0곳), 사진 파일이 저장소와 미니앱 폴더 양쪽에 있고
-     출처·라이선스가 비어 있지 않다. 중국 372곳은 img 없음
+  ① 데이터: 가고시마 사진 83곳은 저장소와 미니앱 폴더 양쪽에, 중국 410곳은 각자 cn/{id}.jpg로
+     사진 파일이 있고 출처·라이선스·원본 주소가 비어 있지 않다
   ② 한·영 페이지 390px·1280px: 사진 있는 곳은 img 실제 로드(complete && naturalWidth>0),
      출처 캡션 있음, 가로 넘침 0, 콘솔 에러 0
   ③ 사진 없는 곳은 <figure class="ph"> 자체가 없다
   ④ 사진 요청이 실패하면 영역이 display:none 으로 숨는다
-  ⑤ 중국 상세 팝업에는 사진 영역이 없다 (레이아웃 그대로)
+  ⑤ 중국 상세 팝업에도 사진(1:1 실사 + 대표 사진)이 실제로 뜨고 출처 캡션이 있다
   ⑥ 통합 미니앱(오프라인)에서도 같은 사진이 상대 경로로 뜨고, 외부 요청 0
   ⑦ 검수용 스크린샷을 repo/reports/spot-photos/ 에 남긴다
 
@@ -45,12 +46,14 @@ MINI_PORT = 8832
 DATA = ROOT / "assets" / "hub" / "data"
 SRC = ROOT / "assets" / "hub" / "src"
 IMG = ROOT / "assets" / "hub" / "img" / "places" / "kg"
+IMG_CN = ROOT / "assets" / "hub" / "img" / "places" / "cn"
 MINI_IMG = WORK / "mini-apps" / "global-hub" / "img" / "places" / "kg"
 SHOTS = ROOT / "reports" / "spot-photos"
 
 WITH_PHOTO = "senganen"        # 사진 있음 (센간엔 정원)
 NO_PHOTO = "tamatebako"        # 사진 없음 (다마테바코 온천 — 공개 사진 없음)
-CN_PLACE = "bmy"               # 중국 명소 — 사진 없음
+CN_PLACE = "bmy"               # 중국 명소 — 1:1 실사
+CN_FALLBACK = "xa-xianrestaurant"   # 중국 식당 — 도시 대표 음식 사진
 
 fails: list[str] = []
 checks = 0
@@ -107,11 +110,23 @@ def data_checks() -> None:
     check(set(en_img) == {p["id"] for p in with_img}, "[data] 한·영 사진 목록 불일치")
     for pid, p in en_img.items():
         check(p["imgAlt"].endswith(" photo"), f"[data] 영문 alt {pid} {p['imgAlt']!r}")
-    # 중국은 아직 사진이 없다 — 영역이 자연스럽게 숨는다
+    # 중국 410곳 — 모두 사진이 있고(1:1 실사 + 도시·카테고리 대표 사진), 파일·출처가 갖춰져 있다
+    photos_cn = json.loads((SRC / "place_photos_cn.json").read_text(encoding="utf-8"))
     for lang in ("ko", "en"):
         cn = load(lang, "cn")
-        check(not any(p.get("img") for p in cn["places"]), f"[data] {lang} 중국에 img 가 생겼다")
-    notes.append(f"[data] 한·영 사진 목록 일치 · 중국 {len(load('ko', 'cn')['places'])}곳은 사진 없음")
+        check(len(cn["places"]) == 410, f"[data] {lang} 중국 장소 {len(cn['places'])}곳")
+        check(all(p.get("img") for p in cn["places"]), f"[data] {lang} 중국에 사진 없는 곳이 있다")
+        for p in cn["places"]:
+            check(p["img"] == "/assets/hub/img/places/cn/" + p["id"] + ".jpg", f"[data] 중국 사진 경로 {p['id']} {p['img']}")
+            check(bool(p.get("imgCred")), f"[data] 중국 imgCred 없음 {p['id']}")
+            check(bool(p.get("imgAlt")), f"[data] 중국 imgAlt 없음 {p['id']}")
+            check((p.get("imgSrc") or "").startswith("https://commons.wikimedia.org/"), f"[data] 중국 imgSrc {p['id']}")
+            f = IMG_CN / (p["id"] + ".jpg")
+            check(f.exists() and f.stat().st_size > 8000, f"[data] 중국 사진 파일 없음/작음 {p['id']}")
+    check(len(photos_cn) == 410, f"[data] 중국 사진표 {len(photos_cn)}개")
+    check(set(photos_cn) == {p["id"] for p in load("ko", "cn")["places"]}, "[data] 중국 사진표 id 불일치")
+    n11 = sum(1 for v in photos_cn.values() if v.get("source") == "1:1")
+    notes.append(f"[data] 한·영 사진 목록 일치 · 중국 410곳 사진(1:1 {n11} · 대표 {410 - n11})")
 
 
 # ---------------------------------------------------------------- page probes
@@ -239,10 +254,25 @@ def run_cn(b, base, tag, width):
     open_place(page, CN_PLACE)
     st = page.evaluate(PROBE)
     check(st["open"], f"[{tag}] 중국 상세창이 안 열린다")
-    check(not st["has"], f"[{tag}] 중국 상세창에 사진 영역이 생겼다")
+    check(st["has"], f"[{tag}] 중국 상세창에 사진 영역이 없다")
+    check(st["shown"], f"[{tag}] 중국 상세창 사진 영역이 숨겨져 있다")
+    if check(st["loaded"], f"[{tag}] 중국 사진이 실제로 안 떴다 ({CN_PLACE}) nw={st['nat']}"):
+        notes.append(f"[{tag}] {CN_PLACE} 사진 {st['nat']}px 로드")
+    check(st["first"] == "ph", f"[{tag}] 중국 사진이 본문 맨 위가 아니다 ({st['first']!r})")
+    check(("Wikimedia" in st["cap"]) or ("·" in st["cap"]), f"[{tag}] 중국 출처 캡션 {st['cap']!r}")
     check(st["pageOverflow"] == 0 and st["dlgOverflow"] == 0, f"[{tag}] 중국 상세창 가로 넘침")
     if width == 390:
-        page.screenshot(path=str(SHOTS / "cn-nophoto-390.png"))
+        page.screenshot(path=str(SHOTS / "cn-photo-390.png"))
+    close_place(page)
+    # 대표 사진(폴백) — 작은 식당에도 도시 대표 음식 사진이 뜬다
+    open_place(page, CN_FALLBACK)
+    st2 = page.evaluate(PROBE)
+    check(st2["open"], f"[{tag}] 중국 대표사진 상세창이 안 열린다")
+    check(st2["has"] and st2["shown"], f"[{tag}] 중국 대표사진 영역이 없다 ({CN_FALLBACK})")
+    check(st2["loaded"], f"[{tag}] 중국 대표사진이 실제로 안 떴다 ({CN_FALLBACK}) nw={st2['nat']}")
+    check(st2["alt"] != "", f"[{tag}] 중국 대표사진 alt 없음")
+    check(st2["pageOverflow"] == 0 and st2["dlgOverflow"] == 0, f"[{tag}] 중국 대표사진 넘침")
+    close_place(page)
     if errs:
         fails.append(f"[{tag}] 콘솔 에러 {errs[:3]}")
     ctx.close()
