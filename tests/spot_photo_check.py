@@ -3,20 +3,21 @@
 
 동만 님이 승인한 것
   · 상세 팝업(openPlace) 맨 위에 그 장소의 실제 사진
-  · 사진이 없는 곳(사진을 못 구한 가고시마 식당·호텔 등)은 영역째 조용히 숨김
+  · 가고시마 1,000곳도 2026-12-19에 1:1 실사·권역 대표 사진을 모두 채움
+    (미니앱은 80개 파일 제한 때문에 기존 83곳만 접촉판으로 두고, 나머지는 사진 영역을 숨김)
   · 중국 410곳은 2026-12-19에 1:1 실사·도시 대표 사진을 모두 채움
   · 사진을 못 불러와도(onerror) 빈 상자를 남기지 않음
   · 한·영·중국·미니앱까지 같은 폼
 
 확인하는 것
-  ① 데이터: 가고시마 사진 83곳은 저장소와 미니앱 폴더 양쪽에, 중국 410곳은 각자 cn/{id}.jpg로
-     사진 파일이 있고 출처·라이선스·원본 주소가 비어 있지 않다
+  ① 데이터: 가고시마 1,000곳·중국 410곳 모두 각자 {id}.jpg 사진 파일이 있고
+     출처·라이선스·원본 주소가 비어 있지 않다 · 대표 사진은 alt에 '대표 사진'/'representative'
   ② 한·영 페이지 390px·1280px: 사진 있는 곳은 img 실제 로드(complete && naturalWidth>0),
      출처 캡션 있음, 가로 넘침 0, 콘솔 에러 0
-  ③ 사진 없는 곳은 <figure class="ph"> 자체가 없다
+  ③ 가고시마 권역 대표 사진(tamatebako)도 팝업에 실제로 뜨고 alt에 대표 사진 표시가 있다
   ④ 사진 요청이 실패하면 영역이 display:none 으로 숨는다
   ⑤ 중국 상세 팝업에도 사진(1:1 실사 + 대표 사진)이 실제로 뜨고 출처 캡션이 있다
-  ⑥ 통합 미니앱(오프라인)에서도 같은 사진이 상대 경로로 뜨고, 외부 요청 0
+  ⑥ 통합 미니앱(오프라인)에서 접촉판이 있는 곳은 상대 경로로 뜨고, 없는 곳은 영역이 없다 · 외부 요청 0
   ⑦ 검수용 스크린샷을 repo/reports/spot-photos/ 에 남긴다
 
     python3 tests/spot_photo_check.py
@@ -50,8 +51,8 @@ IMG_CN = ROOT / "assets" / "hub" / "img" / "places" / "cn"
 MINI_IMG = WORK / "mini-apps" / "global-hub" / "img" / "places" / "kg"
 SHOTS = ROOT / "reports" / "spot-photos"
 
-WITH_PHOTO = "senganen"        # 사진 있음 (센간엔 정원)
-NO_PHOTO = "tamatebako"        # 사진 없음 (다마테바코 온천 — 공개 사진 없음)
+WITH_PHOTO = "senganen"        # 1:1 사진 있음 (센간엔 정원) · 미니앱 접촉판도 있음
+NO_PHOTO = "tamatebako"        # 웹은 권역 대표 사진 · 미니앱은 접촉판 없음(사진 영역 숨김)
 CN_PLACE = "bmy"               # 중국 명소 — 1:1 실사
 CN_FALLBACK = "xa-xianrestaurant"   # 중국 식당 — 도시 대표 음식 사진
 
@@ -80,9 +81,12 @@ def data_checks() -> None:
     sheets = json.loads((SRC / "place_photo_sheets.json").read_text(encoding="utf-8"))
     ids = {p["id"] for p in ko["places"]}
     with_img = [p for p in ko["places"] if p.get("img")]
-    notes.append(f"[data] 가고시마 사진 {len(with_img)}곳 / 사진 없음 {len(ko['places']) - len(with_img)}곳")
-    check(len(photos) == len(with_img), f"[data] 사진표 {len(photos)} / 데이터 {len(with_img)}")
-    check(set(photos) <= ids, f"[data] 사진표에 없는 장소 id {sorted(set(photos) - ids)[:4]}")
+    check(len(ko["places"]) == 1000 and len(en["places"]) == 1000,
+          f"[data] 가고시마 장소 수 ko={len(ko['places'])} en={len(en['places'])}")
+    notes.append(f"[data] 가고시마 사진 {len(with_img)}곳 / 전체 {len(ko['places'])}곳")
+    check(len(with_img) == 1000, f"[data] 가고시마에 사진 없는 곳이 있다 ({len(with_img)}/1000)")
+    check(len(photos) == 1000, f"[data] 사진표 {len(photos)}개")
+    check(set(photos) == ids, f"[data] 사진표 id 불일치 {sorted(ids.symmetric_difference(set(photos)))[:4]}")
     for pid, ph in photos.items():
         f = IMG / ph["file"]
         check(f.exists(), f"[data] 사진 파일 없음 {pid} {ph['file']}")
@@ -91,8 +95,14 @@ def data_checks() -> None:
         check(bool(ph.get("license")), f"[data] 라이선스 없음 {pid}")
         check((ph.get("page") or "").startswith("https://commons.wikimedia.org/"),
               f"[data] 출처 주소 {pid} {ph.get('page')!r}")
-    # 미니앱은 폴더 파일 80개 제한 — 9칸짜리 접촉판 한 장을 잘라 쓴다
-    check(set(sheets) == set(photos), "[data] 접촉판 배치표와 사진표가 다르다")
+        if ph.get("source") == "fallback":
+            check("대표 사진" in (ph.get("alt_ko") or ""), f"[data] 대표 사진 ko alt {pid} {ph.get('alt_ko')!r}")
+            check("representative" in (ph.get("alt_en") or "").lower(), f"[data] 대표 사진 en alt {pid} {ph.get('alt_en')!r}")
+    n11_jp = sum(1 for v in photos.values() if v.get("source") == "1:1")
+    notes.append(f"[data] 가고시마 1,000곳 사진(1:1 {n11_jp} · 권역 대표 {1000 - n11_jp})")
+    # 미니앱은 폴더 파일 80개 제한 — 기존 83곳만 9칸짜리 접촉판 한 칸을 잘라 쓴다
+    check(set(sheets) <= ids, f"[data] 접촉판 배치표에 없는 장소 id {sorted(set(sheets) - ids)[:4]}")
+    check(len(sheets) == 83, f"[data] 접촉판 배치표 {len(sheets)}곳(기존 83곳이어야 한다)")
     for pid, sh in sheets.items():
         p = MINI_IMG.parent / sh["sheet"]
         check(p.exists(), f"[data] 미니앱 폴더에 접촉판 없음 {pid} {sh['sheet']}")
@@ -101,15 +111,19 @@ def data_checks() -> None:
     check(nfiles <= 80, f"[data] 미니앱 폴더 파일 {nfiles}개 — 앱은 80개까지만 올린다")
     notes.append(f"[data] 미니앱 폴더 {nfiles}개 파일(접촉판 {len(set(s['sheet'] for s in sheets.values()))}장 포함)")
     for p in ko["places"]:
+        check(bool(p.get("img")), f"[data] 사진 없음 {p['id']}")
         if p.get("img"):
-            check(p["img"].startswith("/assets/hub/img/places/kg/"), f"[data] 사진 경로 {p['id']} {p['img']}")
+            check(p["img"] == "/assets/hub/img/places/kg/" + p["id"] + ".jpg",
+                  f"[data] 사진 경로 {p['id']} {p['img']}")
             check(bool(p.get("imgCred")), f"[data] imgCred 없음 {p['id']}")
             check(bool(p.get("imgAlt")), f"[data] imgAlt 없음 {p['id']}")
+            check((p.get("imgSrc") or "").startswith("https://commons.wikimedia.org/"), f"[data] imgSrc {p['id']}")
             check((IMG / os.path.basename(p["img"])).exists(), f"[data] 경로의 파일이 없다 {p['id']}")
     en_img = {p["id"]: p for p in en["places"] if p.get("img")}
-    check(set(en_img) == {p["id"] for p in with_img}, "[data] 한·영 사진 목록 불일치")
+    check(set(en_img) == {p["id"] for p in with_img} and len(en_img) == 1000, "[data] 한·영 사진 목록 불일치")
     for pid, p in en_img.items():
         check(p["imgAlt"].endswith(" photo"), f"[data] 영문 alt {pid} {p['imgAlt']!r}")
+        check(bool(p.get("imgCred")) and bool(p.get("imgSrc")), f"[data] 영문 출처 {pid}")
     # 중국 410곳 — 모두 사진이 있고(1:1 실사 + 도시·카테고리 대표 사진), 파일·출처가 갖춰져 있다
     photos_cn = json.loads((SRC / "place_photos_cn.json").read_text(encoding="utf-8"))
     for lang in ("ko", "en"):
@@ -215,14 +229,19 @@ def run_page(b, base, tag, path, width, lang):
         page.screenshot(path=str(SHOTS / f"kg-photo-1280-{lang}.png"))
     close_place(page)
 
-    # ③ 사진 없는 곳
+    # ③ 가고시마 권역 대표 사진 — 웹에서는 모든 곳에 사진이 뜨고, 대표 사진은 alt에 표시가 있다
     open_place(page, NO_PHOTO)
     st2 = page.evaluate(PROBE)
-    check(st2["open"], f"[{tag}] 사진 없는 곳 상세창이 안 열린다")
-    check(not st2["has"], f"[{tag}] 사진 없는 곳에 빈 사진 영역이 남았다 ({NO_PHOTO})")
-    check(st2["pageOverflow"] == 0 and st2["dlgOverflow"] == 0, f"[{tag}] 사진 없는 곳 넘침")
+    check(st2["open"], f"[{tag}] 권역 대표 사진 상세창이 안 열린다")
+    check(st2["has"] and st2["shown"], f"[{tag}] 권역 대표 사진 영역이 없다 ({NO_PHOTO})")
+    if check(st2["loaded"], f"[{tag}] 권역 대표 사진이 실제로 안 떴다 ({NO_PHOTO}) nw={st2['nat']}"):
+        notes.append(f"[{tag}] {NO_PHOTO} 대표 사진 {st2['nat']}px 로드")
+    want = "대표 사진" if lang == "ko" else "representative"
+    check(want in (st2["alt"] or "").lower() or want in (st2["alt"] or ""),
+          f"[{tag}] 권역 대표 사진 alt 표시 {st2['alt']!r}")
+    check(st2["pageOverflow"] == 0 and st2["dlgOverflow"] == 0, f"[{tag}] 권역 대표 사진 넘침")
     if width == 390:
-        page.screenshot(path=str(SHOTS / f"kg-nophoto-390-{lang}.png"))
+        page.screenshot(path=str(SHOTS / f"kg-fallback-390-{lang}.png"))
     close_place(page)
 
     # ④ 사진 요청이 실패하면 영역이 숨는다  (일부러 끊는 요청이라 콘솔 기록은 따로 둔다)
