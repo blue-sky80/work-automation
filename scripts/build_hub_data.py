@@ -30,6 +30,14 @@ if os.path.exists(PLACE_PHOTOS_PATH):
     with open(PLACE_PHOTOS_PATH, encoding="utf-8") as f:
         PLACE_PHOTOS = json.load(f)
 
+# 중국 4도시(시안·상하이·칭다오·옌타이) 장소 사진 — Wikimedia Commons 에서 확인한 사진 표.
+# 1:1 실사와 도시·카테고리 대표 사진(폴백)을 모두 포함하고, 출처·라이선스는 원본 그대로 둔다.
+PLACE_PHOTOS_CN_PATH = os.path.join(SRC, "place_photos_cn.json")
+PLACE_PHOTOS_CN = {}
+if os.path.exists(PLACE_PHOTOS_CN_PATH):
+    with open(PLACE_PHOTOS_CN_PATH, encoding="utf-8") as f:
+        PLACE_PHOTOS_CN = json.load(f)
+
 
 def load_opts_en():
     global OPT_EN
@@ -1334,6 +1342,13 @@ def build_cn(lang):
             base["booking"] = p.get("booking") or ""
             base["note"] = p.get("note") or ""
         base["season"] = season_of("cn", pid)
+        ph = PLACE_PHOTOS_CN.get(pid)
+        if ph and ph.get("file"):
+            base["img"] = "/assets/hub/img/places/cn/" + ph["file"]
+            base["imgCred"] = ph.get("credit", "")
+            base["imgSrc"] = ph.get("page", "")
+            base["imgAlt"] = (ph.get("alt_ko" if lang == "ko" else "alt_en")
+                              or base["name"] + (" 사진" if lang == "ko" else " photo"))
         base["kq"] = klook_query(lang, pid, base["name"], base.get("city") and
                                  next(c[lang] for c in CITY_CN if c["key"] == base["city"]))
         kurl = klook_product_url(lang, pid)
