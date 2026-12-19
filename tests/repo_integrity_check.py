@@ -91,8 +91,10 @@ def check_pages() -> None:
         "en/apps/index.html": ("/en/apps/", True),
         "about/index.html": ("/about/", True),
         "privacy/index.html": ("/privacy/", True),
+        "terms/index.html": ("/terms/", True),
         "en/about/index.html": ("/en/about/", True),
         "en/privacy/index.html": ("/en/privacy/", True),
+        "en/terms/index.html": ("/en/terms/", True),
     }
     for rel, (route, indexable) in pages.items():
         p = ROOT / rel

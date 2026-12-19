@@ -143,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     expected_urls: set[str] = {f"{SITE}/", f"{SITE}/apps/", f"{SITE}/about/", f"{SITE}/privacy/",
-                               f"{SITE}/apps/global/"}
+                               f"{SITE}/terms/", f"{SITE}/apps/global/"}
 
     # 허브 본체는 2026-12-17 통합 뒤 /apps/global/ 하나 — 두 나라 목록이 그 안에 있다
     hub = read(ROOT / "apps" / "global" / "index.html")
@@ -178,12 +178,14 @@ def main(argv: list[str] | None = None) -> int:
         ck(f"{region['key']} 허브 사이트 소개 링크", "/about/" in engine)
         ck(f"{region['key']} 허브 개인정보 링크", "/privacy/" in engine)
 
-    # 소개 · 개인정보
+    # 소개 · 개인정보 · 이용약관
     about = read(ROOT / "about" / "index.html")
     privacy = read(ROOT / "privacy" / "index.html")
+    terms = read(ROOT / "terms" / "index.html")
     for name, s, url in [
         ("about", about, f"{SITE}/about/"),
         ("privacy", privacy, f"{SITE}/privacy/"),
+        ("terms", terms, f"{SITE}/terms/"),
     ]:
         ck(f"{name} canonical", f'<link rel="canonical" href="{url}"' in s)
         ck(f"{name} AdSense", "adsbygoogle.js" in s and ADS_CLIENT in s, None)
@@ -196,6 +198,8 @@ def main(argv: list[str] | None = None) -> int:
         ck(f"privacy 문구 {phrase}", phrase in privacy)
     for phrase in ["시안", "상하이", "칭다오", "옌타이", "가고시마", "면책", "제보"]:
         ck(f"about 문구 {phrase}", phrase in about)
+    for phrase in ["이용약관", "책임", "저작권", "광고", "문의"]:
+        ck(f"terms 문구 {phrase}", phrase in terms)
 
     # sitemap
     sm_path = ROOT / "sitemap.xml"

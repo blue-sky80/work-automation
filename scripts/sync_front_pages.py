@@ -68,7 +68,9 @@ def fix_cards(text: str, c: dict, lang: str) -> str:
 
     def one(m):
         block = m.group(0)
-        city = city_of(block + text[m.end(): m.end() + 1200])
+        # 카드 안의 링크(?r=xian … 또는 …/kagoshima/guides/)로 먼저 가리고,
+        # 없을 때만 뒤쪽 글에서 찾는다 — 뒤 카드의 ?r= 링크에 잘못 이어 붙지 않게
+        city = city_of(block) or city_of(block + text[m.end(): m.end() + 1200])
         if not city:
             return block
         out = re.sub(rf'(<span>){NUM}({place_unit}</span>)', lambda x: f"{x.group(1)}{n(c[city])}{x.group(2)}",
@@ -76,8 +78,12 @@ def fix_cards(text: str, c: dict, lang: str) -> str:
         out = re.sub(rf'({guide_unit.rstrip()}(?:<!-- -->)? ?)(\d+)({guide_unit})$', r"\1", out)  # no-op guard
         out = re.sub(rf'(\D){NUM}({guide_unit}</span>)', lambda x: f"{x.group(1)}{c[city + '_g']}{x.group(2)}",
                      out, count=1)
-        out = re.sub(rf'(가이드 ){NUM}({guide_unit}</a>)', lambda x: f"{x.group(1)}{c[city + '_g']}{x.group(2)}",
-                     out, count=1)
+        if lang == "ko":
+            out = re.sub(rf'(가이드 ){NUM}({guide_unit}</a>)', lambda x: f"{x.group(1)}{c[city + '_g']}{x.group(2)}",
+                         out, count=1)
+        else:
+            out = re.sub(rf'(>){NUM}({guide_unit}</a>)', lambda x: f"{x.group(1)}{c[city + '_g']}{x.group(2)}",
+                         out, count=1)
         return out
 
     # 카운트 상자부터 그 카드의 가이드 링크까지를 한 덩어리로 본다

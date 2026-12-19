@@ -194,10 +194,10 @@ def page(hub: str, cfg: dict, *, title: str, desc: str, canonical: str, ko: str,
     out = head(title, desc, canonical, ko, en, cfg["city"], image)
     out += f'<main class="guidewrap">\n{body}\n</main>\n'
     out += f'''<footer class="sitefoot"><div class="wrap">
-<p><span class="seal2">田帖</span>Field Note — {esc(cfg["city"])} travel &amp; business hub. Figures checked December 2026, last updated 2026-12-09.</p>
+<p><span class="seal2">田帖</span>Field Note — {esc(cfg["city"])} travel &amp; business hub. Figures checked December 2026, last updated 2026-12-20.</p>
 <p>Prices, hours and policies change. Check the official channel before you book or pay.</p>
 <p><a href="{cfg["hub_home"]}">The hub</a> · <a href="{cfg["en_base"]}/guides/">All guides</a> ·
-<a href="{cfg["ko_base"]}/guides/" hreflang="ko" lang="ko">한국어 가이드</a> · <a href="/en/about/">About</a> · <a href="/en/privacy/">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></p>
+<a href="{cfg["ko_base"]}/guides/" hreflang="ko" lang="ko">한국어 가이드</a> · <a href="/en/about/">About</a> · <a href="/en/about/#contact">Contact</a> · <a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p>
 </div></footer>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 {VISITS_TAG}

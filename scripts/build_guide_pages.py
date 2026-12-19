@@ -10,7 +10,7 @@
      가이드 주소는 2026-12-17 허브 통합 뒤에도 그대로 둔다(색인된 URL 보호).
   2. (허브 데이터) → apps/japan/kagoshima/guides/{id}/index.html (가고시마 14편)
   3. 각 지역 guides/index.html 목록 페이지
-  4. about/index.html · privacy/index.html
+  4. about/index.html · privacy/index.html · terms/index.html
   5. sitemap.xml (대문·앱 목록·두 허브·두 가이드 목록·전체 가이드·소개·개인정보)
 
 가이드 본문은 허브 파일에서 그대로 읽어 옮기므로, 허브에 가이드를 한 편 추가하고 이 스크립트만
@@ -784,6 +784,7 @@ def hreflang_block(url: str) -> str:
         f"{SITE}/apps/": f"{SITE}/en/apps/",
         f"{SITE}/about/": f"{SITE}/en/about/",
         f"{SITE}/privacy/": f"{SITE}/en/privacy/",
+        f"{SITE}/terms/": f"{SITE}/en/terms/",
         f"{SITE}/apps/global/": f"{SITE}/en/apps/global/",
     }
     en = pairs.get(url)
@@ -886,6 +887,8 @@ def footer_block() -> str:
         '<p class="flinks">'
         f'<a href="{SITE}/about/">사이트 소개</a><span>·</span>'
         f'<a href="{SITE}/privacy/">개인정보처리방침</a><span>·</span>'
+        f'<a href="{SITE}/terms/">이용약관</a><span>·</span>'
+        f'<a href="{SITE}/about/#contact">문의·제보</a><span>·</span>'
         f'<a href="{SITE}/sitemap.xml">사이트맵</a>'
         "</p>"
         '<p class="tiny" style="margin-top:9px">광고·제휴 자리는 AD로 표시하며, 제휴 링크를 통한 예약에는 수수료가 붙을 수 있습니다. '
@@ -1199,7 +1202,7 @@ ABOUT_BODY = """
   <p class="eyebrow">ABOUT · 사이트 소개</p>
   <h1>필드노트 · Field Note</h1>
   <p class="lead">중국 시안·상하이·칭다오·옌타이와 일본 가고시마를 다니며 실제로 쓰는 숫자만 골라 정리한 여행·출장 노트입니다.
-    요금·환승·수수료·휴관일처럼 현지에서 바로 확인해야 하는 것들을 한 화면에서 계산하고, 글 86편으로 풀어 두었습니다.</p>
+    요금·환승·수수료·휴관일처럼 현지에서 바로 확인해야 하는 것들을 한 화면에서 계산하고, 글 TOTAL_GUIDES편으로 풀어 두었습니다.</p>
 </section>
 
 <figure class="lead-fig">
@@ -1209,9 +1212,9 @@ ABOUT_BODY = """
 
 <article class="note legal">
   <h4>무엇을 하는 곳인가</h4>
-  <p>필드노트는 두 개의 지역 허브로 이루어져 있습니다. 중국 허브는 시안 CN_XIAN곳·상하이 CN_SH곳·칭다오 CN_QD곳·옌타이 CN_YT곳의
-    명소와 식당, <b>실전 가이드 CN_GUIDES편</b>을, 가고시마 허브는 JP_PLACES곳과 <b>가이드 JP_GUIDES편</b>을 담고 있습니다.
-    각 허브에는 여섯 가지 도구가 붙어 있습니다 — 경비·환율(알리페이 200위안 초과 3% 수수료 포함),
+  <p>필드노트는 하나의 통합 허브(/apps/global/) 안에 중국과 가고시마 화면을 두고 있습니다. 중국은 시안 CN_XIAN곳·상하이 CN_SH곳·칭다오 CN_QD곳·옌타이 CN_YT곳의
+    명소와 식당, <b>실전 가이드 CN_GUIDES편</b>을, 가고시마는 JP_PLACES곳과 <b>가이드 JP_GUIDES편</b>을 담고 있습니다.
+    허브에는 여섯 가지 도구가 붙어 있습니다 — 경비·환율(알리페이 200위안 초과 3% 수수료 포함),
     티켓·체험, 준비 체크리스트, 코스 플래너, 번호 핀 동선 지도, 가이드·FAQ.</p>
   <p>가이드는 허브 안에서 펼쳐 읽을 수도 있고, 각 글의 <b>개별 페이지</b>로 따로 열 수도 있습니다.
     개별 페이지는 같은 내용을 주소 하나로 공유하거나 나중에 다시 찾아보기 좋게 만든 것이고, 모든 글에 대표 이미지,
@@ -1225,14 +1228,14 @@ ABOUT_BODY = """
     정리했습니다. 가고시마는 시내·사쿠라지마·이부스키·기리시마·야쿠시마로 나누어, 배와 기차 시간표를 기준으로
     하루를 짰습니다.</p>
 
-  <h4>정보를 확인하는 방식</h4>
+  <h4 id="editorial">정보를 확인하는 방식</h4>
   <ul>
     <li><b>공식 채널 우선</b> — 공항·지하철·철도·시설·지자체의 공식 안내와 요금표를 먼저 확인하고,
       블로그·후기는 보조로만 씁니다.</li>
     <li><b>두 곳 이상 교차 확인</b> — 요금과 운영시간은 공식 사이트와 현지 공지(위챗·공지문)를 함께 보고,
       서로 다르면 둘 다 적고 확인 날짜를 남깁니다.</li>
     <li><b>확인일 표기</b> — 모든 글 아래에 출처와 확인한 달을 적습니다. 값이 바뀌면 그 자리에서 고칩니다.</li>
-    <li><b>수치의 출처 구분</b> — 정부·시설 공고에서 온 값과 현장에서 확인한 값을 구분해 쓰고,
+    <li><b>수치의 출처 구분</b> — 정부·시설 공고에서 온 값과 일반 안내에서 온 값을 구분해 쓰고,
       확인하지 못한 값은 비워 두거나 “확인 필요”로 남깁니다.</li>
     <li><b>정기 갱신</b> — 환율은 매일, 새 가이드는 매일 한 편, 명소·요금·정책의 변동은 매주 한 번 점검합니다.</li>
     <li><b>제보 반영</b> — 현장에서 본 것과 사이트가 다르면 각 허브의 비공개 제보함으로 알려 주세요.
@@ -1254,7 +1257,7 @@ ABOUT_BODY = """
     화면에 <b>AD</b>로 표시하며, 제휴 링크를 거쳐 예약·구매해도 이용자가 내는 가격은 같고 사이트가 수수료를
     받습니다. 광고·제휴는 글의 내용과 순서에 영향을 주지 않으며, 제휴 링크가 없는 대안도 함께 적습니다.</p>
 
-  <h4>문의와 제보</h4>
+  <h4 id="contact">문의와 제보</h4>
   <p>오류 제보, 내용 제안, 제휴 문의는 각 허브 페이지 아래의
     <b>💬 비공개 의견·오류 제보</b>로 보내 주세요. 보낸 내용은 운영자에게만 전달되며, 확인 후 필요한
     경우에만 답을 드립니다. 제보가 반영되면 해당 글의 확인 날짜를 갱신합니다.</p>
@@ -1263,7 +1266,8 @@ ABOUT_BODY = """
     <p style="margin:0"><a href="https://opennoteworks.com/apps/global/">중국 허브</a> ·
       <a href="https://opennoteworks.com/apps/global/?c=jp">가고시마 허브</a> ·
       <a href="https://opennoteworks.com/apps/china/xian-shanghai/guides/">중국 가이드 CN_GUIDES편</a> ·
-      <a href="https://opennoteworks.com/apps/japan/kagoshima/guides/">가고시마 가이드 JP_GUIDES편</a></p>
+      <a href="https://opennoteworks.com/apps/japan/kagoshima/guides/">가고시마 가이드 JP_GUIDES편</a> ·
+      <a href="https://opennoteworks.com/terms/">이용약관</a></p>
   </div>
 </article>
 """
@@ -1333,20 +1337,69 @@ PRIVACY_BODY = """
 </article>
 """
 
+TERMS_BODY = """
+<section class="list-head">
+  <p class="eyebrow">TERMS · 이용약관</p>
+  <h1>이용약관</h1>
+  <p class="lead">필드노트(opennoteworks.com)는 여행·출장에 필요한 정보와 계산 도구를 무료로 제공하는 정보 사이트입니다.
+    아래는 이 사이트를 이용할 때 함께 알아 두어야 할 기준입니다. 시행일 2026년 12월 20일.</p>
+</section>
+
+<article class="note legal">
+  <h4>1. 서비스의 성격</h4>
+  <p>필드노트는 공개된 공식 안내와 자료를 바탕으로 요금·교통·운영시간·입국 규정 등을 정리하고,
+    경비 계산·코스 플래너·동선 지도 같은 도구를 함께 제공합니다.
+    이 사이트는 정보를 정리해 보여 줄 뿐 <b>예약·결제·보험·비자 발급을 대신하지 않으며</b>,
+    어떤 예약이나 계약의 당사자도 아닙니다.</p>
+
+  <h4>2. 정보의 한계와 확인</h4>
+  <p>요금·환율·운영시간·휴관일·입국 규정은 예고 없이 바뀝니다. 이 사이트의 모든 수치는 작성·확인한 시점의 값이며,
+    방문·예약·결제 전에 해당 시설이나 기관의 공식 채널에서 다시 확인하셔야 합니다.
+    정리된 정보나 도구를 이용해 내린 결정과 그 결과에 대해 운영자는 책임지지 않습니다.
+    다만 운영자의 고의 또는 중대한 과실이 있는 경우는 그러하지 않습니다.</p>
+
+  <h4>3. 콘텐츠의 이용</h4>
+  <p>이 사이트의 글·표·지도·사진·데이터베이스의 저작권은 필드노트 또는 원 출처에 있습니다.
+    출처와 링크를 밝혀 개인적으로 인용하거나 공유하는 것은 자유롭게 하셔도 됩니다.
+    사전 동의 없이 콘텐츠를 대량으로 복제하거나 상업적으로 재판매·재배포할 수는 없습니다.</p>
+
+  <h4>4. 광고·제휴와 외부 링크</h4>
+  <p>이 사이트는 Google AdSense 광고와 클룩·트립닷컴·에어알로(Airalo) eSIM 제휴 링크를 운영합니다.
+    광고와 제휴 링크는 화면에 <b>AD</b>로 표시하며, 제휴 링크를 거쳐 예약·구매해도 이용자가 내는 가격은 같고
+    사이트가 수수료를 받습니다. 외부 사이트로 이동해 진행한 거래·약관·개인정보 처리는 해당 사이트의 정책을 따릅니다.</p>
+
+  <h4>5. 이용자의 제보와 개인정보</h4>
+  <p>각 허브 아래의 <b>💬 비공개 의견·오류 제보</b>로 보낸 내용은 오류 수정과 서비스 개선 목적으로만 사용합니다.
+    개인정보의 수집·저장과 보관 방식은 <a href="https://opennoteworks.com/privacy/">개인정보처리방침</a>에서 안내합니다.</p>
+
+  <h4>6. 약관의 변경과 문의</h4>
+  <p>이 약관이 바뀌면 이 페이지에 변경 내용과 시행일을 적어 공지합니다.
+    서비스 이용이나 정보 제보에 관한 문의는 <a href="https://opennoteworks.com/about/#contact">사이트 소개 페이지의 문의·제보 안내</a>와
+    각 허브의 비공개 의견·오류 제보 창구를 이용해 주세요.</p>
+  <div class="box">
+    <p style="margin:0 0 8px"><b>바로 가기</b></p>
+    <p style="margin:0"><a href="https://opennoteworks.com/about/">사이트 소개</a> ·
+      <a href="https://opennoteworks.com/privacy/">개인정보처리방침</a> ·
+      <a href="https://opennoteworks.com/apps/global/">중국 허브</a> ·
+      <a href="https://opennoteworks.com/apps/global/?c=jp">가고시마 허브</a></p>
+  </div>
+</article>
+"""
+
 
 def build_about_page(guide_counts: dict[str, int], place_counts: dict[str, int] | None = None) -> str:
     url = f"{SITE}/about/"
     total = sum(guide_counts.values())
     place_counts = place_counts or {}
-    body_text = (ABOUT_BODY.replace("글 51편", f"글 {total}편")
+    body_text = (ABOUT_BODY.replace("TOTAL_GUIDES", str(total))
                  .replace("CN_GUIDES", str(guide_counts.get("china", 0)))
                  .replace("JP_GUIDES", str(guide_counts.get("japan", 0))))
     # 장소 수도 데이터에서 읽는다 — 장소를 더해도 소개 글이 낡지 않게
     if place_counts.get("japan"):
-        body_text = body_text.replace("JP_PLACES", str(place_counts["japan"]))
+        body_text = body_text.replace("JP_PLACES", f"{place_counts['japan']:,}")
     for token, key in (("CN_XIAN", "xian"), ("CN_SH", "sh"), ("CN_QD", "qd"), ("CN_YT", "yt")):
         if place_counts.get(key):
-            body_text = body_text.replace(token, str(place_counts[key]))
+            body_text = body_text.replace(token, f"{place_counts[key]:,}")
     desc = (
         "필드노트(Field Note)는 중국 시안·상하이·칭다오·옌타이와 일본 가고시마의 여행·출장 정보를 현지 기준 숫자로 정리한 "
         "사이트입니다. 담긴 내용, 정보 검증 원칙, 면책, 광고·제휴, 문의 방법을 안내합니다."
@@ -1430,6 +1483,42 @@ def build_privacy_page() -> str:
     return page("개인정보처리방침 — 필드노트", clip(desc, 158), url, body, ld, og_type="website")
 
 
+def build_terms_page() -> str:
+    url = f"{SITE}/terms/"
+    desc = (
+        "필드노트 이용약관 — 정보 사이트의 성격, 요금·운영시간 등 정보의 한계와 확인 방법, "
+        "콘텐츠 이용, 광고·제휴와 외부 링크, 제보와 문의 안내."
+    )
+    body = (
+        nav_block("terms", f"{SITE}/apps/china/xian-shanghai/guides/")
+        + '<main class="wrap">'
+        + TERMS_BODY
+        + "</main>"
+        + footer_block()
+    )
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "이용약관 — 필드노트",
+            "url": url,
+            "description": desc,
+            "inLanguage": "ko-KR",
+            "datePublished": "2026-12-20",
+            "dateModified": "2026-12-20",
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "대문", "item": f"{SITE}/"},
+                {"@type": "ListItem", "position": 2, "name": "이용약관", "item": url},
+            ],
+        },
+    ]
+    return page("이용약관 — 필드노트", clip(desc, 158), url, body, ld, og_type="website")
+
+
 # ---------------------------------------------------------------------------
 # 사이트맵
 # ---------------------------------------------------------------------------
@@ -1440,6 +1529,7 @@ def build_sitemap(regions: list[dict], today: str, guide_counts: dict[str, int],
         (f"{SITE}/apps/", today, "weekly", "0.8"),
         (f"{SITE}/about/", today, "monthly", "0.5"),
         (f"{SITE}/privacy/", today, "monthly", "0.4"),
+        (f"{SITE}/terms/", today, "monthly", "0.4"),
     ]
     # 허브 본체는 언어당 하나 — 두 나라가 한 페이지에 있으므로 주소도 하나만 넣는다.
     entries.append((f"{SITE}/apps/global/", today, "daily", "0.9"))
@@ -1555,6 +1645,8 @@ def main(argv: list[str] | None = None) -> int:
         (root / "about" / "index.html").write_text(build_about_page(counts, places_n), encoding="utf-8")
         (root / "privacy").mkdir(parents=True, exist_ok=True)
         (root / "privacy" / "index.html").write_text(build_privacy_page(), encoding="utf-8")
+        (root / "terms").mkdir(parents=True, exist_ok=True)
+        (root / "terms" / "index.html").write_text(build_terms_page(), encoding="utf-8")
         (root / "sitemap.xml").write_text(build_sitemap(regions, today, counts, root), encoding="utf-8")
         # 대문·앱 목록의 장소·가이드 수와 허브 링크도 같은 데이터로 맞춘다(손으로 적은 숫자 방지)
         try:
@@ -1567,7 +1659,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"site root: {root}")
         for r in regions:
             print(f"  {r['key']}: 가이드 {len(r['guides'])}편")
-        print(f"  가이드 페이지 {written}개 · 가이드 목록 {len(regions)}개 · about/privacy · sitemap.xml")
+        print(f"  가이드 페이지 {written}개 · 가이드 목록 {len(regions)}개 · about/privacy/terms · sitemap.xml")
     return 0
 
 

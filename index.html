@@ -201,6 +201,16 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
 .gprev b{display:block; font-size:13.5px; line-height:1.4}
 .gprev span{display:block; margin-top:3px; font-size:12px; line-height:1.5; color:var(--muted)}
 .gprev time{display:block; margin-top:4px; font-family:var(--mono); font-size:10.5px; line-height:1.3; color:var(--muted); opacity:.85}
+.gprev .gintro{margin:0 0 12px; font-size:12.5px; color:var(--muted); line-height:1.55}
+.gprev p.more{margin:11px 0 0; padding-top:10px; border-top:1px dashed var(--line); font-size:12.5px}
+.gprev p.more a{display:inline; padding:0; border:0; background:transparent; border-radius:0; font-weight:700; color:var(--red2)}
+.gprev p.more a:hover{text-decoration:underline}
+section.edit{margin-top:22px; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
+section.edit h2{margin:0 0 4px; font-family:var(--display); font-size:19px}
+ul.edit-list{margin:8px 0 0; padding-left:18px; font-size:13.4px; color:var(--ink2); line-height:1.62}
+ul.edit-list li{margin:5px 0}
+ul.edit-list b{color:var(--ink)}
+.edit-more{margin:12px 0 0; padding-top:10px; border-top:1px dashed var(--line); font-size:12.5px}
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6474545957773014" crossorigin="anonymous"></script>
 </head>
@@ -248,10 +258,10 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
       <div class="tags"><i>환율·수수료</i><i>티켓·체험</i><i>체크리스트</i><i>코스 플래너</i><i>동선 지도</i><i>가이드·FAQ</i></div>
       <div class="cta"><b>중국 허브 열기 →</b><span class="en" style="font-size:9.5px">410 SPOTS</span></div>
       <div class="quick">
-        <a href="apps/global/?r=xian&amp;t=1">시안 장소 보기</a>
-        <a href="apps/global/?r=sh&amp;t=1">상하이 장소 보기</a>
-        <a href="apps/global/?t=4">코스 플래너</a>
-        <a href="apps/global/?t=5">동선 지도</a>
+        <a href="apps/global/?r=xian&amp;t=4&amp;v=2">시안 장소 보기</a>
+        <a href="apps/global/?r=sh&amp;t=4&amp;v=2">상하이 장소 보기</a>
+        <a href="apps/global/?t=5&amp;v=2">코스 플래너</a>
+        <a href="apps/global/?t=6&amp;v=2">동선 지도</a>
       </div>
     </div>
 
@@ -270,31 +280,43 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
       <div class="tags"><i>환율·엔화</i><i>티켓·패스</i><i>체크리스트</i><i>코스 플래너</i><i>동선 지도</i><i>가이드·FAQ</i></div>
       <div class="cta"><b>가고시마 허브 열기 →</b><span class="en" style="font-size:9.5px">1,000 SPOTS</span></div>
       <div class="quick">
-        <a href="apps/global/?c=jp&amp;t=1">장소·코스 보기</a>
-        <a href="apps/global/?c=jp&amp;t=4">코스 플래너</a>
-        <a href="apps/global/?c=jp&amp;t=5">동선 지도</a>
+        <a href="apps/global/?c=jp&amp;t=4&amp;v=2">가고시마 장소 보기</a>
+        <a href="apps/global/?c=jp&amp;t=5&amp;v=2">코스 플래너</a>
+        <a href="apps/global/?c=jp&amp;t=6&amp;v=2">동선 지도</a>
       </div>
     </div>
   </div>
 
   <section class="gprev" aria-labelledby="gprev-h">
     <p class="kicker">Field guides</p>
-    <h2 id="gprev-h">가이드 업데이트</h2>
+    <h2 id="gprev-h">대표 가이드 — 이 주소에서 바로 열리는 글</h2>
+    <p class="gintro">시안·상하이·칭다오·옌타이·가고시마의 대표 가이드를 한곳에 모았습니다. 제목을 누르면 각 가이드의 개별 페이지가 바로 열립니다.</p>
     <div class="list">
-      <a href="apps/china/xian-shanghai/guides/g-bmy/"><img src="assets/hub/img/xian-bmy.jpg" alt="병마용 1호갱" width="1100" height="732" loading="lazy" decoding="async"><span><b>병마용, 오전 9시가 답인 이유</b><span>예약·동선과 1·3·2호갱 순서, 리산원까지</span><time datetime="2026-12-01">업데이트 2026.12.01</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-wall/"><img src="assets/hub/img/xian-wall.jpg" alt="시안 성벽 자전거길" width="1100" height="733" loading="lazy" decoding="async"><span><b>시안 성벽 자전거 13.7km</b><span>입장 ¥54, 대여 3시간 ¥45, 겨울 20:00 폐문</span><time datetime="2026-12-01">업데이트 2026.12.01</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/sh-g-bund/"><img src="assets/hub/img/sh-bund.jpg" alt="와이탄 야경" width="1100" height="732" loading="lazy" decoding="async"><span><b>와이탄 야경 — 일몰 16:55</b><span>동선·사진 자리·유람선과 페리</span><time datetime="2026-12-01">업데이트 2026.12.01</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-qd-oldtown/"><img src="assets/hub/img/qd-coast.jpg" alt="칭다오 노성의 붉은 지붕" width="1100" height="733" loading="lazy" decoding="async"><span><b>칭다오 노성 반나절</b><span>잔교·성당·신호산·소어산 4시간 코스</span><time datetime="2026-12-10">업데이트 2026.12.10</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-yt-penglai/"><img src="assets/hub/img/china-garden.jpg" alt="봉래각 정원" width="1100" height="733" loading="lazy" decoding="async"><span><b>봉래각 하루</b><span>¥100, 표 2일 유효, 봉래수성·등주박물관</span><time datetime="2026-12-10">업데이트 2026.12.10</time></span></a>
-      <a href="apps/japan/kagoshima/guides/g-sakura/"><img src="assets/hub/img/kagoshima-volcano.jpg" alt="사쿠라지마 페리" width="1100" height="733" loading="lazy" decoding="async"><span><b>사쿠라지마 페리와 아일랜드뷰</b><span>편도 ¥250, CUTE 손익 계산</span><time datetime="2026-12-08">업데이트 2026.12.08</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-bmy/"><img src="assets/hub/img/xian-bmy.jpg" alt="흙빛 갱 안에 늘어선 병마용 도용" width="1100" height="733" loading="lazy" decoding="async"><span><b>병마용, 오전 9시가 답인 이유 — 예약과 동선</b><span>성인 ¥120, 1·2·3호갱과 리산원 포함. 실명 예약과 첫 시간대 입장이 핵심입니다.</span><time datetime="2026-12-01">확인 2026.12.01</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-wall/"><img src="assets/hub/img/xian-wall.jpg" alt="성벽 위에서 자전거를 타고 가는 사람들" width="1100" height="733" loading="lazy" decoding="async"><span><b>시안 성벽 자전거 — 13.7km 한 바퀴와 겨울 일몰 시간</b><span>입장 ¥54, 자전거 3시간 ¥45. 11~2월은 20:00 폐문, 대여는 그 전에 마감합니다.</span><time datetime="2026-12-01">확인 2026.12.01</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-huashan/"><img src="assets/hub/img/mountain.jpg" alt="소나무 사이로 이어지는 중국 산의 돌계단" width="1100" height="733" loading="lazy" decoding="async"><span><b>화산 당일치기 — 07시 고속열차, 서봉 올라 북봉 내려오기</b><span>시안북→화산북 28분 ¥54.5. 겨울 입장 ¥100, 케이블카 조합과 6시간 동선, 막차까지.</span><time datetime="2026-12-01">확인 2026.12.01</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-museum/"><img src="assets/hub/img/museum.jpg" alt="조명 아래 청동기를 보는 관람객" width="1100" height="733" loading="lazy" decoding="async"><span><b>섬서역사박물관 예약 — 5일 전 17시, 실패하면 이곳</b><span>무료지만 예약 필수. 설비 개선으로 하루 4,000~6,000장, 월요일 휴관. 대체 박물관 세 곳까지.</span><time datetime="2026-12-01">확인 2026.12.01</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-metro/"><img src="assets/hub/img/metro-cn.jpg" alt="안전문 앞에서 열차를 기다리는 승객들" width="1100" height="733" loading="lazy" decoding="async"><span><b>시안 지하철 12개 노선 — 알리페이 出行 QR로 타는 법</b><span>공항·북역·종루·대안탑·병마용까지 노선 번호로 정리. 出行 개통부터 같은 앱으로 출입하기까지.</span><time datetime="2026-12-01">확인 2026.12.01</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/sh-g-pay/"><img src="assets/hub/img/pay-cn.jpg" alt="편의점 카운터에서 휴대폰 QR 결제를 하는 모습" width="1100" height="733" loading="lazy" decoding="async"><span><b>알리페이·위챗페이 — 3% 수수료와 200위안 기준</b><span>해외카드 등록, 200위안 이하 수수료 0원, 나눠 결제 팁과 위챗페이 예비 설정.</span><time datetime="2026-12-01">확인 2026.12.01</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-didi/"><img src="assets/hub/img/taxi-cn.jpg" alt="밤 거리에 서 있는 흰색 택시와 운전자" width="1100" height="733" loading="lazy" decoding="async"><span><b>디디추싱 — 알리페이 미니앱으로 호출하고 목적지 넣기</b><span>영문 앱, 해외 번호, 국제카드. 픽업 핀을 정확히 찍는 것이 승차의 절반입니다.</span><time datetime="2026-12-01">확인 2026.12.01</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-work/"><img src="assets/hub/img/business-cn.jpg" alt="중국 사무실에서 노트북과 서류를 두고 회의하는 네 사람" width="1100" height="733" loading="lazy" decoding="async"><span><b>출장자를 위한 시안 — 회의, 인쇄, 짐 보관, 영수증</b><span>회의 장소, 인쇄, 짐 보관, 发票까지. 2시간이 남으면 성벽과 종루로 끝냅니다.</span><time datetime="2026-12-01">확인 2026.12.01</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/sh-g-bund/"><img src="assets/hub/img/sh-bund.jpg" alt="석조 건물과 강 건너 마천루가 함께 보이는 와이탄 산책로" width="1100" height="733" loading="lazy" decoding="async"><span><b>와이탄 야경 — 일몰 16:55, 조명 17:30</b><span>남북 와이탄 동선, 사진 자리, 북와이탄과 유람선 연결.</span><time datetime="2026-12-01">확인 2026.12.01</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/sh-g-pvg/"><img src="assets/hub/img/airport.jpg" alt="공항 출국장에서 짐을 끌고 안내판을 보는 여행자" width="1100" height="733" loading="lazy" decoding="async"><span><b>푸둥(PVG)·훙차오(SHA) 입국 — 도착 시간대별 시내 이동</b><span>자기부상 50위안과 2호선, 심야 택시까지. 두 공항의 입국 동선을 시간대별로 정리했습니다.</span><time datetime="2026-12-01">확인 2026.12.01</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/sh-g-french/"><img src="assets/hub/img/sh-city.jpg" alt="플라타너스 가로수 아래 자전거가 세워진 상하이 골목" width="1100" height="733" loading="lazy" decoding="async"><span><b>프랑스조계 카페 산책 — 우캉루·안푸루·톈즈팡</b><span>가로수 골목 3km 코스, 카페 값, 사진 자리와 피하는 시간.</span><time datetime="2026-12-01">확인 2026.12.01</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-qd-oldtown/"><img src="assets/hub/img/qd-coast.jpg" alt="붉은 지붕이 이어지고 교회 첨탑이 보이는 칭다오 노성" width="1100" height="733" loading="lazy" decoding="async"><span><b>노성 반나절 — 잔교·성당·신호산·소어산</b><span>칭다오의 원도심을 4시간에 도는 순서와 사진 각도. 걸어서 모두 닿습니다.</span><time datetime="2026-12-10">확인 2026.12.10</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-qd-beer/"><img src="assets/hub/img/qd-beer.jpg" alt="생맥주와 해산물 꼬치가 놓인 탁자" width="1100" height="733" loading="lazy" decoding="async"><span><b>칭다오 맥주 — 박물관·맥주거리·생맥주 주문법</b><span>성인 60위안에 두 잔이 포함된 맥주박물관, 등주로 생맥주, 그리고 ‘原浆’과 ‘纯生’의 차이.</span><time datetime="2026-12-10">확인 2026.12.10</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-yt-penglai/"><img src="assets/hub/img/china-garden.jpg" alt="겨울 연못과 돌다리, 정자가 물에 비친 중국 정원" width="1100" height="733" loading="lazy" decoding="async"><span><b>봉래각 하루 — 신선 전설과 해상 실크로드</b><span>성인 100위안·2일 유효. 봉래수성·치지광 기념관·등주박물관을 한 번에.</span><time datetime="2026-12-10">확인 2026.12.10</time></span></a>
+      <a href="apps/japan/kagoshima/guides/g-sakura/"><img src="assets/hub/img/kagoshima-volcano.jpg" alt="바다 건너로 보이는 사쿠라지마 화산" width="1100" height="733" loading="lazy" decoding="async"><span><b>사쿠라지마 페리 · 아일랜드뷰 · CUTE 손익 계산</b><span>편도 250엔 · 15분 · 4:00~23:30</span><time datetime="2026-12-08">확인 2026.12.08</time></span></a>
+      <a href="apps/japan/kagoshima/guides/g-ibusuki/"><img src="assets/hub/img/sandbath.jpg" alt="해변에서 모래에 묻혀 찜질하는 사람과 안내하는 직원" width="1100" height="733" loading="lazy" decoding="async"><span><b>이부스키 — 이부타마 열차와 모래찜질 실전</b><span>2,950엔 · 51분 · 사라쿠 1,500엔</span><time datetime="2026-12-08">확인 2026.12.08</time></span></a>
     </div>
+    <p class="more"><a href="apps/china/xian-shanghai/guides/">중국 가이드 80편 보기 →</a> · <a href="apps/japan/kagoshima/guides/">가고시마 가이드 14편 보기 →</a></p>
   </section>
 
   <section class="whole">
     <p class="kicker">What this site is</p>
     <h2>필드노트는 명소 목록이 아닙니다</h2>
     <p class="intro"><b>opennoteworks.com</b>은 시안·상하이·칭다오·옌타이·가고시마 1,410곳을 “돈 계산 → 장소 고르기 → 일정 짜기 → 길 찾기 → 현장에서 읽기”까지
-      한 줄로 이어 놓은 <b>실전 여행·출장·현지 생활 허브</b>입니다. 다섯 가지가 서로 같은 데이터를 쓰기 때문에,
+      한 줄로 이어 놓은 <b>실전 여행·출장·현지 생활 허브</b>입니다. 도구들이 서로 같은 데이터를 쓰기 때문에,
       한 곳에서 고른 장소가 경비 계산서·코스 플래너·동선 지도에 그대로 따라옵니다.</p>
 
     <ol class="pillars">
@@ -345,13 +367,26 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
     </ol>
 
     <p class="sum">한 줄로 줄이면 — <b>1,410곳 = 시안 116 + 상하이 102 + 칭다오 95 + 옌타이 97 + 가고시마 1,000</b>, 가이드 <b>94편</b>,
-      도구 <b>6가지</b>(경비·환율 / 티켓·체험 / 체크리스트 / 코스 플래너 / 동선 지도 / 가이드·FAQ).</p>
+      도구 <b>6가지</b>(01 경비·환율 / 02 체크리스트 / 03 가이드·FAQ / 04 티켓·체험 / 05 코스 플래너 / 06 동선 지도).</p>
+  </section>
+
+  <section class="edit" aria-labelledby="edit-h">
+    <p class="kicker">Editorial standards</p>
+    <h2 id="edit-h">정보를 정리하는 기준</h2>
+    <ul class="edit-list">
+      <li><b>공식 안내 우선</b> — 공항·지하철·철도·시설·지자체의 공식 안내와 요금표를 먼저 확인하고, 블로그·후기는 보조 자료로만 봅니다.</li>
+      <li><b>두 곳 이상 교차 확인</b> — 요금과 운영시간은 공식 사이트와 현지 공지를 함께 보고, 서로 다르면 둘 다 적고 확인한 달을 남깁니다.</li>
+      <li><b>확인 시점 표기</b> — 모든 가이드에 확인한 달을 적고, 값이 바뀌면 그 자리에서 고칩니다. 확인하지 못한 값은 비워 두거나 “확인 필요”로 표시합니다.</li>
+      <li><b>광고와 내용 분리</b> — 광고·제휴 자리는 <b>AD</b>로 표시하며, 글의 내용과 순서에 영향을 주지 않습니다.</li>
+      <li><b>오류 제보 반영</b> — 사이트의 내용이 현장과 다르면 각 허브 아래 <b>💬 비공개 의견·오류 제보</b>로 알려 주세요. 확인 후 고치고 수정 날짜를 남깁니다.</li>
+    </ul>
+    <p class="edit-more"><a href="/about/#editorial">정보 확인 방식과 운영 원칙 전체 보기 →</a> · <a href="/about/#contact">문의·제보 안내 →</a></p>
   </section>
 
   <section class="cities">
     <p class="kicker">Five cities, five characters</p>
     <h2>시안 · 상하이 · 칭다오 · 옌타이 · 가고시마, 이렇게 다릅니다</h2>
-    <p class="intro">같은 아시아라도 세 도시는 준비할 것이 다릅니다. 한눈에 성격을 보고, 아래 링크에서 그 도시의 장소·도구로 바로 들어가세요.</p>
+    <p class="intro">같은 아시아라도 다섯 도시는 준비할 것이 다릅니다. 한눈에 성격을 보고, 아래 링크에서 그 도시의 장소·도구로 바로 들어가세요.</p>
 
     <div class="city-grid">
       <article class="city">
@@ -369,9 +404,9 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
           <li><b>잘 맞는 여행</b> 역사 탐방 · 출장 체류</li>
         </ul>
         <div class="lnk">
-          <a class="main" href="apps/global/?r=xian&amp;t=1">시안 허브 열기</a>
-          <a href="apps/global/?r=xian&amp;t=2">티켓·체험</a>
-          <a href="apps/global/?r=xian&amp;t=4">코스</a>
+          <a class="main" href="apps/global/?r=xian&amp;t=4&amp;v=2">시안 허브 열기</a>
+          <a href="apps/global/?r=xian&amp;t=1&amp;v=2">경비·환율</a>
+          <a href="apps/global/?r=xian&amp;t=5&amp;v=2">코스</a>
           <a href="apps/china/xian-shanghai/guides/">가이드 37편</a>
         </div>
       </article>
@@ -391,9 +426,9 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
           <li><b>잘 맞는 여행</b> 가족 · 커플 · 주말 나들이</li>
         </ul>
         <div class="lnk">
-          <a class="main" href="apps/global/?r=sh&amp;t=1">상하이 허브 열기</a>
-          <a href="apps/global/?r=sh&amp;t=2">티켓·체험</a>
-          <a href="apps/global/?r=sh&amp;t=4">코스</a>
+          <a class="main" href="apps/global/?r=sh&amp;t=4&amp;v=2">상하이 허브 열기</a>
+          <a href="apps/global/?r=sh&amp;t=1&amp;v=2">경비·환율</a>
+          <a href="apps/global/?r=sh&amp;t=5&amp;v=2">코스</a>
           <a href="apps/china/xian-shanghai/guides/">가이드 13편</a>
         </div>
       </article>
@@ -413,9 +448,9 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
           <li><b>잘 맞는 여행</b> 주말 휴양 · 해산물 · 출장(청양 한인타운)</li>
         </ul>
         <div class="lnk">
-          <a class="main" href="apps/global/?r=qd&amp;t=1">칭다오 허브 열기</a>
-          <a href="apps/global/?r=qd&amp;t=2">티켓·체험</a>
-          <a href="apps/global/?r=qd&amp;t=4">코스</a>
+          <a class="main" href="apps/global/?r=qd&amp;t=4&amp;v=2">칭다오 허브 열기</a>
+          <a href="apps/global/?r=qd&amp;t=1&amp;v=2">경비·환율</a>
+          <a href="apps/global/?r=qd&amp;t=5&amp;v=2">코스</a>
           <a href="apps/china/xian-shanghai/guides/">가이드 15편</a>
         </div>
       </article>
@@ -435,9 +470,9 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
           <li><b>잘 맞는 여행</b> 와인·골프·온천, 한국 기업 출장(개발구)</li>
         </ul>
         <div class="lnk">
-          <a class="main" href="apps/global/?r=yt&amp;t=1">옌타이 허브 열기</a>
-          <a href="apps/global/?r=yt&amp;t=2">티켓·체험</a>
-          <a href="apps/global/?r=yt&amp;t=4">코스</a>
+          <a class="main" href="apps/global/?r=yt&amp;t=4&amp;v=2">옌타이 허브 열기</a>
+          <a href="apps/global/?r=yt&amp;t=1&amp;v=2">경비·환율</a>
+          <a href="apps/global/?r=yt&amp;t=5&amp;v=2">코스</a>
           <a href="apps/china/xian-shanghai/guides/">가이드 15편</a>
         </div>
       </article>
@@ -457,24 +492,25 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
           <li><b>잘 맞는 여행</b> 남규슈 온천 · 자연 휴양</li>
         </ul>
         <div class="lnk">
-          <a class="main" href="apps/global/?c=jp&amp;t=1">가고시마 허브 열기</a>
-          <a href="apps/global/?c=jp&amp;t=2">티켓·패스</a>
-          <a href="apps/global/?c=jp&amp;t=4">코스</a>
+          <a class="main" href="apps/global/?c=jp&amp;t=4&amp;v=2">가고시마 허브 열기</a>
+          <a href="apps/global/?c=jp&amp;t=1&amp;v=2">경비·환율</a>
+          <a href="apps/global/?c=jp&amp;t=5&amp;v=2">코스</a>
           <a href="apps/japan/kagoshima/guides/">가이드 14편</a>
         </div>
       </article>
     </div>
 
-    <p class="after">중국 네 도시는 <b>한 허브 안에서 城市 버튼으로 전환</b>하고, 가고시마는 별도 허브입니다.
-      도시별 장소 수·가이드 수는 <b>2026-12-10</b> 기준입니다.</p>
+    <p class="after">중국 네 도시와 가고시마는 모두 <b>통합 허브(/apps/global/)</b>에서 국가·지역 버튼으로 전환합니다.
+      도시별 장소 수·가이드 수는 <b>2026-12-20</b> 기준입니다.</p>
   </section>
 
   <section class="how">
     <h2>이렇게 씁니다</h2>
     <ol class="steps">
-      <li><b>02 티켓·체험</b>에서 갈 곳을 고르면 경비 계산서에 바로 더해집니다. 같은 화면에서 <b>보기 기준</b>을 카테고리·지역·등급·별점으로 바꿔 볼 수 있습니다.</li>
-      <li><b>04 코스 플래너</b>에서 여행자/거주자 모드와 1일차 요일을 고르면 휴관일과 겹치는 장소에 ⚠️ 경고가 붙습니다. 만든 일정은 <b>공유 링크</b>나 <b>텍스트 일정표</b>로 카톡에 붙여넣을 수 있습니다.</li>
-      <li><b>05 동선 지도</b>에서 출발지와 이동 수단을 고르면 실제 좌표의 번호 핀과 구간 시간이 나오고, 고덕지도·애플지도 길찾기로 바로 넘어갑니다.</li>
+      <li><b>01 경비·환율</b>에서 인원·숙박일을 넣으면 원·위안·엔 경비가 바로 계산됩니다. <b>알리페이 200위안 초과 3% 수수료</b>와 카드 해외결제 수수료도 함께 계산합니다.</li>
+      <li><b>04 티켓·체험</b>에서 갈 곳을 고르면 경비 계산서에 바로 더해집니다. 같은 화면에서 <b>보기 기준</b>을 카테고리·지역·등급·별점으로 바꿔 볼 수 있습니다.</li>
+      <li><b>05 코스 플래너</b>에서 여행자/거주자 모드와 1일차 요일을 고르면 휴관일과 겹치는 장소에 ⚠️ 경고가 붙습니다. 만든 일정은 <b>공유 링크</b>나 <b>텍스트 일정표</b>로 카톡에 붙여넣을 수 있습니다.</li>
+      <li><b>06 동선 지도</b>에서 출발지와 이동 수단을 고르면 실제 좌표의 번호 핀과 구간 시간이 나오고, 고덕지도·애플지도 길찾기로 바로 넘어갑니다.</li>
     </ol>
   </section>
 </main>
@@ -492,12 +528,12 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
 
 <footer>
   <div class="wrap">
-    <p><span class="seal2">田帖</span>필드노트 · 아시아 여행·출장 허브 — 2026년 12월 기준 정리, 마지막 갱신 2026-12-10</p>
+    <p><span class="seal2">田帖</span>필드노트 · 아시아 여행·출장 허브 — 2026년 12월 기준 정리, 마지막 갱신 2026-12-20</p>
     <p class="note">요금·운영시간·휴관일은 현지 사정으로 바뀝니다. 방문 전 공식 채널에서 한 번 더 확인하세요.
       잘못된 정보는 각 허브의 <b>💬 의견·오류 제보</b> 버튼으로 알려 주시면 바로 고칩니다.</p>
     <p class="note">이 사이트의 광고·제휴 자리는 표시(AD)되어 있으며, 제휴 링크를 통한 예약에는 수수료가 붙을 수 있습니다.
       가격은 공식가 기준으로 정리했습니다. 개인정보는 수집·보관하지 않습니다.</p>
-    <p class="note"><a href="apps/china/xian-shanghai/guides/">가이드 94편 전체</a> · <a href="/about/">사이트 소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="sitemap.xml">사이트맵</a></p>
+    <p class="note"><a href="apps/china/xian-shanghai/guides/">가이드 94편 전체</a> · <a href="/about/">사이트 소개</a> · <a href="/about/#editorial">편집 기준</a> · <a href="/about/#contact">문의·제보</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="sitemap.xml">사이트맵</a></p>
   </div>
 </footer>
 

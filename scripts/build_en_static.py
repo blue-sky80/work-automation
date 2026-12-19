@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the English static pages (home is authored directly) — about, privacy.
+"""Build the English static pages (home is authored directly) — about, privacy, terms.
 
-Reads the Korean about/privacy pages for their CSS and shell, replaces the head
+Reads the Korean about/privacy/terms pages for their CSS and shell, replaces the head
 metadata and the whole body with English copy, adds hreflang pairs and the
-KO/EN language switch. Writes repo/en/about/index.html and repo/en/privacy/index.html.
+KO/EN language switch. Writes repo/en/about/index.html, repo/en/privacy/index.html
+and repo/en/terms/index.html.
 """
 from __future__ import annotations
 
@@ -73,10 +74,11 @@ def header_nav(ko_home: str, en_home: str, en_hub_cn: str, en_hub_jp: str, en_gu
 
 FOOT = (
     '<footer class="foot"><div class="wrap">'
-    '<p><span class="seal2">田帖</span>Field Note — field notes for travel and business in Xi\'an, Shanghai and Kagoshima</p>'
+    '<p><span class="seal2">田帖</span>Field Note — field notes for travel and business in Xi\'an, Shanghai, Qingdao, Yantai and Kagoshima</p>'
     '<p>Prices, hours, closing days and policies change with local conditions. Check the official channel once more before booking or paying. '
     'This site organizes information; it does not take bookings or payments.</p>'
     f'<p class="flinks"><a href="{SITE}/en/about/">About</a><span>·</span><a href="{SITE}/en/privacy/">Privacy</a>'
+    f'<span>·</span><a href="{SITE}/en/terms/">Terms</a><span>·</span><a href="{SITE}/en/about/#contact">Contact</a>'
     f'<span>·</span><a href="{SITE}/sitemap.xml">Sitemap</a><span>·</span><a href="{SITE}/" hreflang="ko" lang="ko">한국어</a></p>'
     '<p class="tiny" style="margin-top:9px">Advertorial and affiliate slots are marked AD; bookings through affiliate links may earn a commission. '
     'Prices follow official rates. © 2026 Field Note</p>'
@@ -91,7 +93,7 @@ ABOUT_BODY = """<body>
   <p class="eyebrow">ABOUT · FIELD NOTE</p>
   <h1>Field Note</h1>
   <p class="lead">Numbers-first notes for travel and business in Xi'an, Shanghai, Qingdao, Yantai and Kagoshima — the fares, transfers,
-    fees and closing days you actually check on the ground, calculated on one screen and written out in 86 guides, in Korean and English.</p>
+    fees and closing days you actually check on the ground, calculated on one screen and written out in {total_guides} guides, in Korean and English.</p>
 </section>
 
 <figure class="lead-fig">
@@ -116,12 +118,12 @@ ABOUT_BODY = """<body>
     by assumption. Kagoshima is split into the city, Sakurajima, Ibusuki, Kirishima and Yakushima, with each day shaped around the
     ferry and train timetable.</p>
 
-  <h4>How the information is checked</h4>
+  <h4 id="editorial">How the information is checked</h4>
   <ul>
     <li><b>Official channels first</b> — airport, metro, railway, venue and municipal notices and fare tables are checked before blogs or reviews.</li>
     <li><b>Two sources, not one</b> — fares and hours are compared between the official site and the local notice; where they disagree, both are noted.</li>
     <li><b>Checked-on dates</b> — every guide notes its sources and the month it was checked. When a figure changes, it is corrected on the spot.</li>
-    <li><b>Sourced figures</b> — values from an official notice are kept apart from what was seen on site, and anything unverified is left out or marked as unconfirmed.</li>
+    <li><b>Sourced figures</b> — values from an official notice are kept apart from general guidance, and anything unverified is left out or marked as unconfirmed.</li>
     <li><b>Regular refreshes</b> — exchange rates daily, one new guide each day, and a weekly pass over places, fares and policies.</li>
     <li><b>Reader corrections</b> — if what you saw on site differs, send it through the private feedback box in each hub. It is verified, fixed and dated.</li>
   </ul>
@@ -141,15 +143,16 @@ ABOUT_BODY = """<body>
     Booking through an affiliate link never changes the price you pay; the site receives a commission. Advertising and affiliates do not affect
     what a guide says or the order it says it in, and the non-affiliate option is always given alongside.</p>
 
-  <h4>Contact</h4>
+  <h4 id="contact">Contact</h4>
   <p>Corrections, suggestions and partnership questions go through the <b>💬 private feedback</b> box at the bottom of each hub.
     Messages reach only the operator, and the checked-on date of the guide is updated when a correction lands.</p>
   <div class="box">
     <p style="margin:0 0 8px"><b>Shortcuts</b></p>
-    <p style="margin:0"><a href="{SITE}/en/apps/china/xian-shanghai/">China hub</a> ·
-      <a href="{SITE}/en/apps/japan/kagoshima/">Kagoshima hub</a> ·
-      <a href="{SITE}/en/apps/china/xian-shanghai/guides/">73 China guides</a> ·
-      <a href="{SITE}/en/apps/japan/kagoshima/guides/">13 Kagoshima guides</a></p>
+    <p style="margin:0"><a href="{SITE}/en/apps/global/">China hub</a> ·
+      <a href="{SITE}/en/apps/global/?c=jp">Kagoshima hub</a> ·
+      <a href="{SITE}/en/apps/china/xian-shanghai/guides/">{cn_guides} China guides</a> ·
+      <a href="{SITE}/en/apps/japan/kagoshima/guides/">{jp_guides} Kagoshima guides</a> ·
+      <a href="{SITE}/en/terms/">Terms of use</a></p>
   </div>
 </article>
 </main>{foot}
@@ -209,9 +212,9 @@ PRIVACY_BODY = """<body>
     <b>private feedback box</b> in each hub.</p>
   <div class="box">
     <p style="margin:0 0 8px"><b>Where to write</b></p>
-    <p style="margin:0"><a href="{SITE}/en/apps/china/xian-shanghai/">Xi'an &amp; Shanghai hub</a>
+    <p style="margin:0"><a href="{SITE}/en/apps/global/">China hub</a>
       (💬 private feedback at the bottom) ·
-      <a href="{SITE}/en/apps/japan/kagoshima/">Kagoshima hub</a>
+      <a href="{SITE}/en/apps/global/?c=jp">Kagoshima hub</a>
       (💬 private feedback at the bottom)</p>
     <p style="margin:8px 0 0">Operated by Field Note — <a href="{SITE}/en/">opennoteworks.com</a></p>
   </div>
@@ -224,19 +227,68 @@ PRIVACY_BODY = """<body>
 </html>
 """
 
+TERMS_BODY = """<body>
+{header}
+<main class="wrap">
+<section class="list-head">
+  <p class="eyebrow">TERMS · FIELD NOTE</p>
+  <h1>Terms of use</h1>
+  <p class="lead">Field Note (opennoteworks.com) is a free information site with travel and business notes and planning tools.
+    These are the terms to keep in mind when you use it. Effective 20 December 2026.</p>
+</section>
+
+<article class="note legal">
+  <h4>1. What this service is</h4>
+  <p>Field Note organizes fares, transport, opening hours and entry rules from publicly available official notices and sources, and provides tools such as a budget calculator, a course planner and a route map. The site only presents organized information: <b>it does not make bookings, take payments, or arrange insurance or visas</b>, and it is not a party to any reservation or contract.</p>
+
+  <h4>2. Limits of the information</h4>
+  <p>Fares, exchange rates, opening hours, closing days and entry rules change without notice. Every figure on Field Note reflects the moment it was written or checked; always confirm again with the venue or authority's official channel before you visit, book or pay. The operator is not responsible for decisions made using the information or tools on this site or for their outcomes, except where the operator acted intentionally or with gross negligence.</p>
+
+  <h4>3. Using the content</h4>
+  <p>The articles, tables, maps, photographs and databases on this site are the property of Field Note or their original sources. You may quote or share them personally with credit and a link. Please do not copy them in bulk or resell or redistribute them commercially without prior permission.</p>
+
+  <h4>4. Advertising, affiliates and external links</h4>
+  <p>The site is supported by Google AdSense advertising and affiliate links to Klook, Trip.com and Airalo (eSIM). Ad slots and affiliate links are marked <b>AD</b>; booking or buying through an affiliate link never changes the price you pay, and the site receives a commission. Transactions, terms and privacy on external sites you visit are governed by those sites' own policies.</p>
+
+  <h4>5. Feedback and personal information</h4>
+  <p>What you send through the <b>💬 private feedback</b> box at the bottom of each hub is used only to correct errors and improve the service. How personal information is collected, stored and kept is explained in the <a href="{SITE}/en/privacy/">privacy policy</a>.</p>
+
+  <h4>6. Changes and contact</h4>
+  <p>When these terms change, the change and its effective date will be posted on this page. For questions about using the site or sending a correction, see the <a href="{SITE}/en/about/#contact">contact section of the About page</a> and the private feedback box in each hub.</p>
+  <div class="box">
+    <p style="margin:0 0 8px"><b>Shortcuts</b></p>
+    <p style="margin:0"><a href="{SITE}/en/about/">About</a> ·
+      <a href="{SITE}/en/privacy/">Privacy policy</a> ·
+      <a href="{SITE}/en/apps/global/">China hub</a> ·
+      <a href="{SITE}/en/apps/global/?c=jp">Kagoshima hub</a></p>
+  </div>
+</article>
+</main>{foot}
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"Terms of use — Field Note","url":"{SITE}/en/terms/","description":"Field Note terms of use: information site, limits of fares and hours, content use, advertising and affiliates, feedback and contact.","inLanguage":"en","datePublished":"2026-12-20","dateModified":"2026-12-20"}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"{SITE}/en/"}},{{"@type":"ListItem","position":2,"name":"Terms of use","item":"{SITE}/en/terms/"}}]}}</script>
+{VISITS_TAG}
+</body>
+</html>
+"""
+
 
 def build_page(kind: str) -> None:
     ko_src = (ROOT / kind / "index.html").read_text(encoding="utf-8")
     if kind == "about":
-        title = "About — Field Note · travel &amp; business hub for Xi'an, Shanghai and Kagoshima"
-        desc = ("Field Note organizes travel and business information for Xi'an, Shanghai and Kagoshima into numbers-first notes. "
+        title = "About — Field Note · travel &amp; business hub for Xi'an, Shanghai, Qingdao, Yantai and Kagoshima"
+        desc = ("Field Note organizes travel and business information for Xi'an, Shanghai, Qingdao, Yantai and Kagoshima into numbers-first notes. "
                 "What it contains, how it is checked, disclaimer, advertising and how to reach us.")
         body = ABOUT_BODY
-    else:
+    elif kind == "privacy":
         title = "Privacy policy — Field Note"
         desc = ("Field Note privacy policy: no accounts, browser local storage only, Google AdSense cookies and personalized-ad settings, "
                 "and how private feedback is used.")
         body = PRIVACY_BODY
+    else:
+        title = "Terms of use — Field Note"
+        desc = ("Field Note terms of use: what kind of information site this is, the limits of fares, hours and entry rules, "
+                "how content may be used, advertising and affiliate links, feedback and contact.")
+        body = TERMS_BODY
     canonical = f"{SITE}/en/{kind}/"
     src = head_replace(ko_src, title=title, desc=desc, canonical=canonical,
                        ko=f"{SITE}/{kind}/", en=canonical)
@@ -248,9 +300,10 @@ def build_page(kind: str) -> None:
     jp = json.loads((ROOT / "assets" / "hub" / "data" / "ko-jp.json").read_text(encoding="utf-8"))
     city = {k: sum(1 for x in cn["places"] if x.get("city") == k) for k in ("xian", "sh", "qd", "yt")}
     new = shell_head + body.format(header=header, foot=FOOT, SITE=SITE, VISITS_TAG=VISITS_TAG,
-                                   cn_places=len(cn["places"]), jp_places=len(jp["places"]),
+                                   cn_places=f"{len(cn['places']):,}", jp_places=f"{len(jp['places']):,}",
                                    cn_guides=len(cn["guides"]), jp_guides=len(jp["guides"]),
-                                   xian=city["xian"], sh=city["sh"], qd=city["qd"], yt=city["yt"])
+                                   total_guides=len(cn["guides"]) + len(jp["guides"]),
+                                   xian=f"{city['xian']:,}", sh=f"{city['sh']:,}", qd=f"{city['qd']:,}", yt=f"{city['yt']:,}")
     out = ROOT / "en" / kind / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(new, encoding="utf-8")
@@ -260,3 +313,4 @@ def build_page(kind: str) -> None:
 if __name__ == "__main__":
     build_page("about")
     build_page("privacy")
+    build_page("terms")

@@ -146,6 +146,12 @@ section.how{margin-top:22px; padding:16px; border:1px solid var(--line); border-
 ol.steps{margin:8px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink2)}
 ol.steps li{margin:5px 0}
 ol.steps b{color:var(--ink)}
+section.edit{margin-top:22px; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
+section.edit h2{margin:0 0 4px; font-family:var(--display); font-size:19px}
+ul.edit-list{margin:8px 0 0; padding-left:18px; font-size:13.4px; color:var(--ink2); line-height:1.62}
+ul.edit-list li{margin:5px 0}
+ul.edit-list b{color:var(--ink)}
+.edit-more{margin:12px 0 0; padding-top:10px; border-top:1px dashed var(--line); font-size:12.5px}
 footer{margin-top:22px; padding:16px 0 34px; border-top:1px solid var(--line); color:var(--muted); font-size:12px}
 footer p{margin:4px 0}
 footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2); border:1px solid var(--red);
@@ -178,21 +184,23 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
       <div class="card-top">
         <span class="han" aria-hidden="true">西安</span>
         <div style="min-width:0">
-          <h2>Xi'an · Shanghai <span style="font-family:var(--body);font-size:14px;color:var(--muted)">中国</span></h2>
-          <p class="sub">XI'AN &amp; SHANGHAI · SIX TOOLS</p>
+          <h2>China's four cities <span style="font-family:var(--body);font-size:14px;color:var(--muted)">中国</span></h2>
+          <p class="sub">XI'AN · SHANGHAI · QINGDAO · YANTAI · SIX TOOLS</p>
         </div>
       </div>
       <div class="nums"><span>410 places</span><span>80 guides</span><span>6 tools</span><span>ratings &amp; notes</span></div>
-      <p class="desc">Terracotta Warriors, the city wall, Huaqing Palace and Mount Hua, then the Bund, Lujiazui, Yu Garden, Disney and Zhujiajiao.
+      <p class="desc">Terracotta Warriors, the city wall, Huaqing Palace and Mount Hua; the Bund, Lujiazui, Yu Garden, Disney and Zhujiajiao; Qingdao's old town, beer streets and Laoshan; Yantai's Penglai Pavilion and wineries.
         Yuan↔won conversion with the <b>3% Alipay fee above ¥200</b>, real-name tickets and closing days are all calculated on one screen.
-        Switch between Xi'an and Shanghai with the <b>城市</b> button at the top.</p>
+        Switch between the four cities with the <b>城市</b> button at the top.</p>
       <div class="tags"><i>money &amp; fees</i><i>tickets</i><i>checklist</i><i>course planner</i><i>route map</i><i>guides &amp; FAQ</i></div>
       <div class="cta"><b>Open the China hub →</b><span class="en" style="font-size:9.5px">410 SPOTS</span></div>
       <div class="quick">
-        <a href="/en/apps/global/?r=xian&amp;t=1">Xi'an places</a>
-        <a href="/en/apps/global/?r=sh&amp;t=1">Shanghai places</a>
-        <a href="/en/apps/global/?t=4">Course planner</a>
-        <a href="/en/apps/global/?t=5">Route map</a>
+        <a href="/en/apps/global/?r=xian&amp;t=4&amp;v=2">Xi'an places</a>
+        <a href="/en/apps/global/?r=sh&amp;t=4&amp;v=2">Shanghai places</a>
+        <a href="/en/apps/global/?r=qd&amp;t=4&amp;v=2">Qingdao places</a>
+        <a href="/en/apps/global/?r=yt&amp;t=4&amp;v=2">Yantai places</a>
+        <a href="/en/apps/global/?t=5&amp;v=2">Course planner</a>
+        <a href="/en/apps/global/?t=6&amp;v=2">Route map</a>
       </div>
     </div>
 
@@ -211,9 +219,9 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
       <div class="tags"><i>money &amp; yen</i><i>tickets &amp; passes</i><i>checklist</i><i>course planner</i><i>route map</i><i>guides &amp; FAQ</i></div>
       <div class="cta"><b>Open the Kagoshima hub →</b><span class="en" style="font-size:9.5px">1,000 SPOTS</span></div>
       <div class="quick">
-        <a href="/en/apps/global/?c=jp&amp;t=1">Places &amp; courses</a>
-        <a href="/en/apps/global/?c=jp&amp;t=4">Course planner</a>
-        <a href="/en/apps/global/?c=jp&amp;t=5">Route map</a>
+        <a href="/en/apps/global/?c=jp&amp;t=4&amp;v=2">Kagoshima places</a>
+        <a href="/en/apps/global/?c=jp&amp;t=5&amp;v=2">Course planner</a>
+        <a href="/en/apps/global/?c=jp&amp;t=6&amp;v=2">Route map</a>
       </div>
     </div>
   </div>
@@ -223,7 +231,7 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
     <h2>Field Note is not just a list of attractions</h2>
     <p class="intro"><b>opennoteworks.com</b> strings 1,410 places in Xi'an, Shanghai, Qingdao, Yantai and Kagoshima into one line —
       <b>work out the money → pick the place → build the day → find the way → read it on site</b>.
-      The five tools share the same data, so a place you choose once follows you into the budget sheet, the course planner and the route map.</p>
+      The tools share the same data, so a place you choose once follows you into the budget sheet, the course planner and the route map.</p>
 
     <ol class="pillars">
       <li>
@@ -273,13 +281,26 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
     </ol>
 
     <p class="sum">In one line — <b>1,410 places = Xi'an 116 + Shanghai 102 + Qingdao 95 + Yantai 97 + Kagoshima 1,000</b>, <b>94 guides</b>,
-      and <b>6 tools</b> (money &amp; currency / tickets / checklist / course planner / route map / guides &amp; FAQ).</p>
+      and <b>6 tools</b> (01 money &amp; currency / 02 checklist / 03 Guides &amp; FAQ / 04 tickets / 05 course planner / 06 route map).</p>
+  </section>
+
+  <section class="edit" aria-labelledby="edit-h">
+    <p class="kicker">Editorial standards</p>
+    <h2 id="edit-h">How this site checks its information</h2>
+    <ul class="edit-list">
+      <li><b>Official channels first</b> — airport, metro, railway, venue and municipal notices and fare tables are checked before blogs or reviews.</li>
+      <li><b>Two sources, not one</b> — fares and hours are compared between the official site and local notices; where they disagree, both are shown with the month checked.</li>
+      <li><b>Checked-on dates</b> — every guide shows the month it was checked, and figures are corrected on the spot when they change. Anything unverified is left out or marked as unconfirmed.</li>
+      <li><b>Advertising kept separate</b> — ad slots and affiliate links are marked <b>AD</b> and do not affect what a guide says or the order it says it in.</li>
+      <li><b>Reader corrections</b> — if something on the site differs from what you find on the ground, send it through the <b>💬 private feedback</b> box at the bottom of each hub. We check, fix and date the change.</li>
+    </ul>
+    <p class="edit-more"><a href="/en/about/#editorial">Full editorial standards →</a> · <a href="/en/about/#contact">Contact and corrections →</a></p>
   </section>
 
   <section class="cities">
-    <p class="kicker">Three cities, three characters</p>
-    <h2>Xi'an, Shanghai and Kagoshima are not the same trip</h2>
-    <p class="intro">The three cities ask you to prepare different things. Get the character at a glance, then go straight to that city's places and tools below.</p>
+    <p class="kicker">Five cities, five characters</p>
+    <h2>Xi'an, Shanghai, Qingdao, Yantai and Kagoshima are not the same trip</h2>
+    <p class="intro">The five cities ask you to prepare different things. Get the character at a glance, then go straight to that city's places and tools below.</p>
 
     <div class="city-grid">
       <article class="city">
@@ -297,10 +318,10 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
           <li><b>Best for</b> history trips · business stays</li>
         </ul>
         <div class="lnk">
-          <a class="main" href="/en/apps/global/?r=xian&amp;t=1">Xi'an hub</a>
-          <a href="/en/apps/global/?r=xian&amp;t=2">Tickets</a>
-          <a href="/en/apps/global/?r=xian&amp;t=4">Courses</a>
-          <a href="/en/apps/china/xian-shanghai/guides/">34 guides</a>
+          <a class="main" href="/en/apps/global/?r=xian&amp;t=4&amp;v=2">Xi'an hub</a>
+          <a href="/en/apps/global/?r=xian&amp;t=1&amp;v=2">Budget &amp; currency</a>
+          <a href="/en/apps/global/?r=xian&amp;t=5&amp;v=2">Courses</a>
+          <a href="/en/apps/china/xian-shanghai/guides/">37 guides</a>
         </div>
       </article>
 
@@ -319,10 +340,54 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
           <li><b>Best for</b> families · couples · weekend escapes</li>
         </ul>
         <div class="lnk">
-          <a class="main" href="/en/apps/global/?r=sh&amp;t=1">Shanghai hub</a>
-          <a href="/en/apps/global/?r=sh&amp;t=2">Tickets</a>
-          <a href="/en/apps/global/?r=sh&amp;t=4">Courses</a>
+          <a class="main" href="/en/apps/global/?r=sh&amp;t=4&amp;v=2">Shanghai hub</a>
+          <a href="/en/apps/global/?r=sh&amp;t=1&amp;v=2">Budget &amp; currency</a>
+          <a href="/en/apps/global/?r=sh&amp;t=5&amp;v=2">Courses</a>
           <a href="/en/apps/china/xian-shanghai/guides/">13 guides</a>
+        </div>
+      </article>
+
+      <article class="city">
+        <div class="city-h">
+          <span class="flag" aria-hidden="true">🍺</span>
+          <h3>Qingdao</h3>
+          <span class="jp">QINGDAO 青岛</span>
+        </div>
+        <div class="count"><span>95 places</span><span>15 guides</span></div>
+        <p class="one">Old town and beer — a city with the sea and hills on its doorstep</p>
+        <ul>
+          <li><b>See</b> Zhanqiao Pier, Badaguan, St. Michael's Cathedral, May Fourth Square at night</li>
+          <li><b>Taste</b> the Beer Museum and Dengzhou Road draught beer, Pichaiyuan and Taidong night markets</li>
+          <li><b>Beyond</b> Laoshan's five routes; Huangdao's Golden Beach and Oriental Movie Metropolis</li>
+          <li><b>Best for</b> weekend escapes · seafood · business trips (Chengyang Korean town)</li>
+        </ul>
+        <div class="lnk">
+          <a class="main" href="/en/apps/global/?r=qd&amp;t=4&amp;v=2">Qingdao hub</a>
+          <a href="/en/apps/global/?r=qd&amp;t=1&amp;v=2">Budget &amp; currency</a>
+          <a href="/en/apps/global/?r=qd&amp;t=5&amp;v=2">Courses</a>
+          <a href="/en/apps/china/xian-shanghai/guides/">15 guides</a>
+        </div>
+      </article>
+
+      <article class="city">
+        <div class="city-h">
+          <span class="flag" aria-hidden="true">🍷</span>
+          <h3>Yantai</h3>
+          <span class="jp">YANTAI 烟台</span>
+        </div>
+        <div class="count"><span>97 places</span><span>15 guides</span></div>
+        <p class="one">Immortal legends and wineries — a breezy harbour city</p>
+        <ul>
+          <li><b>See</b> Yantai Hill, Chaoyang Street, Suochengli and Penglai Pavilion</li>
+          <li><b>Taste</b> Changyu Wine Culture Museum, Castel and Junding wineries, seafood</li>
+          <li><b>Beyond</b> Yangma Island, an overnight on Changdao, Longkou's Nanshan and hot springs</li>
+          <li><b>Best for</b> wine · golf · hot springs · Korean business trips (development zone)</li>
+        </ul>
+        <div class="lnk">
+          <a class="main" href="/en/apps/global/?r=yt&amp;t=4&amp;v=2">Yantai hub</a>
+          <a href="/en/apps/global/?r=yt&amp;t=1&amp;v=2">Budget &amp; currency</a>
+          <a href="/en/apps/global/?r=yt&amp;t=5&amp;v=2">Courses</a>
+          <a href="/en/apps/china/xian-shanghai/guides/">15 guides</a>
         </div>
       </article>
 
@@ -341,36 +406,37 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
           <li><b>Best for</b> southern Kyushu onsen · nature</li>
         </ul>
         <div class="lnk">
-          <a class="main" href="/en/apps/global/?c=jp&amp;t=1">Kagoshima hub</a>
-          <a href="/en/apps/global/?c=jp&amp;t=2">Tickets &amp; passes</a>
-          <a href="/en/apps/global/?c=jp&amp;t=4">Courses</a>
+          <a class="main" href="/en/apps/global/?c=jp&amp;t=4&amp;v=2">Kagoshima hub</a>
+          <a href="/en/apps/global/?c=jp&amp;t=1&amp;v=2">Budget &amp; currency</a>
+          <a href="/en/apps/global/?c=jp&amp;t=5&amp;v=2">Courses</a>
           <a href="/en/apps/japan/kagoshima/guides/">14 guides</a>
         </div>
       </article>
     </div>
 
-    <p class="after">The two Chinese cities live in <b>one hub, switched with the 城市 button</b>; Kagoshima has its own hub.
-      Place and guide counts are as of <b>2026-12-10</b>.</p>
+    <p class="after">All five cities live in <b>one unified hub (/en/apps/global/)</b>, switched with the country and region buttons.
+      Place and guide counts are as of <b>2026-12-20</b>.</p>
   </section>
 
   <section class="how">
     <h2>How to use it</h2>
     <ol class="steps">
-      <li>Choose places in <b>02 Tickets</b> and they are added to the budget sheet straight away. The same screen regroups them by category, area, grade or rating.</li>
-      <li>In <b>04 Course planner</b>, pick traveler/resident mode and the weekday of day one; places that clash with a closing day get a ⚠️ warning. Export the plan as a <b>share link</b> or a <b>plain-text schedule</b>.</li>
-      <li>In <b>05 Route map</b>, choose a start point and a mode to get numbered pins on real coordinates, leg times, and one-tap Amap / Apple Maps directions.</li>
+      <li>Start in <b>01 Money &amp; currency</b> with party size and nights to see the yuan, yen and won totals, including the <b>3% Alipay fee above ¥200</b> and overseas card fees.</li>
+      <li>Choose places in <b>04 Tickets</b> and they are added to the budget sheet straight away. The same screen regroups them by category, area, grade or rating.</li>
+      <li>In <b>05 Course planner</b>, pick traveler/resident mode and the weekday of day one; places that clash with a closing day get a ⚠️ warning. Export the plan as a <b>share link</b> or a <b>plain-text schedule</b>.</li>
+      <li>In <b>06 Route map</b>, choose a start point and a mode to get numbered pins on real coordinates, leg times, and one-tap Amap / Apple Maps directions.</li>
     </ol>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><span class="seal2">田帖</span>Field Note — Asia travel &amp; business hub. Local figures as of December 2026, last updated 2026-12-09.</p>
+    <p><span class="seal2">田帖</span>Field Note — Asia travel &amp; business hub. Local figures as of December 2026, last updated 2026-12-20.</p>
     <p class="note">Prices, opening hours and closing days change with local conditions. Check the official channel once more before you go.
       If something is wrong, tell us through the <b>💬 private feedback</b> button in each hub and we will fix it.</p>
     <p class="note">Advertorial and affiliate slots are marked <b>AD</b>; bookings made through affiliate links may earn this site a commission at no extra cost to you.
       Prices are based on official rates. We do not collect or store personal information.</p>
-    <p class="note"><a href="/en/apps/china/xian-shanghai/guides/">All 94 guides</a> · <a href="/en/about/">About</a> · <a href="/en/privacy/">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    <p class="note"><a href="/en/apps/china/xian-shanghai/guides/">All 94 guides</a> · <a href="/en/about/">About</a> · <a href="/en/about/#editorial">Editorial standards</a> · <a href="/en/about/#contact">Contact</a> · <a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p>
   </div>
 </footer>
 
@@ -381,7 +447,7 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
 "hasPart":[
  {"@type":"WebSite","name":"China Travel & Business Hub","url":"https://opennoteworks.com/en/apps/global/"},
  {"@type":"WebSite","name":"Kagoshima travel hub","url":"https://opennoteworks.com/en/apps/global/?c=jp"},
- {"@type":"CollectionPage","name":"71 field guides","url":"https://opennoteworks.com/en/apps/china/xian-shanghai/guides/"}]}
+ {"@type":"CollectionPage","name":"94 field guides","url":"https://opennoteworks.com/en/apps/china/xian-shanghai/guides/"}]}
 </script>
 </body>
 </html>
