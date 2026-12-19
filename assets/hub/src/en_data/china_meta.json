@@ -1537,6 +1537,22 @@
         "airport",
         "sh-pudong"
       ]
+    },
+    {
+      "id": "g-medical",
+      "city": "xian",
+      "cat": "Health & Safety",
+      "catKey": "stay",
+      "title": "Hospitals, Pharmacies & Travel Insurance in Xi'an — OTC Rules & Medical Receipts",
+      "summary": "English-speaking hospitals in Xi'an, Chinese OTC pharmacy & passport rules, 30-min delivery apps, and 4 documents required for travel insurance claims.",
+      "body": "For mild colds, stomach upset, or sprains in Xi'an, look for a green-cross pharmacy (药店). Red or green 'OTC' boxes typically cost ¥10–40 without a prescription, while cold medicines containing ephedrine or pseudoephedrine require passport registration, are capped at two packs per purchase, and cannot be ordered online. Search by generic ingredient—such as ibuprofen (布洛芬), acetaminophen (对乙酰氨基酚), montmorillonite powder (蒙脱石散), or loratadine (氯雷他定)—rather than home brand names.\n\nMeituan (美团买药) and JD Health deliver OTC items within about 30 minutes, which is often more reliable late at night than street pharmacies displaying '24h' signs. Foreign prescriptions are not valid in China, so antibiotics or stronger medications require a local consultation. For English-speaking care in Xi'an, visit the International Medical Department at XJTU First Affiliated Hospital (+86-29-85324767, consultation ¥150–300) or Xi'an International Medical Center (+86-29-96999, Metro Line 6).\n\nTo claim overseas medical expenses on your travel insurance back home, card payment slips alone are not accepted. Always collect four stamped documents before leaving the hospital: an official medical receipt (发票), a diagnosis certificate with medical details, an itemized bill, and the prescription plus pharmacy receipt.",
+      "img": "",
+      "imgAlt": "",
+      "page": "/en/apps/china/xian-shanghai/guides/g-medical/",
+      "date": "2026.12",
+      "read": 1,
+      "scope": "city",
+      "alts": []
     }
   ],
   "faq": [

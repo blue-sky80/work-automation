@@ -1266,6 +1266,22 @@
         "eSIM은 중국 입국 후에는 판매처 앱·사이트가 막힐 수 있으므로 반드시 출국 전 한국 와이파이에서 구매·설치를 마쳐야 합니다. 또한 홍콩 IP를 경유하는 일부 eSIM은 ChatGPT·TikTok 접속이 제한될 수 있고, 공항에서 단기 +86 유심을 샀다면 귀국 전 결제 앱 연동을 원래 번호로 되돌려 두어야 번호 재할당으로 인한 계정 잠금을 막을 수 있습니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-esim-vpn/index.html"
+    },
+    {
+      "id": "g-medical",
+      "lang": "ko",
+      "country": "cn",
+      "title": "중국·시안 병원·약국 이용과 여행자보험 청구 — 국제진료부·상비약·发票",
+      "og_title": "중국·시안 병원·약국 이용과 여행자보험 청구 가이드",
+      "desc": "시안 외국인 진료 가능 병원(서안교통대 제1부속병원·시안국제의학중심병원), 중국 약국 OTC·여권 실명구매·메이투안 약 배달, 해외여행자보험 실비 청구 필수 서류 4종을 정리했습니다.",
+      "tag": "FIELD NOTE · 중국 · 생활·안전",
+      "published": "2026-12-20",
+      "paras": [
+        "중국 출장이나 겨울 시안 여행 중 감기·장염·타박상이 생기면 가장 먼저 들르는 곳은 초록색 십자 표지판이 걸린 동네 약국(药店)입니다. 일반의약품은 상자에 적색(갑류)·녹색(을류) 'OTC' 표시가 있고 보통 10~40위안 선이라 처방전 없이 바로 살 수 있습니다. 다만 복합 감기약 등에 들어 있는 에페드린·슈도에페드린 성분은 여권 실명 등록이 필요하며 1회 2팩으로 제한되고 배달 앱 주문이 막혀 있습니다.",
+        "한국에서 쓰던 브랜드명은 중국에 없으므로 유효 성분명으로 찾거나 번역 앱으로 증상을 보여 주는 것이 가장 빠릅니다. 이부프로펜(布洛芬), 아세트아미노펜(对乙酰氨基酚), 지사제 몬모릴로나이트(蒙脱石散), 알레르기약 로라타딘(氯雷他定) 정도만 메모해 두면 약국이나 메이투안(美团买药)·징둥(京东健康) 30분 배달로 쉽게 구할 수 있습니다. 시안 시내 '24시간' 간판 약국 중 밤늦게 문을 닫는 곳도 많아 심야에는 대형 병원 응급실 약국이나 배달 앱을 권합니다.",
+        "항생제 등 전문의약품은 한국 처방전이 통하지 않아 현지 의사 진료를 받아야 합니다. 시안에서는 서안교통대 제1부속병원 국제진료부(029-85324767, 자비 진료 150~300위안)나 지하철 6호선 직결 시안국제의학중심병원 국제부(029-96999)에서 영어 진료와 영문 의무기록을 지원합니다. 귀국 후 여행자보험 실비 청구를 하려면 국내 일반 실손보험이 아닌 여행자보험 해외의료비 특약으로 접수해야 하며, 병원 직인이 찍힌 영수증(发票)·진단서(诊断证明)·진료비 세부내역서·처방전 4종을 현장에서 반드시 챙겨야 합니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-medical/index.html"
     }
   ],
   "en-cn": [
@@ -2397,6 +2413,22 @@
         "Always purchase and install your eSIM on home Wi-Fi before boarding, as provider websites may be unreachable once you land. Check whether a Hong Kong-routed eSIM restricts services like ChatGPT or TikTok, and if you do buy a temporary +86 SIM at the airport, unlink it from Alipay and WeChat before flying home since carriers recycle expired tourist numbers."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-esim-vpn/index.html"
+    },
+    {
+      "id": "g-medical",
+      "lang": "en",
+      "country": "cn",
+      "title": "Hospitals, Pharmacies & Travel Insurance in Xi'an — OTC Rules & Medical Receipts",
+      "og_title": "Hospitals, Pharmacies & Travel Insurance in Xi'an",
+      "desc": "Where to see an English-speaking doctor in Xi'an (XJTU First Affiliated Hospital, Xi'an International Medical Center), Chinese OTC pharmacy rules, 30-min delivery, and 4 documents required for travel insurance claims.",
+      "tag": "FIELD NOTE · China · Health & Safety",
+      "published": "2026-12-20",
+      "paras": [
+        "For mild colds, stomach upset, or sprains in Xi'an, look for a green-cross pharmacy (药店). Red or green 'OTC' boxes typically cost ¥10–40 without a prescription, while cold medicines containing ephedrine or pseudoephedrine require passport registration, are capped at two packs per purchase, and cannot be ordered online. Search by generic ingredient—such as ibuprofen (布洛芬), acetaminophen (对乙酰氨基酚), montmorillonite powder (蒙脱石散), or loratadine (氯雷他定)—rather than home brand names.",
+        "Meituan (美团买药) and JD Health deliver OTC items within about 30 minutes, which is often more reliable late at night than street pharmacies displaying '24h' signs. Foreign prescriptions are not valid in China, so antibiotics or stronger medications require a local consultation. For English-speaking care in Xi'an, visit the International Medical Department at XJTU First Affiliated Hospital (+86-29-85324767, consultation ¥150–300) or Xi'an International Medical Center (+86-29-96999, Metro Line 6).",
+        "To claim overseas medical expenses on your travel insurance back home, card payment slips alone are not accepted. Always collect four stamped documents before leaving the hospital: an official medical receipt (发票), a diagnosis certificate with medical details, an itemized bill, and the prescription plus pharmacy receipt."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-medical/index.html"
     }
   ],
   "ko-jp": [
