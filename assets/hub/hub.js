@@ -4086,6 +4086,31 @@
     } catch (e) { done(); meMsg(T.map.meUnavailable); }
   }
 
+  /* 동선의 가상 노드(✈ 공항 · 🏨 숙소) — 동선 지도와 지하철 노선도 둘 다에 선다.
+     노선도에서도 같은 좌표계(노선도의 투영·확대·이동)로 다시 자리를 잡도록 한곳에서 만든다. */
+  function virtualRouteNodes() {
+    var out = [], seen = {};
+    routeNodes().forEach(function (p) {
+      if (!p || !p.virtual || !hasCoords(p) || seen[p.id]) return;
+      seen[p.id] = 1;
+      out.push(p);
+    });
+    return out;
+  }
+  function paintVPins(stage) {
+    if (!stage) return;
+    $$(".vpin", stage).forEach(function (p) { p.remove(); });
+    virtualRouteNodes().forEach(function (p) {
+      var d = document.createElement("div");
+      d.className = "vpin " + (p.kind === "ap" ? "ap" : "stay");
+      d.setAttribute("data-node", p.id);
+      d.setAttribute("aria-hidden", "true");
+      d.title = p.name;
+      d.textContent = p.kind === "ap" ? "✈" : "🏨";
+      stage.appendChild(d);
+    });
+  }
+
   function renderMap(force) {
     if (state.mview === "metro") { renderMetro(force); return; }
     var stage = $("#mpStage");
@@ -4145,16 +4170,7 @@
       stage.appendChild(b);
     });
     /* the airport and the stays of the course: their own pins, outside the numbering */
-    $$(".vpin", stage).forEach(function (p) { p.remove(); });
-    vsel.forEach(function (p) {
-      var d = document.createElement("div");
-      d.className = "vpin " + (p.kind === "ap" ? "ap" : "stay");
-      d.setAttribute("data-node", p.id);
-      d.setAttribute("aria-hidden", "true");
-      d.title = p.name;
-      d.textContent = p.kind === "ap" ? "✈" : "🏨";
-      stage.appendChild(d);
-    });
+    paintVPins(stage);
     /* 그날 세울 것이 하나도 없을 때 — 빈 지도 대신 이유를 말한다 */
     var emCard = $("#mpEmpty");
     if (V2 && state.mapDay >= 0 && !nodeSeq.length) {
@@ -4295,10 +4311,11 @@
   function placePins() {
     var stage = $("#mpStage");
     if (!stage) return;
-    if (state.mview === "metro") { placeMe(); return; }
     placeMe();                 /* the blue dot follows the map with the pins */
-    /* place pins and the airport/stay pins (two different markers, same coordinates) */
-    var pins = $$(".pin, .vpin", stage);
+    /* place pins and the airport/stay pins (two different markers, same coordinates).
+       지하철 노선도에서는 동선의 번호 핀(.pin)은 숨기고 ✈·🏨(.vpin)만 노선도의
+       좌표계(Leaflet 픽셀 또는 도면 투영 + 확대·이동)를 따라 자리를 잡는다. */
+    var pins = $$(state.mview === "metro" ? ".vpin" : ".pin, .vpin", stage);
     if (!pins.length) return;
     var nodeOfPin = function (b) {
       var id = b.getAttribute("data-pin");
@@ -4655,6 +4672,7 @@
     if (!stage) return;
     $$(".pin", stage).forEach(function (p) { p.remove(); });
     if (!city) {
+      $$(".vpin", stage).forEach(function (p) { p.remove(); });
       paintMetro();
       paintMetroEmpty(stage);
       var fallbackList = state.places.filter(function (p) { return p.lat && p.lon; });
@@ -4662,6 +4680,7 @@
       return;
     }
     var em = $("#mpEmpty"); if (em) em.remove();
+    paintVPins(stage);
     var b = city.b;                                     /* [lat0, lon0, lat1, lon1] */
     var vb = mpViewport || { lat0: b[0], lon0: b[1], lat1: b[2], lon1: b[3] };
     mpBounds = { lat0: vb.lat0, lat1: vb.lat1, lon0: vb.lon0, lon1: vb.lon1, city: null };
@@ -4696,6 +4715,11 @@
     var city = d && d.cities[k];
     var svg = $("#mpSvg"), world = $("#mpWorld");
     if (!svg || !world) return;
+    /* the drawn subway rides the same #mpInner transform as the route map: keep the
+       CSS transform in step with mpView here too, so a city switch or a view switch
+       (which resets mpView or adopts the city's projection) never leaves a stale
+       zoom/pan on the SVG — ✈·🏨 and the lines stay in one coordinate system */
+    applyTransform();
     if (!city) { world.innerHTML = ""; return; }
     var live = mapLive(), m = live ? window.MPT.map : null;
     var W, H;
@@ -4813,7 +4837,7 @@
         img.removeAttribute("src");
       }
     }
-    placeMe();
+    placePins();
   }
 
   /* the checked lines carry their number on the track: a capsule in the line's own colour,
