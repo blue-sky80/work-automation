@@ -1553,6 +1553,24 @@
       "read": 1,
       "scope": "city",
       "alts": []
+    },
+    {
+      "id": "g-t5-terminal",
+      "city": "xian",
+      "cat": "Transport & Airport",
+      "catKey": "transit",
+      "tag": "Xi'an · transport",
+      "title": "Xi'an Xianyang Airport T5 Guide — International Flights, Metro Line 14, Late-Night Transfers & Luggage Storage",
+      "summary": "Which flights use T5, check-in cutoffs, Metro Line 14 first and last trains, ¥25 airport buses and night routes, taxi and Didi pickup points, and 24-hour luggage storage rates.",
+      "body": "Xi'an Xianyang International Airport's Terminal 5 opened on 20 February 2025. At 705,500 m² it is larger than T1, T2 and T3 combined, and every international, Hong Kong, Macau and Taiwan flight now uses it. On Level 3 are the check-in hall and international departures; Level 2 handles domestic departures and arrivals (with a no-baggage quick exit); Level 1 is baggage reclaim and arrivals; and B1 is the Metro Line 14 platform. The farthest gate is 600 m from the centre, about an 8-minute walk.\n\nDomestic carriers at T5 are China Eastern (MU), Shanghai Airlines (FM), China United (KN) and Loong Air (GJ), joined on 24 December 2025 by China Southern (CZ), Xiamen Air (MF), Sichuan Airlines (3U), Jiangxi (RY), Hebei (NS), Chongqing (OQ) and Spring Airlines (9C). China Eastern uses Zones B and C on Level 3, the December group Zone L, Loong Air and Spring Zone K; international check-in is in Zones E, G and H. Air China (CA) and its partners use T2, while Hainan Airlines (HU), Juneyao (HO) and 9 Air (AQ) use T3. T5 domestic check-in closes 30 minutes before departure (tightened from 40 minutes on 22 July 2025), and international flights close 40–60 minutes before, so arrive 2 hours ahead for domestic and 3 hours for international departures.\n\nAfter immigration, baggage reclaim and customs on Level 1, follow signs to the Ground Transportation Centre (GTC) on the east side. The Metro Line 14 station (Airport T5) is in the GTC, about a 5-minute walk: trains toward the city (Heshao) run 06:04–22:24 and cost ¥7 to Xi'an North (¥9 maximum), about 30–40 minutes, where you change to Line 2 for the Bell Tower or Line 4 for the Big Wild Goose Pagoda. If you land after 21:30 the last train is usually out of reach. The airport bus leaves from Gate 512 on Level 1 (¥25 to Xi'an, ¥15 to Xianyang; night routes from about 22:00 until the last arrival), taxis wait outside Gate 501 on B1 (¥100–150 to the Bell Tower including tolls, 40–60 minutes), and Didi pickups are on B1 of car park P5A, a 5-minute walk.\n\nLuggage storage is by Gate 5 on the GTC ground floor (hours vary; ask at the information desk by Belt 16). The flat 24-hour rate per piece is ¥10 up to 20×30×40 cm, ¥15 up to 20×30×60 cm, ¥20 up to 20×30×100 cm and ¥30 above that, with no hourly rate. Transit passengers with 8–48 hours between flights can claim a free package including a bed, meal, luggage storage and bus ticket. The terminal stays open overnight, with a capsule rest area on B1 and the free Western Airport Museum on Level 4 (Tuesday–Sunday 09:00–19:00, closed Mondays). If you end up at the wrong terminal, use the free 24-hour shuttle (T5 Gate 512, T3 Gate 316, T2 Gate 213) or the free Airport West–Airport T5 metro hop with your flight details.",
+      "img": "",
+      "imgAlt": "",
+      "page": "/en/apps/china/xian-shanghai/guides/g-t5-terminal/",
+      "date": "2026.12",
+      "read": 5,
+      "scope": "city",
+      "alts": [],
+      "places": []
     }
   ],
   "faq": [
