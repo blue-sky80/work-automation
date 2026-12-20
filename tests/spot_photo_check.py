@@ -5,12 +5,12 @@
   · 상세 팝업(openPlace) 맨 위에 그 장소의 실제 사진
   · 가고시마 1,008곳도 2026-12-19에 1:1 실사·권역 대표 사진을 모두 채움
     (미니앱은 80개 파일 제한 때문에 기존 83곳만 접촉판으로 두고, 나머지는 사진 영역을 숨김)
-  · 중국 525곳은 2026-12-19에 1:1 실사·도시 대표 사진을 모두 채움
+  · 중국 589곳은 2026-12-19에 1:1 실사·도시 대표 사진을 모두 채움
   · 사진을 못 불러와도(onerror) 빈 상자를 남기지 않음
   · 한·영·중국·미니앱까지 같은 폼
 
 확인하는 것
-  ① 데이터: 가고시마 1,008곳·중국 525곳 모두 각자 {id}.jpg 사진 파일이 있고
+  ① 데이터: 가고시마 1,008곳·중국 589곳 모두 각자 {id}.jpg 사진 파일이 있고
      출처·라이선스·원본 주소가 비어 있지 않다 · 대표 사진은 alt에 '대표 사진'/'representative'
   ② 한·영 페이지 390px·1280px: 사진 있는 곳은 img 실제 로드(complete && naturalWidth>0),
      출처 캡션 있음, 가로 넘침 0, 콘솔 에러 0
@@ -124,11 +124,11 @@ def data_checks() -> None:
     for pid, p in en_img.items():
         check(p["imgAlt"].endswith(" photo"), f"[data] 영문 alt {pid} {p['imgAlt']!r}")
         check(bool(p.get("imgCred")) and bool(p.get("imgSrc")), f"[data] 영문 출처 {pid}")
-    # 중국 525곳 — 모두 사진이 있고(1:1 실사 + 도시·카테고리 대표 사진), 파일·출처가 갖춰져 있다
+    # 중국 589곳 — 모두 사진이 있고(1:1 실사 + 도시·카테고리 대표 사진), 파일·출처가 갖춰져 있다
     photos_cn = json.loads((SRC / "place_photos_cn.json").read_text(encoding="utf-8"))
     for lang in ("ko", "en"):
         cn = load(lang, "cn")
-        check(len(cn["places"]) == 525, f"[data] {lang} 중국 장소 {len(cn['places'])}곳")
+        check(len(cn["places"]) == 589, f"[data] {lang} 중국 장소 {len(cn['places'])}곳")
         check(all(p.get("img") for p in cn["places"]), f"[data] {lang} 중국에 사진 없는 곳이 있다")
         for p in cn["places"]:
             check(p["img"] == "/assets/hub/img/places/cn/" + p["id"] + ".jpg", f"[data] 중국 사진 경로 {p['id']} {p['img']}")
@@ -137,10 +137,10 @@ def data_checks() -> None:
             check((p.get("imgSrc") or "").startswith("https://commons.wikimedia.org/"), f"[data] 중국 imgSrc {p['id']}")
             f = IMG_CN / (p["id"] + ".jpg")
             check(f.exists() and f.stat().st_size > 8000, f"[data] 중국 사진 파일 없음/작음 {p['id']}")
-    check(len(photos_cn) == 525, f"[data] 중국 사진표 {len(photos_cn)}개")
+    check(len(photos_cn) == 589, f"[data] 중국 사진표 {len(photos_cn)}개")
     check(set(photos_cn) == {p["id"] for p in load("ko", "cn")["places"]}, "[data] 중국 사진표 id 불일치")
     n11 = sum(1 for v in photos_cn.values() if v.get("source") == "1:1")
-    notes.append(f"[data] 한·영 사진 목록 일치 · 중국 525곳 사진(1:1 {n11} · 대표 {525 - n11})")
+    notes.append(f"[data] 한·영 사진 목록 일치 · 중국 589곳 사진(1:1 {n11} · 대표 {589 - n11})")
 
 
 # ---------------------------------------------------------------- page probes
