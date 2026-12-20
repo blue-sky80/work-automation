@@ -6462,16 +6462,23 @@
     D = JSON.parse(el.textContent);
     var other = document.getElementById("hub-data-2");
     window.HUB_DATA_OTHER = {};
+    /* 이 페이지의 기본 나라도 여기에 넣어 둔다 — ?c=jp 로 바로 열면 D 가 일본이 되는데,
+       그때 기본 나라(cn)가 빠져 있으면 중국 버튼이 아무 일도 하지 않는다(kCountry('cn')=null). */
+    window.HUB_DATA_OTHER[D.meta.key] = D;
     if (other) { try { var o = JSON.parse(other.textContent); window.HUB_DATA_OTHER[o.meta.key] = o; } catch (e) {} }
     byId = {};
     D.places.forEach(function (p) { byId[p.id] = p; });
     var params = new URLSearchParams(location.search);
-    /* 마지막으로 보던 나라로 돌아온다 — 미니앱에서 일본을 보다 새로고침(리셋)해도 중국으로 튀지 않게.
-       switchCountry()는 그 나라 네임스페이스에 값을 쓰므로 나라와 상관없는 열쇠도 함께 남긴다.
-       (한 나라만 있는 본 사이트 페이지에서는 kCountry()가 null이라 그 페이지 나라 그대로) */
-    var lastCountry = "";
-    try { lastCountry = localStorage.getItem("fn.hub.country") || ""; } catch (e) {}
-    var wantCountry = params.get("c") || lastCountry || lsGet("country", "");
+    /* 마지막으로 보던 나라 기억은 미니앱 안에서만 쓴다 — 앱에는 주소창이 없어 다시 열 때마다
+       첫 화면(중국)으로 튀지 않게 하려는 것이다. 사이트에서는 주소에 ?c= 가 없으면 중국 화면이
+       기본이어야 한다. 저장값을 여기서 쓰면, 일본을 본 뒤 대문의 시안·상하이 링크(?r=xian)나
+       옛 /apps/china/ 주소가 일본 화면으로 열려 중국 화면으로 넘어가지 못한다. */
+    var wantCountry = params.get("c") || "";
+    if (!wantCountry && OFFLINE) {
+      var lastCountry = "";
+      try { lastCountry = localStorage.getItem("fn.hub.country") || ""; } catch (e) {}
+      wantCountry = lastCountry || lsGet("country", "");
+    }
     if (wantCountry && wantCountry !== D.meta.key && kCountry(wantCountry)) {
       D = kCountry(wantCountry);
       byId = {};
