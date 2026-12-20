@@ -30443,6 +30443,279 @@
       "note": "Bungalows Sep–Jun take overnight guests only Fri, Sat and the eve of holidays; closed Mondays and year-end.",
       "best": "Book bungalows from the first day of the month three months ahead.",
       "booking": "Bungalows Sep–Jun take overnight guests only Fri, Sat and the eve of holidays; closed Mondays and year-end."
+    },
+    {
+      "id": "kg-truffle-donut-yojiro",
+      "name": "TRUFFLE DONUT Yojiro",
+      "local": "TRUFFLE DONUT 与次郎店",
+      "cat": "city",
+      "grade": 2,
+      "price": 1150,
+      "hours": "11:00–19:00 (closes early when sold out)",
+      "closed": "None",
+      "access": "About 1 min on foot from Sun Royal Hotel (about 60 m) · across from Across Plaza Yojiro · Yojiro 1-8-5-A",
+      "lat": 31.5689667,
+      "lon": 130.5632289,
+      "mins": 20,
+      "desc": "A fresh-doughnut shop that opened its first Kagoshima branch on 27 July 2024, right beside the hotel. The dough is kneaded with pumpkin and filled with cream; the made-to-order fried truffle doughnut (¥320) is the signature, with 3-piece (¥1,150) and 6-piece (¥2,100) sets. Takeaway only (checked December 2026).",
+      "tip": "The fried truffle plain is made to order and sold singly (¥320); other flavours come only in 3- or 6-piece sets. It can close early when sold out.",
+      "tags": [
+        "donut",
+        "sweets",
+        "takeaway",
+        "near hotel",
+        "yojiro"
+      ],
+      "view": [
+        "Made-to-order fried truffle doughnut, ¥320",
+        "Seven cream-filled fresh doughnut flavours",
+        "3-piece set ¥1,150 · 6-piece set ¥2,100",
+        "Takeaway shop right beside the hotel"
+      ],
+      "note": "Cash and PayPay; parking for 5 cars. Hours 11:00–19:00, closing earlier when sold out.",
+      "best": "A quick takeaway dessert a minute from the hotel",
+      "booking": "No booking (walk-up)"
+    },
+    {
+      "id": "kg-nanban",
+      "name": "Coffee & Tea House Nanban",
+      "local": "珈琲・紅茶館 南蛮",
+      "cat": "city",
+      "grade": 2,
+      "price": 1000,
+      "hours": "11:00–18:00 (last order 17:00)",
+      "closed": "Wednesdays (Thursday if Wednesday is a holiday)",
+      "access": "About 8 min on foot from Arata-Hachiman tram stop · about 7 min on foot from Sun Royal Hotel · Shimoarata 4-7-7",
+      "lat": 31.571312,
+      "lon": 130.558752,
+      "mins": 50,
+      "desc": "A classic jazz kissaten open since 1953, with hand-drip coffee, tea and a milk crêpe and cake set (¥1,000); coffee starts at ¥560. The quiet 40-seat room and its collection of vintage coffee cups make it a good place to linger (checked December 2026).",
+      "tip": "The cake set (¥1,000) with a pot of coffee is the usual order. It is quiet enough to sit long with a book; parking for 10 cars.",
+      "tags": [
+        "kissaten",
+        "jazz",
+        "since-1953",
+        "coffee",
+        "cake",
+        "arata"
+      ],
+      "view": [
+        "Classic jazz kissaten open since 1953",
+        "Hand-drip coffee from ¥560 and tea",
+        "Milk crêpe and cake set, ¥1,000",
+        "Vintage coffee cups at every seat"
+      ],
+      "note": "Smoking throughout, so under-20s cannot enter. Parking for 10 cars. Google Maps lists a 17:00 close, so call ahead.",
+      "best": "An afternoon coffee and cake break",
+      "booking": "Walk in (phone 099-253-7080)",
+      "closedDows": [
+        3
+      ]
+    },
+    {
+      "id": "kg-hirata",
+      "name": "Coffee House Hirata",
+      "local": "コーヒーハウスヒラタ",
+      "cat": "city",
+      "grade": 2,
+      "price": 1000,
+      "hours": "Mon–Fri 9:00–18:30, Sat 9:00–19:00 (morning 9:00–11:00, lunch 11:00–14:00)",
+      "closed": "Sundays (open on holidays)",
+      "access": "About 1 min on foot from Kisha-ba tram stop (75 m) · about 13 min on foot from Sun Royal Hotel · Shimoarata 3-37-22",
+      "lat": 31.5695699,
+      "lon": 130.5527839,
+      "mins": 45,
+      "desc": "A pure kissaten open since 1985, serving siphon-brewed coffee from local roaster Trombone Coffee, morning sets (A ¥750, B ¥800, 9:00–11:00), hot sandwiches and handmade cakes by the second-generation owner, a former pastry chef. The black-toned retro room has 32 seats and parking for 9 cars (checked December 2026).",
+      "tip": "Morning runs 9:00–11:00; the B set (¥800) adds salad, egg, spaghetti and yoghurt for just ¥50 more than the A set (¥750). Cakes are available for takeaway.",
+      "tags": [
+        "kissaten",
+        "since-1985",
+        "morning",
+        "coffee",
+        "cake",
+        "kisyaba"
+      ],
+      "view": [
+        "Black-toned retro kissaten since 1985",
+        "Siphon-brewed coffee and morning sets",
+        "Hot sandwiches and American hot sandwich",
+        "Handmade cakes by a former pastry chef"
+      ],
+      "note": "Closed Sundays (open on holidays). Parking for 9 cars. Temporary closures and shorter days are posted on Instagram — check before going.",
+      "best": "Coffee and handmade cake near Kisha-ba",
+      "booking": "Walk in (phone 099-254-8630)",
+      "closedDows": [
+        0
+      ]
+    },
+    {
+      "id": "kg-maki",
+      "name": "Ofukuro no Aji Maki (home cooking)",
+      "local": "おふくろの味 まき",
+      "cat": "city",
+      "grade": 2,
+      "price": 1200,
+      "hours": "11:00–15:00, 18:00–21:00 (closed between services)",
+      "closed": "Mondays (Tuesday if Monday is a holiday)",
+      "access": "About 3 min on foot from Sun Royal Hotel (about 240 m) · Tsunematsu Building 2F, Yojiro 1-5-1",
+      "lat": 31.5686561,
+      "lon": 130.560902,
+      "mins": 60,
+      "desc": "A home-style teishoku diner three minutes on foot from the hotel. Service sets (¥840) combine large chicken karaage, fried fish and Kurobuta menchikatsu; the Maki special set (¥1,180) comes with a spread of side dishes, and the chicken nanban set is ¥1,030. Rice, miso soup and pickles are refillable (268 reviews, 4.1).",
+      "tip": "Portions are large, so start with a regular set. Try the chicken nanban or a service set at lunch; parking for 9 cars.",
+      "tags": [
+        "teishoku",
+        "home-cooking",
+        "karaage",
+        "near hotel",
+        "yojiro"
+      ],
+      "view": [
+        "Large chicken karaage and fried fish sets",
+        "Kurobuta menchikatsu and chicken nanban",
+        "Maki special set with a spread of small dishes",
+        "Home-style set meals with rice refills"
+      ],
+      "note": "Closed Mondays (Tuesday if Monday is a holiday). Some listings give 11:00–22:00, so call ahead. Parking for 9 cars.",
+      "best": "Hearty home cooking 3 min from the hotel",
+      "booking": "Phone booking 099-254-8139",
+      "closedDows": [
+        1
+      ]
+    },
+    {
+      "id": "kg-shichisai",
+      "name": "Japanese Cuisine Shichisai",
+      "local": "日本料理 七彩",
+      "cat": "city",
+      "grade": 2,
+      "price": 2900,
+      "hours": "11:30–14:30 (last order 14:00), 17:30–21:30 (last order 21:00)",
+      "closed": "2nd and 4th Wednesdays of each month",
+      "access": "2nd floor, Kagoshima Sun Royal Hotel · Yojiro 1-8-10",
+      "lat": 31.5681204,
+      "lon": 130.5639407,
+      "mins": 75,
+      "desc": "A Japanese restaurant on the 2nd floor of the Sun Royal Hotel serving Satsuma regional cuisine and seasonal kaiseki. Lunch sets are ¥2,904 (Royal Lunch, chicken-rice Satsuma lunch, noodle set and others) and the seasonal Saigo Shichisai gozen is ¥3,800; dinner kaiseki runs from ¥6,655 and Kurobuta shabu-shabu from ¥7,260, tax and service included (checked December 2026). The dining room has 93 seats.",
+      "tip": "Convenient for a sit-down Japanese meal without leaving the hotel; booking lunch is safer in December. A special menu runs 31 December–3 January.",
+      "tags": [
+        "kaiseki",
+        "japanese",
+        "satsuma",
+        "hotel",
+        "shabu-shabu"
+      ],
+      "view": [
+        "Satsuma regional cuisine and seasonal kaiseki",
+        "Lunch sets ¥2,904 · Saigo Shichisai gozen ¥3,800",
+        "Dinner kaiseki Aya ¥6,655",
+        "93 seats on the hotel's 2nd floor"
+      ],
+      "note": "Closed the 2nd and 4th Wednesday each month (9 and 23 December 2026); room service is also off those days. A special menu runs 31 December–3 January. Prices include 10% service and tax.",
+      "best": "Satsuma kaiseki inside the hotel",
+      "booking": "Phone 099-253-2020 or TableCheck"
+    },
+    {
+      "id": "kg-menya-base",
+      "name": "Menya Base",
+      "local": "麺屋ベース",
+      "cat": "city",
+      "grade": 2,
+      "price": 950,
+      "hours": "11:00–14:30 (last order 14:30)",
+      "closed": "Thursdays (irregular closures)",
+      "access": "About 7 min on foot from Arata-Hachiman tram stop · about 10 min on foot from Sun Royal Hotel · Kyoritsu Building 1F, Shimoarata 4-16-20",
+      "lat": 31.5709469,
+      "lon": 130.5558677,
+      "mins": 30,
+      "desc": "A Hakata-style tonkotsu ramen shop known for a very rich, smooth pork-bone broth made from genkotsu and head bones and served with thin straight noodles; tonkotsu ramen is around ¥900, with soft-boiled egg, chashu, mayu black-garlic oil and spicy versions, plus tsukemen. At lunch a rice set with free refills adds ¥200. Noodle firmness is chosen when ordering (281 reviews, 4.1).",
+      "tip": "The lunch rice set (+¥200, free refills) is popular; barikata is the recommended noodle firmness. The ticket machine takes cash, so bring some.",
+      "tags": [
+        "ramen",
+        "tonkotsu",
+        "hakata",
+        "lunch",
+        "arata"
+      ],
+      "view": [
+        "Rich Hakata-style tonkotsu ramen",
+        "Chashu, mayu black-garlic and spicy ramen",
+        "Thick tonkotsu tsukemen",
+        "Lunch rice set with free refills"
+      ],
+      "note": "Closed Thursdays with occasional other closures. Current listings show lunch only, 11:00–14:30, though it once opened evenings — check Instagram before going. No parking (24 seats).",
+      "best": "A rich tonkotsu lunch",
+      "booking": "No booking (ticket machine)",
+      "closedDows": [
+        4
+      ]
+    },
+    {
+      "id": "kg-harada",
+      "name": "Odashi Men Shokudo Harada",
+      "local": "お出汁麺食堂Harada",
+      "cat": "city",
+      "grade": 2,
+      "price": 1200,
+      "hours": "11:30–14:00; Thu–Sat also 18:30–20:00",
+      "closed": "Tuesdays",
+      "access": "About 11 min on foot from Sun Royal Hotel · Avitare Shimoarata II 1F, Shimoarata 2-36-20",
+      "lat": 31.5744293,
+      "lon": 130.5575896,
+      "mins": 40,
+      "desc": "A ramen shop run by the owner of Sanshuya, a Kagoshima specialist in additive-free, salt-free natural dashi. Opened as a permanent shop on 29 April 2022, it serves shoyu, shio, iriko and chicken paitan ramen at ¥1,200 each from clear, golden broth with no chemical seasoning; toppings come on a separate plate (195 reviews, 4.2).",
+      "tip": "Start with the signature dashi noodle or shoyu ramen (¥1,200). The clear, light broth suits a lighter meal, and you add the separate toppings as you like. Cash only.",
+      "tags": [
+        "ramen",
+        "dashi",
+        "additive-free",
+        "lunch",
+        "arata"
+      ],
+      "view": [
+        "Additive-free natural dashi ramen, ¥1,200",
+        "Shoyu, shio, iriko and tori paitan",
+        "Evening service Thu–Sat only",
+        "Toppings served on a separate plate"
+      ],
+      "note": "Closed Tuesdays; evening service runs Thursday to Saturday 18:30–20:00. Temporary closures and daily specials are posted on Instagram stories — check before going. Cash only; use nearby paid parking.",
+      "best": "A bowl of clear dashi ramen",
+      "booking": "No booking (walk in)",
+      "closedDows": [
+        2
+      ]
+    },
+    {
+      "id": "kg-yamagen-kamoike",
+      "name": "Unagi no Yamagen Kamoike",
+      "local": "うなぎのやまげん 鴨池店",
+      "cat": "city",
+      "grade": 2,
+      "price": 3000,
+      "hours": "11:00–15:00 (last order 14:30), 17:00–20:30 (last order 20:00)",
+      "closed": "One irregular day off a week according to the official site (maps list it as open daily)",
+      "access": "About 3 min on foot from Kisha-ba tram stop (323 m) · about 12 min on foot from Sun Royal Hotel · in front of the prefectural gymnasium, Kamoike 2-5-15",
+      "lat": 31.5669569,
+      "lon": 130.5535225,
+      "mins": 60,
+      "desc": "The Kamoike branch of Unagi no Yamagen, a Kagoshima eel specialist. Charcoal-grilled eel is glazed with a light sauce and served soft without any muddy smell. Unadon comes in small ¥1,620, ume ¥2,050, take ¥2,890 and matsu ¥3,610; unaju from ¥2,810 to ¥3,980; there is also a ladies' set at ¥2,290 (prices revised February 2025, checked December 2026).",
+      "tip": "For a first visit, unadon ume (¥2,050) or take (¥2,890) is a good middle ground. There is parking, and lunchtime draws a local crowd.",
+      "tags": [
+        "unagi",
+        "eel",
+        "kamoike",
+        "lunch",
+        "dinner"
+      ],
+      "view": [
+        "Charcoal-grilled unadon and unaju",
+        "Unadon from ¥1,620 (small) to ¥3,610 (matsu)",
+        "Near Kamoike Sports Park and the prefectural gymnasium",
+        "Ladies' set ¥2,290"
+      ],
+      "note": "The official site says one irregular day off a week while maps and Tabelog list it as open daily — call ahead. Prices are tax-included as revised in February 2025.",
+      "best": "A Kagoshima eel rice bowl",
+      "booking": "Phone booking 099-258-2188"
     }
   ]
 }

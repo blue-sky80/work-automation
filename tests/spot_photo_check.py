@@ -3,14 +3,14 @@
 
 동만 님이 승인한 것
   · 상세 팝업(openPlace) 맨 위에 그 장소의 실제 사진
-  · 가고시마 1,000곳도 2026-12-19에 1:1 실사·권역 대표 사진을 모두 채움
+  · 가고시마 1,008곳도 2026-12-19에 1:1 실사·권역 대표 사진을 모두 채움
     (미니앱은 80개 파일 제한 때문에 기존 83곳만 접촉판으로 두고, 나머지는 사진 영역을 숨김)
   · 중국 410곳은 2026-12-19에 1:1 실사·도시 대표 사진을 모두 채움
   · 사진을 못 불러와도(onerror) 빈 상자를 남기지 않음
   · 한·영·중국·미니앱까지 같은 폼
 
 확인하는 것
-  ① 데이터: 가고시마 1,000곳·중국 410곳 모두 각자 {id}.jpg 사진 파일이 있고
+  ① 데이터: 가고시마 1,008곳·중국 410곳 모두 각자 {id}.jpg 사진 파일이 있고
      출처·라이선스·원본 주소가 비어 있지 않다 · 대표 사진은 alt에 '대표 사진'/'representative'
   ② 한·영 페이지 390px·1280px: 사진 있는 곳은 img 실제 로드(complete && naturalWidth>0),
      출처 캡션 있음, 가로 넘침 0, 콘솔 에러 0
@@ -81,11 +81,11 @@ def data_checks() -> None:
     sheets = json.loads((SRC / "place_photo_sheets.json").read_text(encoding="utf-8"))
     ids = {p["id"] for p in ko["places"]}
     with_img = [p for p in ko["places"] if p.get("img")]
-    check(len(ko["places"]) == 1000 and len(en["places"]) == 1000,
+    check(len(ko["places"]) == 1008 and len(en["places"]) == 1008,
           f"[data] 가고시마 장소 수 ko={len(ko['places'])} en={len(en['places'])}")
     notes.append(f"[data] 가고시마 사진 {len(with_img)}곳 / 전체 {len(ko['places'])}곳")
-    check(len(with_img) == 1000, f"[data] 가고시마에 사진 없는 곳이 있다 ({len(with_img)}/1000)")
-    check(len(photos) == 1000, f"[data] 사진표 {len(photos)}개")
+    check(len(with_img) == 1008, f"[data] 가고시마에 사진 없는 곳이 있다 ({len(with_img)}/1008)")
+    check(len(photos) == 1008, f"[data] 사진표 {len(photos)}개")
     check(set(photos) == ids, f"[data] 사진표 id 불일치 {sorted(ids.symmetric_difference(set(photos)))[:4]}")
     for pid, ph in photos.items():
         f = IMG / ph["file"]
@@ -99,7 +99,7 @@ def data_checks() -> None:
             check("대표 사진" in (ph.get("alt_ko") or ""), f"[data] 대표 사진 ko alt {pid} {ph.get('alt_ko')!r}")
             check("representative" in (ph.get("alt_en") or "").lower(), f"[data] 대표 사진 en alt {pid} {ph.get('alt_en')!r}")
     n11_jp = sum(1 for v in photos.values() if v.get("source") == "1:1")
-    notes.append(f"[data] 가고시마 1,000곳 사진(1:1 {n11_jp} · 권역 대표 {1000 - n11_jp})")
+    notes.append(f"[data] 가고시마 1,008곳 사진(1:1 {n11_jp} · 권역 대표 {1008 - n11_jp})")
     # 미니앱은 폴더 파일 80개 제한 — 기존 83곳만 9칸짜리 접촉판 한 칸을 잘라 쓴다
     check(set(sheets) <= ids, f"[data] 접촉판 배치표에 없는 장소 id {sorted(set(sheets) - ids)[:4]}")
     check(len(sheets) == 83, f"[data] 접촉판 배치표 {len(sheets)}곳(기존 83곳이어야 한다)")
@@ -120,7 +120,7 @@ def data_checks() -> None:
             check((p.get("imgSrc") or "").startswith("https://commons.wikimedia.org/"), f"[data] imgSrc {p['id']}")
             check((IMG / os.path.basename(p["img"])).exists(), f"[data] 경로의 파일이 없다 {p['id']}")
     en_img = {p["id"]: p for p in en["places"] if p.get("img")}
-    check(set(en_img) == {p["id"] for p in with_img} and len(en_img) == 1000, "[data] 한·영 사진 목록 불일치")
+    check(set(en_img) == {p["id"] for p in with_img} and len(en_img) == 1008, "[data] 한·영 사진 목록 불일치")
     for pid, p in en_img.items():
         check(p["imgAlt"].endswith(" photo"), f"[data] 영문 alt {pid} {p['imgAlt']!r}")
         check(bool(p.get("imgCred")) and bool(p.get("imgSrc")), f"[data] 영문 출처 {pid}")

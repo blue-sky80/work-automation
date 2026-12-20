@@ -499,6 +499,30 @@
   "theme": "stay",
   "title": "File:Ibusuki Iwasaki Hotel 001.jpg"
  },
+ "kg-harada": {
+  "alt_en": "Odashi Men Shokudo Harada — representative Kagoshima city food photo",
+  "alt_ko": "오다시멘쇼쿠도 하라다 — 가고시마시 음식 대표 사진",
+  "author": "JKT-c",
+  "credit": "JKT-c · CC BY 3.0",
+  "file": "kg-harada.jpg",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_Ramen.jpg",
+  "source": "fallback",
+  "theme": "food",
+  "title": "File:Kagoshima Ramen.jpg"
+ },
+ "kg-hirata": {
+  "alt_en": "Coffee House Hirata — representative Kagoshima city street & cafe photo",
+  "alt_ko": "커피하우스 히라타 — 가고시마시 거리·카페 대표 사진",
+  "author": "ja:User:Sanjo",
+  "credit": "ja:User:Sanjo · CC BY-SA 3.0",
+  "file": "kg-hirata.jpg",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tenmonkan_Street_2011.JPG",
+  "source": "fallback",
+  "theme": "cafe",
+  "title": "File:Tenmonkan Street 2011.JPG"
+ },
  "kg-hoshino-amu": {
   "alt_en": "Hoshino Coffee Amu Plaza Kagoshima — representative Kagoshima city street & cafe photo",
   "alt_ko": "히시노 커피점 아뮤플라자 가고시마점 — 가고시마시 거리·카페 대표 사진",
@@ -625,6 +649,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kuroiwa_Ramen.JPG",
   "source": "1:1"
  },
+ "kg-maki": {
+  "alt_en": "Ofukuro no Aji Maki (home cooking) — representative Kagoshima city food photo",
+  "alt_ko": "오후쿠로노 아지 마키 — 가고시마시 음식 대표 사진",
+  "author": "JKT-c",
+  "credit": "JKT-c · CC BY 3.0",
+  "file": "kg-maki.jpg",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_Ramen.jpg",
+  "source": "fallback",
+  "theme": "food",
+  "title": "File:Kagoshima Ramen.jpg"
+ },
+ "kg-menya-base": {
+  "alt_en": "Menya Base — representative Kagoshima city food photo",
+  "alt_ko": "멘야 베이스 — 가고시마시 음식 대표 사진",
+  "author": "JKT-c",
+  "credit": "JKT-c · CC BY 3.0",
+  "file": "kg-menya-base.jpg",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_Ramen.jpg",
+  "source": "fallback",
+  "theme": "food",
+  "title": "File:Kagoshima Ramen.jpg"
+ },
  "kg-mujaki": {
   "alt_en": "Tenmonkan Mujaki (shirokuma) photo",
   "alt_ko": "텐몬칸 무자키 본점 사진",
@@ -634,6 +682,18 @@
   "license": "CC BY 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tenmonkan_Mujaki_Shirokuma_Kagoshima_City.JPG",
   "source": "1:1"
+ },
+ "kg-nanban": {
+  "alt_en": "Coffee & Tea House Nanban — representative Kagoshima city street & cafe photo",
+  "alt_ko": "커피·홍차관 난반 — 가고시마시 거리·카페 대표 사진",
+  "author": "ja:User:Sanjo",
+  "credit": "ja:User:Sanjo · CC BY-SA 3.0",
+  "file": "kg-nanban.jpg",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tenmonkan_Street_2011.JPG",
+  "source": "fallback",
+  "theme": "cafe",
+  "title": "File:Tenmonkan Street 2011.JPG"
  },
  "kg-ochawan": {
   "alt_en": "Teishoku-ya Ochawan (Remm Kagoshima 2F) — representative Kagoshima city food photo",
@@ -701,6 +761,18 @@
   "author": "JKT-c",
   "credit": "JKT-c · CC BY 3.0",
   "file": "kg-sazen-honten.jpg",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_Ramen.jpg",
+  "source": "fallback",
+  "theme": "food",
+  "title": "File:Kagoshima Ramen.jpg"
+ },
+ "kg-shichisai": {
+  "alt_en": "Japanese Cuisine Shichisai — representative Kagoshima city food photo",
+  "alt_ko": "일본요리 시치사이 — 가고시마시 음식 대표 사진",
+  "author": "JKT-c",
+  "credit": "JKT-c · CC BY 3.0",
+  "file": "kg-shichisai.jpg",
   "license": "CC BY 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_Ramen.jpg",
   "source": "fallback",
@@ -795,12 +867,36 @@
   "theme": "",
   "title": "File:豚とろらーめん（鹿児島ラーメン豚とろ天文館本店）.jpg"
  },
+ "kg-truffle-donut-yojiro": {
+  "alt_en": "TRUFFLE DONUT Yojiro — representative Kagoshima city street & cafe photo",
+  "alt_ko": "트러플 도넛 요지로점 — 가고시마시 거리·카페 대표 사진",
+  "author": "ja:User:Sanjo",
+  "credit": "ja:User:Sanjo · CC BY-SA 3.0",
+  "file": "kg-truffle-donut-yojiro.jpg",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tenmonkan_Street_2011.JPG",
+  "source": "fallback",
+  "theme": "cafe",
+  "title": "File:Tenmonkan Street 2011.JPG"
+ },
  "kg-wakana": {
   "alt_en": "Tenmonkan Wakana (Satsuma cuisine) — representative Kagoshima city food photo",
   "alt_ko": "텐몬칸 와카나 본점 — 가고시마시 음식 대표 사진",
   "author": "JKT-c",
   "credit": "JKT-c · CC BY 3.0",
   "file": "kg-wakana.jpg",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_Ramen.jpg",
+  "source": "fallback",
+  "theme": "food",
+  "title": "File:Kagoshima Ramen.jpg"
+ },
+ "kg-yamagen-kamoike": {
+  "alt_en": "Unagi no Yamagen Kamoike — representative Kagoshima city food photo",
+  "alt_ko": "우나기노 야마겐 가모이케점 — 가고시마시 음식 대표 사진",
+  "author": "JKT-c",
+  "credit": "JKT-c · CC BY 3.0",
+  "file": "kg-yamagen-kamoike.jpg",
   "license": "CC BY 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_Ramen.jpg",
   "source": "fallback",
