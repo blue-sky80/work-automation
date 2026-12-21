@@ -126,6 +126,7 @@
         revTitle: "내 별점·후기", revPh: "한 줄 후기 (이 기기에만 저장됩니다)", revSave: "저장", revEmpty: "아직 후기가 없습니다.",
         detailWhat: "무엇인가", detailView: "무엇을 보나", detailTip: "현장 팁", detailPractical: "실전 정보",
         photo: "사진",
+        noPhoto: "등록된 실제 사진이 없습니다",
         hours: "운영", closed: "휴무", access: "가는 길", allow: "권장 시간", booking: "예약", best: "추천 시간", note: "메모",
         openMaps: "지도 앱에서 열기", bookmark: "클룩·트립닷컴", close: "닫기",
         recTitle: "🧭 함께 가면 좋은 추천 코스",
@@ -429,6 +430,7 @@
         revTitle: "Your rating & note", revPh: "One line, stored on this device only", revSave: "Save", revEmpty: "No notes yet.",
         detailWhat: "What it is", detailView: "What to see", detailTip: "Local tip", detailPractical: "Practical",
         photo: "Photo",
+        noPhoto: "No verified photo available yet",
         hours: "Hours", closed: "Closed", access: "Getting there", allow: "Allow", booking: "Booking", best: "Best time", note: "Note",
         openMaps: "Open in maps", bookmark: "Klook · Trip.com", close: "Close",
         recTitle: "🧭 Recommended Pairings / Add to Route",
@@ -1935,10 +1937,15 @@
       "&name=" + encodeURIComponent(p.name) + "&coordinate=gaode&callnative=0";
   }
   function closeDlg(d) { if (!d) return; if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); }
-  /* 장소 사진 — 데이터에 img 가 있는 곳만. 사진이 없거나 못 불러오면 영역째로 조용히 사라진다.
+  /* 장소 사진 — 데이터에 img 가 있는 곳만(= 그 장소의 1:1 실사가 있는 곳). 1:1 사진이 없으면
+     엉뚱한 대표 사진 대신 '등록된 실제 사진이 없습니다' 자리 표시 상자를 보여 준다.
+     사진을 못 불러오면(onerror) 영역째로 조용히 사라진다.
      앱 안에서는 사진 한 장을 낱개 파일로 올릴 수 없어(80개 제한) 접촉판(imgSheet) 한 칸을 잘라 쓴다. */
   function photoBlock(p) {
-    if (!p.img && !p.imgSheet) return "";
+    if (!p.img && !p.imgSheet) {
+      return '<figure class="ph ph-empty"><div class="ph-empty-box"><span class="ph-empty-ic" aria-hidden="true">📷</span><span>' +
+        esc(T.places.noPhoto) + "</span></div></figure>";
+    }
     var alt = p.imgAlt || p.name;
     var cred = p.imgCred || "";
     var cap = T.places.photo + (cred ? " · " + cred : "");

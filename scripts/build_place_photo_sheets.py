@@ -28,9 +28,20 @@ PER = COLS * ROWS
 
 
 def main():
-    photos = json.load(open(os.path.join(ROOT, "assets", "hub", "src", "place_photos_jp.json"),
-                            encoding="utf-8"))
-    ids = sorted(photos)
+    # 2026-12-21: 권역·테마 대표(폴백) 사진을 뺐으므로 실제 그 장소의 1:1 사진만 묶는다.
+    photos = {k: v for k, v in json.load(open(os.path.join(ROOT, "assets", "hub", "src", "place_photos_jp.json"),
+                                             encoding="utf-8")).items() if v.get("source") == "1:1"}
+    # 미니앱 폴더는 파일을 80개까지만 올린다 — 접촉판 10장(9칸×10=최대 90칸)을 넘기면
+    # 지도·아이콘까지 포함해 한도를 넘으므로, 이미 접촉판이 있는 장소만 다시 묶는다.
+    MAX_SPOTS = 83
+    old_map = {}
+    if os.path.exists(MAP_PATH):
+        old_map = json.load(open(MAP_PATH, encoding="utf-8"))
+    if old_map:
+        ids = [k for k in sorted(old_map, key=lambda k: (old_map[k]["sheet"], old_map[k]["row"], old_map[k]["col"]))
+               if k in photos][:MAX_SPOTS]
+    else:
+        ids = sorted(photos)[:MAX_SPOTS]
     os.makedirs(OUT_DIR, exist_ok=True)
     for old in os.listdir(OUT_DIR):
         if old.startswith("kg-") and old.endswith(".jpg"):

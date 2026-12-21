@@ -22,21 +22,22 @@ OUT = os.path.join(ROOT, "assets", "hub", "data")
 # English text for the ticket options, keyed the same way the Korean options are
 OPT_EN = {"cn": {"labels": {}, "notes": {}}, "jp": {"labels": {}, "notes": {}}}
 
-# 장소 사진 — 위키미디어 공용에서 실제 그 장소로 확인한 사진만 담은 표(place_photos_jp.json).
-# 파일 이름·출처·라이선스를 여기에 두고, 빌드가 ko-jp.json·en-jp.json 의 img 로 옮긴다.
+# 장소 사진 — 위키미디어 공용에서 '그 장소'로 확인한 1:1 실사(source == "1:1")만 담은 표
+# (place_photos_jp.json). 2026-12-21: 권역·테마 대표(폴백) 사진은 엉뚱한 장소로 오해하게
+# 만들어 전부 뺐다 — 사진이 없는 곳은 img 없이 두고 상세창이 사진 영역을 숨긴다.
 PLACE_PHOTOS_PATH = os.path.join(SRC, "place_photos_jp.json")
 PLACE_PHOTOS = {}
 if os.path.exists(PLACE_PHOTOS_PATH):
     with open(PLACE_PHOTOS_PATH, encoding="utf-8") as f:
-        PLACE_PHOTOS = json.load(f)
+        PLACE_PHOTOS = {k: v for k, v in json.load(f).items() if v.get("source") == "1:1"}
 
-# 중국 4도시(시안·상하이·칭다오·옌타이) 장소 사진 — Wikimedia Commons 에서 확인한 사진 표.
-# 1:1 실사와 도시·카테고리 대표 사진(폴백)을 모두 포함하고, 출처·라이선스는 원본 그대로 둔다.
+# 중국 4도시(시안·상하이·칭다오·옌타이) 장소 사진 — Wikimedia Commons 에서 확인한 1:1 실사 표.
+# 대표(폴백) 사진은 넣지 않는다. 출처·라이선스는 원본 그대로 둔다.
 PLACE_PHOTOS_CN_PATH = os.path.join(SRC, "place_photos_cn.json")
 PLACE_PHOTOS_CN = {}
 if os.path.exists(PLACE_PHOTOS_CN_PATH):
     with open(PLACE_PHOTOS_CN_PATH, encoding="utf-8") as f:
-        PLACE_PHOTOS_CN = json.load(f)
+        PLACE_PHOTOS_CN = {k: v for k, v in json.load(f).items() if v.get("source") == "1:1"}
 
 
 def load_opts_en():
@@ -1343,7 +1344,7 @@ def build_cn(lang):
             base["note"] = p.get("note") or ""
         base["season"] = season_of("cn", pid)
         ph = PLACE_PHOTOS_CN.get(pid)
-        if ph and ph.get("file"):
+        if ph and ph.get("file") and ph.get("source") == "1:1":
             base["img"] = "/assets/hub/img/places/cn/" + ph["file"]
             base["imgCred"] = ph.get("credit", "")
             base["imgSrc"] = ph.get("page", "")
@@ -1493,9 +1494,9 @@ def build_jp(lang):
             base["booking"] = p.get("booking") or ""
             base["note"] = p.get("note") or ""
         base["season"] = season_of("jp", pid)
-        # 장소 사진 — 공용(Wikimedia)에서 실제 그 장소로 확인한 것만. 없으면 비워 두고 팝업에서 숨긴다.
+        # 장소 사진 — 공용(Wikimedia)에서 실제 그 장소로 확인한 1:1 사진만. 없으면 비워 두고 팝업에서 숨긴다.
         ph = photos.get(pid)
-        if ph and ph.get("file"):
+        if ph and ph.get("file") and ph.get("source") == "1:1":
             base["img"] = "/assets/hub/img/places/kg/" + ph["file"]
             base["imgCred"] = ph.get("credit", "")
             base["imgSrc"] = ph.get("page", "")
