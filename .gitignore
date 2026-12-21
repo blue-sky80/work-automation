@@ -49,3 +49,7 @@ apps/promo-quote/data/
 # --- 팀원 관리 앱 데이터 (인사정보: 커밋 금지) ---
 apps/team-manager/data/
 apps/team-manager/output/
+
+# --- 설비 가동율·프로세스 관리 앱 데이터 (로컬 DB: 커밋 금지) ---
+apps/equipment-oee/data/
+apps/equipment-oee/data/*.db
