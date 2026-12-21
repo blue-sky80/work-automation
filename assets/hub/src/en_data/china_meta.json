@@ -1571,6 +1571,16 @@
       "scope": "city",
       "alts": [],
       "places": []
+    },
+    {
+      "id": "g-courier-sf",
+      "city": "xian",
+      "cat": "Living & Business",
+      "catKey": "biz",
+      "tag": "Xi'an · business",
+      "title": "China Courier Guide (SF Express & Cainiao) — Passport ID, Hotel Delivery, Shipping to Korea & Prohibited Items",
+      "summary": "How to send parcels in mainland China with a foreign passport via SF Express, English WeChat mini program steps, domestic ¥20–¥40 rates, volumetric weight, hotel reception tips, and prohibited items.",
+      "body": "SF Express (顺丰速运) is the most foreigner-friendly courier in mainland China for sending business documents, luggage or purchases to another city or abroad.\n\n1. Real-Name ID Verification & Ordering\nUnder China's real-name parcel rules, sender ID verification (实名认证) is mandatory and a foreign passport is officially accepted. Search '顺丰速运' (domestic) or '顺丰国际快递' (international) in WeChat Mini Programs, open Settings/我的, and switch the language to English. Enter the full Chinese address for domestic shipments, list the contents accurately, and book a pickup window (typically 1–3 hours). Pay via WeChat Pay, Alipay or cash — physical counters usually do not accept foreign credit cards. Show your original passport at pickup or at a staffed counter. If an app rejects your passport number, show: '我是外国人，用护照寄件。' (I am a foreigner and want to ship using my passport.)\n\n2. Domestic Rates & Volumetric Weight\nFor parcels up to 1 kg, typical SF Express domestic rates are ¥20–¥40 for standard (1–3 days), ¥12–¥25 for economy (3–5 days), and ¥30–¥60 for next-day delivery. SF Express bills the higher of actual weight or volumetric weight, calculated as L × W × H (cm) ÷ 6,000. For example, a 40 × 30 × 20 cm box weighing 1.5 kg has a volumetric weight of 4 kg.\n\n3. Hotel Reception & Tracking\nBefore ordering parcels to a hotel, confirm reception accepts deliveries and check the exact guest name format required. Track your 12-digit waybill number (运单号) in the SF Express app or across multiple carriers in the Cainiao (菜鸟) app.\n\n4. Prohibited Items & Support\nStandalone lithium batteries and power banks, liquids and powders, fresh meat/fruits/seeds, alcohol, tobacco, passports, IDs, bank cards and cash are prohibited or strictly restricted. Leave boxes unsealed until staff inspect them when requested. Support lines: 95338 inside China (English line: 400-811-1111, dial 9) and 080-393-1111 for SF International Korea. Always verify current rates and customs rules in the official app before shipping."
     }
   ],
   "faq": [

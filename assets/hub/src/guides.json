@@ -1298,6 +1298,22 @@
         "짐보관은 T5 GTC 1층 5번 문 옆에 있고, 24시간 정액이 크기별 10·15·20·30위안입니다(24시간 미만도 동일, 운영 시간은 현장 확인). 8~48시간 환승객은 침대·식사·짐보관·버스권이 든 무료 환승 패키지를 받을 수 있고, 터미널은 24시간 열려 있으며 4층 서부공항박물관(무료, 월요일 휴관)과 B1 캡슐휴식실도 이용할 수 있습니다. 잘못 T2·T3에 내렸다면 24시간 무료 셔틀과 항공편 제시 시 무료인 공항서↔T5 지하철 구간을 이용하세요."
       ],
       "page": "apps/china/xian-shanghai/guides/g-t5-terminal/index.html"
+    },
+    {
+      "id": "g-courier-sf",
+      "lang": "ko",
+      "country": "cn",
+      "title": "중국 택배(순펑·차이냐오) 이용법 — 여권 실명인증·호텔 수령·한국 발송·금지 품목",
+      "og_title": "중국 택배(순펑·차이냐오) 이용법 — 여권 실명인증·호텔 수령·한국 발송 | 필드노트",
+      "desc": "중국에서 외국인 여권으로 순펑(SF Express) 택배 보내기, 위챗 미니프로그램 영문 주문·방문 픽업, 1kg 기준 국내 운임(20~40위안)과 부피 무게 계산법, 호텔 수령 시 주의점, 한국 발송 금지 품목과 고객센터 번호를 정리했습니다.",
+      "tag": "FIELD NOTE · 중국 · 생활·비즈니스",
+      "published": "2026-12-22",
+      "paras": [
+        "중국 본토에서 택배를 보낼 때는 우정 실명 접수 규정에 따라 발송인 신원 확인(实名认证)이 필수이며, 외국인 여권 원본도 정식 신분증으로 인정됩니다. 외국인에게 가장 편리한 업체는 순펑(顺丰速运, SF Express)으로, 위챗 미니프로그램에서 '顺丰速运'(국내) 또는 '顺丰国际快递'(국제)를 검색한 뒤 언어 설정을 English로 바꾸면 영문으로 주문할 수 있습니다. 결제는 위챗페이·알리페이·현금으로 가능하며 오프라인 창구에서는 해외 신용카드가 되지 않는 경우가 많습니다.",
+        "국내 배송(1kg 이하 기준)은 표준 1~3일 20~40위안, 절약형(이코노미) 3~5일 12~25위안, 익일 특급 30~60위안 선이 일반적입니다. 상자가 크면 실제 무게 대신 부피 무게[가로(cm)×세로(cm)×높이(cm)÷6,000]와 실제 무게 중 더 큰 값으로 과금됩니다. 예를 들어 40×30×20cm 상자가 1.5kg이어도 부피 무게는 4kg으로 계산될 수 있습니다. 호텔로 택배를 받을 때는 프런트 대리 수령 가능 여부와 예약자 영문·중국어 성함을 먼저 확인하고, 여러 택배사의 운송장 번호(运单号)는 차이냐오(菜鸟) 앱에서 한꺼번에 조회할 수 있습니다.",
+        "중국 국내 및 한국 국제 발송 모두 보조배터리·단독 리튬배터리, 액체·분말류, 육류·생과일·씨앗, 주류·담배, 여권·신분증·현금·은행카드는 발송이 금지되거나 엄격히 제한됩니다. 앱에서 여권 인식이 막히면 '我是外国人，用护照寄件。(외국인이라 여권으로 보내고 싶습니다)'를 보여주고 유인 창구를 안내받으세요. 순펑 고객센터는 중국 내 95338(영문 400-811-1111, 연결 후 9번), 한국 순펑 인터내셔널은 080-393-1111입니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-courier-sf/index.html"
     }
   ],
   "en-cn": [
@@ -2461,6 +2477,22 @@
         "Luggage storage at T5 sits by Gate 5 on the GTC ground floor, charging a flat 24-hour rate by size (¥10, ¥15, ¥20 or ¥30; under 24 hours costs the same). Transit passengers with 8–48 hours between flights can claim a free package including a bed, a meal, luggage storage and a bus ticket. The terminal stays open 24 hours, with the free Western Airport Museum on Level 4 (closed Mondays) and a capsule rest area on B1. If you end up at T2 or T3 by mistake, use the free 24-hour terminal shuttle or the free Metro hop between Airport West and Airport T5 with your flight details."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-t5-terminal/index.html"
+    },
+    {
+      "id": "g-courier-sf",
+      "lang": "en",
+      "country": "cn",
+      "title": "China Courier Guide (SF Express & Cainiao) — Passport ID, Hotel Delivery, Shipping to Korea & Prohibited Items",
+      "og_title": "China Courier Guide — SF Express Passport ID, Hotel Delivery & Rates",
+      "desc": "How to send parcels in mainland China with a foreign passport via SF Express (顺丰), English WeChat mini program ordering, domestic ¥20–¥40 rates and volumetric weight rules, hotel reception tips, prohibited items, and customer service numbers.",
+      "tag": "FIELD NOTE · China · Living & Business",
+      "published": "2026-12-22",
+      "paras": [
+        "Under China's real-name parcel rules, sender ID verification (实名认证) is mandatory and a foreign passport is officially accepted. SF Express (顺丰速运) is the most foreigner-friendly carrier: search '顺丰速运' (domestic) or '顺丰国际快递' (international) in WeChat Mini Programs and switch the interface language to English under settings. You can pay via WeChat Pay, Alipay or cash; physical counters typically do not accept foreign credit cards.",
+        "Typical domestic rates for ≤1 kg are ¥20–¥40 for standard (1–3 days), ¥12–¥25 for economy (3–5 days), and ¥30–¥60 for next-day delivery. SF Express bills the higher of actual weight or volumetric weight, calculated as L × W × H (cm) ÷ 6,000 (for example, a 40×30×20 cm box weighing 1.5 kg counts as 4 kg volumetric). Before ordering to a hotel, confirm reception accepts parcels and check the guest name format. Use the Cainiao (菜鸟) app to track waybill numbers (运单号) across multiple carriers in one place.",
+        "Prohibited or heavily restricted items include standalone lithium batteries and power banks, liquids and powders, fresh meat/fruits/seeds, alcohol, tobacco, passports, IDs, bank cards and cash. If the app fails to verify your passport, show a staffed counter: '我是外国人，用护照寄件。' (I am a foreigner and want to ship using my passport). SF Express support is 95338 inside China (English line: 400-811-1111, dial 9) and 080-393-1111 for SF International Korea."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-courier-sf/index.html"
     }
   ],
   "ko-jp": [
