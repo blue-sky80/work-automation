@@ -1314,6 +1314,22 @@
         "중국 국내 및 한국 국제 발송 모두 보조배터리·단독 리튬배터리, 액체·분말류, 육류·생과일·씨앗, 주류·담배, 여권·신분증·현금·은행카드는 발송이 금지되거나 엄격히 제한됩니다. 앱에서 여권 인식이 막히면 '我是外国人，用护照寄件。(외국인이라 여권으로 보내고 싶습니다)'를 보여주고 유인 창구를 안내받으세요. 순펑 고객센터는 중국 내 95338(영문 400-811-1111, 연결 후 9번), 한국 순펑 인터내셔널은 080-393-1111입니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-courier-sf/index.html"
+    },
+    {
+      "id": "g-tax-refund",
+      "lang": "ko",
+      "country": "cn",
+      "title": "중국 택스리펀드(离境退税) 가이드 — 200위안 기준·즉시환급·시안 셴양공항 T5 수속",
+      "og_title": "중국 택스리펀드(离境退税) 가이드 — 조건·환급률·즉시환급·시안 T5 | 필드노트",
+      "desc": "중국 출국 세금 환급(离境退税) 최소 구매 금액 200위안, 11%/8% 환급률(대행 수수료 약 2% 차감), 2026년 7월 시행 즉시환급(即买即退) 28일 통합 기한과 페이퍼리스 절차, 시안 셴양공항 T5 세관·환급 창구 이용법을 정리했습니다.",
+      "tag": "FIELD NOTE · 중국 · 쇼핑·출국",
+      "published": "2026-12-23",
+      "paras": [
+        "중국 본토에 연속 183일 이하 머문 외국인과 홍콩·마카오·대만 방문객은 등록된 택스리펀드(Tax Free) 매장에서 같은 날 200위안(세금 포함, 2025년 4월 기존 500위안에서 하향) 이상 구매하면 부가가치세 일부를 돌려받을 수 있습니다. 일반 13% VAT 품목은 영수증 금액의 11%, 9% VAT 품목은 8%가 환급되며, 여기서 환급 대행 기관 수수료(보통 약 2%, 지역별 상이)가 빠져 실제 수령액은 각각 약 9%·6% 수준입니다. 환급액 20,000위안 이하까지는 위안화 현금 또는 계좌·모바일 이체 중 선택할 수 있고, 20,000위안 초과는 계좌 이체만 가능합니다.",
+        "2026년 7월 1일부터 상무부 등 6개 부처 공동 통지에 따라 절차가 크게 간편해졌습니다. 신청서와 영수증을 온라인으로 확인하는 페이퍼리스(无纸) 방식이 도입됐고, 매장 결제 시 바로 환급금을 받는 '즉시 환급(即买即退)'은 다른 도시의 출국 공항에서도 상호 인정되며 출국 기한이 전국 공통 28일로 통일됐습니다(일반 공항 환급은 구매일로부터 90일 이내). 즉시 환급은 본인 신용카드(체크카드 불가) 사전 승인(가승인)이 필요하며, 기한 내 출국 세관 확인을 마치면 승인이 해제됩니다. 또한 10,000위안 미만 신청서는 무작위 표본 실물 검사로 간소화됐고, 10,000위안 이상은 모두 실물을 확인합니다.",
+        "시안 셴양공항(XIY) T5 국제선 출국 시에는 위탁수하물로 부치기 전에 먼저 '국제·홍콩·마카오·대만 출발(A) 입구(国际、港澳台出发A口)' 옆 세관 여객 서비스센터에서 여권 원본·영수증(发票)·환급 신청서(또는 서비스 코드)·미사용 실물 물품을 확인받아야 합니다. 출국 심사 후 보안 구역 안의 환급 대행 창구(산시성 대행: 중국은행)에서 환급금을 받거나 즉시 환급 사전 승인 해제를 마무리하세요. 안내가 필요하면 '请问国际出发A口旁的海关离境退税验核点怎么走？(국제 출발 A구 옆 세관 택스리펀드 확인처가 어디인가요?)'를 보여 주면 됩니다. 공항 문의: 029-96788."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-tax-refund/index.html"
     }
   ],
   "en-cn": [
@@ -2493,6 +2509,22 @@
         "Prohibited or heavily restricted items include standalone lithium batteries and power banks, liquids and powders, fresh meat/fruits/seeds, alcohol, tobacco, passports, IDs, bank cards and cash. If the app fails to verify your passport, show a staffed counter: '我是外国人，用护照寄件。' (I am a foreigner and want to ship using my passport). SF Express support is 95338 inside China (English line: 400-811-1111, dial 9) and 080-393-1111 for SF International Korea."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-courier-sf/index.html"
+    },
+    {
+      "id": "g-tax-refund",
+      "lang": "en",
+      "country": "cn",
+      "title": "China Departure Tax Refund (离境退税) — ¥200 Minimum, Instant Refund & Xi'an T5 Steps",
+      "og_title": "China Departure Tax Refund Guide — Rates, Instant Refund & Xi'an T5",
+      "desc": "Updated China VAT departure tax refund guide: ¥200 same-day store minimum, 11%/8% refund rates (net ~9%/6% after ~2% agency fee), July 2026 paperless rules, 28-day cross-port instant refund, and Xi'an Xianyang Airport T5 Customs steps.",
+      "tag": "FIELD NOTE · China · Shopping & Departure",
+      "published": "2026-12-23",
+      "paras": [
+        "Overseas visitors staying up to 183 consecutive days in mainland China can claim a VAT refund when spending at least ¥200 (VAT included, lowered from ¥500 in April 2025) at a single registered Tax Free store on the same day. Refund rates are 11% for goods taxed at 13% VAT and 8% for 9% VAT goods; after the agency fee (typically around 2%, varying by province), net refunds are roughly 9% and 6%. Net refunds up to ¥20,000 can be paid in RMB cash or bank transfer, while amounts above ¥20,000 are transfer only.",
+        "Effective July 1, 2026 under a joint six-ministry notice, departure tax refunds support paperless online verification, and 'Buy Now, Refund Now' (即买即退) instant refunds are recognized across different departure ports with a unified 28-day exit window (ordinary departure refunds remain valid within 90 days of purchase). Instant refunds require a credit card pre-authorization (not debit) released once Customs clears your exit; failure to depart in time results in the advance being charged back. Claims under ¥10,000 are subject to random spot checks, while claims of ¥10,000 or more require full physical inspection.",
+        "At Xi'an Xianyang International Airport (XIY) Terminal 5, visit the Customs passenger service centre beside international/regional Departures A (国际、港澳台出发A口) before checking refundable items into hold luggage. Bring your passport, invoice (发票), refund form or electronic service code, and unused goods. After immigration, complete payout or pre-authorization release at the Bank of China refund counter inside the airside departure area. Show staff: '请问国际出发A口旁的海关离境退税验核点怎么走？' Airport hotline: 029-96788."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-tax-refund/index.html"
     }
   ],
   "ko-jp": [
