@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>「스도쿠」 개인정보처리방침 — 필드노트</title>
+<meta name="description" content="「스도쿠」 앱의 개인정보처리방침 — 개인정보 직접 수집 0건, Google AdMob 광고 ID·쿠키 고지, Firebase 익명 복구 코드 해시 저장 안내.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="필드노트 Field Note">
+<meta name="theme-color" content="#ece7ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1830" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://opennoteworks.com/apps/sudoku/privacy/">
+<link rel="icon" type="image/svg+xml" href="/assets/hub/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="필드노트 Field Note">
+<meta property="og:title" content="「스도쿠」 개인정보처리방침 — 필드노트">
+<meta property="og:description" content="「스도쿠」 앱은 개인정보를 직접 수집하지 않습니다. Google AdMob 광고 고지와 익명 복구 코드 해시 저장 안내.">
+<meta property="og:url" content="https://opennoteworks.com/apps/sudoku/privacy/">
+<meta property="og:locale" content="ko_KR">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ece7ff; --bg2:#f8effc; --card:#ffffff; --card2:#f3efff;
+  --ink:#322b52; --ink2:#4a436d; --muted:#7a719c; --line:#e3dcf8;
+  --acc:#7b6cf5; --acc2:#f06fb3; --code:#efeaff;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#1b1830; --bg2:#221d3c; --card:#262144; --card2:#2f2952;
+        --ink:#ece8ff; --ink2:#cfc8f2; --muted:#a39bcd; --line:#3b3462; --code:#332c5c}
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;
+  background:linear-gradient(160deg,var(--bg),var(--bg2) 60%,var(--card2));min-height:100vh}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:100%;max-width:800px;margin:0 auto;padding:0 18px}
+header.top{padding:16px 0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:Jua,Pretendard,sans-serif;font-size:16px;color:var(--ink)}
+.logo{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;color:#fff;font-weight:800;
+  background:linear-gradient(135deg,#7b6cf5,#f06fb3);font-size:15px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.nav a{padding:5px 10px;border-radius:999px;color:var(--ink2)}
+.nav a:hover{background:var(--card2);text-decoration:none}
+main{padding:22px 0 44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px 28px;
+  box-shadow:0 22px 48px -36px rgba(50,43,82,.55)}
+@media (min-width:720px){.card{padding:34px 40px 38px}}
+.eyebrow{margin:0;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+h1{font-family:Jua,Pretendard,sans-serif;font-size:clamp(24px,6vw,34px);line-height:1.28;margin:6px 0 8px}
+.meta{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+h2{font-size:17px;margin:26px 0 8px;padding-top:4px;color:var(--ink)}
+h2 .n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 4px;margin-right:6px;border-radius:8px;
+  background:var(--code);color:var(--acc);font-size:12.5px;vertical-align:1px}
+p{margin:6px 0;color:var(--ink2)}
+ul{margin:6px 0;padding-left:20px;color:var(--ink2)}
+li{margin:4px 0}
+b{color:var(--ink)}
+.summary{background:var(--code);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 4px;font-weight:700;color:var(--ink)}
+.box{background:var(--card2);border-radius:14px;padding:12px 14px;margin-top:22px;font-size:14.5px}
+code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:var(--code);
+  border-radius:6px;padding:1px 5px;color:var(--ink)}
+footer.foot{padding:18px 0 34px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="https://opennoteworks.com/"><span class="logo">9</span>필드노트 · Field Note</a>
+    <nav class="nav" aria-label="안내 링크">
+      <a href="https://opennoteworks.com/">대문</a>
+      <a href="https://opennoteworks.com/privacy/">사이트 개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="card">
+  <p class="eyebrow">Sudoku App · Privacy Policy</p>
+  <h1>「스도쿠」 개인정보처리방침</h1>
+  <p class="meta">시행일: 2026년 12월 23일 · 운영: 필드노트(Opennoteworks) · 문의: <a href="mailto:contact@opennoteworks.com">contact@opennoteworks.com</a></p>
+
+  <div class="summary">「스도쿠」는 이름·이메일·전화번호·생년월일 같은 <b>개인정보를 직접 수집하지 않습니다.</b>
+    회원가입이 없고, 게임 진행은 기기 안에만 저장됩니다.</div>
+
+  <h2><span class="n">1</span>개인정보 수집 항목</h2>
+  <p>본 앱은 이용자의 <b>개인정보를 직접 수집하지 않습니다.</b> 이름, 이메일 주소, 전화번호, 생년월일, 주소, 위치 정보,
+    연락처, 사진, 마이크·카메라 등 기기 권한을 요청하거나 저장하지 않습니다. 계정 가입 절차도 없습니다.</p>
+
+  <h2><span class="n">2</span>기기 안에 저장되는 정보</h2>
+  <p>게임 진행을 이어 가기 위해 다음 정보가 이용자의 기기 내 저장소(WebView <code>localStorage</code>)에만 저장됩니다.</p>
+  <ul>
+    <li>게임 진행 데이터: 코인·보석·하트·경험치, 보유 아이템, 스테이지 클리어 기록, 스탬프, 대전 기록, 상점 꾸미기 설정</li>
+    <li>앱 설정: 소리·진동 등</li>
+    <li>익명 복구 코드: <code>FN-XXXX-XXXX</code> 형식의 무작위 문자열(이용자가 직접 정한 게임 닉네임 포함)</li>
+  </ul>
+  <p>이 정보는 기기 밖으로 전송되지 않으며, 앱을 삭제하면 함께 지워집니다.</p>
+
+  <h2><span class="n">3</span>익명 복구 코드와 클라우드 동기화(Firebase Firestore)</h2>
+  <p>기기를 바꾸거나 앱을 다시 설치했을 때 진행 데이터를 되찾을 수 있도록, 이용자가 코드를 입력하면 다음 방식으로만 저장·조회합니다.</p>
+  <ul>
+    <li>복구 코드 <b>원문은 서버에 저장하지 않습니다.</b> 코드 문자열에 고정 접두어 <code>sudoku-android:</code>를 붙인
+      값을 <b>되돌릴 수 없는 SHA-256 해시</b>(64자리)로 바꾼 것을 문서 ID로 사용합니다.</li>
+    <li>저장되는 내용은 <b>게임 진행 데이터(JSON)</b>와 생성·갱신 시각, 앱 버전 표시뿐이며 개인을 식별할 수 있는 정보는 없습니다.</li>
+    <li>저장소는 Google LLC의 <b>Firebase Firestore</b>이며, 목록 조회는 막혀 있고 복구 코드를 아는 경우에만 해당 문서를 읽을 수 있습니다.</li>
+    <li>저장된 진행 데이터의 삭제를 원하면 복구 코드와 함께 <a href="mailto:contact@opennoteworks.com">contact@opennoteworks.com</a>으로
+      요청해 주세요. 운영자가 해당 문서를 삭제합니다.</li>
+  </ul>
+
+  <h2><span class="n">4</span>광고 (Google AdMob)</h2>
+  <p>본 앱은 무료로 제공되며, 보상형 광고를 통해 게임 내 코인·보석 등의 보상을 제공합니다. 광고는 <b>Google AdMob</b>을 통해 표시됩니다.</p>
+  <ul>
+    <li>Google Mobile Ads SDK는 광고 제공·측정을 위해 <b>광고 ID(Android 광고 ID)</b>, 기기 정보, 대략적인 위치(IP 주소 기반), 앱 상호작용 정보 등을
+      수집·이용할 수 있습니다.</li>
+    <li>Google의 광고 기술과 쿠키 처리에 대한 자세한 내용은
+      <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 광고 정책</a> 및
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>에서 확인할 수 있습니다.</li>
+    <li>맞춤형 광고를 원하지 않으면 기기의 <b>설정 &gt; Google &gt; 광고</b>에서 광고 ID를 재설정하거나 삭제할 수 있으며,
+      광고를 끝까지 보지 않아도 기본 게임 이용에는 제한이 없습니다.</li>
+    <li>본 앱은 광고를 위해 이용자의 이름·연락처를 별도로 수집하거나 광고주에게 제공하지 않습니다.</li>
+  </ul>
+
+  <h2><span class="n">5</span>인앱 결제 (Google Play Billing)</h2>
+  <p>앱 내 상품 구매는 <b>Google Play 결제</b>를 통해 처리됩니다. 앱은 카드번호 등 결제 수단 정보를 받거나 저장하지 않으며,
+    환불·문의 확인을 위해 Google Play 주문번호와 복구 코드만 사용합니다.</p>
+
+  <h2><span class="n">6</span>데이터 보안 및 보관</h2>
+  <ul>
+    <li>클라우드 통신은 모두 HTTPS로 암호화됩니다.</li>
+    <li>클라우드에 저장된 진행 데이터는 위 3항의 삭제 요청 시까지 보관됩니다.</li>
+    <li>앱은 과도한 요청을 막고자 비정상 접근을 제한하는 보안 규칙을 적용하고 있습니다.</li>
+  </ul>
+
+  <h2><span class="n">7</span>아동의 개인정보</h2>
+  <p>본 앱은 만 13세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
+
+  <h2><span class="n">8</span>이용자의 권리 및 문의처</h2>
+  <p>개인정보 처리, 복구 코드로 저장된 데이터의 확인·삭제에 관한 요청이나 문의는
+    <a href="mailto:contact@opennoteworks.com">contact@opennoteworks.com</a>으로 보내 주세요. 요청이 확인되면 지체 없이 처리합니다.</p>
+
+  <h2><span class="n">9</span>방침의 변경</h2>
+  <p>이 방침이 바뀌면 이 페이지에 변경 내용과 시행일을 적어 공지합니다. 중대한 변경이 있는 경우 앱 업데이트나 스토어 등록정보를 통해 알립니다.</p>
+
+  <div class="box">
+    <p style="margin:0 0 6px"><b>사업자·운영 정보</b></p>
+    <p style="margin:0">운영: 필드노트(Opennoteworks) · 웹사이트: <a href="https://opennoteworks.com/">opennoteworks.com</a>
+      · 문의: <a href="mailto:contact@opennoteworks.com">contact@opennoteworks.com</a></p>
+    <p style="margin:6px 0 0">앱 이름: 스도쿠 · 패키지: <code>com.opennoteworks.sudoku</code> · 시행일: 2026-12-23</p>
+  </div>
+</article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 필드노트 · Field Note</span>
+    <span><a href="https://opennoteworks.com/apps/sudoku/privacy/">opennoteworks.com/apps/sudoku/privacy/</a></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"「스도쿠」 개인정보처리방침 — 필드노트","url":"https://opennoteworks.com/apps/sudoku/privacy/","description":"「스도쿠」 앱은 개인정보를 직접 수집하지 않으며, Google AdMob 광고 ID·쿠키 고지와 Firebase 익명 복구 코드 해시 저장 방식을 안내합니다.","inLanguage":"ko","dateModified":"2026-12-23"}</script>
+</body>
+</html>
