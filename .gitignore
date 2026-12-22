@@ -36,23 +36,11 @@ tox.ini
 *.xlsx
 *.log
 
+# --- 로컬 데이터베이스 ---
+*.db
+
 # --- 에디터/OS ---
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-
-# --- 판촉물 견적관리 앱 데이터 ---
-apps/promo-quote/data/
-*.db
-
-# --- 팀원 관리 앱 데이터 (인사정보: 커밋 금지) ---
-apps/team-manager/data/
-apps/team-manager/output/
-
-# --- 설비 가동율·프로세스 관리 앱 데이터 (로컬 DB: 커밋 금지) ---
-apps/equipment-oee/data/
-apps/equipment-oee/data/*.db
-
-# --- 스도쿠 Android: 실제 Firebase 설정 (로컬 전용: 커밋 금지) ---
-apps/sudoku-android/firebase/firebase-config.json
