@@ -1,0 +1,65 @@
+{
+ "g-tax-refund": {
+  "facts": [
+   [
+    "Who qualifies",
+    "Overseas visitors staying 183 consecutive days or less, including Hong Kong, Macau and Taiwan visitors"
+   ],
+   [
+    "Minimum spend",
+    "¥200 VAT-included at one registered store on the same day (lowered from ¥500 in April 2025)"
+   ],
+   [
+    "Refund rate",
+    "11% on 13% VAT goods · 8% on 9% VAT goods"
+   ],
+   [
+    "Agency fee",
+    "about 2% — net roughly 9% or 6%"
+   ],
+   [
+    "Payment",
+    "up to ¥20,000 cash or transfer · above ¥20,000 transfer only"
+   ],
+   [
+    "Exit deadline",
+    "ordinary refund 90 days · instant refund 28 days"
+   ],
+   [
+    "Customs check",
+    "under ¥10,000 random spot checks · ¥10,000 or more full inspection"
+   ]
+  ],
+  "check": [
+   "Original passport showing your last entry date",
+   "Store invoice (发票) issued to your passport",
+   "Refund application form or electronic service code",
+   "Goods unused and in their original packaging",
+   "Your own credit card for an instant refund (debit not accepted)",
+   "Customs verification done before the goods go into hold luggage"
+  ],
+  "tips": [
+   "Do the Customs check before you check the goods in as hold luggage. Once the bag is gone you cannot show the item.",
+   "Instant refund (即买即退) hands you the money at the shop, but the amount stays held on your credit card until Customs clears your exit. Leave within the 28-day deadline or the pre-authorization is charged back.",
+   "Ask at the till whether the shop is a registered Tax Free store and have the invoice (发票) issued to your passport — without it there is no refund."
+  ],
+  "faq": [
+   [
+    "Can I combine purchases from several stores?",
+    "No. The ¥200 minimum applies to one registered store on the same day; different stores or different days do not add up."
+   ],
+   [
+    "How is the refund paid out?",
+    "Up to ¥20,000 by RMB cash or bank or mobile transfer; above ¥20,000 by bank transfer only."
+   ],
+   [
+    "I took an instant refund in Xi'an but fly home from Shanghai — is that OK?",
+    "Yes. Since July 1, 2026 instant refunds are recognized at departure airports in other cities, with a unified 28-day exit window."
+   ],
+   [
+    "What is not eligible?",
+    "Food, used cosmetics, service fees and goods bought at Hainan offshore duty-free shops (离岛免税) are excluded from the refund."
+   ]
+  ]
+ }
+}
