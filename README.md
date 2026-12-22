@@ -15,7 +15,8 @@ work-automation/
 ├── pytest.ini                # pytest 설정 (src, apps/promo-quote, apps/grid-trader 를 import 경로에 추가)
 ├── apps/
 │   ├── promo-quote/          # 판촉물 업체용 견적관리 웹앱 (자세한 내용은 apps/promo-quote/README.md)
-│   └── grid-trader/          # 그리드 매매·백테스트 파이썬 프로그램 (자세한 내용은 apps/grid-trader/README.md)
+│   ├── grid-trader/          # 그리드 매매·백테스트 파이썬 프로그램 (자세한 내용은 apps/grid-trader/README.md)
+│   └── sudoku-android/       # 「스도쿠」 안드로이드 출시 준비 패키지 (Google Play APK/AAB 빌드·출시 가이드, apps/sudoku-android/README.md)
 ├── data/
 │   └── sample_sales.csv      # 예제 데이터
 ├── src/
@@ -84,6 +85,13 @@ python3 -m grid_trader trade --symbol 005930 --price 70000 --paper --once # 모�
 - 기본은 모의투자(`paper`), 실제 주문은 `--live` 를 명시해야만 동작
 
 자세한 사용법과 KIS 연동 설정은 [apps/grid-trader/README.md](apps/grid-trader/README.md)를 참고하세요.
+
+## 앱: 스도쿠 Android (`apps/sudoku-android`)
+
+「스도쿠」(패키지 `com.opennoteworks.sudoku`, v1.0.0)를 Google Play에 올리기 위한 Android 출시 준비 패키지입니다.
+웹 번들(`web/index.html`) + Android Gradle 셸 + AdMob·Firebase 설정 + 출시 가이드를 담고 있으며, 자세한 내용은 [apps/sudoku-android/README.md](apps/sudoku-android/README.md) 를 참고하세요.
+실제 API 키(`firebase/firebase-config.json`)는 `.gitignore` 로 제외되어 있고, 커밋된 `web/index.html` 은 빈 설정(`{}`) 상태입니다.
+Android 빌드 워크플로는 `apps/sudoku-android/ci/build-sudoku-android.yml` 에 보관되어 있습니다(저장소 루트 `.github/workflows/` 로 복사하면 GitHub Actions에서 자동 빌드).
 
 ## 로컬 실행 방법
 
