@@ -416,6 +416,7 @@ AREA_KO = {
     "sh-xujiahui": "상하이 · 쉬자후이", "sh-changning": "상하이 · 창닝",
     "sh-nanpu": "상하이 · 남황푸", "sh-nanhui": "상하이 · 푸동 남부",
     "sh-nanxiang": "상하이 · 난샹", "sh-xinchang": "상하이 · 신창",
+    "sh-putuo": "상하이 · 푸퉈", "sh-jiading": "상하이 · 자딩",
     "qd-oldtown": "칭다오 · 노성", "qd-badaguan": "칭다오 · 팔대관", "qd-east": "칭다오 · 5·4광장",
     "qd-laoshan": "칭다오 · 라오산", "qd-sibei": "칭다오 · 스베이·북부", "qd-huangdao": "칭다오 · 황다오",
     "qd-jiaodong": "칭다오 · 자오둥공항",
