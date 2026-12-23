@@ -1330,6 +1330,22 @@
         "시안 셴양공항(XIY) T5 국제선 출국 시에는 위탁수하물로 부치기 전에 먼저 '국제·홍콩·마카오·대만 출발(A) 입구(国际、港澳台出发A口)' 옆 세관 여객 서비스센터에서 여권 원본·영수증(发票)·환급 신청서(또는 서비스 코드)·미사용 실물 물품을 확인받아야 합니다. 출국 심사 후 보안 구역 안의 환급 대행 창구(산시성 대행: 중국은행)에서 환급금을 받거나 즉시 환급 사전 승인 해제를 마무리하세요. 안내가 필요하면 '请问国际出发A口旁的海关离境退税验核点怎么走？(국제 출발 A구 옆 세관 택스리펀드 확인처가 어디인가요?)'를 보여 주면 됩니다. 공항 문의: 029-96788."
       ],
       "page": "apps/china/xian-shanghai/guides/g-tax-refund/index.html"
+    },
+    {
+      "id": "g-cash-atm",
+      "lang": "ko",
+      "country": "cn",
+      "title": "중국·시안 위안화 환전과 ATM 현금 인출 — T5 환전소·중국은행, 1회 3,000위안 한도·현금 규정",
+      "og_title": "중국·시안 위안화 환전·ATM 현금 인출 — T5 환전소·중국은행·3,000위안 한도 | 필드노트",
+      "desc": "시안 셴양공항 T5 입국 플랫폼 금융존과 중국은행 지점에서 위안화 바꾸는 법, 해외카드 ATM 1회 3,000위안 한도와 20~30위안 수수료, DCC 거절, 2026년 2월 현금 거절 금지 규정과 2만 위안 반출 한도까지 정리했습니다.",
+      "tag": "FIELD NOTE · 중국 · 결제·환전",
+      "published": "2026-12-24",
+      "paras": [
+        "중국은 알리페이·위챗페이로 대부분 해결되지만, 휴대폰 배터리가 꺼지거나 결제가 막혔을 때를 대비한 소액 위안화 현금은 여전히 든든한 백업입니다. 시안 셴양공항(XIY) T5 도착층 1층의 산시성 입국 여객 종합 서비스 플랫폼(陕西入境旅客综合服务平台) 금융존은 2026년 6월 9일 문을 연 중국은행 환전 창구·외화 자동환전기·통역기가 한자리에 있는 곳으로, 입국 직후 소액을 바꾸기에 가장 빠릅니다. 공항 환전은 편한 대신 환율이 다소 불리하니 택시비와 첫 끼니 정도만 바꾸고, 큰 금액은 시내 중국은행 지점에서 바꾸세요.",
+        "중국 본토 ATM에서 해외 발급 카드로 한 번에 인출할 수 있는 한도는 중국은행 공식 안내 기준 3,000위안(2026년 1월)입니다. 비자·마스터카드·JCB·아메리칸익스프레스·유니언페이를 24시간 지원하고 일·연간 한도는 내 카드 발급사가 정합니다. 4대 국영은행 ATM 기기 수수료는 20~30위안 선으로 보고되지만(중국은행은 '발급사가 정한다'고 안내) 카드사 해외 이용·환전 수수료가 따로 붙습니다. 화면에 원화(KRW)로 청구할지 묻는 DCC 화면이 뜨면 반드시 거절(Decline Conversion)하고 위안화(CNY)로 결제하세요.",
+        "현금 규정도 2026년에 바뀌었습니다. 인민은행·발개위·금융감독총국 고시 2025년 제29호(2026년 2월 1일 시행)에 따라 대면 거래나 인력 수취를 하는 상점·식당·호텔·관광지 매표소는 위안화 현금 결제를 거절할 수 없고, 거절당하면 증빙을 남겨 현지 인민은행 지점(금융소비자 민원 12363)에 신고할 수 있습니다. 반대로 입출국 시 현금 한도는 엄격해 위안화는 1인 1회 20,000위안을 넘길 수 없고 외화 현금 $5,000 상당을 넘으면 세관 신고(적색 채널) 대상입니다. 출국 때 최근 입국 신고 기록 없이 $5,000~$10,000 상당을 가져가려면 은행에서 '휴대 외화출국허가증(携带证)'을 발급받아야 합니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-cash-atm/index.html"
     }
   ],
   "en-cn": [
@@ -2525,6 +2541,22 @@
         "At Xi'an Xianyang International Airport (XIY) Terminal 5, visit the Customs passenger service centre beside international/regional Departures A (国际、港澳台出发A口) before checking refundable items into hold luggage. Bring your passport, invoice (发票), refund form or electronic service code, and unused goods. After immigration, complete payout or pre-authorization release at the Bank of China refund counter inside the airside departure area. Show staff: '请问国际出发A口旁的海关离境退税验核点怎么走？' Airport hotline: 029-96788."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-tax-refund/index.html"
+    },
+    {
+      "id": "g-cash-atm",
+      "lang": "en",
+      "country": "cn",
+      "title": "Xi'an Cash, Currency Exchange & ATM Guide — T5 Exchange, ¥3,000 Limit, Fees & the ¥20,000 Cash Rule",
+      "og_title": "Xi'an Cash, Currency Exchange & ATM Guide — T5 Exchange, ¥3,000 Limit & Fees",
+      "desc": "Where to exchange money in Xi'an (the T5 arrivals service platform and Bank of China branches), foreign-card ATM withdrawals capped at ¥3,000 per transaction with reported ¥20–30 fees, how to decline DCC, the ¥20,000 cash carry limit, and China's February 2026 rule that in-person businesses cannot refuse cash.",
+      "tag": "FIELD NOTE · China · Money & Exchange",
+      "published": "2026-12-24",
+      "paras": [
+        "China runs on Alipay and WeChat Pay, but a few hundred yuan in cash is still a useful backup for a dead phone or a failed QR payment. On arrival at Xi'an Xianyang Airport (XIY) Terminal 5, the financial zone of the Shaanxi Inbound Service platform (陕西入境旅客综合服务平台) on Level 1 opened on 9 June 2026, with Bank of China counters, self-service currency exchange machines and interpretation devices. Airport exchange is convenient but the rate is less favourable, so change only enough for the taxi and first meal and use a Bank of China branch in the city for larger amounts.",
+        "Bank of China ATMs take foreign cards with a single-transaction limit of ¥3,000 (BOC, January 2026), and daily and annual limits are set by your card issuer. Guides report a ¥20–30 operator fee at the big four state banks, while BOC says the fee is set by the issuing bank, on top of your own bank's overseas withdrawal and currency fees. If the screen offers to charge you in KRW, decline the conversion (Decline Conversion) and pay in CNY. Carry around ¥300–500 in ¥10, ¥20 and ¥50 notes.",
+        "The rules changed in 2026: under PBOC/NDRC/NFRA Announcement [2025] No. 29 (effective 1 February 2026), shops, restaurants, hotels and ticket offices that take payment in person cannot refuse RMB cash, and a refusal can be reported to a local PBOC branch (hotline 12363). Customs limits stay strict: RMB cash is capped at ¥20,000 per person per entry or exit, foreign-currency cash over the US$5,000 equivalent must be declared on the red channel, and leaving with US$5,000–10,000 without an inbound declaration record needs a bank-issued carry permit."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-cash-atm/index.html"
     }
   ],
   "ko-jp": [

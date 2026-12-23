@@ -1,0 +1,70 @@
+{
+ "g-cash-atm": {
+  "facts": [
+   [
+    "Best first exchange",
+    "T5 Level 1 Shaanxi Inbound Service platform financial zone (Bank of China) · city Bank of China branches"
+   ],
+   [
+    "Foreign-card ATM limit",
+    "¥3,000 per withdrawal (Bank of China, Jan 2026) · daily limit set by your card issuer"
+   ],
+   [
+    "ATM operator fee",
+    "reported ¥20–30 at the big four state banks · BOC says the fee is set by the issuing bank"
+   ],
+   [
+    "DCC",
+    "decline home-currency conversion · pay in CNY"
+   ],
+   [
+    "Cash to carry",
+    "¥300–500 in ¥10 / ¥20 / ¥50 notes"
+   ],
+   [
+    "RMB cash limit",
+    "¥20,000 per person per entry or exit"
+   ],
+   [
+    "Foreign cash",
+    "declare above US$5,000 equivalent on the red channel"
+   ],
+   [
+    "Cash refusal",
+    "banned at in-person businesses since 1 February 2026"
+   ]
+  ],
+  "check": [
+   "Original passport — needed at bank and exchange counters",
+   "Debit card with overseas ATM withdrawals enabled (check your bank's daily limit)",
+   "¥300–500 in small notes as a backup",
+   "Bank of China 95566 hotline saved, plus branch names in Chinese",
+   "Know the customs limits: ¥20,000 RMB and US$5,000 equivalent in foreign cash"
+  ],
+  "tips": [
+   "At the ATM, decline 'charge in KRW' (DCC) and pay in CNY — the screen often asks at the very end.",
+   "Use a debit card rather than a credit card: cash advances add a fee and interest from day one.",
+   "Use ATMs inside an open bank branch where possible — if the machine keeps your card, staff can help (or call 95566).",
+   "Since 1 February 2026 a shop or ticket office that takes payment in person cannot refuse RMB cash. Show '人民币是法定货币，按规定不能拒收现金。' and keep a receipt if they refuse.",
+   "You cannot carry more than ¥20,000 in or out of China. Foreign cash over US$5,000 equivalent must be declared on the red channel."
+  ],
+  "faq": [
+   [
+    "Can I just use Alipay or WeChat Pay instead of cash?",
+    "Yes — a foreign card linked to Alipay or WeChat Pay covers almost everything in Xi'an. Keep a few hundred yuan as backup for a dead phone, app errors or tiny stalls."
+   ],
+   [
+    "Which bank should I exchange at in Xi'an?",
+    "Bank of China handles the widest range of currencies (23 in Shaanxi) and has a branch on Nandajie near the Bell Tower (钟楼支行, 029-87271603). Call 95566 first — some counters do not handle foreign exchange at weekends."
+   ],
+   [
+    "The ATM says my transaction failed. What now?",
+    "Try a smaller amount such as ¥2,000, confirm your card allows overseas ATM withdrawals, and look for a machine with your card logo inside an open branch."
+   ],
+   [
+    "How much cash can I bring into or take out of China?",
+    "RMB cash is limited to ¥20,000 per person per crossing. Foreign currency above the US$5,000 equivalent must be declared at Customs; leaving with US$5,000–10,000 without an inbound record needs a bank-issued carry permit."
+   ]
+  ]
+ }
+}
