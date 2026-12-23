@@ -32,8 +32,8 @@ ADS_CLIENT = "ca-pub-6474545957773014"
 # 2026-12-17 통합: 본체는 언어당 한 페이지(/apps/global/, /en/apps/global/)이고 두 나라 데이터를
 # 모두 담는다. 그래서 (주소, 언어, 기본 나라, 중국 장소, 일본 장소, 가이드 하한)으로 적는다.
 HUBS = [
-    ("apps/global", "ko", "cn", 589, 1008, 91),
-    ("en/apps/global", "en", "cn", 589, 1008, 91),
+    ("apps/global", "ko", "cn", 619, 1008, 91),
+    ("en/apps/global", "en", "cn", 619, 1008, 91),
 ]
 # 통합 전 주소 — 이제 가벼운 리다이렉트 표지판만 있어야 한다
 REDIRECTS = [
@@ -268,7 +268,7 @@ def check_mini() -> None:
         jp = json.loads(read(ROOT / "assets" / "hub" / "data" / "ko-jp.json"))
         eq("D 미니앱 제목", re.search(r"<title>(.*?)</title>", s, re.S).group(1),
            f"중국·일본 여행·출장 허브 — {len(cn['places'])+len(jp['places'])}곳 · 가이드 {len(cn['guides'])+len(jp['guides'])}편")
-        eq("D 미니앱 중국 장소", len(embedded(s, "hub-data")["places"]), 589)
+        eq("D 미니앱 중국 장소", len(embedded(s, "hub-data")["places"]), 619)
         eq("D 미니앱 중국 가이드", len(embedded(s, "hub-data")["guides"]), len(cn["guides"]))
         eq("D 미니앱 일본 장소", len(embedded(s, "hub-data-2")["places"]), 1008)
         eq("D 미니앱 일본 가이드", len(embedded(s, "hub-data-2")["guides"]), len(jp["guides"]))
