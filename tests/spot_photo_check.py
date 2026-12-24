@@ -17,7 +17,7 @@
     나머지(접촉판 없는 1:1 포함)는 자리 표시 상자를 보여 준다.
 
 확인하는 것
-  ① 데이터: 중국 692곳 중 1:1 사진 308곳, 가고시마 1,008곳 중 1:1 사진 244곳.
+  ① 데이터: 중국 717곳 중 1:1 사진 313곳, 가고시마 1,008곳 중 1:1 사진 244곳.
      사진표에는 source == "1:1"만 있고, 파일이 있으며 출처·라이선스·원본 주소가 있다.
      사진 없는 곳에는 img 관련 필드가 없고, 사진 폴더에 1:1 외 파일이 남아 있지 않다.
   ② 한·영 페이지 390px·1280px: 1:1 사진 있는 곳은 img 실제 로드(complete && naturalWidth>0),
@@ -61,8 +61,8 @@ IMG_CN = ROOT / "assets" / "hub" / "img" / "places" / "cn"
 MINI_IMG = WORK / "mini-apps" / "global-hub" / "img" / "places" / "kg"
 SHOTS = ROOT / "reports" / "spot-photos"
 
-N_JP, N_CN = 1008, 692
-N_PHOTO_JP, N_PHOTO_CN = 244, 308
+N_JP, N_CN = 1008, 717
+N_PHOTO_JP, N_PHOTO_CN = 244, 313
 
 WITH_PHOTO = "senganen"        # 1:1 사진 있음 (센간엔 정원) · 미니앱 접촉판도 있음
 NO_PHOTO = "tamatebako"        # 1:1 사진 없음 (예전 권역 대표 사진) → 사진 영역 없음
