@@ -1,0 +1,84 @@
+{
+ "g-hotel-checkin": {
+  "facts": [
+   [
+    "Foreign guests",
+    "no special licence — the July 2024 seven-ministry notice bars refusal on qualification grounds"
+   ],
+   [
+    "Accommodation registration",
+    "hotel does it free within 24 h · original passport for every adult"
+   ],
+   [
+    "Check-in / check-out",
+    "usually after 14:00 / before 12:00 (some 15:00 / 14:00)"
+   ],
+   [
+    "Deposit in Xi'an five-stars",
+    "¥500 per night or per room (Dec 2026) · refund same day to 14 days"
+   ],
+   [
+    "Foreign-card pre-authorisation",
+    "a hold, not a charge · typically 3–10 business days to release"
+   ],
+   [
+    "Breakfast",
+    "buffet 06:30–10:00 weekdays, to 10:30 weekends · ¥88–198 if not included"
+   ],
+   [
+    "Fapiao",
+    "ask at check-out · Chinese company name + 18-digit tax number"
+   ],
+   [
+    "Non-hotel stays",
+    "register within 24 h · online nationwide since 21 September 2026"
+   ],
+   [
+    "Hotline",
+    "12367 (+86 12367), 24/7 · Korean through an interpreter"
+   ]
+  ],
+  "check": [
+   "Original passport for every adult (and child) staying in the room — copies and phone photos are not accepted",
+   "Entry record or visa and permitted stay inside the passport",
+   "Booking confirmation and number; English name matching the passport",
+   "Company's registered Chinese name and 18-digit tax number, if you need a fapiao",
+   "A card with headroom for the deposit (often ¥500 per night), or Alipay/WeChat Pay/cash",
+   "Hotel's Chinese name and address saved offline"
+  ],
+  "tips": [
+   "A 'no foreign-related qualification' refusal is not valid: ask for the duty manager, mention the July 2024 notice, and call 12367 — operators can explain the rule to the hotel in Chinese.",
+   "Never leave your passport overnight as a deposit; watch the scan and take it back at the desk.",
+   "Foreign-card pre-authorisation is a hold; release usually takes 3–10 business days, and the hotel's refund period is a separate clock.",
+   "Check-out is usually 12:00, but some Xi'an hotels allow 14:00. Ask for a late check-out at check-in, not at noon on the last day.",
+   "Ask for the fapiao at check-out with the Chinese company name and tax number — many hotels will not issue it after you leave.",
+   "If you stay at a friend's home or a rented flat, you or your host must register within 24 hours; since 21 September 2026 this can be done online via the NIA 12367 app or mini-programs."
+  ],
+  "faq": [
+   [
+    "Can a hotel with no 'foreign-related qualification' refuse me?",
+    "No. There is no licence that only permits certain hotels to take foreigners; the 1 July 2024 seven-ministry notice bars qualification-based refusals and 'no foreigners' notices. A small guesthouse may still hesitate because its staff have never registered a passport — ask the reason, call 12367 for help, or move to another property."
+   ],
+   [
+    "Can I check in with a passport copy or a phone photo?",
+    "No. The hotel verifies your identity with the original passport and registers it. Every adult in the room needs their own original passport, and children staying in the room are registered too. Keep copies only as a backup."
+   ],
+   [
+    "How much is the deposit?",
+    "There is no national figure; the hotel sets it. In December 2026 Xi'an five-star hotels mostly take ¥500 per night or per room, refunded from the day of check-out to within 14 days. Mid-range hotels ask about ¥300–500 and budget hotels ¥100–300; prepaid bookings may have it reduced or waived. Check 'deposit rule' on the booking page."
+   ],
+   [
+    "Do I have to register my hotel stay myself?",
+    "No. At a hotel the front desk scans your passport and reports the stay to the police within 24 hours, so you only show your passport. Only non-hotel stays — a friend's home, a rented flat or a guesthouse — require you or your host to register within 24 hours (online nationwide since 21 September 2026)."
+   ],
+   [
+    "Can I get a fapiao after leaving the hotel?",
+    "Some hotels will issue one later by app or email, but many refuse or make it complicated once you have left. Ask at check-out with the company's Chinese name and tax number; an e-fapiao can be sent by WeChat or email on the spot."
+   ],
+   [
+    "Check-out is 12:00 — can I leave my luggage until an afternoon flight?",
+    "Most hotels store bags free after check-out. Confirm the opening hours and procedure at the front desk, and keep your passport, cash and valuables with you."
+   ]
+  ]
+ }
+}
