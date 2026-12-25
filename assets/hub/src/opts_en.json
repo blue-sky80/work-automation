@@ -262,7 +262,9 @@
    "화랑·골목 산책 입장 무료": "Free entry (gallery alley walk)",
    "화석루(花石楼) 구역 남쪽": "South of Huashilou villa",
    "화엄사 같은 노선": "Same route as Huayan Temple",
-   "화청궁 입장권": "Huaqing Palace admission"
+   "화청궁 입장권": "Huaqing Palace admission",
+   "입장+왕복 배편 성인(시범운영)": "Ferry + entry, adult (trial)",
+   "열차 승차권": "Train ticket"
   },
   "notes": {
    "04:00~18:00 · 없음": "04:00–18:00 · none",
@@ -682,7 +684,26 @@
    "훈육·량피·꿀떡": "Smoked meat, liangpi, honey cake",
    "훙차오→쑤저우 2등석 편도 ¥40 내외 · 25분": "Hongqiao to Suzhou, 2nd class about ¥40 one way · 25 min",
    "훙차오→항저우둥 편도 ¥73 내외 · 45~60분": "Hongqiao to Hangzhou East about ¥73 one way · 45–60 min",
-   "훠궈·중식당 다수": "Hotpot and Chinese restaurants"
+   "훠궈·중식당 다수": "Hotpot and Chinese restaurants",
+   "08:00~21:00 · 없음": "08:00–21:00 · none",
+   "10:20~17:30(동계) · 예약제": "10:20–17:30 (winter) · booking required",
+   "08:00~17:00(산불예방기간 15:30 매표마감) · 없음": "08:00–17:00 (ticket sales close 15:30 in fire season) · none",
+   "보수공사 휴관(2026-05~) · 없음": "Closed for restoration (from May 2026) · none",
+   "운행 중단(2025-10-28~2027-06-30)": "Suspended (Oct 28, 2025 – Jun 30, 2027)",
+   "09:00~16:30(16:00 입장마감) · 월요일": "09:00–16:30 (last entry 16:00) · Mondays",
+   "09:00~16:30(동계) · 월요일": "09:00–16:30 (winter) · Mondays",
+   "08:00~17:00(16:30 입장마감) · 없음": "08:00–17:00 (last entry 16:30) · none",
+   "09:30~21:00 · 월요일": "09:30–21:00 · Mondays",
+   "09:30~16:30 · 없음": "09:30–16:30 · none",
+   "09:00~17:30 · 월요일": "09:00–17:30 · Mondays",
+   "08:00~17:00(동계) · 없음": "08:00–17:00 (winter) · none",
+   "09:00~20:00 · 없음": "09:00–20:00 · none",
+   "09:00~21:00 · 없음": "09:00–21:00 · none",
+   "08:30~16:00 · 없음": "08:30–16:00 · none",
+   "08:00~17:30(동계 11~4월) · 없음": "08:00–17:30 (winter Nov–Apr) · none",
+   "08:00~17:00(5~10월) · 없음": "08:00–17:00 (May–Oct) · none",
+   "08:00~16:30(동계) · 없음": "08:00–16:30 (winter) · none",
+   "09:00~16:30(동계) · 없음": "09:00–16:30 (winter) · none"
   }
  },
  "jp": {
