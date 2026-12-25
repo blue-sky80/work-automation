@@ -1362,6 +1362,22 @@
         "조식 뷔페는 대개 평일 06:30~10:00·주말 10:30까지이고 미포함 시 1인 88~198위안입니다. 출장이라면 체크아웃 때 회사 중국어 명칭과 税号로 发票를 받으세요. 호텔 외 숙박(친구 집·임대 아파트·민박)은 24시간 안에 본인 또는 留宿人이 등록해야 하며, 2026년 9월 21일부터는 국가이민관리국 웹사이트·'移民局12367' 앱·미니프로그램으로 온라인 등록이 가능합니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-hotel-checkin/index.html"
+    },
+    {
+      "id": "g-fapiao",
+      "lang": "ko",
+      "country": "cn",
+      "title": "중국 发票(파오) 받는 법 — 식당·택시·기차·항공·호텔 영수증과 税号·전자发票",
+      "og_title": "중국 发票(파오) 받는 법 — 식당·택시·기차·항공·호텔 영수증과 税号·전자发票 | 필드노트",
+      "desc": "중국 发票(파오)는 영수증이 아니라 세금계산서입니다. 数电发票(2024년 12월 전국 시행)·增值税普通发票·专用发票 구분, 개인·중국 기업·한국 기업의 抬头와 税号, 식당·호텔·택시·디디·12306 기차·항공·병원에서 받는 방법, 진위 확인(查验)·红冲 换开·12366 신고까지 2026년 12월 기준으로 정리했습니다.",
+      "tag": "FIELD NOTE · 중국 · 생활·비즈니스",
+      "published": "2026-12-26",
+      "paras": [
+        "중국에서 '영수증'을 달라고 하면 나오는 것이 发票(파오)입니다. 小票(계산서)나 카드 전표와 달리 发票는 세무당국이 승인한 공식 세금계산서이고, 《发票管理办法》 제3조는 전자发票와 종이发票에 같은 법적 효력을 인정합니다(2026년 1월 1일 시행 《增值税法》 제34조도 같습니다). 2024년 12월 1일부터 전면 디지털 数电发票가 전국에서 시행되어, 20자리 번호와 PDF·OFD·XML 파일, 이메일·QR·다운로드 전달이 기본이 되었습니다.",
+        "개인(외국인 포함)은 抬头에 여권 이름을 그대로 적으면 되고 税号는 필요 없습니다(2017년 16호 공고는 중국 기업에만 적용). 중국 현지 법인·거래처 비용이라면 중국어 정식 명칭과 18자리 통일사회신용코드(税号)를, 한국 기업 경비라면 税号 없이 회사명으로 普通发票를 받으면 됩니다. 식당·호텔 6%, 여객운송 9% 등 세율(소규모는 1~3% 감면)이 표시됩니다.",
+        "장소마다 받는 창구가 다릅니다. 식당은 계산대 QR(扫码开票), 호텔은 체크아웃 때 프런트, 택시는 미터기 机打发票 또는 차내 '智慧码', 디디는 앱 '钱包 → 票据', 고속철은 12306에서 180일 안에, 국내선 항공은 항공사 앱에서 180일 안에 받습니다. 거절하면 12366에 신고하면 되고, 抬头를 잘못 적었으면 数电发票는 作废 대신 红字发票로 红冲한 뒤 다시 발급받습니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-fapiao/index.html"
     }
   ],
   "en-cn": [
@@ -2589,6 +2605,22 @@
         "Business travellers should ask for a fapiao at check-out, with the company's registered Chinese name and 18-digit tax number. Online-prepaid bookings may be invoiced by the platform rather than the hotel, so confirm who issues it. If you stay outside a hotel — a friend's flat, a rented apartment or an unregistered guesthouse — you or your host must register the address with the police within 24 hours; since 21 September 2026 this can be done nationwide online via the NIA website, the '移民局12367' app or its WeChat and Alipay mini-programs. If a desk says it cannot take you, ask for the duty manager, mention the 2024 notice, and call 12367 (24/7, with Korean interpretation)."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-hotel-checkin/index.html"
+    },
+    {
+      "id": "g-fapiao",
+      "lang": "en",
+      "country": "cn",
+      "title": "China Fapiao (发票) Guide — Receipts for Meals, Taxis, Trains, Flights & Hotels, Tax Number and E-Invoices",
+      "og_title": "China Fapiao Guide — Receipts for Meals, Taxis, Trains, Flights & Hotels",
+      "desc": "What a fapiao (发票) is and how to get one in China as of December 2026: nationwide e-fapiao (数电发票), when a tax number (税号) is needed for individuals, Chinese companies and Korean companies, how to collect invoices for meals, hotels, taxis, DiDi, 12306 trains, domestic flights and hospitals, how to verify one online, and what to do if a shop refuses (12366).",
+      "tag": "FIELD NOTE · China · Living & Business",
+      "published": "2026-12-26",
+      "paras": [
+        "In China the receipt you need for an expense claim is a fapiao (发票) — not a till slip (小票) or a card receipt. The Invoice Administration Measures put electronic and paper invoices on the same legal footing, and the VAT Law in force from 1 January 2026 says the same. Since 1 December 2024 fully digital invoices (数电发票) have been rolled out nationwide: a single 20-digit-numbered document, delivered as PDF, OFD or XML by e-mail, QR code or download.",
+        "Individuals, foreigners included, give only their name as the buyer (抬头) — no tax number and no ID number (the 2017 No. 16 notice applies to Chinese enterprises). For a Chinese company or partner give its full Chinese name and 18-digit Unified Social Credit Code (税号); for a Korean company no 税号 is needed and an ordinary invoice (普通发票) with the company name is enough. Rates shown on the invoice run 6% for restaurants and hotels and 9% for passenger transport, or 1–3% for small-scale taxpayers.",
+        "Each place issues invoices at its own counter: restaurants at the till or by QR code (扫码开票), hotels at check-out, taxis from the meter or the in-car 智慧码, DiDi in the app under 钱包 → 票据, high-speed trains in 12306 within 180 days, and domestic flights through the airline within 180 days. A refusal can be reported to 12366; a wrong buyer name is fixed not by voiding the invoice but by a red-letter invoice (红冲) and reissue."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-fapiao/index.html"
     }
   ],
   "ko-jp": [

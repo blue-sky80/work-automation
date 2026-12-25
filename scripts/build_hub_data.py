@@ -514,6 +514,7 @@ GUIDE_CAT_BY_ID = {
     "sh-g-pvg": "airport", "sh-g-rail": "transport", "sh-g-stay": "stay", "sh-g-taxi": "transport",
     "sh-g-work": "business",
     "g-entry": "airport", "g-rail": "transport", "g-wechat-book": "sight", "g-banquet": "business",
+    "g-fapiao": "business",
     "g-taxi": "transport", "g-bmy-tips": "sight", "g-pay-limit": "money",
     "g-budget": "money", "g-car": "transport", "g-ibusuki": "onsen", "g-onsen": "onsen",
     "g-sakura": "sight", "g-shiden": "transport", "g-volcano": "safety", "g-yakushima": "plan",

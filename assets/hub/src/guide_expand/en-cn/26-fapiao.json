@@ -1,0 +1,97 @@
+{
+ "g-fapiao": {
+  "facts": [
+   [
+    "A fapiao is",
+    "the official tax invoice — a till slip (小票), 收据 or order number cannot replace it"
+   ],
+   [
+    "E-fapiao (数电发票)",
+    "nationwide since 1 Dec 2024 · one digital copy · same effect as paper · PDF/OFD/XML"
+   ],
+   [
+    "Invoice number",
+    "20 digits: year (2) · province (2) · channel (1) · sequence (15)"
+   ],
+   [
+    "Individual buyer",
+    "name only — no 税号, no ID number (2017 No. 16 notice)"
+   ],
+   [
+    "Chinese company buyer",
+    "full Chinese name + 18-digit Unified Social Credit Code (税号)"
+   ],
+   [
+    "Korean company buyer",
+    "company name, no 税号 — foreign enterprises are outside the 2017 No. 16 notice"
+   ],
+   [
+    "VAT rates shown",
+    "restaurants & hotels 6%, passenger transport 9% (general); small-scale 3% → 1% until 31 Dec 2027"
+   ],
+   [
+    "Verify an invoice",
+    "inv-veri.chinatax.gov.cn — last 5 years, 5 checks per invoice per day"
+   ],
+   [
+    "Ask for one later",
+    "no legal deadline (a new year is no excuse) · trains & flights 180 days · 12306 reissue ×3"
+   ],
+   [
+    "If refused",
+    "12366 tax hotline or 12345 — a coupon or discount is no excuse"
+   ]
+  ],
+  "check": [
+   "Buyer name exactly as you want it — passport name for an individual, full Chinese name + 18-digit 税号 for a Chinese company",
+   "Company name saved in a phone note (show the screen, don't say it aloud)",
+   "QR code on the till slip, or the counter, for 扫码开票",
+   "12306 app logged in with your passport, for a rail e-invoice within 180 days",
+   "Airline app or booking agent for a domestic-flight itinerary e-invoice within 180 days",
+   "Hotel front desk at check-out — many hotels will not issue a fapiao after you leave"
+  ],
+  "tips": [
+   "A till slip (小票) or WeChat Pay voucher is not a fapiao: the merchant must still issue one.",
+   "An e-fapiao cannot be voided — if the buyer name is wrong ask for 红冲重开 (red-letter reversal and reissue) before you leave the counter.",
+   "Xi'an company-owned taxis issue an e-invoice through the in-car 智慧码 or the 出租车智慧出行 mini-program; otherwise ask the driver 师傅，请开发票 for the meter printout.",
+   "DiDi invoices are described as 客运服务费; vouchers, tolls, parking and expressway fees are not included, and several rides can be combined into one invoice.",
+   "International flights and Hong Kong, Macau and Taiwan routes are not eligible for the air itinerary e-invoice — only domestic Chinese flights are.",
+   "The 行程信息提示单 from a 12306 ticket machine is journey information, not an expense document; the invoice is the 电子发票（铁路电子客票）.",
+   "The invoice checking platform accepts invoices from the last 5 years, up to 5 checks per invoice per day, including those issued that same day."
+  ],
+  "faq": [
+   [
+    "Can a foreign individual get a fapiao?",
+    "Yes. An individual gives only a name for the buyer name; no passport number and no tax number are required. The 2017 No. 16 notice that requires a tax number applies to Chinese enterprises only."
+   ],
+   [
+    "I have no Chinese tax number — can they still issue one?",
+    "Yes. Individuals and foreign companies can take an ordinary invoice (普通发票) without a 税号. An 18-digit Unified Social Credit Code is needed only for a company or sole proprietorship registered in China."
+   ],
+   [
+    "Is a till slip or card receipt enough for an expense claim?",
+    "For Chinese tax purposes the invoice is the official proof and a till slip or 收据 cannot replace it. For a Korean employer, card statements and local receipts are often accepted for overseas travel — check with your finance team first."
+   ],
+   [
+    "How do I verify a fapiao?",
+    "Use the national invoice checking platform at inv-veri.chinatax.gov.cn with the invoice number, issue date and amount. It covers invoices from the last 5 years, up to 5 checks per invoice per day, including e-fapiao, rail e-tickets and air itinerary e-invoices."
+   ],
+   [
+    "Can I get the fapiao days later or next year?",
+    "There is no legal deadline for asking and a change of year is not a valid refusal. Trains and flights must be claimed within 180 days and 12306 allows 3 reissues, so take it on the day you pay."
+   ],
+   [
+    "The buyer name is wrong — can it be corrected?",
+    "An e-fapiao cannot be voided; the seller issues a red-letter invoice (红冲) and then a new one. If the buyer has not confirmed it, the seller can reverse it directly; if it has, the confirmation form must be confirmed within 72 hours. Ask for 红冲重开 at the counter."
+   ],
+   [
+    "A shop refuses a fapiao or asks me to pay extra tax.",
+    "Issuing is the shop's duty and a discount or coupon is no excuse. Report it to 12366 (tax service hotline) or 12345. Charging extra to issue an invoice is also against the rules."
+   ],
+   [
+    "What is on a DiDi or taxi invoice?",
+    "A DiDi e-invoice is described as 客运服务费 (passenger transport service) and excludes vouchers, tolls, parking and expressway fees. In Xi'an a street-hail taxi gives a meter printout (机打发票) or an e-invoice through the in-car 智慧码."
+   ]
+  ]
+ }
+}
