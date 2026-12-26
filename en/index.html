@@ -117,6 +117,9 @@ ol.pillars p b{color:var(--ink)}
 .whole .sum{margin:6px 0 12px; padding:10px 12px; border:1px solid var(--line); border-radius:11px; background:var(--card2);
   font-size:12.5px; color:var(--ink2)}
 .whole .sum b{color:var(--red2)}
+.whole .sum.gsum{display:flex; flex-wrap:wrap; gap:3px 10px; align-items:center; margin-top:-6px}
+.gsum i{display:inline-block; width:9px; height:9px; border-radius:999px; margin-right:4px; vertical-align:-1px}
+.gsum > span{white-space:nowrap}
 
 /* city characters */
 section.cities{margin-top:22px; padding:18px 16px 16px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
@@ -340,6 +343,7 @@ ul.edit-list b{color:var(--ink)}
 
     <p class="sum">In one line — <b>1,742 places = Xi'an 326 + Shanghai 174 + Qingdao 138 + Yantai 96 + Kagoshima 1,008</b>, <b>100 guides</b>,
       and <b>6 tools</b> (01 money &amp; currency / 02 checklist / 03 Guides &amp; FAQ / 04 tickets / 05 course planner / 06 route map).</p>
+    <p class="sum gsum" id="group-sum">By type — <span><i style="background:#2563EB"></i>Attractions <b>1,151</b></span> · <span><i style="background:#EA580C"></i>Food &amp; Cafe <b>465</b></span> · <span><i style="background:#9333EA"></i>Shopping <b>16</b></span> · <span><i style="background:#0D9488"></i>Stay <b>91</b></span> · <span><i style="background:#475569"></i>Transit <b>19</b></span> (1,742 places)</p>
   </section>
 
   <section class="edit" aria-labelledby="edit-h">

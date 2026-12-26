@@ -29,6 +29,10 @@ PAGES = [("ko", "index.html"), ("ko", "apps/index.html"), ("en", "en/index.html"
 CITY_KEYS = ["xian", "sh", "qd", "yt"]
 CITY_MARK = {"xian": "r=xian", "sh": "r=sh", "qd": "r=qd", "yt": "r=yt", "kg": "kagoshima"}
 NUM = r"[\d,]+"
+# 2026-12-26: 5대 상위 카테고리 — key, 한국어, English, 지도 핀 기본 색 (build_hub_data.GROUPS 와 같은 값)
+GROUPS = [("spot", "명소", "Attractions", "#2563EB"), ("food", "식당·카페", "Food & Cafe", "#EA580C"),
+          ("shop", "쇼핑", "Shopping", "#9333EA"), ("stay", "숙소", "Stay", "#0D9488"),
+          ("transit", "교통", "Transit", "#475569")]
 
 
 def n(v: int) -> str:
@@ -43,6 +47,10 @@ def counts() -> dict:
          "guides": len(cn["guides"]) + len(jp["guides"]),
          "cn_guides": len(cn["guides"]), "jp_guides": len(jp["guides"])}
     c["total"] = c["cn"] + c["jp"]
+    c["group"] = {k: 0 for k, *_ in GROUPS}
+    for p in cn["places"] + jp["places"]:
+        if p.get("group") in c["group"]:
+            c["group"][p["group"]] += 1
     for key in CITY_KEYS:
         c[key] = sum(1 for p in cn["places"] if p.get("city") == key)
         c[key + "_g"] = sum(1 for g in cn["guides"] if g.get("city") == key)
@@ -113,6 +121,24 @@ def fix_nums_rows(text: str, c: dict, lang: str) -> str:
         return f'<div class="nums"><span>{n(places)}{unit}</span><span>가이드 {guides}{gunit}</span>' \
             if lang == "ko" else \
             f'<div class="nums"><span>{n(places)}{unit}</span><span>{guides}{gunit}</span>'
+
+    return pat.sub(one, text)
+
+
+# ---------------------------------------------------------------- 유형별 구성 줄
+def fix_group_sum(text: str, c: dict, lang: str) -> str:
+    """대문 합계 줄 바로 아래의 ‘유형별 구성 — 명소 ○ · 식당·카페 ○ · 쇼핑 ○ · 숙소 ○ · 교통 ○’ 줄을
+    데이터(groups)에서 다시 쓴다. id가 붙은 줄만 건드리므로 다른 페이지는 그대로다."""
+    pat = re.compile(r'<p class="sum gsum" id="group-sum">.*?</p>', re.S)
+
+    def one(m):
+        parts = []
+        for k, ko, en, col in GROUPS:
+            nm = ko if lang == "ko" else en.replace("&", "&amp;")
+            parts.append(f'<span><i style="background:{col}"></i>{nm} <b>{n(c["group"][k])}</b></span>')
+        head = "유형별 구성 — " if lang == "ko" else "By type — "
+        tail = f' ({n(c["total"])}곳)' if lang == "ko" else f' ({n(c["total"])} places)'
+        return f'<p class="sum gsum" id="group-sum">{head}' + " · ".join(parts) + tail + "</p>"
 
     return pat.sub(one, text)
 
@@ -273,6 +299,7 @@ def sync_page(path: Path, lang: str, c: dict, check: bool) -> list[str]:
     text = path.read_text(encoding="utf-8")
     new = fix_cards(text, c, lang)
     new = fix_nums_rows(new, c, lang)
+    new = fix_group_sum(new, c, lang)
     # 대문에는 반대 언어의 JSON-LD 설명도 들어 있어, 두 언어 규칙을 모두 적용한다
     for pat, fn in rules_ko(c) + rules_en(c):
         new = pat.sub(fn, new)
@@ -309,6 +336,7 @@ def main(argv=None) -> int:
           f"(중국 {c['cn_guides']}·일본 {c['jp_guides']})")
     print(f"시안 {c['xian']}({c['xian_g']}편) · 상하이 {c['sh']}({c['sh_g']}) · 칭다오 {c['qd']}({c['qd_g']})"
           f" · 옌타이 {c['yt']}({c['yt_g']}) · 가고시마 {c['kg']}({c['kg_g']})")
+    print("유형별 구성: " + " · ".join(f"{ko} {c['group'][k]}" for k, ko, en, col in GROUPS))
     print("고친 파일: " + ", ".join(changed) if changed else "고칠 곳 없음(이미 데이터와 일치)")
     if problems:
         print(f"\n확인 필요 {len(problems)}건 — 실제 값과 다른 수치가 남아 있습니다:")

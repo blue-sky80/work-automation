@@ -466,8 +466,94 @@ CAT_JP = [
     ("food", "식당·맛집", "Food & Dining", "🍽️"),
     ("cafe", "카페·골목", "Cafés & Alleys", "☕"),
     ("stay", "숙소·호텔", "Stays & Hotels", "🏨"),
-    ("move", "교통·체험", "Transport & experiences", "⛴"),
+    # 2026-12-26: 5대 상위 그룹 도입 — '교통·체험'에 섞여 있던 체험·레저(수족관·동물원·낚시공원·SUP·
+    # 글라스보트 등)와 쇼핑몰·백화점을 제자리 세부 분류로 나누고, move는 진짜 교통 거점만 남긴다.
+    ("experience", "체험·레저", "Experiences & leisure", "🎟"),
+    ("shop", "쇼핑·기념품", "Shopping & souvenirs", "🛍"),
+    ("move", "교통·거점", "Transport & hubs", "⛴"),
 ]
+
+
+# ---------------------------------------------------------------- 5 top groups (2026-12-26)
+# 동만 님 승인(2026-12-26, #28661·#28668·#28675): 중국·일본 1,742곳을 목적별 다섯 상위 그룹으로
+# 통일한다. 세부 cat 은 그대로 두어 기존 필터·아이콘·추천을 유지하고, 각 장소에 group 값을
+# 하나씩 붙인다. 색은 지도 핀의 기본 색(그룹을 고르면 그 색의 점이 범례 역할도 한다).
+GROUPS = [
+    ("spot", "명소", "Attractions", "#2563EB"),
+    ("food", "식당·카페", "Food & Cafe", "#EA580C"),
+    ("shop", "쇼핑", "Shopping", "#9333EA"),
+    ("stay", "숙소", "Stay", "#0D9488"),
+    ("transit", "교통", "Transit", "#475569"),
+]
+CN_GROUP_BY_CAT = {
+    "heritage": "spot", "museum": "spot", "temple": "spot", "nature": "spot", "park": "spot",
+    "show": "spot", "art": "spot", "outer": "spot", "theme": "spot",
+    "cafe": "food", "food": "food", "stay": "stay", "move": "transit",
+}
+# 중국 market 29곳 — 하나하나 실제 성격을 읽고 분류(2026-12-26). 전부 이 표에 있어야 한다.
+CN_MARKET_GROUP = {
+    # 먹자골목·야시장·아침시장 — 먹는 곳
+    "yongxingfang": "food", "dxj": "food", "xa-huimin": "food", "xa-sajinqiao": "food",
+    "xa-xiaonanmen": "food", "xa-damaishi": "food", "xa-weiqu": "food",
+    "xa-dongcangmen": "food", "xa-dongmen-zaoshi": "food", "qd-haipohe": "food",
+    "qd-beer-street": "food",
+    # 시장·골동품·서예·상업/문화 거리 — 사고 거니는 곳
+    "laocaichang": "shop", "xicang": "shop", "sh-nanjinglu": "shop", "xa-shuyuanmen": "shop",
+    "xa-luomashi": "shop", "xa-jiefang-antique": "shop", "xa-saige": "shop",
+    "xa-baxian-guwu": "shop", "sh-wuzhong": "shop", "xa-sanxuejie": "shop",
+    # 옛 거리·역사/예술 거리·산책 골목 — 보는 곳
+    "qjc": "spot", "dts": "spot", "xa-kunzhongxiang": "spot", "xa-bingjiaoxiang": "spot",
+    "xa-jianguolu": "spot", "xa-xiamaling": "spot", "xa-qinzhen": "spot", "hyde": "spot",
+}
+JP_GROUP_BY_CAT = {
+    "volcano": "spot", "view": "spot", "onsen": "spot", "history": "spot", "museum": "spot",
+    "experience": "spot", "shop": "shop", "food": "food", "cafe": "food",
+    "stay": "stay", "move": "transit",
+}
+# 가고시마 move 39곳 전수 분류 — (세부 cat, 상위 group). 진짜 교통 거점 10곳은 move 그대로,
+# 쇼핑몰·백화점 6곳은 shop, 명소·체험 시설 23곳은 제자리 세부 분류로 옮긴다.
+JP_MOVED = {
+    # 교통 거점 (transit) — 공항·기차역·항구·페리·순환 관광버스·관광안내소
+    "ferry": ("move", "transit"), "islandview": ("move", "transit"), "cityview": ("move", "transit"),
+    "nishioyama": ("move", "transit"), "kg1-kareigawa": ("move", "transit"),
+    "kg3-yokogawa-eki": ("move", "transit"), "kg5-kamoike-tarumi-ferry": ("move", "transit"),
+    "kg7-nankyu-ferry": ("move", "transit"), "kg8-makurazaki-eki": ("move", "transit"),
+    "kg8-bounotsu-annai": ("move", "transit"),
+    # 쇼핑몰·백화점·물산관 (shop)
+    "kg-frespo-jungle": ("shop", "shop"), "kg-across-yojiro": ("shop", "shop"),
+    "kg500-yamakataya": ("shop", "shop"), "kg500-amu": ("shop", "shop"),
+    "kg500-maruya": ("shop", "shop"), "kg1-yokado": ("shop", "shop"),
+    # 명소·체험 시설 (spot)
+    "amuran": ("view", "spot"), "kg2-kenko-mori": ("view", "spot"),
+    "kg3-kirishima-mingeimura": ("history", "spot"),
+    "uchinoura": ("museum", "spot"), "tnsc": ("museum", "spot"),
+    "kg3-yamagawa-geo": ("museum", "spot"), "kg3-takachiho-vc": ("museum", "spot"),
+    "kg3-mandarin": ("museum", "spot"),
+    "ioworld": ("experience", "spot"), "hirakawa": ("experience", "spot"),
+    "kg2-tsurikoen": ("experience", "spot"), "kg2-greenfarm-kiire": ("experience", "spot"),
+    "kg3-reimei-cruise": ("experience", "spot"), "kg3-gyusha": ("experience", "spot"),
+    "kg3-kanoko": ("experience", "spot"), "kg6-sakurajima-fishing-park": ("experience", "spot"),
+    "kg6-glass-boat-nagashima": ("experience", "spot"), "kg6-sup-wagtail": ("experience", "spot"),
+    "kg7-mugiuda": ("experience", "spot"), "kg7-shichihou": ("experience", "spot"),
+    "kg8-bonotsu-bg": ("experience", "spot"), "kg8-peri-garden": ("experience", "spot"),
+    "kg8-ibusuki-tsuri": ("experience", "spot"),
+}
+
+
+def place_group(country, p):
+    """the top group (spot / food / shop / stay / transit) of one place."""
+    if country == "cn":
+        if p.get("cat") == "market":
+            g = CN_MARKET_GROUP.get(p.get("id"))
+            if not g:
+                raise SystemExit(f"CN market place has no group: {p.get('id')}")
+            return g
+        return CN_GROUP_BY_CAT.get(p.get("cat"), "spot")
+    return JP_GROUP_BY_CAT.get(p.get("cat"), "spot")
+
+
+def groups_for(lang):
+    return [{"key": k, "name": n if lang == "ko" else en_, "color": col} for k, n, en_, col in GROUPS]
 
 
 def _has(tags, *names):
@@ -618,11 +704,30 @@ def cat_jp(old, tags):
 
 
 def refine_cats(places, country):
-    """rewrite every place's cat key with the finer group, and keep only the groups
-    that actually hold a place, so no empty chip is drawn."""
+    """rewrite every place's cat key with the finer group, give every place its top
+    group, and keep only the categories that actually hold a place."""
     fn = cat_cn if country == "cn" else cat_jp
     for p in places:
-        p["cat"] = fn(p.get("cat") or "", p.get("tags"))
+        pid = p.get("id")
+        if country == "jp" and pid in JP_MOVED:
+            p["cat"] = JP_MOVED[pid][0]
+        else:
+            p["cat"] = fn(p.get("cat") or "", p.get("tags"))
+        p["group"] = place_group(country, p)
+    if country == "jp":
+        left = sorted(p["id"] for p in places if p["cat"] == "move" and p["id"] not in JP_MOVED)
+        if left:
+            raise SystemExit(f"JP move place missing from JP_MOVED: {left}")
+        gone = sorted(i for i in JP_MOVED if i not in {p["id"] for p in places})
+        if gone:
+            raise SystemExit(f"JP_MOVED names a place that is not in the data: {gone}")
+    if country == "cn":
+        left = sorted(p["id"] for p in places if p["cat"] == "market" and p["id"] not in CN_MARKET_GROUP)
+        if left:
+            raise SystemExit(f"CN market place missing from CN_MARKET_GROUP: {left}")
+        gone = sorted(i for i in CN_MARKET_GROUP if i not in {p["id"] for p in places})
+        if gone:
+            raise SystemExit(f"CN_MARKET_GROUP names a place that is not in the data: {gone}")
     cats = sorted({p["cat"] for p in places})
     return cats
 
@@ -1371,6 +1476,7 @@ def build_cn(lang):
                  "title": "중국 여행·출장 허브" if lang == "ko" else "China Travel & Business Hub",
                  "local": "西安 · 上海 · 青岛 · 烟台 旅帖"},
         "cities": cities,
+        "groups": groups_for(lang),
         "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic}
                  for k, n, en_, ic in CAT_CN if k in {p["cat"] for p in places}],
         "areas": [{"key": a["key"], "name": AREA_KO.get(a["key"], a["name"]) if lang == "ko" else a["name"]}
@@ -1520,6 +1626,7 @@ def build_jp(lang):
                  "title": "일본 여행·출장 허브" if lang == "ko" else "Japan Travel & Business Hub",
                  "local": "鹿児島 旅帖"},
         "cities": [city],
+        "groups": groups_for(lang),
         "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic}
                  for k, n, en_, ic in CAT_JP if k in {p["cat"] for p in places}],
         "areas": [{"key": a, "name": AREA_KO[a]} for a in ("city", "sakura", "south", "north", "island")]

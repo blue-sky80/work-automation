@@ -112,6 +112,9 @@ ol.pillars p b{color:var(--ink)}
 .whole .sum{margin:6px 0 12px; padding:10px 12px; border:1px solid var(--line); border-radius:11px; background:var(--card2);
   font-size:12.5px; color:var(--ink2)}
 .whole .sum b{color:var(--red2)}
+.whole .sum.gsum{display:flex; flex-wrap:wrap; gap:3px 10px; align-items:center; margin-top:-6px}
+.gsum i{display:inline-block; width:9px; height:9px; border-radius:999px; margin-right:4px; vertical-align:-1px}
+.gsum > span{white-space:nowrap}
 
 /* 도시별 특징 */
 section.cities{margin-top:22px; padding:18px 16px 16px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
@@ -373,6 +376,7 @@ ul.edit-list b{color:var(--ink)}
 
     <p class="sum">한 줄로 줄이면 — <b>1,742곳 = 시안 326 + 상하이 174 + 칭다오 138 + 옌타이 96 + 가고시마 1,008</b>, 가이드 <b>100편</b>,
       도구 <b>6가지</b>(01 경비·환율 / 02 체크리스트 / 03 가이드·FAQ / 04 티켓·체험 / 05 코스 플래너 / 06 동선 지도).</p>
+    <p class="sum gsum" id="group-sum">유형별 구성 — <span><i style="background:#2563EB"></i>명소 <b>1,151</b></span> · <span><i style="background:#EA580C"></i>식당·카페 <b>465</b></span> · <span><i style="background:#9333EA"></i>쇼핑 <b>16</b></span> · <span><i style="background:#0D9488"></i>숙소 <b>91</b></span> · <span><i style="background:#475569"></i>교통 <b>19</b></span> (1,742곳)</p>
   </section>
 
   <section class="edit" aria-labelledby="edit-h">

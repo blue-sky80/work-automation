@@ -106,6 +106,8 @@
         search: "장소·키워드 검색", clear: "지우기",
         views: { cat: "카테고리", area: "지역", grade: "등급", season: "계절", rate: "별점", name: "이름순" },
         all: "전체", free: "무료만",
+        /* 5대 상위 카테고리 (2026-12-26) — 명소·식당·카페·쇼핑·숙소·교통 */
+        groupAria: "상위 카테고리", groupHint: "하나를 고르면 그 안의 세부 카테고리만 아래에 보입니다.",
         /* 계절 추천 — 2026-12-15 요청 */
         seasons: { all: "사계절", spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" },
         seasonIcons: { all: "🗓", spring: "🌸", summer: "☀️", autumn: "🍂", winter: "❄️" },
@@ -284,7 +286,11 @@
         meUnsupported: "이 브라우저에서는 위치를 받을 수 없습니다. 지도 앱의 내 위치를 이용해 주세요.",
         meUnavailable: "위치 정보를 받을 수 없습니다. 기기 위치 서비스가 켜져 있는지 확인해 주세요.",
         meFailed: "위치를 확인하지 못했습니다. 야외에서 다시 눌러 주세요.",
-        meDone: function (d) { return d ? "내 위치 표시 · 오차 약 " + d + "m" : "내 위치를 표시했습니다."; }
+        meDone: function (d) { return d ? "내 위치 표시 · 오차 약 " + d + "m" : "내 위치를 표시했습니다."; },
+        /* 지도 안 상위 카테고리 필터 (2026-12-26) */
+        groupLabel: "카테고리",
+        groupEmpty: function (n) { return "이 지역에는 ‘" + n + "’ 장소가 없습니다."; },
+        groupEmptyHint: "다른 카테고리나 지역을 골라 보세요."
       },
       metro: {
         tabRoute: "🗺️ 동선 지도", tabMetro: "🚇 지하철 노선도", views: "동선 지도 보기",
@@ -410,6 +416,8 @@
         search: "Search places or keywords", clear: "Clear",
         views: { cat: "Category", area: "Area", grade: "Grade", season: "Season", rate: "Rating", name: "A–Z" },
         all: "All", free: "Free only",
+        /* five top groups (2026-12-26) — attractions, food & cafe, shopping, stay, transit */
+        groupAria: "Top category", groupHint: "Pick one to see only its sub-categories below.",
         /* best season — requested 2026-12-15 */
         seasons: { all: "All year", spring: "Spring", summer: "Summer", autumn: "Autumn", winter: "Winter" },
         seasonIcons: { all: "🗓", spring: "🌸", summer: "☀️", autumn: "🍂", winter: "❄️" },
@@ -586,7 +594,11 @@
         meUnsupported: "This browser cannot give a location. Use the location of your map app instead.",
         meUnavailable: "No location is available. Check that location services are turned on.",
         meFailed: "Could not get your location. Try again outdoors.",
-        meDone: function (d) { return d ? "Your location · within about " + d + " m" : "Your location is shown."; }
+        meDone: function (d) { return d ? "Your location · within about " + d + " m" : "Your location is shown."; },
+        /* top-group filter inside the map (2026-12-26) */
+        groupLabel: "Category",
+        groupEmpty: function (n) { return "No " + n + " places in this region."; },
+        groupEmptyHint: "Pick another category or region."
       },
       metro: {
         tabRoute: "🗺️ Route map", tabMetro: "🚇 Subway map", views: "Map view",
@@ -719,6 +731,9 @@
     state.ck = lsJson("ck", legacy(["fn." + key + ".ck"]) || "{}");
     state.mode = lsGet("mode", "traveler");
     state.view = lsGet("view", "cat");
+    /* 상위 카테고리 (2026-12-26) — 기본 전체. 모르는 값이면 전체로 */
+    state.group = lsGet("group", "all");
+    if (state.group !== "all" && !groups().some(function (g) { return g.key === state.group; })) state.group = "all";
     state.cat = lsGet("cat", "all");
     state.area = lsGet("area", "all");
     state.grade = lsGet("grade", "all");
@@ -767,6 +782,8 @@
     state.mapDay = -1;
     state.cityData = D.cities.filter(function (c) { return c.key === state.city; })[0] || D.cities[0];
     state.places = D.places.filter(function (p) { return state.cities.indexOf(p.city) >= 0; });
+    if (state.group !== "all" && state.cat !== "all" &&
+        !state.places.some(function (p) { return p.group === state.group && p.cat === state.cat; })) state.cat = "all";
     /* 대중교통·도보·차 중 하나만 — 예전 검사식이 도보·차를 몰라 새로 고칠 때마다 대중교통으로 돌렸다 */
     if (["transit", "walk", "drive"].indexOf(state.trans) < 0) state.trans = "transit";
     state.budget = lsJson("budget", "{}");
@@ -831,6 +848,20 @@
   var catIcon = function (k) { var c = (D.cats || []).filter(function (x) { return x.key === k; })[0]; return c ? c.ic : "·"; };
   var areaName = function (k) { var a = (D.areas || []).filter(function (x) { return x.key === k; })[0]; return a ? a.name : (k || ""); };
   var cityName = function (k) { var c = (D.cities || []).filter(function (x) { return x.key === k; })[0]; return c ? c.name : (k || ""); };
+  /* 5대 상위 카테고리 (2026-12-26) — 명소 / 식당·카페 / 쇼핑 / 숙소 / 교통.
+     이름·색은 데이터(D.groups)에 있고, 색은 지도 핀의 기본 색과 같다. */
+  var GROUP_COLOR = { spot: "#2563EB", food: "#EA580C", shop: "#9333EA", stay: "#0D9488", transit: "#475569" };
+  function groups() { return D.groups || []; }
+  function groupName(k) {
+    if (k === "all") return T.places.all;
+    var g = groups().filter(function (x) { return x.key === k; })[0];
+    return g ? g.name : k;
+  }
+  function groupColor(k) {
+    var g = groups().filter(function (x) { return x.key === k; })[0];
+    return (g && g.color) || GROUP_COLOR[k] || "#475569";
+  }
+  function inGroup(p) { return state.group === "all" || p.group === state.group; }
   function money(n) { return D.meta.currency.symbol + nf(n); }
   function krw(n) { return nf(Math.round(n * rate())) + " " + (LANG === "en" ? "KRW" : "원"); }
   function rate() { return state.rate; }
@@ -950,6 +981,7 @@
         "<h1>" + esc(m.title) + "<small>" + esc(state.cityData.local) + " · " + esc(state.cityData.name) + "</small></h1>" +
         '<p class="lead" id="heroLead"></p>' +
         '<div class="hero-meta" id="heroMeta"></div>' +
+        '<div class="hero-groups" id="heroGroups" aria-label="' + esc(T.places.groupAria) + '"></div>' +
       '</div><div class="hero-art" id="heroArt" aria-hidden="true"></div></header>' +
       '<main class="wrap">' + panels() + "</main>" +
       ribbonAd() +
@@ -1046,6 +1078,17 @@
       '<span class="pill"><b>' + g + "</b> " + (LANG === "en" ? "guides" : "편") + "</span>" +
       '<span class="pill">' + (LANG === "en" ? "6 tools" : "6가지 도구") + "</span>" +
       '<span class="pill">' + D.meta.currency.code + " " + nf(rate(), 1) + " KRW</span>";
+    /* 지금 고른 지역의 다섯 상위 카테고리 구성 — ‘N곳’ 아래 한 줄 */
+    var hg = $("#heroGroups");
+    if (hg) {
+      var gc = {};
+      groups().forEach(function (g) { gc[g.key] = 0; });
+      state.places.forEach(function (p) { if (gc.hasOwnProperty(p.group)) gc[p.group]++; });
+      hg.innerHTML = groups().map(function (g) {
+        return '<span class="hg"><i style="background:' + groupColor(g.key) + '" aria-hidden="true"></i>' + esc(g.name) +
+          " <b>" + nf(gc[g.key] || 0) + "</b></span>";
+      }).join("");
+    }
     var art = $("#heroArt");
     art.innerHTML = D.cities.map(function (x) { return x.hero || ""; }).join("");
     $$("svg", art).forEach(function (s, i) { s.classList.toggle("on", i === D.cities.findIndex(function (x) { return x.key === state.city; })); });
@@ -1326,7 +1369,8 @@
      names is a header that stays closed until it is pressed, so the page no longer
      opens on a wall of every category, area, grade and rating at once. */
   function ticketsPanel() {
-    return '<div class="browse" id="browse">' +
+    return '<div class="grouptabs" id="groupChips" role="group" aria-label="' + esc(T.places.groupAria) + '"></div>' +
+        '<div class="browse" id="browse">' +
         '<div class="browse-row" id="viewChips" role="group" aria-label="' + (LANG === "en" ? "How to list" : "보기 기준") + '">' +
           BROWSE_GROUPS.map(function (k) {
             return '<button type="button" class="bhead" data-view="' + k + '" data-group="' + k +
@@ -1363,6 +1407,7 @@
     return arr.indexOf(state.season) >= 0;
   }
   function matches(p) {
+    if (!inGroup(p)) return false;
     if (state.cat !== "all" && p.cat !== state.cat) return false;
     if (state.area !== "all" && p.area !== state.area) return false;
     if (state.grade !== "all" && String(p.grade) !== state.grade) return false;
@@ -1458,7 +1503,8 @@
   var BROWSE_GROUPS = ["cat", "area", "grade", "season", "rate"];
   /* what the closed header shows on its right: the filter it is holding */
   function groupValue(k) {
-    if (k === "cat") return state.cat === "all" ? T.places.all : catName(state.cat);
+    if (k === "cat") return (state.group === "all" ? "" : groupName(state.group) + (state.cat === "all" ? "" : " · ")) +
+      (state.cat === "all" ? (state.group === "all" ? T.places.all : "") : catName(state.cat));
     if (k === "area") return state.area === "all" ? T.places.all : areaName(state.area);
     if (k === "grade") return state.grade === "all" ? T.places.all : String(state.grade) + "";
     if (k === "season") return state.season === "all" ? T.places.all
@@ -1469,7 +1515,46 @@
     return T.places.all;
   }
 
+  /* 상위 카테고리 칩 — 장소 탐색 맨 위와 지도 안에 같은 벌을 그린다(현재 지역 기준 실시간 건수). */
+  function groupChipHtml(attr, pool) {
+    var counts = {};
+    groups().forEach(function (g) { counts[g.key] = 0; });
+    pool.forEach(function (p) { if (counts.hasOwnProperty(p.group)) counts[p.group]++; });
+    var one = function (key, name, n) {
+      var on = state.group === key;
+      var dot = key === "all" ? "" : '<i class="gdot" style="background:' + groupColor(key) + '" aria-hidden="true"></i>';
+      return '<button type="button" class="chip gchip" ' + attr + '="' + esc(key) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        dot + esc(name) + ' <i class="cn">' + n + '</i></button>';
+    };
+    var html = one("all", T.places.all, pool.length);
+    groups().forEach(function (g) { html += one(g.key, g.name, counts[g.key] || 0); });
+    return html;
+  }
+  function paintGroupUI() {
+    var pool = state.places || [];
+    var host = $("#groupChips");
+    if (host) host.innerHTML = groupChipHtml("data-topgroup", pool);
+    var mhost = $("#mpGroups");
+    if (mhost) mhost.innerHTML = '<span class="tiny grouplabel-inline">' + esc(T.map.groupLabel) + '</span>' + groupChipHtml("data-mgroup", pool);
+  }
+  /* 상위 카테고리 고르기 — 목록과 지도가 같은 값을 본다. 그룹에 없는 세부 분류가 걸려 있으면 푼다. */
+  function setGroup(g) {
+    if (g !== "all" && !groups().some(function (x) { return x.key === g; })) g = "all";
+    state.group = g;
+    lsSet("group", g);
+    if (state.cat !== "all" && g !== "all") {
+      var hit = false;
+      state.places.forEach(function (p) { if (p.group === g && p.cat === state.cat) hit = true; });
+      if (!hit) { state.cat = "all"; lsSet("cat", "all"); }
+    }
+    paintGroupUI();
+    paintBrowse();
+    renderSpots();
+    renderMap(true);
+  }
+
   function paintBrowse() {
+    paintGroupUI();
     $$("[data-view]").forEach(function (b) {
       var k = b.getAttribute("data-view");
       var on = k === state.view;
@@ -1491,34 +1576,36 @@
         (n == null ? "" : ' <i class="cn">' + n + "</i>") + "</button>";
     };
     var pool = state.places;
+    /* 상위 카테고리를 고르면 그 안의 세부 분류만 · 건수도 그 안에서 센다 */
+    var gpool = pool.filter(inGroup);
     var html = "";
     BROWSE_GROUPS.forEach(function (k) {
       var chips = "", i;
       if (k === "cat") {
-        chips = chip("data-cat", "all", T.places.all, pool.length, state.cat === "all");
+        chips = chip("data-cat", "all", T.places.all, gpool.length, state.cat === "all");
         (D.cats || []).forEach(function (c, ci) {
-          var n = pool.filter(function (p) { return p.cat === c.key; }).length;
+          var n = gpool.filter(function (p) { return p.cat === c.key; }).length;
           if (n) chips += chip("data-cat", c.key, c.ic + " " + c.name, n, state.cat === c.key);
         });
       } else if (k === "area") {
-        chips = chip("data-area", "all", T.places.all, pool.length, state.area === "all");
+        chips = chip("data-area", "all", T.places.all, gpool.length, state.area === "all");
         var seen = {};
         var areas = [];
-        pool.forEach(function (p) { if (!seen[p.area]) { seen[p.area] = 0; areas.push(p.area); } seen[p.area]++; });
+        gpool.forEach(function (p) { if (!seen[p.area]) { seen[p.area] = 0; areas.push(p.area); } seen[p.area]++; });
         areas.sort(function (a, b) { return areaName(a).localeCompare(areaName(b), LOCALE); });
         areas.forEach(function (a) { chips += chip("data-area", a, areaName(a), seen[a], state.area === a); });
       } else if (k === "grade") {
-        chips = chip("data-grade", "all", T.places.all, pool.length, state.grade === "all");
+        chips = chip("data-grade", "all", T.places.all, gpool.length, state.grade === "all");
         ["1", "2", "3"].forEach(function (g) {
-          var n = pool.filter(function (p) { return String(p.grade) === g; }).length;
+          var n = gpool.filter(function (p) { return String(p.grade) === g; }).length;
           if (n) chips += chip("data-grade", g, D.grades[g], n, state.grade === g);
         });
       } else if (k === "season") {
         /* 전체 · 🌸 봄 · ☀️ 여름 · 🍂 가을 · ❄️ 겨울 · 🗓 사계절 — 중국·일본 같은 줄 */
-        chips = chip("data-season", "all", T.places.all, pool.length, state.season === "all");
+        chips = chip("data-season", "all", T.places.all, gpool.length, state.season === "all");
         ["spring", "summer", "autumn", "winter", "year"].forEach(function (s) {
           var key = s === "year" ? "all" : s;
-          var n = pool.filter(function (p) {
+          var n = gpool.filter(function (p) {
             var arr = seasonsOf(p);
             return s === "year" ? arr.indexOf("all") >= 0 : arr.indexOf(s) >= 0;
           }).length;
@@ -1526,8 +1613,8 @@
         });
       } else {
         chips = chip("data-rate", "0", T.places.all, null, !state.rateMin);
-        chips += chip("data-rate", "4", T.places.rate4, pool.filter(function (p) { return (state.rating[p.id] || 0) >= 4; }).length, state.rateMin === 4);
-        chips += chip("data-rate", "3", T.places.rate3, pool.filter(function (p) { return (state.rating[p.id] || 0) >= 3; }).length, state.rateMin === 3);
+        chips += chip("data-rate", "4", T.places.rate4, gpool.filter(function (p) { return (state.rating[p.id] || 0) >= 4; }).length, state.rateMin === 4);
+        chips += chip("data-rate", "3", T.places.rate3, gpool.filter(function (p) { return (state.rating[p.id] || 0) >= 3; }).length, state.rateMin === 3);
       }
       html += '<div class="blist" data-list="' + k + '"' + (state.openGroup === k ? "" : " hidden") +
         '><div class="chips">' + chips + "</div></div>";
@@ -1562,7 +1649,7 @@
   /* 검색어·필터·보기가 바뀌면 그 전에 접고 펼친 기억은 버린다 — 새 결과는
      바로 보여야 하고, 같은 목록을 다시 그릴 때(동선 담기·별점)만 기억을 쓴다 */
   function groupSig() {
-    return [state.view, state.q || "", state.cat, state.area, state.grade, state.season, state.rateMin].join("|");
+    return [state.view, state.q || "", state.group, state.cat, state.area, state.grade, state.season, state.rateMin].join("|");
   }
   function openGroupsRemembered(k) {
     return Object.prototype.hasOwnProperty.call(state.openGroups, k) ? state.openGroups[k] : null;
@@ -1593,7 +1680,7 @@
         if (!byKey[k]) { byKey[k] = []; keys.push(k); }
         byKey[k].push(p);
       });
-      var forceOpen = !!(state.q && state.q.trim()) || state.cat !== "all" ||
+      var forceOpen = !!(state.q && state.q.trim()) || state.group !== "all" || state.cat !== "all" ||
         state.area !== "all" || state.grade !== "all" || state.season !== "all" || !!state.rateMin;
       keys.forEach(function (k) {
         var remembered = openGroupsRemembered(k);
@@ -3926,7 +4013,8 @@
         '<button type="button" class="mtab' + (state.mview === "metro" ? " on" : "") + '" data-mview="metro" role="tab" aria-selected="' +
           (state.mview === "metro" ? "true" : "false") + '">' + T.metro.tabMetro + "</button>" +
       "</div>" : "") +
-      '<div id="mvRouteTop"><div class="chips" style="margin-bottom:8px">' +
+      '<div id="mvRouteTop"><div class="chips grouptabs mapgroups" id="mpGroups" role="group" aria-label="' + esc(T.places.groupAria) + '"></div>' +
+      '<div class="chips" style="margin-bottom:8px">' +
         ["transit", "walk", "drive"].map(function (k) {
           return '<button type="button" class="chip" data-trans="' + k + '" aria-pressed="' + (state.trans === k) + '">' + T.map.trans[k] + "</button>";
         }).join("") +
@@ -3967,9 +4055,9 @@
           '<button type="button" class="btn sm" id="mpOrder">' + esc(T.map.orderBtn) + "</button>" +
         "</div>" +
         '<div id="mapLinks"></div>' +
-        '<div class="legend"><span><i style="background:var(--red)"></i>' + esc(D.grades[1]) + "</span>" +
-        '<span><i style="background:var(--gold)"></i>' + esc(D.grades[2]) + "</span>" +
-        '<span><i style="background:#8b8175"></i>' + esc(D.grades[3]) + "</span></div>" +
+        '<div class="legend" id="mapLegend">' + groups().map(function (g) {
+          return '<span><i style="background:' + groupColor(g.key) + '"></i>' + esc(g.name) + "</span>";
+        }).join("") + "</div>" +
       "</div></div></div>";
   }
 
@@ -4123,8 +4211,24 @@
     var stage = $("#mpStage");
     if (!stage) return;
     if (state.mapDay >= state.planDays.length) state.mapDay = -1;   /* 일수가 줄었다 */
-    var list = state.places.filter(function (p) { return p.lat && p.lon; });
-    if (!list.length) return;
+    /* 지역(위 지역 바)과 상위 카테고리(지도 안 선택)에 맞는 곳만 · 좌표 있는 곳은 빠짐없이 */
+    var list = state.places.filter(function (p) { return p.lat && p.lon && inGroup(p); });
+    if (!list.length) {
+      $$(".pin", stage).forEach(function (p) { p.remove(); });
+      $$(".vpin", stage).forEach(function (p) { p.remove(); });
+      var em0 = $("#mpEmpty");
+      if (!em0) {
+        em0 = document.createElement("div");
+        em0.id = "mpEmpty"; em0.className = "mp-empty"; em0.setAttribute("role", "status");
+        stage.appendChild(em0);
+      }
+      em0.innerHTML = '<span class="emic" aria-hidden="true">🗺️</span><b>' + esc(T.map.groupEmpty(groupName(state.group))) +
+        "</b><span>" + esc(T.map.groupEmptyHint) + "</span>";
+      var ch0 = $("#mpChips"); if (ch0) ch0.innerHTML = "";
+      renderLegs();
+      paintGroupUI();
+      return;
+    }
     var order = routeIds();
     var nodeSeq = routeNodes();
     var sel = order.map(function (id) { return byId[id]; }).filter(Boolean)
@@ -4165,6 +4269,8 @@
       b.type = "button";
       b.className = "pin" + (no ? "" : " unnumbered");
       b.setAttribute("data-grade", p.grade || 3);
+      b.setAttribute("data-group", p.group || "spot");
+      b.setAttribute("data-cat", p.cat || "");
       b.setAttribute("data-pin", p.id);
       b.setAttribute("aria-pressed", no ? "true" : "false");
       b.setAttribute("aria-label", p.name);
@@ -4223,7 +4329,7 @@
     if (chips) {
       /* 지도 밖에서 고르기 — 보기 기준과 상관없이 늘 이름순(가나다/abc) */
       var onRoute = planIds();            /* the same list the pins, legs and ticket tab use */
-      chips.innerHTML = state.places.slice().sort(function (a, b) {
+      chips.innerHTML = state.places.filter(inGroup).slice().sort(function (a, b) {
         return sortName(a).localeCompare(sortName(b), LOCALE, { numeric: true, sensitivity: "base" }) ||
           String(a.local || "").localeCompare(String(b.local || ""));
       }).map(function (p) {
@@ -4239,6 +4345,7 @@
     applyTransform();
     if (window.MPT) window.MPT.show(mpBounds, !!force);
     paintWorld();
+    paintGroupUI();
     placePins();
   }
 
@@ -5943,6 +6050,7 @@
       else if (avail.indexOf(state.mcity) < 0) state.mcity = avail[0];
     }
     paintRegion(); paintHero(); paintBrowse(); paintKlook();
+    paintGroupUI();
     renderSpots(); renderCheck(); renderPlanner(); renderMap(); renderGuides();
     paintMoney(); paintSearch(); paintTrans();
     try {
@@ -5999,7 +6107,7 @@
 
   function bindDoc() {
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-grp],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all]") : null;
+      var t = e.target.closest ? e.target.closest("[data-grp],[data-topgroup],[data-mgroup],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all]") : null;
       if (!t) return;
       if (t.hasAttribute("data-fb-open")) { openFeedback(); return; }
       if (t.hasAttribute("data-mview")) { setMView(t.getAttribute("data-mview")); return; }
@@ -6025,6 +6133,10 @@
       }
       if (t.hasAttribute("data-amt")) { var am = $("#amount"); if (am) { am.value = t.getAttribute("data-amt"); paintMoney(); } return; }
       if (t.hasAttribute("data-grp")) { setAllGroups(t.getAttribute("data-grp") === "open"); return; }
+      if (t.hasAttribute("data-topgroup") || t.hasAttribute("data-mgroup")) {
+        setGroup(t.getAttribute("data-topgroup") || t.getAttribute("data-mgroup"));
+        return;
+      }
       if (t.hasAttribute("data-view")) {
         if (t.hasAttribute("data-group")) {
           var grp = t.getAttribute("data-group");

@@ -105,6 +105,12 @@ header.hero{padding:20px 0 0;text-align:center;position:relative;overflow:hidden
 .hero-meta{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:12px 0 0;padding:0 10px}
 .hero-meta .pill{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--card2);color:var(--ink2)}
 .hero-meta .pill b{color:var(--red2)}
+/* 5대 상위 카테고리 구성 (2026-12-26) — ‘N곳’ 바로 아래, 지도 핀과 같은 색 점 */
+.hero-groups{display:flex;flex-wrap:wrap;gap:5px 10px;justify-content:center;margin:8px 10px 0;font-size:11.5px;color:var(--ink2)}
+.hero-groups .hg{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.hero-groups .hg i{display:inline-block;width:9px;height:9px;border-radius:999px}
+.hero-groups .hg b{font-family:var(--mono);font-size:11.5px}
+@media (max-width:520px){.hero-groups{gap:4px 8px;margin-left:8px;margin-right:8px;font-size:11px}.hero-groups .hg b{font-size:11px}}
 .hero-art{position:relative;height:118px;margin-top:14px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line);overflow:hidden}
 .hero-art svg{position:absolute;inset:0;width:100%;height:100%;display:none;animation:heroFade .45s ease both}
 .hero-art svg.on{display:block}
@@ -219,6 +225,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .browse-hint{margin:5px 0 4px}
 .browse-lists .blist{margin-top:4px;border-top:1px dashed var(--line2);padding-top:6px}
 .chip .cn{font-style:normal;font-size:9.5px;opacity:.7;margin-left:2px}
+/* 5대 상위 카테고리 칩 (2026-12-26) — 장소 탐색 맨 위와 지도 안. 색 점이 지도 핀 색과 같은 범례 */
+.grouptabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;padding:0}
+.gchip{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:6px 12px;font-size:12.5px;font-weight:800;
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink2);cursor:pointer;font-family:inherit;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.gchip .gdot{flex:none;display:inline-block;width:10px;height:10px;border-radius:999px;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.gchip .cn{font-style:normal;font-size:10.5px;font-family:var(--mono);opacity:.7}
+.gchip:hover{border-color:var(--ink2);color:var(--ink)}
+.gchip[aria-pressed=true]{background:var(--red-soft);border-color:var(--red);color:var(--red2)}
+.gchip[aria-pressed=true]:hover{color:var(--red2)}
+.gchip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.grouplabel-inline{flex:none;display:inline-flex;align-items:center}
+.mapgroups{margin:0 0 8px}
+@media (max-width:520px){.mapgroups{gap:5px}.mapgroups .gchip{padding:5px 10px;font-size:12px}}
 .spot-h .t b{display:block;font-size:14px;line-height:1.35}
 .spot-name{border:0;background:transparent;padding:0;margin:0;font:inherit;font-size:14px;font-weight:700;
   color:var(--ink);text-align:left;cursor:pointer;line-height:1.35}
@@ -473,10 +493,14 @@ html.map-live .mp-map{opacity:1;z-index:2}
 html.map-live #mpSvg{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:999px;border:2px solid #fff;
   background:var(--red);color:#fff;font-family:var(--mono);font-size:10px;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:3}
-.pin[data-grade="2"]{background:var(--gold)}
-.pin[data-grade="3"]{background:#8b8175}
-.pin[aria-pressed=true]{outline:3px solid var(--jade);outline-offset:1px;z-index:4}
-.pin.unnumbered{width:12px;height:12px;border-width:1.5px;font-size:0;opacity:.75}
+/* 2026-12-26: 핀 기본 색은 등급이 아니라 5대 상위 카테고리 — 명소 파랑 · 식당·카페 주황 · 쇼핑 보라 · 숙소 청록 · 교통 슬레이트 */
+.pin[data-group="spot"]{background:#2563EB}
+.pin[data-group="food"]{background:#EA580C}
+.pin[data-group="shop"]{background:#9333EA}
+.pin[data-group="stay"]{background:#0D9488}
+.pin[data-group="transit"]{background:#475569}
+.pin[aria-pressed=true]{outline:3px solid var(--jade);outline-offset:1px;z-index:4;transform:translate(-50%,-50%) scale(1.14);box-shadow:0 0 0 2px #fff,0 3px 10px rgba(0,0,0,.45)}
+.pin.unnumbered{width:12px;height:12px;border-width:1.5px;font-size:0;opacity:.82}
 .spotlist{display:flex;gap:5px;flex-wrap:wrap}
 .spotlist .chip{font-size:11px}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;color:var(--muted)}
