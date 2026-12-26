@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """4개 허브(한국어 중국·일본 / 영어 중국·일본)의 상단 3단이 같은 폼인지 검사한다.
 
-1단 브랜드·언어 / 2단 6탭 / 3단 국가·지역이 네 화면에서 같은 위치·높이·모양이어야
+1단 브랜드·언어 / 2단 7탭 / 3단 국가·지역이 네 화면에서 같은 위치·높이·모양이어야
 하고, 글자만 언어별로 달라야 한다.
 
     python3 tests/topbar_unified_check.py            # 검사만
@@ -121,7 +121,7 @@ def _main() -> int:
                 if d[key] != ref[key]:
                     diff = {k: (d[key][k], ref[key][k]) for k in d[key] if d[key][k] != ref[key][k]}
                     fails.append(f"{width} {name} {key} 다름 {diff}")
-            if len(d["tabLabels"]) != 6:
+            if len(d["tabLabels"]) != 7:
                 fails.append(f"{width} {name} 탭 {len(d['tabLabels'])}개")
         for path, name, ncity in PAGES:
             d = data[name]

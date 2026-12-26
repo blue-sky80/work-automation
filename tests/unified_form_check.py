@@ -5,7 +5,7 @@
     python3 -m pytest tests/unified_form_check.py  # pytest로도 실행
 
 검사 항목
-  1) 6개 탭과 상단 3단(언어·탭·국가/지역)이 있고 콘솔 에러·가로 넘침이 없다
+  1) 7개 탭과 상단 3단(언어·탭·국가/지역)이 있고 콘솔 에러·가로 넘침이 없다
   2) 국가 전환이 새로고침 없이 된다
   3) 02 탭에 「출발 전 준비 매뉴얼」이 있고 링크가 https 로 시작한다
   4) 05 탭: 여행자/거주자 분리, 달력 날짜와 일수 동기화, 왕복 기본, 다구간 체크,
@@ -108,7 +108,7 @@ def run() -> int:
                 page.wait_for_timeout(700)
 
                 d = page.evaluate(PROBE)
-                if len(d["tabs"]) != 6:
+                if len(d["tabs"]) != 7:
                     fails.append(f"{name} 탭 {len(d['tabs'])}개 {d['tabs']}")
                 if d["countries"] != 2:
                     fails.append(f"{name} 국가 칩 {d['countries']}개")

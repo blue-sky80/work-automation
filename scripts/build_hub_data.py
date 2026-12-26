@@ -48,6 +48,60 @@ def load_opts_en():
             OPT_EN = json.load(f)
 
 
+# ---------------------------------------------------------------- 4단계 행정구역 (2026-12-26)
+# 모든 장소에 표준 admin 필드: { country, adminType, region, city, district, path }.
+# 원천 지도(assets/hub/src/admin_place_map.json)는 실제 행정경계 GeoJSON(별첨 생성 스크립트)으로
+# 각 장소의 lat/lon을 점-다각형 판별해 만든 표다. 해안·교량·섬처럼 경계 밖으로 떨어진 소수만
+# 주소·이름 근거로 직접 채웠다. 라벨은 한국어·영어 데이터 파일에 각각 그 언어로 들어간다.
+ADMIN_MAP_PATH = os.path.join(SRC, "admin_place_map.json")
+ADMIN_MAP = {}
+if os.path.exists(ADMIN_MAP_PATH):
+    with open(ADMIN_MAP_PATH, encoding="utf-8") as f:
+        ADMIN_MAP = json.load(f)
+
+COUNTRY_LOCAL = {"cn": "中国", "jp": "日本"}
+
+
+def admin_of(data, pid):
+    """One place's 4-level admin record, or None when no mapping exists."""
+    lang = data["lang"]
+    cc = data["country"]
+    am = ADMIN_MAP.get(cc) or {}
+    entry = (am.get("place") or {}).get(pid)
+    if not entry:
+        return None
+    rk, ck, dk = entry
+    reg = (am.get("regions") or {}).get(rk) or {}
+    city = (am.get("cities") or {}).get(ck) or {}
+    dist = (am.get("districts") or {}).get(dk) or {}
+    country = data["meta"]["name"]
+    return {
+        "country": country,
+        "countryCode": cc,
+        "adminType": reg.get("adminType", "province"),
+        "region": reg.get(lang, ""),
+        "regionLocal": reg.get("local", ""),
+        "regionKey": rk,
+        "city": city.get(lang, ""),
+        "cityLocal": city.get("local", ""),
+        "cityKey": ck,
+        "district": dist.get(lang, ""),
+        "districtLocal": dist.get("local", ""),
+        "districtKey": dk,
+        "path": [country, reg.get(lang, ""), city.get(lang, ""), dist.get(lang, "")],
+        "pathLocal": [COUNTRY_LOCAL.get(cc, ""), reg.get("local", ""), city.get("local", ""), dist.get("local", "")],
+    }
+
+
+def add_admin(data):
+    """Inject the standard admin field into every place of one data file."""
+    for p in data.get("places") or []:
+        a = admin_of(data, p["id"])
+        if a:
+            p["admin"] = a
+    return data
+
+
 def load(name):
     with open(os.path.join(SRC, name), encoding="utf-8") as f:
         return json.load(f)
@@ -1736,12 +1790,14 @@ def main():
                 data = en_clean(data)
             add_recs(data)
             data = clean_tree(data)
+            add_admin(data)
             path = os.path.join(OUT, f"{lang}-{country}.json")
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
             n_places = len(data["places"])
             n_guides = len(data["guides"])
-            print(f"{lang}-{country}: {n_places} places, {n_guides} guides, "
+            n_admin = sum(1 for p in data["places"] if p.get("admin"))
+            print(f"{lang}-{country}: {n_places} places ({n_admin} with admin), {n_guides} guides, "
                   f"{len(data['checklist'])} checklist groups, {len(data['presets'])} presets, "
                   f"{os.path.getsize(path)//1024}KB")
 

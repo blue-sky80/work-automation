@@ -899,3 +899,69 @@ footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);
   box-shadow:0 2px 6px rgba(0,0,0,.34);z-index:3;pointer-events:none;background:var(--sea);color:#fff}
 .vpin.stay{background:var(--gold)}
 html.map-live .vpin{z-index:4}
+
+/* ── 4단계 행정구역 드릴다운: 「맵」 탭 + 「장소」 목록 탭 공용 (2026-12-26) ── */
+.adwrap{margin:0 0 10px}
+.adcard{padding:12px}
+.adcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0 0 7px;font-size:12px;line-height:1.4}
+.adcr{border:1px solid transparent;background:none;font:inherit;font-size:12px;color:var(--red2);padding:3px 6px;border-radius:8px;cursor:pointer;line-height:1.3}
+.adcr:hover{background:var(--red-soft)}
+.adcr.cur{color:var(--ink);font-weight:700;border-color:var(--line);background:var(--card2);cursor:default}
+.adsep{color:var(--muted);font-size:11px;margin:0 -1px}
+.adsearch{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px;margin:0 0 6px}
+.adsearch .mag{color:var(--muted);font-size:13px}
+.adsearch input{flex:1;border:0;background:transparent;padding:8px 2px;font:inherit;font-size:13px;color:var(--ink);min-width:0;box-shadow:none}
+.adsearch input:focus{outline:none;box-shadow:none}
+.adsearch .adx{border:0;background:none;color:var(--muted);font-size:12px;padding:6px;cursor:pointer}
+.adres{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 8px;margin:0 0 7px}
+.adres[hidden]{display:none}
+.adrhead{margin:4px 0 3px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;display:flex;align-items:center;gap:5px}
+.adrlist{display:flex;flex-direction:column;gap:2px}
+.adresrow{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;background:none;font:inherit;color:var(--ink);padding:6px 4px;border-radius:7px;cursor:pointer;min-width:0}
+.adresrow:hover{background:var(--red-soft)}
+.adresrow b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adresrow small{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.adresrow .adcount{font-size:10.5px;color:var(--muted);flex:none;margin:0}
+.adresrow .adkicker{flex:none}
+.adnone{margin:4px 0}
+.adchips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+.adchips[hidden]{display:none}
+.adchiplead{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-right:2px}
+.adchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--red);background:var(--red-soft);color:var(--red2);border-radius:999px;font:inherit;font-size:11.5px;font-weight:700;padding:4px 9px 4px 7px;cursor:pointer;line-height:1.2}
+.adchip .x{font-size:11px;font-weight:400}
+.adchip:hover{background:var(--red);color:#fff6ea}
+.adclr{min-height:28px;padding:3px 8px}
+.adsec{margin:0 0 10px}
+.adsec>h4{margin:0 0 5px;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.03em;display:flex;align-items:center;gap:5px}
+.adtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.adnode{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:9px 10px;font:inherit;color:var(--ink);cursor:pointer;min-width:0;min-height:64px;box-shadow:var(--shadow)}
+.adnode:hover{border-color:var(--red)}
+.adnode.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red-soft),var(--shadow);background:color-mix(in srgb,var(--red-soft) 35%,var(--card))}
+.adkicker{font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--red2);text-transform:uppercase}
+.adname{font-size:13.5px;font-weight:700;line-height:1.3}
+.adname small{display:block;font-size:10.5px;font-weight:400;color:var(--muted);margin-top:1px}
+.adcount{font-size:11px;color:var(--ink2);font-family:var(--mono);font-weight:700;margin-top:2px}
+.adgo{position:absolute;right:8px;bottom:7px;font-size:12px;color:var(--muted)}
+.adrows{display:flex;flex-direction:column;gap:4px}
+.adrow{display:flex;align-items:center;gap:7px;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:7px 9px;font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+.adrow:hover{border-color:var(--red)}
+.adrow.sel{border-color:var(--red);background:color-mix(in srgb,var(--red-soft) 40%,var(--card))}
+.adrow.focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.adrow .anm{flex:1;min-width:0;display:flex;flex-direction:column}
+.adrow .anm b{font-size:12.8px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adrow .anm small{font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adrow .aic{flex:none;width:26px;height:26px;border-radius:7px;background:var(--red-soft);display:grid;place-items:center}
+.adrow .adgo{position:static;flex:none}
+.adrow .adkicker{flex:none;border:1px solid var(--line);border-radius:999px;padding:2px 6px;font-size:9.5px;background:var(--card2);letter-spacing:.02em;color:var(--red2)}
+.adrow .adcount{margin:0;flex:none;font-size:10.5px;color:var(--muted)}
+.adworld{position:relative}
+.adwsvg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#dfe9f1}
+@media(prefers-color-scheme:dark){.adwsvg{background:#1f2a33}}
+.adsea{fill:#dfe9f1}
+@media(prefers-color-scheme:dark){.adsea{fill:#1f2a33}}
+.adland{fill:#cfc5b0;stroke:#f7f1e3;stroke-width:.35}
+.adhit{fill:#2f7a55;stroke:#f7f1e3;stroke-width:.4;cursor:pointer}
+.adhit.jp{fill:#c94f38}
+.adhit:hover,.adhit.sel{fill:#e0802c}
+.adwkids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}
+.adhint{margin:6px 0 0}

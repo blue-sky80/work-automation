@@ -7,7 +7,7 @@
 
 검사 항목
   1) 네 본 페이지(한·영 × 중·일)와 통합 미니앱의 인라인 데이터에 태그가 없다 (city.hero 그림 제외)
-  2) 01~06 탭과 가이드·자주 묻는 질문을 모두 펼친 화면의 텍스트에 `<br`, `<b>`, `</` 가 없다
+  2) 01~07 탭과 가이드·자주 묻는 질문을 모두 펼친 화면의 텍스트에 `<br`, `<b>`, `</` 가 없다
   3) 모든 장소(1742곳: 중국 734 + 일본 1008)의 상세창: 태그 노출 없음, 추천 2~3곳, 각 줄에 ‘+ 담기’ 버튼
   4) ‘+ 담기’가 실제 동선·경비에 반영되고 버튼이 `✓ 담김`으로 바뀐다
 """
@@ -175,12 +175,17 @@ def serve(directory: Path, port: int) -> socketserver.ThreadingTCPServer:
 def run() -> int:
     fails: list[str] = []
     notes: list[str] = []
+    # 페이지가 늘고 무거워져 한 번에 5분을 넘길 때가 있어, 검사 중인 페이지를 골라 돌릴 수 있게 한다
+    # (SPOT_RECS_ONLY=ko-cn,en-cn · 비어 있으면 전부 + 미니앱)
+    only = [x.strip() for x in os.environ.get("SPOT_RECS_ONLY", "").split(",") if x.strip()]
+    pages = [x for x in PAGES if not only or x[1] in only]
+    do_mini = (not only) or ("mini" in only)
     repo_srv = serve(ROOT, PORT)
     ws_srv = serve(WS, PORT + 1)
     try:
         with sync_playwright() as p:
             b = p.chromium.launch()
-            for path, name, expect in PAGES:
+            for path, name, expect in pages:
                 ctx = b.new_context(viewport={"width": 390, "height": 900})
                 page = ctx.new_page()
                 errs: list[str] = []
@@ -193,8 +198,8 @@ def run() -> int:
                 if bad_data:
                     fails.append(f"{name}: 데이터에 태그 {bad_data[:3]}")
 
-                # 01~06 탭 + 가이드·FAQ 펼친 화면
-                for n in range(1, 7):
+                # 01~07 탭 + 가이드·FAQ 펼친 화면
+                for n in range(1, 8):
                     page.click(f"#tab-{n}")
                     page.wait_for_timeout(120)
                     page.evaluate("() => document.querySelectorAll('details').forEach(d => d.open = true)")
@@ -250,6 +255,17 @@ def run() -> int:
                 ctx.close()
 
             # 통합 미니앱 (오프라인·단일 파일)
+            if not do_mini:
+                b.close()
+                for n in notes:
+                    print("· " + n)
+                if fails:
+                    print(f"\n==== 실패 {len(fails)} ====")
+                    for f in fails:
+                        print(" - " + f)
+                    return 1
+                print("\n==== 통과 (선택한 페이지만) ====")
+                return 0
             ctx = b.new_context(viewport={"width": 390, "height": 900})
             page = ctx.new_page()
             errs = []
