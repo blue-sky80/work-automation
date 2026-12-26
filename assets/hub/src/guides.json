@@ -1378,6 +1378,22 @@
         "장소마다 받는 창구가 다릅니다. 식당은 계산대 QR(扫码开票), 호텔은 체크아웃 때 프런트, 택시는 미터기 机打发票 또는 차내 '智慧码', 디디는 앱 '钱包 → 票据', 고속철은 12306에서 180일 안에, 국내선 항공은 항공사 앱에서 180일 안에 받습니다. 거절하면 12366에 신고하면 되고, 抬头를 잘못 적었으면 数电发票는 作废 대신 红字发票로 红冲한 뒤 다시 발급받습니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-fapiao/index.html"
+    },
+    {
+      "id": "g-lost-passport",
+      "lang": "ko",
+      "country": "cn",
+      "title": "중국·시안 여권·지갑·휴대폰 분실 대처 — 파출소 신고·여권 분실 증명·주시안 총영사관 긴급여권·비자 재발급",
+      "og_title": "중국·시안 여권·지갑·휴대폰 분실 대처 — 파출소 신고·여권 분실 증명·주시안 총영사관 긴급여권·비자 재발급 | 필드노트",
+      "desc": "중국에서 여권·지갑·휴대폰을 잃어버렸을 때의 순서를 2026년 12월 기준으로 정리했습니다. 긴급 번호 110·119·120·122와 12367, 파출소 报案回执 → 출입경 护照报失证明(30일 유효) → 주시안 대한민국 총영사관 긴급여권(당일)·전자여권(3~4주, DHL 4~5영업일) → 비자 재발급(약 1주) 또는 무비자 입국자 출국 심사까지, 시안 주소·전화·수수료와 한국 통신사·카드사·알리페이 정지 번호, 여행자보험 청구, 예방 체크리스트, 중국어 문장, FAQ를 담았습니다.",
+      "tag": "FIELD NOTE · 중국 · 생활·안전",
+      "published": "2026-12-27",
+      "paras": [
+        "중국 여행·출장 중 여권을 잃어버리면 파출소 신고 → 출입경의 《외국인 여권 분실 증명》 → 주시안 대한민국 총영사관의 긴급여권·재발급 → 입국 방식에 따라 비자 재발급(또는 무비자 출국 심사)까지 네 단계가 이어집니다. 단계마다 받는 서류가 다음 단계의 열쇠가 되고, 분실 증명의 30일 기한 안에 모두 끝내야 합니다.",
+        "시안에는 주시안 대한민국 총영사관(고신구 과기로 33호 고신국제상무중심 19층)이 있어 산시성에 머무는 동안 이 절차를 도시 안에서 마칠 수 있습니다. 시안 출입경은 옌타구 과기로 2호, 월~금 09:00~17:00. 긴급여권은 신청 당일, 전자여권은 3~4주(DHL 4~5영업일), 비자 재발급은 7영업일 이내가 기준입니다.",
+        "여권이 아니라 지갑·카드·휴대폰을 잃었을 때를 위한 한국 통신사 로밍센터, 카드사 분실신고(일괄신고 포함), 알리페이 95188·위챗페이 95017 정지 번호와 여행자보험 청구(报案回执), 예방 체크리스트, 현장 중국어 문장까지 함께 모았습니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-lost-passport/index.html"
     }
   ],
   "en-cn": [
@@ -2621,6 +2637,22 @@
         "Each place issues invoices at its own counter: restaurants at the till or by QR code (扫码开票), hotels at check-out, taxis from the meter or the in-car 智慧码, DiDi in the app under 钱包 → 票据, high-speed trains in 12306 within 180 days, and domestic flights through the airline within 180 days. A refusal can be reported to 12366; a wrong buyer name is fixed not by voiding the invoice but by a red-letter invoice (红冲) and reissue."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-fapiao/index.html"
+    },
+    {
+      "id": "g-lost-passport",
+      "lang": "en",
+      "country": "cn",
+      "title": "Lost Passport, Wallet or Phone in China & Xi'an — Police Report, Passport Loss Certificate, the Korean Consulate, Emergency Passport & Visa Reissue",
+      "og_title": "Lost Passport, Wallet or Phone in China — Xi'an Step-by-Step Guide",
+      "desc": "What to do if your passport, wallet or phone is lost in China, checked for December 2026 and centred on Xi'an: the emergency numbers (110, 119, 120, 122 and 12367 in Korean), the police station report (报案回执), the Xi'an exit-entry Passport Loss Certificate (护照报失证明, valid 30 days), the Consulate General of Korea in Xi'an (emergency passport same day, e-passport 3–4 weeks or 4–5 working days with DHL, 2026 fees), visa reissue in about a week or exit after a visa-free entry, plus Korean carrier, card and Alipay/WeChat Pay stop numbers, travel-insurance claims, a prevention checklist, Chinese phrases and FAQs.",
+      "tag": "FIELD NOTE · China · Health & Safety",
+      "published": "2026-12-27",
+      "paras": [
+        "If you lose your passport in China, four steps follow one another: a police station report, the exit-entry bureau's Passport Loss Certificate (护照报失证明), a new emergency or e-passport from the Korean consulate, and — depending on how you entered — a visa reissue at exit-entry or an exit check for visa-free visitors. Each document unlocks the next, and everything must finish inside the certificate's 30-day validity.",
+        "Xi'an has the Consulate General of the Republic of Korea (19F Gaoxin International Business Center, 33 Keji Road, Gaoxin District) and a city exit-entry hall at 2 Keji Road (Mon–Fri 09:00–17:00). An emergency passport is normally issued the same day, an e-passport takes 3–4 weeks (4–5 working days with DHL), and a reissued visa is decided within seven working days.",
+        "For a lost wallet, card or phone the guide lists Korean carrier roaming centres, card loss lines (including one-call blocking across card companies), Alipay 95188 and WeChat Pay 95017 freeze numbers, travel-insurance claims built on the police receipt, a prevention checklist and Chinese phrases for the counter."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-lost-passport/index.html"
     }
   ],
   "ko-jp": [

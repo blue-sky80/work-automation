@@ -1,0 +1,97 @@
+{
+ "g-lost-passport": {
+  "facts": [
+   [
+    "Emergency numbers",
+    "110 police · 119 fire & rescue · 120 ambulance · 122 traffic · 12367 immigration advice (24 h, Korean)"
+   ],
+   [
+    "Passport lost — 4 steps",
+    "police 报案回执 → exit-entry 护照报失证明 → consulate emergency/e-passport → exit-entry visa reissue (if on a visa)"
+   ],
+   [
+    "Passport Loss Certificate",
+    "valid 30 days from issue — new passport and exit-entry formalities must finish inside it"
+   ],
+   [
+    "Police report receipt",
+    "报案回执 / 受案回执 with your name, case number and stamp; needed for exit-entry, the consulate and insurance"
+   ],
+   [
+    "Overstay",
+    "¥500 a day up to ¥10,000; 5–15 days' detention in serious cases"
+   ],
+   [
+    "Consulate General of Korea, Xi'an",
+    "19F Gaoxin International Business Center, 33 Keji Rd, Gaoxin District 710075 · +86-29-8835-1001"
+   ],
+   [
+    "Consular Call Centre",
+    "+82-2-3210-0404 — 24 hours, seven languages, emergency overseas remittance"
+   ],
+   [
+    "Xi'an exit-entry hall",
+    "2 Keji Road, Yanta District · 029-87275934 · Mon–Fri 09:00–17:00 (closed weekends)"
+   ],
+   [
+    "Fees (from 1 Mar 2026)",
+    "emergency passport US$50 · e-passport US$52 (58 pp) / US$49 (26 pp) · record certificate US$1"
+   ],
+   [
+    "Phone / wallet",
+    "Korean carrier roaming centre · card loss line · Alipay 95188 · WeChat Pay 95017 (press 9)"
+   ]
+  ],
+  "check": [
+   "Photo of the passport data page, visa and entry stamp — in the phone and in cloud/e-mail, plus one paper copy in another bag",
+   "Two spare passport photos (white background, 3.5 × 4.5 cm)",
+   "Hotel name, address and phone written in Chinese",
+   "Xi'an consulate +86-29-8835-1001, Consular Call Centre +82-2-3210-0404 and 12367 saved in contacts",
+   "Korean roaming centre and card loss numbers saved; overseas transaction alerts turned on",
+   "Hotel's 住宿登记表 kept with you, and the passport carried rather than left in the room"
+  ],
+  "tips": [
+   "Search before you report: once the consulate registers the passport as lost, the old one is void at once and cannot be reactivated even if it turns up.",
+   "Get the police receipt with your name on it — a receipt in someone else's name or without a stamp will not carry you through exit-entry or an insurance claim.",
+   "Ask at exit-entry whether the loss certificate with a photo and stamp is accepted for high-speed rail and flights; a few provinces reportedly refuse it.",
+   "A visa-free visitor normally leaves on the new passport or emergency passport after border inspection verifies the entry record, loss report and consular documents — but ask 12367 and the consulate before confirming the flight.",
+   "An emergency passport is non-electronic and single-journey: it ends when you are back in Korea, and the passport number on your air ticket must be changed.",
+   "For a stolen phone, 110 and the 报案回执 are the basis of an insurance claim; WeChat Pay's 95017 then 9 freezes the wallet automatically.",
+   "Ask for the passport issuance record certificate (US$1) on the day you apply — exit officers sometimes request further proof of the loss."
+  ],
+  "faq": [
+   [
+    "Can I skip the police station and go straight to the consulate?",
+    "No. The order is police station → exit-entry → consulate → exit-entry. Without the exit-entry Passport Loss Certificate the visa reissue and exit check are difficult (Chengdu consulate notice), and the exit-entry office wants the police receipt first."
+   ],
+   [
+    "Emergency passport or e-passport — which should I get?",
+    "If you leave in two or three weeks, the emergency passport (non-electronic, single journey, valid 1 year) is issued the same day to 1–2 days. With time, apply for an e-passport (3–4 weeks; 4–5 working days with DHL for an extra fee). The emergency passport ends when you are back in Korea."
+   ],
+   [
+    "I entered visa-free — do I really need a new visa?",
+    "The National Immigration Administration's answer of 27 June 2025 says border inspection will process the exit after checking identity, the entry record or loss report and the consulate's documents. But an emergency passport was refused an exit in January 2025 and the Xi'an consulate posted a notice on 10 December 2025 — check with 12367 and the consulate before you confirm the flight."
+   ],
+   [
+    "What is the 30-day deadline?",
+    "The validity of the exit-entry Passport Loss Certificate. Get the new passport and complete the exit-entry formalities within 30 days of reporting. After that: ¥500 a day up to ¥10,000 and 5–15 days' detention in serious cases."
+   ],
+   [
+    "What if the passport turns up later?",
+    "It may still be usable before the consulate registers the loss. Once registered, the old passport is void immediately, cannot be reactivated and is shared with Interpol — so check the last places and lost-property offices before going to the consulate."
+   ],
+   [
+    "How long does a visa reissue take and what does it cost?",
+    "It is decided within seven working days of acceptance, for a fee that depends on the length of stay (a Xi'an university notice quotes ¥400 for up to one year). Bring the new or emergency passport, the loss certificate, accommodation registration and photos."
+   ],
+   [
+    "Do I need to redo the hotel registration with the new passport?",
+    "Yes. The passport number changes, so re-register your accommodation within 24 hours at the hotel or the local police station. With a residence permit, change the permit at exit-entry within 10 days."
+   ],
+   [
+    "What do I need for a travel-insurance claim after a theft?",
+    "The 报案回执 from 110 or the police station with your name, case number and stamp, plus purchase receipts or card slips, a passport copy, photos and the card company's loss report. Call the insurer first for its documents and deadline."
+   ]
+  ]
+ }
+}
