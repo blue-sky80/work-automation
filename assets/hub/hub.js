@@ -949,6 +949,7 @@
 
   /* ---------------------------------------------------------------- shell */
   function renderShell() {
+    PM.teardown();                  /* the shell is rebuilt: a place tile map from the old one must go */
     var m = D.meta;
     document.documentElement.lang = LANG;
     /* the merged mini-app carries both countries, so its name stays the same on either side;
@@ -1010,6 +1011,10 @@
         "</div></div>" +
       '<button class="totop" id="totop" type="button" aria-label="TOP">↑</button>' +
       dialogs();
+    var pd = $("#placeDlg");
+    /* Esc or a tap on the backdrop closes the dialog without closeDlg(): the tile map
+       inside has to be taken down there too */
+    if (pd) pd.addEventListener("close", function () { PM.teardown(); });
     paintRegion();
     paintHero();
     $$(".tab").forEach(function (t, i) { t.addEventListener("click", function () { goTab(i + 1); }); });
@@ -1917,10 +1922,133 @@
     return '<div class="near" id="placeNear"><h4>' + T.places.nearTitle + "</h4>" +
       '<p class="tiny">' + T.places.nearHint + "</p>" + html + "</div>";
   }
-  /* a small map at the top of the place card: the city's baked OSM picture cut to
-     a ~2 km window around the place, with the pin in the middle. It works with no
-     network and no map library, which is what the in-app copy needs; a tap opens
-     the phone's own map app. */
+  /* ---- the place card's small map (2026-12-26) ----
+     On the site it is a live OpenStreetMap tile map (Leaflet, zoom 16, 2x tiles on a
+     high-density screen, the place in its top-category colour). In China the tile
+     server can be blocked or slow, and the in-app copy has no network at all, so the
+     baked city picture stays underneath until tiles have really arrived (the same
+     tileload/tileerror pattern as the 06 route map); a run of errors or a timeout
+     leaves the picture in charge — never an empty grey box. */
+  var PM = (function () {
+    var TILE = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+    var ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+    var P = { seq: 0, map: null, el: null, pick: null, p: null, timer: 0 };
+    P.teardown = function () {
+      P.seq++;
+      if (P.timer) { clearTimeout(P.timer); P.timer = 0; }
+      if (P.map) {
+        try { P.map.dragging.disable(); } catch (e) {}
+        try { P.map.touchZoom.disable(); } catch (e) {}
+        try { P.map.scrollWheelZoom.disable(); } catch (e) {}
+        try { P.map.remove(); } catch (e) {}
+      }
+      if (P.el) {
+        P.el.classList.remove("pm-live");
+        var bx = P.el.querySelector(".pm-tiles");
+        if (bx && bx.parentNode) bx.parentNode.removeChild(bx);
+      }
+      P.map = null; P.el = null; P.pick = null; P.p = null;
+      window.FN_PM_MAP = null;
+    };
+    /* the baked picture, centred on the place with one scale for x and y: a window about
+       7.5 km across around the place (it used to be a 5 km cut of a 26 km city picture,
+       stretched unevenly to the box), shrunk rather than blown up wherever the picture
+       has the pixels for it. */
+    P.fit = function () {
+      var el = P.el, im = P.pick, p = P.p;
+      if (!el || !im || !p) return;
+      var img = el.querySelector(".pm-img");
+      if (!img) return;
+      var W = el.clientWidth, H = el.clientHeight;
+      if (W < 20 || H < 20) return;
+      var put = function () {
+        var nw = img.naturalWidth, nh = img.naturalHeight;
+        if (!nw || !nh) return;
+        var mx = (im.lon1 - im.lon0) * 111320 * Math.cos(p.lat * Math.PI / 180) / nw;   /* metres per source px */
+        var my = (im.lat1 - im.lat0) * 110574 / nh;
+        var m = Math.max(mx, my) || mx;
+        var k = W * m / 7500;                 /* CSS px per source px for a ~7.5 km wide window */
+        if (k > 0.9) k = 0.9;                 /* never blow a picture up past its own pixels */
+        if (k < 0.3) k = 0.3;
+        var w = nw * k, h = nh * k;
+        var fx = (p.lon - im.lon0) / (im.lon1 - im.lon0);
+        var fy = (im.lat1 - p.lat) / (im.lat1 - im.lat0);
+        img.style.width = w.toFixed(1) + "px";
+        img.style.height = h.toFixed(1) + "px";
+        img.style.left = (W / 2 - fx * w).toFixed(1) + "px";
+        img.style.top = (H / 2 - fy * h).toFixed(1) + "px";
+        img.classList.add("pm-show");
+      };
+      if (img.complete && img.naturalWidth) put();
+      else img.addEventListener("load", put, { once: true });
+    };
+    P.live = function () {
+      if (OFFLINE || !P.el || !P.p) return;
+      var el = P.el, p = P.p, seq = ++P.seq;
+      MPT.ready(function () {
+        if (seq !== P.seq || !window.L || P.el !== el || !el.isConnected) return;
+        var box = document.createElement("div");
+        box.className = "pm-tiles";
+        box.setAttribute("aria-hidden", "true");
+        el.insertBefore(box, el.querySelector(".pm-open"));
+        var map;
+        try {
+          map = L.map(box, {
+            zoomControl: true, attributionControl: true, zoomSnap: 1, zoomDelta: 1,
+            minZoom: 13, maxZoom: 18, dragging: true, touchZoom: true, scrollWheelZoom: false,
+            doubleClickZoom: true, boxZoom: false, keyboard: false, inertia: true,
+            zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false
+          });
+        } catch (e) { if (box.parentNode) box.parentNode.removeChild(box); return; }
+        P.map = map;
+        if (map.attributionControl) { map.attributionControl.setPrefix(""); map.attributionControl.setPosition("bottomleft"); }
+        var col = groupColor(p.group || "");
+        try {
+          /* the place in its top-category colour: a dot with a soft ring, like the route map pins */
+          L.circleMarker([p.lat, p.lon], { radius: 16, weight: 2, color: col, opacity: 0.35, fill: false, interactive: false }).addTo(map);
+          L.circleMarker([p.lat, p.lon], { radius: 7, weight: 3, color: "#ffffff", opacity: 1,
+            fillColor: col, fillOpacity: 1, interactive: false }).addTo(map);
+        } catch (e) {}
+        var tl = L.tileLayer(TILE, { maxZoom: 19, attribution: ATTR, crossOrigin: true, detectRetina: true });
+        var loads = 0, errs = 0;
+        function dead() {            /* the tiles are not coming: hand the card back to the picture */
+          if (P.map !== map) return;
+          if (P.timer) { clearTimeout(P.timer); P.timer = 0; }
+          try { map.dragging.disable(); } catch (e) {}
+          try { map.touchZoom.disable(); } catch (e) {}
+          try { map.scrollWheelZoom.disable(); } catch (e) {}
+          try { map.remove(); } catch (e) {}
+          if (box.parentNode) box.parentNode.removeChild(box);
+          P.map = null; window.FN_PM_MAP = null;
+          el.classList.remove("pm-live");
+        }
+        function live() {
+          if (P.map !== map || el.classList.contains("pm-live")) return;
+          el.classList.add("pm-live");
+          if (P.timer) { clearTimeout(P.timer); P.timer = 0; }
+          map.invalidateSize({ animate: false, pan: false });
+          window.FN_PM_MAP = map;
+        }
+        tl.on("tileload", function () { loads++; if (loads >= 2 || (loads >= 1 && errs === 0)) live(); });
+        tl.on("tileerror", function () { errs++; if (errs >= 3 && loads < 2) dead(); });
+        tl.addTo(map);
+        map.setView([p.lat, p.lon], 16, { animate: false });
+        P.timer = setTimeout(function () { if (P.map === map && !el.classList.contains("pm-live")) dead(); }, 3500);
+        setTimeout(function () { if (P.map === map) map.invalidateSize({ animate: false, pan: false }); }, 80);
+      });
+    };
+    return P;
+  })();
+  window.addEventListener("resize", function () {
+    if (!PM.el) return;
+    if (PM.map) { try { PM.map.invalidateSize({ animate: false, pan: false }); } catch (e) {} }
+    PM.fit();
+  });
+
+  /* a small map at the top of the place card: the baked city picture (cut sharp and
+     centred on the place) with the category pin, and on the site the live tile map
+     layered over it by PM.live(). The open-in-maps link is a button over the map, so
+     dragging and pinching the map never triggers it. */
   function placeMapBlock(p) {
     if (!p.lat || !p.lon) return "";
     var city = D.cities.filter(function (c) { return c.key === p.city; })[0] || state.cityData;
@@ -1932,33 +2060,20 @@
         if (!pick || area < pick.area) pick = { im: im, area: area };
       }
     });
-    var inner;
-    if (pick) {
-      var im = pick.im;
-      /* a 5 km wide window around the place (the baked city picture is ~25 km
-         across, so this keeps the streets readable instead of blown up) */
-      var halfLon = 2500 / (111320 * Math.cos(p.lat * Math.PI / 180));
-      var halfLat = 1250 / 110574;
-      var lon0 = p.lon - halfLon, lon1 = p.lon + halfLon;
-      var lat0 = p.lat - halfLat, lat1 = p.lat + halfLat;
-      var w = (im.lon1 - im.lon0) / (lon1 - lon0) * 100;
-      var h = (im.lat1 - im.lat0) / (lat1 - lat0) * 100;
-      var left = (im.lon0 - lon0) / (lon1 - lon0) * 100;
-      var top = (lat1 - im.lat1) / (lat1 - lat0) * 100;
-      inner = '<img class="pm-img" alt="" aria-hidden="true" src="' + esc(im.file) + '" style="width:' + w.toFixed(2) +
-        '%;height:' + h.toFixed(2) + '%;left:' + left.toFixed(2) + '%;top:' + top.toFixed(2) + '%">';
-    } else {
-      inner = '<span class="pm-none">' + esc(areaName(p.area)) + "</span>";
-    }
+    PM.pick = pick ? pick.im : null;
+    var inner = pick
+      ? '<img class="pm-img" alt="" aria-hidden="true" src="' + esc(pick.im.file) + '">'
+      : '<span class="pm-none">' + esc(areaName(p.area)) + "</span>";
     return '<h4>' + T.places.detailMap + '</h4>' +
-      '<a class="placemap" href="' + esc(mapLink(p)) + '" target="_blank" rel="noopener" aria-label="' + esc(T.places.mapOpen) + '">' +
+      '<div class="placemap" id="placeMap" style="--pm-c:' + esc(groupColor(p.group || "")) + '">' +
         inner + '<span class="pm-pin" aria-hidden="true"></span>' +
-        '<span class="pm-zoom">' + esc(T.places.mapOpen) + " ↗</span></a>";
+        '<a class="pm-open" href="' + esc(mapLink(p)) + '" target="_blank" rel="noopener">' + esc(T.places.mapOpen) + " ↗</a></div>";
   }
 
   function openPlace(id) {
     var p = byId[id], dlg = $("#placeDlg");
     if (!p || !dlg) return;
+    PM.teardown();                  /* an earlier place's tile map must go before the card is rebuilt */
     var opts = (p.opts || []);
     var chosen = state.opt[id] || {};
     $("#placeDlg .k").textContent = catName(p.cat) + " · " + areaName(p.area);
@@ -2013,7 +2128,10 @@
     hideBrokenPhoto();
     /* 장소별 별점·후기 API 가 이 팝업의 평균 배지를 붙일 수 있게 장소 id 를 남긴다 */
     dlg.setAttribute("data-fn-place", p.id);
+    PM.el = $("#placeDlgBody .placemap"); PM.p = p;
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    PM.fit();
+    PM.live();
     if (window.FN_RATINGS) FN_RATINGS.refresh();
   }
   function mapLink(p) {
@@ -2023,7 +2141,11 @@
     return "https://uri.amap.com/marker?position=" + p.lon + "," + p.lat +
       "&name=" + encodeURIComponent(p.name) + "&coordinate=gaode&callnative=0";
   }
-  function closeDlg(d) { if (!d) return; if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); }
+  function closeDlg(d) {
+    if (!d) return;
+    if (d.id === "placeDlg") PM.teardown();
+    if (typeof d.close === "function") d.close(); else d.removeAttribute("open");
+  }
   /* 장소 사진 — 데이터에 img 가 있는 곳만(= 그 장소의 1:1 실사가 있는 곳). 1:1 사진이 없으면
      엉뚱한 대표 사진 대신 '등록된 실제 사진이 없습니다' 자리 표시 상자를 보여 준다.
      사진을 못 불러오면(onerror) 영역째로 조용히 사라진다.
@@ -6478,7 +6600,8 @@
     var LIBS = [["https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"],
                 ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"]];
     var map = null, box = null, pending = null, last = "";
-    var syncing = 0;
+    var syncing = 0, readyCbs = [], libDead = false;
+    function flushReady() { var q = readyCbs; readyCbs = []; q.forEach(function (f) { try { f(); } catch (e) {} }); }
     /* a drag sends many move events in one frame: move the pins once per frame */
     function syncSoon() {
       if (syncing) return;
@@ -6489,7 +6612,13 @@
     }
     function addCss(href) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); }
     function addJs(src, ok, fail) { var s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = fail; document.head.appendChild(s); }
-    function tryLib(i) { if (i >= LIBS.length) return; addJs(LIBS[i][0], function () { addCss(LIBS[i][1]); boot(); }, function () { tryLib(i + 1); }); }
+    function tryLib(i) {
+      if (i >= LIBS.length) { libDead = true; readyCbs = []; return; }
+      addJs(LIBS[i][0], function () { addCss(LIBS[i][1]); boot(); flushReady(); }, function () { tryLib(i + 1); });
+    }
+    /* wait for Leaflet: at once when it is here, after the CDN answers when it arrives,
+       and never when both CDNs failed (the caller keeps its baked picture) */
+    function ready(f) { if (window.L) { f(); return; } if (libDead) return; readyCbs.push(f); }
     function boot() {
       if (!window.L || map) return;
       var stage = $("#mpStage"); if (!stage) return;
@@ -6594,7 +6723,7 @@
     function start() { if (OFFLINE) return; setTimeout(function () { tryLib(0); }, 40); }
     if (document.readyState === "complete" || document.readyState === "interactive") start();
     else document.addEventListener("DOMContentLoaded", start);
-    return { show: show, resize: resize, get map() { return map; } };
+    return { show: show, resize: resize, ready: ready, get map() { return map; } };
   })();
   window.MPT = MPT;
 
