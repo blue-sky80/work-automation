@@ -375,7 +375,15 @@
         unsel: function (l) { return l + " 선택 해제"; },
         crumbAria: "행정구역 경로",
         placesHere: function (n) { return "이 지역의 장소 " + n + "곳"; },
-        emptyPlaces: "이 지역에 등록된 장소가 없습니다."
+        emptyPlaces: "이 지역에 등록된 장소가 없습니다.",
+        guides: {
+          title: "지역 가이드",
+          count: function (n) { return n + "편"; },
+          more: function (n) { return "더 보기 (+" + n + "편)"; },
+          less: "접기",
+          worldNote: "전체 가이드는 가이드·FAQ 탭에서 통합으로 봅니다.",
+          go: "가이드·FAQ 보기"
+        }
       }
     },
     en: {
@@ -707,7 +715,15 @@
         unsel: function (l) { return "Remove " + l; },
         crumbAria: "Region path",
         placesHere: function (n) { return n + " places here"; },
-        emptyPlaces: "No places registered here."
+        emptyPlaces: "No places registered here.",
+        guides: {
+          title: "Local guides",
+          count: function (n) { return n + (n === 1 ? " guide" : " guides"); },
+          more: function (n) { return "Show more (+" + n + ")"; },
+          less: "Show less",
+          worldNote: "All guides stay together in the Guides & FAQ tab.",
+          go: "Open Guides & FAQ"
+        }
       }
     }
   };
@@ -5676,9 +5692,9 @@
   function renderGuides() {
     var host = $("#guideList");
     if (!host) return;
-    var list = (D.guides || []).filter(function (g) {
-      return g.scope === "country" || state.cities.indexOf(g.city) >= 0;
-    });
+    /* 2026-12-26 (#29444): 가이드·FAQ 탭은 지역 선택과 상관없이 그 나라의 전체 가이드를
+       통합 목록으로 둔다. 지역 전용 가이드는 맵·장소 탭의 지역 조회 상단에도 따로 뜬다. */
+    var list = (D.guides || []).slice();
     var cats = [];
     list.forEach(function (g) { if (g.cat && cats.indexOf(g.cat) < 0) cats.push(g.cat); });
     var tabs = $("#gCats");
@@ -5692,7 +5708,7 @@
     var show = list.filter(function (g) { return gCat === "all" || g.cat === gCat; });
     host.innerHTML = show.map(function (g) {
       return '<details class="guide" id="' + esc(g.id) + '"><summary><span><span class="gt">' + esc(g.title) + '</span><span class="gs">' + esc(g.summary) + "</span></span>" +
-        '<span class="gc">' + (g.scope === "country" ? T.guides.common + " · " : (state.cities.length > 1 ? esc(cityName(g.city)) + " · " : "")) + esc(g.cat || "") + "</span></summary>" +
+        '<span class="gc">' + (g.scope === "common" ? T.guides.common + " · " : (cityName(g.city) ? esc(cityName(g.city)) + " · " : "")) + esc(g.cat || "") + "</span></summary>" +
         '<div class="gbody">' + (g.img ? '<img class="gthumb" src="' + esc(g.img) + '" alt="' + esc(g.imgAlt || g.title) + '" width="1100" height="733" loading="lazy" decoding="async" onerror="this.style.display=&quot;none&quot;">' : '') + '<p>' + esc(g.body) + '</p><p><a href="' + esc(g.page) + '">' + T.guides.read + " →</a></p>" +
         ((g.alts || []).length ? '<p class="tiny">' + T.guides.altVersions + " " + g.alts.map(function (a) {
           return '<a href="' + esc(a.page) + '">' + esc(cityName(a.city)) + "</a>";
@@ -6085,12 +6101,14 @@
     tree: null,
     tab: { map: { path: "", sel: [] }, list: { path: "", sel: [] } },
     q: { map: "", list: "" },
+    guideMore: { map: false, list: false },
     tabNow: 0,
     lastClick: null,
     timer: null,
     suppress: 0,
     focusKey: ""
   };
+  var AD_GUIDE_LIMIT = 6;   /* 지역 조회 상단에 처음 보이는 가로 스크롤 카드 수 — 나머지는 더 보기 */
 
   function adminDatasets() {
     var out = [];
@@ -6378,8 +6396,72 @@
         '<button type="button" class="adx" data-adqclear="' + mode + '" aria-label="' + esc(T.admin.clear) + '">✕</button></div>' +
       '<div class="adres" id="admRes-' + mode + '" hidden></div>' +
       '<div class="adchips" id="admChips-' + mode + '" hidden></div>' +
+      '<div class="adguides" id="admGuides-' + mode + '"></div>' +
       '<div class="adstage" id="admStage-' + mode + '"></div>' +
       "</div>";
+  }
+
+  /* 지역 조회 상단의 지역 전용 가이드 (2026-12-26, #29444) — 현재 브레드크럼 노드(또는 그
+     상위·하위 노드)에 매핑된 region 가이드만 카드로 보여 준다. common 가이드는 여기 넣지 않고
+     가이드·FAQ 탭에 통합으로 둔다. 세계(최상단)에서는 카드 대신 한 줄 안내만 둔다. */
+  function adminGuidesFor(path) {
+    if (!path) return null;
+    var cc = path.slice(0, 2);
+    var d = (D && D.meta.key === cc) ? D : kCountry(cc);
+    if (!d || !d.guides) return [];
+    var hits = [];
+    d.guides.forEach(function (g, i) {
+      if (g.scope !== "region" || !g.regionKeys) return;
+      var best = -1;
+      g.regionKeys.forEach(function (k) {
+        if (!k) return;
+        if (k === path) best = best < 0 ? 0 : Math.min(best, 0);
+        else if (k.indexOf(path + "/") === 0) {
+          var down = k.slice(path.length + 1).split("/").length;
+          best = best < 0 ? down : Math.min(best, down);
+        } else if (path.indexOf(k + "/") === 0) {
+          var up = 10 + path.slice(k.length + 1).split("/").length;
+          best = best < 0 ? up : Math.min(best, up);
+        }
+      });
+      if (best >= 0) hits.push({ g: g, rank: best, i: i });
+    });
+    hits.sort(function (a, b) { return (a.rank - b.rank) || (a.i - b.i); });
+    return hits.map(function (x) { return x.g; });
+  }
+  function adminGuideCard(g) {
+    return '<a class="adgcard" href="' + esc(g.page) + '">' +
+      '<span class="adgk">' + esc(g.cat || "") + '</span>' +
+      '<span class="adgt">' + esc(g.title) + '</span>' +
+      '<span class="adgs">' + esc(g.summary || "") + '</span>' +
+      '<span class="adga" aria-hidden="true">→</span></a>';
+  }
+  function adminGuidesHtml(mode) {
+    var path = ADMIN.tab[mode].path || "";
+    if (!path) {
+      return '<div class="adgworld"><span>' + esc(T.admin.guides.worldNote) + '</span>' +
+        '<button type="button" class="btn sm adggo" data-adggo="1">' + esc(T.admin.guides.go) + '</button></div>';
+    }
+    var list = adminGuidesFor(path) || [];
+    if (!list.length) return "";
+    var node = adminTree().nodes[path] || adminTree().nodes[""];
+    var expanded = !!ADMIN.guideMore[mode];
+    var shown = expanded ? list : list.slice(0, AD_GUIDE_LIMIT);
+    var hidden = list.length - shown.length;
+    return '<div class="adgbox" data-adgpath="' + esc(path) + '">' +
+      '<div class="adghead"><span class="adgk">' + esc(T.admin.guides.title) + '</span>' +
+        '<b>' + esc(adminNodeName(node)) + '</b>' +
+        '<span class="adgcnt">' + esc(T.admin.guides.count(list.length)) + '</span></div>' +
+      '<div class="adgrow" role="list">' + shown.map(adminGuideCard).join("") + '</div>' +
+      (list.length > AD_GUIDE_LIMIT ? '<button type="button" class="btn sm adgmore" data-adgmore="' + mode +
+        '" aria-expanded="' + (expanded ? "true" : "false") + '">' +
+        esc(expanded ? T.admin.guides.less : T.admin.guides.more(hidden)) + '</button>' : '') +
+      '</div>';
+  }
+  function paintAdminGuides(mode) {
+    var host = $("#admGuides-" + mode);
+    if (!host) return;
+    host.innerHTML = adminGuidesHtml(mode);
   }
 
   function paintAdminChips(mode) {
@@ -6401,6 +6483,7 @@
     if (!cr) return;
     cr.innerHTML = adminCrumbHtml(mode);
     paintAdminChips(mode);
+    paintAdminGuides(mode);
     var st = $("#admStage-" + mode);
     if (st) st.innerHTML = adminStageHtml(mode);
     paintAdminRes(mode);
@@ -6411,6 +6494,7 @@
   function adminGo(mode, key) {
     var t = adminTree();
     var n = t.nodes[key || ""] || t.nodes[""];
+    if (ADMIN.tab[mode].path !== n.key) ADMIN.guideMore[mode] = false;
     ADMIN.tab[mode].path = n.key;
     ADMIN.q[mode] = "";
     ADMIN.focusKey = "";
@@ -6436,6 +6520,7 @@
     if (!p) return;
     var a = p.admin || {}, cc = pkey.slice(0, 2);
     ADMIN.tab[mode].path = cc + "/" + a.regionKey + "/" + a.cityKey + "/" + a.districtKey;
+    ADMIN.guideMore[mode] = false;
     ADMIN.q[mode] = "";
     var inp = $("#admQ-" + mode);
     if (inp) inp.value = "";
@@ -6769,6 +6854,20 @@
     });
     document.addEventListener("click", function (e) {
       if (adminClick(e)) return;
+      /* 지역 조회 상단 가이드 배너 — 「더 보기」 확장과 「가이드·FAQ 보기」 탭 이동 */
+      var ag = e.target.closest ? e.target.closest("[data-adggo],[data-adgmore]") : null;
+      if (ag) {
+        if (ag.hasAttribute("data-adggo")) { goTab(3); }
+        else {
+          var agm = ag.getAttribute("data-adgmore");
+          if (ADMIN.guideMore.hasOwnProperty(agm)) {
+            ADMIN.guideMore[agm] = !ADMIN.guideMore[agm];
+            paintAdminGuides(agm);
+          }
+        }
+        if (e.preventDefault) e.preventDefault();
+        return;
+      }
       var t = e.target.closest ? e.target.closest("[data-grp],[data-topgroup],[data-mgroup],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all]") : null;
       if (!t) return;
       if (t.hasAttribute("data-fb-open")) { openFeedback(); return; }

@@ -1107,18 +1107,105 @@ TOPIC_CAT = {"ko": {"phone": "통신", "pay": "결제", "safety": "안전"},
 CITY_PREFIX = ("sh-", "qd-", "yt-", "kgh-", "koj-")
 
 
-def guide_scope(guides, cities, lang="ko"):
-    """Tag each guide's reach — no card is folded away, so every guide page the site
-    publishes has a card here in both languages. A country-wide subject (payments,
-    data, safety) stays visible whichever city is selected. The category chip itself
-    is already set by guide_cat() when the guide is built."""
+# ---------------------------------------------------------------- guide scope (2026-12-26, #29444)
+# 사용자 지시: "현재 작성이 되어있는 가이드의 경우에는 통합적으로 운영해주고 지역 내용의
+# 경우 각 지역 조회 시 상단에 표시". 100편(중국 86·일본 14)을 제목·id·내용 기준으로 나눈다.
+#   · common — 나라 전체에 두루 적용되는 통합·공통 주제(결제·eSIM·입국·철도 예매·택배·
+#              택스리펀드·发票·지도 앱 등). `가이드·FAQ`(탭 03)에서 통합 목록으로 보인다.
+#   · region — 특정 성·직할시·시·구/현 전용. `regionKeys` 는 맵·장소 탭의 4단계 행정구역
+#              트리 노드 키(adminBuildTree)와 같다: 국가(cc) / 성·현(cc/regionKey) /
+#              시(cc/regionKey/cityKey) / 구·현(cc/regionKey/cityKey/districtKey).
+#              지역 조회 시 그 노드(또는 하위·상위 노드)에 걸리는 지역 가이드만 상단에 뜬다.
+GUIDE_COMMON = {
+    "cn": {
+        "g-amap", "g-courier-sf", "g-delivery", "g-didi", "g-entry", "g-esim", "g-esim-vpn",
+        "g-fapiao", "g-pay", "g-pay-limit", "g-rail", "g-tax-refund", "sh-g-esim", "sh-g-pay",
+    },
+    "jp": set(),
+}
+GUIDE_REGION_NODE = {
+    "cn": {
+        # 시안 — 시안시(산시성)
+        "g-airport": ["cn/shaanxi/xian"], "g-bizhotel": ["cn/shaanxi/xian"],
+        "g-chengdu": ["cn/shaanxi/xian"], "g-exit": ["cn/shaanxi/xian"],
+        "g-food": ["cn/shaanxi/xian"], "g-hiddenxian": ["cn/shaanxi/xian"],
+        "g-hotels": ["cn/shaanxi/xian"], "g-localwalk": ["cn/shaanxi/xian"],
+        "g-luoyang": ["cn/shaanxi/xian"], "g-metro": ["cn/shaanxi/xian"],
+        "g-museum": ["cn/shaanxi/xian"], "g-night": ["cn/shaanxi/xian"],
+        "g-outer": ["cn/shaanxi/xian"], "g-shopping": ["cn/shaanxi/xian"],
+        "g-tangnight": ["cn/shaanxi/xian"], "g-wall": ["cn/shaanxi/xian"],
+        "g-winter": ["cn/shaanxi/xian"], "g-work": ["cn/shaanxi/xian"],
+        "g-wechat-book": ["cn/shaanxi/xian"], "g-banquet": ["cn/shaanxi/xian"],
+        "g-taxi": ["cn/shaanxi/xian"], "g-medical": ["cn/shaanxi/xian"],
+        "g-t5-terminal": ["cn/shaanxi/xian"], "g-cash-atm": ["cn/shaanxi/xian"],
+        "g-hotel-checkin": ["cn/shaanxi/xian"],
+        # 시안 — 구·현 단위(린퉁구 병마용·화청궁 / 화인시 화산)
+        "g-bmy": ["cn/shaanxi/xian/lintong"], "g-changhen": ["cn/shaanxi/xian/lintong"],
+        "g-hotspring": ["cn/shaanxi/xian/lintong"], "g-scam": ["cn/shaanxi/xian/lintong"],
+        "g-bmy-tips": ["cn/shaanxi/xian/lintong"],
+        "g-huashan": ["cn/shaanxi/xian/huayin"],
+        # 상하이 — 직할시(상하이시)
+        "sh-g-bund": ["cn/municipality/sh"], "sh-g-disney": ["cn/municipality/sh"],
+        "sh-g-french": ["cn/municipality/sh"], "sh-g-hidden": ["cn/municipality/sh"],
+        "sh-g-metro": ["cn/municipality/sh"], "sh-g-museum": ["cn/municipality/sh"],
+        "sh-g-pvg": ["cn/municipality/sh"], "sh-g-rail": ["cn/municipality/sh"],
+        "sh-g-stay": ["cn/municipality/sh"], "sh-g-taxi": ["cn/municipality/sh"],
+        "sh-g-work": ["cn/municipality/sh"],
+        # 칭다오 — 칭다오시(산둥성)
+        "g-qd-2n3d": ["cn/shandong/qd"], "g-qd-airport": ["cn/shandong/qd"],
+        "g-qd-badaguan": ["cn/shandong/qd"], "g-qd-beer": ["cn/shandong/qd"],
+        "g-qd-business": ["cn/shandong/qd"], "g-qd-hotel": ["cn/shandong/qd"],
+        "g-qd-huangdao": ["cn/shandong/qd"], "g-qd-laoshan": ["cn/shandong/qd"],
+        "g-qd-metro": ["cn/shandong/qd"], "g-qd-nightmarket": ["cn/shandong/qd"],
+        "g-qd-oldtown": ["cn/shandong/qd"], "g-qd-seafood": ["cn/shandong/qd"],
+        "g-qd-snacks": ["cn/shandong/qd"], "g-qd-stations": ["cn/shandong/qd"],
+        "g-qd-winter": ["cn/shandong/qd"],
+        # 옌타이 — 옌타이시(산둥성)
+        "g-yt-2n3d": ["cn/shandong/yt"], "g-yt-airport": ["cn/shandong/yt"],
+        "g-yt-business": ["cn/shandong/yt"], "g-yt-changdao": ["cn/shandong/yt"],
+        "g-yt-city": ["cn/shandong/yt"], "g-yt-golf-onsen": ["cn/shandong/yt"],
+        "g-yt-hotel": ["cn/shandong/yt"], "g-yt-nightmarket": ["cn/shandong/yt"],
+        "g-yt-penglai": ["cn/shandong/yt"], "g-yt-penglai-go": ["cn/shandong/yt"],
+        "g-yt-seafood": ["cn/shandong/yt"], "g-yt-wine": ["cn/shandong/yt"],
+        "g-yt-winter": ["cn/shandong/yt"], "g-yt-yangmadao": ["cn/shandong/yt"],
+        "g-yt-zhifu": ["cn/shandong/yt"],
+    },
+    "jp": {
+        # 가고시마현 전체에 걸리는 주제
+        "g-budget": ["jp/kagoshima"], "g-car": ["jp/kagoshima"], "g-onsen": ["jp/kagoshima"],
+        "g-pay": ["jp/kagoshima"], "g-volcano": ["jp/kagoshima"], "g-winter": ["jp/kagoshima"],
+        "g-stay-areas": ["jp/kagoshima"],
+        # 가고시마시
+        "g-airport": ["jp/kagoshima/46201"], "g-food": ["jp/kagoshima/46201"],
+        "g-sakura": ["jp/kagoshima/46201"], "g-shiden": ["jp/kagoshima/46201"],
+        "g-shopping": ["jp/kagoshima/46201"],
+        # 이부스키시 · 야쿠시마정
+        "g-ibusuki": ["jp/kagoshima/46210"], "g-yakushima": ["jp/kagoshima/46505"],
+    },
+}
+# 표에 아직 없는 새 가이드(아침 작업이 하루에 한 편씩 추가)는 기존 도시 귀속으로 거둔다.
+GUIDE_CITY_NODE = {"xian": "cn/shaanxi/xian", "sh": "cn/municipality/sh",
+                   "qd": "cn/shandong/qd", "yt": "cn/shandong/yt", "kg": "jp/kagoshima"}
+
+
+def guide_scope(guides, cities, lang="ko", country="cn"):
+    """Tag each guide as common (country-wide) or region (a place in the admin tree).
+    Every guide page the site publishes keeps its card in both languages."""
+    common = GUIDE_COMMON.get(country, set())
+    nodes = GUIDE_REGION_NODE.get(country, {})
     for g in guides:
         gid = g["id"]
-        topic = GUIDE_TOPIC.get(gid.rsplit("-", 1)[-1])
-        g["scope"] = "city"
         g["alts"] = []
-        if topic and not gid.startswith(CITY_PREFIX):
-            g["scope"] = "country"
+        if gid in common:
+            g["scope"] = "common"
+            g["regionKeys"] = []
+        else:
+            keys = nodes.get(gid) or [GUIDE_CITY_NODE.get(g.get("city"), "")]
+            keys = [k for k in keys if k]
+            if not keys:
+                raise SystemExit(f"guide has no region node: {country} {gid}")
+            g["scope"] = "region"
+            g["regionKeys"] = keys
     return guides
 
 # ---------------------------------------------------------------- city-to-city travel
@@ -1543,7 +1630,7 @@ def build_cn(lang):
         "quick": QUICK_KO["cn"] if lang == "ko" else en["quick"],
         "checklist": [],
         "presets": [],
-        "guides": guide_scope(build_guides(load("guides.json"), lang, "cn", CITY_CN), CITY_CN, lang),
+        "guides": guide_scope(build_guides(load("guides.json"), lang, "cn", CITY_CN), CITY_CN, lang, "cn"),
         "faq": [] if lang == "ko" else en["faq"],
         "sos": [],
         "phrases": [],
@@ -1696,7 +1783,7 @@ def build_jp(lang):
         "quick": QUICK_KO["jp"] if lang == "ko" else en["quick"],
         "checklist": [],
         "presets": [],
-        "guides": guide_scope(build_guides(load("guides.json"), lang, "jp", CITY_JP), CITY_JP, lang),
+        "guides": guide_scope(build_guides(load("guides.json"), lang, "jp", CITY_JP), CITY_JP, lang, "jp"),
         "faq": [],
         "sos": [],
         "phrases": [],
