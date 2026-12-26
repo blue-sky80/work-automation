@@ -905,7 +905,7 @@ MAP_BOUNDS_CN = {
            ("map/yt-mid.jpg", 120.99500, 37.27500, 121.83500, 37.71500),
            ("map/yt-city.jpg", 121.21445, 37.36335, 121.61555, 37.63649)],
 }
-MAP_BOUNDS_JP = {"kg": [("map/kagoshima-city.jpg", 130.390034, 31.499970, 130.719967, 31.719990),
+MAP_BOUNDS_JP = {"kg": [("map/kagoshima-city-detail.jpg", 130.390034, 31.499970, 130.719967, 31.719990),
                       ("map/kagoshima-all.jpg", 129.9752, 29.9448, 131.2648, 32.3752)]}
 
 PRESET_KO = {
