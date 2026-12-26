@@ -903,65 +903,86 @@ html.map-live .vpin{z-index:4}
 .adcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0 0 7px;font-size:12px;line-height:1.4}
 .adcr{border:1px solid transparent;background:none;font:inherit;font-size:12px;color:var(--red2);padding:3px 6px;border-radius:8px;cursor:pointer;line-height:1.3}
 .adcr:hover{background:var(--red-soft)}
-.adcr.cur{color:var(--ink);font-weight:700;border-color:var(--line);background:var(--card2);cursor:default}
+.adcr.cur{color:var(--ink);font-weight:700;border-color:var(--line);background:var(--card2)}
 .adsep{color:var(--muted);font-size:11px;margin:0 -1px}
+.adsearchwrap{position:relative}
 .adsearch{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px;margin:0 0 6px}
 .adsearch .mag{color:var(--muted);font-size:13px}
 .adsearch input{flex:1;border:0;background:transparent;padding:8px 2px;font:inherit;font-size:13px;color:var(--ink);min-width:0;box-shadow:none}
 .adsearch input:focus{outline:none;box-shadow:none}
 .adsearch .adx{border:0;background:none;color:var(--muted);font-size:12px;padding:6px;cursor:pointer}
-.adres{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 8px;margin:0 0 7px}
+.adres{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 8px;margin:0 0 7px;max-height:236px;overflow-y:auto}
 .adres[hidden]{display:none}
 .adrhead{margin:4px 0 3px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;display:flex;align-items:center;gap:5px}
 .adrlist{display:flex;flex-direction:column;gap:2px}
 .adresrow{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;background:none;font:inherit;color:var(--ink);padding:6px 4px;border-radius:7px;cursor:pointer;min-width:0}
 .adresrow:hover{background:var(--red-soft)}
+.adresrow.sel{background:color-mix(in srgb,var(--red-soft) 55%,var(--card))}
 .adresrow b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adresrow small{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .adresrow .adcount{font-size:10.5px;color:var(--muted);flex:none;margin:0}
 .adresrow .adkicker{flex:none}
+.adresrow .adchk{flex:none;font-size:11px;font-weight:700;color:var(--muted);margin-left:2px;min-width:11px;text-align:center}
+.adresrow.sel .adchk{color:var(--red2)}
 .adnone{margin:4px 0}
-.adchips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
-.adchips[hidden]{display:none}
-.adchiplead{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-right:2px}
-.adchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--red);background:var(--red-soft);color:var(--red2);border-radius:999px;font:inherit;font-size:11.5px;font-weight:700;padding:4px 9px 4px 7px;cursor:pointer;line-height:1.2}
-.adchip .x{font-size:11px;font-weight:400}
-.adchip:hover{background:var(--red);color:#fff6ea}
 .adclr{min-height:28px;padding:3px 8px}
-.adsec{margin:0 0 10px}
-.adsec>h4{margin:0 0 5px;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.03em;display:flex;align-items:center;gap:5px}
-.adtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.adnode{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:9px 10px;font:inherit;color:var(--ink);cursor:pointer;min-width:0;min-height:64px;box-shadow:var(--shadow)}
-.adnode:hover{border-color:var(--red)}
-.adnode.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red-soft),var(--shadow);background:color-mix(in srgb,var(--red-soft) 35%,var(--card))}
 .adkicker{font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--red2);text-transform:uppercase}
-.adname{font-size:13.5px;font-weight:700;line-height:1.3}
-.adname small{display:block;font-size:10.5px;font-weight:400;color:var(--muted);margin-top:1px}
 .adcount{font-size:11px;color:var(--ink2);font-family:var(--mono);font-weight:700;margin-top:2px}
-.adgo{position:absolute;right:8px;bottom:7px;font-size:12px;color:var(--muted)}
-.adrows{display:flex;flex-direction:column;gap:4px}
-.adrow{display:flex;align-items:center;gap:7px;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:7px 9px;font:inherit;color:var(--ink);cursor:pointer;min-width:0}
-.adrow:hover{border-color:var(--red)}
-.adrow.sel{border-color:var(--red);background:color-mix(in srgb,var(--red-soft) 40%,var(--card))}
-.adrow.focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
-.adrow .anm{flex:1;min-width:0;display:flex;flex-direction:column}
-.adrow .anm b{font-size:12.8px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.adrow .anm small{font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.adrow .aic{flex:none;width:26px;height:26px;border-radius:7px;background:var(--red-soft);display:grid;place-items:center}
-.adrow .adgo{position:static;flex:none}
-.adrow .adkicker{flex:none;border:1px solid var(--line);border-radius:999px;padding:2px 6px;font-size:9.5px;background:var(--card2);letter-spacing:.02em;color:var(--red2)}
-.adrow .adcount{margin:0;flex:none;font-size:10.5px;color:var(--muted)}
-.adworld{position:relative}
-.adwsvg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#dfe9f1}
-@media(prefers-color-scheme:dark){.adwsvg{background:#1f2a33}}
+/* v2.3.0 확대 지도 */
+.adstage{min-width:0}
+.admap{position:relative;margin:0 0 8px}
+.admapsvg{display:block;width:100%;aspect-ratio:6/5;height:auto;border-radius:10px;border:1px solid var(--line);background:#dfe9f1;touch-action:none}
+@media(prefers-color-scheme:dark){.admapsvg{background:#1f2a33}}
 .adsea{fill:#dfe9f1}
 @media(prefers-color-scheme:dark){.adsea{fill:#1f2a33}}
-.adland{fill:#cfc5b0;stroke:#f7f1e3;stroke-width:.35}
-.adhit{fill:#2f7a55;stroke:#f7f1e3;stroke-width:.4;cursor:pointer}
-.adhit.jp{fill:#c94f38}
-.adhit:hover,.adhit.sel{fill:#e0802c}
-.adwkids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}
-.adhint{margin:6px 0 0}
+.adland{fill:#cfc5b0;stroke:#f7f1e3;stroke-width:.3;vector-effect:non-scaling-stroke}
+.adbg{fill:#d8cfbb;fill-opacity:.45;stroke:#fbf6ea;stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}
+@media(prefers-color-scheme:dark){.adbg{fill:#3a4048;stroke:#2a3038}}
+.adpoly{cursor:pointer;stroke:#fff8ec;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill-opacity .15s,stroke-width .15s,filter .15s}
+.adpoly.s-none{fill-opacity:.26}
+.adpoly.s-part{fill-opacity:1;stroke-width:1.6}
+.adpoly.s-full{fill-opacity:.95;stroke-width:1.2}
+.adpoly:hover,.adpoly.hov{stroke-width:3.5;filter:brightness(.82) saturate(1.25)}
+.adpoly.focus{stroke:#111;stroke-width:3.5;filter:brightness(.85) saturate(1.3)}
+.admark{cursor:pointer}
+.admark-hit{fill:transparent;stroke:none}
+.admark .adfill{stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke;transition:stroke-width .15s,filter .15s}
+.admark.s-none .adfill{fill-opacity:.3}
+.admark.s-part .adfill{fill-opacity:1}
+.admark.s-full .adfill{fill-opacity:1}
+.admark:hover .adfill,.admark.hov .adfill{stroke-width:3.5;filter:brightness(.82) saturate(1.25)}
+.admark.focus .adfill{stroke:#111;stroke-width:3.5;filter:brightness(.85) saturate(1.3)}
+.admark text{fill:#2a2118;font-family:inherit;font-weight:700;pointer-events:none;paint-order:stroke;stroke:#fff9ec;stroke-linejoin:round}
+.adm-zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.adm-zoom button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:700;line-height:1;cursor:pointer;box-shadow:var(--shadow);padding:0}
+.adm-zoom button:hover{border-color:var(--red);color:var(--red2)}
+.adm-tip{position:absolute;left:0;top:0;max-width:calc(100% - 8px);padding:3px 8px;border-radius:8px;background:rgba(30,22,16,.9);color:#fff6ea;font-size:11px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;z-index:3}
+.adm-tip[hidden]{display:none}
+/* v2.3.0 하단 선택 목록 */
+.adsellist{display:flex;flex-direction:column;gap:4px;margin:0 0 6px}
+.adselrow{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-width:0}
+.adselname{flex:1;min-width:0;display:flex;align-items:center;gap:5px;border:0;background:none;font:inherit;color:var(--ink);text-align:left;padding:6px 4px 6px 8px;cursor:pointer}
+.adselname:hover b{color:var(--red2)}
+.adselname b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adselname small{font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.adselname .adkicker{flex:none}
+.adselx{flex:none;width:34px;height:34px;border:0;border-left:1px solid var(--line);background:none;color:var(--muted);font-size:14px;cursor:pointer;border-radius:0 10px 10px 0}
+.adselx:hover{background:var(--red-soft);color:var(--red2)}
+.adselbox{margin:0 0 4px}
+.adselhead{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.adselh{letter-spacing:.02em}
+.adselhead .badge{margin:0}
+.adselhead .adclr{margin-left:auto}
+.adselnone{margin:2px 0 4px}
+.adparts{margin:4px 0 0;display:flex;flex-direction:column;gap:4px}
+.adpart{border:1px dashed var(--line);border-radius:10px;padding:5px 8px;background:var(--card2);min-width:0}
+.adpart-h{display:flex;align-items:center;gap:5px;border:0;background:none;font:inherit;color:var(--ink);padding:0;cursor:pointer;min-width:0}
+.adpart-h b{font-size:12px}
+.adpart-h small{font-size:10px;color:var(--muted);font-weight:700}
+.adpart-sw{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.adpart-subs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.adsub{border:1px solid var(--line);border-radius:999px;background:var(--card);font:inherit;font-size:11px;padding:2px 8px;color:var(--ink2);cursor:pointer;line-height:1.4}
+.adsub:hover{border-color:var(--red);color:var(--red2)}
 .adgrow{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:1px 1px 4px;min-width:0;max-width:100%}
 .adgrow::-webkit-scrollbar{height:5px}
 .adgrow::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
@@ -985,12 +1006,29 @@ html.map-live .vpin{z-index:4}
   background:var(--red-soft);color:var(--red2);font-family:inherit;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.15;cursor:pointer;min-height:32px}
 .fn-lchip:hover{background:var(--red2);border-color:var(--red2);color:#fff6ea}
 
-/* ── «지역 선택» 팝업 (4단계 행정구역) ── */
-#adminDlg{width:min(600px,calc(100vw - 20px));max-height:90vh}
+/* ── «지역 선택» 팝업 (v2.3.0 — 초안/저장 · 확대 지도) ── */
+#adminDlg{width:min(600px,calc(100vw - 20px));max-height:92vh;margin-top:2vh;margin-bottom:auto}
+#adminDlg .dlg-h{align-items:center}
+#adminDlg .dlg-h h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.adcty{display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:11px;font-weight:700;color:var(--ink2)}
+.adcty-b{appearance:none;display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);background:var(--card2);color:var(--ink2);border-radius:999px;font:inherit;font-size:11px;font-weight:700;padding:2px 7px;cursor:pointer;line-height:1.3;min-height:24px}
+.adcty-b:hover{border-color:var(--red);color:var(--red2)}
+.adcty-b.on{background:var(--red2);border-color:var(--red2);color:#fff6ea}
+.adcty-b.part{border-color:var(--red);color:var(--red2);background:var(--red-soft)}
+.adcty-sep{color:var(--muted);font-size:11px}
+.dlg-acts{display:flex;align-items:center;gap:6px;flex:none}
+.ad-save{min-height:32px;padding:5px 12px;font-size:12.5px;white-space:nowrap}
 #adminDlg .dlg-body{padding:10px 14px 12px}
 .admin-foot{align-items:center;gap:10px}
 .admin-foot .btn{flex:none}
 .admin-tip{flex:1;min-width:0;line-height:1.4;margin:0}
+.adconf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,14,10,.45);border-radius:16px;z-index:5}
+.adconf[hidden]{display:none}
+.adconf-card{width:min(330px,100%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;box-shadow:var(--shadow)}
+.adconf-t{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--ink)}
+.adconf-s{margin:0 0 10px}
+.adconf-btns{display:flex;flex-direction:column;gap:6px}
+.adconf-btns .btn{width:100%;justify-content:center;min-height:38px}
 
 /* ── 지역 가이드 한 줄 칩 (지역 선택 시 장소 목록 위, 기본 접힘) ── */
 .rguide{margin:0 0 8px;min-width:0}

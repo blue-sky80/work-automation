@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""필드노트 v2.2.0 — 상단 «지역 선택» 팝업 + 6탭 원상 복귀 + 계층 필터 점검 (2026-12-26).
+"""필드노트 v2.3.0 — «지역 선택» 팝업 전면 고도화 점검 (2026-12-27).
 
     python3 tests/hub_region_picker_check.py
 
-무엇을 확인하나 (390×844, KO·EN, 콘솔 에러 0, 가로 넘침 0px)
-  A. 아래쪽 = 깔끔한 6탭(07 맵 없음). 04 티켓·체험 본문에 행정구역 트리 박스(adwrap/adstage) 없음
-  B. 상단 바: «중국/일본» 버튼 왼쪽에 «🗺 지역 선택» 버튼(EN: Regions) — 기본 상태는 기존 국가/도시 칩
-  C. 팝업(#adminDlg): 세계지도 → 중국 → 성/직할시 → 시 → 구 드릴다운(두 번 탭), 한 번 탭 = 선택/해제,
-     검색 즉시 이동, 선택 목록 칩 1탭 해제 — «적용» 버튼 없이 고르는 즉시 반영(하단 초기화 + ✕ 닫기)
-  D. 계층 필터 공식 «가장 구체적 노드 우선 + 형제 합집합» 단계별 실제 장소 수:
-     중국 734 → +시안 326 → +상하이 500 → +상하이·황푸구 354 → +상하이·푸둥신구 382
-     상단 바: 중국 | 시안 상하이 | 상하이·황푸구 상하이·푸둥신구 (구 칩에 소속 도시 표시)
-  E. 브리프 시나리오: 중국 → 상하이시 → 황푸구·푸둥신구만 선택 → 정확히 56곳
-  F. 재탭 즉시 해제(팝업 칩·팝업 타일·상단 바 칩), 상단 바 칩은 그 아래 선택까지 해제
-  G. 탭을 옮겨도 선택 유지(팝업만 닫힘) · 새로고침 뒤에도 유지 · 「초기화」로 전체 해제
-  H. 지역 가이드: 선택 시에만 장소 목록 위 한 줄 칩 «지역 가이드 N편 ▸» (기본 접힘 → 펼치면 카드)
-     · 가이드·FAQ(03) 탭은 그 나라 전체 100편 통합 유지
-  I. 일본 드릴다운(가고시마현 → 가고시마시 → 시내·긴코만) 동일 동작
-  J. 스크린샷 3장: /workspace/tmp/hub_v22_clean_top_390.png · hub_v22_popup_390.png · hub_v22_filtered_390.png
+9가지 확정 요구사항 (+ 미저장 닫기 확인) 을 390×844 · KO/EN · 콘솔 에러 0 · 가로 넘침 0px 로 본다.
+  ① × 옆 «저장» 버튼 — 팝업 안 선택/해제는 초안(draft)에만, «저장» 때 한 번에 메인 적용
+     · × · 바깥 · Esc 로 미저장 상태에서 닫으려 하면 저장하고 닫기 / 저장 안 하고 닫기 / 계속 선택
+  ② 국가 클릭 = 즉시 확대 이동 · 지역 한 번 = 선택/해제 · 두 번 = 하위 확대
+     · 미저장 변경(또는 다수 선택) 상태에서 두 번 클릭 → 저장하고 이동 / 저장 안 하고 이동 / 취소
+  ③ 재진입 상태 유지 · 3단계 색(미선택 연한 색 · 일부 선택 빗금 pattern · 전체 선택 진한 색) · 일부 선택 하위 나열
+  ④ 지도 자체 viewBox 확대(중간 프레임 확인) · hover 이름 툴팁 · zoom 버튼
+  ⑤ 메인 상단 바 계층 칩 — 칩 클릭 즉시 제외, 탭 이동 뒤에도 취소된 칩 없음
+  ⑥ 팝업 하단 = 선택 지역 목록(계층·가나다 정렬) — × 취소, 이름 클릭 = 지도에서 강조/이동
+  ⑦ 검색 = 지역 전용(장소 제외) · 빈 칸 hover/click = 이 단계에서 고를 수 있는 지역 목록 · 즉시 추가
+  ⑧ 헤더 «지역 선택» 옆 국가 배지(중국 · 일본) · 옛 안내 문구 삭제
+  ⑨ 빈 값 기본값 = 중국
+  + 계층 필터 «가장 구체적 노드 우선 + 형제 합집합» 단계별 장소 수 (734→326→500→354→382, 56, 282)
+  + 스크린샷 3장: /workspace/tmp/hub_v23_popup_world_390.png
+                  /workspace/tmp/hub_v23_popup_zoom_cn_390.png
+                  /workspace/tmp/hub_v23_main_bar_390.png
 """
 from __future__ import annotations
 
@@ -42,22 +43,30 @@ PORT = 8899
 PAGES = [("ko", "/apps/global/"), ("en", "/en/apps/global/")]
 S = {
     "ko": {
-        "regionBtn": "지역 선택", "title": "지역 선택", "reset": "초기화",
-        "cn": "중국", "jp": "일본", "shaanxi": "산시성", "shandong": "산둥성", "xian": "시안시",
-        "sh": "상하이시", "huangpu": "황푸구", "pudong": "푸둥신구", "municipality": "직할시",
-        "xianShort": "시안", "shShort": "상하이",
+        "regionBtn": "지역 선택", "title": "지역 선택", "save": "저장", "reset": "초기화",
+        "cn": "중국", "jp": "일본", "world": "세계",
+        "shaanxi": "산시성", "shandong": "산둥성", "xian": "시안시", "sh": "상하이시",
+        "huangpu": "황푸구", "pudong": "푸둥신구", "xianShort": "시안", "shShort": "상하이",
         "kgPref": "가고시마현", "kgCity": "가고시마시", "kgCityDistrict": "가고시마시·시내·긴코만",
-        "guides42": "지역 가이드 42편", "guides56": "지역 가이드 56편", "guides282": "지역 가이드 12편",
-        "search": "황푸", "noApply": "적용",
+        "search": "황푸", "placeSearch": "병마용", "noHit": "일치하는 지역이 없습니다",
+        "levelList": "이 단계에서 선택할 수 있는 지역",
+        "hintOld": "두 번 눌러 들어가세요",
+        "saveMove": "저장하고 이동", "discardMove": "저장 안 하고 이동", "cancel": "취소",
+        "saveClose": "저장하고 닫기", "discardClose": "저장 안 하고 닫기", "keep": "계속 선택",
+        "partial": "일부 선택", "guides42": "지역 가이드 42편",
     },
     "en": {
-        "regionBtn": "Regions", "title": "Choose regions", "reset": "Reset",
-        "cn": "China", "jp": "Japan", "shaanxi": "Shaanxi", "shandong": "Shandong", "xian": "Xi'an",
-        "sh": "Shanghai", "huangpu": "Huangpu District", "pudong": "Pudong New Area", "municipality": "Municipality",
-        "xianShort": "Xi'an", "shShort": "Shanghai",
+        "regionBtn": "Regions", "title": "Choose regions", "save": "Save", "reset": "Reset",
+        "cn": "China", "jp": "Japan", "world": "World",
+        "shaanxi": "Shaanxi", "shandong": "Shandong", "xian": "Xi'an", "sh": "Shanghai",
+        "huangpu": "Huangpu District", "pudong": "Pudong New Area", "xianShort": "Xi'an", "shShort": "Shanghai",
         "kgPref": "Kagoshima Prefecture", "kgCity": "Kagoshima", "kgCityDistrict": "Kagoshima·City & Kinko Bay",
-        "guides42": "Local guides · 42", "guides56": "Local guides · 56", "guides282": "Local guides · 12",
-        "search": "Huangpu", "noApply": "Apply",
+        "search": "Huangpu", "placeSearch": "Terracotta", "noHit": "No matching region",
+        "levelList": "Regions you can pick at this level",
+        "hintOld": "Double-tap China or Japan",
+        "saveMove": "Save and go", "discardMove": "Go without saving", "cancel": "Cancel",
+        "saveClose": "Save and close", "discardClose": "Close without saving", "keep": "Keep choosing",
+        "partial": "partly selected", "guides42": "Local guides · 42",
     },
 }
 
@@ -89,52 +98,67 @@ PROBE = """() => {
   const q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
   const txt = e => e ? e.textContent.replace(/\\s+/g, ' ').trim() : '';
   const levels = q('#regionLevels');
+  const svg = q('#admSvg');
+  const map = q('#admMap');
   return {
-    tabs: qa('.tab').map(t => txt(t)),
-    tabCount: qa('.tab').length,
-    panelCount: qa('.panel').length,
-    panel7: qa('#panel-7').length,
-    tab7: qa('#tab-7').length,
+    tabs: qa('.tab').length,
+    panels: qa('.panel').length,
     p4adm: qa('#panel-4 .adwrap, #panel-4 .adstage, #panel-4 #admStage').length,
-    p4spots: qa('#panel-4 #spotList .spot').length,
     spots: qa('#spotList .spot').length,
-    spotCount: txt(q('#spotCount')),
-    barFirst: q('#regionbar') ? q('#regionbar').firstElementChild.id : null,
+    p4spots: qa('#panel-4 #spotList .spot').length,
+    guideTotal: qa('#guideList details.guide').length,
     barOrder: q('#regionbar') ? [...q('#regionbar').children].map(e => e.id || e.className) : [],
     regionBtn: txt(q('#regionOpen')),
-    countries: qa('.fn-countries .fn-country').length,
-    cities: qa('#rgSwitch button').length,
     levels: levels ? txt(levels) : null,
+    levelsChips: levels ? [...levels.querySelectorAll('.fn-lchip')].map(txt) : [],
     lvGroups: levels ? [...levels.querySelectorAll('.fn-lv')].map(g => ({lv: g.dataset.lv, chips: [...g.querySelectorAll('.fn-lchip')].map(txt)})) : [],
     bars: levels ? levels.querySelectorAll('.fn-bar').length : 0,
     dlg: q('#adminDlg') ? q('#adminDlg').open : null,
-    world: qa('#adminDlg .adwsvg').length,
+    header: txt(q('#adminDlg .dlg-h')),
+    countries: qa('#admCountries [data-country-pick]').map(b => ({k: b.dataset.countryPick, t: txt(b), on: b.classList.contains('on'), part: b.classList.contains('part')})),
+    saveBtn: txt(q('#adminSave')), closeBtn: txt(q('#adminClose')),
+    hintOld: !!q('#adminDlg .adhint'),
+    dlgText: txt(q('#adminDlg')),
+    path: map ? map.dataset.path : null,
+    vb: svg ? svg.getAttribute('viewBox') : null,
     crumb: txt(q('#admCrumb')),
-    tiles: qa('#admStage .adnode').map(txt),
-    selChips: qa('#admChips .adchip').map(txt),
-    res: qa('#admRes .adresrow').map(txt),
+    polys: qa('#admGeo path[data-admin-node]').map(e => ({k: e.dataset.adminNode, cls: (e.className.baseVal || e.className), fill: e.getAttribute('fill')})),
+    marks: qa('#admGeo .admark').map(e => ({k: e.dataset.adminNode, cls: (e.className.baseVal || e.className), fill: (e.querySelector('.adfill') || {}).getAttribute ? e.querySelector('.adfill').getAttribute('fill') : ''})),
+    patterns: qa('#admDefs pattern').length,
+    sel: qa('#admSel .adselrow').map(r => ({name: txt(r.querySelector('.adselname')), k: r.dataset.adsel, x: txt(r.querySelector('.adselx'))})),
+    parts: qa('#admSel .adpart').map(r => txt(r)),
+    tip: q('#admTip') && !q('#admTip').hidden ? txt(q('#admTip')) : '',
+    res: qa('#admRes .adresrow').map(r => ({t: txt(r), k: r.dataset.adminAdd || '', sel: r.classList.contains('sel')})),
+    resHidden: q('#admRes') ? q('#admRes').hidden : null,
+    resHead: txt(q('#admRes .adrhead')), resText: txt(q('#admRes')),
+    qval: q('#admQ') ? q('#admQ').value : null,
+    confirm: q('#admConfirm') && !q('#admConfirm').hidden ? txt(q('#admConfirm')) : '',
+    confirmBtns: q('#admConfirm') && !q('#admConfirm').hidden ? qa('#admConfirm button').map(txt) : [],
     guide: q('#regionGuide') && !q('#regionGuide').hidden ? txt(q('#regionGuide')) : '',
     guideCards: qa('#regionGuide .adgcard').length,
-    applyBtn: qa('#adminDlg button').map(txt).filter(t => t === '__APPLY__'),
     overflow: document.documentElement.scrollWidth - innerWidth,
-    guideTotal: qa('#guideList details.guide').length
+    dlgOverflow: q('#adminDlg') ? q('#adminDlg').scrollWidth - q('#adminDlg').clientWidth : 0,
   };
 }"""
 
+# 폴리곤 안의 한 점(라벨 점 = 도형 안쪽 보장)을 화면 좌표로
+JS_PT = """(key) => {
+  const svg = document.querySelector('#admSvg');
+  if (!svg) return null;
+  const el = svg.querySelector('#admGeo [data-admin-node="' + key + '"]');
+  if (!el) return null;
+  const lx = parseFloat(el.getAttribute('data-lx')), ly = parseFloat(el.getAttribute('data-ly'));
+  const pt = svg.createSVGPoint(); pt.x = lx; pt.y = ly;
+  const sp = pt.matrixTransform(svg.getScreenCTM());
+  return [sp.x, sp.y];
+}"""
 
-def probe(page, lang):
-    return page.evaluate(PROBE.replace("__APPLY__", S[lang]["noApply"]))
+
+def probe(page):
+    return page.evaluate(PROBE)
 
 
-def grp(p, lv):
-    """계층 칩 묶음 하나(국가/시/구)의 칩 글자 목록 — 없으면 빈 목록."""
-    for g in p["lvGroups"]:
-        if g["lv"] == lv:
-            return g["chips"]
-    return []
-
-
-def open_page(b, base, path):
+def open_page(b, base, path, seed=None):
     ctx = b.new_context(viewport={"width": 390, "height": 844})
     page = ctx.new_page()
     errs: list[str] = []
@@ -142,272 +166,618 @@ def open_page(b, base, path):
     page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
     page.goto(base + path, wait_until="load")
     page.wait_for_timeout(900)
+    if seed is not None:
+        page.evaluate("s => { for (const k in s) localStorage.setItem(k, s[k]); }", seed)
+        page.reload(wait_until="load")
+        page.wait_for_timeout(900)
     return ctx, page, errs
 
 
-def single(page, loc, wait=450):
-    loc.first.click()
+def pt(page, key):
+    p = page.evaluate(JS_PT, key)
+    assert p, f"no polygon for {key}"
+    return p
+
+
+def click_key(page, key, wait=260, dbl=False):
+    xy = pt(page, key)
+    page.mouse.click(xy[0], xy[1])
+    if dbl:
+        page.wait_for_timeout(90)
+        page.mouse.click(xy[0], xy[1])
     page.wait_for_timeout(wait)
 
 
-def double(page, loc, wait=480):
-    loc.first.click()
-    page.wait_for_timeout(80)
-    loc.first.click()
+def open_popup(page, wait=420):
+    page.click("#regionOpen")
     page.wait_for_timeout(wait)
 
 
-def tile(page, key):
-    """팝업 안 타일 버튼(지도 위 SVG 경로가 아니라 이름·개수가 적힌 카드)."""
-    return page.locator(f'#admStage .adnode[data-admin-node="{key}"]')
+def vb_nums(vb):
+    try:
+        return [float(x) for x in vb.split()]
+    except Exception:
+        return []
 
 
-def run_page(b, base, lang, path):
+def cls_of(p, key):
+    for x in p["polys"]:
+        if x["k"] == key:
+            return x["cls"]
+    for x in p["marks"]:
+        if x["k"] == key:
+            return x["cls"]
+    return ""
+
+
+def state_of(p, key):
+    c = cls_of(p, key)
+    for s in ("s-full", "s-part", "s-none"):
+        if s in c:
+            return s
+    return ""
+
+
+def grp(p, lv):
+    for g in p["lvGroups"]:
+        if g["lv"] == lv:
+            return g["chips"]
+    return []
+
+
+# ---------------------------------------------------------------- ①③④⑥⑦⑧⑨ main flow (KO · EN)
+def run_main_flow(b, base, lang, path):
     tag = f"[{lang}]"
     S_ = S[lang]
     ctx, page, errs = open_page(b, base, path)
-    p = probe(page, lang)
+    p = probe(page)
 
-    # ---------- A. 깔끔한 6탭 · 04 본문에 행정구역 트리 없음
-    check(p["tabCount"] == 6 and p["panelCount"] == 6, f"{tag} 6탭이 아니다 {p['tabCount']}/{p['panelCount']}")
-    check(p["panel7"] == 0 and p["tab7"] == 0, f"{tag} 07 맵 탭이 남아 있다")
-    check(p["p4adm"] == 0, f"{tag} 04 본문에 행정구역 박스가 남아 있다 {p['p4adm']}")
-    check(p["overflow"] == 0, f"{tag} 390px 가로 넘침 {p['overflow']}")
+    check(p["tabs"] == 6 and p["panels"] == 6, f"{tag} 6탭이 아니다 {p['tabs']}/{p['panels']}")
+    check(p["p4adm"] == 0, f"{tag} 04 본문에 행정구역 박스 {p['p4adm']}")
+    check(p["overflow"] == 0, f"{tag} 메인 390px 가로 넘침 {p['overflow']}")
+    check(p["spots"] == 326, f"{tag} 기본 장소 목록(시안 326) {p['spots']}")
+    check(S_["regionBtn"] in p["regionBtn"], f"{tag} 지역 선택 버튼 {p['regionBtn']!r}")
+    check(p["barOrder"] and p["barOrder"][0] == "regionOpen", f"{tag} 지역 선택 버튼 자리 {p['barOrder']}")
+    check(p["levels"] is None, f"{tag} 기본 상태에 계층 칩 {p['levels']!r}")
+    check(p["dlg"] is False, f"{tag} 팝업이 처음부터 열려 있다")
 
-    # ---------- B. 상단 «지역 선택» 버튼 — 중국/일본 왼쪽
-    check(S_["regionBtn"] in p["regionBtn"], f"{tag} 지역 선택 버튼 이름 {p['regionBtn']!r}")
-    check(p["barFirst"] == "regionOpen", f"{tag} 지역 선택 버튼이 상단 바 맨 왼쪽이 아니다 {p['barOrder']}")
-    ordv = p["barOrder"]
-    check("fn-countries" in ordv and ordv.index("regionOpen") < ordv.index("fn-countries"),
-          f"{tag} 지역 선택 버튼이 국가 버튼 왼쪽이 아니다 {ordv}")
-    check(p["countries"] == 2 and p["cities"] >= 1, f"{tag} 기본 국가/도시 칩 {p['countries']}/{p['cities']}")
-    check(p["levels"] is None, f"{tag} 기본 상태인데 계층 칩이 보인다 {p['levels']}")
-    check(p["dlg"] is False, f"{tag} 지역 선택 팝업은 처음에 닫혀 있어야 한다")
-    check(p["guide"] == "", f"{tag} 지역 선택 전인데 지역 가이드 칩이 보인다")
+    # ---------- ⑨ 빈 값 기본값 = 중국
+    open_popup(page)
+    p = probe(page)
+    check(p["dlg"] is True, f"{tag} 팝업 열림")
+    check(p["path"] == "cn", f"{tag} 빈 값 기본값이 중국이 아니다 {p['path']!r}")
+    check(S_["cn"] in p["crumb"] and S_["world"] in p["crumb"], f"{tag} 기본 브레드크럼 {p['crumb']!r}")
+    cn_keys = sorted(x["k"] for x in p["polys"])
+    check(cn_keys == ["cn/municipality/sh", "cn/shaanxi", "cn/shandong"], f"{tag} 중국 단계 폴리곤 {cn_keys}")
+    check(all(state_of(p, k) == "s-none" for k in cn_keys), f"{tag} 기본은 모두 미선택 {[(x['k'], x['cls']) for x in p['polys']]}")
+    check(len(p["sel"]) == 0, f"{tag} 기본 선택 목록 {p['sel']}")
+    check(p["overflow"] == 0 and p["dlgOverflow"] == 0, f"{tag} 팝업 가로 넘침 {p['overflow']}/{p['dlgOverflow']}")
+    cn_vb = vb_nums(p["vb"])
+    check(len(cn_vb) == 4 and cn_vb[2] < 30, f"{tag} 중국 확대 viewBox {p['vb']}")
 
-    # 첫 화면 스크린샷(ko 만)
-    if lang == "ko":
-        page.screenshot(path=str(TMP / "hub_v22_clean_top_390.png"))
+    # ---------- ⑧ 헤더: 국가 배지 · 저장 버튼(× 옆) · 옛 안내 삭제
+    check(p["saveBtn"] == S_["save"], f"{tag} 저장 버튼 글자 {p['saveBtn']!r}")
+    check("✕" in p["closeBtn"], f"{tag} 닫기 버튼 {p['closeBtn']!r}")
+    cty = p["countries"]
+    check(len(cty) == 2 and cty[0]["k"] == "cn" and cty[1]["k"] == "jp", f"{tag} 국가 배지 {cty}")
+    check(S_["cn"] in cty[0]["t"] and S_["jp"] in cty[1]["t"], f"{tag} 국가 배지 이름 {cty}")
+    check(S_["title"] in p["header"] and cty[0]["t"] in p["header"] and cty[1]["t"] in p["header"],
+          f"{tag} 헤더(제목 옆 국가 목록) {p['header']!r}")
+    hdr = page.evaluate("""() => {
+      const s = document.querySelector('#adminSave').getBoundingClientRect();
+      const x = document.querySelector('#adminClose').getBoundingClientRect();
+      const d = document.querySelector('#adminDlg .dlg-h').getBoundingClientRect();
+      return {saveL: s.left, saveR: s.right, closeL: x.left, closeR: x.right, dlgR: d.right, sameRow: Math.abs(s.top - x.top) < 14};
+    }""")
+    check(hdr["saveR"] <= hdr["closeL"] + 1 and hdr["sameRow"], f"{tag} 저장 버튼이 × 왼쪽 같은 줄이 아니다 {hdr}")
+    check(p["hintOld"] is False and S_["hintOld"] not in p["dlgText"], f"{tag} 옛 안내 문구가 남아 있다")
+    check(p["patterns"] >= 3, f"{tag} 빗금용 SVG pattern {p['patterns']}")
 
-    # ---------- C/D. 팝업을 열고 5단계(734 → 326 → 500 → 354 → 382)
-    single(page, page.locator("#regionOpen"), 350)
-    p = probe(page, lang)
-    check(p["dlg"] is True and p["world"] == 1, f"{tag} 지역 선택 팝업이 세계지도와 함께 열리지 않는다")
-    check(p["applyBtn"] == [], f"{tag} 팝업에 «적용» 버튼이 남아 있다 {p['applyBtn']}")
-    check(p["crumb"] == ("세계" if lang == "ko" else "World"), f"{tag} 팝업 첫 브레드크럼 {p['crumb']!r}")
-    if lang == "ko":
-        page.screenshot(path=str(TMP / "hub_v22_popup_390.png"))
+    # ---------- ④ 세계지도 → 국가 클릭 즉시 확대(viewBox 애니메이션) + hover 라벨
+    page.click('#admCrumb [data-admin-jump=""]')
+    page.wait_for_timeout(650)
+    p = probe(page)
+    check(p["path"] == "", f"{tag} 세계 단계 이동 {p['path']!r} crumb {p['crumb']!r}")
+    check(sorted(x["k"] for x in p["polys"]) == ["cn", "jp"], f"{tag} 세계지도 폴리곤 {[x['k'] for x in p['polys']]}")
+    xy = pt(page, "cn")
+    page.mouse.move(xy[0], xy[1])
+    page.wait_for_timeout(200)
+    p = probe(page)
+    check(S_["cn"] in p["tip"], f"{tag} 국가 hover 툴팁 {p['tip']!r}")
 
-    # 1) 중국 선택 → 전국 734
-    single(page, tile(page, "cn"))
-    p = probe(page, lang)
-    check(p["spots"] == 734, f"{tag} 중국 선택 → 734곳이어야 한다 ({p['spots']})")
-    check(any(S_["cn"] in c for c in grp(p, "country")), f"{tag} 중국 선택 뒤 상단 국가 칩 {p['lvGroups']}")
-    check(len(p["selChips"]) == 1 and S_["cn"] in p["selChips"][0], f"{tag} 팝업 선택 칩 {p['selChips']}")
-
-    # 2) 중국 두 번 탭 → 성/직할시 구분 → 산시성 → 시안시 → 326
-    double(page, tile(page, "cn"))
-    p = probe(page, lang)
-    stage_txt = " ".join(p["tiles"])
-    check(S_["shaanxi"] in stage_txt and S_["shandong"] in stage_txt and S_["sh"] in stage_txt and S_["municipality"] in stage_txt,
-          f"{tag} 중국 화면에 성/직할시 구분이 없다 {p['tiles']}")
-    double(page, tile(page, "cn/shaanxi"))
-    p = probe(page, lang)
-    check(any(S_["xian"] in t for t in p["tiles"]), f"{tag} 산시성 안에 시안시 타일이 없다 {p['tiles']}")
-    single(page, tile(page, "cn/shaanxi/xian"))
-    p = probe(page, lang)
-    check(p["spots"] == 326, f"{tag} 시안 선택 → 326곳 ({p['spots']})")
-    check(grp(p, "city") == [S_["xianShort"]], f"{tag} 시안 선택 뒤 상단 시 칩 {p['lvGroups']}")
-
-    # 3) 중국으로 돌아가 상하이시 선택 → 500
-    single(page, page.locator('#admCrumb [data-admin-jump="cn"]'), 350)
-    single(page, tile(page, "cn/municipality/sh"))
-    p = probe(page, lang)
-    check(p["spots"] == 500, f"{tag} 시안 + 상하이 → 500곳 ({p['spots']})")
-    cities = grp(p, "city")
-    check(cities == [S_["xianShort"], S_["shShort"]], f"{tag} 상단 시 칩 두 개 {cities}")
-
-    # 4) 상하이시 두 번 탭 → 구 → 황푸구 → 354 (상하이는 구로 좁혀짐)
-    double(page, tile(page, "cn/municipality/sh"))
-    p = probe(page, lang)
-    check(any(S_["huangpu"] in t for t in p["tiles"]) and any(S_["pudong"] in t for t in p["tiles"]),
-          f"{tag} 상하이 구 타일 {p['tiles'][:4]}")
-    single(page, tile(page, "cn/municipality/sh/huangpu"))
-    p = probe(page, lang)
-    check(p["spots"] == 354, f"{tag} 시안 + 상하이·황푸구 → 354곳 ({p['spots']})")
-    low = grp(p, "district")
-    check(low == [S_["shShort"] + "·" + S_["huangpu"]], f"{tag} 구 칩에 도시 소속 표시 {low}")
-
-    # 5) 푸둥신구 추가 → 382
-    single(page, tile(page, "cn/municipality/sh/pudong"))
-    p = probe(page, lang)
-    check(p["spots"] == 382, f"{tag} +푸둥신구 → 382곳 ({p['spots']})")
-    low = grp(p, "district")
-    check(low == [S_["shShort"] + "·" + S_["huangpu"], S_["shShort"] + "·" + S_["pudong"]],
-          f"{tag} 구 칩 두 개(도시·구) {low}")
-    check(any(S_["cn"] in c for c in grp(p, "country")) and grp(p, "city") == [S_["xianShort"], S_["shShort"]],
-          f"{tag} 상단 바 국가·시 칩 {p['lvGroups']}")
-    check(p["bars"] == 2, f"{tag} 구분선(|) {p['bars']}개")
-    check(p["lvGroups"] and [g["lv"] for g in p["lvGroups"]] == ["country", "city", "district"],
-          f"{tag} 상단 바 계층 순서 {p['lvGroups']}")
-
-    # ---------- F. 팝업 안 재탭 해제
-    # 선택 칩 1탭 해제 — 즉시(대기 없이) 반영
-    n0 = len(p["selChips"])
-    chip = page.locator('#admChips .adchip', has_text=S_["pudong"]).first
-    chip.click()
-    page.wait_for_timeout(40)
-    p = probe(page, lang)
-    check(len(p["selChips"]) == n0 - 1 and p["spots"] == 354, f"{tag} 팝업 칩 1탭 해제가 즉시 반영되지 않는다 {p['selChips']} {p['spots']}")
-    # 선택된 타일을 다시 1탭 → 즉시 해제(황푸구) → 시안만 326
-    tile(page, "cn/municipality/sh/huangpu").click()
-    page.wait_for_timeout(40)
-    p = probe(page, lang)
-    check(p["spots"] == 326, f"{tag} 선택된 타일 재탭 즉시 해제 {p['spots']}")
-    check(grp(p, "city") == [S_["xianShort"]] and grp(p, "district") == [], f"{tag} 재탭 뒤 상단 바 {p['lvGroups']}")
-    check(len(p["selChips"]) == 1 and S_["xianShort"] in p["selChips"][0], f"{tag} 재탭 뒤 선택 칩 {p['selChips']}")
-
-    # 타일 다시 1탭(선택) → 354 — 적용 버튼 없이 즉시 반영(280ms 디바운스 뒤)
-    page.wait_for_timeout(400)
-    tile(page, "cn/municipality/sh/huangpu").click()
-    page.wait_for_timeout(430)
-    p = probe(page, lang)
-    check(p["spots"] == 354, f"{tag} 타일 1탭 선택 반영 {p['spots']}")
-    check(grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"]], f"{tag} 선택 뒤 구 칩 {p['lvGroups']}")
-    LV354 = grp(p, "district")
-
-    # ---------- 검색 즉시 이동 (팝업 안)
-    page.fill("#admQ", S_["search"])
-    page.wait_for_timeout(350)
-    p = probe(page, lang)
-    check(len(p["res"]) >= 1, f"{tag} 검색 결과 없음 {S_['search']!r}")
-    page.locator("#admRes .adresrow").first.click()
-    page.wait_for_timeout(350)
-    p = probe(page, lang)
-    check(S_["huangpu"] in p["crumb"] and p["res"] == [], f"{tag} 검색 즉시 이동 {p['crumb']!r} / 결과 {p['res']}")
-
-    # ---------- 닫기(✕) — 선택 유지
-    page.click("#adminClose")
-    page.wait_for_timeout(300)
-    p = probe(page, lang)
-    check(p["dlg"] is False, f"{tag} ✕ 닫기")
-    check(p["spots"] == 354 and p["levels"] and grp(p, "district") == LV354,
-          f"{tag} 닫은 뒤 선택 유지 {p['spots']} {p['levels']!r}")
-
-    # ---------- G. 탭 전환: 팝업은 닫히고 선택은 그대로
-    page.click("#tab-4")
-    page.wait_for_timeout(450)
-    p = probe(page, lang)
-    check(p["dlg"] is False and p["spots"] == 354, f"{tag} 탭 4로 이동해도 선택 유지(354) {p['spots']}")
-    check(p["levels"] and grp(p, "district") == LV354 and grp(p, "city") == [S_["xianShort"], S_["shShort"]],
-          f"{tag} 탭 4 상단 바 유지 {p['lvGroups']}")
-    check(S_["guides42"].replace(" ", "") in p["guide"].replace(" ", ""), f"{tag} 지역 가이드 한 줄 칩 {p['guide']!r}")
-    check(p["guideCards"] == 0, f"{tag} 지역 가이드 칩이 기본부터 펼쳐져 있다")
-    page.click("#regionGuide .rgchip")
-    page.wait_for_timeout(300)
-    p = probe(page, lang)
-    check(p["guideCards"] == 42, f"{tag} 지역 가이드 펼치면 42장 {p['guideCards']}")
-
-    # 탭 6(동선 지도)로 이동 — 선택 유지
-    page.click("#tab-6")
+    # 국가 클릭 = 즉시 확대 이동 (두 번 누를 필요 없음)
+    page.mouse.click(xy[0], xy[1])
+    page.wait_for_timeout(70)
+    mid1 = vb_nums(probe(page)["vb"])
+    page.wait_for_timeout(140)
+    mid2 = vb_nums(probe(page)["vb"])
     page.wait_for_timeout(500)
-    p = probe(page, lang)
-    check(p["spots"] == 354 and any(S_["cn"] in c for c in grp(p, "country")),
-          f"{tag} 동선 지도 탭에서도 선택 유지 {p['spots']} {p['lvGroups']}")
-    # 가이드·FAQ 탭은 전체 100편(중국 86 / 일본 14) 통합 유지
-    page.click("#tab-3")
-    page.wait_for_timeout(400)
-    p = probe(page, lang)
-    check(p["guideTotal"] == (86 if p["levels"] else 0), f"{tag} 가이드·FAQ 통합 목록 {p['guideTotal']}")
+    p = probe(page)
+    end_vb = vb_nums(p["vb"])
+    check(p["path"] == "cn", f"{tag} 국가 한 번 클릭으로 중국 확대 이동 {p['path']!r}")
+    check(mid1 and mid1 != [0.0, -45.0, 360.0, 300.0] and mid1 != end_vb,
+          f"{tag} viewBox 가 부드럽게 확대되지 않는다 mid1={mid1} end={end_vb}")
+    check(mid2 and mid2 != end_vb, f"{tag} 확대 중간 프레임이 최종과 같다 mid2={mid2} end={end_vb}")
+    check(all(abs(a - b2) < 0.02 for a, b2 in zip(end_vb, cn_vb)), f"{tag} 중국 최종 viewBox {end_vb} vs {cn_vb}")
 
-    # 새로고침 뒤에도 유지
-    page.reload(wait_until="load")
-    page.wait_for_timeout(900)
-    p = probe(page, lang)
-    check(p["spots"] == 354 and p["levels"] and grp(p, "district") == LV354,
-          f"{tag} 새로고침 뒤 선택 유지 {p['spots']} {p['levels']!r}")
+    # 지역 hover 라벨
+    xy = pt(page, "cn/shaanxi")
+    page.mouse.move(xy[0], xy[1])
+    page.wait_for_timeout(200)
+    p = probe(page)
+    check(S_["shaanxi"] in p["tip"], f"{tag} 지역 hover 툴팁 {p['tip']!r}")
+    page.mouse.move(4, 4)
+    page.wait_for_timeout(200)
+    check(probe(page)["tip"] == "", f"{tag} 지도 밖으로 나가면 툴팁이 사라진다")
 
-    # ---------- F2. 상단 바 칩 재탭 — 그 아래 선택까지 해제
-    page.locator('#regionLevels [data-region-unsel="cn/municipality/sh/huangpu"]').click()
+    # zoom 버튼 (④ 보조)
+    vb0 = vb_nums(probe(page)["vb"])
+    page.click('[data-adzoom="in"]')
+    page.wait_for_timeout(120)
+    vbz = vb_nums(probe(page)["vb"])
+    check(vbz and vbz[2] < vb0[2] * 0.9, f"{tag} 확대 버튼 {vb0} -> {vbz}")
+    page.click('[data-adzoom="out"]')
+    page.wait_for_timeout(120)
+    check(abs(vb_nums(probe(page)["vb"])[2] - vb0[2]) < 0.05, f"{tag} 축소 버튼 복귀")
+
+    # ---------- ① 초안(draft) — 저장 전에는 메인이 그대로
+    click_key(page, "cn/shandong")
+    p = probe(page)
+    check(state_of(p, "cn/shandong") == "s-full", f"{tag} 한 번 클릭 = 선택(진한 색) {cls_of(p, 'cn/shandong')}")
+    check(state_of(p, "cn/shaanxi") == "s-none", f"{tag} 안 고른 지역 {cls_of(p, 'cn/shaanxi')}")
+    check(len(p["sel"]) == 1 and S_["shandong"] in p["sel"][0]["name"], f"{tag} 초안 선택 목록 {p['sel']}")
+    check(p["spots"] == 326 and p["levels"] is None, f"{tag} 저장 전 메인이 바뀌었다 spots={p['spots']} levels={p['levels']!r}")
+    check(S_["cn"] in p["tip"] or S_["shandong"] in p["tip"], f"{tag} 선택 뒤 툴팁 {p['tip']!r}")
+
+    # 같은 지역 다시 한 번 = 해제
+    page.wait_for_timeout(380)
+    click_key(page, "cn/shandong")
+    p = probe(page)
+    check(state_of(p, "cn/shandong") == "s-none" and len(p["sel"]) == 0, f"{tag} 재클릭 해제 {p['sel']}")
+
+    # 다시 선택하고 × 로 닫기 → 미저장 확인 (저장하고 닫기 / 저장 안 하고 닫기 / 계속 선택)
+    page.wait_for_timeout(380)
+    click_key(page, "cn/shandong")
+    page.click("#adminClose")
+    page.wait_for_timeout(200)
+    p = probe(page)
+    check(p["confirm"] != "" and S_["saveClose"] in p["confirmBtns"] and S_["discardClose"] in p["confirmBtns"] and S_["keep"] in p["confirmBtns"],
+          f"{tag} × 닫기 미저장 확인창 {p['confirmBtns']}")
+    check(p["dlg"] is True, f"{tag} 확인 중 팝업이 닫혔다")
+    page.click("#admConfCancel")
+    page.wait_for_timeout(200)
+    p = probe(page)
+    check(p["confirm"] == "" and p["dlg"] is True and len(p["sel"]) == 1, f"{tag} 계속 선택 → 팝업 유지 {p['sel']}")
+
+    # Esc 로 닫기 → 확인 → 저장 안 하고 닫기
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(250)
+    p = probe(page)
+    check(p["confirm"] != "" and S_["discardClose"] in p["confirmBtns"], f"{tag} Esc 미저장 확인창 {p['confirm']!r}")
+    page.click("#admConfDiscard")
+    page.wait_for_timeout(300)
+    p = probe(page)
+    check(p["dlg"] is False, f"{tag} 저장 안 하고 닫기 → 닫힘")
+    check(p["spots"] == 326 and p["levels"] is None, f"{tag} 저장 안 하고 닫은 뒤 메인 유지 spots={p['spots']}")
+
+    # 바깥(백드롭) 클릭으로 닫기 → 확인 → 저장하고 닫기
+    open_popup(page)
+    p = probe(page)
+    check(len(p["sel"]) == 0 and p["path"] == "cn", f"{tag} 닫았다 다시 열면 초안이 저장본에서 시작 {p['sel']} {p['path']}")
+    click_key(page, "cn/shandong")
+    page.mouse.click(4, 4)          # dialog 바깥
+    page.wait_for_timeout(250)
+    p = probe(page)
+    check(p["confirm"] != "" and p["dlg"] is True, f"{tag} 바깥 클릭 미저장 확인창 {p['confirm']!r}")
+    page.click("#admConfSave")
+    page.wait_for_timeout(500)
+    p = probe(page)
+    check(p["dlg"] is False, f"{tag} 저장하고 닫기 → 닫힘")
+    check(p["spots"] == 234, f"{tag} 산둥성 저장 → 234곳 ({p['spots']})")
+    check(p["levels"] and S_["cn"] in p["levels"] and S_["shandong"] in p["levels"], f"{tag} 저장 뒤 상단 바 {p['levels']!r}")
+    check(p["levelsChips"] and any(S_["shandong"] in c for c in p["levelsChips"]), f"{tag} 상단 바 산둥성 칩 {p['levelsChips']}")
+
+    # ---------- ③ 재진입: 저장 상태가 지도에 그대로 (산둥성 전체 선택 = 진한 색)
+    open_popup(page)
+    p = probe(page)
+    check(p["path"] == "cn", f"{tag} 재진입 단계 {p['path']}")
+    check(state_of(p, "cn/shandong") == "s-full", f"{tag} 재진입 산둥성 상태 {cls_of(p, 'cn/shandong')}")
+    check(len(p["sel"]) == 1 and S_["shandong"] in p["sel"][0]["name"], f"{tag} 재진입 선택 목록 {p['sel']}")
+    check(any(c["part"] or c["on"] for c in p["countries"]), f"{tag} 헤더 국가 배지 상태 {p['countries']}")
+
+    # ---------- ⑦ 검색: 지역 전용 (장소는 안 나온다)
+    page.fill("#admQ", S_["placeSearch"])
+    page.wait_for_timeout(300)
+    p = probe(page)
+    check(len(p["res"]) == 0 and S_["noHit"] in p["resText"], f"{tag} 장소 검색이 결과에 나온다 {p['res'][:3]}")
+    page.fill("#admQ", S_["search"])
+    page.wait_for_timeout(300)
+    p = probe(page)
+    check(any(r["k"] == "cn/municipality/sh/huangpu" for r in p["res"]), f"{tag} 지역 검색 결과 {p['res'][:4]}")
+    check(all(r["k"].count("/") >= 2 for r in p["res"]), f"{tag} 검색 결과에 장소가 섞였다 {p['res'][:4]}")
+    row = page.locator('#admRes .adresrow[data-admin-add="cn/municipality/sh/huangpu"]').first
+    row.click()
+    page.wait_for_timeout(750)
+    p = probe(page)
+    check(len(p["sel"]) == 2 and any(S_["huangpu"] in r["name"] for r in p["sel"]), f"{tag} 검색 선택 = 초안 즉시 추가 {p['sel']}")
+    check(p["path"] == "cn/municipality/sh", f"{tag} 검색 선택 뒤 지도 이동 {p['path']}")
+    check(state_of(p, "cn/municipality/sh/huangpu") == "s-full", f"{tag} 검색 선택 지역 상태 {cls_of(p, 'cn/municipality/sh/huangpu')}")
+    check(p["spots"] == 234, f"{tag} 검색 선택만으로 메인이 바뀌면 안 된다 {p['spots']}")
+    check(p["qval"] == "" and p["resHidden"] is True, f"{tag} 선택 뒤 검색창 정리 {p['qval']!r}")
+
+    # ---------- ⑥ 하단 목록: 계층 정렬 · × 취소 · 이름 클릭 = 지도 강조/이동
+    names = [r["name"] for r in p["sel"]]
+    check(S_["shandong"] in names[0] and S_["huangpu"] in names[1], f"{tag} 하단 목록 계층 정렬 {names}")
+    check(p["parts"] and any(S_["shShort"] in t and S_["huangpu"] in t for t in p["parts"]), f"{tag} 일부 선택 지역 아래 하위 목록 {p['parts']}")
+    # 이름 클릭 → 지도에서 그 지역을 강조/이동 (산둥성 = 현재 단계에 없음 → 중국 단계로 이동 + 확대)
+    page.locator('#admSel .adselname', has_text=S_["shandong"]).first.click()
+    page.wait_for_timeout(750)
+    p = probe(page)
+    check(p["path"] == "cn", f"{tag} 목록 이름 클릭 → 그 지역 단계로 이동 {p['path']}")
+    check("focus" in cls_of(p, "cn/shandong"), f"{tag} 목록 이름 클릭 → 지도 강조 {cls_of(p, 'cn/shandong')}")
+    check(S_["shandong"] in p["tip"], f"{tag} 강조 지역 라벨 {p['tip']!r}")
+    # 부분 선택(상하이시) 은 빗금(pattern) — ③
+    check(state_of(p, "cn/municipality/sh") == "s-part", f"{tag} 상하이시 일부 선택 상태 {cls_of(p, 'cn/municipality/sh')}")
+    sh_fill = [x["fill"] for x in p["polys"] if x["k"] == "cn/municipality/sh"][0]
+    check("url(#adph" in sh_fill, f"{tag} 일부 선택 fill 이 빗금 pattern 이 아니다 {sh_fill}")
+    check(state_of(p, "cn/shandong") == "s-full", f"{tag} 산둥성 전체 선택 유지 {cls_of(p, 'cn/shandong')}")
+    # 중국 단계 전체 보기로 돌아와 상하이시(일부 선택 = 빗금) 에 hover → 하위 선택 나열
+    page.click('#admCrumb [data-admin-jump="cn"]')
+    page.wait_for_timeout(650)
+    page.mouse.move(4, 4)
+    page.wait_for_timeout(200)
+    p = probe(page)
+    check(state_of(p, "cn/municipality/sh") == "s-part", f"{tag} 중국 단계 상하이시 일부 선택 {cls_of(p, 'cn/municipality/sh')}")
+    sh_fill = [x["fill"] for x in p["polys"] if x["k"] == "cn/municipality/sh"][0]
+    check("url(#adph" in sh_fill, f"{tag} 일부 선택 fill 이 빗금 pattern 이 아니다 {sh_fill}")
+    xy = pt(page, "cn/municipality/sh")
+    page.mouse.move(xy[0], xy[1])
+    page.wait_for_timeout(250)
+    p = probe(page)
+    check(S_["huangpu"] in p["tip"], f"{tag} 일부 선택 지역 툴팁에 하위 선택 나열 {p['tip']!r}")
+    page.mouse.move(4, 4)
+    page.wait_for_timeout(150)
+
+    # 스크린샷 — 중국 확대 + 3단계 색/빗금 + 하단 선택 목록 (ko)
+    if lang == "ko":
+        page.wait_for_timeout(150)
+        page.screenshot(path=str(TMP / "hub_v23_popup_zoom_cn_390.png"))
+
+    # 목록 × 취소 → 초안에서 즉시 제거 (메인은 그대로)
+    page.locator('#admSel .adselrow', has_text=S_["shandong"]).locator(".adselx").click()
     page.wait_for_timeout(350)
-    p = probe(page, lang)
-    check(p["spots"] == 326, f"{tag} 상단 바 «상하이·황푸구» 칩 재탭 → 시안만 326 {p['spots']}")
-    check(grp(p, "city") == [S_["xianShort"]] and grp(p, "district") == [], f"{tag} 상단 바 칩 해제 뒤 {p['lvGroups']}")
-    page.locator('#regionLevels [data-region-unsel="cn"]').click()
-    page.wait_for_timeout(350)
-    p = probe(page, lang)
-    check(p["levels"] is None and p["countries"] == 2, f"{tag} «중국» 칩 재탭 → 기본 상태 복귀 {p['levels']} {p['countries']}")
-    check(p["guide"] == "", f"{tag} 선택을 모두 해제하면 지역 가이드 칩도 사라진다 {p['guide']!r}")
-    check(p["spots"] == 326, f"{tag} 해제 뒤 이전 도시(시안) 상태 복귀 {p['spots']}")
+    p = probe(page)
+    check(len(p["sel"]) == 1 and S_["huangpu"] in p["sel"][0]["name"], f"{tag} 목록 × 취소 {p['sel']}")
+    check(state_of(p, "cn/shandong") == "s-none", f"{tag} × 취소 지도 반영 {cls_of(p, 'cn/shandong')}")
+    check(p["spots"] == 234, f"{tag} × 취소도 저장 전 메인 미변경 {p['spots']}")
+    # 되돌리기: 산둥성 다시 추가 (검색으로: '산둥'/'Shandong')
+    page.fill("#admQ", S_["shandong"])
+    page.wait_for_timeout(280)
+    page.locator('#admRes .adresrow', has_text=S_["shandong"]).first.click()
+    page.wait_for_timeout(650)
 
-    # ---------- 「초기화」 버튼
-    single(page, page.locator("#regionOpen"), 350)
-    single(page, tile(page, "cn"))
-    p = probe(page, lang)
-    check(p["spots"] == 734, f"{tag} 팝업 다시 열기·중국 선택 {p['spots']}")
-    page.click("#adminReset")
-    page.wait_for_timeout(350)
-    p = probe(page, lang)
-    check(p["spots"] == 326 and p["levels"] is None and p["dlg"] is True,
-          f"{tag} 초기화 → 전체 해제(팝업은 열린 채) {p['spots']} {p['levels']}")
+    # ---------- 빈 입력 검색창: hover / click → 이 단계에서 고를 수 있는 지역 목록
+    page.fill("#admQ", "")
+    page.wait_for_timeout(200)
+    page.mouse.move(4, 4)
+    page.wait_for_timeout(200)
+    page.hover("#admSearch")
+    page.wait_for_timeout(300)
+    p = probe(page)
+    check(p["resHidden"] is False and len(p["res"]) >= 1, f"{tag} 빈 검색창 hover 목록 {p['resHidden']} {p['res']}")
+    check(S_["levelList"] in p["resHead"], f"{tag} 빈 검색창 목록 제목 {p['resHead']!r}")
+    check(p["overflow"] == 0 and p["dlgOverflow"] == 0, f"{tag} 검색 목록 뒤 가로 넘침 {p['overflow']}/{p['dlgOverflow']}")
+    page.click("#admQ")
+    page.wait_for_timeout(250)
+    p = probe(page)
+    check(p["resHidden"] is False and len(p["res"]) >= 1, f"{tag} 빈 검색창 클릭 목록 {p['res']}")
+    page.mouse.move(4, 4)
+    page.wait_for_timeout(250)
+    check(probe(page)["resHidden"] is True, f"{tag} 검색창 밖으로 나가면 빈 목록이 닫힌다")
+    # 목록에서 고르기 = 즉시 초안 추가 (이 단계의 지역)
+    page.click("#admQ")
+    page.wait_for_timeout(250)
+    check(probe(page)["resHidden"] is False, f"{tag} 빈 검색창 다시 클릭 → 목록")
+    before = len(probe(page)["sel"])
+    page.locator('#admRes .adresrow').first.click()
+    page.wait_for_timeout(650)
+    p = probe(page)
+    check(len(p["sel"]) == before + 1, f"{tag} 빈 목록에서 고르면 초안에 추가 {before} -> {len(p['sel'])}")
 
+    # ---------- ① 저장 → 메인 한 번에 적용
+    page.click("#adminSave")
+    page.wait_for_timeout(650)
+    p = probe(page)
+    check(p["dlg"] is False, f"{tag} 저장 → 팝업 닫힘")
+    check(p["levels"] is not None, f"{tag} 저장 → 상단 바 계층 칩 {p['levels']!r}")
+    check(p["spots"] > 0, f"{tag} 저장 뒤 목록 {p['spots']}")
+    if lang == "ko":
+        page.evaluate("() => window.scrollTo(0, 0)")
+        page.wait_for_timeout(250)
+        page.screenshot(path=str(TMP / "hub_v23_main_bar_390.png"))
+    check(p["overflow"] == 0, f"{tag} 저장 뒤 메인 가로 넘침 {p['overflow']}")
     if errs:
         fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
     ctx.close()
 
 
+# ---------------------------------------------------------------- ② 두 번 클릭 확대 + 확인창
+def run_double_confirm(b, base, lang, path):
+    tag = f"[{lang}/dbl]"
+    S_ = S[lang]
+    ctx, page, errs = open_page(b, base, path)
+    open_popup(page)
+
+    # 초안: 산둥성 하나 선택 (미저장)
+    click_key(page, "cn/shandong")
+    # 상하이를 두 번 클릭 → 첫 클릭 선택은 되돌리고 확인창
+    click_key(page, "cn/municipality/sh", wait=260, dbl=True)
+    p = probe(page)
+    check(p["confirm"] != "" and S_["saveMove"] in p["confirmBtns"] and S_["discardMove"] in p["confirmBtns"] and S_["cancel"] in p["confirmBtns"],
+          f"{tag} 두 번 클릭 미저장 확인창 {p['confirmBtns']}")
+    check(len(p["sel"]) == 1 and S_["shandong"] in p["sel"][0]["name"] and state_of(p, "cn/municipality/sh") == "s-none",
+          f"{tag} 두 번 클릭은 선택을 남기지 않는다 {p['sel']} {cls_of(p, 'cn/municipality/sh')}")
+    check(p["path"] == "cn", f"{tag} 확인 중에는 이동하지 않는다 {p['path']}")
+    page.click("#admConfCancel")
+    page.wait_for_timeout(200)
+    p = probe(page)
+    check(p["confirm"] == "" and p["path"] == "cn" and len(p["sel"]) == 1, f"{tag} 취소 → 그 자리 유지 {p['sel']}")
+
+    # 다시 두 번 클릭 → 저장하고 이동 (지금 초안 = 산둥성만 저장)
+    page.wait_for_timeout(400)
+    click_key(page, "cn/municipality/sh", wait=260, dbl=True)
+    check(probe(page)["confirm"] != "", f"{tag} 두 번째 확인창")
+    page.click("#admConfSave")
+    page.wait_for_timeout(900)
+    p = probe(page)
+    check(p["dlg"] is True and p["path"] == "cn/municipality/sh", f"{tag} 저장하고 이동 → 상하이 확대 {(p['dlg'], p['path'])}")
+    check(S_["sh"] in p["crumb"], f"{tag} 브레드크럼 {p['crumb']!r}")
+    check(len(p["polys"]) == 16, f"{tag} 상하이 구 폴리곤 {len(p['polys'])}")
+    check(p["spots"] == 234, f"{tag} 저장하고 이동 → 초안(산둥성) 저장 234곳 ({p['spots']})")
+    check(len(p["sel"]) == 1 and S_["shandong"] in p["sel"][0]["name"], f"{tag} 저장 뒤 선택 목록 {p['sel']}")
+
+    # 초안을 바꿔(다수 + 미저장) 두고, 산둥성을 두 번 클릭 → 확인창 → 저장 안 하고 이동
+    click_key(page, "cn/municipality/sh/huangpu")
+    page.wait_for_timeout(200)
+    page.click('#admCrumb [data-admin-jump="cn"]')
+    page.wait_for_timeout(650)
+    page.wait_for_timeout(400)
+    click_key(page, "cn/shandong", wait=260, dbl=True)
+    p = probe(page)
+    check(p["confirm"] != "" and S_["discardMove"] in p["confirmBtns"], f"{tag} 다수·미저장 두 번 클릭 확인창 {p['confirm']!r}")
+    page.click("#admConfDiscard")
+    page.wait_for_timeout(800)
+    p = probe(page)
+    check(p["path"] == "cn/shandong", f"{tag} 저장 안 하고 이동 → 산둥성 확대 {p['path']}")
+    check(sorted(x["k"] for x in p["polys"]) == ["cn/shandong/qd", "cn/shandong/yt"], f"{tag} 산둥성 시 폴리곤 {[x['k'] for x in p['polys']]}")
+    check(p["spots"] == 234 and len(p["sel"]) == 2, f"{tag} 저장 안 하고 이동 → 메인 유지·초안 유지 {p['spots']} {p['sel']}")
+
+    # 초안에 미저장 변경이 있으니 × 는 확인창을 띄운다 → 저장 안 하고 닫기 → 메인 유지
+    page.click("#adminClose")
+    page.wait_for_timeout(250)
+    p = probe(page)
+    check(p["confirm"] != "" and S_["discardClose"] in p["confirmBtns"], f"{tag} 미저장 상태 × 확인창 {p['confirmBtns']}")
+    page.click("#admConfDiscard")
+    page.wait_for_timeout(300)
+    p = probe(page)
+    check(p["dlg"] is False and p["spots"] == 234, f"{tag} 저장 안 하고 닫기 → 메인 유지 {p['spots']}")
+
+    # 다시 열면 저장본(산둥성 1개) 그대로 → 변경 없이 × → 확인창 없이 바로 닫힘
+    open_popup(page)
+    p = probe(page)
+    check(len(p["sel"]) == 1 and S_["shandong"] in p["sel"][0]["name"], f"{tag} 재열기 초안=저장본 {p['sel']}")
+    page.click("#adminClose")
+    page.wait_for_timeout(250)
+    p = probe(page)
+    check(p["dlg"] is False and p["confirm"] == "", f"{tag} 변경 없으면 확인창 없이 닫힘 {p['confirm']!r}")
+    if errs:
+        fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
+    ctx.close()
+
+
+# ---------------------------------------------------------------- 필터 단계별 수 (v2.2 회귀) + ⑤ 상단 바
+def run_filter_steps(b, base):
+    tag = "[ko/filter]"
+    S_ = S["ko"]
+    ctx, page, errs = open_page(b, base, "/apps/global/")
+    open_popup(page)
+
+    # 1) 국가 배지로 중국 전체 → 저장 → 734
+    page.click('#admCountries [data-country-pick="cn"]')
+    page.wait_for_timeout(250)
+    p = probe(page)
+    check(len(p["sel"]) == 1 and S_["cn"] in p["sel"][0]["name"], f"{tag} 국가 배지 선택 {p['sel']}")
+    page.click("#adminSave")
+    page.wait_for_timeout(600)
+    p = probe(page)
+    check(p["spots"] == 734, f"{tag} 중국 전체 734 ({p['spots']})")
+    check(p["levels"] and S_["cn"] in p["levels"], f"{tag} 상단 바 국가 칩 {p['levels']!r}")
+
+    # 2) 다시 열면 세계(중국 선택 상태) → 중국 확대 → 산시성 두 번 → 드롭다운에서 시안시 → 저장 → 326
+    open_popup(page)
+    p = probe(page)
+    check(p["path"] == "" and state_of(p, "cn") == "s-full", f"{tag} 국가만 선택 시 재진입 지도 {p['path']} {cls_of(p, 'cn')}")
+    click_key(page, "cn", wait=650)
+    p = probe(page)
+    check(p["path"] == "cn", f"{tag} 세계에서 중국 클릭 → 확대 {p['path']}")
+    click_key(page, "cn/shaanxi", wait=250, dbl=True)      # draft == saved [cn], 1개 → 확인창 없이 이동
+    p = probe(page)
+    check(p["confirm"] == "" and p["path"] == "cn/shaanxi", f"{tag} 산시성 확대 {p['path']} conf={p['confirm']!r}")
+    check([x["k"] for x in p["polys"]] == ["cn/shaanxi/xian"], f"{tag} 산시성 단계 폴리곤 {[x['k'] for x in p['polys']]}")
+    page.click("#admQ")
+    page.wait_for_timeout(250)
+    p = probe(page)
+    check(any(r["k"] == "cn/shaanxi/xian" for r in p["res"]), f"{tag} 빈 검색 목록에 시안시 {p['res']}")
+    page.locator('#admRes .adresrow[data-admin-add="cn/shaanxi/xian"]').first.click()
+    page.wait_for_timeout(700)
+    page.click("#adminSave")
+    page.wait_for_timeout(600)
+    p = probe(page)
+    check(p["spots"] == 326, f"{tag} 시안 326 ({p['spots']})")
+    check(grp(p, "city") == [S_["xianShort"]], f"{tag} 326 상단 시 칩 {p['lvGroups']}")
+
+    # 3) + 상하이시 → 500
+    open_popup(page)
+    page.click('#admCrumb [data-admin-jump="cn"]')
+    page.wait_for_timeout(650)
+    click_key(page, "cn/municipality/sh")
+    page.wait_for_timeout(200)
+    page.click("#adminSave")
+    page.wait_for_timeout(600)
+    p = probe(page)
+    check(p["spots"] == 500, f"{tag} 시안+상하이 500 ({p['spots']})")
+    check(grp(p, "city") == [S_["xianShort"], S_["shShort"]], f"{tag} 500 상단 시 칩 {grp(p, 'city')}")
+
+    # 4) 상하이 두 번(다수 선택 → 확인창) → 저장 안 하고 이동 → 황푸구 → 354
+    open_popup(page)
+    page.click('#admCrumb [data-admin-jump="cn"]')
+    page.wait_for_timeout(650)
+    page.wait_for_timeout(400)
+    click_key(page, "cn/municipality/sh", wait=250, dbl=True)
+    check(probe(page)["confirm"] != "", f"{tag} 상하이 두 번 확인창")
+    page.click("#admConfDiscard")
+    page.wait_for_timeout(800)
+    click_key(page, "cn/municipality/sh/huangpu")
+    page.wait_for_timeout(200)
+    page.click("#adminSave")
+    page.wait_for_timeout(600)
+    p = probe(page)
+    check(p["spots"] == 354, f"{tag} 시안+상하이·황푸구 354 ({p['spots']})")
+    check(grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"]], f"{tag} 354 구 칩 {grp(p, 'district')}")
+
+    # 5) + 푸둥신구 → 382
+    open_popup(page)
+    p = probe(page)
+    check(p["path"] == "cn/municipality/sh", f"{tag} 최심 선택(황푸구)의 부모 단계로 재진입 {p['path']}")
+    click_key(page, "cn/municipality/sh/pudong")
+    page.wait_for_timeout(200)
+    page.click("#adminSave")
+    page.wait_for_timeout(600)
+    p = probe(page)
+    check(p["spots"] == 382, f"{tag} +푸둥신구 382 ({p['spots']})")
+    check(grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"], S_["shShort"] + "·" + S_["pudong"]], f"{tag} 382 구 칩 {grp(p, 'district')}")
+    check(p["bars"] == 2 and [g["lv"] for g in p["lvGroups"]] == ["country", "city", "district"], f"{tag} 상단 바 계층 {p['lvGroups']}")
+    check(p["guide"] != "" and "📚" in p["guide"] and "가이드" in p["guide"], f"{tag} 지역 가이드 칩 {p['guide']!r}")
+    check(p["guideCards"] == 0, f"{tag} 지역 가이드 기본 접힘")
+
+    # ---------- ⑤ 상단 바: 칩 클릭 즉시 제외
+    page.locator('#regionLevels [data-region-unsel="cn/shaanxi/xian"]').click()
+    page.wait_for_timeout(350)
+    p = probe(page)
+    check(p["spots"] == 56, f"{tag} 상단 바 «시안» 칩 즉시 제외 → 56 ({p['spots']})")
+    check(not any(S_["xianShort"] in c and S_["shShort"] not in c for c in p["levelsChips"]), f"{tag} 제외된 시안 칩 제거 {p['levelsChips']}")
+    check(grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"], S_["shShort"] + "·" + S_["pudong"]], f"{tag} 남은 선택 유지 {grp(p, 'district')}")
+
+    # 탭을 옮겨도 취소된 칩이 없고 남은 선택은 그대로
+    page.click("#tab-4")
+    page.wait_for_timeout(500)
+    p = probe(page)
+    check(p["p4spots"] == 56, f"{tag} 04 목록 56 ({p['p4spots']})")
+    check(p["levels"] and not any(c.strip().startswith(S_["xianShort"]) for c in p["levelsChips"]), f"{tag} 탭 이동 뒤 상단 바 {p['levelsChips']}")
+    check(grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"], S_["shShort"] + "·" + S_["pudong"]], f"{tag} 탭 이동 뒤 남은 선택 {grp(p, 'district')}")
+    page.click("#tab-6")
+    page.wait_for_timeout(500)
+    p = probe(page)
+    check(p["spots"] == 56 and not any(c.strip().startswith(S_["xianShort"]) for c in p["levelsChips"]), f"{tag} 동선 지도 탭 유지 {p['levelsChips']}")
+    page.click("#tab-3")
+    page.wait_for_timeout(450)
+    check(probe(page)["guideTotal"] == 86, f"{tag} 가이드·FAQ 통합 86편 {probe(page)['guideTotal']}")
+    if errs:
+        fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
+    ctx.close()
+
+
+# ---------------------------------------------------------------- 브리프 시나리오: 황푸구+푸둥신구만 56
 def run_brief_scenario(b, base, lang, path):
-    """브리프 시나리오 — 중국 → 상하이시 → 황푸구·푸둥신구만 선택 → 정확히 56곳."""
     tag = f"[{lang}/56]"
     S_ = S[lang]
     ctx, page, errs = open_page(b, base, path)
-    single(page, page.locator("#regionOpen"), 350)
-    double(page, tile(page, "cn"))
-    double(page, tile(page, "cn/municipality/sh"))
-    single(page, tile(page, "cn/municipality/sh/huangpu"))
-    single(page, tile(page, "cn/municipality/sh/pudong"))
-    p = probe(page, lang)
+    open_popup(page)
+    # 상하이 두 번 → 구 화면 (초안 비어 있음 → 확인창 없음)
+    click_key(page, "cn/municipality/sh", wait=650, dbl=True)
+    p = probe(page)
+    check(p["confirm"] == "" and p["path"] == "cn/municipality/sh", f"{tag} 상하이 구 화면 {p['path']} conf={p['confirm']!r}")
+    click_key(page, "cn/municipality/sh/huangpu")
+    click_key(page, "cn/municipality/sh/pudong")
+    p = probe(page)
+    check(p["spots"] == 326 and len(p["sel"]) == 2, f"{tag} 저장 전 메인 유지 {p['spots']} {len(p['sel'])}")
+    page.click("#adminSave")
+    page.wait_for_timeout(650)
+    p = probe(page)
     check(p["spots"] == 56, f"{tag} 황푸구+푸둥신구만 56곳 ({p['spots']})")
-    check(any(S_["cn"] in c for c in grp(p, "country")) and grp(p, "city") == [S_["shShort"]] and
+    check(grp(p, "country") and S_["cn"] in grp(p, "country")[0] and grp(p, "city") == [S_["shShort"]] and
           grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"], S_["shShort"] + "·" + S_["pudong"]],
           f"{tag} 상단 바 {p['lvGroups']}")
-    check(p["bars"] == 2, f"{tag} 구분선(|) {p['bars']}개")
-    page.keyboard.press("Escape")
-    page.wait_for_timeout(300)
-    p = probe(page, lang)
-    check(p["dlg"] is False and p["spots"] == 56, f"{tag} Esc 닫기 뒤 선택 유지 {p['spots']}")
-    page.click("#tab-4")
-    page.wait_for_timeout(450)
-    p = probe(page, lang)
-    check(p["p4spots"] == 56, f"{tag} 04 목록 카드 56곳 ({p['p4spots']})")
     check(p["guide"] != "" and "📚" in p["guide"], f"{tag} 지역 가이드 칩 {p['guide']!r}")
-    if lang == "ko":
-        page.evaluate("() => window.scrollTo(0, 0)")
-        page.wait_for_timeout(200)
-        page.screenshot(path=str(TMP / "hub_v22_filtered_390.png"))
+    # 다시 열면 선택 상태 그대로
+    open_popup(page)
+    p = probe(page)
+    check(state_of(p, "cn/municipality/sh/huangpu") == "s-full" and state_of(p, "cn/municipality/sh/pudong") == "s-full",
+          f"{tag} 재진입 지도 상태 {[(x['k'].split('/')[-1], x['cls']) for x in p['polys'] if 's-part' in x['cls'] or 's-full' in x['cls']]}")
+    check(len(p["sel"]) == 2 and p["parts"] and S_["shShort"] in p["parts"][0] and S_["huangpu"] in p["parts"][0],
+          f"{tag} 재진입 목록 {p['sel']} {p['parts']}")
     if errs:
         fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
     ctx.close()
 
 
+# ---------------------------------------------------------------- 일본 흐름
 def run_jp(b, base):
-    """일본 드릴다운 — 가고시마현 → 가고시마시 → 시내·긴코만."""
     tag = "[ko/jp]"
-    S_ = S["ko"]
     ctx, page, errs = open_page(b, base, "/apps/global/?c=jp")
-    single(page, page.locator("#regionOpen"), 350)
-    double(page, tile(page, "jp"))
-    single(page, tile(page, "jp/kagoshima"))
-    p = probe(page, "ko")
-    check(p["spots"] == 1008, f"{tag} 가고시마현 → 1,008곳 ({p['spots']})")
-    check(any(S_["jp"] in c for c in grp(p, "country")) and grp(p, "city") == [S_["kgPref"]], f"{tag} 상단 바 {p['lvGroups']}")
-    double(page, tile(page, "jp/kagoshima"))
-    double(page, tile(page, "jp/kagoshima/46201"))
-    single(page, tile(page, "jp/kagoshima/46201/city"))
-    p = probe(page, "ko")
-    check(p["spots"] == 282, f"{tag} 가고시마시·시내·긴코만 → 282곳 ({p['spots']})")
-    check(any(S_["jp"] in c for c in grp(p, "country")) and grp(p, "city") == [S_["kgCity"]] and
-          grp(p, "district") == [S_["kgCityDistrict"]], f"{tag} 상단 바 {p['lvGroups']}")
+    open_popup(page)
+    p = probe(page)
+    check(p["path"] == "cn", f"{tag} 빈 값 기본값 중국 {p['path']}")
+    page.click('#admCrumb [data-admin-jump=""]')
+    page.wait_for_timeout(650)
+    p = probe(page)
+    check(p["path"] == "" and sorted(x["k"] for x in p["polys"]) == ["cn", "jp"], f"{tag} 세계 {p['path']}")
+    click_key(page, "jp", wait=650)
+    p = probe(page)
+    check(p["path"] == "jp" and len(p["polys"]) == 29 and all(x["k"] == "jp/kagoshima" for x in p["polys"]),
+          f"{tag} 일본 클릭 → 가고시마현 확대 {p['path']} {len(p['polys'])}")
+    check(S["ko"]["jp"] in p["crumb"], f"{tag} 브레드크럼 {p['crumb']!r}")
+    page.wait_for_timeout(350)
+    click_key(page, "jp/kagoshima", wait=250, dbl=True)
+    p = probe(page)
+    check(p["confirm"] == "" and p["path"] == "jp/kagoshima" and len(p["polys"]) == 29,
+          f"{tag} 가고시마현 두 번 → 시·정·촌 {p['path']} {len(p['polys'])} conf={p['confirm']!r}")
+    page.wait_for_timeout(350)
+    click_key(page, "jp/kagoshima/46201", wait=250, dbl=True)
+    p = probe(page)
+    check(p["path"] == "jp/kagoshima/46201" and sorted(m["k"] for m in p["marks"]) ==
+          ["jp/kagoshima/46201/city", "jp/kagoshima/46201/sakura", "jp/kagoshima/46201/south"],
+          f"{tag} 가고시마시 지구·동네 마커 {[m['k'] for m in p['marks']]}")
+    page.wait_for_timeout(400)
+    click_key(page, "jp/kagoshima/46201/city")
+    p = probe(page)
+    check(len(p["sel"]) == 1 and S["ko"]["kgCityDistrict"] in p["sel"][0]["name"], f"{tag} 지구 선택 {p['sel']}")
+    page.click("#adminSave")
+    page.wait_for_timeout(650)
+    p = probe(page)
+    check(p["spots"] == 282, f"{tag} 가고시마시·시내·긴코만 282 ({p['spots']})")
+    check(p["levels"] and S["ko"]["jp"] in p["levels"] and S["ko"]["kgCity"] in p["levels"] and S["ko"]["kgCityDistrict"] in p["levels"],
+          f"{tag} 상단 바 {p['levels']!r}")
+    open_popup(page)
+    p = probe(page)
+    check(p["path"] == "jp/kagoshima/46201" and state_of(p, "jp/kagoshima/46201/city") == "s-full",
+          f"{tag} 재진입 {p['path']} {[(m['k'], m['cls']) for m in p['marks']]}")
+    if errs:
+        fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
+    ctx.close()
+
+
+# ---------------------------------------------------------------- 스크린샷 (world · main bar)
+def run_shots(b, base):
+    tag = "[ko/shot]"
+    S_ = S["ko"]
+    ctx, page, errs = open_page(b, base, "/apps/global/")
+    open_popup(page)
+    page.click('#admCrumb [data-admin-jump=""]')
+    page.wait_for_timeout(700)
+    p = probe(page)
+    check(p["path"] == "" and len(p["polys"]) == 2, f"{tag} 세계 지도 화면")
+    page.screenshot(path=str(TMP / "hub_v23_popup_world_390.png"))
     if errs:
         fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
     ctx.close()
@@ -421,10 +791,14 @@ def main() -> int:
         with sync_playwright() as pw:
             b = pw.chromium.launch()
             for lang, path in PAGES:
-                run_page(b, base, lang, path)
+                run_main_flow(b, base, lang, path)
+            for lang, path in PAGES:
+                run_double_confirm(b, base, lang, path)
             for lang, path in PAGES:
                 run_brief_scenario(b, base, lang, path)
+            run_filter_steps(b, base)
             run_jp(b, base)
+            run_shots(b, base)
             b.close()
     except Exception:
         for f in fails:
@@ -439,7 +813,7 @@ def main() -> int:
         for f in fails:
             print(" -", f)
         return 1
-    print(f"==== 지역 선택 팝업·계층 필터 점검 통과 — {checks} checks, 0 failed ====")
+    print(f"==== 지역 선택 팝업 v2.3.0 점검 통과 — {checks} checks, 0 failed ====")
     return 0
 
 
