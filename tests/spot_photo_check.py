@@ -17,7 +17,7 @@
     나머지(접촉판 없는 1:1 포함)는 자리 표시 상자를 보여 준다.
 
 확인하는 것
-  ① 데이터: 중국 734곳 중 1:1 사진 318곳, 가고시마 1,008곳 중 1:1 사진 244곳.
+  ① 데이터: 중국 761곳 중 1:1 사진 319곳, 가고시마 1,008곳 중 1:1 사진 244곳.
      사진표에는 source == "1:1"만 있고, 파일이 있으며 출처·라이선스·원본 주소가 있다.
      사진 없는 곳에는 img 관련 필드가 없고, 사진 폴더에 1:1 외 파일이 남아 있지 않다.
   ② 한·영 페이지 390px·1280px: 1:1 사진 있는 곳은 img 실제 로드(complete && naturalWidth>0),
@@ -61,8 +61,8 @@ IMG_CN = ROOT / "assets" / "hub" / "img" / "places" / "cn"
 MINI_IMG = WORK / "mini-apps" / "global-hub" / "img" / "places" / "kg"
 SHOTS = ROOT / "reports" / "spot-photos"
 
-N_JP, N_CN = 1008, 734
-N_PHOTO_JP, N_PHOTO_CN = 244, 318
+N_JP, N_CN = 1008, 761
+N_PHOTO_JP, N_PHOTO_CN = 244, 319
 
 WITH_PHOTO = "senganen"        # 1:1 사진 있음 (센간엔 정원) · 미니앱 접촉판도 있음
 NO_PHOTO = "tamatebako"        # 1:1 사진 없음 (예전 권역 대표 사진) → 사진 영역 없음
@@ -157,9 +157,13 @@ def data_checks() -> None:
         p = MINI_IMG.parent / sh["sheet"]
         check(p.exists(), f"[data] 미니앱 폴더에 접촉판 없음 {pid} {sh['sheet']}")
         check(0 <= sh["col"] < sh["cols"] and 0 <= sh["row"] < sh["rows"], f"[data] 칸 좌표 {pid} {sh}")
-    nfiles = len([f for f in WORK.joinpath("mini-apps/global-hub").rglob("*") if f.is_file()])
-    check(nfiles <= 80, f"[data] 미니앱 폴더 파일 {nfiles}개 — 앱은 80개까지만 올린다")
-    notes.append(f"[data] 미니앱 폴더 {nfiles}개 파일(접촉판 {len(set(s['sheet'] for s in sheets.values()))}장 포함)")
+    # 2026-12-27: 앱에 함께 올라가는 것은 페이지(index.html)와 백엔드(app.py)를 뺀
+    # «폴더의 파일»(mini-app update 결과의 files 목록)이다 — 그 수가 80개 한도이고
+    # 실제 갱신 결과도 «79 files from its folder» + backend 1개로 모두 올라갔다.
+    mini_files = [f for f in WORK.joinpath("mini-apps/global-hub").rglob("*") if f.is_file()]
+    nfiles = len([f for f in mini_files if f.name not in ("index.html", "app.py")])
+    check(nfiles <= 80, f"[data] 미니앱 업로드 파일 {nfiles}개 — 앱은 80개까지만 올린다")
+    notes.append(f"[data] 미니앱 폴더 {len(mini_files)}개 파일 중 업로드 {nfiles}개(접촉판 {len(set(s['sheet'] for s in sheets.values()))}장 포함)")
 
     # 중국 692곳 — 1:1 실사 308곳만, 대표 사진 0장
     photos_cn = json.loads((SRC / "place_photos_cn.json").read_text(encoding="utf-8"))

@@ -473,7 +473,7 @@ AREA_KO = {
     "sh-putuo": "상하이 · 푸퉈", "sh-jiading": "상하이 · 자딩",
     "qd-oldtown": "칭다오 · 노성", "qd-badaguan": "칭다오 · 팔대관", "qd-east": "칭다오 · 5·4광장",
     "qd-laoshan": "칭다오 · 라오산", "qd-sibei": "칭다오 · 스베이·북부", "qd-huangdao": "칭다오 · 황다오",
-    "qd-jiaodong": "칭다오 · 자오둥공항",
+    "qd-jiaodong": "칭다오 · 자오둥 공항·자오저우",
     "yt-zhifu": "옌타이 · 즈푸", "yt-laishan": "옌타이 · 라이산", "yt-kaifa": "옌타이 · 개발구",
     "yt-mouping": "옌타이 · 무핑", "yt-penglai": "옌타이 · 펑라이", "yt-changdao": "옌타이 · 창다오",
     "yt-qixia": "옌타이 · 치샤", "yt-longkou": "옌타이 · 룽커우", "yt-zhaoyuan": "옌타이 · 자오위안",

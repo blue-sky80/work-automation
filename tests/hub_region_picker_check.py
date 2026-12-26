@@ -15,7 +15,7 @@
   ⑦ 검색 = 지역 전용(장소 제외) · 빈 칸 hover/click = 이 단계에서 고를 수 있는 지역 목록 · 즉시 추가
   ⑧ 헤더 «지역 선택» 옆 국가 배지(중국 · 일본) · 옛 안내 문구 삭제
   ⑨ 빈 값 기본값 = 중국
-  + 계층 필터 «가장 구체적 노드 우선 + 형제 합집합» 단계별 장소 수 (734→326→500→354→382, 56, 282)
+  + 계층 필터 «가장 구체적 노드 우선 + 형제 합집합» 단계별 장소 수 (761→326→500→354→382, 56, 282)
   + 스크린샷 3장: /workspace/tmp/hub_v23_popup_world_390.png
                   /workspace/tmp/hub_v23_popup_zoom_cn_390.png
                   /workspace/tmp/hub_v23_main_bar_390.png
@@ -373,7 +373,7 @@ def run_main_flow(b, base, lang, path):
     page.wait_for_timeout(500)
     p = probe(page)
     check(p["dlg"] is False, f"{tag} 저장하고 닫기 → 닫힘")
-    check(p["spots"] == 234, f"{tag} 산둥성 저장 → 234곳 ({p['spots']})")
+    check(p["spots"] == 261, f"{tag} 산둥성 저장 → 261곳 ({p['spots']})")
     check(p["levels"] and S_["cn"] in p["levels"] and S_["shandong"] in p["levels"], f"{tag} 저장 뒤 상단 바 {p['levels']!r}")
     check(p["levelsChips"] and any(S_["shandong"] in c for c in p["levelsChips"]), f"{tag} 상단 바 산둥성 칩 {p['levelsChips']}")
 
@@ -402,7 +402,7 @@ def run_main_flow(b, base, lang, path):
     check(len(p["sel"]) == 2 and any(S_["huangpu"] in r["name"] for r in p["sel"]), f"{tag} 검색 선택 = 초안 즉시 추가 {p['sel']}")
     check(p["path"] == "cn/municipality/sh", f"{tag} 검색 선택 뒤 지도 이동 {p['path']}")
     check(state_of(p, "cn/municipality/sh/huangpu") == "s-full", f"{tag} 검색 선택 지역 상태 {cls_of(p, 'cn/municipality/sh/huangpu')}")
-    check(p["spots"] == 234, f"{tag} 검색 선택만으로 메인이 바뀌면 안 된다 {p['spots']}")
+    check(p["spots"] == 261, f"{tag} 검색 선택만으로 메인이 바뀌면 안 된다 {p['spots']}")
     check(p["qval"] == "" and p["resHidden"] is True, f"{tag} 선택 뒤 검색창 정리 {p['qval']!r}")
 
     # ---------- ⑥ 하단 목록: 계층 정렬 · × 취소 · 이름 클릭 = 지도 강조/이동
@@ -449,7 +449,7 @@ def run_main_flow(b, base, lang, path):
     p = probe(page)
     check(len(p["sel"]) == 1 and S_["huangpu"] in p["sel"][0]["name"], f"{tag} 목록 × 취소 {p['sel']}")
     check(state_of(p, "cn/shandong") == "s-none", f"{tag} × 취소 지도 반영 {cls_of(p, 'cn/shandong')}")
-    check(p["spots"] == 234, f"{tag} × 취소도 저장 전 메인 미변경 {p['spots']}")
+    check(p["spots"] == 261, f"{tag} × 취소도 저장 전 메인 미변경 {p['spots']}")
     # 되돌리기: 산둥성 다시 추가 (검색으로: '산둥'/'Shandong')
     page.fill("#admQ", S_["shandong"])
     page.wait_for_timeout(280)
@@ -533,7 +533,7 @@ def run_double_confirm(b, base, lang, path):
     check(p["dlg"] is True and p["path"] == "cn/municipality/sh", f"{tag} 저장하고 이동 → 상하이 확대 {(p['dlg'], p['path'])}")
     check(S_["sh"] in p["crumb"], f"{tag} 브레드크럼 {p['crumb']!r}")
     check(len(p["polys"]) == 16, f"{tag} 상하이 구 폴리곤 {len(p['polys'])}")
-    check(p["spots"] == 234, f"{tag} 저장하고 이동 → 초안(산둥성) 저장 234곳 ({p['spots']})")
+    check(p["spots"] == 261, f"{tag} 저장하고 이동 → 초안(산둥성) 저장 261곳 ({p['spots']})")
     check(len(p["sel"]) == 1 and S_["shandong"] in p["sel"][0]["name"], f"{tag} 저장 뒤 선택 목록 {p['sel']}")
 
     # 초안을 바꿔(다수 + 미저장) 두고, 산둥성을 두 번 클릭 → 확인창 → 저장 안 하고 이동
@@ -550,7 +550,7 @@ def run_double_confirm(b, base, lang, path):
     p = probe(page)
     check(p["path"] == "cn/shandong", f"{tag} 저장 안 하고 이동 → 산둥성 확대 {p['path']}")
     check(sorted(x["k"] for x in p["polys"]) == ["cn/shandong/qd", "cn/shandong/yt"], f"{tag} 산둥성 시 폴리곤 {[x['k'] for x in p['polys']]}")
-    check(p["spots"] == 234 and len(p["sel"]) == 2, f"{tag} 저장 안 하고 이동 → 메인 유지·초안 유지 {p['spots']} {p['sel']}")
+    check(p["spots"] == 261 and len(p["sel"]) == 2, f"{tag} 저장 안 하고 이동 → 메인 유지·초안 유지 {p['spots']} {p['sel']}")
 
     # 초안에 미저장 변경이 있으니 × 는 확인창을 띄운다 → 저장 안 하고 닫기 → 메인 유지
     page.click("#adminClose")
@@ -560,7 +560,7 @@ def run_double_confirm(b, base, lang, path):
     page.click("#admConfDiscard")
     page.wait_for_timeout(300)
     p = probe(page)
-    check(p["dlg"] is False and p["spots"] == 234, f"{tag} 저장 안 하고 닫기 → 메인 유지 {p['spots']}")
+    check(p["dlg"] is False and p["spots"] == 261, f"{tag} 저장 안 하고 닫기 → 메인 유지 {p['spots']}")
 
     # 다시 열면 저장본(산둥성 1개) 그대로 → 변경 없이 × → 확인창 없이 바로 닫힘
     open_popup(page)
@@ -582,7 +582,7 @@ def run_filter_steps(b, base):
     ctx, page, errs = open_page(b, base, "/apps/global/")
     open_popup(page)
 
-    # 1) 국가 배지로 중국 전체 → 저장 → 734
+    # 1) 국가 배지로 중국 전체 → 저장 → 761
     page.click('#admCountries [data-country-pick="cn"]')
     page.wait_for_timeout(250)
     p = probe(page)
@@ -590,7 +590,7 @@ def run_filter_steps(b, base):
     page.click("#adminSave")
     page.wait_for_timeout(600)
     p = probe(page)
-    check(p["spots"] == 734, f"{tag} 중국 전체 734 ({p['spots']})")
+    check(p["spots"] == 761, f"{tag} 중국 전체 761 ({p['spots']})")
     check(p["levels"] and S_["cn"] in p["levels"], f"{tag} 상단 바 국가 칩 {p['levels']!r}")
 
     # 2) 다시 열면 세계(중국 선택 상태) → 중국 확대 → 산시성 두 번 → 드롭다운에서 시안시 → 저장 → 326
@@ -681,7 +681,7 @@ def run_filter_steps(b, base):
     check(p["spots"] == 56 and not any(c.strip().startswith(S_["xianShort"]) for c in p["levelsChips"]), f"{tag} 동선 지도 탭 유지 {p['levelsChips']}")
     page.click("#tab-3")
     page.wait_for_timeout(450)
-    check(probe(page)["guideTotal"] == 86, f"{tag} 가이드·FAQ 통합 86편 {probe(page)['guideTotal']}")
+    check(probe(page)["guideTotal"] == 87, f"{tag} 가이드·FAQ 통합 87편 {probe(page)['guideTotal']}")
     if errs:
         fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
     ctx.close()
