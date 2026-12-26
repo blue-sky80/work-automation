@@ -12,7 +12,7 @@
 
 검사 항목
   A. /apps/global/?c=jp (한·영, 데스크톱·390px) 에서 중국 버튼 클릭 → 화면이 중국으로 바뀐다
-  B. 중국 → 일본 → 중국 왕복, 7개 탭 각각에서 전환해도 오류 없음
+  B. 중국 → 일본 → 중국 왕복, 6개 탭 각각에서 전환해도 오류 없음
   C. 중국 도시 칩(상하이·칭다오·옌타이·시안·전체) 클릭이 장소를 늘리고 오류가 없다
   D. 저장값 fn.hub.country=jp 상태에서 대문의 중국 링크·옛 중국 주소·/apps/global/ 이 중국으로 열린다
   E. 미니앱(오프라인 페이지): 일본을 저장한 채 다시 열어도 일본이 열리고, 거기서 중국으로 넘어간다
@@ -106,10 +106,10 @@ def web_runs(b):
             check(s["spots"] > 0, f"A {tag}: 중국 장소 0")
             check(not errs, f"A {tag}: 콘솔 오류 {errs[:2]}")
 
-            # B. 중국 → 일본 → 중국 왕복, 7개 탭 각각
+            # B. 중국 → 일본 → 중국 왕복, 6개 탭 각각
             page.goto(base + prefix, wait_until="load")
             page.wait_for_timeout(800)
-            for tab in range(1, 8):
+            for tab in range(1, 7):
                 errs.clear()
                 page.click(f"#tab-{tab}")
                 page.wait_for_timeout(250)

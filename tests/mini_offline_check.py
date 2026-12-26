@@ -2,7 +2,7 @@
 """통합 미니앱 페이지(자가 포함)가 네트워크 없이 두 나라 모두 뜨는지 확인한다.
 
 앱 안에서는 바깥 요청이 모두 막히므로, http://127.0.0.1 밖으로 나가는 요청을
-전부 끊고 7탭·지도(정적/도식)·매뉴얼·달력이 중국·일본 양쪽에서 그대로 도는지 본다.
+전부 끊고 6탭·지도(정적/도식)·매뉴얼·달력이 중국·일본 양쪽에서 그대로 도는지 본다.
 (2026-12-11에 옛 일본 전용 미니앱을 통합본으로 합쳐, 이제 페이지는 하나다.)
 """
 from __future__ import annotations
@@ -62,7 +62,7 @@ def main() -> int:
                     offline: (window.HUB_BOOT || {}).offline === true
                 })""")
                 want_spots = 81 if name == "jp" else 80
-                if d["tabs"] != 7 or d["spots"] < want_spots:
+                if d["tabs"] != 6 or d["spots"] < want_spots:
                     fails.append(f"{name} 렌더 {d}")
                 if d["overflow"] != 0:
                     fails.append(f"{name} 가로 넘침 {d['overflow']}")

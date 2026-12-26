@@ -7,7 +7,7 @@
 
 검사 항목
   1) 네 본 페이지(한·영 × 중·일)와 통합 미니앱의 인라인 데이터에 태그가 없다 (city.hero 그림 제외)
-  2) 01~07 탭과 가이드·자주 묻는 질문을 모두 펼친 화면의 텍스트에 `<br`, `<b>`, `</` 가 없다
+  2) 01~06 탭과 가이드·자주 묻는 질문을 모두 펼친 화면의 텍스트에 `<br`, `<b>`, `</` 가 없다
   3) 모든 장소(1742곳: 중국 734 + 일본 1008)의 상세창: 태그 노출 없음, 추천 2~3곳, 각 줄에 ‘+ 담기’ 버튼
   4) ‘+ 담기’가 실제 동선·경비에 반영되고 버튼이 `✓ 담김`으로 바뀐다
 """
@@ -198,8 +198,8 @@ def run() -> int:
                 if bad_data:
                     fails.append(f"{name}: 데이터에 태그 {bad_data[:3]}")
 
-                # 01~07 탭 + 가이드·FAQ 펼친 화면
-                for n in range(1, 8):
+                # 01~06 탭 + 가이드·FAQ 펼친 화면
+                for n in range(1, 7):
                     page.click(f"#tab-{n}")
                     page.wait_for_timeout(120)
                     page.evaluate("() => document.querySelectorAll('details').forEach(d => d.open = true)")

@@ -98,7 +98,7 @@ def main() -> int:
                 toggles: document.querySelectorAll('.fn-country').length,
                 active: document.querySelector('#tab-2') ? document.querySelector('#tab-2').className : ''
             })""")
-            check(d["tabs"] == 7, f"탭 7개 아님: {d['tabs']}")
+            check(d["tabs"] == 6, f"탭 6개 아님: {d['tabs']}")
             check(d["spots"] >= 80, f"중국 장소 렌더 부족: {d['spots']}")
             check(d["overflow"] == 0, f"중국 가로 넘침: {d['overflow']}")
             check(d["country"] == "cn", f"기본 국가: {d['country']}")

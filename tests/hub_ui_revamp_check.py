@@ -2,7 +2,7 @@
 """필드노트 허브 UI 대개편 점검 — 2026-12-13 요청 7건을 화면에서 확인한다.
 
 동만 님이 짚은 것
-  ① 메뉴 순서: 경비·환율 / 체크리스트 / 가이드·FAQ / 티켓·체험 / 코스 플래너 / 동선 지도 / 맵
+  ① 메뉴 순서: 경비·환율 / 체크리스트 / 가이드·FAQ / 티켓·체험 / 코스 플래너 / 동선 지도
   ② 티켓: 카테고리·지역·등급·별점 목록은 그룹 이름을 눌러야 펼쳐지고, 이름순 보기가 있고,
      장소 이름을 눌러도 상세가 열리며, ‘동선에 담기’ 옆에 클룩 예약 링크가 있다
   ③ 상세: 장소 위치 미니 지도가 있고, ‘클룩에서 찾기’가 하단 닫기 왼쪽에 있다
@@ -43,8 +43,8 @@ PAGES = [
     ("en", "jp", "/en/apps/global/?c=jp"),
 ]
 TABS = {
-    "ko": ["경비·환율", "체크리스트", "가이드·FAQ", "티켓·체험", "코스 플래너", "동선 지도", "맵"],
-    "en": ["Money", "Checklist", "Guides & FAQ", "Tickets", "Courses", "Route map", "Region Map"],
+    "ko": ["경비·환율", "체크리스트", "가이드·FAQ", "티켓·체험", "코스 플래너", "동선 지도"],
+    "en": ["Money", "Checklist", "Guides & FAQ", "Tickets", "Courses", "Route map"],
 }
 AFF_NOTE = {
     "ko": "이 링크를 통해 예약하시면 운영자에게 소정의 제휴 수수료가 지급됩니다.",
@@ -77,7 +77,7 @@ PROBE = """() => {
   const tab = t => (q(t) || {}).textContent || '';
   return {
     tabs: qa('.tab').map(t => t.textContent.replace(/\\s+/g, ' ').trim()),
-    panels: [1,2,3,4,5,6,7].map(n => qa('#panel-' + n).length),
+    panels: [1,2,3,4,5,6].map(n => qa('#panel-' + n).length),
     heads: qa('#viewChips .bhead').map(b => ({v: b.dataset.view, exp: b.getAttribute('aria-expanded')})),
     lists: qa('.blist').map(l => ({k: l.dataset.list, hidden: l.hidden})),
     hint: !!q('.browse-hint'),
@@ -130,7 +130,7 @@ def run_ui(b, base, lang, country, path):
     want = TABS[lang]
     got = [re.sub(r"^\d\d", "", t) for t in d["tabs"]]
     check(got == want, f"[{tag}] 메뉴 순서 {got} != {want}")
-    check(all(d["panels"]), f"[{tag}] 7개 패널 {d['panels']}")
+    check(all(d["panels"]), f"[{tag}] 6개 패널 {d['panels']}")
     # 2026-12-15: 계절 머리가 등급과 별점 사이에 들어왔다 (중국·일본 같은 자리)
     check(d["heads"] and [h["v"] for h in d["heads"]] == ["cat", "area", "grade", "season", "rate", "name"],
           f"[{tag}] 보기 버튼 {d['heads']}")
