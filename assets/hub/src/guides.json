@@ -1395,6 +1395,22 @@
         "여권이 아니라 지갑·카드·휴대폰을 잃었을 때를 위한 한국 통신사 로밍센터, 카드사 분실신고(일괄신고 포함), 알리페이 95188·위챗페이 95017 정지 번호와 여행자보험 청구(报案回执), 예방 체크리스트, 현장 중국어 문장까지 함께 모았습니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-lost-passport/index.html"
+    },
+    {
+      "id": "g-hanfu",
+      "lang": "ko",
+      "country": "cn",
+      "title": "시안 한푸(汉服) 체험과 당풍 야경 사진 — 대여·화장 가격, 보증금 주의, 대당불야성·장안십이시진·성벽 동선",
+      "og_title": "시안 한푸(汉服) 체험과 당풍 야경 사진 — 대여·화장 가격, 보증금 주의, 대당불야성·장안십이시진·성벽 동선 | 필드노트",
+      "desc": "시안에서 한푸(汉服)를 빌려 입고 당풍 야경을 찍는 법을 2026년 12월 기준으로 정리했습니다. 의상만 ¥100~300, 의상+화장·헤어(妆造) ¥150~400(흔한 값 ¥128~300), 사진작가 ¥300~800과 추가 보정 ¥20~50, 보증금은 현금으로·여권 원본은 맡기지 않기, 대안탑·대당불야성·종루 권역별 대여점, 대당불야성(무료·겨울 점등 18:00~19:00)·대안탑 ¥50·대당부용원 ¥120·성벽 ¥54(장안등회 별도권)·장안십이시진 ¥128, 겨울 일몰 17:40 타임라인, 장안십이시진 실내 촬영, 예약·결제, 중국어 문장, FAQ를 담았습니다.",
+      "tag": "FIELD NOTE · 중국 · 생활·문화",
+      "published": "2026-12-28",
+      "paras": [
+        "시안에서 한푸(汉服)를 입는 일은 관광객의 특별한 체험이 아니라 거리의 일상이 됐습니다. 대안탑과 대당불야성 일대는 저녁만 되면 한푸 차림으로 가득하고, 대여점은 대안탑·대당불야성(곡강), 종루·성벽, 장안십이시진 안에 몰려 있습니다. 값은 크게 의상만 ¥100~300, 의상+화장·헤어(妆造) ¥150~400, 사진작가 동행 ¥300~800 세 층으로 나뉩니다.",
+        "계산할 때 금액이 올라가는 곳은 보통 '포함'이라던 속눈썹·화장 장식·헤어 액세서리·우산·등롱·망토입니다. 문 앞에 가격표가 있고 한 가격(一口价)인지 먼저 묻는 것이 안전하며, 보증금은 현금으로 내고 여권 원본은 맡기지 마세요. 기본 반납은 당일 매장 마감 전(21:00~22:00)이고, 옷 고르기부터 화장·헤어까지 1~1.5시간이 걸립니다.",
+        "2026년 12월 기준 입장료는 대당불야성 무료(겨울 점등 18:00~19:00), 대안탑 ¥50, 대당부용원 ¥120, 성벽 ¥54(2027 장안등회 기간은 별도권), 장안십이시진 현장 ¥128·온라인 ¥68~73입니다. 12월 일몰 17:40 전후에 맞춰 14:30~15:30에 매장에 도착하면 황금 시간과 야경을 한 번에 찍고 21:00 전에 반납할 수 있습니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-hanfu/index.html"
     }
   ],
   "en-cn": [
@@ -2654,6 +2670,22 @@
         "For a lost wallet, card or phone the guide lists Korean carrier roaming centres, card loss lines (including one-call blocking across card companies), Alipay 95188 and WeChat Pay 95017 freeze numbers, travel-insurance claims built on the police receipt, a prevention checklist and Chinese phrases for the counter."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-lost-passport/index.html"
+    },
+    {
+      "id": "g-hanfu",
+      "lang": "en",
+      "country": "cn",
+      "title": "Hanfu Experience & Tang Night Photoshoots in Xi'an — Rental and Makeup Prices, Deposits, Photo Spots and a Winter Night Route",
+      "og_title": "Hanfu in Xi'an — Rental, Makeup, Deposits & Tang Night Photo Spots",
+      "desc": "How to rent a hanfu and shoot Tang-style night photos in Xi'an, checked for December 2026: outfit-only rental ¥100–300, outfit plus makeup and hair (妆造) ¥150–400 (typically ¥128–300), a photographer ¥300–800 with extra retouching at ¥20–50 a shot, deposits in cash rather than your passport, the three rental clusters (Big Wild Goose Pagoda / Grand Tang Ever-Bright City, Bell Tower / City Wall, Chang'an 12 Shichen), admission and winter hours for each photo spot (Ever-Bright City free, lights 18:00–19:00; Pagoda ¥50; Tang Paradise ¥120; City Wall ¥54; Chang'an 12 Shichen ¥128 door / ¥68–73 online), a 14:30–21:00 timeline around the 17:40 sunset, indoor shooting, booking and payment, Chinese phrases and FAQs.",
+      "tag": "FIELD NOTE · China · Local life",
+      "published": "2026-12-28",
+      "paras": [
+        "Wearing a hanfu in Xi'an is no longer a tourist sideshow: around the Big Wild Goose Pagoda and Grand Tang Ever-Bright City the street fills with it every evening, and rental shops cluster in three places — the Pagoda and Ever-Bright City in Qujiang, the Bell Tower and City Wall, and inside Chang'an 12 Shichen. Prices fall into three tiers: outfit only ¥100–300 a day, outfit with makeup and hair (妆造) ¥150–400, and a photographer for ¥300–800.",
+        "Bills creep up on 'included' lashes, face decorations (花钿), hair ornaments, umbrellas, lanterns and capes. Look for a shop with a price board and ask about the all-in price (一口价) first, pay the deposit in cash and never leave your passport. Default return is before closing the same day (21:00–22:00), and choosing the outfit plus makeup and hair takes 1–1.5 hours.",
+        "As of December 2026 admission is: Ever-Bright City free (winter lights 18:00–19:00), Pagoda ¥50, Tang Paradise ¥120, City Wall ¥54 (a separate lantern-festival ticket from 1 January), and Chang'an 12 Shichen ¥128 at the door or ¥68–73 online. Arriving at the shop between 14:30 and 15:30 catches the 17:40 sunset, the lights and the night scenes, with the outfit back by 21:00."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-hanfu/index.html"
     }
   ],
   "ko-jp": [
