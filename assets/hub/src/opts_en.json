@@ -271,7 +271,8 @@
    "蓬莱 왕복 배편": "Round-trip ferry from Penglai",
    "룽좌산 입장": "Longzhao Hill admission",
    "커피 1잔": "One coffee",
-   "1인 식사": "Meal for one"
+   "1인 식사": "Meal for one",
+   "완냐오다오 해상관광선": "Wanniao Island cruise ticket"
   },
   "notes": {
    "04:00~18:00 · 없음": "04:00–18:00 · none",
@@ -735,7 +736,25 @@
    "06:30~14:00 · 16:30~20:00": "06:30–14:00 · 16:30–20:00",
    "09:00~17:00 · 天门洞开 해식 동굴": "09:00–17:00 · Tianmen sea arch and caves",
    "편도 약 70분 · 09:30/13:00 · 7급 강풍 결항": "About 70 min each way · 09:30 and 13:00 · cancelled in winds above force 7",
-   "임해·봉산 포함 2일 · 六景联票 ¥129(3일)": "Two-day south-line pass incl. Linhai and Fengshan · six-sight pass CNY 129 for 3 days"
+   "임해·봉산 포함 2일 · 六景联票 ¥129(3일)": "Two-day south-line pass incl. Linhai and Fengshan · six-sight pass CNY 129 for 3 days",
+   "발선 08:30·14:00 · 주말 10:30 추가 · 약 3시간": "Sailings 08:30 and 14:00 · extra 10:30 at weekends · about 3 h",
+   "24시간 · 동물원·놀이시설 08:00~17:00": "Open 24 h · zoo and rides 08:00–17:00",
+   "08:00~17:00": "08:00–17:00",
+   "09:00~22:00 · 시설별 상이": "09:00–22:00 · varies by venue",
+   "09:30~18:30 · 2층": "09:30–18:30 · two floors",
+   "10:30~20:30 · 面·三不沾": "10:30–20:30 · noodles and sanbuzhan",
+   "07:30~16:30 (평일) · 07:00~16:30 (주말)": "07:30–16:30 weekdays · 07:00–16:30 weekends",
+   "06:00~19:00 · 해산물 06:00~09:00": "06:00–19:00 · seafood freshest 06:00–09:00",
+   "14:00~18:00 · 어선 귀항 후": "14:00–18:00 · after the boats return",
+   "农历 逢三·六·九 06:00~15:00": "Lunar dates 3, 6 and 9 · 06:00–15:00",
+   "24시간 · 凤凰阁 낮 시간": "Open 24 h · Fenghuang Pavilion in daytime",
+   "24시간": "Open 24 h",
+   "24시간 · 礁岸书馆·카페 낮 시간": "Open 24 h · Jiaohan library and café in daytime",
+   "24시간 · 福莱塔 별도": "Open 24 h · Fulaishan Tower separately",
+   "09:00~17:30 (박물관) · 09:30~19:00 (문창원)": "Museum 09:00–17:30 · creative park 09:30–19:00",
+   "17:00~20:00 · 어선 귀항 집중": "17:00–20:00 · boats return",
+   "08:00~20:00 · 즉석 튀김": "08:00–20:00 · fried to order",
+   "05:30~14:00 · 재료 소진 시 마감": "05:30–14:00 · closes early when sold out"
   }
  },
  "jp": {

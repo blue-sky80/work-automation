@@ -558,6 +558,9 @@ CN_MARKET_GROUP = {
     "xa-baxian-guwu": "shop", "sh-wuzhong": "shop", "xa-sanxuejie": "shop",
     # 옌타이 1차(2026-12-28) 상업·시장 3곳
     "yt-sanzhan": "shop", "yt-hongli": "shop", "yt-zhenhua": "shop",
+    # 옌타이 2차(2026-12-28) 상업·시장 5곳
+    "yt-jindu-songhua": "shop", "yt-wenhualu-market": "shop", "yt-dongkou-yushi": "shop",
+    "yt-fushan-daji": "shop", "yt-penglai-xishan": "shop",
     # 옛 거리·역사/예술 거리·산책 골목 — 보는 곳
     "qjc": "spot", "dts": "spot", "xa-kunzhongxiang": "spot", "xa-bingjiaoxiang": "spot",
     "xa-jianguolu": "spot", "xa-xiamaling": "spot", "xa-qinzhen": "spot", "hyde": "spot",
