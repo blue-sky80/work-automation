@@ -478,6 +478,7 @@ AREA_KO = {
     "yt-mouping": "옌타이 · 무핑", "yt-penglai": "옌타이 · 펑라이", "yt-changdao": "옌타이 · 창다오",
     "yt-qixia": "옌타이 · 치샤", "yt-longkou": "옌타이 · 룽커우", "yt-zhaoyuan": "옌타이 · 자오위안",
     "yt-laizhou": "옌타이 · 라이저우", "yt-haiyang": "옌타이 · 하이양",
+    "yt-fushan": "옌타이 · 푸산", "yt-laiyang": "옌타이 · 라이양",
     "city": "시내·긴코만", "sakura": "사쿠라지마·오스미", "south": "이부스키·사쓰마반도",
     "north": "기리시마·북부·이즈미", "island": "야쿠시마·섬",
 }
@@ -555,6 +556,8 @@ CN_MARKET_GROUP = {
     "laocaichang": "shop", "xicang": "shop", "sh-nanjinglu": "shop", "xa-shuyuanmen": "shop",
     "xa-luomashi": "shop", "xa-jiefang-antique": "shop", "xa-saige": "shop",
     "xa-baxian-guwu": "shop", "sh-wuzhong": "shop", "xa-sanxuejie": "shop",
+    # 옌타이 1차(2026-12-28) 상업·시장 3곳
+    "yt-sanzhan": "shop", "yt-hongli": "shop", "yt-zhenhua": "shop",
     # 옛 거리·역사/예술 거리·산책 골목 — 보는 곳
     "qjc": "spot", "dts": "spot", "xa-kunzhongxiang": "spot", "xa-bingjiaoxiang": "spot",
     "xa-jianguolu": "spot", "xa-xiamaling": "spot", "xa-qinzhen": "spot", "hyde": "spot",

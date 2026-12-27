@@ -264,7 +264,14 @@
    "화엄사 같은 노선": "Same route as Huayan Temple",
    "화청궁 입장권": "Huaqing Palace admission",
    "입장+왕복 배편 성인(시범운영)": "Ferry + entry, adult (trial)",
-   "열차 승차권": "Train ticket"
+   "열차 승차권": "Train ticket",
+   "무료 입장": "Free entry",
+   "무료 시장": "Free market entry",
+   "장도 남선권": "Changdao south-line pass",
+   "蓬莱 왕복 배편": "Round-trip ferry from Penglai",
+   "룽좌산 입장": "Longzhao Hill admission",
+   "커피 1잔": "One coffee",
+   "1인 식사": "Meal for one"
   },
   "notes": {
    "04:00~18:00 · 없음": "04:00–18:00 · none",
@@ -707,7 +714,28 @@
    "체크인 15:00 · 체크아웃 12:00": "Check-in 15:00 · check-out 12:00",
    "체크인 10:00 · 체크아웃 12:00": "Check-in 10:00 · check-out 12:00",
    "체크인 16:00 · 체크아웃 12:00": "Check-in 16:00 · check-out 12:00",
-   "체크인 14:00 · 체크아웃 13:00": "Check-in 14:00 · check-out 13:00"
+   "체크인 14:00 · 체크아웃 13:00": "Check-in 14:00 · check-out 13:00",
+   "건물별 영업시간 상이(대개 08:30~17:30)": "Hours vary by building (mostly 08:30–17:30)",
+   "红利早市 05:00~12:00 · 상점 10:00~22:00": "Morning market 05:00–12:00; shops 10:00–22:00",
+   "09:30~21:30 · 연중무휴": "09:30–21:30 · open daily",
+   "동계 08:30~17:00 · 16:30 매표 마감": "Winter 08:30–17:00 · ticket desk closes 16:30",
+   "월 휴관 · 동계 09:00~16:30": "Closed Mondays · winter 09:00–16:30",
+   "월 휴관 · 09:00~16:30": "Closed Mondays · 09:00–16:30",
+   "09:00~19:00 (2026-12-01~)": "09:00–19:00 (since 1 Dec 2026)",
+   "일·월 휴관 · 우설 휴관": "Closed Sun & Mon · closed in rain or snow",
+   "월 휴관 · 08:30~11:30 · 13:30~16:30": "Closed Mondays · 08:30–11:30 · 13:30–16:30",
+   "동계 08:30~16:30 · 15:50 매표 마감 · 월 휴관": "Winter 08:30–16:30 · last ticket 15:50 · closed Mondays",
+   "08:00~11:30 · 13:30~17:30": "08:00–11:30 · 13:30–17:30",
+   "08:30~17:00 · 16:30 입장 마감": "08:30–17:00 · last entry 16:30",
+   "07:00~21:00 · 5~6월 개화": "07:00–21:00 · roses bloom May–June",
+   "08:30~20:30 · 거리 상시 개방": "08:30–20:30 · street open at all hours",
+   "09:30~20:30 · 서점·카페": "09:30–20:30 · bookstore and café",
+   "09:30~20:30 · 1인 ¥30~": "09:30–20:30 · from CNY 30 a person",
+   "04:30~14:00 · 扇贝面 ¥15 안팎": "04:30–14:00 · scallop noodles about CNY 15",
+   "06:30~14:00 · 16:30~20:00": "06:30–14:00 · 16:30–20:00",
+   "09:00~17:00 · 天门洞开 해식 동굴": "09:00–17:00 · Tianmen sea arch and caves",
+   "편도 약 70분 · 09:30/13:00 · 7급 강풍 결항": "About 70 min each way · 09:30 and 13:00 · cancelled in winds above force 7",
+   "임해·봉산 포함 2일 · 六景联票 ¥129(3일)": "Two-day south-line pass incl. Linhai and Fengshan · six-sight pass CNY 129 for 3 days"
   }
  },
  "jp": {
