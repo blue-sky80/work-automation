@@ -681,7 +681,7 @@ def run_filter_steps(b, base):
     check(p["spots"] == 56 and not any(c.strip().startswith(S_["xianShort"]) for c in p["levelsChips"]), f"{tag} 동선 지도 탭 유지 {p['levelsChips']}")
     page.click("#tab-3")
     page.wait_for_timeout(450)
-    check(probe(page)["guideTotal"] == 88, f"{tag} 가이드·FAQ 통합 88편 {probe(page)['guideTotal']}")
+    check(probe(page)["guideTotal"] == 89, f"{tag} 가이드·FAQ 통합 89편 {probe(page)['guideTotal']}")
     if errs:
         fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
     ctx.close()

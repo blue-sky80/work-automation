@@ -1411,6 +1411,22 @@
         "2026년 12월 기준 입장료는 대당불야성 무료(겨울 점등 18:00~19:00), 대안탑 ¥50, 대당부용원 ¥120, 성벽 ¥54(2027 장안등회 기간은 별도권), 장안십이시진 현장 ¥128·온라인 ¥68~73입니다. 12월 일몰 17:40 전후에 맞춰 14:30~15:30에 매장에 도착하면 황금 시간과 야경을 한 번에 찍고 21:00 전에 반납할 수 있습니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-hanfu/index.html"
+    },
+    {
+      "id": "g-security-battery",
+      "lang": "ko",
+      "country": "cn",
+      "title": "중국 공항·고속철 보안검색 & 보조배터리 규정 — 3C 인증·100Wh 기준, 라이터·액체·화장품·선물 반입 체크리스트",
+      "og_title": "중국 공항·고속철 보안검색 & 보조배터리 규정 — 3C 인증·100Wh 기준, 라이터·액체·화장품·선물 반입 체크리스트 | 필드노트",
+      "desc": "중국 공항·고속철 보안검색과 보조배터리 규정을 2026년 12월 29일 기준으로 정리했습니다. 국내선 3C(CCC) 인증·기내 반입만·1인 2개·100Wh 이하(100~160Wh 승인·160Wh 초과 금지), 2026-12-11 민항국 초안과 2027-01-01 IATA 기준, 기내 사용·선반 보관 금지, 액체·화장품 100ml·라이터·스프레이·주류 반입, 고속철 12306 제한(라이터 2·성냥 2·스프레이 150ml·향수 100ml·주류 3,000ml·칼 60mm), 시안 셴양공항 7일 무료 보관·순펑 카운터, 선물 체크리스트, FAQ를 담았습니다.",
+      "tag": "FIELD NOTE · 중국 · 교통·공항",
+      "published": "2026-12-29",
+      "paras": [
+        "중국에서 비행기나 고속철을 타기 전에 보조배터리·라이터·액체류에서 걸리는 경우가 많습니다. 2025년 6월 28일부터 중국 국내선은 3C(CCC) 표시가 없거나 흐린 보조배터리, 리콜 모델·배치의 기내 반입이 금지됐고, 기내 휴대만 가능하며 1인 2개·100Wh 이하(100~160Wh는 항공사 승인, 160Wh 초과 금지)가 현행 기준입니다.",
+        "2026년 12월 11일 중국민항국이 의견수렴안을 내 3C 요구를 중국 출발 국제·지역선까지 넓히고 기내 사용을 전면 금지하는 방안을 추진 중이지만 아직 시행 전이며, 12월 16일 민항국은 “현행 규정 그대로”라고 밝혔습니다. 2027년 1월 1일부터는 IATA 새 기준으로 100Wh 초과 보조배터리를 막는 항공사가 늘어납니다.",
+        "고속철(12306)은 3C 대신 '표시 선명·1개 100Wh 이하'를 요구하고, 라이터 2개·성냥 2작은 상자·자분사 스프레이 150ml·향수 100ml·주류 3,000ml·날 60mm 초과 칼 휴대 금지가 기준입니다. 시안 셴양공항 T2·T3·T5의 보조배터리 7일 무료 보관·순펑 카운터, 선물 반입 체크리스트, FAQ 5문항을 담았습니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-security-battery/index.html"
     }
   ],
   "en-cn": [
@@ -2686,6 +2702,22 @@
         "As of December 2026 admission is: Ever-Bright City free (winter lights 18:00–19:00), Pagoda ¥50, Tang Paradise ¥120, City Wall ¥54 (a separate lantern-festival ticket from 1 January), and Chang'an 12 Shichen ¥128 at the door or ¥68–73 online. Arriving at the shop between 14:30 and 15:30 catches the 17:40 sunset, the lights and the night scenes, with the outfit back by 21:00."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-hanfu/index.html"
+    },
+    {
+      "id": "g-security-battery",
+      "lang": "en",
+      "country": "cn",
+      "title": "China Airport & High-Speed Rail Security Checks and Power Bank Rules — 3C Mark, 100Wh Limit, Lighters, Liquids, Cosmetics and Gift Checklists",
+      "og_title": "China Airport & Rail Security and Power Bank Rules — 3C, 100Wh, Lighters & Liquids",
+      "desc": "Security screening rules for Chinese airports and 12306 high-speed trains, checked on 29 December 2026: power banks cabin-only, max two per passenger, 100Wh or less without approval (100–160Wh with airline approval, over 160Wh banned); clear 3C (CCC) mark required on domestic flights since 28 June 2025 and not recalled; the CAAC draft of 11 December 2026 (not yet in force) extending 3C to international departures and banning use on board; IATA's 100Wh cap from 1 January 2027; in-flight use and overhead-bin storage banned; domestic liquids 100ml, lighters and matches banned in cabin and checked bags, alcohol 24–70% up to 5L checked; high-speed rail limits (power bank 100Wh, lighters 2, matches 2 boxes, aerosols 150ml, perfume 100ml, sealed alcohol 3,000ml, blades over 60mm not in the cabin); Xi'an Xianyang Airport 7-day free storage and SF counters; a gift checklist and five FAQs.",
+      "tag": "FIELD NOTE · China · Transport & Airport",
+      "published": "2026-12-29",
+      "paras": [
+        "Airport and high-speed rail security in China catches more travellers on power banks, lighters and liquids than on anything else. Since 28 June 2025 a power bank without a clear 3C (CCC) mark, or from a recalled model or batch, is banned from the cabin on domestic flights; power banks go in the cabin only, at most two per passenger, 100Wh or less without approval (100–160Wh with airline approval, over 160Wh banned).",
+        "A CAAC draft of 11 December 2026 would extend the 3C rule to international and regional flights leaving mainland China and ban all use on board, but it is not in force — on 16 December CAAC said today's rules stay. From 1 January 2027 more airlines apply the IATA limit of 100Wh. High-speed rail asks for a clear label and 100Wh or less, not 3C.",
+        "Rail limits: lighters 2, matches 2 small boxes, aerosol cans 150ml (total 600ml), perfume 100ml, sealed alcohol 24–70% up to 3,000ml, blades over 60mm not in the cabin. Plus Xi'an Xianyang's free 7-day power bank storage and SF counters, a gift checklist and five FAQs."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-security-battery/index.html"
     }
   ],
   "ko-jp": [

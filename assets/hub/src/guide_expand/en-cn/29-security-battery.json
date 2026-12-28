@@ -1,0 +1,108 @@
+{
+ "g-security-battery": {
+  "facts": [
+   [
+    "Flights — where",
+    "Cabin baggage or on your person only; never in checked baggage"
+   ],
+   [
+    "Flights — how many",
+    "At most 2 power banks per passenger, whatever the capacity"
+   ],
+   [
+    "100Wh or less",
+    "Allowed without airline approval"
+   ],
+   [
+    "Over 100Wh to 160Wh",
+    "Airline approval required, within the 2-unit limit"
+   ],
+   [
+    "Over 160Wh / no rating",
+    "Prohibited; a unit with no Wh mark that cannot be worked out from V and mAh is refused too"
+   ],
+   [
+    "3C (CCC) mark",
+    "Domestic flights since 28 June 2025: clear mark on the unit, not recalled. International/regional flights from China today: capacity rules only"
+   ],
+   [
+    "CAAC draft, 11 Dec 2026",
+    "Not in force — 3C for China-bought power banks on international departures too, no use on board, no leaking/swollen/damaged units; comments closed 24 Dec; current rules apply until a final rule"
+   ],
+   [
+    "GB 47372-2026",
+    "New national standard published 31 Mar 2026, effective 1 Apr 2027; the draft would require China-bought units to meet it from a date in 2027"
+   ],
+   [
+    "From 1 Jan 2027 (IATA)",
+    "Max 2 and 100Wh or less — Singapore Airlines, Scoot, JAL, Zipair, Peach; Korean Air and Asiana still allow 100–160Wh with approval (22 Dec 2026)"
+   ],
+   [
+    "In flight",
+    "No charging devices; keep a switch off; not in the overhead bin — seat pocket or under-seat bag"
+   ],
+   [
+    "High-speed rail (12306)",
+    "Clear label, 100Wh or less per unit, no 3C rule · lighters 2 · matches 2 small boxes · aerosols 150ml each (total 600ml) · non-aerosol 100ml · nail polish 50ml · sealed alcohol 24–70% up to 3,000ml · blades over 60mm not in the cabin"
+   ],
+   [
+    "Airport liquids",
+    "Domestic: drinks banned, travel cosmetics one of each type in 100ml containers, open-bottle inspection; toothpaste and shaving cream 100g. International: 100ml containers in one 1L clear bag"
+   ],
+   [
+    "Lighters and matches",
+    "Flights: banned in cabin and checked bags. Rail: ordinary lighters up to 2, safety matches up to 2 small boxes"
+   ],
+   [
+    "Xi'an Xianyang Airport",
+    "Free 7-day power bank storage at T2, T3, T5 — 029-96788, at least 4 h ahead, pickup 08:00–01:00; SF Express inside T2 gate 221, T3 gate 323, T5 gates 523/531"
+   ],
+   [
+    "T5",
+    "International flights all at T5; check-in closes 40 min before departure (35 min at T2/T3); arrive 2 h early (3 h international)"
+   ]
+  ],
+  "check": [
+   "3C mark on the power bank itself, a readable Wh (or mAh and V) rating, and not a recalled model or batch — check 消费品召回 on SAMR's recall centre site",
+   "Terminals taped or each unit in its own pouch or zip bag; no swollen, damaged or leaking units",
+   "Power bank in a small pouch at the top of the cabin bag — out separately at the tray like laptops, umbrellas and liquids",
+   "Domestic flight in the itinerary: a 3C-marked power bank bought in China (Korean-bought units usually have no 3C)",
+   "Any liquid over 100ml in checked baggage; empty bottle or thermos for security; aerosols with a flammable symbol left at home",
+   "Lighter left at home or discarded before the checkpoint; 100–160Wh unit confirmed with the operating airline",
+   "Xi'an Xianyang if a unit is stopped: 029-96788 at least 4 h ahead for storage, or the SF Express counter (T2 221, T3 323, T5 523/531)"
+  ],
+  "tips": [
+   "Old-standard 3C power banks are not to be scrapped: until CAAC publishes a final rule, a clear 3C mark, not a recalled batch and within the capacity limits still passes at domestic security (CAAC, 16 December 2026).",
+   "A 30,000mAh unit (about 111Wh) may fly with airline approval but is not allowed on high-speed rail at all — the rail limit is 100Wh with no approval route.",
+   "Power banks with a clear 3C mark but from a brand whose CCC certificates were all revoked would be banned under the draft; CAAC plans a public list of non-compliant units.",
+   "Never put a power bank in a checked bag. If you are asked to gate-check your cabin bag, take the power bank and spare batteries out before handing it over.",
+   "Liquids are checked by container size, not what is left: a 200ml bottle with a splash in it is refused at the domestic tray.",
+   "Sunscreen sprays and hairsprays with a flammable symbol may be refused both in the cabin and in checked baggage — buy lotion or a travel-size non-flammable product instead.",
+   "At Xi'an Xianyang, a stopped power bank can be kept free for 7 days (call 029-96788 at least 4 hours ahead; pickup 08:00–01:00) or sent by SF Express; hiding it in a checked bag means the bag is reopened and you may miss the flight.",
+   "From 1 January 2027 IATA caps power banks at 100Wh and two per passenger, and some airlines already refuse 100–160Wh — check the operating airline if yours is over 100Wh.",
+   "On high-speed rail, EMU trains are entirely no-smoking including e-cigarettes: a ¥500–2,000 fine and restricted ticket purchase can follow."
+  ],
+  "faq": [
+   [
+    "Can I take a Korean power bank without 3C on a domestic flight in China?",
+    "No. On domestic legs a power bank without a clear 3C mark is refused whatever its capacity, and Korean-bought units usually have none. Buy a marked unit in China before the domestic leg. On international flights from China to Korea, 3C is not required as of December 2026 — capacity rules apply — but the 11 December draft would extend 3C to international departures for China-bought units."
+   ],
+   [
+    "What about 20,000mAh and 30,000mAh power banks?",
+    "Wh = mAh ÷ 1,000 × V. At 3.7V, 20,000mAh is 74Wh — fine on flights (max 2, 3C on domestic) and on rail. 30,000mAh is about 111Wh — over 100Wh, so on flights it needs airline approval (Korean Air and Asiana allow 100–160Wh with approval), and on high-speed rail it is not allowed at all. From 1 January 2027 more airlines refuse over 100Wh under IATA's rule."
+   ],
+   [
+    "Can I put a lighter in my cabin bag or checked bag?",
+    "No. CAAC bans lighters, matches, igniters and magnesium fire starters from both the cabin and checked bags. Leave it or use the disposal bin before the checkpoint. On high-speed rail ordinary lighters up to 2 and safety matches up to 2 small boxes are allowed; lighter fluid and jet lighters are not."
+   ],
+   [
+    "How do I pack liquids and cosmetics?",
+    "On domestic flights water and drinks are banned from the cabin; travel cosmetics only — one of each type, container 100ml or less, opened for inspection — and toothpaste and shaving cream one of each up to 100g. On international flights use containers of 100ml or less in one clear resealable bag of up to 1L. The container size counts, so a 200ml bottle with a little left is refused. Sunscreen sprays and hairsprays with a flammable symbol may be refused both in the cabin and in checked bags."
+   ],
+   [
+    "What if my power bank is stopped at the airport?",
+    "Xi'an Xianyang has free 7-day storage at T2, T3 and T5 (call 029-96788 at least 4 hours ahead, pickup 08:00–01:00; overdue items are discarded), SF Express counters inside T2 gate 221, T3 gate 323 and T5 gates 523/531, or you can hand it to a companion or discard it. Do not hide it in a checked bag — it will be found on X-ray and the bag reopened, delaying your departure."
+   ]
+  ]
+ }
+}
