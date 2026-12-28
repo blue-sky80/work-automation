@@ -28,9 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PORT = 8795
 
 PAGES = [
-    ("/apps/global/", "ko-cn", 5),
+    ("/apps/global/", "ko-cn", 6),
     ("/apps/global/?c=jp", "ko-jp", 1),
-    ("/en/apps/global/", "en-cn", 5),
+    ("/en/apps/global/", "en-cn", 6),
     ("/en/apps/global/?c=jp", "en-jp", 1),
 ]
 

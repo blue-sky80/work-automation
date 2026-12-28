@@ -53,9 +53,9 @@ def titles(lang, cn, jp):
     g_total = len(cn["guides"]) + len(jp["guides"])
     if lang == "ko":
         return ("중국·일본 여행·출장 허브",
-                f"중국 여행·출장 수첩 — 시안·상하이·칭다오·옌타이 {n_cn}곳과 가고시마 {n_jp:,}곳, 모두 {n_total:,}곳의 2026년 12월 요금과 운영시간, 위안·엔 경비 계산(수수료 포함), 티켓·체험, 출발 전 준비 매뉴얼, 준비 체크리스트, 코스 플래너, 동선 지도, 실전 가이드 {g_total}편.")
+                f"중국 여행·출장 수첩 — 시안·상하이·칭다오·옌타이·베이징 {n_cn}곳과 가고시마 {n_jp:,}곳, 모두 {n_total:,}곳의 2026년 12월 요금과 운영시간, 위안·엔 경비 계산(수수료 포함), 티켓·체험, 출발 전 준비 매뉴얼, 준비 체크리스트, 코스 플래너, 동선 지도, 실전 가이드 {g_total}편.")
     return ("China & Japan Travel & Business Hub",
-            f"China and Japan travel and business hub in English: {n_cn} places across Xi'an, Shanghai, Qingdao and Yantai and {n_jp:,} in Kagoshima — {n_total:,} places with December 2026 prices and hours, a yuan/yen budget sheet, tickets, a pre-flight manual, a checklist, a course planner, a route map and {g_total} field guides.")
+            f"China and Japan travel and business hub in English: {n_cn} places across Xi'an, Shanghai, Qingdao, Yantai and Beijing and {n_jp:,} in Kagoshima — {n_total:,} places with December 2026 prices and hours, a yuan/yen budget sheet, tickets, a pre-flight manual, a checklist, a course planner, a route map and {g_total} field guides.")
 
 LABELS = {
     "ko": {"brand": "여행·출장 허브", "menu": "메뉴", "where": "국가·지역", "city": "지역",

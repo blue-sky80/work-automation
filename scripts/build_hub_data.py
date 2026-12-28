@@ -479,6 +479,10 @@ AREA_KO = {
     "yt-qixia": "옌타이 · 치샤", "yt-longkou": "옌타이 · 룽커우", "yt-zhaoyuan": "옌타이 · 자오위안",
     "yt-laizhou": "옌타이 · 라이저우", "yt-haiyang": "옌타이 · 하이양",
     "yt-fushan": "옌타이 · 푸산", "yt-laiyang": "옌타이 · 라이양",
+    "bj-huangcheng": "베이징 · 황궁·중심축", "bj-tiantan": "베이징 · 톈탄·첸먼",
+    "bj-hutong": "베이징 · 스차하이·융허궁", "bj-haidian": "베이징 · 하이뎬·이화위안",
+    "bj-chaoyang": "베이징 · 차오양·798·싼리툰", "bj-xicheng": "베이징 · 서청·금융가",
+    "bj-outer": "베이징 · 옌칭·창청",
     "city": "시내·긴코만", "sakura": "사쿠라지마·오스미", "south": "이부스키·사쓰마반도",
     "north": "기리시마·북부·이즈미", "island": "야쿠시마·섬",
 }
@@ -561,6 +565,8 @@ CN_MARKET_GROUP = {
     # 옌타이 2차(2026-12-28) 상업·시장 5곳
     "yt-jindu-songhua": "shop", "yt-wenhualu-market": "shop", "yt-dongkou-yushi": "shop",
     "yt-fushan-daji": "shop", "yt-penglai-xishan": "shop",
+    # 베이징 1차(2026-12-29) 상업·보행 거리 3곳
+    "bj-sanlitun": "shop", "bj-wangfujing": "shop", "bj-qianmen": "shop",
     # 옛 거리·역사/예술 거리·산책 골목 — 보는 곳
     "qjc": "spot", "dts": "spot", "xa-kunzhongxiang": "spot", "xa-bingjiaoxiang": "spot",
     "xa-jianguolu": "spot", "xa-xiamaling": "spot", "xa-qinzhen": "spot", "hyde": "spot",
@@ -845,6 +851,9 @@ CITY_CN = [
     {"key": "yt", "ko": "옌타이", "en": "Yantai", "local": "烟台", "chip_ko": "🍷 옌타이", "chip_en": "🍷 Yantai",
      "blurb_ko": "옌타이산, 펑라이각, 와이너리, 양마도와 창다오.",
      "blurb_en": "Yantai Hill, Penglai Pavilion, wineries, Yangma Island and Changdao."},
+    {"key": "bj", "ko": "베이징", "en": "Beijing", "local": "北京", "chip_ko": "🏯 베이징", "chip_en": "🏯 Beijing",
+     "blurb_ko": "자금성과 천안문, 천단·이화원, 후통과 798, 만리장성.",
+     "blurb_en": "The Forbidden City and Tiananmen, the Temple of Heaven and Summer Palace, hutongs, 798 and the Great Wall."},
 ]
 # ---------------------------------------------------------------- affiliate
 def esim_affiliate(country, lang):
@@ -917,6 +926,9 @@ BUDGET = {
     "yt": {"hotel": [[200, "이코노미·게스트하우스"], [320, "3성·비즈니스"], [480, "4성"], [760, "5성·해변 리조트"]],
            "food": [[100, "간단하게"], [150, "현지식당 보통"], [230, "해산물 한 상"]],
            "move": 35, "airport": [[20, "공항버스"], [250, "택시·디디"]], "nights": 2},
+    "bj": {"hotel": [[280, "이코노미·게스트하우스"], [480, "3성·비즈니스"], [720, "4성"], [1200, "5성·럭셔리"]],
+           "food": [[100, "간단하게"], [180, "현지식당 보통"], [300, "한 끼는 제대로"]],
+           "move": 40, "airport": [[25, "공항철도 (首都공항선)"], [120, "택시·디디"]], "nights": 2},
     "kg": {"hotel": [[9000, "비즈니스 호텔"], [14000, "3~4성"], [22000, "온천 료칸"], [35000, "프리미엄 료칸"]],
            "food": [[2500, "간단하게"], [4000, "현지식당 보통"], [7000, "한 끼는 제대로"]],
            "move": 1500, "airport": [[1300, "공항 리무진"], [12000, "택시"]], "nights": 2},
@@ -937,6 +949,9 @@ BUDGET_EN = {
     "yt": {"hotel": [[200, "Economy · guesthouse"], [320, "3-star · business"], [480, "4-star"], [760, "5-star · beach resort"]],
            "food": [[100, "Quick bite"], [150, "Local restaurant"], [230, "Seafood dinner"]],
            "airport": [[20, "Airport bus"], [250, "Taxi · DiDi"]]},
+    "bj": {"hotel": [[280, "Economy · guesthouse"], [480, "3-star · business"], [720, "4-star"], [1200, "5-star · luxury"]],
+           "food": [[100, "Quick bite"], [180, "Local restaurant"], [300, "A proper dinner"]],
+           "airport": [[25, "Airport Express (Capital)"], [120, "Taxi · DiDi"]]},
     "kg": {"hotel": [[9000, "Business hotel"], [14000, "3–4 star"], [22000, "Onsen ryokan"], [35000, "Premium ryokan"]],
            "food": [[2500, "Quick bite"], [4000, "Local restaurant"], [7000, "A proper dinner"]],
            "airport": [[1300, "Airport limousine bus"], [12000, "Taxi"]]},
@@ -966,6 +981,9 @@ MAP_BOUNDS_CN = {
     "yt": [("map/yt-wide.jpg", 119.72875, 36.75317, 122.32125, 38.19431),
            ("map/yt-mid.jpg", 120.99500, 37.27500, 121.83500, 37.71500),
            ("map/yt-city.jpg", 121.21445, 37.36335, 121.61555, 37.63649)],
+    "bj": [("map/bj-wide.jpg", 115.30014, 39.35023, 117.64984, 41.15022),
+           ("map/bj-mid.jpg", 116.00000, 39.64998, 116.79995, 40.25005),
+           ("map/bj-city.jpg", 116.29998, 39.85000, 116.51997, 40.01000)],
 }
 MAP_BOUNDS_JP = {"kg": [("map/kagoshima-city-detail.jpg", 130.390034, 31.499970, 130.719967, 31.719990),
                       ("map/kagoshima-all.jpg", 129.9752, 29.9448, 131.2648, 32.3752)]}
@@ -1065,7 +1083,7 @@ def cn_ko_records(ko):
     for p in ko["XH_NEW"].get("xian", []) + ko["XH_NEW"].get("sh", []):
         base = rec.setdefault(p["id"], {})
         base.update({k: v for k, v in p.items() if v not in (None, "")})
-    for city in ("qd", "yt"):
+    for city in ("qd", "yt", "bj"):
         c4 = ko["XH4"][city]
         for p in c4["spots"]:
             base = rec.setdefault(p["id"], {})
@@ -1295,6 +1313,9 @@ ENTRY = {
     "yt": {"ko": {"arr": "YNT 옌타이펑라이", "h": 1.4, "n": "직항 약 1시간 25분"},
            "en": {"arr": "YNT Penglai", "h": 1.4, "n": "nonstop about 1h25m"},
            "url": "seoul-to-yantai", "code": "icn-ynt"},
+    "bj": {"ko": {"arr": "PEK 베이징서우두 · PKX 다싱", "h": 2.0, "n": "직항 약 2시간 · 김포–서우두 직항도 있습니다"},
+           "en": {"arr": "PEK Capital · PKX Daxing", "h": 2.0, "n": "nonstop about 2h; Gimpo–Capital also flies"},
+           "url": "seoul-to-beijing", "code": "icn-pek"},
     "kg": {"ko": {"arr": "KOJ 가고시마", "h": 1.4, "n": "직항 약 1시간 20분"},
            "en": {"arr": "KOJ Kagoshima", "h": 1.4, "n": "nonstop about 1h20m"},
            "url": "seoul-to-kagoshima", "code": "icn-koj"},
@@ -1370,6 +1391,22 @@ DEST = {
                 "GMP": {"YNT": {"h": 4.5, "direct": False,
                                  "ko": "김포 직항 없음 · 다른 공항에서 갈아타 4시간 30분 안팎",
                                  "en": "no nonstop from Gimpo — one change, about 4h30m"}},
+            },
+        },
+        "bj": {
+            "slug": "beijing",
+            "airports": [{"code": "PEK", "local": "首都", "ko": "서우두(수도)", "en": "Capital", "lat": 40.0799, "lon": 116.6031},
+                         {"code": "PKX", "local": "大兴", "ko": "다싱", "en": "Daxing", "lat": 39.5098, "lon": 116.4105}],
+            "routes": {
+                "ICN": {"PEK": {"h": 2.0, "direct": True,
+                                 "ko": "직항 약 2시간 · 서우두는 공항철도로 시내 30분", "en": "nonstop about 2h; Capital is 30 min from town by Airport Express"},
+                        "PKX": {"h": 2.1, "direct": True,
+                                "ko": "직항 약 2시간 · 다싱은 다싱공항선으로 시내 20분", "en": "nonstop about 2h; Daxing is 20 min from town by Airport Line"}},
+                "GMP": {"PEK": {"h": 2.1, "direct": True,
+                                "ko": "김포–서우두 직항 약 2시간", "en": "Gimpo–Capital nonstop about 2h"},
+                        "PKX": {"h": 4.5, "direct": False,
+                                "ko": "김포 직항 없음 · 다른 공항에서 갈아타 4시간 30분 안팎",
+                                "en": "no nonstop from Gimpo — one change, about 4h30m"}},
             },
         },
     },
@@ -1543,7 +1580,7 @@ def build_cn(lang):
             "budget": budget_of(lang, c["key"]),
             "faq": [],
         })
-    prefix = {"xian": "xa-", "sh": "sh-", "qd": "qd-", "yt": "yt-"}
+    prefix = {"xian": "xa-", "sh": "sh-", "qd": "qd-", "yt": "yt-", "bj": "bj-"}
     places = []
     for p in en["places"]:
         pid = p["id"]
@@ -1624,7 +1661,7 @@ def build_cn(lang):
                  "currency": {"code": "CNY", "symbol": "¥", "rate": cny_rate, "label": "위안" if lang == "ko" else "yuan"},
                  "fee": {"mode": "platform", "threshold": 200, "rate": 0.03},
                  "title": "중국 여행·출장 허브" if lang == "ko" else "China Travel & Business Hub",
-                 "local": "西安 · 上海 · 青岛 · 烟台 旅帖"},
+                 "local": "西安 · 上海 · 青岛 · 烟台 · 北京 旅帖"},
         "cities": cities,
         "groups": groups_for(lang),
         "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic}

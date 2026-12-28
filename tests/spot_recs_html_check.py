@@ -8,7 +8,7 @@
 검사 항목
   1) 네 본 페이지(한·영 × 중·일)와 통합 미니앱의 인라인 데이터에 태그가 없다 (city.hero 그림 제외)
   2) 01~06 탭과 가이드·자주 묻는 질문을 모두 펼친 화면의 텍스트에 `<br`, `<b>`, `</` 가 없다
-  3) 모든 장소(1809곳: 중국 801 + 일본 1008)의 상세창: 태그 노출 없음, 추천 2~3곳, 각 줄에 ‘+ 담기’ 버튼
+  3) 모든 장소(1831곳: 중국 823 + 일본 1008)의 상세창: 태그 노출 없음, 추천 2~3곳, 각 줄에 ‘+ 담기’ 버튼
   4) ‘+ 담기’가 실제 동선·경비에 반영되고 버튼이 `✓ 담김`으로 바뀐다
 """
 from __future__ import annotations
@@ -33,9 +33,9 @@ WS = ROOT.parent
 PORT = 8811
 
 PAGES = [
-    ("/apps/global/", "ko-cn", 801),
+    ("/apps/global/", "ko-cn", 823),
     ("/apps/global/?c=jp", "ko-jp", 1008),
-    ("/en/apps/global/", "en-cn", 801),
+    ("/en/apps/global/", "en-cn", 823),
     ("/en/apps/global/?c=jp", "en-jp", 1008),
 ]
 MINI = ("/mini-apps/global-hub/index.html", "mini")
@@ -295,8 +295,8 @@ def run() -> int:
             mod2 = page.evaluate(ALL_MODALS)
             total += mod2["total"]; rows += mod2["rows"]
             taghits += mod2["tagHits"]; short += mod2["short"]
-            if total != 1809:
-                fails.append(f"mini: 상세 {total} (기대 1809)")
+            if total != 1831:
+                fails.append(f"mini: 상세 {total} (기대 1831)")
             if taghits or short:
                 fails.append(f"mini: 태그 {taghits[:3]} / 추천 {short[:3]}")
             if errs:
