@@ -26,8 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "assets" / "hub" / "data"
 PAGES = [("ko", "index.html"), ("ko", "apps/index.html"), ("en", "en/index.html"), ("en", "en/apps/index.html")]
-CITY_KEYS = ["xian", "sh", "qd", "yt", "bj", "cd"]
-CITY_MARK = {"xian": "r=xian", "sh": "r=sh", "qd": "r=qd", "yt": "r=yt", "bj": "r=bj", "cd": "r=cd", "kg": "kagoshima"}
+CITY_KEYS = ["xian", "sh", "qd", "yt", "bj", "cd", "cq"]
+CITY_MARK = {"xian": "r=xian", "sh": "r=sh", "qd": "r=qd", "yt": "r=yt", "bj": "r=bj", "cd": "r=cd", "cq": "r=cq", "kg": "kagoshima"}
 NUM = r"[\d,]+"
 # 2026-12-26: 5대 상위 카테고리 — key, 한국어, English, 지도 핀 기본 색 (build_hub_data.GROUPS 와 같은 값)
 GROUPS = [("spot", "명소", "Attractions", "#2563EB"), ("food", "식당·카페", "Food & Cafe", "#EA580C"),
