@@ -491,6 +491,12 @@ AREA_KO = {
     "cq-liziba": "충칭 · 리쯔바·어링", "cq-dalitang": "충칭 · 인민대례당·싼샤박물관",
     "cq-nanshan": "충칭 · 난산·난빈루", "cq-ciqikou": "충칭 · 츠치커우",
     "cq-wulong": "충칭 · 톈성싼차오", "cq-dazu": "충칭 · 스커", "cq-jiangbei": "충칭 · 관인차오",
+    "hz-westlake": "항저우 · 시후구 서호 북안·백제·양공제", "hz-leifeng": "항저우 · 시후구 뇌봉탑·남산로",
+    "hz-lingyin": "항저우 · 시후구 링인사·법운", "hz-longjing": "항저우 · 시후구 룽징차 마을",
+    "hz-xixi": "항저우 · 시후구 시시 습지", "hz-zhijiang": "항저우 · 시후구 즈장·쏭청·육화탑",
+    "hz-liangzhu": "항저우 · 위항구 량주 고성", "hz-hubin": "항저우 · 상청구 호빈·in77",
+    "hz-hefang": "항저우 · 상청구 하방제·남송어제", "hz-canal": "항저우 · 궁수구 대운하·공천교",
+    "hz-east": "항저우 · 상청구 항저우둥역",
     "city": "시내·긴코만", "sakura": "사쿠라지마·오스미", "south": "이부스키·사쓰마반도",
     "north": "기리시마·북부·이즈미", "island": "야쿠시마·섬",
 }
@@ -581,6 +587,8 @@ CN_MARKET_GROUP = {
     "cq-guanyinqiao": "food",
     # 충칭 1차(2026-12-29) 보행거리·복합몰 — 보고 걷는 곳
     "cq-jiefangbei": "spot", "cq-raffles": "spot",
+    # 항저우 1차(2026-12-29) 보행거리·복합몰 (호빈步行街·in77)
+    "hz-hubin": "shop",
     # 옛 거리·역사/예술 거리·산책 골목 — 보는 곳
     "qjc": "spot", "dts": "spot", "xa-kunzhongxiang": "spot", "xa-bingjiaoxiang": "spot",
     "xa-jianguolu": "spot", "xa-xiamaling": "spot", "xa-qinzhen": "spot", "hyde": "spot",
@@ -874,6 +882,9 @@ CITY_CN = [
     {"key": "cq", "ko": "충칭", "en": "Chongqing", "local": "重庆", "chip_ko": "🌉 충칭", "chip_en": "🌉 Chongqing",
      "blurb_ko": "홍야둥과 장강 케이블카, 해방비·스바티, 대족석각·무룽 천생삼교, 훠궈와 샤오몐.",
      "blurb_en": "Hongyadong and the Yangtze cableway, Jiefangbei and Shibati, Dazu Rock Carvings and Wulong, hot pot and xiaomian noodles."},
+    {"key": "hz", "ko": "항저우", "en": "Hangzhou", "local": "杭州", "chip_ko": "🍃 항저우", "chip_en": "🍃 Hangzhou",
+     "blurb_ko": "서호와 뇌봉탑, 링인사·룽징차밭, 하방제·대운하, 항저우 미식과 차.",
+     "blurb_en": "West Lake and Leifeng Pagoda, Lingyin Temple and Longjing tea terraces, Hefang Street, the Grand Canal, Hangzhou cuisine and tea."},
 ]
 # ---------------------------------------------------------------- affiliate
 def esim_affiliate(country, lang):
@@ -955,6 +966,9 @@ BUDGET = {
     "cq": {"hotel": [[260, "이코노미·게스트하우스"], [420, "3성·비즈니스"], [650, "4성"], [1100, "5성·럭셔리"]],
            "food": [[60, "간단하게"], [110, "현지식당 보통"], [200, "한 끼는 제대로"]],
            "move": 35, "airport": [[7, "공항철도 (10호선)"], [100, "택시·디디"]], "nights": 2},
+    "hz": {"hotel": [[260, "이코노미·게스트하우스"], [450, "3성·비즈니스"], [750, "4성"], [1400, "5성·럭셔리"]],
+           "food": [[60, "간단하게"], [110, "현지식당 보통"], [200, "한 끼는 제대로"]],
+           "move": 30, "airport": [[9, "공항철도 (19호선 机场快线)"], [150, "택시·디디"]], "nights": 2},
     "kg": {"hotel": [[9000, "비즈니스 호텔"], [14000, "3~4성"], [22000, "온천 료칸"], [35000, "프리미엄 료칸"]],
            "food": [[2500, "간단하게"], [4000, "현지식당 보통"], [7000, "한 끼는 제대로"]],
            "move": 1500, "airport": [[1300, "공항 리무진"], [12000, "택시"]], "nights": 2},
@@ -984,6 +998,9 @@ BUDGET_EN = {
     "cq": {"hotel": [[260, "Economy · guesthouse"], [420, "3-star · business"], [650, "4-star"], [1100, "5-star · luxury"]],
            "food": [[60, "Quick bite"], [110, "Local restaurant"], [200, "A proper dinner"]],
            "airport": [[7, "Airport metro (Line 10)"], [100, "Taxi · DiDi"]]},
+    "hz": {"hotel": [[260, "Economy · guesthouse"], [450, "3-star · business"], [750, "4-star"], [1400, "5-star · luxury"]],
+           "food": [[60, "Quick bite"], [110, "Local restaurant"], [200, "A proper dinner"]],
+           "airport": [[9, "Airport metro (Line 19 express)"], [150, "Taxi · DiDi"]]},
     "kg": {"hotel": [[9000, "Business hotel"], [14000, "3–4 star"], [22000, "Onsen ryokan"], [35000, "Premium ryokan"]],
            "food": [[2500, "Quick bite"], [4000, "Local restaurant"], [7000, "A proper dinner"]],
            "airport": [[1300, "Airport limousine bus"], [12000, "Taxi"]]},
@@ -1022,6 +1039,9 @@ MAP_BOUNDS_CN = {
     "cq": [("map/cq-wide.jpg", 105.19958, 28.10106, 110.20111, 32.19886),
            ("map/cq-mid.jpg", 106.29993, 29.41986, 106.75003, 29.64987),
            ("map/cq-city.jpg", 106.52000, 29.52298, 106.61502, 29.60003)],
+    "hz": [("map/hz-wide.jpg", 118.29941, 29.14976, 120.74936, 30.60009),
+           ("map/hz-mid.jpg", 119.91989, 30.11989, 120.35007, 30.41996),
+           ("map/hz-city.jpg", 120.10001, 30.22500, 120.18498, 30.27200)],
 }
 MAP_BOUNDS_JP = {"kg": [("map/kagoshima-city-detail.jpg", 130.390034, 31.499970, 130.719967, 31.719990),
                       ("map/kagoshima-all.jpg", 129.9752, 29.9448, 131.2648, 32.3752)]}
@@ -1121,7 +1141,7 @@ def cn_ko_records(ko):
     for p in ko["XH_NEW"].get("xian", []) + ko["XH_NEW"].get("sh", []):
         base = rec.setdefault(p["id"], {})
         base.update({k: v for k, v in p.items() if v not in (None, "")})
-    for city in ("qd", "yt", "bj", "cd", "cq"):
+    for city in ("qd", "yt", "bj", "cd", "cq", "hz"):
         c4 = ko["XH4"][city]
         for p in c4["spots"]:
             base = rec.setdefault(p["id"], {})
@@ -1360,6 +1380,9 @@ ENTRY = {
     "cq": {"ko": {"arr": "CKG 충칭 장베이", "h": 3.9, "n": "직항 약 3시간 55분 · 공항 지하철 10호선으로 重庆北站 30분"},
            "en": {"arr": "CKG Chongqing Jiangbei", "h": 3.9, "n": "nonstop about 3h55m; airport metro Line 10 to Chongqing North in 30 min"},
            "url": "seoul-to-chongqing", "code": "icn-ckg"},
+    "hz": {"ko": {"arr": "HGH 항저우 샤오산", "h": 2.4, "n": "직항 약 2시간 20분 · 공항 지하철 19호선(机场快线)으로 杭州东站 29분"},
+           "en": {"arr": "HGH Hangzhou Xiaoshan", "h": 2.4, "n": "nonstop about 2h20m; airport metro Line 19 express to Hangzhou East in 29 min"},
+           "url": "seoul-to-hangzhou", "code": "icn-hgh"},
     "kg": {"ko": {"arr": "KOJ 가고시마", "h": 1.4, "n": "직항 약 1시간 20분"},
            "en": {"arr": "KOJ Kagoshima", "h": 1.4, "n": "nonstop about 1h20m"},
            "url": "seoul-to-kagoshima", "code": "icn-koj"},
@@ -1476,6 +1499,17 @@ DEST = {
                 "ICN": {"CKG": {"h": 3.9, "direct": True,
                                  "ko": "직항 약 3시간 55분 · 공항 지하철 10호선으로 重庆北站 30분", "en": "nonstop about 3h55m; airport metro Line 10 to Chongqing North in 30 min"}},
                 "GMP": {"CKG": {"h": 5.5, "direct": False,
+                                "ko": "김포 직항 없음 · 다른 공항에서 갈아타 5시간 30분 안팎",
+                                "en": "no nonstop from Gimpo — one change, about 5h30m"}},
+            },
+        },
+        "hz": {
+            "slug": "hangzhou",
+            "airports": [{"code": "HGH", "local": "萧山", "ko": "샤오산", "en": "Xiaoshan", "lat": 30.2295, "lon": 120.4344}],
+            "routes": {
+                "ICN": {"HGH": {"h": 2.4, "direct": True,
+                                 "ko": "직항 약 2시간 20분 · 공항 지하철 19호선(机场快线)으로 杭州东站 29분", "en": "nonstop about 2h20m; airport metro Line 19 express to Hangzhou East in 29 min"}},
+                "GMP": {"HGH": {"h": 5.5, "direct": False,
                                 "ko": "김포 직항 없음 · 다른 공항에서 갈아타 5시간 30분 안팎",
                                 "en": "no nonstop from Gimpo — one change, about 5h30m"}},
             },
@@ -1651,7 +1685,7 @@ def build_cn(lang):
             "budget": budget_of(lang, c["key"]),
             "faq": [],
         })
-    prefix = {"xian": "xa-", "sh": "sh-", "qd": "qd-", "yt": "yt-", "bj": "bj-", "cd": "cd-", "cq": "cq-"}
+    prefix = {"xian": "xa-", "sh": "sh-", "qd": "qd-", "yt": "yt-", "bj": "bj-", "cd": "cd-", "cq": "cq-", "hz": "hz-"}
     places = []
     for p in en["places"]:
         pid = p["id"]
@@ -1732,7 +1766,7 @@ def build_cn(lang):
                  "currency": {"code": "CNY", "symbol": "¥", "rate": cny_rate, "label": "위안" if lang == "ko" else "yuan"},
                  "fee": {"mode": "platform", "threshold": 200, "rate": 0.03},
                  "title": "중국 여행·출장 허브" if lang == "ko" else "China Travel & Business Hub",
-                 "local": "西安 · 上海 · 青岛 · 烟台 · 北京 · 成都 · 重庆 旅帖"},
+                 "local": "西安 · 上海 · 青岛 · 烟台 · 北京 · 成都 · 重庆 · 杭州 旅帖"},
         "cities": cities,
         "groups": groups_for(lang),
         "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic}

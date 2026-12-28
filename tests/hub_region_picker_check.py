@@ -15,7 +15,7 @@
   ⑦ 검색 = 지역 전용(장소 제외) · 빈 칸 hover/click = 이 단계에서 고를 수 있는 지역 목록 · 즉시 추가
   ⑧ 헤더 «지역 선택» 옆 국가 배지(중국 · 일본) · 옛 안내 문구 삭제
   ⑨ 빈 값 기본값 = 중국
-  + 계층 필터 «가장 구체적 노드 우선 + 형제 합집합» 단계별 장소 수 (867→326→500→354→382, 56, 282 · 베이징 22·청두 22·충칭 22 포함)
+  + 계층 필터 «가장 구체적 노드 우선 + 형제 합집합» 단계별 장소 수 (889→326→500→354→382, 56, 282 · 베이징 22·청두 22·충칭 22·항저우 22 포함)
   + 스크린샷 3장: /workspace/tmp/hub_v23_popup_world_390.png
                   /workspace/tmp/hub_v23_popup_zoom_cn_390.png
                   /workspace/tmp/hub_v23_main_bar_390.png
@@ -248,7 +248,7 @@ def run_main_flow(b, base, lang, path):
     check(p["path"] == "cn", f"{tag} 빈 값 기본값이 중국이 아니다 {p['path']!r}")
     check(S_["cn"] in p["crumb"] and S_["world"] in p["crumb"], f"{tag} 기본 브레드크럼 {p['crumb']!r}")
     cn_keys = sorted(x["k"] for x in p["polys"])
-    check(cn_keys == ["cn/municipality/bj", "cn/municipality/cq", "cn/municipality/sh", "cn/shaanxi", "cn/shandong", "cn/sichuan"], f"{tag} 중국 단계 폴리곤 {cn_keys}")
+    check(cn_keys == ["cn/municipality/bj", "cn/municipality/cq", "cn/municipality/sh", "cn/shaanxi", "cn/shandong", "cn/sichuan", "cn/zhejiang"], f"{tag} 중국 단계 폴리곤 {cn_keys}")
     check(all(state_of(p, k) == "s-none" for k in cn_keys), f"{tag} 기본은 모두 미선택 {[(x['k'], x['cls']) for x in p['polys']]}")
     check(len(p["sel"]) == 0, f"{tag} 기본 선택 목록 {p['sel']}")
     check(p["overflow"] == 0 and p["dlgOverflow"] == 0, f"{tag} 팝업 가로 넘침 {p['overflow']}/{p['dlgOverflow']}")
@@ -582,7 +582,7 @@ def run_filter_steps(b, base):
     ctx, page, errs = open_page(b, base, "/apps/global/")
     open_popup(page)
 
-    # 1) 국가 배지로 중국 전체 → 저장 → 867
+    # 1) 국가 배지로 중국 전체 → 저장 → 889
     page.click('#admCountries [data-country-pick="cn"]')
     page.wait_for_timeout(250)
     p = probe(page)
@@ -590,7 +590,7 @@ def run_filter_steps(b, base):
     page.click("#adminSave")
     page.wait_for_timeout(600)
     p = probe(page)
-    check(p["spots"] == 867, f"{tag} 중국 전체 867 ({p['spots']})")
+    check(p["spots"] == 889, f"{tag} 중국 전체 889 ({p['spots']})")
     check(p["levels"] and S_["cn"] in p["levels"], f"{tag} 상단 바 국가 칩 {p['levels']!r}")
 
     # 2) 다시 열면 세계(중국 선택 상태) → 중국 확대 → 산시성 두 번 → 드롭다운에서 시안시 → 저장 → 326
