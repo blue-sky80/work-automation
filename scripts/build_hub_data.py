@@ -692,6 +692,7 @@ GUIDE_CAT_BY_ID = {
     "g-lost-passport": "safety",
     "g-hanfu": "culture",
     "g-security-battery": "airport",
+    "g-domestic-flight": "airport",
     "g-taxi": "transport", "g-bmy-tips": "sight", "g-pay-limit": "money",
     "g-budget": "money", "g-car": "transport", "g-ibusuki": "onsen", "g-onsen": "onsen",
     "g-sakura": "sight", "g-shiden": "transport", "g-volcano": "safety", "g-yakushima": "plan",
@@ -1204,7 +1205,7 @@ CITY_PREFIX = ("sh-", "qd-", "yt-", "kgh-", "koj-")
 GUIDE_COMMON = {
     "cn": {
         "g-amap", "g-courier-sf", "g-delivery", "g-didi", "g-entry", "g-esim", "g-esim-vpn",
-        "g-fapiao", "g-lost-passport", "g-pay", "g-pay-limit", "g-rail", "g-tax-refund", "g-security-battery", "sh-g-esim", "sh-g-pay",
+        "g-fapiao", "g-lost-passport", "g-pay", "g-pay-limit", "g-rail", "g-tax-refund", "g-security-battery", "g-domestic-flight", "sh-g-esim", "sh-g-pay",
     },
     "jp": set(),
 }

@@ -1,0 +1,143 @@
+{
+ "g-domestic-flight": {
+  "facts": [
+   [
+    "Documents",
+    "Valid foreign passport (or foreign permanent residence permit, or diplomat's ID); same passport for booking, check-in, security and boarding"
+   ],
+   [
+    "Name rule",
+    "Surname in Surname/Last Name, given names in Given Names/First Name, exactly as printed; middle name included; a mismatch usually means re-ticketing"
+   ],
+   [
+    "Booking channels",
+    "Trip.com (English, foreign cards), airline English app/site (CA, MU, CZ, HU), Chinese platforms; WeChat mini-programs may require a Chinese ID or +86 number"
+   ],
+   [
+    "Check-in",
+    "Staffed counter with the passport — kiosks often cannot read foreign passports; online check-in is for seat selection only"
+   ],
+   [
+    "Xi'an T5",
+    "All international/HK/Macao/Taiwan flights + MU, FM, KN, GJ, CZ, MF, 3U, RY, NS, OQ, 9C — domestic cut-off 30 min, international about 40–45 min"
+   ],
+   [
+    "Xi'an T3",
+    "HU, JD, GS, 8L, PN, GX, FU, UQ, 9H, Y8 + AQ, HO, G5, TV, BK, EU, DR, DZ, A6 — cut-off 30 min from 1 January 2027 (35 min until then)"
+   ],
+   [
+    "Xi'an T2",
+    "CA, ZH, QW, SC, KY, JR, GT, GY — cut-off 25 min since 20 October 2026; late passengers via gate 223"
+   ],
+   [
+    "Code share",
+    "The operating airline (实际承运) decides the terminal, not the airline that sold the ticket"
+   ],
+   [
+    "Arrive / gates",
+    "2 hours before with bags, 90 minutes without; counters usually open 3 hours before; gates usually close 15–20 minutes before departure"
+   ],
+   [
+    "Fuel surcharge",
+    "Tickets issued from 5 December 2026: 80 CNY per segment up to 800 km, 150 CNY over 800 km; children half, infants exempt; based on ticketing date"
+   ],
+   [
+    "Airport fee",
+    "Civil aviation development fund 50 CNY per domestic passenger; children 12 and under exempt; regional aircraft 10 CNY"
+   ],
+   [
+    "Baggage, big three",
+    "Economy 20 kg checked (business 30, first 40); cabin one piece 20×40×55 cm — CA 5 kg, MU 8 kg, CZ 8 kg; excess 1.5% of full economy fare per kg"
+   ],
+   [
+    "Spring 9C brands",
+    "Cabin one piece 7 kg, 20×30×40 cm; 超惠飞 and 优选飞 without a bag package have no free checked baggage; 优选飞 with bag 20 kg; 尊享飞 20 kg + 10 kg cabin"
+   ],
+   [
+    "Spring 9C bag prices",
+    "Online (flights from 20 November 2026): 10 kg 89/99/109/119 CNY, 20 kg 129/139/159/179 CNY for 0–999/1000–1999/2000–2999/3000+ km; counter 15/17/19/21 CNY per kg; gate 300 CNY per piece; online closes 1 h before departure"
+   ],
+   [
+    "China Eastern refunds",
+    "Tickets sold from 6 August 2026: free change/refund to 14 days (336 h) out in all cabins; 14–7 d 0–20%, 7 d–48 h 5–40%, 48–4 h 5–70%, last 4 h and after 10–75% refund"
+   ],
+   [
+    "Other carriers",
+    "CA, CZ, HU generally free only 7 days (168 h) out and only for some cabins; others 5–20%; Spring has no free band; price-drop refund (买贵退) within 24 h since March 2026"
+   ],
+   [
+    "Non-voluntary",
+    "Airline-caused cancellation, delay over 15 min, early departure or route change: free change or refund, no refund fee, refund within 7 working days"
+   ],
+   [
+    "Delay service",
+    "Airline cause at origin: meals and hotel from the airline; weather/ATC/security: airline helps arrange, passenger pays; stop-over and diversion: provided regardless of cause"
+   ],
+   [
+    "Delay compensation",
+    "Per airline conditions: China Eastern (January 2026) 200 CNY for 4–8 h, 400 CNY for 8 h+ (infants 10%); weather delays: no fixed compensation"
+   ],
+   [
+    "New Civil Aviation Law",
+    "In force 1 July 2026 — passenger rights chapter covering transport conditions, information, irregular-flight service and complaints"
+   ],
+   [
+    "Xi'an transit",
+    "Same terminal 50 min; domestic cross-terminal 60–100 min; international cross-terminal 110 min+; 8–48 h transit: free hotel, meals, bus, luggage (西悦行, via '西安机场旅客服务' mini-program)"
+   ],
+   [
+    "Xi'an flight times",
+    "Beijing 1 h 55 min–2 h 25 min (PKX/PEK); Shanghai 2 h 15–25 min (SHA/PVG); winter 2026/27: 135 domestic points, Beijing/Shanghai/Shenzhen roughly hourly"
+   ]
+  ],
+  "check": [
+   "Passport name, number, nationality and expiry match the booking exactly — surname and given names in their own fields, middle name included",
+   "Fare says whether checked baggage is included (especially Spring 9C, China United KN, 9 Air AQ, West Air PN) and what cancellation or change costs",
+   "Operating airline and its Xi'an terminal (T2/T3/T5) confirmed on the confirmation, airline app or SMS — not just the selling airline",
+   "Total with fuel surcharge (80/150 CNY) and airport fee (50 CNY) checked on the payment screen",
+   "Arrive 2 hours before departure with bags, 90 minutes without; T2's 25-minute cut-off is the tightest",
+   "Paper boarding pass and bag tag collected at the staffed counter; gate rechecked after security (gates change)",
+   "Power bank in the cabin bag with a clear 3C mark (required on domestic flights); lighter left at home",
+   "Airline can reach a phone number or email that works in China for delay and gate messages"
+  ],
+  "tips": [
+   "Self-service kiosks at Chinese airports are built around Chinese ID cards — plan on the staffed counter and a paper boarding pass every time you fly on a foreign passport.",
+   "Online check-in may let you pick a seat but not issue a usable boarding pass; it does not remove the counter visit when you have bags to check.",
+   "In Xi'an, terminal follows the operating airline: MU/FM/KN/GJ/CZ/MF/3U/RY/NS/OQ/9C use T5, the Hainan group and nine other carriers T3, the Air China group T2. A code share like MU2239 sold as MF3094 still checks in with China Eastern in T5.",
+   "From 1 January 2027 T3's cut-off is 30 minutes (down from 35); T2 has been 25 minutes since 20 October 2026 — the tightest at Xi'an. T2 late passengers use gate 223.",
+   "A delay usually does not move the check-in cut-off: it stays tied to the original scheduled departure, so watch the airline's messages rather than leaving later.",
+   "Spring Airlines' cheapest fares include no checked bag and only a 7 kg, 20×30×40 cm cabin bag — a 20-inch case does not fit. Buy bags online before departure; it closes 1 hour before and is cheaper than the counter.",
+   "Since 5 December 2026 the fuel surcharge is 150 CNY per segment over 800 km and 80 CNY up to 800 km, based on ticketing date; the 50 CNY airport fee is waived for children 12 and under.",
+   "China Eastern tickets sold from 6 August 2026 can be changed or refunded free until 14 days before departure in every cabin; Air China, China Southern and Hainan generally only waive fees 7 days out for some cabins.",
+   "For weather or air traffic control delays the airline only helps arrange meals and a hotel — you pay. You can still change or refund free, and should ask for a written delay certificate for insurance.",
+   "Transit of 8–48 hours at Xi'an brings a free hotel, meals, city bus and luggage storage via the '西安机场旅客服务' mini-program — apply in advance, especially in peak season.",
+   "Xi'an–Beijing door to door is close between air and high-speed rail (flight 2 h against G train 4 h 20 min–6 h); Xi'an–Shanghai is clearly faster by air (2 h 15–25 min against about 6 h by rail)."
+  ],
+  "faq": [
+   [
+    "Can I fly a domestic flight in China on a Korean passport booked on Trip.com?",
+    "Yes. Take the physical passport and the booking or e-ticket number to the airline's counter 2 hours before departure and collect a paper boarding pass. It must be the same passport used to book; photos or scans do not count. Self-service kiosks may not read a foreign passport, so use the staffed counter. If the name differs by even one letter, contact the airline or booking platform before departure — the counter may not be able to fix it."
+   ],
+   [
+    "Which terminal at Xi'an Xianyang do China Southern, Spring, Air China and Hainan use?",
+    "As of 30 December 2026, China Southern (CZ), Spring (9C), China Eastern (MU), Xiamen (MF) and Sichuan (3U) use T5; Hainan (HU), Juneyao (HO), Tianjin (GS) and Changan (9H) use T3; Air China (CA), Shenzhen (ZH) and Shandong (SC) use T2. For a code share the terminal follows the operating airline, not the seller. Check the confirmation, airline app or SMS, or call 029-96788. From 1 January 2027 the cut-offs are T3 30 minutes, T2 25 minutes and T5 domestic 30 minutes."
+   ],
+   [
+    "A Xi'an–Shanghai ticket is listed at 300 CNY — what do I actually pay?",
+    "The listed fare excludes the fuel surcharge and the civil aviation development fund. For tickets issued from 5 December 2026 a route over 800 km adds 150 CNY fuel surcharge plus 50 CNY airport fee per person, so 200 CNY. A route up to 800 km such as Xi'an–Chengdu adds 80 + 50 = 130 CNY. Children pay half the fuel surcharge and no airport fee under 12; infants are exempt. Check the total on the payment screen."
+   ],
+   [
+    "Spring Airlines 9C is cheap — can I bring a 20-inch cabin case?",
+    "On the basic brands (超惠飞, 优选飞 without a bag package) the free cabin bag is one piece of 7 kg and 20×30×40 cm, about 14 inches, so a 20-inch case does not fit as it is. Checked baggage is free only with a bag package (20 kg) or 尊享飞; otherwise buy it online, for example 10 kg 99 CNY or 20 kg 139 CNY for 1000–1999 km (flights from 20 November 2026). Online purchase closes 1 hour before departure and is allowed once per passenger per flight; at the gate an oversized bag costs 300 CNY on domestic routes."
+   ],
+   [
+    "If snow or fog cancels the flight, do I get meals, a hotel and compensation?",
+    "For reasons outside the airline's control such as weather or air traffic control, the airline only helps arrange meals and accommodation and the passenger pays. You can still change or refund free of charge (no refund fee, completed within 7 working days). Compensation follows the airline's transport conditions and there is no fixed payment for weather delays. If the cause is the airline's (maintenance, scheduling), it provides meals and accommodation, and China Eastern's conditions give 200 CNY for 4–8 hours and 400 CNY for 8 hours or more. Ask for a delay certificate for insurance."
+   ],
+   [
+    "How do I get the free 8–48 hour transit hotel in Xi'an?",
+    "Apply in advance in the '西安机场旅客服务' WeChat mini-program with the flight details. Perks include a free hotel, meal vouchers, city round-trip bus, luggage storage and museum reservations; on site the counters are inside T2 gate 212 (level 1), T3 gate 314 and T5 gate 512. Minimum connection is 50 minutes in the same terminal, 60–110 minutes cross-terminal, and allow 3 hours or more for separately bought tickets. Conditions change — call 029-96788."
+   ]
+  ]
+ }
+}

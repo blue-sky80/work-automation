@@ -1427,6 +1427,22 @@
         "고속철(12306)은 3C 대신 '표시 선명·1개 100Wh 이하'를 요구하고, 라이터 2개·성냥 2작은 상자·자분사 스프레이 150ml·향수 100ml·주류 3,000ml·날 60mm 초과 칼 휴대 금지가 기준입니다. 시안 셴양공항 T2·T3·T5의 보조배터리 7일 무료 보관·순펑 카운터, 선물 반입 체크리스트, FAQ 5문항을 담았습니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-security-battery/index.html"
+    },
+    {
+      "id": "g-domestic-flight",
+      "lang": "ko",
+      "country": "cn",
+      "title": "중국 국내선 비행기 여권으로 타기 — 예매·체크인, 시안 셴양공항 T2·T3·T5 터미널, 2027년 1월 T3 마감 30분, 수하물·유류할증료·지연 대처",
+      "og_title": "중국 국내선 비행기 여권으로 타기 — 예매·체크인, 시안 셴양공항 T2·T3·T5 터미널, 2027년 1월 T3 마감 30분, 수하물·유류할증료·지연 대처 | 필드노트",
+      "desc": "중국 국내선 비행기를 외국인 여권으로 예매·탑승하는 방법을 2026년 12월 30일 기준으로 정리했습니다. 여권 이름 규칙, Trip.com·항공사 앱 예매, 온라인 체크인과 카운터 값짐, 시안 셴양공항 T2·T3·T5 항공사 배분과 마감 시간(T2 25분·T3 2027-01-01부터 30분·T5 30분), 유류할증료(2026-12-05부터 800km 이하 80위안·800km 초과 150위안)와 민항발전기금 50위안, 국항·동방·남방 20kg 수하물과 춘추항공 9C 요금제, 동방항공 14일 전 무료 취소, 지연·결항 때 식사·숙소와 보상, 시안 환승 8~48시간 무료 호텔, FAQ를 담았습니다.",
+      "tag": "FIELD NOTE · 중국 · 교통·공항",
+      "published": "2026-12-30",
+      "paras": [
+        "중국 안에서 도시를 옮길 때 고속철과 함께 자주 쓰는 수단이 국내선 비행기입니다. 외국인도 유효한 여권만 있으면 중국 국내선을 탈 수 있지만, 한국 공항과 다른 점이 많습니다. 예매할 때 이름을 여권과 한 글자라도 다르게 적으면 카운터에서 고칠 수 없고, 공항 자동 값짐 기기는 외국 여권을 읽지 못하는 경우가 많으며, 시안 셴양공항은 항공사에 따라 T2·T3·T5 세 터미널로 나뉩니다.",
+        "2026년 12월 5일부터 국내선 유류할증료가 올라 800km 초과 노선은 구간당 150위안, 800km 이하는 80위안이고, 2026년 12월 29일 시안 공항은 2027년 1월 1일부터 T3 값짐 마감을 35분에서 30분으로 앞당긴다고 알렸습니다. T2는 2026년 10월 20일부터 25분으로 이미 가장 짧고, T5 국내선은 30분입니다.",
+        "이 글은 2026년 12월 30일 기준으로 여권 예매와 이름 규칙, 시안 터미널별 항공사와 마감 시간, 대형 항공사 20kg 무료 수하물과 춘추항공 9C의 짐 없는 요금, 취소·변경 수수료와 지연·결항 때의 식사·숙소·보상, 시안 환승 무료 혜택을 정리합니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-domestic-flight/index.html"
     }
   ],
   "en-cn": [
@@ -2718,6 +2734,22 @@
         "Rail limits: lighters 2, matches 2 small boxes, aerosol cans 150ml (total 600ml), perfume 100ml, sealed alcohol 24–70% up to 3,000ml, blades over 60mm not in the cabin. Plus Xi'an Xianyang's free 7-day power bank storage and SF counters, a gift checklist and five FAQs."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-security-battery/index.html"
+    },
+    {
+      "id": "g-domestic-flight",
+      "lang": "en",
+      "country": "cn",
+      "title": "Flying Domestic Flights in China on a Foreign Passport — Booking, Check-in, Xi'an Xianyang Terminals T2/T3/T5, Baggage, Fuel Surcharge and Delay Compensation",
+      "og_title": "China Domestic Flights on a Foreign Passport — Booking, Check-in, Xi'an Terminals, Baggage & Delays",
+      "desc": "Domestic flights in China with a foreign passport, checked on 30 December 2026: passport name rules and booking on Trip.com or airline English apps; airport-counter check-in because kiosks often cannot read foreign passports; Xi'an Xianyang terminal allocation (T5 for international flights plus MU, FM, KN, GJ, CZ, MF, 3U, RY, NS, OQ, 9C; T3 for the Hainan group and nine other carriers; T2 for the Air China group) and cut-off times (T2 25 min, T3 30 min from 1 January 2027, T5 domestic 30 min); fuel surcharge from 5 December 2026 (80 CNY up to 800 km, 150 CNY over 800 km) plus the 50 CNY airport fee; 20 kg free checked baggage on Air China, China Eastern and China Southern versus Spring Airlines 9C fare brands; China Eastern's free change and refund 14 days out; meal, hotel and compensation rules for delays and cancellations; Xi'an 8–48 hour transit privileges; FAQs.",
+      "tag": "FIELD NOTE · China · Transport & Airport",
+      "published": "2026-12-30",
+      "paras": [
+        "For moving between cities in China, domestic flights sit beside high-speed rail as the usual choice. A foreign visitor can fly on a valid passport, but several things work differently from Korean airports: a name that differs by one letter from the passport cannot be fixed at the counter, airport self-check-in kiosks often cannot read foreign passports, and Xi'an Xianyang Airport splits airlines across T2, T3 and T5.",
+        "From 5 December 2026 the domestic fuel surcharge rose to 150 CNY per segment over 800 km and 80 CNY up to 800 km, and on 29 December 2026 Xi'an airport said T3's check-in cut-off would move from 35 to 30 minutes on 1 January 2027. T2 has already been at 25 minutes since 20 October 2026 and T5 domestic at 30 minutes.",
+        "This guide, checked on 30 December 2026, covers booking and passport name rules, the Xi'an terminal map and cut-off times, 20 kg free baggage on the big three and Spring Airlines' fare brands, cancellation and change fees, what you get when a flight is delayed or cancelled, and Xi'an's free transit privileges."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-domestic-flight/index.html"
     }
   ],
   "ko-jp": [
