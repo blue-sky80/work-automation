@@ -734,14 +734,39 @@ def run_jp(b, base):
     check(p["path"] == "" and sorted(x["k"] for x in p["polys"]) == ["cn", "jp"], f"{tag} 세계 {p['path']}")
     click_key(page, "jp", wait=650)
     p = probe(page)
-    check(p["path"] == "jp" and len(p["polys"]) == 29 and all(x["k"] == "jp/kagoshima" for x in p["polys"]),
-          f"{tag} 일본 클릭 → 가고시마현 확대 {p['path']} {len(p['polys'])}")
+    # 2026-12-29 v2.8.0 — 일본은 중국의 성 묶음과 같은 구조: «가고시마현» 하나의 통합 폴리곤으로 보인다
+    # (예전에는 jp/kagoshima 폴리곤 29개를 reuse 해 29개 시·정·촌으로 쪼개져 보였다)
+    check(p["path"] == "jp" and len(p["polys"]) == 1 and p["polys"][0]["k"] == "jp/kagoshima",
+          f"{tag} 일본 클릭 → 가고시마현 단일 묶음 {p['path']} n={len(p['polys'])} {[x['k'] for x in p['polys']][:3]}")
+    check(len(p["marks"]) == 0, f"{tag} 가고시마현 단계에 개별 마커 {len(p['marks'])}")
+    jp_vb = vb_nums(p["vb"])
+    check(len(jp_vb) == 4 and abs(jp_vb[2] - 3.99) < 0.05, f"{tag} 가고시마현 확대 viewBox {p['vb']}")
     check(S["ko"]["jp"] in p["crumb"], f"{tag} 브레드크럼 {p['crumb']!r}")
-    page.wait_for_timeout(350)
+    # hover = «현 · 가고시마현 · 1,008곳» — 중국의 «성 · 산시성» 처럼 현 단위 하나로 읽힌다
+    jxy = pt(page, "jp/kagoshima")
+    page.mouse.move(jxy[0], jxy[1])
+    page.wait_for_timeout(250)
+    p = probe(page)
+    check(S["ko"]["kgPref"] in p["tip"] and "1,008" in p["tip"] and p["tip"].count("가고시마현") == 1,
+          f"{tag} 가고시마현 툴팁 {p['tip']!r}")
+    page.mouse.move(4, 4)
+    page.wait_for_timeout(150)
+    # 한 번 누르면 가고시마현 전체(1,008곳)가 한 묶음으로 선택된다
+    click_key(page, "jp/kagoshima")
+    p = probe(page)
+    check(len(p["sel"]) == 1 and S["ko"]["kgPref"] in p["sel"][0]["name"], f"{tag} 가고시마현 한 번 클릭 = 전체 선택 {p['sel']}")
+    check(state_of(p, "jp/kagoshima") == "s-full", f"{tag} 가고시마현 선택 상태 {cls_of(p, 'jp/kagoshima')}")
+    # 다시 누르면 해제 → 초안이 깨끗한 상태에서 두 번 클릭 = 시·정·촌으로 확대
+    page.wait_for_timeout(380)
+    click_key(page, "jp/kagoshima")
+    p = probe(page)
+    check(len(p["sel"]) == 0 and state_of(p, "jp/kagoshima") == "s-none", f"{tag} 가고시마현 재클릭 해제 {p['sel']}")
+    page.wait_for_timeout(380)
     click_key(page, "jp/kagoshima", wait=250, dbl=True)
     p = probe(page)
-    check(p["confirm"] == "" and p["path"] == "jp/kagoshima" and len(p["polys"]) == 29,
-          f"{tag} 가고시마현 두 번 → 시·정·촌 {p['path']} {len(p['polys'])} conf={p['confirm']!r}")
+    check(p["confirm"] == "" and p["path"] == "jp/kagoshima" and len(p["polys"]) == 29
+          and len(set(x["k"] for x in p["polys"])) == 29,
+          f"{tag} 가고시마현 두 번 → 시·정·촌 29개로 확대 {p['path']} {len(p['polys'])} conf={p['confirm']!r}")
     page.wait_for_timeout(350)
     click_key(page, "jp/kagoshima/46201", wait=250, dbl=True)
     p = probe(page)
@@ -762,6 +787,39 @@ def run_jp(b, base):
     p = probe(page)
     check(p["path"] == "jp/kagoshima/46201" and state_of(p, "jp/kagoshima/46201/city") == "s-full",
           f"{tag} 재진입 {p['path']} {[(m['k'], m['cls']) for m in p['marks']]}")
+    if errs:
+        fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
+    ctx.close()
+
+
+# ---------------------------------------------------------------- 일본 통합 묶음 — 중국 성 묶음과 같은 구조 (v2.8.0)
+def run_jp_unified(b, base, lang, path):
+    tag = f"[{lang}/jp-unified]"
+    S_ = S[lang]
+    ctx, page, errs = open_page(b, base, path)
+    open_popup(page)
+    page.click('#admCrumb [data-admin-jump=""]')
+    page.wait_for_timeout(650)
+    click_key(page, "jp", wait=650)
+    p = probe(page)
+    check(p["path"] == "jp" and len(p["polys"]) == 1 and p["polys"][0]["k"] == "jp/kagoshima",
+          f"{tag} 일본 → 가고시마현 단일 폴리곤 {p['path']} {len(p['polys'])}")
+    # 이 단계에서 고를 수 있는 지역 목록도 «가고시마현» 한 줄 (중국 단계의 성 목록과 같은 모양)
+    page.click("#admQ")
+    page.wait_for_timeout(250)
+    p = probe(page)
+    check(len(p["res"]) == 1 and S_["kgPref"] in p["res"][0]["t"], f"{tag} 이 단계 목록 {p['res']}")
+    page.mouse.move(4, 4)
+    page.wait_for_timeout(200)
+    click_key(page, "jp/kagoshima")      # 한 번 = 가고시마현 전체 선택
+    p = probe(page)
+    check(len(p["sel"]) == 1 and S_["kgPref"] in p["sel"][0]["name"], f"{tag} 선택 목록 {p['sel']}")
+    page.click("#adminSave")
+    page.wait_for_timeout(700)
+    p = probe(page)
+    check(p["dlg"] is False and p["spots"] == 1008, f"{tag} 가고시마현 전체 저장 → 1,008곳 ({p['spots']})")
+    check(p["levels"] and S_["jp"] in p["levels"] and S_["kgPref"] in p["levels"], f"{tag} 상단 바 {p['levels']!r}")
+    check(p["overflow"] == 0, f"{tag} 가로 넘침 {p['overflow']}")
     if errs:
         fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
     ctx.close()
@@ -798,6 +856,8 @@ def main() -> int:
                 run_brief_scenario(b, base, lang, path)
             run_filter_steps(b, base)
             run_jp(b, base)
+            for lang, path in PAGES:
+                run_jp_unified(b, base, lang, path)
             run_shots(b, base)
             b.close()
     except Exception:
