@@ -280,7 +280,25 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .ck-link{font-size:11.5px;font-weight:700;color:var(--red2);border:1px solid var(--line);border-radius:999px;
   padding:2px 8px;background:var(--card);text-decoration:none}
 .ck-link:hover{border-color:var(--red);text-decoration:none}
-/* eSIM 제휴 카드 — 02 체크리스트 맨 위 한 줄(AD 배지 + 고지 + 할인 코드) */
+/* 전자책 2종 — 02 체크리스트 맨 위 한 줄(자사 상품 · 외부 판매 페이지 크몽) */
+.bookbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 10px;padding:9px 11px;
+  border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+.bookbar-bd{flex:none;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.04em;
+  border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted);background:var(--card2)}
+.bookbar-tx{flex:1 1 220px;min-width:0}
+.bookbar-tx b{display:block;font-size:12.8px;line-height:1.4;color:var(--ink)}
+.bookbar-tx small{display:block;margin-top:1px;font-size:10.8px;line-height:1.45;color:var(--muted)}
+.bookbar-links{flex:none;display:flex;gap:6px;flex-wrap:wrap}
+.bookbar-a{white-space:nowrap;font-size:11.8px;font-weight:700;color:var(--red2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--card2)}
+.bookbar-a:hover{border-color:var(--red);text-decoration:none}
+@media(max-width:420px){
+  .bookbar{padding:9px 10px}
+  .bookbar-tx{flex:1 1 calc(100% - 44px)}
+  .bookbar-links{flex:1 1 100%}
+  .bookbar-a{flex:1 1 0;text-align:center}
+}
+/* eSIM 제휴 카드 — 02 체크리스트 목록 맨 위 한 줄(AD 배지 + 고지 + 할인 코드) */
 .esim-ad{margin:0 0 10px}
 .esim-in{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid var(--line);
   border-radius:12px;background:var(--card);box-shadow:var(--shadow)}

@@ -154,6 +154,13 @@
         klookFind: "클룩에서 찾기",
         klookHint: "이 장소에서 실제로 예약할 수 있는 클룩 상품 페이지가 열립니다. 요금·재고·일정은 클룩에서 확인하세요."
       },
+      /* 크몽 전자책 2종 — 02 체크리스트 맨 위 한 줄(자사 상품 · 외부 판매 페이지) */
+      books: {
+        aria: "필드노트 전자책 · 크몽",
+        title: "출발 전 준비, PDF 한 권으로도",
+        sub: "2027 중국·일본 가이드 2종 · 외부 판매 페이지(크몽 · 한국어)",
+        cn: "중국편 42쪽", jp: "일본편 44쪽"
+      },
       check: {
         progress: "진행률", next: "다음 할 일", allDone: "모두 완료 — 여권과 결제 수단만 다시 확인하세요.",
         reset: "체크 초기화", resetAsk: "체크를 모두 지울까요?", resetAsk2: "한 번 더 누르면 지웁니다", done: "완료"
@@ -513,6 +520,13 @@
         klookCity: function (c) { return "Klook " + c; },
         klookFind: "Find on Klook",
         klookHint: "Opens the Klook product page for this place. Prices, availability and schedules are confirmed on Klook."
+      },
+      /* Kmong e-books (Korean PDF) — one row at the top of the checklist tab */
+      books: {
+        aria: "Field Note e-books · Kmong",
+        title: "Take the checklist offline",
+        sub: "2027 China & Japan guide PDFs · Kmong (external, Korean)",
+        cn: "China edition 42p", jp: "Japan edition 44p"
       },
       check: {
         progress: "Progress", next: "Next", allDone: "All done — check your passport and payment once more.",
@@ -1006,7 +1020,7 @@
   }
   function affNote() { return '<p class="tiny aff-note">' + esc(T.aff.note) + "</p>"; }
   function affEsim() { return (D.affiliate && D.affiliate.esim) || {}; }
-  /* eSIM — a one-row affiliate card at the top of the checklist tab (02).
+  /* eSIM — a one-row affiliate card at the top of the checklist list (02, under the e-book bar).
      Airalo (Impact account 8439579) pays 10–15% after a 30-day cookie; the links and the
      wording are built from assets/hub/src/esim_aff.json so the guide pages carry the same card. */
   function esimCard() {
@@ -2421,8 +2435,24 @@
       (M.note ? '<p class="tiny" style="margin:9px 0 0">' + esc(M.note) + "</p>" : "") +
       "</section>";
   }
+  /* 전자책 2종 — 02 체크리스트 맨 위 한 줄. 자사 상품이지만 외부 판매 페이지(크몽 · 한국어)임을
+     한 줄로 밝히고, 링크 주소는 대문의 전자책 카드와 같다. */
+  var BOOK_LINKS = [
+    { key: "cn", u: "https://kmong.com/gig/967628" },
+    { key: "jp", u: "https://kmong.com/gig/967697" }
+  ];
+  function bookBar() {
+    var B = T.books;
+    if (!B) return "";
+    return '<aside class="bookbar" aria-label="' + esc(B.aria) + '">' +
+      '<span class="bookbar-bd">PDF</span>' +
+      '<span class="bookbar-tx"><b>' + esc(B.title) + '</b><small>' + esc(B.sub) + '</small></span>' +
+      '<span class="bookbar-links">' + BOOK_LINKS.map(function (b) {
+        return '<a class="bookbar-a" href="' + b.u + '" target="_blank" rel="noopener noreferrer">' + esc(B[b.key]) + ' ↗</a>';
+      }).join("") + '</span></aside>';
+  }
   function checkPanel() {
-    return manualCard() + '<section class="card"><div class="ckprog"><span class="badge" style="font-size:11px">' + T.check.progress + '</span>' +
+    return bookBar() + manualCard() + '<section class="card"><div class="ckprog"><span class="badge" style="font-size:11px">' + T.check.progress + '</span>' +
       '<span class="bar"><i id="ckBar"></i></span><b class="mono" id="ckPct">0%</b></div>' +
       '<p class="tiny" id="ckNext" style="margin:0 0 8px"></p>' +
       '<div class="chips"><button class="btn sm" id="ckReset" type="button">' + T.check.reset + "</button>" +

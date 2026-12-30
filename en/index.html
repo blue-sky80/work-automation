@@ -178,6 +178,30 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
 .gprev p.more{margin:11px 0 0; padding-top:10px; border-top:1px dashed var(--line); font-size:12.5px}
 .gprev p.more a{display:inline; padding:0; border:0; background:transparent; border-radius:0; font-weight:700; color:var(--red2)}
 .gprev p.more a:hover{text-decoration:underline}
+/* Kmong e-books (Korean PDF) — under the China and Japan cards */
+section.ebooks{margin-top:14px; padding:15px 16px 16px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
+section.ebooks h2{margin:0; font-family:var(--display); font-size:18px}
+.ebooks-lead{margin:5px 0 11px; font-size:12.6px; color:var(--muted); line-height:1.55}
+.ebooks-lead b{color:var(--ink2)}
+.ebooks-grid{display:grid; gap:10px}
+@media (min-width:820px){ .ebooks-grid{grid-template-columns:1fr 1fr} }
+.ebook{display:flex; align-items:center; gap:11px; padding:11px 12px; border:1px solid var(--line); border-radius:13px;
+  background:var(--card2); color:inherit; transition:border-color .15s, transform .15s}
+.ebook:hover{text-decoration:none; border-color:var(--red); transform:translateY(-1px)}
+.ebook-ic{flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:10px; font-size:20px;
+  background:var(--card); border:1px solid var(--line)}
+.ebook-tx{flex:1 1 auto; min-width:0; display:block}
+.ebook-tx b{display:block; font-size:13.5px; line-height:1.42; color:var(--ink)}
+.ebook-d{display:block; margin-top:2px; font-size:11.5px; line-height:1.5; color:var(--muted)}
+.ebook-cta{flex:none; white-space:nowrap; font-size:11.5px; font-weight:700; color:var(--red2);
+  border:1px solid var(--line); border-radius:999px; padding:5px 10px; background:var(--card)}
+.ebook:hover .ebook-cta{border-color:var(--red)}
+@media (max-width:560px){
+  section.ebooks{padding:13px 13px 14px}
+  .ebook{flex-wrap:wrap; gap:8px 10px; padding:10px 11px}
+  .ebook-tx{flex:1 1 calc(100% - 56px)}
+  .ebook-cta{margin-left:auto}
+}
 section.edit{margin-top:22px; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
 section.edit h2{margin:0 0 4px; font-family:var(--display); font-size:19px}
 ul.edit-list{margin:8px 0 0; padding-left:18px; font-size:13.4px; color:var(--ink2); line-height:1.62}
@@ -261,6 +285,30 @@ ul.edit-list b{color:var(--ink)}
       </div>
     </div>
   </div>
+
+  <section class="ebooks" aria-labelledby="ebooks-h">
+    <p class="kicker">Field Note e-books · Kmong</p>
+    <h2 id="ebooks-h">2027 China &amp; Japan field guides — offline PDF (Korean)</h2>
+    <p class="ebooks-lead">Our field-note contents in two <b>offline PDFs</b>, written in Korean. Both are our own products, sold on Kmong — an external marketplace — where you can see the contents and price.</p>
+    <div class="ebooks-grid">
+      <a class="ebook" href="https://kmong.com/gig/967628" target="_blank" rel="noopener noreferrer">
+        <span class="ebook-ic" aria-hidden="true">🇨🇳</span>
+        <span class="ebook-tx">
+          <b>2027 China business &amp; leisure travel field guide — Korean PDF (42p)</b>
+          <span class="ebook-d">Visa-free entry · Alipay &amp; WeChat Pay · eSIM · Amap · DiDi · 12306 high-speed rail · hotel check-in · fapiao · business trip expenses</span>
+        </span>
+        <span class="ebook-cta">View on Kmong<span aria-hidden="true"> ↗</span></span>
+      </a>
+      <a class="ebook" href="https://kmong.com/gig/967697" target="_blank" rel="noopener noreferrer">
+        <span class="ebook-ic" aria-hidden="true">🇯🇵</span>
+        <span class="ebook-tx">
+          <b>2027 Japan leisure &amp; business travel field guide — Korean PDF (44p)</b>
+          <span class="ebook-d">Visit Japan Web · Nov 2026 tax-free refund · Suica &amp; shinkansen · rental cars · onsen · receipts · business trip expenses</span>
+        </span>
+        <span class="ebook-cta">View on Kmong<span aria-hidden="true"> ↗</span></span>
+      </a>
+    </div>
+  </section>
 
   <section class="gprev" aria-labelledby="gprev-h">
     <p class="kicker">Field guides</p>
