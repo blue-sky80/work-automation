@@ -1443,6 +1443,22 @@
         "이 글은 2026년 12월 30일 기준으로 여권 예매와 이름 규칙, 시안 터미널별 항공사와 마감 시간, 대형 항공사 20kg 무료 수하물과 춘추항공 9C의 짐 없는 요금, 취소·변경 수수료와 지연·결항 때의 식사·숙소·보상, 시안 환승 무료 혜택을 정리합니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-domestic-flight/index.html"
+    },
+    {
+      "id": "g-2027-holidays",
+      "lang": "ko",
+      "country": "cn",
+      "title": "2027년 중국 공휴일과 춘절 9일 연휴 — 12306 15일 전 예매 캘린더·역별 오픈 시각·候补·환불, 시안 장안등회·인파 대처",
+      "og_title": "2027년 중국 공휴일과 춘절 9일 연휴 — 12306 15일 전 예매 캘린더·역별 오픈 시각·候补·환불, 시안 장안등회·인파 대처 | 필드노트",
+      "desc": "2027년 중국 공휴일을 국무원 통지(2026-11-05) 기준으로 정리했습니다. 元旦 1/1~3, 春节 2/5(除夕)~13 9일 연휴(설날 2/6, 1/31·2/14 출근), 清明·劳动节·端午·中秋·国庆 일정과 12306 기차표 오픈일(탑승일 15일 전, 除夕 표는 1/22) 캘린더, 역별 起售 시각(西安北 10:30·西安 11:30·西安南 18:00), 候补 6주문·3날짜·60조합, 退票 5~20%·改签 규정·误购 30분 무료 환불, 2027 春运 예상(1/22~3/2, 공식 발표 전), 2027 长安灯会(城墙 1/1~4/5·大唐芙蓉园 1/1~3/9), 연휴 문 닫는 곳·인파·출장 일정 팁을 담았습니다.",
+      "tag": "FIELD NOTE · 중국 · 일정·코스",
+      "published": "2026-12-31",
+      "paras": [
+        "중국 여행·출장 일정은 2027년 공휴일 달력에서 시작합니다. 2027년 춘절(설)은 2월 6일 토요일이고 국무원은 2월 5일(섣달그믐)부터 2월 13일(정월 초여드레)까지 9일을 연휴로 정했습니다. 2026년에 이어 다시 역대 가장 긴 설 연휴이고, 1월 1일~3일 元旦 연휴는 바로 내일(2027-01-01) 시작됩니다.",
+        "12306 기차표는 탑승일 15일 전(탑승일 포함)에 열립니다. 그래서 2027년 2월 5일 除夕 표는 1월 22일, 2월 13일 귀경 표는 1월 30일에 풀립니다. 역마다 오픈 시각이 다르며 西安北은 10:30, 西安站은 11:30입니다.",
+        "이 글은 2026년 12월 31일 기준으로 2027년 공휴일 공식 일정, 연휴별 기차표 오픈 캘린더, 候补·改签·退票 규정, 2027 春运 준비 상황, 2027 长安灯会와 연휴 기간 시안에서 문 닫는 곳·붐비는 곳, 출장 일정을 정리합니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-2027-holidays/index.html"
     }
   ],
   "en-cn": [
@@ -2750,6 +2766,22 @@
         "This guide, checked on 30 December 2026, covers booking and passport name rules, the Xi'an terminal map and cut-off times, 20 kg free baggage on the big three and Spring Airlines' fare brands, cancellation and change fees, what you get when a flight is delayed or cancelled, and Xi'an's free transit privileges."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-domestic-flight/index.html"
+    },
+    {
+      "id": "g-2027-holidays",
+      "lang": "en",
+      "country": "cn",
+      "title": "China's 2027 Public Holidays and the 9-Day Spring Festival — 12306 Ticket Release Calendar, Station Sale Times, Waitlist and Refund Rules, Xi'an Lantern Festival and Holiday Crowds",
+      "og_title": "China 2027 Public Holidays & 9-Day Spring Festival — 12306 Ticket Calendar, Waitlist, Refunds, Xi'an Lantern Festival",
+      "desc": "China's official 2027 holiday schedule (State Council notice of 5 November 2026): New Year 1–3 January; Spring Festival 5–13 February (9 days, New Year's Day 6 February, working Sundays 31 January and 14 February); Qingming, Labour Day, Dragon Boat, Mid-Autumn and National Day. The 12306 release calendar (tickets open 15 days before travel, 5 February tickets on 22 January), station sale times (Xi'an North 10:30, Xi'an 11:30, Xi'an South 18:00), waitlist rules (6 orders, 3 dates, 60 train-date combinations, up to 20 minutes before departure), refund and change fees (free 8 days out; 5/10/20%; 20% for Spring Festival travel after a change), the 30-minute mistaken-purchase free refund, the 2027 Spring Festival travel rush (expected 22 January–2 March, not yet officially announced; 2026 saw 9.41 billion trips), Xi'an's 2027 Lantern Festival (City Wall 1 January–5 April, Tang Paradise 1 January–9 March) and what closes or crowds during the holidays.",
+      "tag": "FIELD NOTE · China · Plans & seasons",
+      "published": "2026-12-31",
+      "paras": [
+        "Plan any China trip or business visit around the 2027 holiday calendar. Chinese New Year falls on Saturday 6 February 2027, and the State Council has made 5 February (New Year's Eve) to 13 February (the eighth day of the first lunar month) a nine-day break — again the longest Spring Festival holiday on record, as in 2026. The New Year break of 1–3 January starts tomorrow (1 January 2027).",
+        "12306 train tickets open 15 days before travel, counting the travel day, so tickets for 5 February open on 22 January and for the 13 February return on 30 January. Each station opens at its own time: Xi'an North at 10:30, Xi'an station at 11:30.",
+        "Checked on 31 December 2026, this guide brings together the official 2027 holiday dates, the ticket release calendar for each holiday, waitlist, change and refund rules, the 2027 Spring Festival travel rush, Xi'an's 2027 Lantern Festival, what closes or gets crowded during the holidays, and how to arrange business trips around them."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-2027-holidays/index.html"
     }
   ],
   "ko-jp": [
