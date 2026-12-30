@@ -284,6 +284,32 @@ def add_recs(data):
                 area = short(q.get("area")) if q.get("area") == p.get("area") else ""
                 out.append({"id": q["id"], "why": _reason(lang, area, km)})
                 taken.add(q["id"])
+        # 2026-12-30 (v2.12.0): 산시성 소규모 도시(장소 1~2곳)는 같은 도시 풀만으로 추천 2곳을 못 채운다 —
+        # 같은 성(region)의 가까운 곳에서 채우고 '산시성 다른 도시'로 표시한다.
+        a = admin_of(data, p["id"]) if data.get("country") == "cn" else None
+        if len(out) < 2 and a:
+            reg = a.get("regionKey")
+            extra = []
+            for q in places:
+                if q["id"] == p["id"] or q["id"] in taken or q["city"] == p["city"]:
+                    continue
+                qa = admin_of(data, q["id"])
+                if not qa or qa.get("regionKey") != reg:
+                    continue
+                km = _km(p, q)
+                if km is None:
+                    continue
+                score = (4 - int(q.get("grade") or 3)) * 8 + (5 if q.get("cat") != p.get("cat") else 0)
+                score -= min(km, 120) * 1.2
+                extra.append((score, km, q))
+            extra.sort(key=lambda r: (-r[0], r[1]))
+            for score, km, q in extra:
+                if len(out) >= 2:
+                    break
+                why = _reason(lang, "", km)
+                why = ("산시성 다른 도시 · " + why) if lang == "ko" else ("Elsewhere in Shaanxi · " + why)
+                out.append({"id": q["id"], "why": why})
+                taken.add(q["id"])
         p["recs"] = out
     return data
 
@@ -497,6 +523,16 @@ AREA_KO = {
     "hz-liangzhu": "항저우 · 위항구 량주 고성", "hz-hubin": "항저우 · 상청구 호빈·in77",
     "hz-hefang": "항저우 · 상청구 하방제·남송어제", "hz-canal": "항저우 · 궁수구 대운하·공천교",
     "hz-east": "항저우 · 상청구 항저우둥역",
+    # 산시성 시안 외 8개 도시 1차 엄선 (2026-12-30)
+    "baoji-bronze": "바오지 · 웨이빈구 석구산·청동기박물원", "baoji-city": "바오지 · 진타이구 시내·서부옛거리",
+    "baoji-guanshan": "바오지 · 룽현 관산초원", "weinan-hancheng": "웨이난 · 한청 고성",
+    "weinan-simaqian": "웨이난 · 한청 지촨진 사마천사당", "weinan-dangjiacun": "웨이난 · 한청 당가촌",
+    "yanan-city": "옌안 · 바오타구 시내·보탑산", "yanan-huangdi": "옌안 · 황링현 황제릉",
+    "yanan-hukou": "옌안 · 이촨현 호구폭포", "hanzhong-city": "한중 · 한타이구 시내·고한대",
+    "hanzhong-xinghan": "한중 · 한타이구 흥한신구", "hanzhong-mianxian": "한중 · 몐현 무후사",
+    "yulin-city": "위린 · 위양구 시내·진북대", "yulin-jingbian": "위린 · 징볜현 룽저우 보랑구",
+    "xianyang-binzhou": "셴양 · 빈저우시 대불사석굴", "tongchuan-yaozhou": "퉁촨 · 야오저우구 약왕산",
+    "shangluo-jinsixia": "상뤄 · 상난현 금사협", "shangluo-zhashui": "상뤄 · 자수현 차수용동",
     "city": "시내·긴코만", "sakura": "사쿠라지마·오스미", "south": "이부스키·사쓰마반도",
     "north": "기리시마·북부·이즈미", "island": "야쿠시마·섬",
 }
@@ -887,6 +923,31 @@ CITY_CN = [
     {"key": "hz", "ko": "항저우", "en": "Hangzhou", "local": "杭州", "chip_ko": "🍃 항저우", "chip_en": "🍃 Hangzhou",
      "blurb_ko": "서호와 뇌봉탑, 링인사·룽징차밭, 하방제·대운하, 항저우 미식과 차.",
      "blurb_en": "West Lake and Leifeng Pagoda, Lingyin Temple and Longjing tea terraces, Hefang Street, the Grand Canal, Hangzhou cuisine and tea."},
+    # 산시성 시안 외 8개 지급시 1차 엄선 (2026-12-30, v2.12.0)
+    {"key": "baoji", "ko": "바오지", "en": "Baoji", "local": "宝鸡", "chip_ko": "🟋 바오지", "chip_en": "🟋 Baoji",
+     "blurb_ko": "청동기박물원과 석고산, 관산초원, 서부 옛거리 간식.",
+     "blurb_en": "The Bronze Ware Museum and Shigu Hill, Guanshan Grassland and the snacks of Xifu Old Street."},
+    {"key": "weinan", "ko": "웨이난", "en": "Weinan", "local": "渭南", "chip_ko": "🏯 웨이난", "chip_en": "🏯 Weinan",
+     "blurb_ko": "한청 고성과 사마천 사당, 당가촌의 명청 사합원.",
+     "blurb_en": "Hancheng Old Town, the shrine of Sima Qian and the Ming–Qing courtyards of Dangjia Village."},
+    {"key": "yanan", "ko": "옌안", "en": "Yan'an", "local": "延安", "chip_ko": "🗿 옌안", "chip_en": "🗿 Yan'an",
+     "blurb_ko": "황제릉, 보탑산, 호구폭포와 붉은 관광지.",
+     "blurb_en": "The Yellow Emperor's Mausoleum, Baota Hill, Hukou Waterfall and the revolutionary sites."},
+    {"key": "hanzhong", "ko": "한중", "en": "Hanzhong", "local": "汉中", "chip_ko": "🌾 한중", "chip_en": "🌾 Hanzhong",
+     "blurb_ko": "고한대와 무후사, 흥한승경의 한 문화, 한강 강변.",
+     "blurb_en": "Guhantai and the Wuhou Shrine in Mian County, Han culture at Xinghan Shengjing and the Han River."},
+    {"key": "yulin", "ko": "위린", "en": "Yulin", "local": "榆林", "chip_ko": "🧱 위린", "chip_en": "🧱 Yulin",
+     "blurb_ko": "징볜 보랑구의 붉은 단하, 진북대와 홍석협.",
+     "blurb_en": "The red Danxia of Jingbian Wave Valley, the Great Wall fortress of Zhenbeitai and Hongshixia."},
+    {"key": "xianyang", "ko": "셴양", "en": "Xianyang", "local": "咸阳", "chip_ko": "🛕 셴양", "chip_en": "🛕 Xianyang",
+     "blurb_ko": "빈저우 대불사석굴 — 세계유산 실크로드의 당대 석굴.",
+     "blurb_en": "The Tang grottoes of Binzhou Dafo Temple, a Silk Road World Heritage point."},
+    {"key": "tongchuan", "ko": "퉁촨", "en": "Tongchuan", "local": "铜川", "chip_ko": "⛰️ 퉁촨", "chip_en": "⛰️ Tongchuan",
+     "blurb_ko": "손사막의 약왕산과 야오저우의 자기를 잇는 비석·석굴.",
+     "blurb_en": "Yaowang Mountain, home of the Tang physician Sun Simiao, and the steles of Yaozhou."},
+    {"key": "shangluo", "ko": "상뤄", "en": "Shangluo", "local": "商洛", "chip_ko": "💧 상뤄", "chip_en": "💧 Shangluo",
+     "blurb_ko": "금사협 13단 폭포와 친링 산간, 자수 차수용동.",
+     "blurb_en": "The thirteen cascades of Jinsixia Gorge and the limestone caves of Zhashui in the Qinling hills."},
 ]
 # ---------------------------------------------------------------- affiliate
 def esim_affiliate(country, lang):
@@ -990,6 +1051,31 @@ BUDGET = {
     "hz": {"hotel": [[260, "이코노미·게스트하우스"], [450, "3성·비즈니스"], [750, "4성"], [1400, "5성·럭셔리"]],
            "food": [[60, "간단하게"], [110, "현지식당 보통"], [200, "한 끼는 제대로"]],
            "move": 30, "airport": [[9, "공항철도 (19호선 机场快线)"], [150, "택시·디디"]], "nights": 2},
+    # 산시성 시안 외 8개 도시 1차 (2026-12-30, ¥ 기준)
+    "baoji": {"hotel": [[220, "이코노미·게스트하우스"], [380, "3성·비즈니스"], [560, "4성"], [900, "5성·럭셔리"]],
+              "food": [[50, "간단하게"], [90, "현지식당 보통"], [160, "한 끼는 제대로"]],
+              "move": 30, "airport": [[60, "공항철도+高铁 (약 1시간 40분)"], [320, "택시·전세차"]], "nights": 2},
+    "weinan": {"hotel": [[200, "이코노미·게스트하우스"], [330, "3성·비즈니스"], [500, "4성"], [800, "5성·럭셔리"]],
+               "food": [[50, "간단하게"], [90, "현지식당 보통"], [150, "한 끼는 제대로"]],
+               "move": 30, "airport": [[35, "공항버스·高铁 (약 1시간)"], [220, "택시·디디"]], "nights": 2},
+    "yanan": {"hotel": [[200, "이코노미·게스트하우스"], [320, "3성·비즈니스"], [480, "4성"], [800, "5성·럭셔리"]],
+              "food": [[45, "간단하게"], [80, "현지식당 보통"], [140, "한 끼는 제대로"]],
+              "move": 30, "airport": [[25, "공항버스"], [120, "택시·디디"]], "nights": 2},
+    "hanzhong": {"hotel": [[190, "이코노미·게스트하우스"], [300, "3성·비즈니스"], [460, "4성"], [850, "5성·리조트"]],
+                 "food": [[40, "간단하게"], [75, "현지식당 보통"], [130, "한 끼는 제대로"]],
+                 "move": 30, "airport": [[20, "공항버스"], [100, "택시·디디"]], "nights": 2},
+    "yulin": {"hotel": [[180, "이코노미·게스트하우스"], [290, "3성·비즈니스"], [440, "4성"], [750, "5성·럭셔리"]],
+              "food": [[45, "간단하게"], [80, "현지식당 보통"], [140, "한 끼는 제대로"]],
+              "move": 30, "airport": [[20, "공항버스"], [100, "택시·디디"]], "nights": 2},
+    "xianyang": {"hotel": [[200, "이코노미·게스트하우스"], [340, "3성·비즈니스"], [520, "4성"], [850, "5성·럭셔리"]],
+                 "food": [[45, "간단하게"], [85, "현지식당 보통"], [150, "한 끼는 제대로"]],
+                 "move": 30, "airport": [[15, "공항철도 14호선·공항버스"], [100, "택시·디디"]], "nights": 2},
+    "tongchuan": {"hotel": [[180, "이코노미·게스트하우스"], [290, "3성·비즈니스"], [440, "4성"], [750, "5성·럭셔리"]],
+                  "food": [[40, "간단하게"], [75, "현지식당 보통"], [130, "한 끼는 제대로"]],
+                  "move": 28, "airport": [[45, "공항철도+高铁 (약 1시간 30분)"], [260, "택시·전세차"]], "nights": 2},
+    "shangluo": {"hotel": [[180, "이코노미·게스트하우스"], [290, "3성·비즈니스"], [450, "4성"], [750, "5성·럭셔리"]],
+                 "food": [[40, "간단하게"], [75, "현지식당 보통"], [130, "한 끼는 제대로"]],
+                 "move": 30, "airport": [[50, "공항철도+高铁·버스"], [280, "택시·전세차"]], "nights": 2},
     "kg": {"hotel": [[9000, "비즈니스 호텔"], [14000, "3~4성"], [22000, "온천 료칸"], [35000, "프리미엄 료칸"]],
            "food": [[2500, "간단하게"], [4000, "현지식당 보통"], [7000, "한 끼는 제대로"]],
            "move": 1500, "airport": [[1300, "공항 리무진"], [12000, "택시"]], "nights": 2},
@@ -1022,6 +1108,30 @@ BUDGET_EN = {
     "hz": {"hotel": [[260, "Economy · guesthouse"], [450, "3-star · business"], [750, "4-star"], [1400, "5-star · luxury"]],
            "food": [[60, "Quick bite"], [110, "Local restaurant"], [200, "A proper dinner"]],
            "airport": [[9, "Airport metro (Line 19 express)"], [150, "Taxi · DiDi"]]},
+    "baoji": {"hotel": [[220, "Economy · guesthouse"], [380, "3-star · business"], [560, "4-star"], [900, "5-star · luxury"]],
+              "food": [[50, "Quick bite"], [90, "Local restaurant"], [160, "A proper dinner"]],
+              "airport": [[60, "Airport rail + HSR (~1 h 40 min)"], [320, "Taxi · private car"]]},
+    "weinan": {"hotel": [[200, "Economy · guesthouse"], [330, "3-star · business"], [500, "4-star"], [800, "5-star · luxury"]],
+               "food": [[50, "Quick bite"], [90, "Local restaurant"], [150, "A proper dinner"]],
+               "airport": [[35, "Airport bus + HSR (~1 h)"], [220, "Taxi · DiDi"]]},
+    "yanan": {"hotel": [[200, "Economy · guesthouse"], [320, "3-star · business"], [480, "4-star"], [800, "5-star · luxury"]],
+              "food": [[45, "Quick bite"], [80, "Local restaurant"], [140, "A proper dinner"]],
+              "airport": [[25, "Airport bus"], [120, "Taxi · DiDi"]]},
+    "hanzhong": {"hotel": [[190, "Economy · guesthouse"], [300, "3-star · business"], [460, "4-star"], [850, "5-star · resort"]],
+                 "food": [[40, "Quick bite"], [75, "Local restaurant"], [130, "A proper dinner"]],
+                 "airport": [[20, "Airport bus"], [100, "Taxi · DiDi"]]},
+    "yulin": {"hotel": [[180, "Economy · guesthouse"], [290, "3-star · business"], [440, "4-star"], [750, "5-star · luxury"]],
+              "food": [[45, "Quick bite"], [80, "Local restaurant"], [140, "A proper dinner"]],
+              "airport": [[20, "Airport bus"], [100, "Taxi · DiDi"]]},
+    "xianyang": {"hotel": [[200, "Economy · guesthouse"], [340, "3-star · business"], [520, "4-star"], [850, "5-star · luxury"]],
+                 "food": [[45, "Quick bite"], [85, "Local restaurant"], [150, "A proper dinner"]],
+                 "airport": [[15, "Airport metro Line 14 · bus"], [100, "Taxi · DiDi"]]},
+    "tongchuan": {"hotel": [[180, "Economy · guesthouse"], [290, "3-star · business"], [440, "4-star"], [750, "5-star · luxury"]],
+                  "food": [[40, "Quick bite"], [75, "Local restaurant"], [130, "A proper dinner"]],
+                  "airport": [[45, "Airport rail + HSR (~1 h 30 min)"], [260, "Taxi · private car"]]},
+    "shangluo": {"hotel": [[180, "Economy · guesthouse"], [290, "3-star · business"], [450, "4-star"], [750, "5-star · luxury"]],
+                 "food": [[40, "Quick bite"], [75, "Local restaurant"], [130, "A proper dinner"]],
+                 "airport": [[50, "Airport rail + HSR · bus"], [280, "Taxi · private car"]]},
     "kg": {"hotel": [[9000, "Business hotel"], [14000, "3–4 star"], [22000, "Onsen ryokan"], [35000, "Premium ryokan"]],
            "food": [[2500, "Quick bite"], [4000, "Local restaurant"], [7000, "A proper dinner"]],
            "airport": [[1300, "Airport limousine bus"], [12000, "Taxi"]]},
@@ -1063,6 +1173,23 @@ MAP_BOUNDS_CN = {
     "hz": [("map/hz-wide.jpg", 118.29941, 29.14976, 120.74936, 30.60009),
            ("map/hz-mid.jpg", 119.91989, 30.11989, 120.35007, 30.41996),
            ("map/hz-city.jpg", 120.10001, 30.22500, 120.18498, 30.27200)],
+    # 산시성 시안 외 8개 도시 1차 (2026-12-30) — wide(스팟 전체 포함) + detail(중심부 확대)
+    "baoji": [("map/baoji-wide.jpg", 106.53751, 34.3148, 107.24613, 34.75826),
+           ("map/baoji-detail.jpg", 106.87946, 34.36228, 107.17712, 34.54856)],
+    "weinan": [("map/weinan-wide.jpg", 110.26497, 35.27814, 110.61893, 35.63219),
+           ("map/weinan-detail.jpg", 110.36556, 35.38513, 110.51422, 35.53376)],
+    "yanan": [("map/yanan-wide.jpg", 109.16428, 35.4931, 110.55405, 36.70146),
+           ("map/yanan-detail.jpg", 109.34006, 36.04743, 109.92405, 36.55488)],
+    "hanzhong": [("map/hanzhong-wide.jpg", 106.59519, 32.92744, 107.06486, 33.28118),
+           ("map/hanzhong-detail.jpg", 106.82384, 33.02349, 107.02126, 33.17219)],
+    "yulin": [("map/yulin-wide.jpg", 108.93219, 37.44706, 109.83032, 38.40948),
+           ("map/yulin-detail.jpg", 109.36306, 37.90385, 109.74037, 38.30826)],
+    "xianyang": [("map/xianyang-wide.jpg", 107.81502, 34.89607, 108.16898, 35.25011),
+           ("map/xianyang-detail.jpg", 107.91767, 34.99864, 108.06633, 35.14728)],
+    "tongchuan": [("map/tongchuan-wide.jpg", 108.82439, 34.72835, 109.17835, 35.08255),
+           ("map/tongchuan-detail.jpg", 108.92687, 34.83114, 109.07553, 34.9798)],
+    "shangluo": [("map/shangluo-wide.jpg", 109.03519, 33.33454, 110.69275, 33.68835),
+           ("map/shangluo-detail.jpg", 109.51584, 33.43689, 110.21175, 33.58574)],
 }
 MAP_BOUNDS_JP = {"kg": [("map/kagoshima-city-detail.jpg", 130.390034, 31.499970, 130.719967, 31.719990),
                       ("map/kagoshima-all.jpg", 129.9752, 29.9448, 131.2648, 32.3752)]}
@@ -1162,7 +1289,7 @@ def cn_ko_records(ko):
     for p in ko["XH_NEW"].get("xian", []) + ko["XH_NEW"].get("sh", []):
         base = rec.setdefault(p["id"], {})
         base.update({k: v for k, v in p.items() if v not in (None, "")})
-    for city in ("qd", "yt", "bj", "cd", "cq", "hz"):
+    for city in ("qd", "yt", "bj", "cd", "cq", "hz", "baoji", "weinan", "yanan", "hanzhong", "yulin", "xianyang", "tongchuan", "shangluo"):
         c4 = ko["XH4"][city]
         for p in c4["spots"]:
             base = rec.setdefault(p["id"], {})
@@ -1404,6 +1531,31 @@ ENTRY = {
     "hz": {"ko": {"arr": "HGH 항저우 샤오산", "h": 2.4, "n": "직항 약 2시간 20분 · 공항 지하철 19호선(机场快线)으로 杭州东站 29분"},
            "en": {"arr": "HGH Hangzhou Xiaoshan", "h": 2.4, "n": "nonstop about 2h20m; airport metro Line 19 express to Hangzhou East in 29 min"},
            "url": "seoul-to-hangzhou", "code": "icn-hgh"},
+    # 산시성 시안 외 8개 도시 (2026-12-30) — 시안셴양(XIY) 경유 또는 지역 공항
+    "baoji": {"ko": {"arr": "XIY 시안셴양 경유", "h": 5.5, "n": "직항 없음 · 시안셴양 공항에서 西宝高铁로 宝鸡南 약 1시간 10분"},
+              "en": {"arr": "via XIY Xianyang", "h": 5.5, "n": "no nonstop; from Xianyang Airport take the Xi'an–Baoji HSR to Baoji South in about 1 h 10 min"},
+              "url": "seoul-to-xian", "code": "icn-xiy"},
+    "weinan": {"ko": {"arr": "XIY 시안셴양 경유", "h": 5.0, "n": "직항 없음 · 西安北→渭南北 高铁 약 30~40분"},
+               "en": {"arr": "via XIY Xianyang", "h": 5.0, "n": "no nonstop; Xi'an North to Weinan North by HSR in 30–40 min"},
+               "url": "seoul-to-xian", "code": "icn-xiy"},
+    "yanan": {"ko": {"arr": "ENY 옌안 난니완 경유", "h": 5.6, "n": "직항 미확인 · 시안·베이징 환승 또는 西安北→延安 高铁 약 2시간"},
+              "en": {"arr": "via ENY Yan'an Nanniwan", "h": 5.6, "n": "no confirmed nonstop; connect via Xi'an or Beijing, or take the HSR Xi'an North–Yan'an in about 2 h"},
+              "url": "seoul-to-xian", "code": "icn-xiy"},
+    "hanzhong": {"ko": {"arr": "HZG 한중청구 경유", "h": 5.5, "n": "직항 미확인 · 시안·베이징 환승 또는 西安北→汉中 高铁 약 1시간 20분"},
+                 "en": {"arr": "via HZG Hanzhong Chenggu", "h": 5.5, "n": "no confirmed nonstop; connect via Xi'an or Beijing, or take the HSR Xi'an North–Hanzhong in about 1 h 20 min"},
+                 "url": "seoul-to-xian", "code": "icn-xiy"},
+    "yulin": {"ko": {"arr": "UYN 위린위양 경유", "h": 6.2, "n": "직항 미확인 · 시안·베이징 환승 또는 西安北→榆林 动车 약 3시간"},
+              "en": {"arr": "via UYN Yulin Yuyang", "h": 6.2, "n": "no confirmed nonstop; connect via Xi'an or Beijing, or the train Xi'an North–Yulin in about 3 h"},
+              "url": "seoul-to-xian", "code": "icn-xiy"},
+    "xianyang": {"ko": {"arr": "XIY 시안셴양", "h": 2.6, "n": "직항 약 2시간 30분 · 공항이 셴양시 안에 있습니다"},
+                 "en": {"arr": "XIY Xianyang", "h": 2.6, "n": "nonstop about 2 h 30 min; the airport sits inside Xianyang"},
+                 "url": "seoul-to-xian", "code": "icn-xiy"},
+    "tongchuan": {"ko": {"arr": "XIY 시안셴양 경유", "h": 5.2, "n": "직항 없음 · 西安北→铜川 高铁 약 45분"},
+                  "en": {"arr": "via XIY Xianyang", "h": 5.2, "n": "no nonstop; Xi'an North to Tongchuan by HSR in about 45 min"},
+                  "url": "seoul-to-xian", "code": "icn-xiy"},
+    "shangluo": {"ko": {"arr": "XIY 시안셴양 경유", "h": 5.8, "n": "직항 없음 · 시안에서 商洛·柞水까지 고속버스·차로 약 1시간 30분"},
+                 "en": {"arr": "via XIY Xianyang", "h": 5.8, "n": "no nonstop; from Xi'an to Shangluo and Zhashui by express bus or car in about 1 h 30 min"},
+                 "url": "seoul-to-xian", "code": "icn-xiy"},
     "kg": {"ko": {"arr": "KOJ 가고시마", "h": 1.4, "n": "직항 약 1시간 20분"},
            "en": {"arr": "KOJ Kagoshima", "h": 1.4, "n": "nonstop about 1h20m"},
            "url": "seoul-to-kagoshima", "code": "icn-koj"},
@@ -1534,7 +1686,47 @@ DEST = {
                                 "ko": "김포 직항 없음 · 다른 공항에서 갈아타 5시간 30분 안팎",
                                 "en": "no nonstop from Gimpo — one change, about 5h30m"}},
             },
-        },
+        },        # 산시성 시안 외 8개 도시 (2026-12-30) — XIY 관문 5곳 + 지역 공항 3곳
+        "baoji": {"slug": "baoji",
+            "airports": [{"code": "XIY", "local": "西安咸阳", "ko": "시안셴양", "en": "Xianyang", "lat": 34.4469, "lon": 108.7511}],
+            "routes": {
+                "ICN": {"XIY": {"h": 2.5, "direct": True, "ko": "직항 약 2시간 30분 · 공항에서 西宝高铁로 宝鸡南 약 1시간 10분", "en": "nonstop about 2h30m; then the Xi'an–Baoji HSR to Baoji South in about 1 h 10 min"}},
+                "GMP": {"XIY": {"h": 4.5, "direct": False, "ko": "김포 직항 없음 · 다른 공항에서 갈아타 4시간 30분 안팎", "en": "no nonstop from Gimpo — one change, about 4h30m"}}}},
+        "weinan": {"slug": "weinan",
+            "airports": [{"code": "XIY", "local": "西安咸阳", "ko": "시안셴양", "en": "Xianyang", "lat": 34.4469, "lon": 108.7511}],
+            "routes": {
+                "ICN": {"XIY": {"h": 2.5, "direct": True, "ko": "직항 약 2시간 30분 · 西安北→渭南北 高铁 약 30~40분", "en": "nonstop about 2h30m; Xi'an North to Weinan North by HSR in 30–40 min"}},
+                "GMP": {"XIY": {"h": 4.5, "direct": False, "ko": "김포 직항 없음 · 다른 공항에서 갈아타 4시간 30분 안팎", "en": "no nonstop from Gimpo — one change, about 4h30m"}}}},
+        "yanan": {"slug": "yanan",
+            "airports": [{"code": "ENY", "local": "南泥湾", "ko": "난니완", "en": "Nanniwan", "lat": 36.4813, "lon": 109.4639}],
+            "routes": {
+                "ICN": {"ENY": {"h": 6.0, "direct": False, "ko": "직항 미확인 · 시안·베이징 환승 약 6시간 · 또는 西安北→延安 高铁 약 2시간", "en": "no confirmed nonstop — connect via Xi'an or Beijing, about 6 h; or HSR Xi'an North–Yan'an in about 2 h"}},
+                "GMP": {"ENY": {"h": 7.0, "direct": False, "ko": "김포 직항 없음 · 환승 7시간 안팎", "en": "no nonstop from Gimpo — one change, about 7 h"}}}},
+        "hanzhong": {"slug": "hanzhong",
+            "airports": [{"code": "HZG", "local": "城固", "ko": "청구", "en": "Chenggu", "lat": 33.1318, "lon": 107.1972}],
+            "routes": {
+                "ICN": {"HZG": {"h": 6.0, "direct": False, "ko": "직항 미확인 · 시안·베이징 환승 약 6시간 · 또는 西安北→汉中 高铁 약 1시간 20분", "en": "no confirmed nonstop — connect via Xi'an or Beijing, about 6 h; or HSR Xi'an North–Hanzhong in about 1 h 20 min"}},
+                "GMP": {"HZG": {"h": 7.0, "direct": False, "ko": "김포 직항 없음 · 환승 7시간 안팎", "en": "no nonstop from Gimpo — one change, about 7 h"}}}},
+        "yulin": {"slug": "yulin",
+            "airports": [{"code": "UYN", "local": "榆阳", "ko": "위양", "en": "Yuyang", "lat": 38.3598, "lon": 109.5958}],
+            "routes": {
+                "ICN": {"UYN": {"h": 6.5, "direct": False, "ko": "직항 미확인 · 시안·베이징 환승 약 6시간 30분 · 또는 西安北→榆林 动车 약 3시간", "en": "no confirmed nonstop — connect via Xi'an or Beijing, about 6 h 30 min; or train Xi'an North–Yulin in about 3 h"}},
+                "GMP": {"UYN": {"h": 7.5, "direct": False, "ko": "김포 직항 없음 · 환승 7시간 30분 안팎", "en": "no nonstop from Gimpo — one change, about 7 h 30 min"}}}},
+        "xianyang": {"slug": "xianyang",
+            "airports": [{"code": "XIY", "local": "西安咸阳", "ko": "시안셴양", "en": "Xianyang", "lat": 34.4469, "lon": 108.7511}],
+            "routes": {
+                "ICN": {"XIY": {"h": 2.5, "direct": True, "ko": "직항 약 2시간 30분 · 공항이 셴양시 안에 있습니다", "en": "nonstop about 2h30m; the airport is inside Xianyang"}},
+                "GMP": {"XIY": {"h": 4.5, "direct": False, "ko": "김포 직항 없음 · 다른 공항에서 갈아타 4시간 30분 안팎", "en": "no nonstop from Gimpo — one change, about 4h30m"}}}},
+        "tongchuan": {"slug": "tongchuan",
+            "airports": [{"code": "XIY", "local": "西安咸阳", "ko": "시안셴양", "en": "Xianyang", "lat": 34.4469, "lon": 108.7511}],
+            "routes": {
+                "ICN": {"XIY": {"h": 2.5, "direct": True, "ko": "직항 약 2시간 30분 · 西安北→铜川 高铁 약 45분", "en": "nonstop about 2h30m; Xi'an North to Tongchuan by HSR in about 45 min"}},
+                "GMP": {"XIY": {"h": 4.5, "direct": False, "ko": "김포 직항 없음 · 다른 공항에서 갈아타 4시간 30분 안팎", "en": "no nonstop from Gimpo — one change, about 4h30m"}}}},
+        "shangluo": {"slug": "shangluo",
+            "airports": [{"code": "XIY", "local": "西安咸阳", "ko": "시안셴양", "en": "Xianyang", "lat": 34.4469, "lon": 108.7511}],
+            "routes": {
+                "ICN": {"XIY": {"h": 2.5, "direct": True, "ko": "직항 약 2시간 30분 · 시안에서 商洛·柞水까지 버스·차로 약 1시간 30분", "en": "nonstop about 2h30m; then bus or car from Xi'an to Shangluo / Zhashui in about 1 h 30 min"}},
+                "GMP": {"XIY": {"h": 4.5, "direct": False, "ko": "김포 직항 없음 · 다른 공항에서 갈아타 4시간 30분 안팎", "en": "no nonstop from Gimpo — one change, about 4h30m"}}}},
     },
     "jp": {
         "kg": {
@@ -1706,7 +1898,8 @@ def build_cn(lang):
             "budget": budget_of(lang, c["key"]),
             "faq": [],
         })
-    prefix = {"xian": "xa-", "sh": "sh-", "qd": "qd-", "yt": "yt-", "bj": "bj-", "cd": "cd-", "cq": "cq-", "hz": "hz-"}
+    prefix = {"xian": "xa-", "sh": "sh-", "qd": "qd-", "yt": "yt-", "bj": "bj-", "cd": "cd-", "cq": "cq-", "hz": "hz-",
+              "baoji": "", "weinan": "", "yanan": "", "hanzhong": "", "yulin": "", "xianyang": "", "tongchuan": "", "shangluo": ""}
     places = []
     for p in en["places"]:
         pid = p["id"]
@@ -1787,7 +1980,7 @@ def build_cn(lang):
                  "currency": {"code": "CNY", "symbol": "¥", "rate": cny_rate, "label": "위안" if lang == "ko" else "yuan"},
                  "fee": {"mode": "platform", "threshold": 200, "rate": 0.03},
                  "title": "중국 여행·출장 허브" if lang == "ko" else "China Travel & Business Hub",
-                 "local": "西安 · 上海 · 青岛 · 烟台 · 北京 · 成都 · 重庆 · 杭州 旅帖"},
+                 "local": "西安 · 上海 · 青岛 · 烟台 · 北京 · 成都 · 重庆 · 杭州 · 宝鸡 · 渭南 · 延安 · 汉中 · 榆林 · 咸阳 · 铜川 · 商洛 旅帖"},
         "cities": cities,
         "groups": groups_for(lang),
         "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic}

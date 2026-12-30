@@ -26,8 +26,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "assets" / "hub" / "data"
 PAGES = [("ko", "index.html"), ("ko", "apps/index.html"), ("en", "en/index.html"), ("en", "en/apps/index.html")]
-CITY_KEYS = ["xian", "sh", "qd", "yt", "bj", "cd", "cq", "hz"]
-CITY_MARK = {"xian": "r=xian", "sh": "r=sh", "qd": "r=qd", "yt": "r=yt", "bj": "r=bj", "cd": "r=cd", "cq": "r=cq", "hz": "r=hz", "kg": "kagoshima"}
+CITY_KEYS = ["xian", "sh", "qd", "yt", "bj", "cd", "cq", "hz",
+             "baoji", "weinan", "yanan", "hanzhong", "yulin", "xianyang", "tongchuan", "shangluo"]
+CITY_MARK = {"xian": "r=xian", "sh": "r=sh", "qd": "r=qd", "yt": "r=yt", "bj": "r=bj", "cd": "r=cd", "cq": "r=cq", "hz": "r=hz",
+             "baoji": "r=baoji", "weinan": "r=weinan", "yanan": "r=yanan", "hanzhong": "r=hanzhong", "yulin": "r=yulin",
+             "xianyang": "r=xianyang", "tongchuan": "r=tongchuan", "shangluo": "r=shangluo", "kg": "kagoshima"}
 NUM = r"[\d,]+"
 # 2026-12-26: 5대 상위 카테고리 — key, 한국어, English, 지도 핀 기본 색 (build_hub_data.GROUPS 와 같은 값)
 GROUPS = [("spot", "명소", "Attractions", "#2563EB"), ("food", "식당·카페", "Food & Cafe", "#EA580C"),
@@ -154,13 +157,17 @@ def fix_group_sum(text: str, c: dict, lang: str) -> str:
 def rules_ko(c: dict) -> list:
     R = []
     add = R.append
-    # 2026-12-30(v2.11.0) 8개 도시 리드 — "<b>중국 8개 도시 889곳</b>(시안 326 · 상하이 174 · … · 항저우 22)과 <b>가고시마 1,008곳</b> — 모두 <b>1,897곳</b>을"
-    add((re.compile(rf"(중국 8개 도시 ){NUM}(곳</b>\(시안 ){NUM}( · 상하이 ){NUM}( · 칭다오 ){NUM}( · 옌타이 ){NUM}( · 베이징 ){NUM}( · 청두 ){NUM}( · 충칭 ){NUM}( · 항저우 ){NUM}(\)과 <b>가고시마 ){NUM}(곳</b> — 모두 <b>){NUM}(곳</b>을)"),
-         lambda m: "".join([m.group(1), n(c["cn"]), m.group(2), n(c["xian"]), m.group(3), n(c["sh"]), m.group(4),
-                            n(c["qd"]), m.group(5), n(c["yt"]), m.group(6), n(c["bj"]), m.group(7), n(c["cd"]),
-                            m.group(8), n(c["cq"]), m.group(9), n(c["hz"]), m.group(10), n(c["jp"]),
-                            m.group(11), n(c["total"]), m.group(12)])))
-    # 8개 도시 합계 — "중국 8개 도시 889곳" / "가고시마 1,008곳" / "모두 1,897곳" / "교통 <b>1,897곳</b>을 카테고리"
+    # 2026-12-30(v2.12.0) 16개 도시 리드 — "중국 16개 도시 913곳(시안 326 · … · 상뤄 2)과 가고시마 1,008곳 — 모두 1,921곳을"
+    add((re.compile(rf"(중국 16개 도시 ){NUM}(곳</b>\(시안 ){NUM}( · 상하이 ){NUM}( · 칭다오 ){NUM}( · 옌타이 ){NUM}( · 베이징 ){NUM}( · 청두 ){NUM}( · 충칭 ){NUM}( · 항저우 ){NUM}( · 바오지 ){NUM}( · 웨이난 ){NUM}( · 옌안 ){NUM}( · 한중 ){NUM}( · 위린 ){NUM}( · 셴양 ){NUM}( · 퉁촨 ){NUM}( · 상뤄 ){NUM}(\)과 <b>가고시마 ){NUM}(곳</b> — 모두 <b>){NUM}(곳</b>을)"),
+         lambda m: "".join([m.group(1), n(c["cn"]), m.group(2), n(c["xian"]),
+                            m.group(3), n(c["sh"]), m.group(4), n(c["qd"]), m.group(5), n(c["yt"]),
+                            m.group(6), n(c["bj"]), m.group(7), n(c["cd"]), m.group(8), n(c["cq"]),
+                            m.group(9), n(c["hz"]), m.group(10), n(c["baoji"]), m.group(11), n(c["weinan"]),
+                            m.group(12), n(c["yanan"]), m.group(13), n(c["hanzhong"]), m.group(14), n(c["yulin"]),
+                            m.group(15), n(c["xianyang"]), m.group(16), n(c["tongchuan"]), m.group(17), n(c["shangluo"]),
+                            m.group(18), n(c["jp"]), m.group(19), n(c["total"]), m.group(20)])))
+    # 16개 도시 합계 — "중국 16개 도시 913곳" / "가고시마 1,008곳" / "모두 1,921곳" / "교통 <b>1,921곳</b>을 카테고리"
+    add((re.compile(rf"(중국 16개 도시 ){NUM}(곳)"), lambda m: f"{m.group(1)}{n(c['cn'])}{m.group(2)}"))
     add((re.compile(rf"(중국 8개 도시 ){NUM}(곳)"), lambda m: f"{m.group(1)}{n(c['cn'])}{m.group(2)}"))
     add((re.compile(rf"(가고시마 ){NUM}(곳)"), lambda m: f"{m.group(1)}{n(c['jp'])}{m.group(2)}"))
     add((re.compile(rf"(모두 ){NUM}(곳)"), lambda m: f"{m.group(1)}{n(c['total'])}{m.group(2)}"))
@@ -227,13 +234,19 @@ def rules_ko(c: dict) -> list:
 def rules_en(c: dict) -> list:
     R = []
     add = R.append
-    # 2026-12-30(v2.11.0) 8개 도시 리드 — "<b>889 places across eight Chinese cities</b> (Xi'an 326 · … · Hangzhou 22) and <b>1,008 in Kagoshima</b> — all <b>1,897</b>"
-    add((re.compile(rf"(<b>){NUM}( places across eight Chinese cities</b> \(Xi'an ){NUM}( · Shanghai ){NUM}( · Qingdao ){NUM}( · Yantai ){NUM}( · Beijing ){NUM}( · Chengdu ){NUM}( · Chongqing ){NUM}( · Hangzhou ){NUM}(\) and <b>){NUM}( in Kagoshima</b> — all <b>){NUM}(</b>)"),
-         lambda m: "".join([m.group(1), n(c["cn"]), m.group(2), n(c["xian"]), m.group(3), n(c["sh"]), m.group(4),
-                            n(c["qd"]), m.group(5), n(c["yt"]), m.group(6), n(c["bj"]), m.group(7), n(c["cd"]),
-                            m.group(8), n(c["cq"]), m.group(9), n(c["hz"]), m.group(10), n(c["jp"]),
-                            m.group(11), n(c["total"]), m.group(12)])))
-    # 8개 도시 합계 — "all 889 places across eight" / "—— 889 places across eight Chinese cities and 1,008 in Kagoshima, 1,897 in all, and 104 field guides"
+    # 2026-12-30(v2.12.0) 16개 도시 리드 — "<b>913 places across sixteen Chinese cities</b> (Xi'an 326 · … · Shangluo 2) and <b>1,008 in Kagoshima</b> — all <b>1,921</b>"
+    add((re.compile(rf"(<b>){NUM}( places across sixteen Chinese cities</b> \(Xi'an ){NUM}( · Shanghai ){NUM}( · Qingdao ){NUM}( · Yantai ){NUM}( · Beijing ){NUM}( · Chengdu ){NUM}( · Chongqing ){NUM}( · Hangzhou ){NUM}( · Baoji ){NUM}( · Weinan ){NUM}( · Yan'an ){NUM}( · Hanzhong ){NUM}( · Yulin ){NUM}( · Xianyang ){NUM}( · Tongchuan ){NUM}( · Shangluo ){NUM}(\) and <b>){NUM}( in Kagoshima</b> — all <b>){NUM}(</b>)"),
+         lambda m: "".join([m.group(1), n(c["cn"]), m.group(2), n(c["xian"]),
+                            m.group(3), n(c["sh"]), m.group(4), n(c["qd"]), m.group(5), n(c["yt"]),
+                            m.group(6), n(c["bj"]), m.group(7), n(c["cd"]), m.group(8), n(c["cq"]),
+                            m.group(9), n(c["hz"]), m.group(10), n(c["baoji"]), m.group(11), n(c["weinan"]),
+                            m.group(12), n(c["yanan"]), m.group(13), n(c["hanzhong"]), m.group(14), n(c["yulin"]),
+                            m.group(15), n(c["xianyang"]), m.group(16), n(c["tongchuan"]), m.group(17), n(c["shangluo"]),
+                            m.group(18), n(c["jp"]), m.group(19), n(c["total"]), m.group(20)])))
+    # 16개 도시 합계 — "all 913 places across sixteen" / "—— 913 places across sixteen Chinese cities and 1,008 in Kagoshima, 1,921 in all, and 104 field guides"
+    add((re.compile(rf"(all ){NUM}( places across sixteen)"), lambda m: f"{m.group(1)}{n(c['cn'])}{m.group(2)}"))
+    add((re.compile(rf"(— ){NUM}( places across sixteen Chinese cities and ){NUM}( in Kagoshima, ){NUM}( in all, and ){NUM}( field guides)"),
+         lambda m: f"{m.group(1)}{n(c['cn'])}{m.group(2)}{n(c['jp'])}{m.group(3)}{n(c['total'])}{m.group(4)}{c['guides']}{m.group(5)}"))
     add((re.compile(rf"(all ){NUM}( places across eight)"), lambda m: f"{m.group(1)}{n(c['cn'])}{m.group(2)}"))
     add((re.compile(rf"(— ){NUM}( places across eight Chinese cities and ){NUM}( in Kagoshima, ){NUM}( in all, and ){NUM}( field guides)"),
          lambda m: f"{m.group(1)}{n(c['cn'])}{m.group(2)}{n(c['jp'])}{m.group(3)}{n(c['total'])}{m.group(4)}{c['guides']}{m.group(5)}"))
@@ -374,6 +387,7 @@ def main(argv=None) -> int:
           f"(중국 {c['cn_guides']}·일본 {c['jp_guides']})")
     print(f"시안 {c['xian']}({c['xian_g']}편) · 상하이 {c['sh']}({c['sh_g']}) · 칭다오 {c['qd']}({c['qd_g']})"
           f" · 옌타이 {c['yt']}({c['yt_g']}) · 베이징 {c['bj']} · 청두 {c['cd']} · 충칭 {c['cq']} · 항저우 {c['hz']}"
+          f" · 바오지 {c['baoji']} · 웨이난 {c['weinan']} · 옌안 {c['yanan']} · 한중 {c['hanzhong']} · 위린 {c['yulin']} · 셴양 {c['xianyang']} · 퉁촨 {c['tongchuan']} · 상뤄 {c['shangluo']}"
           f" · 가고시마 {c['kg']}({c['kg_g']})")
     print("유형별 구성: " + " · ".join(f"{ko} {c['group'][k]}" for k, ko, en, col in GROUPS))
     print("고친 파일: " + ", ".join(changed) if changed else "고칠 곳 없음(이미 데이터와 일치)")

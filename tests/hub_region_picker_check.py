@@ -15,7 +15,7 @@
   ⑦ 검색 = 지역 전용(장소 제외) · 빈 칸 hover/click = 이 단계에서 고를 수 있는 지역 목록 · 즉시 추가
   ⑧ 헤더 «지역 선택» 옆 국가 배지(중국 · 일본) · 옛 안내 문구 삭제
   ⑨ 빈 값 기본값 = 중국
-  + 계층 필터 «가장 구체적 노드 우선 + 형제 합집합» 단계별 장소 수 (889→326→500→354→382, 56, 282 · 베이징 22·청두 22·충칭 22·항저우 22 포함)
+  + 계층 필터 «가장 구체적 노드 우선 + 형제 합집합» 단계별 장소 수 (913→326→500→354→382, 56, 282 · 베이징 22·청두 22·충칭 22·항저우 22·산시성 8개 도시 24 포함)
   + 스크린샷 3장: /workspace/tmp/hub_v23_popup_world_390.png
                   /workspace/tmp/hub_v23_popup_zoom_cn_390.png
                   /workspace/tmp/hub_v23_main_bar_390.png
@@ -88,6 +88,9 @@ E = {
         "qd_yt": "중국 > 산둥성 > 칭다오시 · 옌타이시",
         "three": "중국 > 산시성 > 시안시 · 산둥성 > 칭다오시 · 직할시 > 상하이시",
         "yanta": "중국 > 산시성 > 시안시 > 옌타구",
+        "baoji": "중국 > 산시성 > 바오지시",
+        "baoji_yanan": "중국 > 산시성 > 바오지시 · 옌안시",
+        "baoji_weibin": "중국 > 산시성 > 바오지시 > 웨이빈구",
         "kg_pref": "일본 > 가고시마현",
         "kg_city": "일본 > 가고시마현 > 가고시마시",
         "kg_area": "일본 > 가고시마현 > 가고시마시 > 시내·긴코만",
@@ -102,6 +105,9 @@ E = {
         "qd_yt": "China > Shandong > Qingdao · Yantai",
         "three": "China > Shaanxi > Xi'an · Shandong > Qingdao · Municipality > Shanghai",
         "yanta": "China > Shaanxi > Xi'an > Yanta District",
+        "baoji": "China > Shaanxi > Baoji",
+        "baoji_yanan": "China > Shaanxi > Baoji · Yan'an",
+        "baoji_weibin": "China > Shaanxi > Baoji > Weibin District",
         "kg_pref": "Japan > Kagoshima Prefecture",
         "kg_city": "Japan > Kagoshima Prefecture > Kagoshima",
         "kg_area": "Japan > Kagoshima Prefecture > Kagoshima > City & Kinko Bay",
@@ -643,7 +649,7 @@ def run_filter_steps(b, base):
     ctx, page, errs = open_page(b, base, "/apps/global/")
     open_popup(page)
 
-    # 1) 국가 배지로 중국 전체 → 저장 → 889
+    # 1) 국가 배지로 중국 전체 → 저장 → 913
     page.click('#admCountries [data-country-pick="cn"]')
     page.wait_for_timeout(250)
     p = probe(page)
@@ -651,7 +657,7 @@ def run_filter_steps(b, base):
     page.click("#adminSave")
     page.wait_for_timeout(600)
     p = probe(page)
-    check(p["spots"] == 889, f"{tag} 중국 전체 889 ({p['spots']})")
+    check(p["spots"] == 913, f"{tag} 중국 전체 913 ({p['spots']})")
     check(p["toggleOn"] == "cn" and p["toggles"] == ["cn", "jp"], f"{tag} 상단 바 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
 
     # 2) 다시 열면 세계(중국 선택 상태) → 중국 확대 → 산시성 두 번 → 드롭다운에서 시안시 → 저장 → 326
@@ -664,11 +670,15 @@ def run_filter_steps(b, base):
     click_key(page, "cn/shaanxi", wait=250, dbl=True)      # draft == saved [cn], 1개 → 확인창 없이 이동
     p = probe(page)
     check(p["confirm"] == "" and p["path"] == "cn/shaanxi", f"{tag} 산시성 확대 {p['path']} conf={p['confirm']!r}")
-    check([x["k"] for x in p["polys"]] == ["cn/shaanxi/xian"], f"{tag} 산시성 단계 폴리곤 {[x['k'] for x in p['polys']]}")
+    check([x["k"] for x in p["polys"]] == ["cn/shaanxi/xian", "cn/shaanxi/tongchuan", "cn/shaanxi/baoji", "cn/shaanxi/xianyang",
+                                           "cn/shaanxi/weinan", "cn/shaanxi/yanan", "cn/shaanxi/hanzhong", "cn/shaanxi/yulin",
+                                           "cn/shaanxi/shangluo"], f"{tag} 산시성 단계 폴리곤 {[x['k'] for x in p['polys']]}")
     page.click("#admQ")
     page.wait_for_timeout(250)
     p = probe(page)
     check(any(r["k"] == "cn/shaanxi/xian" for r in p["res"]), f"{tag} 빈 검색 목록에 시안시 {p['res']}")
+    check(any(r["k"] == "cn/shaanxi/baoji" for r in p["res"]), f"{tag} 빈 검색 목록에 바오지시 {p['res']}")
+    check(any(r["k"] == "cn/shaanxi/yanan" for r in p["res"]), f"{tag} 빈 검색 목록에 옌안시 {p['res']}")
     page.locator('#admRes .adresrow[data-admin-add="cn/shaanxi/xian"]').first.click()
     page.wait_for_timeout(700)
     page.click("#adminSave")
@@ -996,6 +1006,8 @@ def run_hierarchy_matrix(b, base, lang, path):
         ("cn", ["cn/shaanxi/xian", "cn/shandong/qd", "cn/municipality/sh"], E_["three"],
          ["cn/shaanxi/xian", "cn/shandong/qd", "cn/municipality/sh"], False),
         ("cn", ["cn/shaanxi/xian/yanta"], E_["yanta"], ["cn/shaanxi/xian/yanta"], False),
+        ("cn", ["cn/shaanxi/baoji"], E_["baoji"], ["cn/shaanxi/baoji"], False),
+        ("cn", ["cn/shaanxi/baoji", "cn/shaanxi/yanan"], E_["baoji_yanan"], ["cn/shaanxi/baoji", "cn/shaanxi/yanan"], False),
         ("jp", ["jp/kagoshima"], E_["kg_pref"], ["jp/kagoshima"], False),
         ("jp", ["jp/kagoshima/46201"], E_["kg_city"], ["jp/kagoshima/46201"], False),
     ]
@@ -1049,6 +1061,54 @@ def run_hierarchy_matrix(b, base, lang, path):
             ctx.close()
 
 
+# ---------------------------------------------------------------- 산시성 시안 외 8개 도시 (v2.12.0)
+def run_shaanxi_cities(b, base):
+    tag = "[ko/shaanxi]"
+    S_ = S["ko"]; E_ = E["ko"]
+    ctx, page, errs = open_page(b, base, "/apps/global/")
+    for sel, spots, exp in (
+            (["cn/shaanxi/baoji"], 4, E_["baoji"]),
+            (["cn/shaanxi/baoji", "cn/shaanxi/yanan"], 9, E_["baoji_yanan"]),
+            (["cn/shaanxi/weinan"], 3, "중국 > 산시성 > 웨이난시"),
+            (["cn/shaanxi/hanzhong"], 4, "중국 > 산시성 > 한중시"),
+            (["cn/shaanxi/yulin"], 4, "중국 > 산시성 > 위린시")):
+        page.evaluate("""(sel) => {
+            try { localStorage.removeItem('fn.hub.country'); } catch (e) {}
+            localStorage.setItem('fn.hub.region.ko.cn', JSON.stringify(sel));
+            localStorage.setItem('fn.hub.cities', '');
+        }""", sel)
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(900)
+        p = probe(page)
+        check(p["spots"] == spots, f"{tag} {sel} 장소 {spots} ({p['spots']})")
+        all_path_checks(p, tag + "/" + sel[0], exp, sel)
+        check(p["overflow"] == 0 and p["barOverflowX"] == 0, f"{tag} {sel} 가로 넘침 {p['overflow']}/{p['barOverflowX']}")
+    # 팝업에서 바오지시 두 번 → 구 3개 (저장 상태 [바오지시] 에서 출발)
+    page.evaluate("""() => {
+        localStorage.setItem('fn.hub.region.ko.cn', JSON.stringify(['cn/shaanxi/baoji']));
+        localStorage.setItem('fn.hub.cities', '');
+    }""")
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_timeout(900)
+    open_popup(page)
+    click_key(page, "cn/shaanxi/baoji", wait=250, dbl=True)
+    page.wait_for_timeout(400)
+    p = probe(page)
+    check(p["path"] == "cn/shaanxi/baoji", f"{tag} 바오지시 확대 {p['path']!r} conf={p['confirm']!r}")
+    check([x["k"] for x in p["polys"]] == ["cn/shaanxi/baoji/weibin", "cn/shaanxi/baoji/jintai", "cn/shaanxi/baoji/longxian"],
+          f"{tag} 바오지시 구 폴리곤 {[x['k'] for x in p['polys']]}")
+    click_key(page, "cn/shaanxi/baoji/weibin")   # 바오지시(저장) + 웨이빈구 선택 — 구가 더 구체적이라 1곳만 남는다
+    page.wait_for_timeout(200)
+    page.click("#adminSave")
+    page.wait_for_timeout(700)
+    p = probe(page)
+    check(p["spots"] == 1, f"{tag} 웨이빈구 1곳 ({p['spots']})")
+    all_path_checks(p, tag + "/weibin", E_["baoji_weibin"], ["cn/shaanxi/baoji", "cn/shaanxi/baoji/weibin"])
+    if errs:
+        fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
+    ctx.close()
+
+
 # ---------------------------------------------------------------- 스크린샷 (world · main bar)
 def run_shots(b, base):
     tag = "[ko/shot]"
@@ -1079,6 +1139,7 @@ def main() -> int:
             for lang, path in PAGES:
                 run_brief_scenario(b, base, lang, path)
             run_filter_steps(b, base)
+            run_shaanxi_cities(b, base)
             run_jp(b, base)
             for lang, path in PAGES:
                 run_jp_unified(b, base, lang, path)
