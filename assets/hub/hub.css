@@ -675,6 +675,20 @@ dialog::backdrop{background:rgba(20,14,10,.55)}
 .dlg-body ul.bul{margin:5px 0 0;padding-left:17px;font-size:12.8px;color:var(--ink2);line-height:1.6}
 .dlg-body ul.bul li{margin:3px 0}
 .dlg-foot{display:flex;gap:6px;padding:10px 16px 14px;border-top:1px solid var(--line2);flex-wrap:wrap;flex:none;background:var(--card);border-radius:0 0 16px 16px}
+/* ---------- 예매 사이트 선택 팝업 (2026-12-30, #34824) ---------- */
+.book-lead{margin:0 0 9px !important;color:var(--muted) !important;font-size:11px !important;line-height:1.55 !important}
+.book-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.book-opt{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card2);color:var(--ink);text-decoration:none;min-height:52px;box-sizing:border-box}
+.book-opt:hover,.book-opt:focus-visible{border-color:var(--red);text-decoration:none;background:var(--card)}
+.book-opt .bo-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.book-opt .bo-tx b{font-size:14px;line-height:1.3;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.book-opt .bo-tx small{font-size:11px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.book-opt .bo-go{flex:none;font-size:15px;color:var(--red2);font-weight:700;line-height:1}
+.book-foot{align-items:center;gap:8px;flex-wrap:nowrap}
+.book-foot .book-note{flex:1;min-width:0;margin:0;font-size:10.5px;line-height:1.5;color:var(--muted)}
+.book-foot .btn{flex:none}
+@media (max-width:430px){.book-foot{flex-wrap:wrap}.book-foot .book-note{flex:1 1 100%}.book-foot .btn{width:100%}}
 /* ---------- 장소 사진 (상세창 맨 위) ---------- */
 .dlg-body figure.ph{margin:0 0 10px;border-radius:12px;overflow:hidden;background:var(--card2);border:1px solid var(--line2)}
 .dlg-body figure.ph img{display:block;width:100%;height:auto;max-height:320px;object-fit:cover;background:var(--card2)}

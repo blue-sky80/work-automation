@@ -4,8 +4,8 @@
 동만 님이 짚은 것
   ① 메뉴 순서: 경비·환율 / 체크리스트 / 가이드·FAQ / 티켓·체험 / 코스 플래너 / 동선 지도
   ② 티켓: 카테고리·지역·등급·별점 목록은 그룹 이름을 눌러야 펼쳐지고, 이름순 보기가 있고,
-     장소 이름을 눌러도 상세가 열리며, ‘동선에 담기’ 옆에 클룩 예약 링크가 있다
-  ③ 상세: 장소 위치 미니 지도가 있고, ‘클룩에서 찾기’가 하단 닫기 왼쪽에 있다
+     장소 이름을 눌러도 상세가 열리며, ‘동선에 담기’ 옆에 공통 ‘예매’ 버튼이 있다 (누르면 사이트 선택 팝업)
+  ③ 상세: 장소 위치 미니 지도가 있고, ‘예매’가 하단 닫기 왼쪽에 있다 (팝업에 클룩 상품·AD·aid=147698)
   ④ 지하철 역은 실제 마우스 클릭으로도 역 주변 지도가 열린다 (데스크톱·390px·미니앱)
   ⑤ 체크리스트 eSIM 항목에 구매 사이트 링크가 있다
   ⑥ 의견·제보와 장소 검색이 통역기와 같은 플로팅 묶음에 있어 어느 탭에서든 열린다
@@ -50,8 +50,9 @@ AFF_NOTE = {
     "ko": "이 링크를 통해 예약하시면 운영자에게 소정의 제휴 수수료가 지급됩니다.",
     "en": "If you book through this link, the operator receives a small affiliate commission.",
 }
-KLOOK_FIND = {"ko": "클룩에서 찾기", "en": "Find on Klook"}
-BOOK = {"ko": "클룩 예약", "en": "Book on Klook"}
+BOOK = {"ko": "예매", "en": "Book"}
+BOOK_NOTE = {"ko": "일부 링크는 제휴 수수료를 받을 수 있습니다(구매 가격 동일).",
+             "en": "Some links may earn a commission at no extra cost to you."}
 ESIM = {"ko": "https://www.airalo.com/ko", "en": "https://www.airalo.com/"}
 CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]")
 
@@ -252,53 +253,73 @@ def run_ui(b, base, lang, country, path):
     check(ok_sort == "", f"[{tag}] 이름순 정렬이 아니다: {ok_sort}")
 
     # ② 장소 이름 클릭 → 상세 (실제 클룩 상품이 연결된 장소로 연다)
-    page.locator('#spotList .spot:has(.spot-act a[href*="klook.com"]) .spot-name').first.click()
+    page.locator('#spotList .spot:has(.spot-act [data-bsites="klook"]) .spot-name').first.click()
     page.wait_for_timeout(400)
     dlg = page.evaluate("""() => {
         const d = document.getElementById('placeDlg');
         const map = d.querySelector('#placeDlgBody .placemap');
         const img = map ? map.querySelector('img') : null;
         const body = d.querySelector('#placeDlgBody a[href*="klook.com"]');
-        const foot = [...d.querySelectorAll('#placeDlgFoot a[href*="klook.com"]')];
+        const foot = [...d.querySelectorAll('#placeDlgFoot [data-book]')];
         const footKids = [...d.querySelectorAll('#placeDlgFoot a, #placeDlgFoot button')].map(e => e.textContent.trim());
         return {nameOpen: d.open, title: (d.querySelector('h3')||{}).innerText || '',
                 map: !!map, imgLoaded: img ? img.naturalWidth > 0 : false,
-                klookInBody: !!body, footKlook: foot.length,
-                href: foot[0] ? foot[0].href : '',
+                klookInBody: !!body, footBook: foot.length,
+                bookAttr: foot[0] ? foot[0].getAttribute('data-book') : '',
                 footKids: footKids,
                 note: d.querySelector('#placeDlgBody .aff-note') ? d.querySelector('#placeDlgBody .aff-note').textContent : ''};
     }""")
     check(dlg["nameOpen"] and dlg["title"], f"[{tag}] 장소 이름을 눌러도 상세가 안 열린다 {dlg}")
     check(dlg["map"] and dlg["imgLoaded"], f"[{tag}] 상세 미니 지도 {dlg}")
-    check(dlg["footKlook"] == 1 and not dlg["klookInBody"], f"[{tag}] 클룩 버튼 위치 {dlg}")
-    check(bool(dlg["href"]) and "aid=147698" in dlg["href"], f"[{tag}] 클룩 링크 aid {dlg['href']}")
-    check(len(dlg["footKids"]) >= 2 and KLOOK_FIND[lang] in dlg["footKids"][-2] and
+    check(dlg["footBook"] == 1 and not dlg["klookInBody"], f"[{tag}] 예매 버튼 위치 {dlg}")
+    check(len(dlg["footKids"]) >= 2 and BOOK[lang] in dlg["footKids"][-2] and
           dlg["footKids"][-1] in ("닫기", "Close"),
-          f"[{tag}] 클룩 버튼이 닫기 왼쪽이 아니다 {dlg['footKids']}")
-    check("/activity/" in dlg["href"] and "search/result" not in dlg["href"],
-          f"[{tag}] 클룩 장소 링크가 상품 페이지가 아니다 {dlg['href']}")
-    check(AFF_NOTE[lang] in (dlg["note"] or ""), f"[{tag}] 상세 대가성 문구 {dlg['note']!r}")
+          f"[{tag}] 예매 버튼이 닫기 왼쪽이 아니다 {dlg['footKids']}")
+    # 예매 버튼 → 사이트 선택 팝업: 실제 클룩 상품(AD · aid=147698)과 제휴 안내 1줄
+    page.locator("#placeDlgFoot [data-book]").first.click()
+    page.wait_for_timeout(350)
+    bd = page.evaluate("""() => {
+        const d = document.getElementById('bookDlg');
+        const a = d.querySelector('a.book-opt[data-bsite="klook"]');
+        return {open: d.open, n: d.querySelectorAll('a.book-opt').length,
+                href: a ? a.getAttribute('href') : '', rel: a ? a.getAttribute('rel') : '',
+                target: a ? a.getAttribute('target') : '',
+                ad: a ? a.textContent.includes('AD') : false,
+                note: (d.querySelector('.book-note') || {}).textContent || '',
+                text: d.innerText.replace(/\\s+/g, ' ').trim()};
+    }""")
+    check(bd["open"] and bd["n"] == 1, f"[{tag}] 예매 팝업 {bd}")
+    check("/activity/" in bd["href"] and "aid=147698" in bd["href"] and "search/result" not in bd["href"],
+          f"[{tag}] 예매 팝업 클룩 링크 {bd['href']}")
+    check(bd["ad"] and bd["target"] == "_blank" and "noopener" in bd["rel"] and "noreferrer" in bd["rel"],
+          f"[{tag}] 예매 팝업 링크 속성 {bd}")
+    check(BOOK_NOTE[lang] in bd["note"], f"[{tag}] 예매 팝업 제휴 안내 {bd['note']!r}")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(250)
+    check(not page.evaluate("() => document.getElementById('bookDlg').open"), f"[{tag}] Esc 로 예매 팝업이 안 닫힌다")
     page.evaluate("() => document.getElementById('placeDlg').close()")
     page.wait_for_timeout(200)
 
-    # 클룩 상품이 없는 장소는 상세에도 카드에도 클룩 버튼이 없다
+    # 클룩 상품이 없는 장소는 카드에도 상세에도 예매 버튼이 없다
     plain = page.evaluate("""() => {
-        const s = document.querySelector('#spotList .spot:not(:has(.spot-act a[href*="klook.com"]))');
+        const s = document.querySelector('#spotList .spot:not(:has(.spot-act [data-book]))');
         if (!s) return null;
-        return {card: !!s.querySelector('a[href*="klook.com"]')};
+        return {card: !!s.querySelector('.spot-act [data-book]')};
     }""")
     if plain is not None:
-        check(not plain["card"], f"[{tag}] 상품 없는 장소 카드에 클룩 링크가 남아 있다")
+        check(not plain["card"], f"[{tag}] 예매할 곳 없는 장소 카드에 예매 버튼이 남아 있다")
 
-    # ② 카드의 클룩 예약 링크 — 동선에 담기 바로 옆
+    # ② 카드의 예매 버튼 — 동선에 담기 바로 옆, 누르면 사이트 선택 팝업
     card = page.evaluate("""() => {
-        const s = document.querySelector('#spotList .spot:has(.spot-act a[href*="klook.com"])');
+        const s = document.querySelector('#spotList .spot:has(.spot-act [data-bsites="klook"])');
         const kids = [...s.querySelector('.spot-act').children].map(e => e.textContent.trim());
-        const a = s.querySelector('.spot-act a[href*="klook.com"]');
-        return {kids: kids, href: a ? a.href : '', ad: a ? a.textContent.includes('AD') : false};
+        const b = s.querySelector('.spot-act [data-book]');
+        return {kids: kids, label: b ? b.textContent.trim() : '', attr: b ? b.getAttribute('data-book') : '',
+                tag: b ? b.tagName : '', href: s.querySelector('.spot-act a[href*="klook.com"]') ? 'yes' : ''};
     }""")
-    check(card["kids"] and BOOK[lang] in card["kids"][1], f"[{tag}] 카드 예약 버튼 위치 {card['kids']}")
-    check(bool(card["href"]) and "aid=147698" in card["href"] and card["ad"], f"[{tag}] 카드 클룩 링크 {card}")
+    check(card["kids"] and BOOK[lang] in card["kids"][1] and card["tag"] == "BUTTON" and not card["href"],
+          f"[{tag}] 카드 예매 버튼 위치 {card['kids']}")
+    check((card["attr"] or "").startswith("place:"), f"[{tag}] 카드 예매 버튼 {card}")
 
     # ⑥ 플로팅 장소 검색 — 어느 탭에서든
     page.click("#tab-3")            # 가이드 탭에서도 열린다
@@ -405,15 +426,22 @@ def run_mini(b):
         return '';
     }""")
     check(ok == "", f"[mini] 이름순 {ok}")
-    page.locator('#spotList .spot:has(.spot-act a[href*="klook.com"]) .spot-name').first.click()
+    page.locator('#spotList .spot:has(.spot-act [data-bsites="klook"]) .spot-name').first.click()
     page.wait_for_timeout(400)
     m = page.evaluate("""() => { const d = document.getElementById('placeDlg');
         const map = d.querySelector('.placemap'); const img = map ? map.querySelector('img') : null;
+        const b = d.querySelector('#placeDlgFoot [data-book]');
         return {open: d.open, map: !!map, loaded: img ? img.naturalWidth > 0 : false,
-                klook: [...d.querySelectorAll('#placeDlgFoot a[href*="klook.com"]')].length,
-                href: (d.querySelector('#placeDlgFoot a[href*="klook.com"]') || {}).href || ''}; }""")
+                book: b ? b.textContent.trim() : ''}; }""")
     check(m["open"] and m["map"] and m["loaded"], f"[mini] 상세 미니 지도 {m}")
-    check(m["klook"] == 1 and "/activity/" in m["href"] and "aid=147698" in m["href"], f"[mini] 클룩 버튼 {m}")
+    check(BOOK["ko"] in m["book"], f"[mini] 예매 버튼 {m}")
+    page.locator("#placeDlgFoot [data-book]").first.click()
+    page.wait_for_timeout(350)
+    mb = page.evaluate("""() => { const d = document.getElementById('bookDlg');
+        const a = d.querySelector('a.book-opt[data-bsite="klook"]');
+        return {open: d.open, href: a ? a.getAttribute('href') : ''}; }""")
+    check(mb["open"] and "/activity/" in mb["href"] and "aid=147698" in mb["href"], f"[mini] 예매 팝업 클룩 {mb}")
+    page.evaluate("() => document.getElementById('bookDlg').close()")
     page.evaluate("() => document.getElementById('placeDlg').close()")
     page.click("#tab-6")
     page.wait_for_timeout(400)

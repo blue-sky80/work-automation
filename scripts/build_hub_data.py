@@ -918,7 +918,22 @@ def klook_affiliate(lang, cities):
             "city": {c["key"]: q + quote(c[lang]) for c in cities}}
 
 
-KLOOK_AID = "147698"
+# 예매 사이트 중앙 설정 (2026-12-30, #34824) — assets/hub/src/booking_sites.json 한 곳만
+# 고치면 트립닷컴·아고다·클룩의 제휴 파라미터와 호텔 검색 URL 이 네 벌 데이터에 모두 붙는다.
+# 승인 전에는 allianceid / agoda.extra 가 비어 있어 일반 공식 검색 URL 로만 연결된다.
+BOOKING_SITES_PATH = os.path.join(SRC, "booking_sites.json")
+with open(BOOKING_SITES_PATH, encoding="utf-8") as f:
+    BOOKING_SITES = json.load(f)
+
+KLOOK_AID = BOOKING_SITES["klook"]["aid"]
+
+
+def booking_affiliate(lang):
+    """Trip.com / Agoda / hotel-search settings for one language (central file)."""
+    return {"trip": dict(BOOKING_SITES["trip"]),
+            "agoda": dict(BOOKING_SITES["agoda"]),
+            "hotelSearch": dict(BOOKING_SITES["hotelSearch"][lang])}
+
 KLOOK_SEARCH = {
     "ko": "https://www.klook.com/ko/search/result/?query=",
     "en": "https://www.klook.com/en-US/search/result/?query=",
@@ -1793,7 +1808,7 @@ def build_cn(lang):
                    "entry": entry_rows(lang, CITY_CN), "dest": dest_rows(lang, "cn", CITY_CN)},
         "affiliate": {"klook": klook_affiliate(lang, CITY_CN),
                       "esim": esim_affiliate("cn", lang),
-                      "trip": {"allianceid": "", "sid": "fieldnote-hub"}},
+                      **booking_affiliate(lang)},
     }
     # checklist
     if lang == "ko":
@@ -1946,7 +1961,7 @@ def build_jp(lang):
                    "entry": entry_rows(lang, CITY_JP), "dest": dest_rows(lang, "jp", CITY_JP)},
         "affiliate": {"klook": klook_affiliate(lang, CITY_JP),
                       "esim": esim_affiliate("jp", lang),
-                      "trip": {"allianceid": "", "sid": "fieldnote-hub"}},
+                      **booking_affiliate(lang)},
     }
     if lang == "ko":
         ck = fk["ck"]

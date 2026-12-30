@@ -93,12 +93,12 @@
         jump: "도시로 바로 가기",
         startTitle: "여행 시작·끝", startAirport: "출발·귀국 공항", startInclude: "출발 항공 포함",
         returnInclude: "귀국 항공 포함", departRow: "출발", returnRow: "귀국", arriveNote: "도착 후 시내 이동·체크인",
-        returnNote: "출국 3시간 전 공항 도착 기준", flightLink: "항공권 검색",
+        returnNote: "출국 3시간 전 공항 도착 기준",
         originTitle: "출발·도착 기준", originNote: "이 허브는 한국 출발 기준입니다 — 첫날은 인천(ICN)·김포(GMP) 출발과 현지 도착일, 마지막 날은 출국 3시간 전 공항 도착 기준으로 일정을 짭니다.",
-        intoCity: "한국 → 도시", outCity: "도시 → 한국", entryFlight: "입국 항공", book: "트립닷컴",
+        intoCity: "한국 → 도시", outCity: "도시 → 한국", entryFlight: "입국 항공",
         linkTitle: "🚄·✈️ 도시 간 이동", linkHint: "선택한 도시 사이를 기차와 비행기로 비교합니다. 요금은 참고값입니다.",
         rail: "고속철", air: "항공", best: "추천", fastest: "최단", fareRef: "2등석 참고",
-        flightRef: "편도 참고", book: "트립닷컴 예매", bookRail: "트립닷컴 기차표", bookAir: "트립닷컴 항공권",
+        flightRef: "편도 참고",
         noAir: "항공편이 거의 없어 기차를 권합니다", convenience: "역에서 역까지", doorToDoor: "공항 이동 포함 문에서 문까지",
         includeLink: "도시 간 이동비 반영", linkRow: "도시 간 이동"
       },
@@ -115,7 +115,6 @@
         browseHint: "그룹 이름을 누르면 그 목록이 펼쳐지고, 아래 장소 목록은 카테고리별로 접혀 있습니다. 그룹을 누르면 그 장소들이 펼쳐집니다.",
         expandAll: "모두 펼치기", collapseAll: "모두 접기",
         rate4: "★4 이상", rate3: "★3 이상",
-        bookKlook: "클룩 예약", bookTrip: "트립닷컴 예약",
         detailMap: "위치", mapOpen: "지도 앱에서 열기",
         count: function (n, m) { return nf(n) + " / " + nf(m) + "곳"; },
         empty: "조건에 맞는 곳이 없습니다. 필터를 풀거나 다른 단어로 찾아보세요.",
@@ -148,11 +147,22 @@
         note: "이 링크를 통해 예약하시면 운영자에게 소정의 제휴 수수료가 지급됩니다. (구매자 추가 부담·가격 차이 없음)",
         klookTitle: "클룩에서 티켓·투어 예매",
         klookSub: function (c, n) {
-          return c + " " + n + "곳 가운데 입장권·투어·패스가 있는 곳은 클룩에서 예약합니다. 도시를 고르거나, 아래 장소 목록에서 ‘상세’를 열어 ‘클룩에서 찾기’를 누르세요.";
+          return c + " " + n + "곳 가운데 입장권·투어·패스가 있는 곳은 클룩에서 예약합니다. 도시를 고르거나, 아래 장소 목록에서 ‘상세’를 열어 ‘예매’를 누르세요.";
         },
         klookCity: function (c) { return "클룩 " + c; },
         klookFind: "클룩에서 찾기",
         klookHint: "이 장소에서 실제로 예약할 수 있는 클룩 상품 페이지가 열립니다. 요금·재고·일정은 클룩에서 확인하세요."
+      },
+      /* 예매 사이트 선택 팝업 (2026-12-30, #34824) — 모든 예매 버튼이 이 팝업을 연다 */
+      book: {
+        label: "예매",
+        kicker: "예매 · BOOK",
+        title: "어디서 예매할까요?",
+        sub: "사이트를 고르면 새 창에서 열립니다. 지금 예매할 수 있는 사이트만 보여 드립니다.",
+        note: "일부 링크는 제휴 수수료를 받을 수 있습니다(구매 가격 동일).",
+        close: "닫기",
+        kinds: { ticket: "티켓·투어", hotel: "호텔 검색", flight: "항공권", train: "기차표" },
+        sites: { trip: "트립닷컴", agoda: "아고다", klook: "클룩" }
       },
       /* 크몽 전자책 2종 — 02 체크리스트 맨 위 한 줄(자사 상품 · 외부 판매 페이지) */
       books: {
@@ -460,12 +470,12 @@
         jump: "Jump to a city",
         startTitle: "Trip start & end", startAirport: "Departure / return airport", startInclude: "Include outbound flight",
         returnInclude: "Include return flight", departRow: "Outbound", returnRow: "Return", arriveNote: "transfer and check-in after landing",
-        returnNote: "be at the airport 3 hours before departure", flightLink: "Find flights",
+        returnNote: "be at the airport 3 hours before departure",
         originTitle: "Where you fly from", originNote: "This hub assumes a Korean departure — day one counts from an ICN/GMP flight and arrival that day; the last day leaves time to be at the airport three hours before the flight.",
-        intoCity: "Korea → city", outCity: "city → Korea", entryFlight: "Inbound flight", book: "Trip.com",
+        intoCity: "Korea → city", outCity: "city → Korea", entryFlight: "Inbound flight",
         linkTitle: "🚄·✈️ Getting between cities", linkHint: "Compare rail and air between the regions you picked. Fares are references.",
         rail: "High-speed rail", air: "Flight", best: "Best", fastest: "Fastest", fareRef: "2nd class, reference",
-        flightRef: "one way, reference", book: "Book on Trip.com", bookRail: "Trip.com trains", bookAir: "Trip.com flights",
+        flightRef: "one way, reference",
         noAir: "Almost no flights — take the train", convenience: "station to station", doorToDoor: "door to door, airport transfers included",
         includeLink: "Add inter-city travel", linkRow: "Between cities"
       },
@@ -482,7 +492,6 @@
         browseHint: "Tap a group to open its filters. In the list below, each place group stays folded — tap one to open its places.",
         expandAll: "Expand all", collapseAll: "Collapse all",
         rate4: "★4 and up", rate3: "★3 and up",
-        bookKlook: "Book on Klook", bookTrip: "Book on Trip.com",
         detailMap: "Where it is", mapOpen: "Open in maps",
         count: function (n, m) { return nf(n) + " of " + nf(m) + " places"; },
         empty: "Nothing matches. Clear the filters or try another word.",
@@ -515,11 +524,22 @@
         note: "If you book through this link, the operator receives a small affiliate commission. You pay no extra — the price is the same.",
         klookTitle: "Tickets and tours on Klook",
         klookSub: function (c, n) {
-          return "Of the " + n + " places in " + c + ", the ones with tickets, tours and passes are booked on Klook. Pick a city here, or open a place below and use “Find on Klook”.";
+          return "Of the " + n + " places in " + c + ", the ones with tickets, tours and passes are booked on Klook. Pick a city here, or open a place below and tap “Book”.";
         },
         klookCity: function (c) { return "Klook " + c; },
         klookFind: "Find on Klook",
         klookHint: "Opens the Klook product page for this place. Prices, availability and schedules are confirmed on Klook."
+      },
+      /* booking site selector (2026-12-30, #34824) — every Book button opens this sheet */
+      book: {
+        label: "Book",
+        kicker: "BOOK",
+        title: "Where would you like to book?",
+        sub: "Pick a site to open it in a new tab. Only the sites that actually offer it are shown.",
+        note: "Some links may earn a commission at no extra cost to you.",
+        close: "Close",
+        kinds: { ticket: "Tickets & tours", hotel: "Hotel search", flight: "Flights", train: "Train tickets" },
+        sites: { trip: "Trip.com", agoda: "Agoda", klook: "Klook" }
       },
       /* Kmong e-books (Korean PDF) — one row at the top of the checklist tab */
       books: {
@@ -1018,6 +1038,75 @@
     if (!a.aid || !p.klook) return "";
     return withAid(p.klook, a.aid);
   }
+  /* ---------------------------------------------------------------- booking selector
+     Unified 예매 (2026-12-30, #34824): every booking button opens one sheet that lists
+     only the sites that really work for that place or journey. Partner settings live in
+     one file — assets/hub/src/booking_sites.json → data affiliate.trip / .agoda / .hotelSearch. */
+  function affAgoda() { return (D.affiliate && D.affiliate.agoda) || {}; }
+  function hotelSearchTpl(site) { return ((D.affiliate && D.affiliate.hotelSearch) || {})[site] || ""; }
+  function agodaUrl(url) {
+    var extra = String(affAgoda().extra || "").replace(/^[?&]/, "");
+    if (!url || !extra) return url;
+    return url + (url.indexOf("?") >= 0 ? "&" : "?") + extra;
+  }
+  function isAdSite(site) {
+    if (site === "trip") return !!affTrip().allianceid;
+    if (site === "agoda") return !!String(affAgoda().extra || "");
+    if (site === "klook") return !!affKlook().aid;
+    return false;
+  }
+  function stayQuery(p) { return p.local || p.kq || p.name || ""; }
+  function klookQuery(p) { return String(p.kq || p.name || "").split("|")[0].trim(); }
+  /* only the sites that can really take this place: a verified Klook product for sights,
+     Trip.com · Agoda · Klook hotel search for stays, Trip.com for flights and trains */
+  function placeBookOptions(p) {
+    var out = [];
+    if (!p) return out;
+    if (p.group === "stay") {
+      var q = stayQuery(p);
+      var tt = hotelSearchTpl("trip"), ta = hotelSearchTpl("agoda");
+      if (tt && q) out.push({ site: "trip", kind: "hotel", url: tripUrl(tt.replace("{q}", encodeURIComponent(q))) });
+      if (ta && q) out.push({ site: "agoda", kind: "hotel", url: agodaUrl(ta.replace("{q}", encodeURIComponent(q))) });
+      var kq = klookQuery(p);
+      if (klookReady() && kq) out.push({ site: "klook", kind: "hotel", url: withAid(affKlook().search + encodeURIComponent(kq), affKlook().aid) });
+      return out.filter(function (o) { return !!o.url; });
+    }
+    var ku = klookPlaceUrl(p);
+    if (ku) out.push({ site: "klook", kind: "ticket", url: ku });
+    return out;
+  }
+  function journeyBookOptions(url, kind) {
+    if (!url) return [];
+    return [{ site: "trip", kind: kind || "flight", url: tripUrl(url) }];
+  }
+  /* the one booking button — the same 예매 / Book label everywhere */
+  function bookBtnPlace(p, cls) {
+    var opts = placeBookOptions(p);
+    if (!opts.length) return "";
+    var sites = opts.map(function (o) { return o.site; }).join(",");
+    return '<button type="button" class="' + cls + '" data-book="place:' + esc(p.id) + '" data-bsites="' + esc(sites) +
+      '" aria-haspopup="dialog">' + esc(T.book.label) + "</button>";
+  }
+  function bookBtnJourney(url, kind, title, cls) {
+    if (!url) return "";
+    return '<button type="button" class="' + cls + '" data-book="journey" data-bsites="trip" data-bkind="' + esc(kind) + '" data-burl="' + esc(url) +
+      '" data-btitle="' + esc(title || "") + '" aria-haspopup="dialog">' + esc(T.book.label) + "</button>";
+  }
+  function openBook(opts, sub) {
+    var dlg = $("#bookDlg");
+    if (!dlg || !opts || !opts.length) return;
+    var subEl = $("#bookDlgSub"); if (subEl) subEl.textContent = sub || "";
+    $("#bookDlgBody").innerHTML = '<p class="tiny book-lead">' + esc(T.book.sub) + "</p>" +
+      '<ul class="book-list">' + opts.map(function (o) {
+        var name = (T.book.sites && T.book.sites[o.site]) || o.site;
+        var kind = (T.book.kinds && T.book.kinds[o.kind]) || "";
+        return '<li><a class="book-opt" href="' + esc(o.url) + '" target="_blank" rel="noopener noreferrer" data-bsite="' + esc(o.site) + '">' +
+          '<span class="bo-tx"><b>' + esc(name) + (isAdSite(o.site) ? ' <i class="ad-tag">' + esc(T.aff.label) + "</i>" : "") + "</b>" +
+          (kind ? "<small>" + esc(kind) + "</small>" : "") + "</span>" +
+          '<span class="bo-go" aria-hidden="true">↗</span></a></li>';
+      }).join("") + "</ul>";
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+  }
   function affNote() { return '<p class="tiny aff-note">' + esc(T.aff.note) + "</p>"; }
   function affEsim() { return (D.affiliate && D.affiliate.esim) || {}; }
   /* eSIM — a one-row affiliate card at the top of the checklist list (02, under the e-book bar).
@@ -1140,6 +1229,13 @@
     /* Esc or a tap on the backdrop closes the dialog without closeDlg(): the tile map
        inside has to be taken down there too */
     if (pd) pd.addEventListener("close", function () { PM.teardown(); });
+    /* 예매 팝업 — 바깥(배경)을 누르면 닫히고, 사이트를 고르면 새 창이 열리며 팝업은 닫힌다 */
+    var bd = $("#bookDlg");
+    if (bd) bd.addEventListener("click", function (e) {
+      if (e.target === bd) { closeDlg(bd); return; }
+      var bo = e.target.closest ? e.target.closest("a.book-opt") : null;
+      if (bo) closeDlg(bd);
+    });
     paintRegion();
     paintHero();
     paintRegionGuide();
@@ -1615,23 +1711,9 @@
       "</div></article>";
   }
 
-  /* a booking link sits right beside “add to route”: Klook now, Trip.com once its
-     partner ID arrives. Both carry the affiliate ID, and both say AD on the button. */
-  function bookingLink(p) {
-    var out = "";
-    var kurl = klookPlaceUrl(p);
-    if (kurl) {
-      out += '<a class="mini mini-book" href="' + esc(kurl) + '" target="_blank" rel="noopener sponsored" title="' +
-        esc(T.aff.klookHint) + '">' + esc(T.places.bookKlook) + ' ↗<i class="ad-tag">' + esc(T.aff.label) + "</i></a>";
-    }
-    var t = affTrip();
-    if (t.allianceid && t.search) {
-      var turl = t.search + encodeURIComponent(p.kq || p.name || "");
-      out += '<a class="mini mini-book" href="' + esc(tripUrl(turl)) + '" target="_blank" rel="noopener sponsored" title="' +
-        esc(T.places.bookTrip) + '">' + esc(T.places.bookTrip) + ' ↗<i class="ad-tag">' + esc(T.aff.label) + "</i></a>";
-    }
-    return out;
-  }
+  /* a booking button sits right beside “add to route”: the one 예매 button opens the
+     site selector sheet with only the sites that really take this place */
+  function bookingLink(p) { return bookBtnPlace(p, "mini mini-book"); }
   var BROWSE_GROUPS = ["cat", "area", "grade", "season", "rate"];
   /* what the closed header shows on its right: the filter it is holding */
   function groupValue(k) {
@@ -1971,6 +2053,14 @@
         '<div class="dlg-foot admin-foot"><button type="button" class="btn" id="adminReset">' + esc(T.admin.reset) + "</button>" +
         '<span class="tiny admin-tip">' + esc(T.admin.tip) + "</span></div>" +
         '<div class="adconf" id="admConfirm" hidden></div></dialog>' +
+      /* 예매 사이트 선택 팝업 (2026-12-30, #34824) — 모든 예매 버튼이 여기로 모인다 */
+      '<dialog id="bookDlg" class="bookdlg" aria-labelledby="bookDlgH"><div class="dlg-h"><div class="t">' +
+        '<span class="k">' + esc(T.book.kicker) + '</span>' +
+        '<h3 id="bookDlgH">' + esc(T.book.title) + '<small id="bookDlgSub"></small></h3></div>' +
+        '<button class="dlg-x" data-close type="button" aria-label="' + esc(T.book.close) + '">✕</button></div>' +
+        '<div class="dlg-body" id="bookDlgBody"></div>' +
+        '<div class="dlg-foot book-foot"><p class="tiny book-note">' + esc(T.book.note) + '</p>' +
+        '<button type="button" class="btn" data-close>' + esc(T.book.close) + '</button></div></dialog>' +
       itrDialog();
   }
   /* “함께 가면 좋은 곳” — the pairings come baked into the data (curated pairs first,
@@ -2249,15 +2339,13 @@
       '<div class="rev"><h4>' + T.places.revTitle + "</h4>" + stars(p.id) +
         '<div class="chips" style="margin-top:6px"><input id="revBox" type="text" maxlength="120" placeholder="' + esc(T.places.revPh) + '" value="' + esc(state.note[p.id] || "") + '">' +
         '<button class="btn sm" id="revSave" type="button">' + T.places.revSave + "</button></div></div>" +
-      recsBlock(p) + (klookPlaceUrl(p) ? affNote() : "");
-    var aff = "";   /* the booking link now sits in the footer, next to 닫기 */
-    var kurl = klookPlaceUrl(p);
+      recsBlock(p);
+    /* the 예매 button sits in the footer, next to 닫기 — it opens the site selector sheet */
+    var bookBtn = bookBtnPlace(p, "btn");
     $("#placeDlgFoot").innerHTML =
       '<button type="button" class="btn primary" data-sel="' + esc(p.id) + '">' + ((V2 ? planIds().indexOf(p.id) >= 0 : state.sel[p.id]) ? T.places.onRoute : T.places.addRoute) + "</button>" +
       '<a class="btn" href="' + mapLink(p) + '" target="_blank" rel="noopener">' + T.places.openMaps + "</a>" +
-      (kurl ? '<a class="btn" href="' + esc(kurl) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.aff.klookHint) + '">' +
-        esc(T.aff.klookFind) + ' ↗<i class="ad-tag">' + esc(T.aff.label) + "</i></a>" : "") +
-      aff +
+      bookBtn +
       '<button type="button" class="btn" data-close>' + T.places.close + "</button>";
     $("#revSave").addEventListener("click", function () {
       var v = $("#revBox").value.trim();
@@ -2365,9 +2453,9 @@
     return railDoor(l) <= airDoor(l) ? "rail" : "air";
   }
   function hm(h) { return nf(h, 1) + (LANG === "en" ? " h" : "시간"); }
-  function modeRow(kind, d, best, url, bookText) {
+  function modeRow(kind, d, best, url) {
     var badge = best === kind ? '<span class="badge g1">' + T.money.best + " </span>" : "";
-    var btn = url ? '<a class="btn sm" href="' + esc(tripUrl(url)) + '" target="_blank" rel="noopener sponsored">' + bookText + "</a>" : "";
+    var btn = bookBtnJourney(url, kind === "rail" ? "train" : "flight", d.dep + " → " + d.arr, "btn sm");
     return '<div class="row"><span class="n"><b>' + T.money[kind] + "</b> " + esc(d.dep) + " → " + esc(d.arr) +
       "<small>" + hm(d.h[0]) + "~" + hm(d.h[1]) + " · " + money(d.fare[0]) + "~" + money(d.fare[1]) +
       " · " + esc(d.n) + "</small></span><span class=\"v\">" + badge + btn + "</span></div>";
@@ -2375,8 +2463,8 @@
   function linkCard(pair) {
     var l = pair.l, best = bestMode(l);
     var html = '<div class="card mt"><h3>' + esc(pair.a.name) + " ↔ " + esc(pair.b.name) + "</h3>";
-    html += modeRow("rail", l.rail, best, l.url.rail, T.money.bookRail);
-    if (l.air) html += modeRow("air", l.air, best, l.url.air, T.money.bookAir);
+    html += modeRow("rail", l.rail, best, l.url.rail);
+    if (l.air) html += modeRow("air", l.air, best, l.url.air);
     else html += '<div class="row"><span class="n">' + T.money.air + "<small>" + T.money.noAir + "</small></span><span class=\"v\"></span></div>";
     return html + "</div>";
   }
@@ -2386,8 +2474,7 @@
     var rows = Object.keys(o.entry || {}).filter(function (k) { return state.cities.indexOf(k) >= 0; }).map(function (k) {
       var e = o.entry[k];
       return '<div class="row"><span class="n"><b>' + T.money.intoCity + "</b> " + esc(o.label || "") + " → " + esc(e.arr) +
-        "<small>" + esc(e.n) + "</small></span><span class=\"v\"><a class=\"btn sm\" href=\"" + esc(tripUrl(e.url)) +
-        '" target="_blank" rel="noopener sponsored">' + T.money.book + "</a></span></div>";
+        "<small>" + esc(e.n) + "</small></span><span class=\"v\">" + bookBtnJourney(e.url, "flight", e.arr, "btn sm") + "</span></div>";
     }).join("");
     return '<section class="card mt"><h3>' + T.money.originTitle + '<span class="h3-sub">' + (o.key || "ko").toUpperCase() + '</span></h3>' +
       '<p class="sub">' + T.money.originNote + "</p>" + rows + "</section>";
@@ -2793,8 +2880,8 @@
     /* the return leg reads in the direction it is flown: SHA 홍차오 → 인천 ICN */
     var apTxt = esc(ap.code + " " + ap.label) + (ap.local ? ' <span class="loc">' + esc(ap.local) + "</span>" : "");
     var head = back ? apTxt + " → " + esc(homeCode) : esc(homeCode) + " → " + apTxt;
-    var link = '<a class="btn sm" href="' + esc(tripUrl(flightSearch(homeCode, ap, back))) +
-      '" target="_blank" rel="noopener sponsored">' + T.money.bookAir + "</a>";
+    var headTxt = back ? ap.code + " " + ap.label + " → " + homeCode : homeCode + " → " + ap.code + " " + ap.label;
+    var link = bookBtnJourney(flightSearch(homeCode, ap, back), "flight", headTxt, "btn sm");
     if (!r) {
       return '<div class="fltbox"><div class="fh"><b>' + head + "</b></div>" +
         '<p class="tiny" style="margin:4px 0 6px">' + esc(T.planner.noRoute) + "</p>" + link + timePart + "</div>";
@@ -3779,15 +3866,14 @@
           "</h4><small>" + (per ? esc(dayLabel(0)) + " · " : "") + esc(outAp.label) + (outAp.local ? " " + esc(outAp.local) : "") +
           (outRoute ? " · " + esc(HMath(Math.round(outRoute.h * 60))) : "") + "</small></div>" +
           '<div class="planitem"><span class="no">✈</span><div class="n"><b>' + esc(homeLabel(state.depHome)) + " → " + esc(outAp.code + " " + outAp.label) + "</b><small>" +
-          (outRoute ? esc(outRoute.n) + " · " : "") + T.money.arriveNote + '</small></div><a class="btn sm" href="' + esc(tripUrl(flightSearch(state.depHome, outAp, false))) +
-          '" target="_blank" rel="noopener sponsored">' + T.money.flightLink + "</a></div></section>";
+          (outRoute ? esc(outRoute.n) + " · " : "") + T.money.arriveNote + "</small></div>" +
+          bookBtnJourney(flightSearch(state.depHome, outAp, false), "flight", homeLabel(state.depHome) + " → " + outAp.code + " " + outAp.label, "btn sm") + "</div></section>";
       }
     } else if (state.depStart && entryInfo) {
       html += '<section class="day"><div class="day-h"><h4>' + T.money.departRow + "</h4><small>" +
         esc(state.depAirport) + " → " + esc(entryInfo.arr) + " · " + hm(entryInfo.h) + "</small></div>" +
         '<div class="planitem"><span class="no">✈</span><div class="n"><b>' + esc(state.depAirport) + " → " + esc(entryInfo.arr) + "</b><small>" +
-        esc(entryInfo.n) + " · " + T.money.arriveNote + '</small></div><a class="btn sm" href="' + esc(tripUrl(entryInfo.url)) +
-        '" target="_blank" rel="noopener sponsored">' + T.money.flightLink + "</a></div></section>";
+        esc(entryInfo.n) + " · " + T.money.arriveNote + "</small></div>" + bookBtnJourney(entryInfo.url, "flight", entryInfo.arr, "btn sm") + "</div></section>";
     }
     if (!any && !per && state.planDays.length <= 1) {
       host.innerHTML = html + '<div class="emptyhint">' + T.planner.empty + "</div>";
@@ -3869,13 +3955,12 @@
           if (state.retOn && retAp) {
             ret = '<div class="planitem"><span class="no">✈</span><div class="n"><b>' + T.money.returnRow + " · " +
               esc(retAp.code + " " + retAp.label) + " → " + esc(homeLabel(state.retHomeAp)) + "</b><small>" +
-              (retRoute ? esc(retRoute.n) + " · " : "") + T.money.returnNote + '</small></div><a class="btn sm" href="' +
-              esc(tripUrl(flightSearch(state.retHomeAp, retAp, true))) + '" target="_blank" rel="noopener sponsored">' + T.money.flightLink + "</a></div>";
+              (retRoute ? esc(retRoute.n) + " · " : "") + T.money.returnNote + "</small></div>" +
+              bookBtnJourney(flightSearch(state.retHomeAp, retAp, true), "flight", retAp.code + " " + retAp.label + " → " + homeLabel(state.retHomeAp), "btn sm") + "</div>";
           }
         } else if (state.retHome && exitInfo) {
           ret = '<div class="planitem"><span class="no">✈</span><div class="n"><b>' + T.money.returnRow + " · " +
-            esc(exitInfo.arr) + " → " + esc(state.depAirport) + "</b><small>" + T.money.returnNote + '</small></div><a class="btn sm" href="' +
-            esc(tripUrl(exitInfo.url)) + '" target="_blank" rel="noopener sponsored">' + T.money.flightLink + "</a></div>";
+            esc(exitInfo.arr) + " → " + esc(state.depAirport) + "</b><small>" + T.money.returnNote + "</small></div>" + bookBtnJourney(exitInfo.url, "flight", exitInfo.arr, "btn sm") + "</div>";
         }
       }
       var dayNo = (per && per.days === 1) ? T.planner.dayTripDay : T.planner.day + " " + (di + 1);
@@ -7660,8 +7745,18 @@
       /* 지역 가이드 칩 펼치기/접기 */
       var rg = e.target.closest ? e.target.closest("[data-rg-toggle]") : null;
       if (rg) { REGION.guideOpen = !REGION.guideOpen; paintRegionGuide(); if (e.preventDefault) e.preventDefault(); return; }
-      var t = e.target.closest ? e.target.closest("[data-grp],[data-topgroup],[data-mgroup],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all]") : null;
+      var t = e.target.closest ? e.target.closest("[data-book],[data-grp],[data-topgroup],[data-mgroup],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all]") : null;
       if (!t) return;
+      if (t.hasAttribute("data-book")) {
+        var bk = t.getAttribute("data-book") || "";
+        if (bk.indexOf("place:") === 0) {
+          var bp = byId[bk.slice(6)];
+          openBook(placeBookOptions(bp), bp ? bp.name : "");
+        } else {
+          openBook(journeyBookOptions(t.getAttribute("data-burl") || "", t.getAttribute("data-bkind") || "flight"), t.getAttribute("data-btitle") || "");
+        }
+        return;
+      }
       if (t.hasAttribute("data-fb-open")) { openFeedback(); return; }
       if (t.hasAttribute("data-mview")) { setMView(t.getAttribute("data-mview")); return; }
       if (t.hasAttribute("data-mcity")) { setMCity(t.getAttribute("data-mcity")); return; }

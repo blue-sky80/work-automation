@@ -7,7 +7,7 @@
 검사 항목
   A. 데이터: 네 벌(ko/en × cn/jp)의 affiliate.klook 에 aid=147698 과 언어별 검색 URL·도시 링크
   B. 화면: 티켓 탭의 클룩 카드가 한·영 모두 뜨고, 그 안의 모든 링크에 aid=147698 이 붙는지
-     (장소 상세의 ‘클룩에서 찾기’도 같은 규칙), 도시 링크는 선택한 도시를 따라가는지
+     (장소 카드·상세의 ‘예매’ 버튼 → 사이트 선택 팝업의 클룩 링크도 같은 규칙), 도시 링크는 선택한 도시를 따라가는지
   C. 대가성 문구(표시광고법·FTC)가 티켓 탭 카드·장소 상세·페이지 하단에 한·영 모두 있는지
   D. 390px 화면에서 가로 넘침·콘솔 에러가 없는지
 """
@@ -36,6 +36,10 @@ PAGES = [
 NOTE = {
     "ko": "이 링크를 통해 예약하시면 운영자에게 소정의 제휴 수수료가 지급됩니다.",
     "en": "If you book through this link, the operator receives a small affiliate commission.",
+}
+BOOK_NOTE = {
+    "ko": "일부 링크는 제휴 수수료를 받을 수 있습니다(구매 가격 동일).",
+    "en": "Some links may earn a commission at no extra cost to you.",
 }
 
 FAILS: list[str] = []
@@ -139,12 +143,25 @@ MEASURE = """() => {
 
 DIALOG = """() => {
   const dlg = document.querySelector('#placeDlg');
+  const book = dlg.querySelector('#placeDlgFoot [data-book]');
   const link = dlg.querySelector('a[href*="klook.com"]');
   return {
     open: dlg.hasAttribute('open'),
+    book: book ? book.innerText.trim() : null,
     href: link ? link.getAttribute('href') : null,
-    label: link ? link.innerText.trim() : null,
     body: dlg.querySelector('#placeDlgBody').innerText.replace(/\\s+/g, ' ').trim()
+  };
+}"""
+
+BOOKDLG = """() => {
+  const d = document.querySelector('#bookDlg');
+  const link = d.querySelector('a.book-opt[data-bsite="klook"]');
+  return {
+    open: d.hasAttribute('open'),
+    href: link ? link.getAttribute('href') : null,
+    label: link ? link.innerText.replace(/\\s+/g, ' ').trim() : null,
+    note: (d.querySelector('.book-note') || {}).textContent || '',
+    all: [...d.querySelectorAll('a.book-opt')].map(a => a.getAttribute('href'))
   };
 }"""
 
@@ -214,40 +231,57 @@ def run_ui() -> None:
                 if errs:
                     fail(f"{name}: 콘솔 에러 {errs[:2]}")
 
-                # 장소 상세의 클룩 버튼 — 장소 목록은 그룹별로 접혀 있으니 먼저 모두 펼친다
+                # 장소의 예매 버튼 — 장소 목록은 그룹별로 접혀 있으니 먼저 모두 펼친다
                 page.click("#grpBtns [data-grp=open]")
                 page.wait_for_timeout(250)
-                # 실제 클룩 상품이 확인된 장소: 상품 상세 페이지로 바로 연결된다
-                opener = page.query_selector('#spotList .spot:has(a[href*="klook.com"]) [data-open]')
+                # 실제 클룩 상품이 확인된 장소: 카드는 예매 버튼, 상세 → 예매 팝업 → 클룩 상품 상세 페이지
+                opener = page.query_selector('#spotList .spot:has(.spot-act [data-bsites="klook"]) [data-open]')
                 if not opener:
-                    fail(f"{name}: 클룩 상품이 연결된 장소 카드가 없다")
+                    fail(f"{name}: 클룩 상품이 연결된 장소 카드에 예매 버튼이 없다")
                 else:
+                    card_links = page.evaluate("""(el) => el.closest('.spot').querySelectorAll('.spot-act a[href*="klook.com"]').length""", opener)
+                    if card_links:
+                        fail(f"{name}: 장소 카드에 클룩 직접 링크가 남아 있다")
                     opener.click()
                     page.wait_for_timeout(350)
                     dlg = page.evaluate(DIALOG)
                     if not dlg["open"]:
                         fail(f"{name}: 장소 상세가 열리지 않았다")
-                    if not dlg["href"]:
-                        fail(f"{name}: 장소 상세에 클룩 링크가 없다")
-                    elif f"aid={AID}" not in dlg["href"]:
-                        fail(f"{name}: 장소 상세 클룩 링크에 aid 가 없다 {dlg['href']}")
-                    elif "/activity/" not in dlg["href"] or "search/result" in dlg["href"]:
-                        fail(f"{name}: 장소 상세 클룩 링크가 상품 URL 이 아니다 {dlg['href']}")
-                    if NOTE[lang] not in (dlg["body"] or ""):
-                        fail(f"{name}: 장소 상세에 대가성 문구가 없다")
+                    if dlg["href"]:
+                        fail(f"{name}: 장소 상세에 클룩 직접 링크가 남아 있다 {dlg['href']}")
+                    if not dlg["book"]:
+                        fail(f"{name}: 장소 상세에 예매 버튼이 없다")
+                    else:
+                        page.locator("#placeDlgFoot [data-book]").first.click()
+                        page.wait_for_timeout(350)
+                        bd = page.evaluate(BOOKDLG)
+                        if not bd["open"]:
+                            fail(f"{name}: 예매 버튼을 눌러도 사이트 선택 팝업이 안 열린다")
+                        if not bd["href"]:
+                            fail(f"{name}: 예매 팝업에 클룩 링크가 없다")
+                        elif f"aid={AID}" not in bd["href"]:
+                            fail(f"{name}: 예매 팝업 클룩 링크에 aid 가 없다 {bd['href']}")
+                        elif "/activity/" not in bd["href"] or "search/result" in bd["href"]:
+                            fail(f"{name}: 예매 팝업 클룩 링크가 상품 URL 이 아니다 {bd['href']}")
+                        elif "AD" not in (bd["label"] or ""):
+                            fail(f"{name}: 예매 팝업 클룩 링크에 AD 표시가 없다 {bd['label']}")
+                        if BOOK_NOTE[lang] not in (bd["note"] or ""):
+                            fail(f"{name}: 예매 팝업에 제휴 안내가 없다 {bd['note']!r}")
+                        page.keyboard.press("Escape")
+                        page.wait_for_timeout(200)
                     page.evaluate("() => document.getElementById('placeDlg').close()")
                     page.wait_for_timeout(200)
-                # 클룩 상품이 없는 장소: 카드에도 상세에도 클룩 버튼이 없어야 한다
-                plain = page.query_selector('#spotList .spot:not(:has(a[href*="klook.com"])) [data-open]')
+                # 클룩 상품이 없는 명소: 카드에도 상세에도 예매 버튼·클룩 링크가 없어야 한다
+                plain = page.query_selector('#spotList .spot:not(:has(.spot-act [data-book])) [data-open]')
                 if not plain:
-                    fail(f"{name}: 클룩 링크 없는 장소 카드가 없다")
+                    fail(f"{name}: 예매 버튼 없는 장소 카드가 없다")
                 else:
-                    has_card_link = page.evaluate("""(el) => !!el.closest('.spot').querySelector('.spot-act a[href*=\"klook.com\"]')""", plain)
+                    has_card_link = page.evaluate("""(el) => !!el.closest('.spot').querySelector('.spot-act a[href*="klook.com"], .spot-act [data-book]')""", plain)
                     plain.click()
                     page.wait_for_timeout(350)
                     dlg = page.evaluate(DIALOG)
-                    if has_card_link or dlg["href"]:
-                        fail(f"{name}: 클룩 상품 없는 장소에 클룩 링크가 남아 있다 {dlg['href']}")
+                    if has_card_link or dlg["href"] or dlg["book"]:
+                        fail(f"{name}: 클룩 상품 없는 명소에 예매 버튼·클룩 링크가 남아 있다 {dlg}")
                     if NOTE[lang] in (dlg["body"] or ""):
                         fail(f"{name}: 클룩 상품 없는 장소 상세에 대가성 문구가 남아 있다")
                     page.evaluate("() => document.getElementById('placeDlg').close()")
