@@ -100,27 +100,34 @@ def fix_cards(text: str, c: dict, lang: str) -> str:
 
 
 def fix_nums_rows(text: str, c: dict, lang: str) -> str:
-    """대문 위쪽 두 카드의 '<span>N곳</span><span>가이드 M편</span>' 줄."""
+    """대문 위쪽 두 카드의 '<span>N곳</span><span>가이드 M편</span>' 줄.
+
+    2026-12-30(v2.11.0): 카드에 `data-region="cn"|"jp"` 를 달면 그 값으로 나라를 가린다.
+    표시가 없으면 예전처럼 뒤쪽 문구(허브 열기)로 가린다.
+    """
     if lang == "ko":
-        pat = re.compile(r'<div class="nums"><span>[\d,]+곳</span><span>가이드 [\d,]+편</span>')
+        pat = re.compile(r'<div class="nums"[^>]*><span>[\d,]+곳</span><span>가이드 [\d,]+편</span>')
         unit, gunit = "곳", "편"
     else:
-        pat = re.compile(r'<div class="nums"><span>[\d,]+ places</span><span>[\d,]+ guides</span>')
+        pat = re.compile(r'<div class="nums"[^>]*><span>[\d,]+ places</span><span>[\d,]+ guides</span>')
         unit, gunit = " places", " guides"
-    idx = {"i": 0}
 
     def one(m):
         block = m.group(0)
-        # 이 두 카드는 도시가 아니라 나라를 가리킨다 — 바로 뒤 카드 문구(허브 열기)로 가른다
-        near = text[m.end(): m.end() + 600]
-        jp_card = ("가고시마 허브 열기" in near) or ("Open the Kagoshima hub" in near)
-        city = "jp" if jp_card else "cn"
-        idx["i"] += 1
+        head = block[: block.index(">") + 1]
+        region = re.search(r'data-region="(cn|jp)"', head)
+        if region:
+            city = region.group(1)
+        else:
+            # 이 두 카드는 도시가 아니라 나라를 가리킨다 — 바로 뒤 카드 문구(허브 열기)로 가른다
+            near = text[m.end(): m.end() + 600]
+            jp_card = ("가고시마 허브 열기" in near) or ("Open the Kagoshima hub" in near)
+            city = "jp" if jp_card else "cn"
         places = c["jp"] if city == "jp" else c["cn"]
         guides = c["jp_guides"] if city == "jp" else c["cn_guides"]
-        return f'<div class="nums"><span>{n(places)}{unit}</span><span>가이드 {guides}{gunit}</span>' \
+        return head + (f'<span>{n(places)}{unit}</span><span>가이드 {guides}{gunit}</span>' \
             if lang == "ko" else \
-            f'<div class="nums"><span>{n(places)}{unit}</span><span>{guides}{gunit}</span>'
+            f'<span>{n(places)}{unit}</span><span>{guides}{gunit}</span>')
 
     return pat.sub(one, text)
 
@@ -147,6 +154,20 @@ def fix_group_sum(text: str, c: dict, lang: str) -> str:
 def rules_ko(c: dict) -> list:
     R = []
     add = R.append
+    # 2026-12-30(v2.11.0) 8개 도시 리드 — "<b>중국 8개 도시 889곳</b>(시안 326 · 상하이 174 · … · 항저우 22)과 <b>가고시마 1,008곳</b> — 모두 <b>1,897곳</b>을"
+    add((re.compile(rf"(중국 8개 도시 ){NUM}(곳</b>\(시안 ){NUM}( · 상하이 ){NUM}( · 칭다오 ){NUM}( · 옌타이 ){NUM}( · 베이징 ){NUM}( · 청두 ){NUM}( · 충칭 ){NUM}( · 항저우 ){NUM}(\)과 <b>가고시마 ){NUM}(곳</b> — 모두 <b>){NUM}(곳</b>을)"),
+         lambda m: "".join([m.group(1), n(c["cn"]), m.group(2), n(c["xian"]), m.group(3), n(c["sh"]), m.group(4),
+                            n(c["qd"]), m.group(5), n(c["yt"]), m.group(6), n(c["bj"]), m.group(7), n(c["cd"]),
+                            m.group(8), n(c["cq"]), m.group(9), n(c["hz"]), m.group(10), n(c["jp"]),
+                            m.group(11), n(c["total"]), m.group(12)])))
+    # 8개 도시 합계 — "중국 8개 도시 889곳" / "가고시마 1,008곳" / "모두 1,897곳" / "교통 <b>1,897곳</b>을 카테고리"
+    add((re.compile(rf"(중국 8개 도시 ){NUM}(곳)"), lambda m: f"{m.group(1)}{n(c['cn'])}{m.group(2)}"))
+    add((re.compile(rf"(가고시마 ){NUM}(곳)"), lambda m: f"{m.group(1)}{n(c['jp'])}{m.group(2)}"))
+    add((re.compile(rf"(모두 ){NUM}(곳)"), lambda m: f"{m.group(1)}{n(c['total'])}{m.group(2)}"))
+    add((re.compile(rf"(교통 <b>){NUM}(곳</b>을 카테고리)"), lambda m: f"{m.group(1)}{n(c['total'])}{m.group(2)}"))
+    # 도시별 가이드 — "중국 가이드 90편" / "가고시마 가이드 14편"
+    add((re.compile(rf"(중국 가이드 ){NUM}(편)"), lambda m: f"{m.group(1)}{c['cn_guides']}{m.group(2)}"))
+    add((re.compile(rf"(가고시마 가이드 ){NUM}(편)"), lambda m: f"{m.group(1)}{c['jp_guides']}{m.group(2)}"))
     # 제목·og:제목 — "중국 372곳 · 가고시마 1,000곳 · 가이드 91편"
     add((re.compile(rf"(중국 ){NUM}(곳 · 가고시마 ){NUM}(곳 · 가이드 ){NUM}(편)"),
          lambda m: f"{m.group(1)}{n(c['cn'])}{m.group(2)}{n(c['jp'])}{m.group(3)}{c['guides']}{m.group(4)}"))
@@ -206,6 +227,23 @@ def rules_ko(c: dict) -> list:
 def rules_en(c: dict) -> list:
     R = []
     add = R.append
+    # 2026-12-30(v2.11.0) 8개 도시 리드 — "<b>889 places across eight Chinese cities</b> (Xi'an 326 · … · Hangzhou 22) and <b>1,008 in Kagoshima</b> — all <b>1,897</b>"
+    add((re.compile(rf"(<b>){NUM}( places across eight Chinese cities</b> \(Xi'an ){NUM}( · Shanghai ){NUM}( · Qingdao ){NUM}( · Yantai ){NUM}( · Beijing ){NUM}( · Chengdu ){NUM}( · Chongqing ){NUM}( · Hangzhou ){NUM}(\) and <b>){NUM}( in Kagoshima</b> — all <b>){NUM}(</b>)"),
+         lambda m: "".join([m.group(1), n(c["cn"]), m.group(2), n(c["xian"]), m.group(3), n(c["sh"]), m.group(4),
+                            n(c["qd"]), m.group(5), n(c["yt"]), m.group(6), n(c["bj"]), m.group(7), n(c["cd"]),
+                            m.group(8), n(c["cq"]), m.group(9), n(c["hz"]), m.group(10), n(c["jp"]),
+                            m.group(11), n(c["total"]), m.group(12)])))
+    # 8개 도시 합계 — "all 889 places across eight" / "—— 889 places across eight Chinese cities and 1,008 in Kagoshima, 1,897 in all, and 104 field guides"
+    add((re.compile(rf"(all ){NUM}( places across eight)"), lambda m: f"{m.group(1)}{n(c['cn'])}{m.group(2)}"))
+    add((re.compile(rf"(— ){NUM}( places across eight Chinese cities and ){NUM}( in Kagoshima, ){NUM}( in all, and ){NUM}( field guides)"),
+         lambda m: f"{m.group(1)}{n(c['cn'])}{m.group(2)}{n(c['jp'])}{m.group(3)}{n(c['total'])}{m.group(4)}{c['guides']}{m.group(5)}"))
+    add((re.compile(rf"(Browse <b>){NUM}( places</b> by)"), lambda m: f"{m.group(1)}{n(c['total'])}{m.group(2)}"))
+    # 도시별 가이드 — "China's 90 guides" / "Kagoshima's 14 guides" · twitter "· Kagoshima 1,008 places"
+    add((re.compile(rf"(China's ){NUM}( guides)"), lambda m: f"{m.group(1)}{c['cn_guides']}{m.group(2)}"))
+    add((re.compile(rf"(Kagoshima's ){NUM}( guides)"), lambda m: f"{m.group(1)}{c['jp_guides']}{m.group(2)}"))
+    add((re.compile(rf"(· Kagoshima ){NUM}( places)"), lambda m: f"{m.group(1)}{n(c['jp'])}{m.group(2)}"))
+    # "104 field guides" — 대문에서 이 단위가 붙는 숫자는 전체 가이드 수뿐이다
+    add((re.compile(rf"{NUM}( field guides)"), lambda m: f"{c['guides']}{m.group(1)}"))
     # 제목·og:제목 — "China 372 places (…) · Kagoshima 1,000 · 91 guides" / "(4 cities)"
     add((re.compile(rf"(China ){NUM}( places)"), lambda m: f"{m.group(1)}{n(c['cn'])}{m.group(2)}"))
     add((re.compile(rf"(· Kagoshima ){NUM}( · ){NUM}( guides)"),
@@ -335,7 +373,8 @@ def main(argv=None) -> int:
     print(f"숫자 출처: 중국 {c['cn']} · 가고시마 {c['jp']} · 합계 {c['total']} · 가이드 {c['guides']}"
           f"(중국 {c['cn_guides']}·일본 {c['jp_guides']})")
     print(f"시안 {c['xian']}({c['xian_g']}편) · 상하이 {c['sh']}({c['sh_g']}) · 칭다오 {c['qd']}({c['qd_g']})"
-          f" · 옌타이 {c['yt']}({c['yt_g']}) · 가고시마 {c['kg']}({c['kg_g']})")
+          f" · 옌타이 {c['yt']}({c['yt_g']}) · 베이징 {c['bj']} · 청두 {c['cd']} · 충칭 {c['cq']} · 항저우 {c['hz']}"
+          f" · 가고시마 {c['kg']}({c['kg_g']})")
     print("유형별 구성: " + " · ".join(f"{ko} {c['group'][k]}" for k, ko, en, col in GROUPS))
     print("고친 파일: " + ", ".join(changed) if changed else "고칠 곳 없음(이미 데이터와 일치)")
     if problems:

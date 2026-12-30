@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Field Note — China 889 places (Xi'an, Shanghai, Qingdao, Yantai) · Kagoshima 1,008 · 104 guides</title>
-<meta name="description" content="1,897 places across Xi'an (326), Shanghai (174), Qingdao (150), Yantai (151) and Kagoshima (1,008), with a yuan/yen budget calculator, Alipay fee math, tickets, a traveler/resident course planner, a numbered-pin route map and 104 field guides. Local rates and hours as of December 2026.">
+<title>Field Note — China 889 places (Xi'an, Shanghai, Qingdao, Yantai, Beijing, Chengdu, Chongqing, Hangzhou) · Kagoshima 1,008 · 104 guides</title>
+<meta name="description" content="1,897 places across Xi'an (326), Shanghai (174), Qingdao (150), Yantai (151), Beijing, Chengdu, Chongqing and Hangzhou — eight Chinese cities — and Kagoshima (1,008), with a yuan/yen budget calculator, Alipay fee math, tickets, a traveler/resident course planner, a numbered-pin route map and 104 field guides. Local rates and hours as of December 2026.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta name="author" content="Field Note">
 <meta name="theme-color" content="#f1e8d8">
@@ -15,8 +15,8 @@
 <link rel="alternate" hreflang="x-default" href="https://opennoteworks.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Field Note">
-<meta property="og:title" content="Field Note — China 889 places (Xi'an, Shanghai, Qingdao, Yantai) · Kagoshima 1,008 · 104 guides">
-<meta property="og:description" content="1,897 places linked into money math, place finding, itineraries, routes and 104 field guides across four Chinese cities and Kagoshima in one screen.">
+<meta property="og:title" content="Field Note — China 889 places (Xi'an, Shanghai, Qingdao, Yantai, Beijing, Chengdu, Chongqing, Hangzhou) · Kagoshima 1,008 · 104 guides">
+<meta property="og:description" content="1,897 places linked into money math, place finding, itineraries, routes and 104 field guides across eight Chinese cities and Kagoshima in one screen.">
 <meta property="og:url" content="https://opennoteworks.com/en/">
 <meta property="og:image" content="https://opennoteworks.com/assets/hub/img/xian-wall.jpg">
 <meta name="twitter:image" content="https://opennoteworks.com/assets/hub/img/xian-wall.jpg">
@@ -24,7 +24,7 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Field Note — Asia travel &amp; business hub">
-<meta name="twitter:description" content="Xi'an 326 · Shanghai 174 · Qingdao 150 · Yantai 151 · Kagoshima 1,008 places · 104 guides · currency, tickets, planner, route map.">
+<meta name="twitter:description" content="China 889 places · Kagoshima 1,008 places · 104 field guides · currency, tickets, planner, route map.">
 <link rel="icon" type="image/svg+xml" href="/assets/hub/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/hub/apple-touch-icon.png">
 <style>
@@ -83,15 +83,12 @@ main{padding:18px 0 8px}
   background:var(--card2); border:1px solid var(--line); font-family:var(--display); font-size:13.5px;
   line-height:1.12; color:var(--red2); letter-spacing:-.02em; overflow:hidden}
 .card h2{margin:0; font-family:var(--display); font-size:20px; line-height:1.25}
-.card .sub{margin:1px 0 0; font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--muted)}
+.card .sub{margin:1px 0 0; font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--muted); line-height:1.5}
 .nums{display:flex; gap:6px; flex-wrap:wrap; margin:11px 0 0}
 .nums span{font-family:var(--mono); font-size:10.5px; font-weight:700; color:#8b2b20;
   background:#f7e2db; border:1px solid #e2b8a9; border-radius:999px; padding:2px 8px}
 @media (prefers-color-scheme: dark){ .nums span{color:#f08a76; background:#3a211b; border-color:#6d3a29} }
 .card p.desc{margin:9px 0 0; font-size:13px; color:var(--ink2); line-height:1.6}
-.tags{display:flex; gap:5px; flex-wrap:wrap; margin:10px 0 0}
-.tags i{font-style:normal; font-size:10.5px; font-weight:700; color:var(--muted); border:1px solid var(--line);
-  border-radius:7px; padding:2px 7px; background:var(--card2)}
 .cta{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding-top:10px;
   border-top:1px dashed var(--line)}
 .cta b{font-size:12px; color:var(--red2)}
@@ -100,57 +97,32 @@ main{padding:18px 0 8px}
   background:var(--card2); color:var(--ink2)}
 .quick a:hover{border-color:var(--red); color:var(--red2); text-decoration:none}
 
-/* whole-site explanation */
-section.whole{margin-top:24px; padding:18px 16px 8px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
-section.whole h2,section.cities h2,section.how h2{margin:0 0 4px; font-family:var(--display); font-size:19px}
 .kicker{font-family:var(--mono); font-size:10px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; margin:0 0 6px}
-.whole > p.intro{margin:8px 0 14px; font-size:13.8px; color:var(--ink2)}
-.whole > p.intro b{color:var(--red2)}
-ol.pillars{list-style:none; margin:0; padding:0; display:grid; gap:0}
-ol.pillars > li{display:grid; grid-template-columns:36px minmax(0,1fr); gap:11px; padding:12px 0; border-top:1px dashed var(--line)}
-ol.pillars .no{display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:var(--card2);
-  border:1px solid var(--line); font-family:var(--mono); font-size:12px; font-weight:700; color:var(--red2)}
-ol.pillars h3{margin:0; font-family:var(--body); font-size:14px; font-weight:700; color:var(--ink); line-height:1.45}
-ol.pillars h3 em{font-style:normal; font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:var(--muted); margin-left:6px; font-weight:400}
-ol.pillars p{margin:3px 0 0; font-size:12.9px; color:var(--ink2); line-height:1.62}
-ol.pillars p b{color:var(--ink)}
-.whole .sum{margin:6px 0 12px; padding:10px 12px; border:1px solid var(--line); border-radius:11px; background:var(--card2);
-  font-size:12.5px; color:var(--ink2)}
-.whole .sum b{color:var(--red2)}
-.whole .sum.gsum{display:flex; flex-wrap:wrap; gap:3px 10px; align-items:center; margin-top:-6px}
-.gsum i{display:inline-block; width:9px; height:9px; border-radius:999px; margin-right:4px; vertical-align:-1px}
-.gsum > span{white-space:nowrap}
 
-/* city characters */
-section.cities{margin-top:22px; padding:18px 16px 16px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
-section.cities > p.intro{margin:8px 0 0; font-size:13.4px; color:var(--ink2)}
-.city-grid{display:grid; gap:12px; margin-top:14px}
-@media (min-width:820px){ .city-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
-.city{padding:14px 13px 12px; border:1px solid var(--line); border-radius:14px; background:var(--card2); min-width:0}
-.city-h{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
-.city-h .flag{font-size:19px; line-height:1}
-.city-h h3{margin:0; font-family:var(--display); font-size:17px; line-height:1.3}
-.city-h .jp{font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--muted)}
-.city .count{display:flex; gap:5px; flex-wrap:wrap; margin:8px 0 0}
-.city .count span{font-family:var(--mono); font-size:10px; font-weight:700; color:#8b2b20;
-  background:#f7e2db; border:1px solid #e2b8a9; border-radius:999px; padding:1px 7px}
-@media (prefers-color-scheme: dark){ .city .count span{color:#f08a76; background:#3a211b; border-color:#6d3a29} }
-.city .one{margin:8px 0 0; font-size:12.4px; color:var(--ink); font-weight:700; line-height:1.5}
-.city ul{margin:7px 0 0; padding-left:15px; font-size:12.2px; color:var(--ink2); line-height:1.6}
-.city ul li{margin:3px 0}
-.city ul b{color:var(--ink)}
-.city .lnk{display:flex; gap:5px; flex-wrap:wrap; margin-top:10px; padding-top:9px; border-top:1px dashed var(--line)}
-.city .lnk a{font-size:10.5px; font-weight:700; border:1px solid var(--line); border-radius:999px; padding:3px 8px;
-  background:var(--card); color:var(--ink2)}
-.city .lnk a:hover{border-color:var(--red); color:var(--red2); text-decoration:none}
-.city .lnk a.main{border-color:var(--red); color:var(--red2)}
-section.cities .after{margin:14px 0 0; font-size:12.2px; color:var(--muted)}
-section.cities .after b{color:var(--ink2)}
-
-section.how{margin-top:22px; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
-ol.steps{margin:8px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink2)}
-ol.steps li{margin:5px 0}
-ol.steps b{color:var(--ink)}
+/* Six tools — one-line summary rows */
+section.features{margin-top:22px; padding:16px 16px 10px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
+section.features h2{margin:0; font-family:var(--display); font-size:19px}
+section.features .fintro{margin:6px 0 10px; font-size:12.8px; color:var(--muted); line-height:1.6}
+section.features .fintro b{color:var(--ink2)}
+ol.flist{list-style:none; margin:0; padding:0; display:grid; gap:0}
+ol.flist li{border-top:1px dashed var(--line)}
+a.frow{display:grid; grid-template-columns:32px minmax(0,1fr) auto; gap:10px; align-items:center; padding:10px 2px;
+  border-radius:10px; color:inherit; transition:background .15s}
+a.frow:hover{text-decoration:none; background:var(--card2)}
+a.frow:hover .fgo{border-color:var(--red); color:var(--red2)}
+.fno{display:grid; place-items:center; width:30px; height:30px; border-radius:9px; background:var(--card2);
+  border:1px solid var(--line); font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--red2)}
+.ftx{min-width:0; display:block}
+.ftx b{font-size:13.5px; color:var(--ink); line-height:1.45}
+.ftx em{font-style:normal; font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--muted); margin-left:6px}
+.ftx span{display:block; margin-top:1px; font-size:12.3px; color:var(--ink2); line-height:1.5}
+.ftx span b{font-size:12.3px; color:var(--ink)}
+.fgo{flex:none; font-size:11px; font-weight:700; color:var(--muted); border:1px solid var(--line); border-radius:999px;
+  padding:3px 9px; background:var(--card2); white-space:nowrap}
+@media (max-width:480px){
+  a.frow{grid-template-columns:30px minmax(0,1fr); gap:4px 9px}
+  .fgo{grid-column:2; justify-self:start; margin-top:-2px; padding:1px 8px; font-size:10.5px}
+}
 footer{margin-top:22px; padding:16px 0 34px; border-top:1px solid var(--line); color:var(--muted); font-size:12px}
 footer p{margin:4px 0}
 footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2); border:1px solid var(--red);
@@ -163,21 +135,7 @@ footer .seal2{display:inline-block; font-family:var(--display); color:var(--red2
 .hero-strip img{display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:16/10}
 .hero-strip figcaption{position:absolute; left:0; right:0; bottom:0; padding:16px 10px 7px; font-size:11px; line-height:1.45; color:#fff8ec;
   background:linear-gradient(transparent, rgba(20,14,8,.72))}
-.gprev{margin:22px 0 0}
-.gprev h2{margin:0 0 4px; font-family:var(--display); font-size:20px}
-.gprev p.kicker{margin:0 0 12px; font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--red2)}
-.gprev .list{display:grid; gap:10px}
-@media (min-width:640px){ .gprev .list{grid-template-columns:1fr 1fr} }
-.gprev a{display:grid; grid-template-columns:88px 1fr; gap:10px; padding:8px; border:1px solid var(--line); border-radius:13px; background:var(--card); color:inherit}
-.gprev a:hover{border-color:var(--red); text-decoration:none}
-.gprev img{width:88px; height:66px; object-fit:cover; border-radius:9px; display:block}
-.gprev b{display:block; font-size:13.5px; line-height:1.4}
-.gprev span{display:block; margin-top:3px; font-size:12px; line-height:1.5; color:var(--muted)}
-.gprev time{display:block; margin-top:4px; font-family:var(--mono); font-size:10.5px; line-height:1.3; color:var(--muted); opacity:.85}
-.gprev .gintro{margin:0 0 12px; font-size:12.5px; color:var(--muted); line-height:1.55}
-.gprev p.more{margin:11px 0 0; padding-top:10px; border-top:1px dashed var(--line); font-size:12.5px}
-.gprev p.more a{display:inline; padding:0; border:0; background:transparent; border-radius:0; font-weight:700; color:var(--red2)}
-.gprev p.more a:hover{text-decoration:underline}
+
 /* Kmong e-books (Korean PDF) — under the China and Japan cards */
 section.ebooks{margin-top:14px; padding:15px 16px 16px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
 section.ebooks h2{margin:0; font-family:var(--display); font-size:18px}
@@ -202,12 +160,23 @@ section.ebooks h2{margin:0; font-family:var(--display); font-size:18px}
   .ebook-tx{flex:1 1 calc(100% - 56px)}
   .ebook-cta{margin-left:auto}
 }
-section.edit{margin-top:22px; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
-section.edit h2{margin:0 0 4px; font-family:var(--display); font-size:19px}
-ul.edit-list{margin:8px 0 0; padding-left:18px; font-size:13.4px; color:var(--ink2); line-height:1.62}
-ul.edit-list li{margin:5px 0}
-ul.edit-list b{color:var(--ink)}
-.edit-more{margin:12px 0 0; padding-top:10px; border-top:1px dashed var(--line); font-size:12.5px}
+
+/* Six representative guides */
+.gprev{margin:22px 0 0}
+.gprev h2{margin:0 0 4px; font-family:var(--display); font-size:20px}
+.gprev p.kicker{margin:0 0 6px; font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--red2)}
+.gprev .gintro{margin:0 0 12px; font-size:12.5px; color:var(--muted); line-height:1.55}
+.gprev .list{display:grid; gap:10px}
+@media (min-width:640px){ .gprev .list{grid-template-columns:1fr 1fr} }
+.gprev a{display:grid; grid-template-columns:88px 1fr; gap:10px; padding:8px; border:1px solid var(--line); border-radius:13px; background:var(--card); color:inherit}
+.gprev a:hover{border-color:var(--red); text-decoration:none}
+.gprev img{width:88px; height:66px; object-fit:cover; border-radius:9px; display:block}
+.gprev b{display:block; font-size:13.5px; line-height:1.4}
+.gprev span{display:block; margin-top:3px; font-size:12px; line-height:1.5; color:var(--muted)}
+.gprev time{display:block; margin-top:4px; font-family:var(--mono); font-size:10.5px; line-height:1.3; color:var(--muted); opacity:.85}
+.gprev p.more{margin:11px 0 0; padding-top:10px; border-top:1px dashed var(--line); font-size:12.5px}
+.gprev p.more a{display:inline; padding:0; border:0; background:transparent; border-radius:0; font-weight:700; color:var(--red2)}
+.gprev p.more a:hover{text-decoration:underline}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6474545957773014" crossorigin="anonymous"></script>
 </head>
@@ -224,7 +193,7 @@ ul.edit-list b{color:var(--ink)}
     <h1>Field Note</h1>
     <p class="en">ASIA FIELD HUB · TRAVEL &amp; BUSINESS</p>
     <p class="lead">From currency and Alipay fees to tickets, a day-by-day planner, a numbered-pin route map and 104 field guides.
-      <b>889 places in Xi'an, Shanghai, Qingdao and Yantai</b> and <b>1,008 in Kagoshima</b> — all <b>1,897</b>, checked against local rates and hours as of December 2026.</p>
+      <b>889 places across eight Chinese cities</b> (Xi'an 326 · Shanghai 174 · Qingdao 150 · Yantai 151 · Beijing 22 · Chengdu 22 · Chongqing 22 · Hangzhou 22) and <b>1,008 in Kagoshima</b> — all <b>1,897</b>, checked against local rates and hours as of December 2026.</p>
   </div>
 </header>
 <main class="wrap">
@@ -240,25 +209,25 @@ ul.edit-list b{color:var(--ink)}
 
   <div class="grid">
     <div class="card">
-      <a class="cover" href="/en/apps/global/" aria-label="Open the Xi'an &amp; Shanghai hub"></a>
+      <a class="cover" href="/en/apps/global/" aria-label="Open the China hub — eight cities"></a>
       <div class="card-top">
         <span class="han" aria-hidden="true">西安</span>
         <div style="min-width:0">
-          <h2>China's four cities <span style="font-family:var(--body);font-size:14px;color:var(--muted)">中国</span></h2>
-          <p class="sub">XI'AN · SHANGHAI · QINGDAO · YANTAI · SIX TOOLS</p>
+          <h2>China's eight cities <span style="font-family:var(--body);font-size:14px;color:var(--muted)">中国</span></h2>
+          <p class="sub">8 CITIES · XI'AN · SHANGHAI · QINGDAO · YANTAI · BEIJING · CHENGDU · CHONGQING · HANGZHOU</p>
         </div>
       </div>
-      <div class="nums"><span>889 places</span><span>90 guides</span><span>6 tools</span><span>ratings &amp; notes</span></div>
-      <p class="desc">Terracotta Warriors, the city wall, Huaqing Palace and Mount Hua; the Bund, Lujiazui, Yu Garden, Disney and Zhujiajiao; Qingdao's old town, beer streets and Laoshan; Yantai's Penglai Pavilion and wineries.
+      <div class="nums" data-region="cn"><span>889 places</span><span>90 guides</span><span>6 tools</span><span>ratings &amp; notes</span></div>
+      <p class="desc">Terracotta Warriors, the city wall and Mount Hua (Xi'an); the Bund, Lujiazui and Yu Garden (Shanghai); Zhanqiao Pier and the Beer Museum (Qingdao); Penglai Pavilion and wineries (Yantai); the Forbidden City and the Great Wall (Beijing); the panda base and Dujiangyan (Chengdu); Hongyadong and the Yangtze cable car (Chongqing); West Lake and Lingyin Temple (Hangzhou) — all 889 places across eight Chinese cities.
         Yuan↔won conversion with the <b>3% Alipay fee above ¥200</b>, real-name tickets and closing days are all calculated on one screen.
-        Switch between the four cities with the <b>城市</b> button at the top.</p>
-      <div class="tags"><i>money &amp; fees</i><i>tickets</i><i>checklist</i><i>course planner</i><i>route map</i><i>guides &amp; FAQ</i></div>
+        Switch cities with the <b>Regions</b> button at the top.</p>
       <div class="cta"><b>Open the China hub →</b><span class="en" style="font-size:9.5px">889 SPOTS</span></div>
       <div class="quick">
         <a href="/en/apps/global/?r=xian&amp;t=4&amp;v=2">Xi'an places</a>
         <a href="/en/apps/global/?r=sh&amp;t=4&amp;v=2">Shanghai places</a>
         <a href="/en/apps/global/?r=qd&amp;t=4&amp;v=2">Qingdao places</a>
         <a href="/en/apps/global/?r=yt&amp;t=4&amp;v=2">Yantai places</a>
+        <a href="/en/apps/global/?r=bj,cd,cq,hz&amp;t=4&amp;v=2">Beijing · Chengdu · Chongqing · Hangzhou</a>
         <a href="/en/apps/global/?t=5&amp;v=2">Course planner</a>
         <a href="/en/apps/global/?t=6&amp;v=2">Route map</a>
       </div>
@@ -273,10 +242,9 @@ ul.edit-list b{color:var(--ink)}
           <p class="sub">KAGOSHIMA · SIX TOOLS</p>
         </div>
       </div>
-      <div class="nums"><span>1,008 places</span><span>14 guides</span><span>6 tools</span><span>ratings &amp; notes</span></div>
+      <div class="nums" data-region="jp"><span>1,008 places</span><span>14 guides</span><span>6 tools</span><span>ratings &amp; notes</span></div>
       <p class="desc">Sakurajima, Ibusuki sand baths, Kirishima, the Satsuma peninsula and Yakushima.
         Rental-car routes, ferry and bus times, the Kyushu shinkansen and airport access, tied together with local hours and prices.</p>
-      <div class="tags"><i>money &amp; yen</i><i>tickets &amp; passes</i><i>checklist</i><i>course planner</i><i>route map</i><i>guides &amp; FAQ</i></div>
       <div class="cta"><b>Open the Kagoshima hub →</b><span class="en" style="font-size:9.5px">1,008 SPOTS</span></div>
       <div class="quick">
         <a href="/en/apps/global/?c=jp&amp;t=4&amp;v=2">Kagoshima places</a>
@@ -310,254 +278,81 @@ ul.edit-list b{color:var(--ink)}
     </div>
   </section>
 
+  <section class="features" aria-labelledby="features-h">
+    <p class="kicker">Six tools, one hub</p>
+    <h2 id="features-h">What Field Note does in one screen</h2>
+    <p class="fintro">Six tools share the same place data — 889 places across eight Chinese cities and 1,008 in Kagoshima, 1,897 in all, and 104 field guides.
+      Pick a place once and it follows you into the budget sheet, the course planner and the route map.</p>
+    <ol class="flist">
+      <li><a class="frow" href="/en/apps/global/?t=1&amp;v=2">
+        <span class="fno" aria-hidden="true">01</span>
+        <span class="ftx"><b>Money &amp; currency</b><em>MONEY</em><span>Won↔yuan and won↔yen conversion with the 3% Alipay fee above ¥200, card fees, tickets, transport and meals calculated on one screen.</span></span>
+        <span class="fgo">Open →</span>
+      </a></li>
+      <li><a class="frow" href="/en/apps/global/?t=2&amp;v=2">
+        <span class="fno" aria-hidden="true">02</span>
+        <span class="ftx"><b>Checklist</b><em>CHECKLIST</em><span>Passport, eSIM, Alipay and the arrival card — tick off the pre-departure list one by one and keep your progress.</span></span>
+        <span class="fgo">Open →</span>
+      </a></li>
+      <li><a class="frow" href="/en/apps/global/?t=3&amp;v=2">
+        <span class="fno" aria-hidden="true">03</span>
+        <span class="ftx"><b>Guides &amp; FAQ</b><em>GUIDES</em><span>From arrival and payments to the metro and business trips — 104 field guides and FAQs, all readable inside the hub.</span></span>
+        <span class="fgo">Open →</span>
+      </a></li>
+      <li><a class="frow" href="/en/apps/global/?t=4&amp;v=2">
+        <span class="fno" aria-hidden="true">04</span>
+        <span class="ftx"><b>Tickets &amp; places</b><em>TICKETS</em><span>Browse <b>1,897 places</b> by category, area, grade or rating; add the ones you pick and they flow into the budget sheet.</span></span>
+        <span class="fgo">Open →</span>
+      </a></li>
+      <li><a class="frow" href="/en/apps/global/?t=5&amp;v=2">
+        <span class="fno" aria-hidden="true">05</span>
+        <span class="ftx"><b>Course planner</b><em>PLANNER</em><span>Build day-by-day plans in traveler or resident mode, check closing-day warnings and export a share link or plain-text schedule.</span></span>
+        <span class="fgo">Open →</span>
+      </a></li>
+      <li><a class="frow" href="/en/apps/global/?t=6&amp;v=2">
+        <span class="fno" aria-hidden="true">06</span>
+        <span class="ftx"><b>Route map</b><em>ROUTE MAP</em><span>Numbered pins on real coordinates, leg times, and one-tap Amap or Apple Maps directions.</span></span>
+        <span class="fgo">Open →</span>
+      </a></li>
+    </ol>
+  </section>
+
   <section class="gprev" aria-labelledby="gprev-h">
     <p class="kicker">Field guides</p>
     <h2 id="gprev-h">Representative guides — open right from this page</h2>
-    <p class="gintro">A cross-section of the guides for Xi'an, Shanghai, Qingdao, Yantai and Kagoshima. Every title links straight to its own page.</p>
+    <p class="gintro">Six of the 104 field guides, chosen for the days before you fly and the time on the ground. Every title links straight to its own page.</p>
     <div class="list">
-      <a href="apps/china/xian-shanghai/guides/g-bmy/"><img src="../assets/hub/img/xian-bmy.jpg" alt="Rows of life-size terracotta warriors receding into a dim museum hall" width="1100" height="733" loading="lazy" decoding="async"><span><b>The Terracotta Warriors, properly</b><span>Which pit first, the ticket, the real-name booking and how to avoid the crowds.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-wall/"><img src="../assets/hub/img/xian-wall.jpg" alt="Cyclists riding along the top of the Xi&#x27;an city wall at golden hour" width="1100" height="733" loading="lazy" decoding="async"><span><b>Cycling the city wall</b><span>Bike rental, where to start, and the best time of day.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-huashan/"><img src="../assets/hub/img/mountain.jpg" alt="A steep stone stairway winding up a mountain through pine trees at sunrise" width="1100" height="733" loading="lazy" decoding="async"><span><b>Mount Hua in a day</b><span>Trains, cable cars, the winter closures and how long it really takes.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-museum/"><img src="../assets/hub/img/museum.jpg" alt="A visitor looking at bronze vessels on lit plinths in a dim museum gallery" width="1100" height="733" loading="lazy" decoding="async"><span><b>Getting into the Shaanxi History Museum</b><span>The free reservation that vanishes in minutes, and the alternatives when it does.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-metro/"><img src="../assets/hub/img/metro-cn.jpg" alt="Passengers waiting behind platform safety doors as a metro train arrives" width="1100" height="733" loading="lazy" decoding="async"><span><b>The Xi'an metro</b><span>Lines, fares, the metro card and which stops the sights are on.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/sh-g-pay/"><img src="../assets/hub/img/pay-cn.jpg" alt="A hand holding a phone showing a payment code toward a shop counter scanner" width="1100" height="733" loading="lazy" decoding="async"><span><b>Paying in Shanghai</b><span>Alipay, cards and the places that still want cash.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-didi/"><img src="../assets/hub/img/taxi-cn.jpg" alt="A white taxi waiting on a Chinese city street at night" width="1100" height="733" loading="lazy" decoding="async"><span><b>DiDi and taxis</b><span>How to call a car, what it costs, and how to avoid the airport taxi queue.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-work/"><img src="../assets/hub/img/business-cn.jpg" alt="Four colleagues in a meeting around a table with notebooks and laptops" width="1100" height="733" loading="lazy" decoding="async"><span><b>Working in Xi'an</b><span>Meeting etiquette, cards, hours and the practical side of a business stay.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/sh-g-bund/"><img src="../assets/hub/img/sh-bund.jpg" alt="Historic stone buildings along the Bund promenade with the skyline across the river" width="1100" height="733" loading="lazy" decoding="async"><span><b>The Bund, morning and night</b><span>Where to stand, when the lights come on and the quieter north end.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/sh-g-pvg/"><img src="../assets/hub/img/airport.jpg" alt="A traveller with a suitcase looking at departure boards in an airport terminal" width="1100" height="733" loading="lazy" decoding="async"><span><b>Pudong and Hongqiao airports to the city</b><span>Metro, maglev, taxi times and fares from both airports.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/sh-g-french/"><img src="../assets/hub/img/sh-city.jpg" alt="A quiet plane-tree lined street with parked bicycles and small cafes in Shanghai" width="1100" height="733" loading="lazy" decoding="async"><span><b>The French Concession on foot</b><span>A four-hour walk through Wukang, Anfu, Yongkang and Sinan.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-qd-oldtown/"><img src="../assets/hub/img/qd-coast.jpg" alt="Red tile rooftops sloping down to the sea with a church spire in the distance" width="1100" height="733" loading="lazy" decoding="async"><span><b>The old town in half a day</b><span>Pier, cathedral, Signal Hill and Little Fish Hill in a 4 km walk.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-qd-beer/"><img src="../assets/hub/img/qd-beer.jpg" alt="Glasses of golden draft beer and grilled seafood skewers on a wooden table" width="1100" height="733" loading="lazy" decoding="async"><span><b>Tsingtao beer: museum, street and what to order</b><span>The ¥60 museum ticket, Dengzhou Road draught beer and the difference between yuanjiang and chunsheng.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/china/xian-shanghai/guides/g-yt-penglai/"><img src="../assets/hub/img/china-garden.jpg" alt="A Chinese classical garden pond with a stone bridge and a pavilion reflected in still water" width="1100" height="733" loading="lazy" decoding="async"><span><b>A day at Penglai Pavilion</b><span>The ¥100 two-day ticket, the water city and what else is nearby.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/japan/kagoshima/guides/g-sakura/"><img src="../assets/hub/img/kagoshima-volcano.jpg" alt="Sakurajima volcano seen across the bay from a waterfront promenade" width="1100" height="733" loading="lazy" decoding="async"><span><b>Sakurajima: ferry, loop bus and the crater</b><span>How the ferry, Island View loop and Yunohira observatory fit into half a day, and what the alert level changes.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
-      <a href="apps/japan/kagoshima/guides/g-ibusuki/"><img src="../assets/hub/img/sandbath.jpg" alt="A person buried in warm dark sand on a beach with an attendant nearby" width="1100" height="733" loading="lazy" decoding="async"><span><b>Ibusuki sand bath, step by step</b><span>What happens at Saraku, what to bring, how long it takes and how to reach Kaimondake afterwards.</span><time datetime="2026-12-09">Checked 2026.12.09</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-domestic-flight/"><img src="../assets/hub/img/airport.jpg" alt="A traveller with a suitcase looking at departure boards in an airport terminal" width="1100" height="733" loading="lazy" decoding="async"><span><b>Flying domestic flights in China on a foreign passport</b><span>Booking and check-in, Xi'an Xianyang T2·T3·T5, baggage, fuel surcharge and delay compensation.</span><time datetime="2026-12-30">Checked 2026.12.30</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-entry/"><img src="../assets/hub/img/airport.jpg" alt="A traveller with a suitcase looking at departure boards in an airport terminal" width="1100" height="733" loading="lazy" decoding="async"><span><b>China's 30-day visa-free entry and the online arrival card</b><span>The 30-day count, the free NIA arrival card (and the fake sites), and the T5 entry steps at Xi'an Xianyang.</span><time datetime="2026-12-11">Checked 2026.12</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/sh-g-pay/"><img src="../assets/hub/img/pay-cn.jpg" alt="A hand holding a phone showing a payment code toward a shop counter scanner" width="1100" height="733" loading="lazy" decoding="async"><span><b>Paying in Shanghai — Alipay, cards and cash</b><span>Overseas cards, the 3% fee above ¥200, zero fee under it, and WeChat Pay as a backup.</span><time datetime="2026-12-01">Checked 2026.12</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-esim-vpn/"><img src="../assets/hub/img/esim-phone.jpg" alt="A phone, passport and coffee cup on a cafe table" width="1100" height="880" loading="lazy" decoding="async"><span><b>China eSIM vs. roaming vs. local SIM — no VPN needed</b><span>How roaming eSIMs bypass the firewall without a VPN, when hotel Wi-Fi still blocks apps, and +86 rules.</span><time datetime="2026-12-19">Checked 2026.12.19</time></span></a>
+      <a href="apps/china/xian-shanghai/guides/g-bmy/"><img src="../assets/hub/img/xian-bmy.jpg" alt="Rows of life-size terracotta warriors receding into a dim museum hall" width="1100" height="732" loading="lazy" decoding="async"><span><b>The Terracotta Warriors, properly</b><span>Which pit first, the ticket, the real-name booking and how to avoid the crowds.</span><time datetime="2026-12-01">Checked 2026.12</time></span></a>
+      <a href="apps/japan/kagoshima/guides/g-sakura/"><img src="../assets/hub/img/kagoshima-volcano.jpg" alt="Sakurajima volcano seen across the bay from a waterfront promenade" width="1100" height="733" loading="lazy" decoding="async"><span><b>Sakurajima: ferry, loop bus and the crater</b><span>How the ferry, Island View loop and Yunohira observatory fit into half a day, and what the alert level changes.</span><time datetime="2026-12-08">Checked 2026.12</time></span></a>
     </div>
-    <p class="more"><a href="/en/apps/china/xian-shanghai/guides/">All 86 China guides →</a> · <a href="/en/apps/japan/kagoshima/guides/">All 14 Kagoshima guides →</a></p>
+    <p class="more"><a href="/en/apps/global/?t=3&amp;v=2">All 104 guides →</a></p>
   </section>
 
-  <section class="whole">
-    <p class="kicker">What this site is</p>
-    <h2>Field Note is not just a list of attractions</h2>
-    <p class="intro"><b>opennoteworks.com</b> strings 1,897 places in Xi'an, Shanghai, Qingdao, Yantai and Kagoshima into one line —
-      <b>work out the money → pick the place → build the day → find the way → read it on site</b>.
-      The tools share the same data, so a place you choose once follows you into the budget sheet, the course planner and the route map.</p>
-
-    <ol class="pillars">
-      <li>
-        <span class="no" aria-hidden="true">01</span>
-        <div>
-          <h3>Currency and card fees <em>MONEY</em></h3>
-          <p>Won↔yuan and won↔yen conversion with the <b>3% Alipay fee above ¥200</b>, overseas card fees and unit prices for tickets, transport and meals —
-            calculated on one screen. Drop an item or change the party size and nights, and the total recalculates immediately.</p>
-        </div>
-      </li>
-      <li>
-        <span class="no" aria-hidden="true">02</span>
-        <div>
-          <h3>1,897 places, four ways to browse <em>1,897 SPOTS</em></h3>
-          <p>Regroup every place by <b>📂 category · 📍 area · 🏅 grade · ⭐ rating/recommended</b>.
-            Grade 1 (must-see), 2 (recommended) and 3 (when you have time) badges sit beside 👍 recommendations, ⭐ ratings and one-line notes.
-            Type "night view", "free" or "museum" and it filters in under a second.</p>
-        </div>
-      </li>
-      <li>
-        <span class="no" aria-hidden="true">03</span>
-        <div>
-          <h3>Traveler and resident course planner <em>PLANNER</em></h3>
-          <p><b>✈️ Traveler</b> and <b>🏠 Resident</b> modes build different days from the same city: airport-shaped travel itineraries on one side,
-            weekend outings on the other. Pick the weekday of day one and places that <b>clash with a closing day get a ⚠️ warning</b>.
-            Finished plans export as a <b>share link</b> or a <b>plain-text schedule</b>.</p>
-        </div>
-      </li>
-      <li>
-        <span class="no" aria-hidden="true">04</span>
-        <div>
-          <h3>Numbered-pin route map on real coordinates <em>ROUTE MAP</em></h3>
-          <p>Each place is pinned at its <b>actual coordinates</b>; choose a start point and a mode (metro, walk, car) to get leg times and an order.
-            Tapping a pin or a chip outside the map selects the same place, and every stop links straight out to
-            <b>Amap or Apple Maps</b> directions.</p>
-        </div>
-      </li>
-      <li>
-        <span class="no" aria-hidden="true">05</span>
-        <div>
-          <h3>104 field guides <em>104 GUIDES</em></h3>
-          <p>From airport arrival, the metro, Alipay payments, DiDi, real-name booking, cash exchange and winter clothing to business stays and day trips —
-            <b>104 guides</b> (Xi'an 47 · Shanghai 13 · Qingdao 15 · Yantai 15 · Kagoshima 14), each on its own page.
-            Read them in the hub's guide tab, or open one and come back to the same city's places and courses.</p>
-        </div>
-      </li>
-    </ol>
-
-    <p class="sum">In one line — <b>1,897 places = Xi'an 326 + Shanghai 174 + Qingdao 150 + Yantai 151 + Kagoshima 1,008</b>, <b>104 guides</b>,
-      and <b>6 tools</b> (01 money &amp; currency / 02 checklist / 03 Guides &amp; FAQ / 04 tickets / 05 course planner / 06 route map).</p>
-    <p class="sum gsum" id="group-sum">By type — <span><i style="background:#2563EB"></i>Attractions <b>1,227</b></span> · <span><i style="background:#EA580C"></i>Food &amp; Cafe <b>488</b></span> · <span><i style="background:#9333EA"></i>Shopping <b>29</b></span> · <span><i style="background:#0D9488"></i>Stay <b>134</b></span> · <span><i style="background:#475569"></i>Transit <b>19</b></span> (1,897 places)</p>
-  </section>
-
-  <section class="edit" aria-labelledby="edit-h">
-    <p class="kicker">Editorial standards</p>
-    <h2 id="edit-h">How this site checks its information</h2>
-    <ul class="edit-list">
-      <li><b>Official channels first</b> — airport, metro, railway, venue and municipal notices and fare tables are checked before blogs or reviews.</li>
-      <li><b>Two sources, not one</b> — fares and hours are compared between the official site and local notices; where they disagree, both are shown with the month checked.</li>
-      <li><b>Checked-on dates</b> — every guide shows the month it was checked, and figures are corrected on the spot when they change. Anything unverified is left out or marked as unconfirmed.</li>
-      <li><b>Advertising kept separate</b> — ad slots and affiliate links are marked <b>AD</b> and do not affect what a guide says or the order it says it in.</li>
-      <li><b>Reader corrections</b> — if something on the site differs from what you find on the ground, send it through the <b>💬 private feedback</b> box at the bottom of each hub. We check, fix and date the change.</li>
-    </ul>
-    <p class="edit-more"><a href="/en/about/#editorial">Full editorial standards →</a> · <a href="/en/about/#contact">Contact and corrections →</a></p>
-  </section>
-
-  <section class="cities">
-    <p class="kicker">Five cities, five characters</p>
-    <h2>Xi'an, Shanghai, Qingdao, Yantai and Kagoshima are not the same trip</h2>
-    <p class="intro">Each city asks you to prepare different things. Get the character at a glance, then go straight to that city's places and tools below.</p>
-
-    <div class="city-grid">
-      <article class="city">
-        <div class="city-h">
-          <span class="flag" aria-hidden="true">🏮</span>
-          <h3>Xi'an</h3>
-          <span class="jp">XI'AN 西安</span>
-        </div>
-        <div class="count"><span>326 places</span><span>47 guides</span></div>
-        <p class="one">A 3,000-year capital — relics, night lights and real-name bookings</p>
-        <ul>
-          <li><b>See</b> Terracotta Warriors, the wall, Huaqing Palace, the Big Wild Goose Pagoda, Datang Everbright City at night</li>
-          <li><b>Beyond</b> Mount Hua; Luoyang and Chengdu by high-speed rail</li>
-          <li><b>Prepare</b> real-name reservations and Alipay are the core</li>
-          <li><b>Best for</b> history trips · business stays</li>
-        </ul>
-        <div class="lnk">
-          <a class="main" href="/en/apps/global/?r=xian&amp;t=4&amp;v=2">Xi'an hub</a>
-          <a href="/en/apps/global/?r=xian&amp;t=1&amp;v=2">Budget &amp; currency</a>
-          <a href="/en/apps/global/?r=xian&amp;t=5&amp;v=2">Courses</a>
-          <a href="/en/apps/china/xian-shanghai/guides/">47 guides</a>
-        </div>
-      </article>
-
-      <article class="city">
-        <div class="city-h">
-          <span class="flag" aria-hidden="true">🏙️</span>
-          <h3>Shanghai</h3>
-          <span class="jp">SHANGHAI 上海</span>
-        </div>
-        <div class="count"><span>174 places</span><span>13 guides</span></div>
-        <p class="one">Skyline and lanes — the easiest city to move through</p>
-        <ul>
-          <li><b>See</b> the Bund and the Lujiazui skyline; French Concession walks and cafés</li>
-          <li><b>Family &amp; couples</b> Disneyland, the Zhujiajiao water town</li>
-          <li><b>Getting around</b> metro plus DiDi covers almost everything</li>
-          <li><b>Best for</b> families · couples · weekend escapes</li>
-        </ul>
-        <div class="lnk">
-          <a class="main" href="/en/apps/global/?r=sh&amp;t=4&amp;v=2">Shanghai hub</a>
-          <a href="/en/apps/global/?r=sh&amp;t=1&amp;v=2">Budget &amp; currency</a>
-          <a href="/en/apps/global/?r=sh&amp;t=5&amp;v=2">Courses</a>
-          <a href="/en/apps/china/xian-shanghai/guides/">13 guides</a>
-        </div>
-      </article>
-
-      <article class="city">
-        <div class="city-h">
-          <span class="flag" aria-hidden="true">🍺</span>
-          <h3>Qingdao</h3>
-          <span class="jp">QINGDAO 青岛</span>
-        </div>
-        <div class="count"><span>150 places</span><span>15 guides</span></div>
-        <p class="one">Old town and beer — a city with the sea and hills on its doorstep</p>
-        <ul>
-          <li><b>See</b> Zhanqiao Pier, Badaguan, St. Michael's Cathedral, May Fourth Square at night</li>
-          <li><b>Taste</b> the Beer Museum and Dengzhou Road draught beer, Pichaiyuan and Taidong night markets</li>
-          <li><b>Beyond</b> Laoshan's five routes; Huangdao's Golden Beach and Oriental Movie Metropolis</li>
-          <li><b>Best for</b> weekend escapes · seafood · business trips (Chengyang Korean town)</li>
-        </ul>
-        <div class="lnk">
-          <a class="main" href="/en/apps/global/?r=qd&amp;t=4&amp;v=2">Qingdao hub</a>
-          <a href="/en/apps/global/?r=qd&amp;t=1&amp;v=2">Budget &amp; currency</a>
-          <a href="/en/apps/global/?r=qd&amp;t=5&amp;v=2">Courses</a>
-          <a href="/en/apps/china/xian-shanghai/guides/">15 guides</a>
-        </div>
-      </article>
-
-      <article class="city">
-        <div class="city-h">
-          <span class="flag" aria-hidden="true">🍷</span>
-          <h3>Yantai</h3>
-          <span class="jp">YANTAI 烟台</span>
-        </div>
-        <div class="count"><span>151 places</span><span>15 guides</span></div>
-        <p class="one">Immortal legends and wineries — a breezy harbour city</p>
-        <ul>
-          <li><b>See</b> Yantai Hill, Chaoyang Street, Suochengli and Penglai Pavilion</li>
-          <li><b>Taste</b> Changyu Wine Culture Museum, Castel and Junding wineries, seafood</li>
-          <li><b>Beyond</b> Yangma Island, an overnight on Changdao, Longkou's Nanshan and hot springs</li>
-          <li><b>Best for</b> wine · golf · hot springs · Korean business trips (development zone)</li>
-        </ul>
-        <div class="lnk">
-          <a class="main" href="/en/apps/global/?r=yt&amp;t=4&amp;v=2">Yantai hub</a>
-          <a href="/en/apps/global/?r=yt&amp;t=1&amp;v=2">Budget &amp; currency</a>
-          <a href="/en/apps/global/?r=yt&amp;t=5&amp;v=2">Courses</a>
-          <a href="/en/apps/china/xian-shanghai/guides/">15 guides</a>
-        </div>
-      </article>
-
-      <article class="city">
-        <div class="city-h">
-          <span class="flag" aria-hidden="true">🌋</span>
-          <h3>Kagoshima</h3>
-          <span class="jp">KAGOSHIMA 鹿児島</span>
-        </div>
-        <div class="count"><span>1,008 places</span><span>14 guides</span></div>
-        <p class="one">A live volcano and hot springs — a city of cars and ferries</p>
-        <ul>
-          <li><b>See</b> Sakurajima across the bay; Yakushima and the Satsuma coast</li>
-          <li><b>Rest</b> Ibusuki sand baths, Kirishima hot springs</li>
-          <li><b>Getting around</b> ferries, rental cars and the shinkansen shape the route</li>
-          <li><b>Best for</b> southern Kyushu onsen · nature</li>
-        </ul>
-        <div class="lnk">
-          <a class="main" href="/en/apps/global/?c=jp&amp;t=4&amp;v=2">Kagoshima hub</a>
-          <a href="/en/apps/global/?c=jp&amp;t=1&amp;v=2">Budget &amp; currency</a>
-          <a href="/en/apps/global/?c=jp&amp;t=5&amp;v=2">Courses</a>
-          <a href="/en/apps/japan/kagoshima/guides/">14 guides</a>
-        </div>
-      </article>
-    </div>
-
-    <p class="after">All the cities live in <b>one unified hub (/en/apps/global/)</b>, switched with the country and region buttons.
-      Place and guide counts are as of <b>2026-12-20</b>.</p>
-  </section>
-
-  <section class="how">
-    <h2>How to use it</h2>
-    <ol class="steps">
-      <li>Start in <b>01 Money &amp; currency</b> with party size and nights to see the yuan, yen and won totals, including the <b>3% Alipay fee above ¥200</b> and overseas card fees.</li>
-      <li>Choose places in <b>04 Tickets</b> and they are added to the budget sheet straight away. The same screen regroups them by category, area, grade or rating.</li>
-      <li>In <b>05 Course planner</b>, pick traveler/resident mode and the weekday of day one; places that clash with a closing day get a ⚠️ warning. Export the plan as a <b>share link</b> or a <b>plain-text schedule</b>.</li>
-      <li>In <b>06 Route map</b>, choose a start point and a mode to get numbered pins on real coordinates, leg times, and one-tap Amap / Apple Maps directions.</li>
-    </ol>
-  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><span class="seal2">田帖</span>Field Note — Asia travel &amp; business hub. Local figures as of December 2026, last updated 2026-12-20.</p>
+    <p><span class="seal2">田帖</span>Field Note — Asia travel &amp; business hub. Local figures as of December 2026, last updated 2026-12-30.</p>
     <p class="note">Prices, opening hours and closing days change with local conditions. Check the official channel once more before you go.
       If something is wrong, tell us through the <b>💬 private feedback</b> button in each hub and we will fix it.</p>
     <p class="note">Advertorial and affiliate slots are marked <b>AD</b>; bookings made through affiliate links may earn this site a commission at no extra cost to you.
       Prices are based on official rates. We do not collect or store personal information.</p>
-    <p class="note"><a href="/en/apps/china/xian-shanghai/guides/">All 104 guides</a> · <a href="/en/about/">About</a> · <a href="/en/about/#editorial">Editorial standards</a> · <a href="/en/about/#contact">Contact</a> · <a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    <p class="note"><a href="/en/apps/global/?t=3&amp;v=2">All 104 guides</a> · <a href="/en/apps/china/xian-shanghai/guides/">China's 90 guides</a> · <a href="/en/apps/japan/kagoshima/guides/">Kagoshima's 14 guides</a> · <a href="/en/about/">About</a> · <a href="/en/about/#editorial">Editorial standards</a> · <a href="/en/about/#contact">Contact</a> · <a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p>
   </div>
 </footer>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"Field Note — Asia travel & business hub",
 "url":"https://opennoteworks.com/en/","inLanguage":"en",
-"description":"1,897 places in Xi'an (326), Shanghai (174), Qingdao (150), Yantai (151) and Kagoshima (1,008): currency and fee math, four ways to browse, traveler and resident course planning, a numbered-pin route map and 104 field guides.",
+"description":"1,897 places across Xi'an (326), Shanghai (174), Qingdao (150), Yantai (151), Beijing, Chengdu, Chongqing and Hangzhou, and Kagoshima (1,008): currency and fee math, four ways to browse, traveler and resident course planning, a numbered-pin route map and 104 field guides.",
 "hasPart":[
  {"@type":"WebSite","name":"China Travel & Business Hub","url":"https://opennoteworks.com/en/apps/global/"},
  {"@type":"WebSite","name":"Kagoshima travel hub","url":"https://opennoteworks.com/en/apps/global/?c=jp"},
- {"@type":"CollectionPage","name":"94 field guides","url":"https://opennoteworks.com/en/apps/china/xian-shanghai/guides/"}]}
+ {"@type":"CollectionPage","name":"104 field guides","url":"https://opennoteworks.com/en/apps/china/xian-shanghai/guides/"}]}
 </script>
 <script>window.FN_VISITS_ENDPOINT='https://script.google.com/macros/s/AKfycbzy6eb42LvUh2YarVsm6QoyMSWhsAqdO-P7jXxKmnFD6aci2KCC1sX_eEVniyARH-BZ/exec';</script>
 <script src="/assets/hub/fn-visits.js?v=248604ac" defer></script>
