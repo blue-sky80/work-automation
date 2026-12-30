@@ -1200,7 +1200,7 @@
                 '" aria-selected="false" tabindex="-1" type="button"><span class="tn">' + T.tabNums[i] + "</span>" + t + "</button>";
             }).join("") +
           "</div></nav>" +
-        '<div class="regionbar" id="regionbar">' + regionBarHtml() + "</div>" +
+        '<div class="regionbar' + (regionActive() ? " fn-has-path" : "") + '" id="regionbar">' + regionBarHtml() + "</div>" +
       "</div>" +
       '<header class="hero"><div class="wrap" style="padding:0">' +
         '<p class="eyebrow">' + esc(m.local) + " · FIELD NOTE</p>" +
@@ -6475,47 +6475,102 @@
     } catch (e) { /* the app frame has no address bar to update */ }
   }
 
-  /* ── 상단 바: «지역 선택» · 국가(중국/일본) · 도시 칩 또는 시 | 구 계층 칩 ──
+  /* ── 상단 바: «지역 선택» · 국가(중국/일본) · 선택 경로·계층 한 줄(브레드크럼) ──
      국가 버튼(중국·일본)은 지역을 골라도 그대로 남는다 — 누르면 그 나라로 전환하고, 그 나라에
      저장된 최신 지역·도시 선택을 그대로 보여 준다. (전에는 지역을 고르면 국가 버튼이 «국가 칩»
-     하나로 바뀌어, 그걸 누르면 방금 고른 지역이 지워지고 이전 버튼들로 되돌아갔다) */
+     하나로 바뀌어, 그걸 누르면 방금 고른 지역이 지워지고 이전 버튼들로 되돌아갔다)
+     v2.11.1: 선택 결과를 분홍 테두리 개별 칩(.fn-lchip) 나열이 아니라 «경로·계층 한 줄»로 보여 준다 —
+     adminTree 의 실제 행정 계층을 하나도 줄이지 않고 «국가 > 성 > 시 > 구» 로 잇는다. */
   function regionBarHtml() {
     var btn = '<button type="button" class="fn-region' + (regionActive() ? " on" : "") + '" id="regionOpen" aria-haspopup="dialog" aria-controls="adminDlg">' +
       '<span aria-hidden="true">🗺</span> ' + esc(T.admin.btn) + "</button>";
     if (!regionActive()) return btn + countryRow() + cityRow();
-    var lv = regionLevelsHtml();
     return btn + countryRow() +
-      (lv ? '<div class="fn-sep" aria-hidden="true"></div><div class="fn-levels" id="regionLevels" role="group" aria-label="' + esc(T.admin.title) + '">' + lv + "</div>" : "");
+      '<div class="fn-sep" aria-hidden="true"></div><div class="fn-levels fn-path" id="regionLevels" role="group" aria-label="' + esc(T.admin.crumbAria) + '">' + regionPathHtml() + "</div>";
   }
-  function regionLevelsHtml() {
-    var t = adminTree(), sel = state.region || [];
-    var midKeys = [], lowKeys = [], seen = {};
-    function push(arr, k) { if (k && !seen["m" + k]) { seen["m" + k] = 1; arr.push(k); } }
-    sel.forEach(function (k) {
-      if (k.indexOf("p:") === 0) {
-        var dn = t.nodes[regionPathOf(k)];
-        if (dn && dn.parent) push(midKeys, dn.parent);
-        lowKeys.push(k);
-        return;
+
+  /* 선택한 지역 하나의 계층 사슬 — 나라(국가 노드)는 빼고 성·직할시·시·구 … 를 위에서 아래로.
+     중간 계층은 절대 생략하지 않는다: 시안시 → [산시성, 시안시] · 옌타구 → [산시성, 시안시, 옌타구]
+     장소(p:…)는 구 노드까지의 계층 뒤에 장소 이름을 잎으로 붙인다. */
+  function regionPathChain(key, t) {
+    var out = [];
+    if (key.indexOf("p:") === 0) {
+      var p = t.places[key.slice(2)];
+      var dn = t.nodes[regionPathOf(key)];
+      var anc = dn ? dn.key : "";
+      while (anc) {
+        var an = t.nodes[anc];
+        if (!an || an.kind === "country" || an.kind === "world") break;
+        out.unshift({ key: an.key, label: adminNodeName(an) });
+        anc = an.parent;
       }
-      var n = t.nodes[k];
-      if (!n) return;
-      if (n.kind === "country") return;      /* 국가는 바로 위 국가 버튼(중국/일본)이 보여 준다 */
-      if (n.kind === "district") { if (n.parent) push(midKeys, n.parent); lowKeys.push(k); }
-      else push(midKeys, k);        /* region(성·현) · group(직할시 여러 곳) · city */
+      out.push({ key: key, label: p ? p.name : regionLabel(key) });
+      return out;
+    }
+    var n = t.nodes[key];
+    if (!n) return [{ key: key, label: regionLabel(key) }];
+    var cur = n;
+    while (cur && cur.kind !== "country" && cur.kind !== "world") {
+      out.unshift({ key: cur.key, label: adminNodeName(cur) });
+      cur = cur.parent ? t.nodes[cur.parent] : null;
+    }
+    return out;
+  }
+  /* 경로·계층 한 줄: 나라 접두사는 한 번만, 계층은 « > », 같은 단계의 형제는 « · ».
+       중국 > 산시성 > 시안시
+       중국 > 산시성 > 시안시 · 직할시 > 상하이시
+       중국 > 산둥성 > 칭다오시 · 옌타이시
+       중국 > 산시성 > 시안시 > 옌타구
+       일본 > 가고시마현 > 가고시마시
+     선택된 노드만 버튼(data-region-unsel = 그 노드와 하위 선택 해제), 거쳐 가는 상위 계층은 글자로만 보여 준다. */
+  function regionPathHtml() {
+    var t = adminTree(), all = state.region || [];
+    if (!all.length) return "";
+    var cc = regionCc(all[0]);
+    var sel = all.filter(function (k) { return regionCc(k) === cc; });
+    var cnode = t.nodes[cc];
+    var countryLabel = cnode ? adminNodeName(cnode) : cc.toUpperCase();
+    var root = { key: "", kids: [], map: {} };
+    sel.forEach(function (key) {
+      var node = root;
+      regionPathChain(key, t).forEach(function (step) {
+        var kid = node.map[step.key];
+        if (!kid) {
+          kid = { key: step.key, label: step.label, kids: [], map: {} };
+          node.map[step.key] = kid;
+          node.kids.push(kid);
+        }
+        node = kid;
+      });
     });
-    var groups = [];
-    if (midKeys.length) groups.push('<span class="fn-lv" data-lv="city">' + midKeys.map(function (k) {
-      return '<button type="button" class="fn-lchip" data-region-unsel="' + esc(k) + '" aria-pressed="true">' + esc(regionLabel(k)) + "</button>";
-    }).join("") + "</span>");
-    if (lowKeys.length) groups.push('<span class="fn-lv" data-lv="district">' + lowKeys.map(function (k) {
-      return '<button type="button" class="fn-lchip" data-region-unsel="' + esc(k) + '" aria-pressed="true">' + esc(regionLabel(k)) + "</button>";
-    }).join("") + "</span>");
-    return groups.join('<span class="fn-bar" aria-hidden="true">|</span>');
+    var SEP_GT = '<span class="fn-psep" aria-hidden="true"> &gt; </span>';
+    var SEP_DOT = '<span class="fn-psep fn-pdot" aria-hidden="true"> · </span>';
+    function item(key, label) {
+      if (!regionHas(key)) return '<span class="fn-pitem is-ctx">' + esc(label) + "</span>";
+      var tip = esc(T.admin.unsel(label));
+      return '<button type="button" class="fn-pitem is-sel" data-region-unsel="' + esc(key) + '" aria-pressed="true" aria-label="' + tip + '" title="' + tip + '">' + esc(label) + "</button>";
+    }
+    function seg(n) {
+      var head = item(n.key, n.label);
+      if (!n.kids.length) return head;
+      return head + SEP_GT + n.kids.map(seg).join(SEP_DOT);
+    }
+    /* 국가 접두사는 국가만 선택했을 때만 해제 버튼 — 하위 지역을 골랐을 때는(팝업에서 국가 배지를 거쳐 온 경우 포함)
+       거쳐 가는 계층 글자로 둔다(실수로 나라 전체를 지우지 않게) */
+    var head = (!root.kids.length && regionHas(cc))
+      ? item(cc, countryLabel)
+      : '<span class="fn-pitem is-ctx is-country">' + esc(countryLabel) + "</span>";
+    /* 갈래(성·직할시 하나)씩 묶어 두어 좁은 화면에서는 « · » 자리에서 줄이 바뀐다 */
+    var branches = root.kids.map(function (n, i) {
+      return '<span class="fn-pbranch">' + (i ? SEP_DOT : "") + seg(n) + "</span>";
+    }).join("");
+    return '<span class="fn-pathline" id="regionPath">' + head +
+      (root.kids.length ? SEP_GT + branches : "") + "</span>";
   }
   function paintRegionBar() {
     var bar = $("#regionbar");
     if (!bar) return;
+    bar.classList.toggle("fn-has-path", regionActive());   /* 좁은 화면에서만 경로를 다음 줄 전체로 — 기본 도시 칩 줄은 그대로 */
     bar.innerHTML = regionBarHtml();
     bindRegionBar();
   }

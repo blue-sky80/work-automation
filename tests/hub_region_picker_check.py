@@ -10,7 +10,7 @@
      · 미저장 변경(또는 다수 선택) 상태에서 두 번 클릭 → 저장하고 이동 / 저장 안 하고 이동 / 취소
   ③ 재진입 상태 유지 · 3단계 색(미선택 연한 색 · 일부 선택 빗금 pattern · 전체 선택 진한 색) · 일부 선택 하위 나열
   ④ 지도 자체 viewBox 확대(중간 프레임 확인) · hover 이름 툴팁 · zoom 버튼
-  ⑤ 메인 상단 바 계층 칩 — 칩 클릭 즉시 제외, 탭 이동 뒤에도 취소된 칩 없음
+  ⑤ 메인 상단 바 경로·계층 한 줄(v2.11.1) — «중국 > 산시성 > 시안시 · 직할시 > 상하이시» 꼴, 선택 항목 클릭 즉시 제외, 탭 이동 뒤에도 취소된 항목 없음
   ⑥ 팝업 하단 = 선택 지역 목록(계층·가나다 정렬) — × 취소, 이름 클릭 = 지도에서 강조/이동
   ⑦ 검색 = 지역 전용(장소 제외) · 빈 칸 hover/click = 이 단계에서 고를 수 있는 지역 목록 · 즉시 추가
   ⑧ 헤더 «지역 선택» 옆 국가 배지(중국 · 일본) · 옛 안내 문구 삭제
@@ -47,7 +47,8 @@ S = {
         "cn": "중국", "jp": "일본", "world": "세계",
         "shaanxi": "산시성", "shandong": "산둥성", "xian": "시안시", "sh": "상하이시",
         "huangpu": "황푸구", "pudong": "푸둥신구", "xianShort": "시안", "shShort": "상하이",
-        "kgPref": "가고시마현", "kgCity": "가고시마시", "kgCityDistrict": "가고시마시·시내·긴코만",
+        "kgPref": "가고시마현", "kgCity": "가고시마시", "kgCityDistrict": "가고시마시·시내·긴코만", "kgArea": "시내·긴코만",
+        "qd": "칭다오시", "yt": "옌타이시", "yanta": "옌타구", "municipal": "직할시",
         "search": "황푸", "placeSearch": "병마용", "noHit": "일치하는 지역이 없습니다",
         "levelList": "이 단계에서 선택할 수 있는 지역",
         "hintOld": "두 번 눌러 들어가세요",
@@ -60,7 +61,8 @@ S = {
         "cn": "China", "jp": "Japan", "world": "World",
         "shaanxi": "Shaanxi", "shandong": "Shandong", "xian": "Xi'an", "sh": "Shanghai",
         "huangpu": "Huangpu District", "pudong": "Pudong New Area", "xianShort": "Xi'an", "shShort": "Shanghai",
-        "kgPref": "Kagoshima Prefecture", "kgCity": "Kagoshima", "kgCityDistrict": "Kagoshima·City & Kinko Bay",
+        "kgPref": "Kagoshima Prefecture", "kgCity": "Kagoshima", "kgCityDistrict": "Kagoshima·City & Kinko Bay", "kgArea": "City & Kinko Bay",
+        "qd": "Qingdao", "yt": "Yantai", "yanta": "Yanta District", "municipal": "Municipality",
         "search": "Huangpu", "placeSearch": "Terracotta", "noHit": "No matching region",
         "levelList": "Regions you can pick at this level",
         "hintOld": "Double-tap China or Japan",
@@ -72,6 +74,39 @@ S = {
 
 fails: list[str] = []
 checks = 0
+
+# v2.11.1 경로·계층 한 줄 — adminTree 의 실제 계층을 줄이지 않고 «국가 > 성/직할시 > 시 > 구»,
+# 같은 단계 형제는 « · ». (시안시는 «중국 > 산시성 > 시안시» — 시안/산시성 생략 금지)
+E = {
+    "ko": {
+        "cn": "중국",
+        "shandong": "중국 > 산둥성",
+        "xian": "중국 > 산시성 > 시안시",
+        "xian_sh": "중국 > 산시성 > 시안시 · 직할시 > 상하이시",
+        "xian_sh_huangpu": "중국 > 산시성 > 시안시 · 직할시 > 상하이시 > 황푸구",
+        "sh_districts": "중국 > 직할시 > 상하이시 > 황푸구 · 푸둥신구",
+        "qd_yt": "중국 > 산둥성 > 칭다오시 · 옌타이시",
+        "three": "중국 > 산시성 > 시안시 · 산둥성 > 칭다오시 · 직할시 > 상하이시",
+        "yanta": "중국 > 산시성 > 시안시 > 옌타구",
+        "kg_pref": "일본 > 가고시마현",
+        "kg_city": "일본 > 가고시마현 > 가고시마시",
+        "kg_area": "일본 > 가고시마현 > 가고시마시 > 시내·긴코만",
+    },
+    "en": {
+        "cn": "China",
+        "shandong": "China > Shandong",
+        "xian": "China > Shaanxi > Xi'an",
+        "xian_sh": "China > Shaanxi > Xi'an · Municipality > Shanghai",
+        "xian_sh_huangpu": "China > Shaanxi > Xi'an · Municipality > Shanghai > Huangpu District",
+        "sh_districts": "China > Municipality > Shanghai > Huangpu District · Pudong New Area",
+        "qd_yt": "China > Shandong > Qingdao · Yantai",
+        "three": "China > Shaanxi > Xi'an · Shandong > Qingdao · Municipality > Shanghai",
+        "yanta": "China > Shaanxi > Xi'an > Yanta District",
+        "kg_pref": "Japan > Kagoshima Prefecture",
+        "kg_city": "Japan > Kagoshima Prefecture > Kagoshima",
+        "kg_area": "Japan > Kagoshima Prefecture > Kagoshima > City & Kinko Bay",
+    },
+}
 
 
 def check(cond, msg):
@@ -112,9 +147,19 @@ PROBE = """() => {
     toggleOn: (qa('.fn-countries .fn-country.on')[0] || {}).dataset ? qa('.fn-countries .fn-country.on')[0].dataset.country : '',
     toggles: qa('.fn-countries .fn-country').map(b => b.dataset.country),
     levels: levels ? txt(levels) : null,
-    levelsChips: levels ? [...levels.querySelectorAll('.fn-lchip')].map(txt) : [],
-    lvGroups: levels ? [...levels.querySelectorAll('.fn-lv')].map(g => ({lv: g.dataset.lv, chips: [...g.querySelectorAll('.fn-lchip')].map(txt)})) : [],
-    bars: levels ? levels.querySelectorAll('.fn-bar').length : 0,
+    levelsChips: levels ? [...levels.querySelectorAll('[data-region-unsel]')].map(txt) : [],
+    levelKeys: levels ? [...levels.querySelectorAll('[data-region-unsel]')].map(b => b.getAttribute('data-region-unsel')) : [],
+    levelTips: levels ? [...levels.querySelectorAll('[data-region-unsel]')].map(b => (b.getAttribute('title') || '') + '|' + (b.getAttribute('aria-label') || '') + '|' + (b.getAttribute('aria-pressed') || '')) : [],
+    levelCtx: levels ? [...levels.querySelectorAll('.fn-pitem.is-ctx')].map(txt) : [],
+    levelSeps: levels ? [...levels.querySelectorAll('.fn-psep')].map(txt) : [],
+    levelBranches: levels ? levels.querySelectorAll('.fn-pbranch').length : 0,
+    levelBox: levels ? (() => { const r = levels.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top)}; })() : null,
+    levelLines: levels ? Math.round(levels.getBoundingClientRect().height / (parseFloat(getComputedStyle(levels).lineHeight) || 18)) : 0,
+    oldChips: qa('.fn-lchip').length,
+    oldGroups: qa('.fn-lv, .fn-bar').length,
+    pathId: !!q('#regionPath'),
+    barClass: q('#regionbar') ? q('#regionbar').className : '',
+    barOverflowX: q('#regionbar') ? q('#regionbar').scrollWidth - q('#regionbar').clientWidth : 0,
     dlg: q('#adminDlg') ? q('#adminDlg').open : null,
     header: txt(q('#adminDlg .dlg-h')),
     countries: qa('#admCountries [data-country-pick]').map(b => ({k: b.dataset.countryPick, t: txt(b), on: b.classList.contains('on'), part: b.classList.contains('part')})),
@@ -221,10 +266,21 @@ def state_of(p, key):
 
 
 def grp(p, lv):
-    for g in p["lvGroups"]:
-        if g["lv"] == lv:
-            return g["chips"]
-    return []
+    return []      # v2.11.1: 시/구 계층 칩 그룹(.fn-lv) 없음 — 경로 한 줄로 대체
+
+
+def all_path_checks(p, tag, expected_path, expect_keys):
+    """상단 경로 한 줄의 공통 엄격 검사 — 글자 그대로 + 선택 노드 버튼/해제 안내 + 옛 칩 0."""
+    check(p["levels"] == expected_path, f"{tag} 경로 한 줄 {p['levels']!r} != {expected_path!r}")
+    check(p["levelKeys"] == expect_keys, f"{tag} 경로 선택 노드 {p['levelKeys']} != {expect_keys}")
+    check(len(p["levelsChips"]) == len(expect_keys) and all(c and c in expected_path for c in p["levelsChips"]),
+          f"{tag} 경로 선택 항목 글자 {p['levelsChips']}")
+    check(p["oldChips"] == 0 and p["oldGroups"] == 0, f"{tag} 옛 칩(.fn-lchip/.fn-lv/.fn-bar) 남음 {p['oldChips']}/{p['oldGroups']}")
+    check(p["pathId"] and "fn-has-path" in p["barClass"], f"{tag} 경로 한 줄 구조 {p['pathId']} {p['barClass']!r}")
+    for t in p["levelTips"]:
+        title, aria, pressed = (t.split("|") + ["", "", ""])[:3]
+        check("선택 해제" in title or "Remove " in title, f"{tag} 해제 툴팁 {t!r}")
+        check(title == aria and pressed == "true", f"{tag} 해제 접근성 {t!r}")
 
 
 # ---------------------------------------------------------------- ①③④⑥⑦⑧⑨ main flow (KO · EN)
@@ -376,9 +432,9 @@ def run_main_flow(b, base, lang, path):
     p = probe(page)
     check(p["dlg"] is False, f"{tag} 저장하고 닫기 → 닫힘")
     check(p["spots"] == 301, f"{tag} 산둥성 저장 → 301곳 ({p['spots']})")
-    check(p["toggleOn"] == "cn" and p["levels"] and S_["shandong"] in p["levels"], f"{tag} 저장 뒤 상단 바 {p['levels']!r} toggle={p['toggleOn']!r}")
+    check(p["toggleOn"] == "cn" and p["levels"] == E[lang]["shandong"], f"{tag} 저장 뒤 상단 바 경로 {p['levels']!r} toggle={p['toggleOn']!r}")
     check(p["toggles"] == ["cn", "jp"], f"{tag} 저장 뒤에도 국가 버튼 중국·일본 그대로 {p['toggles']}")
-    check(p["levelsChips"] and any(S_["shandong"] in c for c in p["levelsChips"]), f"{tag} 상단 바 산둥성 칩 {p['levelsChips']}")
+    all_path_checks(p, tag + "/shandong", E[lang]["shandong"], ["cn/shandong"])
 
     # ---------- ③ 재진입: 저장 상태가 지도에 그대로 (산둥성 전체 선택 = 진한 색)
     open_popup(page)
@@ -492,7 +548,8 @@ def run_main_flow(b, base, lang, path):
     page.wait_for_timeout(650)
     p = probe(page)
     check(p["dlg"] is False, f"{tag} 저장 → 팝업 닫힘")
-    check(p["levels"] is not None, f"{tag} 저장 → 상단 바 계층 칩 {p['levels']!r}")
+    check(p["levels"] and " > " in p["levels"] and p["oldChips"] == 0 and p["pathId"] and "fn-has-path" in p["barClass"],
+          f"{tag} 저장 → 상단 바 경로 한 줄 {p['levels']!r}")
     check(p["spots"] > 0, f"{tag} 저장 뒤 목록 {p['spots']}")
     if lang == "ko":
         page.evaluate("() => window.scrollTo(0, 0)")
@@ -581,6 +638,7 @@ def run_double_confirm(b, base, lang, path):
 # ---------------------------------------------------------------- 필터 단계별 수 (v2.2 회귀) + ⑤ 상단 바
 def run_filter_steps(b, base):
     tag = "[ko/filter]"
+    lang = "ko"
     S_ = S["ko"]
     ctx, page, errs = open_page(b, base, "/apps/global/")
     open_popup(page)
@@ -617,7 +675,9 @@ def run_filter_steps(b, base):
     page.wait_for_timeout(600)
     p = probe(page)
     check(p["spots"] == 326, f"{tag} 시안 326 ({p['spots']})")
-    check(grp(p, "city") == [S_["xianShort"]], f"{tag} 326 상단 시 칩 {p['lvGroups']}")
+    all_path_checks(p, tag + "/326", E[lang]["xian"], ["cn/shaanxi/xian"])
+    check(p["levelCtx"] == [S_["cn"], S_["shaanxi"]], f"{tag} 326 경로 중간 계층 {p['levelCtx']}")
+    check(p["levelSeps"] == [">", ">"], f"{tag} 326 경로 구분자 {p['levelSeps']}")
 
     # 3) + 상하이시 → 500
     open_popup(page)
@@ -629,7 +689,9 @@ def run_filter_steps(b, base):
     page.wait_for_timeout(600)
     p = probe(page)
     check(p["spots"] == 500, f"{tag} 시안+상하이 500 ({p['spots']})")
-    check(grp(p, "city") == [S_["xianShort"], S_["shShort"]], f"{tag} 500 상단 시 칩 {grp(p, 'city')}")
+    all_path_checks(p, tag + "/500", E[lang]["xian_sh"], ["cn/shaanxi/xian", "cn/municipality/sh"])
+    check(p["levelCtx"] == [S_["cn"], S_["shaanxi"], S_["municipal"]], f"{tag} 500 경로 중간 계층 {p['levelCtx']}")
+    check(p["levelSeps"] == [">", ">", "·", ">"], f"{tag} 500 경로 구분자 {p['levelSeps']}")
 
     # 4) 상하이 두 번(다수 선택 → 확인창) → 저장 안 하고 이동 → 황푸구 → 354
     open_popup(page)
@@ -646,7 +708,7 @@ def run_filter_steps(b, base):
     page.wait_for_timeout(600)
     p = probe(page)
     check(p["spots"] == 354, f"{tag} 시안+상하이·황푸구 354 ({p['spots']})")
-    check(grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"]], f"{tag} 354 구 칩 {grp(p, 'district')}")
+    all_path_checks(p, tag + "/354", E[lang]["xian_sh_huangpu"], ["cn/shaanxi/xian", "cn/municipality/sh", "cn/municipality/sh/huangpu"])
 
     # 5) + 푸둥신구 → 382
     open_popup(page)
@@ -658,8 +720,9 @@ def run_filter_steps(b, base):
     page.wait_for_timeout(600)
     p = probe(page)
     check(p["spots"] == 382, f"{tag} +푸둥신구 382 ({p['spots']})")
-    check(grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"], S_["shShort"] + "·" + S_["pudong"]], f"{tag} 382 구 칩 {grp(p, 'district')}")
-    check(p["bars"] == 1 and [g["lv"] for g in p["lvGroups"]] == ["city", "district"], f"{tag} 상단 바 계층 {p['lvGroups']}")
+    all_path_checks(p, tag + "/382", E[lang]["xian_sh_huangpu"] + " · " + S_["pudong"],
+                    ["cn/shaanxi/xian", "cn/municipality/sh", "cn/municipality/sh/huangpu", "cn/municipality/sh/pudong"])
+    check(p["levelBranches"] == 2, f"{tag} 382 경로 갈래 수 {p['levelBranches']}")
     check(p["toggleOn"] == "cn" and p["toggles"] == ["cn", "jp"], f"{tag} 상단 바 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
     check(p["guide"] != "" and "📚" in p["guide"] and "가이드" in p["guide"], f"{tag} 지역 가이드 칩 {p['guide']!r}")
     check(p["guideCards"] == 0, f"{tag} 지역 가이드 기본 접힘")
@@ -668,21 +731,22 @@ def run_filter_steps(b, base):
     page.locator('#regionLevels [data-region-unsel="cn/shaanxi/xian"]').click()
     page.wait_for_timeout(350)
     p = probe(page)
-    check(p["spots"] == 56, f"{tag} 상단 바 «시안» 칩 즉시 제외 → 56 ({p['spots']})")
-    check(not any(S_["xianShort"] in c and S_["shShort"] not in c for c in p["levelsChips"]), f"{tag} 제외된 시안 칩 제거 {p['levelsChips']}")
-    check(grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"], S_["shShort"] + "·" + S_["pudong"]], f"{tag} 남은 선택 유지 {grp(p, 'district')}")
+    check(p["spots"] == 56, f"{tag} 상단 바 «시안» 선택 해제 → 56 ({p['spots']})")
+    all_path_checks(p, tag + "/after-unsel", E[lang]["sh_districts"], ["cn/municipality/sh", "cn/municipality/sh/huangpu", "cn/municipality/sh/pudong"])
+    check(S_["xian"] not in (p["levels"] or ""), f"{tag} 제외된 시안 경로에서 사라짐 {p['levels']!r}")
 
     # 탭을 옮겨도 취소된 칩이 없고 남은 선택은 그대로
     page.click("#tab-4")
     page.wait_for_timeout(500)
     p = probe(page)
     check(p["p4spots"] == 56, f"{tag} 04 목록 56 ({p['p4spots']})")
-    check(p["levels"] and not any(c.strip().startswith(S_["xianShort"]) for c in p["levelsChips"]), f"{tag} 탭 이동 뒤 상단 바 {p['levelsChips']}")
-    check(grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"], S_["shShort"] + "·" + S_["pudong"]], f"{tag} 탭 이동 뒤 남은 선택 {grp(p, 'district')}")
+    all_path_checks(p, tag + "/tab4", E[lang]["sh_districts"], ["cn/municipality/sh", "cn/municipality/sh/huangpu", "cn/municipality/sh/pudong"])
+    check(S_["xian"] not in (p["levels"] or ""), f"{tag} 탭 이동 뒤 시안 없음 {p['levels']!r}")
     page.click("#tab-6")
     page.wait_for_timeout(500)
     p = probe(page)
-    check(p["spots"] == 56 and not any(c.strip().startswith(S_["xianShort"]) for c in p["levelsChips"]), f"{tag} 동선 지도 탭 유지 {p['levelsChips']}")
+    check(p["spots"] == 56 and S_["xian"] not in (p["levels"] or ""), f"{tag} 동선 지도 탭 유지 {p['levels']!r}")
+    all_path_checks(p, tag + "/tab6", E[lang]["sh_districts"], ["cn/municipality/sh", "cn/municipality/sh/huangpu", "cn/municipality/sh/pudong"])
     page.click("#tab-3")
     page.wait_for_timeout(450)
     check(probe(page)["guideTotal"] == 90, f"{tag} 가이드·FAQ 통합 90편 {probe(page)['guideTotal']}")
@@ -709,9 +773,9 @@ def run_brief_scenario(b, base, lang, path):
     page.wait_for_timeout(650)
     p = probe(page)
     check(p["spots"] == 56, f"{tag} 황푸구+푸둥신구만 56곳 ({p['spots']})")
-    check(p["toggleOn"] == "cn" and grp(p, "city") == [S_["shShort"]] and
-          grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"], S_["shShort"] + "·" + S_["pudong"]],
-          f"{tag} 상단 바 toggle={p['toggleOn']!r} {p['lvGroups']}")
+    check(p["toggleOn"] == "cn" and p["levels"] == E[lang]["sh_districts"],
+          f"{tag} 상단 바 toggle={p['toggleOn']!r} {p['levels']!r}")
+    all_path_checks(p, tag + "/districts-only", E[lang]["sh_districts"], ["cn/municipality/sh/huangpu", "cn/municipality/sh/pudong"])
     check(p["guide"] != "" and "📚" in p["guide"], f"{tag} 지역 가이드 칩 {p['guide']!r}")
     # 다시 열면 선택 상태 그대로
     open_popup(page)
@@ -785,8 +849,9 @@ def run_jp(b, base):
     page.wait_for_timeout(650)
     p = probe(page)
     check(p["spots"] == 282, f"{tag} 가고시마시·시내·긴코만 282 ({p['spots']})")
-    check(p["toggleOn"] == "jp" and p["levels"] and S["ko"]["kgCity"] in p["levels"] and S["ko"]["kgCityDistrict"] in p["levels"],
-          f"{tag} 상단 바 toggle={p['toggleOn']!r} {p['levels']!r}")
+    check(p["toggleOn"] == "jp" and p["levels"] == E["ko"]["kg_area"],
+          f"{tag} 상단 바 경로 toggle={p['toggleOn']!r} {p['levels']!r}")
+    all_path_checks(p, tag + "/area", E["ko"]["kg_area"], ["jp/kagoshima/46201/city"])
     open_popup(page)
     p = probe(page)
     check(p["path"] == "jp/kagoshima/46201" and state_of(p, "jp/kagoshima/46201/city") == "s-full",
@@ -822,7 +887,8 @@ def run_jp_unified(b, base, lang, path):
     page.wait_for_timeout(700)
     p = probe(page)
     check(p["dlg"] is False and p["spots"] == 1008, f"{tag} 가고시마현 전체 저장 → 1,008곳 ({p['spots']})")
-    check(p["toggleOn"] == "jp" and p["levels"] and S_["kgPref"] in p["levels"], f"{tag} 상단 바 toggle={p['toggleOn']!r} {p['levels']!r}")
+    check(p["toggleOn"] == "jp" and p["levels"] == E[lang]["kg_pref"], f"{tag} 상단 바 경로 toggle={p['toggleOn']!r} {p['levels']!r}")
+    all_path_checks(p, tag + "/pref", E[lang]["kg_pref"], ["jp/kagoshima"])
     check(p["overflow"] == 0, f"{tag} 가로 넘침 {p['overflow']}")
     if errs:
         fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
@@ -852,15 +918,16 @@ def run_country_toggle_roundtrip(b, base, lang, path):
     page.wait_for_timeout(700)
     p = probe(page)
     check(p["toggleOn"] == "jp" and p["toggles"] == ["cn", "jp"], f"{tag} 저장 뒤 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
-    check(p["levels"] and S_["kgPref"] in p["levels"] and p["levelsChips"] == [S_["kgPref"]], f"{tag} 저장 뒤 시·현 칩 {p['levelsChips']}")
+    all_path_checks(p, tag + "/saved", E[lang]["kg_pref"], ["jp/kagoshima"])
+    check(p["levelsChips"] == [S_["kgPref"]], f"{tag} 저장 뒤 선택 항목 {p['levelsChips']}")
     check(p["spots"] == 1008, f"{tag} 저장 뒤 1008 ({p['spots']})")
 
     # 국가 버튼을 눌러도 방금 고른 상태가 지워지거나 이전 버튼으로 돌아가지 않는다
     page.click('.fn-countries [data-country="jp"]')     # 이미 일본 — 아무 것도 안 바뀐다
     page.wait_for_timeout(500)
     p = probe(page)
-    check(p["toggleOn"] == "jp" and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
-          f"{tag} 제자리 일본 버튼 클릭 → 유지 {p['toggleOn']!r} {p['levelsChips']} {p['spots']}")
+    check(p["toggleOn"] == "jp" and p["levels"] == E[lang]["kg_pref"] and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
+          f"{tag} 제자리 일본 버튼 클릭 → 유지 {p['toggleOn']!r} {p['levels']!r} {p['levelsChips']} {p['spots']}")
     page.click('.fn-countries [data-country="cn"]')
     page.wait_for_timeout(700)
     p = probe(page)
@@ -869,8 +936,9 @@ def run_country_toggle_roundtrip(b, base, lang, path):
     page.click('.fn-countries [data-country="jp"]')
     page.wait_for_timeout(700)
     p = probe(page)
-    check(p["toggleOn"] == "jp" and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
-          f"{tag} 일본 버튼 → 가고시마현 선택 유지 {p['toggleOn']!r} {p['levelsChips']} {p['spots']}")
+    check(p["toggleOn"] == "jp" and p["levels"] == E[lang]["kg_pref"] and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
+          f"{tag} 일본 버튼 → 가고시마현 선택 유지 {p['toggleOn']!r} {p['levels']!r} {p['levelsChips']} {p['spots']}")
+    all_path_checks(p, tag + "/back-jp", E[lang]["kg_pref"], ["jp/kagoshima"])
 
     # 중국에서 도시 칩(칭다오)을 켜고 일본·중국 왕복 — 각 나라의 최신 선택이 남는다
     page.click('.fn-countries [data-country="cn"]')
@@ -882,8 +950,9 @@ def run_country_toggle_roundtrip(b, base, lang, path):
     page.click('.fn-countries [data-country="jp"]')
     page.wait_for_timeout(700)
     p = probe(page)
-    check(p["toggleOn"] == "jp" and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
-          f"{tag} 일본 왕복 뒤 가고시마현 유지 {p['toggleOn']!r} {p['levelsChips']}")
+    check(p["toggleOn"] == "jp" and p["levels"] == E[lang]["kg_pref"] and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
+          f"{tag} 일본 왕복 뒤 가고시마현 유지 {p['toggleOn']!r} {p['levels']!r}")
+    all_path_checks(p, tag + "/roundtrip-jp", E[lang]["kg_pref"], ["jp/kagoshima"])
     page.click('.fn-countries [data-country="cn"]')
     page.wait_for_timeout(700)
     p = probe(page)
@@ -897,8 +966,9 @@ def run_country_toggle_roundtrip(b, base, lang, path):
     page.click('.fn-countries [data-country="jp"]')
     page.wait_for_timeout(700)
     p = probe(page)
-    check(p["toggleOn"] == "jp" and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
-          f"{tag} 새로고침 뒤 일본 전환 → 가고시마현 {p['toggleOn']!r} {p['levelsChips']}")
+    check(p["toggleOn"] == "jp" and p["levels"] == E[lang]["kg_pref"] and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
+          f"{tag} 새로고침 뒤 일본 전환 → 가고시마현 {p['toggleOn']!r} {p['levels']!r}")
+    all_path_checks(p, tag + "/reload-jp", E[lang]["kg_pref"], ["jp/kagoshima"])
     page.click('.fn-countries [data-country="cn"]')
     page.wait_for_timeout(700)
     p = probe(page)
@@ -907,6 +977,76 @@ def run_country_toggle_roundtrip(b, base, lang, path):
     if errs:
         fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
     ctx.close()
+
+
+# ---------------------------------------------------------------- v2.11.1 경로·계층 한 줄 (계층 생략 금지)
+# 사용자 확정: «중국 > 산시성 > 시안시», «중국 > 산시성 > 시안시 · 직할시 > 상하이시»,
+#            «중국 > 산둥성 > 칭다오시 · 옌타이시», «일본 > 가고시마현 > 가고시마시»
+#  · adminTree 의 실제 계층(성·직할시 포함)을 하나도 생략하지 않는다(«시안» 같은 축약 금지)
+#  · 계층은 « > », 같은 단계 형제는 « · », 국가 접두사는 한 번
+#  · 선택 노드만 버튼(data-region-unsel · title/aria-label 해제 안내), 거쳐 가는 상위 계층은 글자
+#  · 옛 분홍 칩(.fn-lchip/.fn-lv/.fn-bar) 0 · PC 한 줄 · 모바일 가로 넘침 0px
+#  · 국가 버튼 [중국][일본] 상시 유지
+def run_hierarchy_matrix(b, base, lang, path):
+    S_ = S[lang]; E_ = E[lang]
+    cases = [
+        ("cn", ["cn/shaanxi/xian"], E_["xian"], ["cn/shaanxi/xian"], False),
+        ("cn", ["cn/shaanxi/xian", "cn/municipality/sh"], E_["xian_sh"], ["cn/shaanxi/xian", "cn/municipality/sh"], True),
+        ("cn", ["cn/shandong/qd", "cn/shandong/yt"], E_["qd_yt"], ["cn/shandong/qd", "cn/shandong/yt"], False),
+        ("cn", ["cn/shaanxi/xian", "cn/shandong/qd", "cn/municipality/sh"], E_["three"],
+         ["cn/shaanxi/xian", "cn/shandong/qd", "cn/municipality/sh"], False),
+        ("cn", ["cn/shaanxi/xian/yanta"], E_["yanta"], ["cn/shaanxi/xian/yanta"], False),
+        ("jp", ["jp/kagoshima"], E_["kg_pref"], ["jp/kagoshima"], False),
+        ("jp", ["jp/kagoshima/46201"], E_["kg_city"], ["jp/kagoshima/46201"], False),
+    ]
+    for vw in (1280, 390):
+        for cc, sel, exp, keys, click_test in cases:
+            tag = f"[{lang}/{vw}/hier]"
+            ctx = b.new_context(viewport={"width": vw, "height": 844}, is_mobile=vw < 500, has_touch=vw < 500)
+            page = ctx.new_page()
+            errs: list[str] = []
+            page.on("pageerror", lambda e: errs.append(str(e)))
+            page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            url = path + ("?c=jp" if cc == "jp" else "")
+            page.goto(base + url, wait_until="domcontentloaded")
+            page.wait_for_timeout(900)
+            page.evaluate("""([lang, cc, sel]) => {
+                try { localStorage.clear(); } catch (e) {}
+                if (cc === 'jp') localStorage.setItem('fn.hub.country', 'jp');
+                localStorage.setItem('fn.hub.region.' + lang + '.' + cc, JSON.stringify(sel));
+                localStorage.setItem('fn.hub.regionPrev.' + lang + '.' + cc, JSON.stringify(['xian']));
+            }""", [lang, cc, sel])
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_timeout(900)
+            p = probe(page)
+            all_path_checks(p, tag, exp, keys)
+            check(p["overflow"] == 0 and p["barOverflowX"] == 0, f"{tag} 가로 넘침 {p['overflow']}/{p['barOverflowX']}")
+            check(p["toggles"] == ["cn", "jp"] and p["toggleOn"] == cc, f"{tag} 국가 버튼 상시 {p['toggles']} on={p['toggleOn']!r}")
+            check(p["levelSeps"].count(">") == exp.count(" > ") and p["levelSeps"].count("·") == exp.count(" · "),
+                  f"{tag} 구분자 {p['levelSeps']} vs {exp!r}")
+            if cc == "cn" and sel == ["cn/shaanxi/xian/yanta"]:
+                # 구만 골랐을 때 시안시·산시성은 해제 버튼이 아니라 거쳐 가는 계층 글자
+                check(p["levelKeys"] == ["cn/shaanxi/xian/yanta"], f"{tag} 구 선택 시 해제 버튼 {p['levelKeys']}")
+                check(p["levelCtx"] == [E_[ "cn" ], S_["shaanxi"], S_["xian"]], f"{tag} 구 경로 중간 계층 {p['levelCtx']}")
+            if vw >= 900:
+                check(p["levelLines"] == 1, f"{tag} PC 경로가 한 줄이 아니다 lines={p['levelLines']} box={p['levelBox']}")
+            else:
+                check(p["levelBox"] and p["levelBox"]["h"] > 0 and p["barOverflowX"] == 0, f"{tag} 모바일 경로 상자 {p['levelBox']}")
+            if click_test:
+                # 경로 안의 선택 항목을 누르면 그 항목만 해제된다 (상하이시 해제 → 시안시만)
+                page.locator('#regionLevels [data-region-unsel="cn/municipality/sh"]').click()
+                page.wait_for_timeout(400)
+                p2 = probe(page)
+                all_path_checks(p2, tag + "/unsel-sh", E_["xian"], ["cn/shaanxi/xian"])
+                check(p2["spots"] == 326, f"{tag} 상하이 해제 뒤 326 ({p2['spots']})")
+                # 남은 시안시를 누르면 선택이 모두 풀려 기본 도시 칩 바로 돌아간다
+                page.locator('#regionLevels [data-region-unsel="cn/shaanxi/xian"]').click()
+                page.wait_for_timeout(400)
+                p3 = probe(page)
+                check(p3["levels"] is None and p3["oldChips"] == 0, f"{tag} 시안 해제 뒤 기본 바 {p3['levels']!r}")
+                check(p3["toggles"] == ["cn", "jp"] and p3["spots"] == 326, f"{tag} 해제 뒤 국가 버튼/목록 {p3['toggles']} {p3['spots']}")
+            check(not errs, f"{tag} 콘솔 에러 {errs[:2]}")
+            ctx.close()
 
 
 # ---------------------------------------------------------------- 스크린샷 (world · main bar)
@@ -944,6 +1084,8 @@ def main() -> int:
                 run_jp_unified(b, base, lang, path)
             for lang, path in PAGES:
                 run_country_toggle_roundtrip(b, base, lang, path)
+            for lang, path in PAGES:
+                run_hierarchy_matrix(b, base, lang, path)
             run_shots(b, base)
             b.close()
     except Exception:
