@@ -915,12 +915,15 @@ def klook_affiliate(lang, cities):
     """
     q = KLOOK_SEARCH[lang]
     return {"aid": KLOOK_AID, "home": KLOOK_HOME[lang], "search": q,
-            "city": {c["key"]: q + quote(c[lang]) for c in cities}}
+            "city": {c["key"]: q + quote(c[lang]) for c in cities},
+            "approved": BOOKING_SITES["klook"].get("approved") is True}
 
 
 # 예매 사이트 중앙 설정 (2026-12-30, #34824) — assets/hub/src/booking_sites.json 한 곳만
 # 고치면 트립닷컴·아고다·클룩의 제휴 파라미터와 호텔 검색 URL 이 네 벌 데이터에 모두 붙는다.
-# 승인 전에는 allianceid / agoda.extra 가 비어 있어 일반 공식 검색 URL 로만 연결된다.
+# 승인 규칙 (#35072, 2026-12-30): approved 가 true 인 사이트만 화면에 나온다. 승인 전에는
+# allianceid / agoda.extra 가 비어 있고 approved:false 라, hub.js 가 그 사이트(와 예매 버튼)를
+# 아예 그리지 않는다. 승인되면 이 파일에서 approved:true + ID 만 채우고 재빌드하면 끝.
 BOOKING_SITES_PATH = os.path.join(SRC, "booking_sites.json")
 with open(BOOKING_SITES_PATH, encoding="utf-8") as f:
     BOOKING_SITES = json.load(f)
@@ -929,7 +932,8 @@ KLOOK_AID = BOOKING_SITES["klook"]["aid"]
 
 
 def booking_affiliate(lang):
-    """Trip.com / Agoda / hotel-search settings for one language (central file)."""
+    """Trip.com / Agoda / hotel-search settings for one language (central file).
+    Each site dict carries its own `approved` flag straight from booking_sites.json."""
     return {"trip": dict(BOOKING_SITES["trip"]),
             "agoda": dict(BOOKING_SITES["agoda"]),
             "hotelSearch": dict(BOOKING_SITES["hotelSearch"][lang])}

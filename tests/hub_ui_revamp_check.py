@@ -252,8 +252,10 @@ def run_ui(b, base, lang, country, path):
     }""")
     check(ok_sort == "", f"[{tag}] 이름순 정렬이 아니다: {ok_sort}")
 
-    # ② 장소 이름 클릭 → 상세 (실제 클룩 상품이 연결된 장소로 연다)
-    page.locator('#spotList .spot:has(.spot-act [data-bsites="klook"]) .spot-name').first.click()
+    # ② 장소 이름 클릭 → 상세 (실제 클룩 상품이 연결된 «명소» 로 연다 — 숙소 카드도 이제 data-bsites=klook 이라 id 로 집는다)
+    _kd = json.loads((ROOT / "assets" / "hub" / "data" / f"ko-{country}.json").read_text(encoding="utf-8"))
+    _kspot = next(p["id"] for p in _kd["places"] if p.get("klook") and p.get("group") != "stay")
+    page.locator(f'#spotList .spot[data-id="{_kspot}"] .spot-name').first.click()
     page.wait_for_timeout(400)
     dlg = page.evaluate("""() => {
         const d = document.getElementById('placeDlg');
@@ -310,13 +312,13 @@ def run_ui(b, base, lang, country, path):
         check(not plain["card"], f"[{tag}] 예매할 곳 없는 장소 카드에 예매 버튼이 남아 있다")
 
     # ② 카드의 예매 버튼 — 동선에 담기 바로 옆, 누르면 사이트 선택 팝업
-    card = page.evaluate("""() => {
-        const s = document.querySelector('#spotList .spot:has(.spot-act [data-bsites="klook"])');
+    card = page.evaluate("""(id) => {
+        const s = document.querySelector('#spotList .spot[data-id="' + id + '"]');
         const kids = [...s.querySelector('.spot-act').children].map(e => e.textContent.trim());
         const b = s.querySelector('.spot-act [data-book]');
         return {kids: kids, label: b ? b.textContent.trim() : '', attr: b ? b.getAttribute('data-book') : '',
                 tag: b ? b.tagName : '', href: s.querySelector('.spot-act a[href*="klook.com"]') ? 'yes' : ''};
-    }""")
+    }""", _kspot)
     check(card["kids"] and BOOK[lang] in card["kids"][1] and card["tag"] == "BUTTON" and not card["href"],
           f"[{tag}] 카드 예매 버튼 위치 {card['kids']}")
     check((card["attr"] or "").startswith("place:"), f"[{tag}] 카드 예매 버튼 {card}")

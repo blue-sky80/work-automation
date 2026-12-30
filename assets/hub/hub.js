@@ -917,8 +917,7 @@
     state.cityData = D.cities.filter(function (c) { return c.key === state.city; })[0] || D.cities[0];
     /* 지역 선택(«지역 선택» 팝업) 필터 — 저장된 선택을 읽어 지금 나라에 맞으면 좁힌다.
        탭을 옮겨도 유지되고, 사용자가 해제하거나 초기화할 때만 사라진다. */
-    state.region = regionLoad();
-    if (state.region.length && regionCc(state.region[0]) !== D.meta.key) state.region = [];
+    state.region = regionLoad(D.meta.key);
     REGION.eff = regionEffective(state.region);
     if (state.region.length) {
       var rcs = regionCities();
@@ -1023,8 +1022,9 @@
     if (!aid) return url;
     return url + (url.indexOf("?") >= 0 ? "&" : "?") + "aid=" + encodeURIComponent(aid);
   }
-  function klookReady() { var a = affKlook(); return !!(a.aid && a.search); }
+  function klookReady() { var a = affKlook(); return siteApproved("klook") && !!(a.aid && a.search); }
   function klookCityUrl(key) {
+    if (!siteApproved("klook")) return "";
     var a = affKlook();
     var url = (a.city || {})[key] || (a.search ? a.search + encodeURIComponent(cityName(key)) : "");
     return withAid(url, a.aid);
@@ -1035,7 +1035,7 @@
      rather than a search page that returns zero results. */
   function klookPlaceUrl(p) {
     var a = affKlook();
-    if (!a.aid || !p.klook) return "";
+    if (!siteApproved("klook") || !a.aid || !p.klook) return "";
     return withAid(p.klook, a.aid);
   }
   /* ---------------------------------------------------------------- booking selector
@@ -1043,6 +1043,15 @@
      only the sites that really work for that place or journey. Partner settings live in
      one file — assets/hub/src/booking_sites.json → data affiliate.trip / .agoda / .hotelSearch. */
   function affAgoda() { return (D.affiliate && D.affiliate.agoda) || {}; }
+  /* 승인 규칙 (2026-12-30, #35072): booking_sites.json 에서 approved:true 가 된 사이트만 화면에 낸다.
+     코드에 URL 템플릿·ID 가 들어 있어도 승인 전에는 기능이 켜지지 않는다 — 승인되면
+     booking_sites.json 한 곳에서 approved:true + ID 만 넣고 재빌드하면 전체에 한 번에 붙는다. */
+  function siteApproved(site) {
+    if (site === "trip") return affTrip().approved === true;
+    if (site === "agoda") return affAgoda().approved === true;
+    if (site === "klook") return affKlook().approved === true;
+    return false;
+  }
   function hotelSearchTpl(site) { return ((D.affiliate && D.affiliate.hotelSearch) || {})[site] || ""; }
   function agodaUrl(url) {
     var extra = String(affAgoda().extra || "").replace(/^[?&]/, "");
@@ -1050,6 +1059,7 @@
     return url + (url.indexOf("?") >= 0 ? "&" : "?") + extra;
   }
   function isAdSite(site) {
+    if (!siteApproved(site)) return false;
     if (site === "trip") return !!affTrip().allianceid;
     if (site === "agoda") return !!String(affAgoda().extra || "");
     if (site === "klook") return !!affKlook().aid;
@@ -1057,18 +1067,19 @@
   }
   function stayQuery(p) { return p.local || p.kq || p.name || ""; }
   function klookQuery(p) { return String(p.kq || p.name || "").split("|")[0].trim(); }
-  /* only the sites that can really take this place: a verified Klook product for sights,
-     Trip.com · Agoda · Klook hotel search for stays, Trip.com for flights and trains */
+  /* only the sites that can really take this place AND are approved (approved:true):
+     a verified Klook product for sights, Klook hotel search for stays;
+     Trip.com · Agoda stay listed in booking_sites.json but hidden until approved */
   function placeBookOptions(p) {
     var out = [];
     if (!p) return out;
     if (p.group === "stay") {
       var q = stayQuery(p);
       var tt = hotelSearchTpl("trip"), ta = hotelSearchTpl("agoda");
-      if (tt && q) out.push({ site: "trip", kind: "hotel", url: tripUrl(tt.replace("{q}", encodeURIComponent(q))) });
-      if (ta && q) out.push({ site: "agoda", kind: "hotel", url: agodaUrl(ta.replace("{q}", encodeURIComponent(q))) });
+      if (siteApproved("trip") && tt && q) out.push({ site: "trip", kind: "hotel", url: tripUrl(tt.replace("{q}", encodeURIComponent(q))) });
+      if (siteApproved("agoda") && ta && q) out.push({ site: "agoda", kind: "hotel", url: agodaUrl(ta.replace("{q}", encodeURIComponent(q))) });
       var kq = klookQuery(p);
-      if (klookReady() && kq) out.push({ site: "klook", kind: "hotel", url: withAid(affKlook().search + encodeURIComponent(kq), affKlook().aid) });
+      if (siteApproved("klook") && klookReady() && kq) out.push({ site: "klook", kind: "hotel", url: withAid(affKlook().search + encodeURIComponent(kq), affKlook().aid) });
       return out.filter(function (o) { return !!o.url; });
     }
     var ku = klookPlaceUrl(p);
@@ -1076,7 +1087,7 @@
     return out;
   }
   function journeyBookOptions(url, kind) {
-    if (!url) return [];
+    if (!url || !siteApproved("trip")) return [];      /* 승인 전에는 항공·기차 예매를 내지 않는다 */
     return [{ site: "trip", kind: kind || "flight", url: tripUrl(url) }];
   }
   /* the one booking button — the same 예매 / Book label everywhere */
@@ -1088,7 +1099,7 @@
       '" aria-haspopup="dialog">' + esc(T.book.label) + "</button>";
   }
   function bookBtnJourney(url, kind, title, cls) {
-    if (!url) return "";
+    if (!journeyBookOptions(url, kind).length) return "";     /* 승인된 사이트가 없으면 버튼도 없다 — 빈 팝업 방지 */
     return '<button type="button" class="' + cls + '" data-book="journey" data-bsites="trip" data-bkind="' + esc(kind) + '" data-burl="' + esc(url) +
       '" data-btitle="' + esc(title || "") + '" aria-haspopup="dialog">' + esc(T.book.label) + "</button>";
   }
@@ -6303,18 +6314,38 @@
   var REGION = { eff: [], guideOpen: false };
 
   function regionActive() { return !!(state.region && state.region.length); }
-  /* 저장 키는 나라(D.meta.key)와 상관없이 하나 — 나라를 골라도 선택이 그대로 따라오게 */
-  function regionStoreKey() { return "fn.hub.region." + LANG; }
-  function regionPrevStoreKey() { return "fn.hub.regionPrev." + LANG; }
+  /* 저장 키는 나라별로 하나 — 나라를 바꿔도 그 나라의 최신 선택(지역 필터·도시 칩)이 그대로 남는다.
+     (전에는 나라 구분 없이 한 키여서, 한 나라의 지역 선택이 다른 나라의 선택을 덮어썼다) */
+  function regionStoreKey(cc) { return "fn.hub.region." + LANG + "." + (cc || D.meta.key); }
+  function regionPrevStoreKey(cc) { return "fn.hub.regionPrev." + LANG + "." + (cc || D.meta.key); }
+  function regionLegacyKey() { return "fn.hub.region." + LANG; }
   function regionStoreGet(k) {
     try { var a = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
   }
   function regionStoreSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function regionLoad() {
-    return regionStoreGet(regionStoreKey()).filter(function (x) { return typeof x === "string" && x; });
+  /* 이전 버전은 나라 구분 없이 한 키(fn.hub.region.<lang>)에 저장했다 — 그 나라 것일 때만 이어받는다 */
+  function regionLoad(cc) {
+    cc = cc || D.meta.key;
+    var key = regionStoreKey(cc);
+    var raw = regionStoreGet(key).filter(function (x) { return typeof x === "string" && x && regionCc(x) === cc; });
+    if (!raw.length) {
+      var old = regionStoreGet(regionLegacyKey()).filter(function (x) { return typeof x === "string" && x && regionCc(x) === cc; });
+      if (old.length) { regionStoreSet(key, JSON.stringify(old)); raw = old; }
+    }
+    return raw;
   }
-  function regionSave() { regionStoreSet(regionStoreKey(), JSON.stringify(state.region || [])); }
+  function regionSave() {
+    var sel = state.region || [];
+    var cc = sel.length ? regionCc(sel[0]) : D.meta.key;
+    regionStoreSet(regionStoreKey(cc), JSON.stringify(sel));
+    regionStoreSet(regionLegacyKey(), "");      /* 옛 공용 키가 빈 나라 키를 다시 채우지 않게 */
+  }
   function regionCc(key) { return key.indexOf("p:") === 0 ? key.slice(2, 4) : key.slice(0, 2); }
+  /* 다른 나라에 저장된 도시 칩 선택 — 그 나라로 건너갈 때 «그 나라의 최신 도시» 로 되살린다 */
+  function regionCitiesOf(cc) {
+    try { return (localStorage.getItem("fn.hub." + cc + "." + LANG + ".cities") || "").split(",").filter(Boolean); }
+    catch (e) { return []; }
+  }
   function regionPathOf(key) {
     if (key.indexOf("/") >= 0) return key;            /* 노드 키: cn/shaanxi/xian/lintong */
     var t = adminTree();
@@ -6367,17 +6398,21 @@
       REGION.eff = [];
       regionSave();
       if (was) {
-        var prev = regionStoreGet(regionPrevStoreKey()).filter(function (k) { return D.cities.some(function (c) { return c.key === k; }); });
+        var prev = regionStoreGet(regionPrevStoreKey(D.meta.key)).filter(function (k) { return D.cities.some(function (c) { return c.key === k; }); });
         state.cities = prev.length ? prev : D.cities.map(function (c) { return c.key; });
       }
-      regionStoreSet(regionPrevStoreKey(), "");
+      regionStoreSet(regionPrevStoreKey(D.meta.key), "");
       regionApply();
       return;
     }
-    if (!was) regionStoreSet(regionPrevStoreKey(), JSON.stringify(state.cities || []));
+    var cc = regionCc(next[0]);
+    if (!was) {
+      /* 필터를 걸기 전의 도시 칩 선택 — 그 나라 것으로 저장해 두었다가 필터를 풀 때 되살린다 */
+      var prevNow = cc === D.meta.key ? (state.cities || []) : regionCitiesOf(cc);
+      regionStoreSet(regionPrevStoreKey(cc), JSON.stringify(prevNow));
+    }
     state.region = next;
     regionSave();
-    var cc = regionCc(next[0]);
     if (cc !== D.meta.key && kCountry(cc)) {
       var wasOpen = !!ADMIN.open;
       switchCountry(cc);            /* readState 가 저장된 선택을 읽어 다시 좁힌다 */
@@ -6440,45 +6475,43 @@
     } catch (e) { /* the app frame has no address bar to update */ }
   }
 
-  /* ── 상단 바: «지역 선택» 버튼은 항상 왼쪽에, 선택이 있으면 국가 | 시 | 구 계층 칩 ── */
+  /* ── 상단 바: «지역 선택» · 국가(중국/일본) · 도시 칩 또는 시 | 구 계층 칩 ──
+     국가 버튼(중국·일본)은 지역을 골라도 그대로 남는다 — 누르면 그 나라로 전환하고, 그 나라에
+     저장된 최신 지역·도시 선택을 그대로 보여 준다. (전에는 지역을 고르면 국가 버튼이 «국가 칩»
+     하나로 바뀌어, 그걸 누르면 방금 고른 지역이 지워지고 이전 버튼들로 되돌아갔다) */
   function regionBarHtml() {
     var btn = '<button type="button" class="fn-region' + (regionActive() ? " on" : "") + '" id="regionOpen" aria-haspopup="dialog" aria-controls="adminDlg">' +
       '<span aria-hidden="true">🗺</span> ' + esc(T.admin.btn) + "</button>";
     if (!regionActive()) return btn + countryRow() + cityRow();
-    return btn + '<div class="fn-levels" id="regionLevels" role="group" aria-label="' + esc(T.admin.title) + '">' + regionLevelsHtml() + "</div>";
+    var lv = regionLevelsHtml();
+    return btn + countryRow() +
+      (lv ? '<div class="fn-sep" aria-hidden="true"></div><div class="fn-levels" id="regionLevels" role="group" aria-label="' + esc(T.admin.title) + '">' + lv + "</div>" : "");
   }
   function regionLevelsHtml() {
     var t = adminTree(), sel = state.region || [];
-    var ccKeys = [], midKeys = [], lowKeys = [], seen = {};
+    var midKeys = [], lowKeys = [], seen = {};
     function push(arr, k) { if (k && !seen["m" + k]) { seen["m" + k] = 1; arr.push(k); } }
     sel.forEach(function (k) {
-      var path = regionPathOf(k);
-      push(ccKeys, path.slice(0, 2));
       if (k.indexOf("p:") === 0) {
-        var dn = t.nodes[path];
+        var dn = t.nodes[regionPathOf(k)];
         if (dn && dn.parent) push(midKeys, dn.parent);
         lowKeys.push(k);
         return;
       }
       var n = t.nodes[k];
       if (!n) return;
-      if (n.kind === "country") return;
+      if (n.kind === "country") return;      /* 국가는 바로 위 국가 버튼(중국/일본)이 보여 준다 */
       if (n.kind === "district") { if (n.parent) push(midKeys, n.parent); lowKeys.push(k); }
       else push(midKeys, k);        /* region(성·현) · group(직할시 여러 곳) · city */
     });
-    var out = "";
-    if (ccKeys.length) out += '<span class="fn-lv" data-lv="country">' + ccKeys.map(function (k) {
-      var n = t.nodes[k];
-      return '<button type="button" class="fn-lchip" data-region-unsel="' + esc(k) + '" aria-pressed="true">' +
-        (k === "cn" ? "🇨🇳 " : "🇯🇵 ") + esc(n ? n.label : k) + "</button>";
-    }).join("") + "</span>";
-    if (midKeys.length) out += '<span class="fn-bar" aria-hidden="true">|</span><span class="fn-lv" data-lv="city">' + midKeys.map(function (k) {
+    var groups = [];
+    if (midKeys.length) groups.push('<span class="fn-lv" data-lv="city">' + midKeys.map(function (k) {
       return '<button type="button" class="fn-lchip" data-region-unsel="' + esc(k) + '" aria-pressed="true">' + esc(regionLabel(k)) + "</button>";
-    }).join("") + "</span>";
-    if (lowKeys.length) out += '<span class="fn-bar" aria-hidden="true">|</span><span class="fn-lv" data-lv="district">' + lowKeys.map(function (k) {
+    }).join("") + "</span>");
+    if (lowKeys.length) groups.push('<span class="fn-lv" data-lv="district">' + lowKeys.map(function (k) {
       return '<button type="button" class="fn-lchip" data-region-unsel="' + esc(k) + '" aria-pressed="true">' + esc(regionLabel(k)) + "</button>";
-    }).join("") + "</span>";
-    return out;
+    }).join("") + "</span>");
+    return groups.join('<span class="fn-bar" aria-hidden="true">|</span>');
   }
   function paintRegionBar() {
     var bar = $("#regionbar");
@@ -7693,11 +7726,15 @@
     state = { cities: (lsGet("cities", "") || "").split(",").filter(Boolean) };
     readState();
     state.tab = keepTab;
+    /* 그 나라의 최신 도시 선택을 저장·동기화한다 — 새로고침·나라 왕복에도 같은 도시·지역이 남는다 */
+    try { lsSet("cities", state.cities.join(",")); lsSet("city", state.city); } catch (e) {}
     try { lsSet("country", k); } catch (e) {}
     try { localStorage.setItem("fn.hub.country", k); } catch (e) {}
     try {
       var u = new URL(location.href);
-      u.searchParams.delete("r"); u.searchParams.set("t", String(keepTab));
+      if (state.cities.length > 1) u.searchParams.set("r", state.cities.join(","));
+      else u.searchParams.set("r", state.city);
+      u.searchParams.set("t", String(keepTab));
       /* 기본 나라는 주소에 남기지 않고, 다른 나라는 ?c= 로 남겨 링크·새로고침에서도 유지한다 */
       if (k && k !== BOOT.country) u.searchParams.set("c", k);
       else u.searchParams.delete("c");

@@ -8,15 +8,17 @@
   A. 사이트별 이름이 박힌 예매 버튼이 남아 있지 않다 — 카드·상세의 버튼은 모두 ‘예매’(Book)
   B. 명소(클룩 직결 상품): 예매 → 팝업에 클룩 1곳(상품 URL · aid=147698 · AD · _blank ·
      noopener noreferrer) + 하단 제휴 안내 1줄. 버튼 하나만 있는 곳도 팝업을 거친다.
-  C. 숙소: 예매 → 팝업에 트립닷컴·아고다·클룩 호텔 검색 3곳. 승인 전인 트립·아고다에는
-     가짜 제휴 파라미터·AD 표시가 없고, 클룩만 aid=147698·AD 가 붙는다.
-  D. 항공·기차(플래너): 트립닷컴 직접 링크가 사라지고 예매 → 팝업(트립닷컴)만 남는다.
+  C. 숙소: 예매 → 팝업에 **승인된 클룩 1곳만** (호텔 검색 · aid=147698 · AD).
+     승인 전인 트립닷컴·아고다는 booking_sites.json 에 템플릿은 있어도 화면에 절대 안 나온다 (승인 규칙 #35072).
+  D. 항공·기차(플래너): 승인된 사이트가 0곳이므로 예매 버튼 자체가 없고(빈 팝업 없음),
+     직접 예약 링크도 없다. 트립닷컴이 승인되면(approved:true) 그 때 전체에 나타난다.
   E. 팝업은 × 버튼 · Escape · 바깥 클릭으로 닫히고, PC(1280)·모바일(390) 가로 넘침 0px,
      콘솔·페이지 에러 0.
-  F. 데이터: 네 벌(ko/en × cn/jp) affiliate 에 trip·agoda·hotelSearch 중앙 설정이 들어 있다.
+  F. 데이터: 네 벌(ko/en × cn/jp) affiliate 에 trip·agoda·hotelSearch 중앙 설정과 각 사이트의
+     approved 값(klook true / trip false / agoda false)이 그대로 들어 있다.
 
     python3 tests/book_selector_check.py            # 검사만
-    python3 tests/book_selector_check.py --shots    # + downloads/book_popup_*.png 4장
+    python3 tests/book_selector_check.py --shots    # + downloads/book_popup_*.png
 """
 from __future__ import annotations
 
@@ -68,10 +70,16 @@ def check_data() -> None:
         hs = aff.get("hotelSearch") or {}
         if aff.get("klook", {}).get("aid") != AID:
             fail(f"{name}: affiliate.klook.aid != {AID}")
+        if aff.get("klook", {}).get("approved") is not True:
+            fail(f"{name}: affiliate.klook.approved 가 true 가 아니다 {aff.get('klook', {}).get('approved')!r}")
         if trip.get("allianceid") != "" or trip.get("sid") != "fieldnote-hub":
             fail(f"{name}: affiliate.trip 승인 전 값이 아니다 {trip}")
+        if trip.get("approved") is not False:
+            fail(f"{name}: affiliate.trip.approved 가 false 가 아니다 {trip.get('approved')!r}")
         if agoda.get("extra") != "":
             fail(f"{name}: affiliate.agoda.extra 승인 전 값이 아니다 {agoda}")
+        if agoda.get("approved") is not False:
+            fail(f"{name}: affiliate.agoda.approved 가 false 가 아니다 {agoda.get('approved')!r}")
         for site in ("trip", "agoda"):
             if "{q}" not in (hs.get(site) or ""):
                 fail(f"{name}: affiliate.hotelSearch.{site} 검색 템플릿 없음 {hs.get(site)!r}")
@@ -84,6 +92,15 @@ def check_data() -> None:
     src = json.loads((ROOT / "assets" / "hub" / "src" / "booking_sites.json").read_text(encoding="utf-8"))
     if src.get("klook", {}).get("aid") != AID:
         fail("booking_sites.json: klook.aid")
+    if src.get("klook", {}).get("approved") is not True:
+        fail("booking_sites.json: klook.approved")
+    if src.get("trip", {}).get("approved") is not False or src.get("agoda", {}).get("approved") is not False:
+        fail("booking_sites.json: trip/agoda.approved 는 승인 전 false")
+    # 승인 규칙: hub.js 는 approved===true 인 사이트만 낸다
+    hub_js = (ROOT / "assets" / "hub" / "hub.js").read_text(encoding="utf-8")
+    for needle in ("siteApproved(\"trip\")", "siteApproved(\"agoda\")", "siteApproved(\"klook\")", '.approved === true'):
+        if needle not in hub_js:
+            fail(f"hub.js 에 승인 필터 {needle} 가 없다")
 
 
 MODAL = """() => {
@@ -97,6 +114,7 @@ MODAL = """() => {
   return {open: d ? d.open : null,
           sub: (document.getElementById('bookDlgSub') || {}).textContent || '',
           note: ((d || {}).querySelector ? (d.querySelector('.book-note') || {}).textContent : '') || '',
+          text: d ? d.innerText.replace(/\\s+/g, ' ').trim() : '',
           links: a,
           w: d ? d.getBoundingClientRect().width : 0,
           sw: d ? d.scrollWidth : 0,
@@ -128,19 +146,17 @@ def check_spot_modal(tag: str, lang: str, m: dict) -> None:
 def check_hotel_modal(tag: str, lang: str, m: dict) -> None:
     check(m["open"] is True, f"[{tag}] 숙소 예매 팝업 안 열림")
     links = m["links"]
-    check([x["site"] for x in links] == ["trip", "agoda", "klook"], f"[{tag}] 숙소 사이트 목록 {[x['site'] for x in links]}")
+    # 승인 규칙 #35072 — 승인된 클룩 1곳만. 트립닷컴·아고다는 승인 전이라 절대 안 나온다.
+    check([x["site"] for x in links] == ["klook"], f"[{tag}] 숙소 사이트 목록(승인된 클룩만) {[x['site'] for x in links]}")
+    check(not any(("trip.com" in (x["href"] or "")) or ("agoda.com" in (x["href"] or "")) for x in links),
+          f"[{tag}] 숙소 팝업에 미승인 트립·아고다 링크 {[x['href'] for x in links]}")
+    check("트립닷컴" not in m.get("text", "") and "아고다" not in m.get("text", "")
+          and "Trip.com" not in m.get("text", "") and "Agoda" not in m.get("text", ""),
+          f"[{tag}] 숙소 팝업 글자에 미승인 사이트 이름 {m.get('text', '')!r}")
     for x in links:
         u, q = qs(x["href"])
         check(x["target"] == "_blank" and x["rel"] == "noopener noreferrer", f"[{tag}] 숙소 링크 속성 {x}")
-        if x["site"] == "trip":
-            check(u.netloc == "www.trip.com" and u.path == "/hotels/list" and q.get("searchWord"), f"[{tag}] 트립 호텔 링크 {x['href']}")
-            check("allianceid" not in q and set(q) <= {"searchWord", "sid"}, f"[{tag}] 트립 가짜 제휴 파라미터 {x['href']}")
-            check(x["ad"] is False, f"[{tag}] 트립(미승인)에 AD 표시 {x}")
-        elif x["site"] == "agoda":
-            check(u.netloc == "www.agoda.com" and q.get("textToSearch"), f"[{tag}] 아고다 호텔 링크 {x['href']}")
-            check(set(q) <= {"textToSearch"}, f"[{tag}] 아고다 가짜 제휴 파라미터 {x['href']}")
-            check(x["ad"] is False, f"[{tag}] 아고다(미승인)에 AD 표시 {x}")
-        elif x["site"] == "klook":
+        if x["site"] == "klook":
             check(u.netloc == "www.klook.com" and "/search/result/" in u.path and q.get("aid") == [AID] and q.get("query"),
                   f"[{tag}] 클룩 호텔 검색 링크 {x['href']}")
             check(x["ad"] is True, f"[{tag}] 클룩 호텔 AD 없음 {x}")
@@ -201,8 +217,10 @@ def run_ui(shots: bool) -> None:
                     check(labels == [BOOK[lang]], f"[{tag}] 카드 예매 버튼 라벨 {labels}")
                     check(page.locator('#spotList .spot-act a[href*="klook.com"]').count() == 0, f"[{tag}] 카드에 클룩 직접 링크가 남아 있다")
 
-                    # B. 클룩 직결 명소 → 팝업
-                    spot = page.locator('#spotList .spot:has(.spot-act [data-bsites="klook"]) [data-book]').first
+                    # B. 클룩 직결 명소 → 팝업 (숙소 카드도 이제 data-bsites=klook 이라, 클룩 상품이 있는 «명소» id 로 집는다)
+                    kd = json.loads((ROOT / "assets" / "hub" / "data" / f"ko-{country}.json").read_text(encoding="utf-8"))
+                    kspot = next(p["id"] for p in kd["places"] if p.get("klook") and p.get("group") != "stay")
+                    spot = page.locator(f'#spotList .spot[data-id="{kspot}"] .spot-act [data-book]').first
                     check(spot.count() == 1 and spot.inner_text().strip() == BOOK[lang], f"[{tag}] 클룩 명소 예매 버튼")
                     if spot.count():
                         spot.click()
@@ -218,7 +236,7 @@ def run_ui(shots: bool) -> None:
                         check(page.evaluate("() => document.getElementById('bookDlg').open") is False, f"[{tag}] × 닫기 실패")
 
                     # 상세 하단 예매 버튼 → 같은 팝업 (스택)
-                    page.locator('#spotList .spot:has(.spot-act [data-bsites="klook"]) .spot-name').first.click()
+                    page.locator(f'#spotList .spot[data-id="{kspot}"] .spot-name').first.click()
                     page.wait_for_timeout(350)
                     foot = page.evaluate("""() => { const d = document.getElementById('placeDlg');
                         const kids = [...d.querySelectorAll('#placeDlgFoot a, #placeDlgFoot button')].map(e => e.textContent.trim());
@@ -237,7 +255,7 @@ def run_ui(shots: bool) -> None:
                     page.evaluate("() => document.getElementById('placeDlg').close()")
                     page.wait_for_timeout(200)
 
-                    # C. 숙소 → 3곳 팝업
+                    # C. 숙소 → 승인된 클룩 1곳만 (트립닷컴·아고다는 승인 전이라 숨김)
                     page.click('#groupChips [data-topgroup="stay"]')
                     page.wait_for_timeout(450)
                     stay = page.locator('#spotList .spot [data-book]').first
@@ -248,7 +266,7 @@ def run_ui(shots: bool) -> None:
                         h = page.evaluate(MODAL)
                         check_hotel_modal(tag, lang, h)
                         if shots and lang == "ko" and country == "cn" and vname in ("PC", "M"):
-                            page.screenshot(path=str(DL / f"book_popup_hotel_{'pc' if vname == 'PC' else 'mobile'}.png"))
+                            page.screenshot(path=str(DL / f"book_popup_hotel_approved_only_{'pc' if vname == 'PC' else 'mobile'}.png"))
                         # 바깥 클릭으로 닫기
                         page.mouse.click(4, 4)
                         page.wait_for_timeout(250)
@@ -260,7 +278,16 @@ def run_ui(shots: bool) -> None:
                         page.wait_for_timeout(250)
                         check(page.evaluate("() => document.getElementById('bookDlg').open") is False, f"[{tag}] Esc 로 안 닫힘")
 
-                    # D. 플래너(항공·기차): 직접 링크 없이 예매 → 팝업(트립닷컴)
+                    # 페이지 어디에도 미승인 사이트(trip·agoda)를 가리키는 예매 버튼·링크가 없다
+                    unapproved = page.evaluate("""() => ({
+                        btns: [...document.querySelectorAll('[data-bsites]')]
+                            .map(e => e.getAttribute('data-bsites')).filter(s => /trip|agoda/.test(s || '')),
+                        links: [...document.querySelectorAll('#panel-4 a[href*="trip.com"], #panel-4 a[href*="agoda.com"]')].length
+                    })""")
+                    check(not unapproved["btns"] and unapproved["links"] == 0,
+                          f"[{tag}] 미승인 트립·아고다 노출 {unapproved}")
+
+                    # D. 플래너(항공·기차): 승인된 사이트 0곳 → 예매 버튼 자체가 없고 빈 팝업도 없다
                     if country == "cn":
                         # 두 도시를 켜야 도시 간 이동(기차·항공) 카드가 나온다
                         page.locator('button[data-city="sh"]').first.click()
@@ -270,22 +297,16 @@ def run_ui(shots: bool) -> None:
                         direct = page.evaluate("() => document.querySelectorAll('#panel-5 a[href*=\"trip.com\"], #panel-5 a[href*=\"klook.com\"], #panel-5 a[href*=\"agoda.com\"]').length")
                         check(direct == 0, f"[{tag}] 플래너에 직접 예약 링크가 남아 있다 {direct}")
                         jb = page.locator("#panel-5 [data-book]")
-                        check(jb.count() >= 2, f"[{tag}] 플래너 예매 버튼 {jb.count()}")
-                        check(set(jb.evaluate_all("els => els.map(e => e.textContent.trim())")) == {BOOK[lang]},
-                              f"[{tag}] 플래너 버튼 라벨 {jb.evaluate_all('els => els.map(e => e.textContent.trim())')}")
-                        if jb.count():
-                            kinds = jb.evaluate_all("els => els.map(e => e.getAttribute('data-bkind'))")
-                            check("flight" in kinds and "train" in kinds, f"[{tag}] 플래너 항공·기차 버튼 {kinds}")
-                            jb.first.click()
-                            page.wait_for_timeout(350)
-                            j = page.evaluate(MODAL)
-                            check(j["open"] and len(j["links"]) == 1 and j["links"][0]["site"] == "trip", f"[{tag}] 플래너 팝업 {j['links']}")
-                            if j["links"]:
-                                u, q = qs(j["links"][0]["href"])
-                                check(u.netloc == "www.trip.com" and ("/flights/" in u.path or "/trains/" in u.path)
-                                      and "allianceid" not in q and NOTE[lang] in j["note"], f"[{tag}] 플래너 팝업 트립 링크 {j['links'][0]['href']}")
-                            page.keyboard.press("Escape")
-                            page.wait_for_timeout(200)
+                        check(jb.count() == 0, f"[{tag}] 미승인 트립 예매 버튼이 플래너에 남아 있다 {jb.count()}")
+                        # 항공·기차 정보 줄 자체는 그대로 있다(버튼만 없음)
+                        rows = page.evaluate("() => document.querySelectorAll('#panel-5 .row, #panel-5 .planitem, #panel-5 .fltbox').length")
+                        check(rows >= 1, f"[{tag}] 플래너 항공·기차 정보 {rows}")
+                        # 빈 예매 팝업이 뜨지 않는지: data-book 이 없으니 열 것도 없다
+                        check(page.evaluate("() => !document.getElementById('bookDlg').open"), f"[{tag}] 플래너에서 빈 예매 팝업")
+                        # 카드의 클룩 승인 예매는 그대로 동작한다(04 탭으로 돌아와도 숙소 예매 버튼 있음)
+                        page.click("#tab-4")
+                        page.wait_for_timeout(400)
+                        check(page.locator('#spotList .spot [data-book]').count() >= 1, f"[{tag}] 04 탭 복귀 뒤 승인 예매 버튼")
 
                     check(len(errs) == 0, f"[{tag}] 콘솔·페이지 에러 {errs[:3]}")
                     ctx.close()

@@ -109,6 +109,8 @@ PROBE = """() => {
     guideTotal: qa('#guideList details.guide').length,
     barOrder: q('#regionbar') ? [...q('#regionbar').children].map(e => e.id || e.className) : [],
     regionBtn: txt(q('#regionOpen')),
+    toggleOn: (qa('.fn-countries .fn-country.on')[0] || {}).dataset ? qa('.fn-countries .fn-country.on')[0].dataset.country : '',
+    toggles: qa('.fn-countries .fn-country').map(b => b.dataset.country),
     levels: levels ? txt(levels) : null,
     levelsChips: levels ? [...levels.querySelectorAll('.fn-lchip')].map(txt) : [],
     lvGroups: levels ? [...levels.querySelectorAll('.fn-lv')].map(g => ({lv: g.dataset.lv, chips: [...g.querySelectorAll('.fn-lchip')].map(txt)})) : [],
@@ -374,7 +376,8 @@ def run_main_flow(b, base, lang, path):
     p = probe(page)
     check(p["dlg"] is False, f"{tag} 저장하고 닫기 → 닫힘")
     check(p["spots"] == 301, f"{tag} 산둥성 저장 → 301곳 ({p['spots']})")
-    check(p["levels"] and S_["cn"] in p["levels"] and S_["shandong"] in p["levels"], f"{tag} 저장 뒤 상단 바 {p['levels']!r}")
+    check(p["toggleOn"] == "cn" and p["levels"] and S_["shandong"] in p["levels"], f"{tag} 저장 뒤 상단 바 {p['levels']!r} toggle={p['toggleOn']!r}")
+    check(p["toggles"] == ["cn", "jp"], f"{tag} 저장 뒤에도 국가 버튼 중국·일본 그대로 {p['toggles']}")
     check(p["levelsChips"] and any(S_["shandong"] in c for c in p["levelsChips"]), f"{tag} 상단 바 산둥성 칩 {p['levelsChips']}")
 
     # ---------- ③ 재진입: 저장 상태가 지도에 그대로 (산둥성 전체 선택 = 진한 색)
@@ -591,7 +594,7 @@ def run_filter_steps(b, base):
     page.wait_for_timeout(600)
     p = probe(page)
     check(p["spots"] == 889, f"{tag} 중국 전체 889 ({p['spots']})")
-    check(p["levels"] and S_["cn"] in p["levels"], f"{tag} 상단 바 국가 칩 {p['levels']!r}")
+    check(p["toggleOn"] == "cn" and p["toggles"] == ["cn", "jp"], f"{tag} 상단 바 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
 
     # 2) 다시 열면 세계(중국 선택 상태) → 중국 확대 → 산시성 두 번 → 드롭다운에서 시안시 → 저장 → 326
     open_popup(page)
@@ -656,7 +659,8 @@ def run_filter_steps(b, base):
     p = probe(page)
     check(p["spots"] == 382, f"{tag} +푸둥신구 382 ({p['spots']})")
     check(grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"], S_["shShort"] + "·" + S_["pudong"]], f"{tag} 382 구 칩 {grp(p, 'district')}")
-    check(p["bars"] == 2 and [g["lv"] for g in p["lvGroups"]] == ["country", "city", "district"], f"{tag} 상단 바 계층 {p['lvGroups']}")
+    check(p["bars"] == 1 and [g["lv"] for g in p["lvGroups"]] == ["city", "district"], f"{tag} 상단 바 계층 {p['lvGroups']}")
+    check(p["toggleOn"] == "cn" and p["toggles"] == ["cn", "jp"], f"{tag} 상단 바 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
     check(p["guide"] != "" and "📚" in p["guide"] and "가이드" in p["guide"], f"{tag} 지역 가이드 칩 {p['guide']!r}")
     check(p["guideCards"] == 0, f"{tag} 지역 가이드 기본 접힘")
 
@@ -705,9 +709,9 @@ def run_brief_scenario(b, base, lang, path):
     page.wait_for_timeout(650)
     p = probe(page)
     check(p["spots"] == 56, f"{tag} 황푸구+푸둥신구만 56곳 ({p['spots']})")
-    check(grp(p, "country") and S_["cn"] in grp(p, "country")[0] and grp(p, "city") == [S_["shShort"]] and
+    check(p["toggleOn"] == "cn" and grp(p, "city") == [S_["shShort"]] and
           grp(p, "district") == [S_["shShort"] + "·" + S_["huangpu"], S_["shShort"] + "·" + S_["pudong"]],
-          f"{tag} 상단 바 {p['lvGroups']}")
+          f"{tag} 상단 바 toggle={p['toggleOn']!r} {p['lvGroups']}")
     check(p["guide"] != "" and "📚" in p["guide"], f"{tag} 지역 가이드 칩 {p['guide']!r}")
     # 다시 열면 선택 상태 그대로
     open_popup(page)
@@ -781,8 +785,8 @@ def run_jp(b, base):
     page.wait_for_timeout(650)
     p = probe(page)
     check(p["spots"] == 282, f"{tag} 가고시마시·시내·긴코만 282 ({p['spots']})")
-    check(p["levels"] and S["ko"]["jp"] in p["levels"] and S["ko"]["kgCity"] in p["levels"] and S["ko"]["kgCityDistrict"] in p["levels"],
-          f"{tag} 상단 바 {p['levels']!r}")
+    check(p["toggleOn"] == "jp" and p["levels"] and S["ko"]["kgCity"] in p["levels"] and S["ko"]["kgCityDistrict"] in p["levels"],
+          f"{tag} 상단 바 toggle={p['toggleOn']!r} {p['levels']!r}")
     open_popup(page)
     p = probe(page)
     check(p["path"] == "jp/kagoshima/46201" and state_of(p, "jp/kagoshima/46201/city") == "s-full",
@@ -818,7 +822,87 @@ def run_jp_unified(b, base, lang, path):
     page.wait_for_timeout(700)
     p = probe(page)
     check(p["dlg"] is False and p["spots"] == 1008, f"{tag} 가고시마현 전체 저장 → 1,008곳 ({p['spots']})")
-    check(p["levels"] and S_["jp"] in p["levels"] and S_["kgPref"] in p["levels"], f"{tag} 상단 바 {p['levels']!r}")
+    check(p["toggleOn"] == "jp" and p["levels"] and S_["kgPref"] in p["levels"], f"{tag} 상단 바 toggle={p['toggleOn']!r} {p['levels']!r}")
+    check(p["overflow"] == 0, f"{tag} 가로 넘침 {p['overflow']}")
+    if errs:
+        fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
+    ctx.close()
+
+
+# ---------------------------------------------------------------- #34954 상단 국가 버튼(중국/일본) 왕복
+# 동만 님 제보: "지역선택 후 중국이나 일본버튼을 클릭하면 이전 버튼으로 바뀌는 현상이 있어"
+#  → 지역을 골라도 국가 버튼 중국·일본은 그대로 남고, 누르면 그 나라의 최신 선택(지역·도시)을
+#     그대로 보여 준다. 방금 고른 지역이 지워지거나 이전 버튼들로 되돌아가지 않는다.
+def run_country_toggle_roundtrip(b, base, lang, path):
+    tag = f"[{lang}/toggle]"
+    S_ = S[lang]
+    ctx, page, errs = open_page(b, base, path)
+
+    # 초기 중국 · 시안: 국가 버튼 중국·일본이 옆에 보인다
+    p = probe(page)
+    check(p["toggleOn"] == "cn" and p["toggles"] == ["cn", "jp"], f"{tag} 초기 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
+    check(p["spots"] == 326, f"{tag} 초기 326 ({p['spots']})")
+
+    # 지역 선택 팝업: 日本 → 가고시마현 → 저장
+    open_popup(page)
+    page.click('#admCountries [data-country-pick="jp"]')
+    page.wait_for_timeout(900)
+    click_key(page, "jp/kagoshima")
+    page.click("#adminSave")
+    page.wait_for_timeout(700)
+    p = probe(page)
+    check(p["toggleOn"] == "jp" and p["toggles"] == ["cn", "jp"], f"{tag} 저장 뒤 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
+    check(p["levels"] and S_["kgPref"] in p["levels"] and p["levelsChips"] == [S_["kgPref"]], f"{tag} 저장 뒤 시·현 칩 {p['levelsChips']}")
+    check(p["spots"] == 1008, f"{tag} 저장 뒤 1008 ({p['spots']})")
+
+    # 국가 버튼을 눌러도 방금 고른 상태가 지워지거나 이전 버튼으로 돌아가지 않는다
+    page.click('.fn-countries [data-country="jp"]')     # 이미 일본 — 아무 것도 안 바뀐다
+    page.wait_for_timeout(500)
+    p = probe(page)
+    check(p["toggleOn"] == "jp" and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
+          f"{tag} 제자리 일본 버튼 클릭 → 유지 {p['toggleOn']!r} {p['levelsChips']} {p['spots']}")
+    page.click('.fn-countries [data-country="cn"]')
+    page.wait_for_timeout(700)
+    p = probe(page)
+    check(p["toggleOn"] == "cn" and p["levels"] is None and p["spots"] == 326,
+          f"{tag} 중국 버튼 → 중국(시안) {p['toggleOn']!r} {p['levels']!r} {p['spots']}")
+    page.click('.fn-countries [data-country="jp"]')
+    page.wait_for_timeout(700)
+    p = probe(page)
+    check(p["toggleOn"] == "jp" and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
+          f"{tag} 일본 버튼 → 가고시마현 선택 유지 {p['toggleOn']!r} {p['levelsChips']} {p['spots']}")
+
+    # 중국에서 도시 칩(칭다오)을 켜고 일본·중국 왕복 — 각 나라의 최신 선택이 남는다
+    page.click('.fn-countries [data-country="cn"]')
+    page.wait_for_timeout(700)
+    page.click('#rgSwitch [data-city="qd"]')
+    page.wait_for_timeout(600)
+    p = probe(page)
+    check(p["spots"] == 476, f"{tag} 시안+칭다오 476 ({p['spots']})")
+    page.click('.fn-countries [data-country="jp"]')
+    page.wait_for_timeout(700)
+    p = probe(page)
+    check(p["toggleOn"] == "jp" and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
+          f"{tag} 일본 왕복 뒤 가고시마현 유지 {p['toggleOn']!r} {p['levelsChips']}")
+    page.click('.fn-countries [data-country="cn"]')
+    page.wait_for_timeout(700)
+    p = probe(page)
+    check(p["toggleOn"] == "cn" and p["spots"] == 476, f"{tag} 중국 왕복 뒤 시안+칭다오 유지 ({p['spots']})")
+
+    # 새로고침 뒤에도 유지
+    page.reload(wait_until="load")
+    page.wait_for_timeout(900)
+    p = probe(page)
+    check(p["toggleOn"] == "cn" and p["spots"] == 476, f"{tag} 새로고침 뒤 중국 유지 {p['toggleOn']!r} {p['spots']}")
+    page.click('.fn-countries [data-country="jp"]')
+    page.wait_for_timeout(700)
+    p = probe(page)
+    check(p["toggleOn"] == "jp" and p["levelsChips"] == [S_["kgPref"]] and p["spots"] == 1008,
+          f"{tag} 새로고침 뒤 일본 전환 → 가고시마현 {p['toggleOn']!r} {p['levelsChips']}")
+    page.click('.fn-countries [data-country="cn"]')
+    page.wait_for_timeout(700)
+    p = probe(page)
+    check(p["toggleOn"] == "cn" and p["levels"] is None, f"{tag} 중국 도시 칩 화면 {p['toggleOn']!r} {p['levels']!r}")
     check(p["overflow"] == 0, f"{tag} 가로 넘침 {p['overflow']}")
     if errs:
         fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
@@ -858,6 +942,8 @@ def main() -> int:
             run_jp(b, base)
             for lang, path in PAGES:
                 run_jp_unified(b, base, lang, path)
+            for lang, path in PAGES:
+                run_country_toggle_roundtrip(b, base, lang, path)
             run_shots(b, base)
             b.close()
     except Exception:

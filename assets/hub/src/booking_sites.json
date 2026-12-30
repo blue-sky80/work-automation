@@ -1,13 +1,16 @@
 {
-  "_howto": "예매 사이트 중앙 설정 — 모든 예매 버튼(장소 카드·상세·항공·기차)이 이 값을 읽습니다. 승인되면 이 파일 한 곳만 고치고 `python3 scripts/build_hub_data.py` → `python3 scripts/build_hub_pages.py` 를 다시 실행하면 허브(한·영·미니앱) 전체에 한 번에 붙습니다. 확인되지 않은 ID는 절대 넣지 마세요. 빈 문자열 = 아직 제휴 파라미터 없음(일반 공식 링크).",
+  "_howto": "예매 사이트 중앙 설정 — 모든 예매 버튼(장소 카드·상세·항공·기차)이 이 값을 읽습니다. approved 가 true 인 사이트만 화면에 나옵니다(승인 규칙 #35072: 코드에 URL·ID 가 있어도 승인 전에는 기능이 꺼짐). 승인되면 이 파일 한 곳에서 approved 를 true 로 바꾸고(필요하면 ID·파라미터도 채우고) `python3 scripts/build_hub_data.py` → `python3 scripts/build_hub_pages.py` 를 다시 실행하면 허브(한·영·미니앱) 전체에 한 번에 붙고 AD 표시도 자동으로 따라옵니다. 확인되지 않은 ID는 절대 넣지 마세요. 빈 문자열 = 아직 제휴 파라미터 없음(일반 공식 링크).",
   "klook": {
+    "approved": true,
     "aid": "147698"
   },
   "trip": {
+    "approved": false,
     "allianceid": "",
     "sid": "fieldnote-hub"
   },
   "agoda": {
+    "approved": false,
     "extra": ""
   },
   "hotelSearch": {
