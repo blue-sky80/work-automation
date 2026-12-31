@@ -546,7 +546,10 @@ AREA_KO = {
 CAT_CN = [
     ("heritage", "유적·고궁", "Heritage & palaces", "🏯"),
     ("museum", "박물관·전시", "Museums & exhibits", "🏛"),
-    ("temple", "사찰·종교", "Temples & faith", "🛕"),
+    # 2026-12-31 (#36399): '사찰·종교'를 불교 사찰('사찰', temple)과 모스크·도교·민간 사당
+    # ('종교·사당', religion)으로 나눈다 — 동만 님 "유명사찰 추가, 카테고리도 사찰 추가".
+    ("temple", "사찰", "Temples", "🛕"),
+    ("religion", "종교·사당", "Shrines & faiths", "🛐"),
     ("nature", "산·호수·자연", "Mountains, lakes & nature", "⛰"),
     ("park", "공원·정원", "Parks & gardens", "🌳"),
     ("show", "공연·야경", "Shows & night views", "🎭"),
@@ -595,10 +598,24 @@ GROUPS = [
     ("transit", "교통", "Transit", "#475569"),
 ]
 CN_GROUP_BY_CAT = {
-    "heritage": "spot", "museum": "spot", "temple": "spot", "nature": "spot", "park": "spot",
+    "heritage": "spot", "museum": "spot", "temple": "spot", "religion": "spot",
+    "nature": "spot", "park": "spot",
     "show": "spot", "art": "spot", "outer": "spot", "theme": "spot",
     "cafe": "food", "food": "food", "stay": "stay", "move": "transit",
 }
+# 2026-12-31 (#36399): temple 버킷(옛 '사찰·종교')에서 모스크·도교·민간 사당을 '종교·사당'(religion)으로
+# 덜어 낸다. 사찰(temple)에는 불교 사찰만 남긴다. cat_cn 은 'heritage' 등에서 temple 로 보내는
+# 규칙만 있으니 선별한 곳은 여기서 최종 분류를 덮어쓴다.
+CN_RELIGION_IDS = {
+    # 시안 — 모스크·도교·민간 사당
+    "mosque", "xa-chenghuang", "xa-daxuexi", "xa-louguantai", "xa-zhongyang", "xa-baxian",
+    "xa-dongyuemiao", "xa-xiaopiyuan", "xa-dapiyuan-mosque", "xa-xiangzimiao",
+    "xa-jinxianguan", "xa-huayangmiao", "xa-sanyuan-chenghuang",
+    # 타 도시
+    "sh-tianhougong", "yt-fujian-huiguan", "yt-yangzhumiao", "cd-qingyang", "tongchuan-yaowangshan",
+}
+# temple 버킷에 태그(temple)만 있어 함께 묶였던 비종교 장소 — 상하이 근교 고진 3곳은 근교(outer)로.
+CN_OUTER_FIX_IDS = {"sh-hangzhou", "sh-luodian", "sh-jinze"}
 # 중국 market 29곳 — 하나하나 실제 성격을 읽고 분류(2026-12-26). 전부 이 표에 있어야 한다.
 CN_MARKET_GROUP = {
     # 먹자골목·야시장·아침시장 — 먹는 곳
@@ -842,6 +859,11 @@ def refine_cats(places, country):
             p["cat"] = JP_MOVED[pid][0]
         else:
             p["cat"] = fn(p.get("cat") or "", p.get("tags"))
+        if country == "cn":
+            if pid in CN_RELIGION_IDS:
+                p["cat"] = "religion"
+            elif pid in CN_OUTER_FIX_IDS:
+                p["cat"] = "outer"
         p["group"] = place_group(country, p)
     if country == "jp":
         left = sorted(p["id"] for p in places if p["cat"] == "move" and p["id"] not in JP_MOVED)
