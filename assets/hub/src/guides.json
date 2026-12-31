@@ -1459,6 +1459,22 @@
         "이 글은 2026년 12월 31일 기준으로 2027년 공휴일 공식 일정, 연휴별 기차표 오픈 캘린더, 候补·改签·退票 규정, 2027 春运 준비 상황, 2027 长安灯会와 연휴 기간 시안에서 문 닫는 곳·붐비는 곳, 출장 일정을 정리합니다."
       ],
       "page": "apps/china/xian-shanghai/guides/g-2027-holidays/index.html"
+    },
+    {
+      "id": "g-air-quality",
+      "lang": "ko",
+      "country": "cn",
+      "title": "시안 겨울 미세먼지·스모그 대처 — AQI 확인, 重污染预警 등급별 행동, KN95 마스크·공기청정기, 兵马俑·성벽 일정 조정",
+      "og_title": "시안 겨울 미세먼지·스모그 대처 — AQI 확인, 重污染预警 등급별 행동, KN95 마스크·공기청정기, 兵马俑·성벽 일정 조정 | 필드노트",
+      "desc": "2027년 1월 1일 04:00 기준 시안은 AQI 26(优)·PM2.5 6µg/m³로 맑게 시작했지만, 난방시즌(11/15~3/15)에는 重污染天气预警이 잦습니다. 2026년 11~12월에만 橙色预警이 3번(11/10·11/28·12/20 발령). 2026-03-01 시행 HJ 633-2026 기준 AQI 등급표(PM2.5 60µg/m³=AQI 100), 실시간 확인법(高德 环境地图·空气质量发布·蔚蓝地图), 黄·橙·红预警별 학교·야외활동·공사장 조치, KN95 마스크·공기청정기(CADR) 사용법, 生态环境部 1월 상반기 예보(汾渭平原 良~轻度)에 맞춘 兵马俑·화산·성벽·등회 일정 배치, 호텔·출장·항공 팁, 연휴 烟花爆竹 금지, 중국어 12표현, FAQ 8문.",
+      "tag": "FIELD NOTE · 중국 · 생활·안전",
+      "published": "2027-01-01",
+      "paras": [
+        "시안의 겨울 공기는 하루 사이에 크게 달라집니다. 2027년 1월 1일 새벽 4시 시안은 AQI 26(优), PM2.5 6µg/m³로 맑게 시작했지만, 난방이 도는 11월 15일~3월 15일에는 关中盆地에 静稳·高湿한 공기가 갇혀 重污染天气预警이 반복됩니다. 2026년 11~12월에만 橙色预警이 11월 10일·11월 28일·12월 20일 세 번 발령됐습니다.",
+        "2026년 3월 1일부터 새 기준 HJ 633-2026이 시행돼 PM2.5 일평균 60µg/m³가 AQI 100(良 상한)입니다. 예전 기준 75µg/m³가 100이던 때보다 엄격해져 같은 농도라도 AQI가 더 높게 나옵니다(75µg/m³ → 약 114, 轻度污染). 生态环境部 1월 상반기(1~15일) 예보에서도 汾渭平原(시안 포함)은 良~轻度污染 위주이고 7~10일·14~15일에는 국지 中度 가능성이 있습니다.",
+        "이 글은 2027년 1월 1일 기준으로 AQI 등급 읽는 법, 실시간 확인 앱, 黄·橙·红预警 때 달라지는 조치, KN95 마스크와 공기청정기 고르기, 오염 예보에 맞춘 兵马俑·화산·성벽·등회 일정 배치, 호텔·출장·항공 팁, 元旦·春节 烟花爆竹 금지, 중국어 표현을 정리합니다."
+      ],
+      "page": "apps/china/xian-shanghai/guides/g-air-quality/index.html"
     }
   ],
   "en-cn": [
@@ -2782,6 +2798,22 @@
         "Checked on 31 December 2026, this guide brings together the official 2027 holiday dates, the ticket release calendar for each holiday, waitlist, change and refund rules, the 2027 Spring Festival travel rush, Xi'an's 2027 Lantern Festival, what closes or gets crowded during the holidays, and how to arrange business trips around them."
       ],
       "page": "en/apps/china/xian-shanghai/guides/g-2027-holidays/index.html"
+    },
+    {
+      "id": "g-air-quality",
+      "lang": "en",
+      "country": "cn",
+      "title": "Xi'an Winter Smog and PM2.5 — Reading AQI (HJ 633-2026), Real-time Checks, Heavy-Pollution Alerts, KN95 Masks and Air Purifiers, and Fitting Terracotta Army, Mount Hua and City Wall Days to the Forecast",
+      "og_title": "Xi'an Winter Smog & AQI Guide — Heavy-Pollution Alerts, KN95 Masks, Air Purifiers and Trip Planning",
+      "desc": "At 04:00 on 1 January 2027 Xi'an read AQI 26 (优) with PM2.5 at 6 µg/m³, but through the heating season (15 November–15 March) the Guanzhong basin traps still, humid air and Xi'an issues heavy-pollution alerts again and again — three orange alerts in November–December 2026 alone. The guide explains China's AQI scale under the new HJ 633-2026 standard (PM2.5 60 µg/m³ = AQI 100, tightened from 75), where to check real-time air (Amap environment map, the 空气质量发布 app, 蔚蓝地图, zq12369.com, the Xi'an bureau's alert page), the three alert levels and what each changes (yellow/orange/red, no odd-even private-car rule), KN95 masks and air-purifier CADR sizing, the MEE forecast for 1–15 January (Fenwei Plain mostly good to lightly polluted, local moderate pollution possible on 7–10 and 14–15 January), how to place Terracotta Army, Mount Hua, City Wall and the 2027 lantern show days, winter flights, business-trip and fireworks tips, 12 Chinese phrases and 8 questions.",
+      "tag": "FIELD NOTE · China · Health & safety",
+      "published": "2027-01-01",
+      "paras": [
+        "Xi'an's winter air swings sharply from day to day. At 04:00 on 1 January 2027 the city read AQI 26 (优, excellent) with PM2.5 at 6 µg/m³, yet through the heating season (15 November–15 March) the Guanzhong basin traps still, humid air and heavy-pollution alerts repeat. In November–December 2026 alone Xi'an issued three orange alerts — on 10 November, 28 November and 20 December.",
+        "Since 1 March 2026 the HJ 633-2026 standard applies: a 24-hour PM2.5 of 60 µg/m³ is AQI 100 (the top of 良), tightened from 75, so the same air scores higher — 75 µg/m³ is now about 114 (轻度污染). The Ministry of Ecology and Environment's 1–15 January forecast has the Fenwei Plain, Xi'an included, mostly good to lightly polluted, with local moderate pollution possible on 7–10 and 14–15 January.",
+        "Checked on 1 January 2027, this guide covers reading the AQI, real-time checking apps, what each yellow, orange and red alert changes, KN95 masks and air purifiers, placing Terracotta Army, Mount Hua, City Wall and lantern-show days around the forecast, hotel, flight and business tips, the fireworks ban and 12 Chinese phrases."
+      ],
+      "page": "en/apps/china/xian-shanghai/guides/g-air-quality/index.html"
     }
   ],
   "ko-jp": [

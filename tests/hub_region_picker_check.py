@@ -759,7 +759,7 @@ def run_filter_steps(b, base):
     all_path_checks(p, tag + "/tab6", E[lang]["sh_districts"], ["cn/municipality/sh", "cn/municipality/sh/huangpu", "cn/municipality/sh/pudong"])
     page.click("#tab-3")
     page.wait_for_timeout(450)
-    check(probe(page)["guideTotal"] == 91, f"{tag} 가이드·FAQ 통합 91편 {probe(page)['guideTotal']}")
+    check(probe(page)["guideTotal"] == 92, f"{tag} 가이드·FAQ 통합 92편 {probe(page)['guideTotal']}")
     if errs:
         fails.append(f"{tag} 콘솔 에러 {errs[:3]}")
     ctx.close()

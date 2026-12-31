@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>시안 겨울 미세먼지·스모그 대처 — AQI 확인, 重污染预警 등급별 행동… | 중국 실전 가이드 · 필드노트</title>
+<meta name="description" content="시안 겨울 미세먼지 — HJ 633-2026 기준 AQI 등급(PM2.5 60µg/m³=100), 1월 1일 AQI 26 优·1월 상반기 예보(汾渭平原 良~轻度), 실시간 확인(高德 环境地图·空气质量发布·蔚蓝地图), 黄·橙·红预警별 조치(개인차 홀짝제 없음), KN95…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="필드노트 Field Note">
+<meta name="theme-color" content="#f1e8d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://opennoteworks.com/apps/china/xian-shanghai/guides/g-air-quality/">
+<link rel="alternate" hreflang="ko" href="https://opennoteworks.com/apps/china/xian-shanghai/guides/g-air-quality/">
+<link rel="alternate" hreflang="en" href="https://opennoteworks.com/en/apps/china/xian-shanghai/guides/g-air-quality/">
+<link rel="alternate" hreflang="x-default" href="https://opennoteworks.com/apps/china/xian-shanghai/guides/g-air-quality/">
+
+<link rel="icon" type="image/svg+xml" href="/assets/hub/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/hub/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="필드노트 Field Note">
+<meta property="og:title" content="시안 겨울 미세먼지·스모그 대처 — AQI 확인, 重污染预警 등급별 행동… | 중국 실전 가이드 · 필드노트">
+<meta property="og:description" content="시안 겨울 미세먼지 — HJ 633-2026 기준 AQI 등급(PM2.5 60µg/m³=100), 1월 1일 AQI 26 优·1월 상반기 예보(汾渭平原 良~轻度), 실시간 확인(高德 环境地图·空气质量发布·蔚蓝地图), 黄·橙·红预警별 조치(개인차 홀짝제 없음), KN95…">
+<meta property="og:url" content="https://opennoteworks.com/apps/china/xian-shanghai/guides/g-air-quality/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="시안 겨울 미세먼지·스모그 대처 — AQI 확인, 重污染预警 등급별 행동… | 중국 실전 가이드 · 필드노트">
+<meta name="twitter:description" content="시안 겨울 미세먼지 — HJ 633-2026 기준 AQI 등급(PM2.5 60µg/m³=100), 1월 1일 AQI 26 优·1월 상반기 예보(汾渭平原 良~轻度), 실시간 확인(高德 环境地图·空气质量发布·蔚蓝地图), 黄·橙·红预警별 조치(개인차 홀짝제 없음), KN95…">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="article:modified_time" content="2027-01-01">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#f1e8d8; --paper2:#e9dfcb; --card:#fbf6ec; --card2:#f5edde;
+  --ink:#231b13; --ink2:#463a2c; --muted:#7c6b55;
+  --line:#d7c6a7; --line2:#e8ddc9;
+  --red:#ad3a2c; --red2:#8b2b20; --gold:#a3781f; --goldsoft:#f4e6c5; --jade:#2b6659;
+  --display:"Do Hyeon","Black Han Sans",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  --body:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--paper:#171310; --paper2:#1e1914; --card:#221c16; --card2:#2a231c;
+        --ink:#f0e6d5; --ink2:#cfc3b0; --muted:#9b8a74; --line:#3b3127; --line2:#2c241c;
+        --red:#e0705c; --red2:#f08a76; --gold:#d6a94c; --goldsoft:#3a2f18; --jade:#62c3a7}
+}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{margin:0; color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.7;
+  word-break:keep-all; overflow-wrap:break-word;
+  background-color:var(--paper);
+  background-image:radial-gradient(900px 320px at 50% -180px, rgba(173,58,44,.10), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(35,27,19,.03) 0 1px, transparent 1px 30px);
+  overflow-x:hidden}
+a{color:var(--red2); text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:100%; max-width:780px; margin:0 auto; padding:0 18px}
+.top{position:sticky; top:0; z-index:20; border-bottom:1px solid var(--line);
+  background:color-mix(in srgb, var(--paper) 93%, transparent); backdrop-filter:blur(8px)}
+.bar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; flex-wrap:wrap}
+.brand{display:inline-flex; align-items:center; gap:8px; font-family:var(--display); font-size:15px; color:var(--ink)}
+.brand:hover{text-decoration:none}
+.seal{display:inline-grid; place-items:center; width:31px; height:31px; border-radius:7px;
+  background:var(--red); color:#fff6ea; font-size:10.5px; line-height:1.06; text-align:center;
+  transform:rotate(-3deg); letter-spacing:0}
+.nav{display:flex; flex-wrap:wrap; gap:2px; font-size:12.5px}
+.nav a{padding:5px 8px; border-radius:999px; color:var(--ink2); font-weight:600}
+.nav a:hover{background:var(--card2); text-decoration:none}
+.nav a[aria-current]{background:var(--card2); color:var(--red2); border:1px solid var(--line)}
+.crumb{display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 0; font-family:var(--mono);
+  font-size:10.5px; color:var(--muted); letter-spacing:.02em}
+.crumb a{color:var(--muted)}
+.crumb span.sep{opacity:.55}
+.note{position:relative; margin:12px 0 0; padding:20px 17px 24px; border:1px solid var(--line);
+  border-radius:18px; background:var(--card);
+  box-shadow:0 1px 0 rgba(35,27,19,.05), 0 28px 52px -42px rgba(35,27,19,.75)}
+@media (min-width:720px){ .note{padding:30px 36px 34px} }
+.eyebrow{margin:0; font-family:var(--mono); font-size:10.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--red2)}
+h1{font-family:var(--display); font-size:clamp(23px,6.4vw,34px); line-height:1.28; letter-spacing:-.01em;
+  margin:8px 0 10px; text-wrap:balance}
+.meta{display:flex; flex-wrap:wrap; gap:6px 8px; margin:0 0 15px; font-family:var(--mono);
+  font-size:10.5px; color:var(--muted); letter-spacing:.02em}
+.meta .dot{opacity:.5}
+.lede{margin:0 0 6px; padding:11px 13px; border-left:3px solid var(--gold); border-radius:0 10px 10px 0;
+  background:var(--goldsoft); font-size:14px; line-height:1.68; color:var(--ink2)}
+.note-body{margin-top:18px; font-size:15.5px; line-height:1.78; color:var(--ink2)}
+.note-body p{margin:0 0 13px}
+.note-body b{color:var(--ink)}
+.note-body h4,.note-body h5{margin:24px 0 9px; padding-left:9px; border-left:3px solid var(--red);
+  font-family:var(--body); font-size:14px; font-weight:800; line-height:1.45; color:var(--ink)}
+.note-body ul,.note-body ol{margin:0 0 14px; padding-left:20px}
+.note-body li{margin:0 0 7px}
+.note-body i{font-style:italic}
+.note-body .rows{margin:14px 0 16px; border-top:1px solid var(--line2)}
+.note-body .row{display:flex; justify-content:space-between; gap:14px; padding:8px 0;
+  border-bottom:1px dashed var(--line2); font-size:13.5px}
+.note-body .row .k{color:var(--muted)}
+.note-body .row .v{font-family:var(--mono); font-size:12.5px; text-align:right; color:var(--ink)}
+.callout{margin:0 0 14px; padding:11px 13px; border-left:3px solid var(--gold); border-radius:0 10px 10px 0;
+  background:var(--goldsoft); font-size:13.5px; line-height:1.66; color:var(--ink2)}
+.callout.sea{background:color-mix(in srgb, var(--jade) 11%, var(--card)); border-left-color:var(--jade)}
+.note-body .tw{margin:0 0 14px; overflow-x:auto; -webkit-overflow-scrolling:touch}
+.note-body table{width:100%; border-collapse:collapse; font-size:12.8px; table-layout:auto}
+.note-body th,.note-body td{padding:8px 9px; border-bottom:1px solid var(--line2); text-align:left; vertical-align:top}
+.note-body th{background:var(--card2); font-size:11.5px; font-weight:700; letter-spacing:.03em; color:var(--muted)}
+.note-body td.n{font-family:var(--mono); font-size:12.3px; text-align:right}
+@media (max-width:560px){ .note-body th,.note-body td{padding:7px 7px; font-size:12px} }
+.src-note{margin:20px 0 0; padding-top:11px; border-top:1px dashed var(--line);
+  font-size:11.5px; line-height:1.62; color:var(--muted)}
+.tiny{font-size:11.5px; line-height:1.62; color:var(--muted)}
+.g-gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:6px; margin:0 0 16px}
+.g-gallery .g-credit{grid-column:1/-1}
+.g-shot{position:relative; display:block; overflow:hidden; border:1px solid var(--line);
+  border-radius:10px; background:var(--card2); aspect-ratio:3/2}
+.g-shot:hover{border-color:var(--red); text-decoration:none}
+.g-shot img{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover}
+.g-credit{margin:3px 0 0; font-size:10.5px; line-height:1.5; color:var(--muted)}
+figure{margin:0 0 16px}
+.lead-fig{margin:0 0 18px}
+.lead-fig img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px;
+  background:var(--card2)}
+.lead-fig figcaption{margin:6px 2px 0; font-size:11.5px; line-height:1.55; color:var(--muted)}
+.lead-fig .g-src{white-space:nowrap}
+.faqbox{margin:0 0 14px; border-top:1px solid var(--line2)}
+.note-body details.faq{border-bottom:1px solid var(--line2)}
+.note-body details.faq>summary{cursor:pointer; padding:9px 0; font-size:14px; font-weight:700; color:var(--ink); list-style:none}
+.note-body details.faq>summary::-webkit-details-marker{display:none}
+.note-body details.faq>summary::before{content:"Q. "; color:var(--red2)}
+.note-body details.faq .a{padding:0 0 10px 16px; font-size:13.8px; line-height:1.7; color:var(--ink2)}
+.note-body .rows .k{min-width:0}
+.note-body .pl{margin:0 0 10px; padding:11px 13px; border:1px solid var(--line2); border-radius:12px; background:var(--card2)}
+.note-body .pl b{font-size:14px}
+.note-body .pl .row{border:0; padding:2px 0 0}
+.note-body .pl p{margin:7px 0 0; font-size:13.2px; line-height:1.7}
+.related{margin:26px 0 0}
+.related h2,.cta h2,.cat h2{margin:0 0 10px; font-family:var(--display); font-size:18px; line-height:1.3}
+.rel-list{display:grid; gap:9px}
+@media (min-width:640px){ .rel-list{grid-template-columns:1fr 1fr} }
+.rel{display:block; padding:12px 13px; border:1px solid var(--line); border-radius:13px; background:var(--card)}
+.rel:hover{border-color:var(--red); text-decoration:none}
+.rel .c{font-family:var(--mono); font-size:10px; letter-spacing:.05em; color:var(--muted)}
+.rel b{display:block; margin-top:3px; font-size:13.5px; line-height:1.45; color:var(--ink)}
+.rel .t{display:block; margin-top:4px; font-size:12px; line-height:1.55; color:var(--ink2)}
+.cta{margin:24px 0 0; padding:16px 15px; border:1px dashed var(--line); border-radius:16px; background:var(--card)}
+.cta p{margin:0; font-size:13px; color:var(--ink2)}
+.btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.btn{display:inline-block; padding:10px 14px; border-radius:11px; background:var(--red);
+  color:#fff6ea; font-size:13px; font-weight:700}
+.btn:hover{text-decoration:none; background:var(--red2)}
+.btn.ghost{background:transparent; border:1px solid var(--line); color:var(--red2)}
+.btn.ghost:hover{border-color:var(--red); background:var(--card2)}
+/* 제휴 배너: 리본기프트 (광고) — 본문·CTA 아래, 푸터 바로 위 */
+.fnad{margin:26px auto 0; width:100%; max-width:780px; padding:0 18px}
+.fnad-in{display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:14px;
+  background:linear-gradient(180deg,var(--card),var(--card2)); color:var(--ink); text-decoration:none;
+  transition:border-color .15s ease}
+.fnad-in:hover{text-decoration:none; border-color:var(--red)}
+.fnad-logo{flex:none; display:flex; align-items:center; justify-content:center;
+  background:#ffffff; border:1px solid var(--line); border-radius:10px; padding:5px 10px}
+.fnad-logo img{display:block; height:32px; width:auto}
+.fnad-tx{flex:1 1 auto; min-width:0; display:block}
+.fnad-row{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.fnad-bd{flex:none; padding:0 4px; border:1px solid var(--line); border-radius:4px;
+  font-size:9.5px; font-weight:700; letter-spacing:.09em; line-height:1.55; color:var(--muted)}
+.fnad-h{font-size:13.5px; font-weight:700; line-height:1.45; color:var(--ink)}
+.fnad-s{display:block; margin-top:2px; font-size:11.5px; line-height:1.55; letter-spacing:-.02em; color:var(--muted)}
+.fnad-tel{white-space:nowrap}
+.fnad-cta{flex:none; padding:5px 11px; border:1px solid var(--line); border-radius:999px;
+  background:var(--card); color:var(--red2); font-size:12px; font-weight:700; line-height:1.5; white-space:nowrap}
+.fnad-in:hover .fnad-cta{border-color:var(--red)}
+@media (max-width:560px){
+  .fnad{margin-top:20px}
+  .fnad-in{flex-wrap:wrap; gap:9px 10px; padding:11px 12px}
+  .fnad-logo{padding:4px 8px}
+  .fnad-logo img{height:26px}
+  .fnad-tx{flex:1 1 100%; order:3}
+  .fnad-h{font-size:13px}
+  .fnad-cta{margin-left:auto; padding:4px 10px; font-size:11.5px}
+}
+.foot{margin-top:30px; padding:20px 0 36px; border-top:1px solid var(--line); color:var(--muted); font-size:12px}
+.foot p{margin:5px 0; line-height:1.65}
+.seal2{display:inline-block; margin-right:6px; padding:1px 5px; border:1px solid var(--red); border-radius:6px;
+  font-family:var(--display); font-size:11px; color:var(--red2)}
+.flinks{display:flex; flex-wrap:wrap; gap:4px 8px; margin-top:9px}
+.flinks a{font-weight:700; color:var(--red2)}
+.flinks span{opacity:.5}
+.list-head{margin:20px 0 0}
+.list-head p.lead{margin:10px 0 0; font-size:14.5px; line-height:1.7; color:var(--ink2)}
+.cats{margin:18px 0 0; display:flex; flex-wrap:wrap; gap:6px}
+.cats a{padding:5px 10px; border:1px solid var(--line); border-radius:999px; background:var(--card);
+  font-family:var(--mono); font-size:11px; color:var(--ink2)}
+.cats a:hover{border-color:var(--red); color:var(--red2); text-decoration:none}
+.cat{margin:26px 0 0}
+.cat h2{display:flex; align-items:baseline; gap:8px}
+.cat h2 .n{font-family:var(--mono); font-size:11px; font-weight:400; color:var(--muted)}
+.gi{display:block; padding:13px 14px; margin-bottom:9px; border:1px solid var(--line); border-radius:14px;
+  background:var(--card)}
+.gi:hover{border-color:var(--red); text-decoration:none}
+.gi b{display:block; font-size:14.5px; line-height:1.45; color:var(--ink)}
+.gi .m{display:block; margin-top:4px; font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:.03em}
+.gi .t{display:block; margin-top:5px; font-size:12.5px; line-height:1.6; color:var(--ink2)}
+.legal h4{margin:26px 0 9px; padding-left:9px; border-left:3px solid var(--red); font-size:15px; color:var(--ink)}
+.legal p,.legal li{font-size:14.5px; line-height:1.78; color:var(--ink2)}
+.legal ul,.legal ol{margin:0 0 14px; padding-left:20px}
+.legal .box{margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card2)}
+
+/* eSIM 제휴 카드 — 허브 02 탭과 가이드 본문이 같은 모양을 쓴다 (AD 배지 + 고지 + 할인 코드) */
+.esim-ad{margin:14px 0 16px}
+.esim-in{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid var(--line);
+  border-radius:12px;background:var(--card)}
+.esim-bd{flex:none;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.04em;
+  border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted);background:var(--card2)}
+.esim-tx{flex:1 1 auto;min-width:0}
+.esim-tx b{display:block;font-size:12.8px;line-height:1.4;color:var(--ink)}
+.esim-tx small{display:block;margin-top:1px;font-size:10.8px;line-height:1.45;color:var(--muted)}
+.esim-cta{flex:none;white-space:nowrap;font-size:11.8px;font-weight:700;color:var(--red2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--card2)}
+.esim-cta:hover{border-color:var(--red);text-decoration:none}
+.esim-note{margin:5px 2px 0;font-size:10.3px;line-height:1.5;color:var(--muted)}
+.esim-note a{font-weight:700}
+@media(max-width:420px){
+  .esim-in{flex-wrap:wrap;gap:7px}
+  .esim-tx{flex:1 1 calc(100% - 54px)}
+  .esim-cta{flex:1 1 100%;text-align:center}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6474545957773014" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="brand" href="https://opennoteworks.com/"><span class="seal" aria-hidden="true">田<br>帖</span>필드노트</a><nav class="nav" aria-label="사이트 이동"><a href="https://opennoteworks.com/">대문</a><a href="https://opennoteworks.com/apps/global/">중국 허브</a><a href="https://opennoteworks.com/apps/global/?c=jp">일본 허브</a><a href="../" aria-current="page">가이드 목록</a><a href="https://opennoteworks.com/en/" hreflang="en" lang="en" style="margin-left:6px">🇺🇸 English</a></nav></div></header><main class="wrap"><nav class="crumb" aria-label="위치"><a href="https://opennoteworks.com/">대문</a><span class="sep">›</span><a href="https://opennoteworks.com/apps/global/">중국·일본 여행·출장 허브</a><span class="sep">›</span><a href="../">가이드 목록</a><span class="sep">›</span><span>시안 겨울 미세먼지·스모그 대처 — AQI 확인, 重污染预警 등급별…</span></nav><article class="note"><p class="eyebrow">FIELD NOTE · 중국 · 생활·안전</p><h1>시안 겨울 미세먼지·스모그 대처 — AQI 확인, 重污染预警 등급별 행동, KN95 마스크·공기청정기, 兵马俑·성벽 일정 조정</h1><p class="meta">2027년 1월 1일<span class="dot">·</span>읽는 시간 9분<span class="dot">·</span>중국 가이드</p><p class="lede">시안 겨울 미세먼지 — HJ 633-2026 기준 AQI 등급(PM2.5 60µg/m³=100), 1월 1일 AQI 26 优·1월 상반기 예보(汾渭平原 良~轻度), 실시간 확인(高德 环境地图·空气质量发布·蔚蓝地图), 黄·橙·红预警별 조치(개인차 홀짝제 없음), KN95 마스크·공기청정기 CADR, 兵马俑·화산·성벽·등회 일정 배치, 烟花爆竹 금지</p><div class="note-body"><p>시안의 겨울 공기는 하루 사이에 크게 달라집니다. 2027년 1월 1일 새벽 4시 시안은 AQI 26(优), PM2.5 6µg/m³로 맑게 시작했지만, 난방이 도는 11월 15일~3월 15일에는 关中盆地에 静稳·高湿한 공기가 갇혀 重污染天气预警이 반복됩니다. 2026년 11~12월에만 橙色预警이 11월 10일·11월 28일·12월 20일 세 번 발령됐습니다. 2026년 3월 1일부터 새 기준 HJ 633-2026이 시행돼 PM2.5 일평균 60µg/m³가 AQI 100(良 상한)입니다. 이 글은 2027년 1월 1일 기준으로 AQI 등급 읽는 법, 실시간 확인 앱, 黄·橙·红预警 때 달라지는 조치, KN95 마스크와 공기청정기 고르기, 오염 예보에 맞춘 兵马俑·화산·성벽·등회 일정 배치, 호텔·출장·항공 팁, 중국어 표현을 정리합니다.</p>
+
+<div class="callout">
+<b>핵심 요약 (2027년 1월 1일 04:00 확인)</b>
+<ul>
+  <li><b>오늘의 시안</b>: AQI 26 优 · PM2.5 6µg/m³ · PM10 26µg/m³ (中国环境监测总站 데이터). 1일 새벽 한랭전선이 들어와 기온 -4~2°C, 공기는 良으로好转</li>
+  <li><b>1월 상반기(1/1~15) 예보</b> (生态环境部 2026-12-31 회상): 汾渭平原(시안 포함)은 良~轻度污染 위주. 1~6일 서북풍으로 良(서부 국지 轻度) · 7~10일 기압장 약화로 良~轻度(서부 국지 中度) · 11~12일 편동풍 轻度 · 13일 良~轻度 · 14~15일 良~轻度(국지 中度). 주요 오염물 PM2.5·PM10</li>
+  <li><b>현행 기준</b>: HJ 633-2026(2026-03-01 시행, HJ 633-2012 대체). PM2.5 24시간 <b>60µg/m³가 AQI 100</b>, PM10 120µg/m³가 100 — 예전 75·150에서 엄격해짐</li>
+  <li><b>AQI 6등급</b>: 优 0~50 · 良 51~100 · 轻度 101~150 · 中度 151~200 · 重度 201~300 · 严重 300 초과</li>
+  <li><b>시안 重污染预警 3단계</b>: 黄色(AQI&gt;200 24h 또는 &gt;150 36h) · 橙色(&gt;200 36h 또는 &gt;150 48h) · 红色(&gt;200 48h 그리고 &gt;300 24h). 원칙적으로 48시간 전 발령</li>
+  <li><b>2026~27 난방시즌 기록</b>(11/15~3/15, 12/31까지): 橙色预警 3회 — 11/10 발령·11/12 18:00 Ⅱ级 응답·11/16 10:00 해제 / 11/28 발령·11/30 09:00 응답·12/07 09:00 해제 / 12/20 발령·12/22 08:00 응답·12/25 08:00 해제</li>
+  <li><b>2025년 시안</b>: 优良天数 274일(역대 최다) · 优级 69일 · 최장 연속 优良 82일 · PM2.5 연평균 39.5µg/m³(첫 40 미만) · PM10 67µg/m³(첫 2급 달성). 2026년 1~2월은 사상 처음 重污染天 0일</li>
+  <li><b>난방</b>: 2026~27 시안 법정 난방 2026-11-15~2027-03-15(121일), 침실·거실 18°C 이상</li>
+  <li><b>폭죽</b>: 시안 여러 구가 연중 전 시각 禁售禁放(위반 300~500위안 벌금). 12/31 跨年夜에 城墙 안·대안탑·대당불야성·浐灞后海는 孔明灯·폭죽 금지, 카운트다운 행사 없음</li>
+</ul>
+</div>
+
+<h2>1. AQI 숫자 읽는 법 — 중국 기준(HJ 633-2026)</h2>
+<p>AQI는 여섯 오염물(SO2·NO2·CO·O3·PM10·PM2.5) 각각의 공기질지수(IAQI) 가운데 <b>가장 높은 값</b>입니다. 시안의 겨울에는 거의 항상 <b>PM2.5</b>가 AQI를 정합니다. 색은 绿(优)·黄(良)·橙(轻度)·红(中度)·紫(重度)·褐红(严重) 순서입니다.</p>
+<div class="tw"><table>
+<thead><tr><th>AQI</th><th>등급(색)</th><th>PM2.5 24h<br>µg/m³</th><th>몸에 미치는 영향</th><th>권고</th></tr></thead>
+<tbody>
+<tr><td>0~50</td><td><b>优</b> (绿)</td><td>0~35</td><td>공기 만족, 오염 없음</td><td>모두 정상 활동</td></tr>
+<tr><td>51~100</td><td><b>良</b> (黄)</td><td>35~60</td><td>극소수 이상 민감군에 미약한 영향</td><td>민감군만 야외활동 줄이기</td></tr>
+<tr><td>101~150</td><td><b>轻度污染</b> (橙)</td><td>60~115</td><td>민감군 증상 경미, 건강인도 자극 증상</td><td>아이·노인·심폐질환자는 장시간·고강도 야외운동 줄이기</td></tr>
+<tr><td>151~200</td><td><b>中度污染</b> (红)</td><td>115~150</td><td>민감군 증상 악화, 건강인 심장·호흡기 영향 가능</td><td>취약군은 야외 고강도 운동 회피, 일반인은 야외운동 줄이기</td></tr>
+<tr><td>201~300</td><td><b>重度污染</b> (紫)</td><td>150~250</td><td>심폐질환자 증상 뚜렷, 건강인도 증상</td><td>취약군은 실내에 머물고 야외운동 중지, 일반인은 야외운동 줄이기</td></tr>
+<tr><td>300 초과</td><td><b>严重污染</b> (褐红)</td><td>250 이상</td><td>건강인 운동 내성 저하, 증상 뚜렷</td><td>취약군은 실내에서 체력소모 회피, 일반인은 야외활동 회피</td></tr>
+</tbody>
+</table></div>
+<div class="callout">
+<b>2026년 3월 1일 새 기준에서 달라진 것</b>
+<ul>
+  <li>HJ 633-2012가 폐지되고 <b>HJ 633-2026</b>이 시행됐습니다(공고 2026-02-14, 시행 2026-03-01). 바뀐 칸은 두 곳 — AQI 100의 <b>PM10 24시간 150→120µg/m³</b>, <b>PM2.5 24시간 75→60µg/m³</b>. 그 밖의 단계(35·115·150·250·350·500)는 그대로입니다</li>
+  <li>그래서 같은 농도라도 숫자가 예전보다 높게 나옵니다: PM2.5 75µg/m³ → 옛 기준 AQI 100(良), <b>새 기준 약 114(轻度污染)</b>. PM2.5 68µg/m³ → 108. 2012년 표를 쓰는 오래된 기사·앱과 값이 어긋납니다</li>
+  <li>해외 앱(IQAir 등)은 대개 <b>미국 기준(AQI US)</b>이라 같은 공기라도 중국 공식 수치보다 높게 나옵니다. 숫자를 비교할 때는 중국 공식 기준끼리 보세요</li>
+  <li>中国疾控中心의 실내 기준선: 실내 PM2.5 <b>75µg/m³ 이하</b>면 건강 영향 적음, 임산부·아이·만성질환자가 있는 집은 <b>35µg/m³ 이하</b>를 목표</li>
+</ul>
+</div>
+
+<h2>2. 시안 겨울 공기가 나빠지는 이유 — 2026~27 시즌 기록</h2>
+<p>시안은 秦岭과 북산 사이 关中盆地에 있어 겨울철 바람이 약하고 습도가 높은 날(静稳·高湿·辐合) 오염물이 빠져나가지 못합니다. 여기에 11월 15일부터 시작되는 난방(供暖)이 더해져 11~12월과 1~2월에 重污染过程이 반복됩니다. 시안시의 2026년 11월 10일 橙色预警 발령문도 "静稳、高湿、辐合 등 불리한 기상 요인에 <b>供暖 수요 증가</b>가 겹쳤다"고 적었습니다. 반대로 서북 cold air가 들어오면 하루이틀 만에 良·优로 돌아섭니다 — 그래서 겨울 시안 일정은 <b>예보를 보고 야외 일수를 옮길 수 있게</b> 짜는 편이 좋습니다.</p>
+<div class="tw"><table>
+<thead><tr><th>차수</th><th>橙色预警 발령</th><th>Ⅱ级 응답 시작</th><th>해제</th><th>발령문이 예고한 오염</th></tr></thead>
+<tbody>
+<tr><td>1차</td><td>2026-11-10 17:48</td><td>11-12 18:00</td><td>11-16 10:00</td><td>11/13~15 关中 轻度~中度, 供暖 수요 증가</td></tr>
+<tr><td>2차</td><td>2026-11-28 09:26</td><td>11-30 09:00</td><td>12-07 09:00</td><td>11/30~12/4 轻度~中度 (12/7 냉공기와 비로 해제)</td></tr>
+<tr><td>3차</td><td>2026-12-20</td><td>12-22 08:00</td><td>12-25 08:00</td><td>12/22~24 关中 轻度~中度, 48시간 이상 중도 지속 예상</td></tr>
+</tbody>
+</table></div>
+<p>여기서 짚어 둘 것: <b>橙色预警은 AQI가 200을 넘는다는 뜻이 아닙니다.</b> 시안 비상계획의 橙色 조건은 "AQI&gt;150이 48시간 이상" 또는 "AQI&gt;200이 36시간 이상"이라, 中度污染(151~200)이 이틀 이어질 예보만으로도 발령됩니다. 실제로 2026년 1~2월에도 1월 22일 橙色预警이 나와 2월 6일에 해제됐지만, 이 두 달의 重污染天(AQI&gt;200)은 2013년 기준 시행 이후 <b>처음으로 0일</b>이었습니다. 참고로 2025년 한 해 시안은 优良天数 274일, 优级 69일, 최장 연속 优良 82일, PM2.5 연평균 39.5µg/m³(첫 40 미만), PM10 67µg/m³(첫 국가 2급 달성)를 기록했습니다.</p>
+<p>겨울 시안은 비가 적고 건조합니다(2026년 12월 말에도 "지속 건조 무강수, 산림화재 위험 높음"). 비·눈이나 강한 바람이 없으면 오염이 며칠씩 이어지므로, 1월 상반기 예보를 보고 <b>1~6일처럼 공기가 좋은 구간</b>에 야외 일정을 몰아두는 것이 핵심입니다.</p>
+
+<h2>3. 실시간 AQI는 어디서 보나</h2>
+<p>이미 지도용으로 쓰는 高德地图(Amap)나 중국 공식 앱으로 충분합니다. 앱마다 기준이 다를 수 있으니 <b>중국 공식 수치(CNEMC 데이터)</b>를 보여 주는 곳 하나를 정해 두고 보세요.</p>
+<div class="tw"><table>
+<thead><tr><th>도구</th><th>보여 주는 것</th><th>메모</th></tr></thead>
+<tbody>
+<tr><td><b>高德地图</b>(Amap)</td><td>右上 图层 → <b>环境地图</b> → 空气: 현재 AQI와 5일 예보, 전국 순위</td><td>지도 앱을 이미 설치했다면 가장 빠름, 중국어</td></tr>
+<tr><td><b>空气质量发布</b></td><td>中国环境监测总站 공식 앱: 338개 도시 실시간·5일 예보·预警</td><td>중국어, 데이터 갱신 빠름</td></tr>
+<tr><td><b>蔚蓝地图</b></td><td>公众环境研究中心(IPE) 앱: 실시간 공기·48시간 지도·마스크/환기 알림</td><td>중국어, 시안 구별 지도</td></tr>
+<tr><td>中国环境监测总站 웹</td><td>cnemc.cn/sssj 도시 공기 자료</td><td>브라우저</td></tr>
+<tr><td>真气网</td><td>zq12369.com/city/xian: 시안 실시간 AQI·6개 오염물·5일 예보(CNEMC 데이터)</td><td>브라우저 한 페이지, 한국어 아님</td></tr>
+<tr><td><b>西安市 生态环境局</b></td><td>xa.gov.cn의 '重污染天气预警应对' 코너: 预警 발령·해제 원문과 조치</td><td>공식 공지 원문 — 발령 확인용</td></tr>
+</tbody>
+</table></div>
+<ul>
+  <li><b>하루 두 번</b>: 아침 출발 전과 저녁 일정 확정 전에 봅니다. 预警은 원칙적으로 48시간 전에 나오고, 회상 예보는 보통 하루 두 번 갱신됩니다.</li>
+  <li><b>시안만 보지 말 것</b>: 兵马俑(临潼)·화산(华阴)도 같은 关中 예보를 따릅니다. 汾渭平原 예보에 中度가 잡히면 시안 외곽도 같이 나빠집니다.</li>
+  <li><b>실시간과 예보를 같이</b>: 실시간 AQI는 지금, 5일·1월 상반기 예보는 날짜를 옮길지 결정할 때 씁니다.</li>
+</ul>
+
+<h2>4. 预警 등급별로 무엇이 달라지나</h2>
+<p>시안은 《西安市重污染天气应急预案(2024년 개정)》(市政办发〔2024〕23号)에 따라 黄色预警 → Ⅲ级, 橙色预警 → Ⅱ级, 红色预警 → Ⅰ级 응답을 실행합니다. 预警은 원칙적으로 <b>48시간 전</b>에 발표되고, 해제 때 함께 종료됩니다. 2024년 개정에서 <b>개인 승용차 홀짝제는 폐지</b>됐고, 대신 대중교통 증편과 화물차·공사장 규제가 들어갑니다.</p>
+<div class="tw"><table>
+<thead><tr><th>구분</th><th>黄色预警 · Ⅲ级</th><th>橙色预警 · Ⅱ级</th><th>红色预警 · Ⅰ级</th></tr></thead>
+<tbody>
+<tr><td><b>발동 조건</b></td><td>AQI&gt;200 24h 이상 또는 &gt;150 36h 이상</td><td>AQI&gt;200 36h 이상 또는 &gt;150 48h 이상</td><td>AQI&gt;200 48h 이상 <b>이고</b> &gt;300 24h 이상</td></tr>
+<tr><td>취약군</td><td>실내에 머물고 야외활동 회피</td><td>같음 + 학교 등은 공기청정기 가동</td><td>같음 + 야외작업자 작업 중지</td></tr>
+<tr><td>일반인</td><td>야외운동 줄이기, 외출 시 마스크</td><td>같음</td><td>야외활동 자제</td></tr>
+<tr><td>학교</td><td>실내 수업 중심, 야외활동 줄이기</td><td><b>야외활동 중지</b></td><td>상황에 따라 <b>停课(휴교)</b>, 재택 학습</td></tr>
+<tr><td>공사장·산업</td><td>먼지 억제, 노천 바비큐·폭죽 금지</td><td>대기오염 배출 공사장 야외작업 중지(보장공정 제외), 国V 이하 대형 디젤화물차 2류 구역 진입 금지</td><td>시 전역 国V 이하 대형화물차·건설폐기물차 등 운행 금지, 더 엄격한 차량 제한 검토</td></tr>
+<tr><td>교통</td><td>노면 살수·청소 강화</td><td>버스·지하철 증편</td><td>버스·지하철 증편, 탄력 근무 권고</td></tr>
+</tbody>
+</table></div>
+<p>여행자에게 중요한 것: 橙色预警 중에도 지하철·버스는 오히려 <b>증편</b>되어 시내 이동은 어렵지 않습니다. 달라지는 것은 <b>학교 야외활동·공사장·화물차</b>입니다. 공장 방문·납품·시공 일정이 있는 출장이라면 橙色预警 기간에 먼지 배출 공사장 작업 중지와 화물차 통제로 차질이 생길 수 있으니 일정을 미리 확인하세요. 시민 불편·불법 배출 신고는 <b>12345</b> 시민핫라인입니다.</p>
+
+<h2>5. 마스크·실내 공기 — 개인 보호</h2>
+<p><b>마스크</b>: 中国疾控中心은 입자 차단용으로 <b>KN95·N95·FFP2 이상</b> 표기 마스크나 GB/T 32610-2016(日常防护型口罩) 인증 제품을 권합니다. 의료기관에서는 GB 19083-2010 의료용 보호 마스크를 씁니다. 무엇보다 <b>얼굴에 맞는 밀착</b>이 중요하고, 코 지지대를 눌러 붙입니다. 아이는 어린이용 소형을 쓰고, 천식·COPD 등 호흡이 힘든 사람은 의사와 상의해 <b>呼吸阀(밸브)</b> 달린 제품을 씁니다. 젖거나 더럽거나 파손됐을 때, 숨쉬기 힘들 때 바로 교체하고 종일 쓰지 않습니다. 약국·편의점·메이투안 배달(美团买药)에서 KN95를 팝니다.</p>
+<div class="tw"><table>
+<thead><tr><th>마스크</th><th>표준</th><th>쓰는 때</th></tr></thead>
+<tbody>
+<tr><td>防颗粒物口罩 (KN95·N95·FFP2)</td><td>GB 2626-2019 (KN·KP), N95·FFP2는 해외 규격</td><td>轻度 이상 야외 이동, 重度에 부득이 외출할 때</td></tr>
+<tr><td>日常防护型口罩</td><td>GB/T 32610-2016 (A·B·C·D급)</td><td>일상적 방어</td></tr>
+<tr><td>医用防护口罩</td><td>GB 19083-2010</td><td>의료기관·감염 우려 상황</td></tr>
+</tbody>
+</table></div>
+<p><b>실내</b>: 重度污染 날에는 창문을 닫고 공기청정기를 켭니다. 中国疾控中心은 실내 PM2.5 <b>75µg/m³ 이하</b>면 건강 영향이 적다고 보고, 임산부·아이·만성질환자가 있는 집은 35µg/m³ 이하로 낮추라고 권합니다. 바닥은 젖은 걸레로 닦고, 요리 전에 후드를 켜고 조리 후 조금 늦게 끕니다. 실내 흡연은 금지입니다. 공기가 좋아지면 하루 2~3번, 15분 이상 환기합니다. 난방으로 실내가 건조하니 가습기·립밤·보습제를 챙기세요(<a href="../g-winter/">시안 겨울 가이드</a>).</p>
+<p><b>공기청정기</b>(호텔 방·장기 숙소): 기준은 GB/T 18801-2022이고, <b>적용 면적 = 颗粒物 CADR × 0.07~0.12</b>입니다. 15㎡ 침실은 CADR 200m³/h 이상, 30㎡ 거실은 400 이상, 50~60㎡는 600 이상이 필요합니다. 취침 모드는 소음 38dB(A) 이하, 누적 정화량(CCM)이 높을수록 필터가 오래갑니다. 창문을 닫고 방 가운데(벽·가구에서 1m 이상)에 두고 3~4시간 이상, 가능하면 종일 켭니다. 필터는 때마다 갈아 줍니다. 호텔에는 예약·체크인 때 <b>无烟房(금연실)</b>와 공기청정기를 요청하세요(<a href="../g-hotel-checkin/">호텔 체크인 가이드</a>). 밖에서 돌아오면 세수·코 세척·옷 갈아입기를 합니다.</p>
+
+<h2>6. 오염 예보에 맞춰 일정 짜기</h2>
+<div class="tw"><table>
+<thead><tr><th>공기 상태</th><th>하기 좋은 일</th><th>피하는 게 나은 일</th></tr></thead>
+<tbody>
+<tr><td><b>优·良</b> (AQI ≤100)</td><td>兵马俑, 화산 당일치기, 성벽 자전거 13.7km, 한푸·야경 사진, 大唐不夜城, 长安灯会</td><td>없음. 다만 겨울 바람·추위는 따로 대비(<a href="../g-winter/">겨울 가이드</a>)</td></tr>
+<tr><td><b>轻度</b> (101~150)</td><td>실내 위주 — 陕西历史博物馆, 兵马俑 실내 전시 갱(1·2·3호갱), 짧은 도보(마스크)</td><td>화산 장거리 등반, 성벽 한 바퀴 자전거, 등회 야간 오래 머물기</td></tr>
+<tr><td><b>中度 이상</b> (&gt;150)</td><td>박물관·미술관·쇼핑몰·카페·호텔, 실내 회의·박람회</td><td>야외 명소·등산·성벽, 야간 조명, 같은 날 자체 환승 항공</td></tr>
+</tbody>
+</table></div>
+<ul>
+  <li><b>1월 상반기 예보 배치</b>: 1~6일은 良(한랭전선) → 兵马俑·화산·성벽을 여기에. 7~10일은 약한 기압장으로 良~轻度(서부 국지 中度) → 실내 + 짧은 야외. 11~12일 편동풍 轻度, 13일 良~轻度, 14~15일 良~轻度(국지 中度) → 14~15일 야외 일정은 전날 다시 확인</li>
+  <li><b>2027 长安灯会</b>: 城墙 1/1~4/5(95일), 大唐芙蓉园 1/1~3/9. 연무 낀 밤에는 조명이 뿌옇게 보이고 가시거리도 짧아집니다. 등회·성벽 야경은 优·良인 날 저녁으로 옮기세요(<a href="../g-hanfu/">한푸·야경 가이드</a>, <a href="../g-2027-holidays/">2027 공휴일·등회 가이드</a>)</li>
+  <li><b>항공</b>: 겨울 안개·연무가 겹치면 가시거리가 떨어져 지연이 생깁니다. 전날 밤 항공사 앱·공항 공지로 운항 상황을 확인하고, 국제선 환승은 같은 날 자체 예약을 피해 여유를 두세요(<a href="../g-domestic-flight/">국내선 가이드</a>, <a href="../g-t5-terminal/">T5 터미널 가이드</a>)</li>
+  <li><b>출장</b>: 橙色预警 기간에는 먼지 배출 공사장 야외작업과 대형 화물차 운행이 묶여 납품·운송 일정이 밀릴 수 있습니다. 공장 방문은 예보가 나은 날 오전으로 잡고, 发票·호텔 서류는 미리 챙기세요(<a href="../g-fapiao/">发票 가이드</a>)</li>
+  <li><b>元旦·春节</b>: 雁塔·莲湖·西咸新区·经开 등은 연중 전 시각烟花爆竹 禁售禁放이고 위반 시 300~500위안 벌금입니다. 2026~27 跨年夜(12/31 10:00~1/1 03:00)에는 城墙 안 핵심구역에서 孔明灯·폭죽·드론이 금지됐고, 大雁塔·大唐不夜城·浐灞后海는 카운트다운 행사를 열지 않았습니다(<a href="../g-2027-holidays/">2027 공휴일 가이드</a>)</li>
+</ul>
+
+<h2>7. 몸이 이상할 때</h2>
+<p>미세먼지가 심한 날 야외에 오래 있은 뒤 목·눈 자극, 기침, 숨참이 있으면 실내로 들어와 세수·코 세척을 하고 물을 마시세요. 증상이 이어지거나 숨이 차면 약국·병원을 찾고, 응급이면 <b>120</b>입니다. 국제진료부·여행자보험 청구는 <a href="../g-medical/">병원·약국 가이드</a>를 보세요.</p>
+
+<h2>8. 현장에서 쓰는 중국어</h2>
+<div class="callout">
+<ul>
+  <li><b>今天西安的空气质量怎么样？</b> (오늘 시안 공기 어때요?)</li>
+  <li><b>现在的AQI是多少？</b> (지금 AQI가 얼마인가요?)</li>
+  <li><b>今天有重污染天气预警吗？</b> (오늘 重污染天气预警 있나요?)</li>
+  <li><b>预警是黄色、橙色还是红色？</b> (경보가 黄·橙·红 중 어느 것인가요?)</li>
+  <li><b>今天适合去兵马俑吗？</b> (오늘 兵马俑에 가도 괜찮나요?)</li>
+  <li><b>有KN95口罩吗？</b> (KN95 마스크 있나요?)</li>
+  <li><b>这个口罩是防颗粒物的吗？</b> (이 마스크는 입자 차단용인가요?)</li>
+  <li><b>房间里能放一台空气净化器吗？</b> (방에 공기청정기 한 대 놓아 줄 수 있나요?)</li>
+  <li><b>我想要无烟房。</b> (금연실로 주세요.)</li>
+  <li><b>外面雾霾很大，可以把窗户关紧吗？</b> (밖에 연무가 심한데 창문을 닫아 주실 수 있나요?)</li>
+  <li><b>室外活动取消了，我们改去博物馆吧。</b> (야외 일정을 취소했으니 박물관으로 갑시다.)</li>
+  <li><b>我嗓子不舒服，附近有药店吗？</b> (목이 불편한데 근처에 약국이 있나요?)</li>
+</ul>
+</div>
+
+<h2>9. 자주 묻는 질문</h2>
+<details class="faq"><summary>시안 공기는 언제 가장 나쁜가요?</summary><div class="a">난방이 도는 11월 15일~3월 15일, 특히 11~12월과 1~2월의 静稳 기간에 나쁩니다. 2026~27 시즌에는 12월 31일까지 橙色预警이 11월 10일·11월 28일·12월 20일 세 번 발령됐습니다. 2027년 1월 상반기(1~15일)는 良~轻度污染 위주이고 7~10일과 14~15일에 국지 中度 가능성이 있습니다. 아침·저녁 실시간 AQI와 예보를 함께 보세요.</div></details>
+<details class="faq"><summary>AQI 100·150·200이면 각각 뭘 해야 하나요?</summary><div class="a">AQI 100(良) 이하는 정상 활동입니다. 101~150(轻度)은 아이·노인·심폐질환자가 장시간·고강도 야외운동을 줄이고, 야외 이동 때 마스크를 씁니다. 151~200(中度)은 취약군이 야외 고강도 운동을 피하고 일반인도 야외운동을 줄입니다. 201~300(重度)은 취약군이 실내에 머물고 일반인도 야외운동을 줄이며, 부득이 외출할 때 KN95를 씁니다. 橙色预警(Ⅱ级) 중에는 학교 야외활동이 중지됩니다.</div></details>
+<details class="faq"><summary>重污染天气预警은 색깔이 어떻게 나뉘나요?</summary><div class="a">시안(2024년 개정 비상계획) 기준으로 黄色은 AQI&gt;200 24시간 이상 또는 &gt;150 36시간 이상, 橙色은 AQI&gt;200 36시간 이상 또는 &gt;150 48시간 이상, 红色은 AQI&gt;200 48시간 이상이면서 AQI&gt;300 24시간 이상일 때 발령됩니다. 원칙적으로 48시간 전에 나옵니다. 橙色은 '重度' 확정이 아니라 中度(151~200)가 이틀 이어질 예보만으로도 나올 수 있습니다.</div></details>
+<details class="faq"><summary>시안에서 개인차 홀짝제가 있나요?</summary><div class="a">없습니다. 2024년 개정 비상계획에서 사회 차량 단·짝번호 제한은 폐지됐습니다. 대신 橙色·红色预警 때 国V 이하 대형 디젤화물차의 일부 구역·전 시역 진입 금지, 먼지 배출 공사장 야외작업 중지, 노천 바비큐·폭죽 금지, 버스·지하철 증편이 시행됩니다.</div></details>
+<details class="faq"><summary>마스크는 어떤 걸 사야 하나요?</summary><div class="a">KN95·N95·FFP2 이상 표기 제품(GB 2626-2019)이나 GB/T 32610-2016 日常防护型을 고릅니다. 얼굴에 맞는 밀착이 가장 중요하고 코 지지대를 눌러 줍니다. 아이는 어린이용, 천식·COPD 등 호흡이 힘든 사람은 의사 상담 후 呼吸阀 달린 제품을 씁니다. 젖거나 더럽거나 파손됐을 때, 숨쉬기 힘들 때 갈아 끼웁니다.</div></details>
+<details class="faq"><summary>호텔 방에서 공기는 어떻게 관리하나요?</summary><div class="a">예약·체크인 때 无烟房과 공기청정기를 요청하세요. 重度污染 날에는 창문을 닫고 공기청정기를 켜며, 실내 PM2.5는 75µg/m³ 이하(취약가정은 35 이하)가 목표입니다. 공기청정기 적용 면적은 颗粒物 CADR × 0.07~0.12라 15㎡ 침실은 CADR 200m³/h 이상이 필요하고, 취침 모드 소음은 38dB(A) 이하여야 합니다. 공기가 良으로 돌아오면 15분 이상 환기하세요.</div></details>
+<details class="faq"><summary>공기가 나쁜 날 시안에서 뭘 하면 되나요?</summary><div class="a">실내 위주로 바꾸세요. 陕西历史博物馆(5일 전 17:00 예약, 월요일 휴관·법정 공휴일 제외), 성벽 안 박물관·카페·쇼핑몰이 좋고, 兵马俑은 1·2·3호갱이 실내 전시관이라 연무가 심한 날도 볼 만하지만 갱 사이 이동은 야외입니다. 화산 등반, 성벽 자전거 한 바퀴, 야간 등회는 优·良인 날로 옮기세요.</div></details>
+<details class="faq"><summary>元旦·春节에 시안에서 폭죽·등불을 볼 수 있나요?</summary><div class="a">시안은 雁塔区(2026-08-11通告)·莲湖区·西咸新区(2026-12-23)·经开区 등 여러 구에서 연중 전 시각 禁售禁放이고, 위반 시 300~500위안 벌금입니다. 2026~27 跨年夜에는 城墙 안 핵심구역에서 孔明灯·폭죽·드론이 금지됐고, 大雁塔·大唐不夜城·浐灞后海는 카운트다운 행사를 열지 않았습니다. 대신 1월 1일부터 长安灯会(城墙 1/1~4/5, 大唐芙蓉园 1/1~3/9)가 열립니다.</div></details>
+
+<p class="tiny">근거: 生态环境部 《环境空气质量指数（AQI）技术规定》 HJ 633-2026 공고(2026-02-14)·시행 2026-03-01, 《环境空气质量标准》 GB 3095-2026 해설(2026-02-24) · 《西安市重污染天气应急预案（2024年修订）》(市政办发〔2024〕23号) · 西安市 2025년 대기질 성적(优良 274일·PM2.5 39.5µg/m³, 2026-01-09) · 陕西日报 2026-03-22(2026년 1~2월 重污染天 0일) · 西安市 2026년 11-10·11-28·12-20 橙色预警 및 11-16·12-07·12-25 해제 공지(xa.gov.cn) · 西安市气象台 2026-12-30 元旦 전용 예보 · 生态环境部 《2027年1月上半月全国空气质量预报会商结果》(2026-12-31) · 中国环境监测总站 실시간(2027-01-01 04:00, 真气网) · 中国疾控中心 《雾霾公众健康防护手册》 · 国家卫健委 《空气污染（霾）人群健康防护指南》 관련 보도(2025-11-27) · GB/T 18801-2022 《空气净化器》 · 西安 2026~27 난방 2026-11-15~2027-03-15 보도(西安本地宝·华商报 2026-11-15) · 雁塔区(2026-08-11)·莲湖区(2026-12-30)·西咸新区(2026-12-23)·经开区 폭죽 공고 · 西安市公安局 跨年夜 城墙 내 안전관리 通告(2026-12-22) · 曲江新区·浐灞国际港 안내(2026-12-29~30). 요금·일정·규정은 바뀔 수 있으니 西安市 生态环境局와 각 공식 채널에서 확인하세요.</p>
+<h4>함께 보면 좋은 곳</h4><p class="tiny">같은 권역에서 동선을 크게 돌지 않고 붙이기 좋은 곳입니다. 요금·운영시간은 허브의 장소 카드에서 최신 값으로 확인하세요.</p><div class="pl"><b>대당부용원</b><div class="row"><span class="k">大唐芙蓉园 · ¥120~ · 09:00~21:00 · 20:00 입장 마감</span></div><div class="row"><span class="k">가는 법</span><span class="v">4호선 대당부용원역 → 서문 도보 5분</span></div><div class="row"><span class="k">예약</span><span class="v">동계 120위안 · 12/31까지 12시 전 68·18시 전 88위안 / 《몽회대당》 별도</span></div><div class="row"><span class="k">좋은 시간</span><span class="v">18:30 조명 켜진 뒤</span></div><p>대당부용원은 당 장안의 곡강에 있던 황실 정원을 2005년에 되살린 곳입니다.</p><p class="tiny">야간 조명이 켜지는 18:00 이후가 볼 만합니다. 운영은 09:00~21:00(입장 마감 20:00)이라 저녁 식사 뒤에 들르기 좋습니다. 12월 31일까지 12시 전 입장 68위안·18시 전 입장 88위안 할인표가 있습니다.</p></div><div class="pl"><b>대자은사·대안탑</b><div class="row"><span class="k">大慈恩寺·大雁塔 · ¥50~ · 동계 08:30~17:30 · 16:30 입장 마감</span></div><div class="row"><span class="k">가는 법</span><span class="v">3·4호선 대안탑역 B·C출구 → 북광장 바로, 사찰 입구까지 도보 3분</span></div><div class="row"><span class="k">예약</span><span class="v">대자은사 50위안 / 등탑 30위안(별도) 현장·온라인</span></div><div class="row"><span class="k">좋은 시간</span><span class="v">일몰 30분 전 등탑 → 19·21시 북광장 분수(3~11월)</span></div><p>652년 당 고종 때 세운 대안탑은 대자은사 경내에 서 있는 7층 벽돌탑입니다.</p><p class="tiny">탑 안 계단이 좁고 경사가 있어 가벼운 신발이 좋습니다. 북광장 분수는 3~11월 12:00·16:00·19:00·21:00(회당 10분)에 열리고, 화요일 12·16시는 정기 점검으로 쉽니다. 12~2월은 결빙 방지로 관로를 비워 전면 중단되니, 겨울에는 분수 대신 조명 켜진 탑과 야경 산책으로 잡으세요. 물보라를 피하려면 정면 펜스보다 동·서쪽 전망대가 낫습니다.</p></div><div class="pl"><b>섬서역사박물관</b><div class="row"><span class="k">陕西历史博物馆 · 무료~ · 동계 09:00~17:30 · 16:30 입장 마감</span></div><div class="row"><span class="k">가는 법</span><span class="v">2·3호선 소자이역 → 서쪽 도보 8분</span></div><div class="row"><span class="k">예약</span><span class="v">상설관 무료·5일 전 17:00 위챗 예약 / 당대벽화관 300위안 현장</span></div><div class="row"><span class="k">좋은 시간</span><span class="v">예약 첫 시간대(09:00) 입장, 3시간</span></div><p>섬서역사박물관은 주·당·진·한의 유물로 기원전 11세기부터의 섬서를 한 번에 보여 줍니다.</p><p class="tiny">본관 예약은 5일 전 17:00에 풀립니다. 못 잡으면 친한관이나 산시고고박물관으로 대체하세요.</p></div><div class="pl"><b>시안 W 호텔</b><div class="row"><span class="k">西安W酒店 · 1박 ¥1,400~ · 체크인 15:00 · 체크아웃 12:00</span></div><div class="row"><span class="k">가는 법</span><span class="v">지하철 4호선 취장츠(曲江池)역 도보 10분 · 취장츠둥루 333호</span></div><div class="row"><span class="k">예약</span><span class="v">공식 사이트·예약 앱</span></div><div class="row"><span class="k">좋은 시간</span><span class="v">성수기 2~3주 전 예약</span></div><p>곡강츠 호숫가에 세워진 5성급 라이프스타일 호텔입니다. 대형 수영장과 루프탑 바, 디자인 객실이 특징입니다.</p><p class="tiny">주말 루프탑 바는 예약이 필요할 수 있습니다. 호수 전망 객실을 요청하세요.</p></div></div></article><section class="related" aria-labelledby="rel-h"><h2 id="rel-h">이어 읽는 가이드</h2><div class="rel-list"><a class="rel" href="../g-lost-passport/"><span class="c">생활·안전</span><b>중국·시안 여권·지갑·휴대폰 분실 대처 — 파출소 신고·여권 분실 증명·주시안 총영사관 긴급여권·비자 재발급</b><span class="t">중국·시안 여권 분실 실무 — 긴급 번호 110·119·120·122·12367(한국어), 파출소 报案回执 → 출입경…</span></a><a class="rel" href="../g-hotel-checkin/"><span class="c">숙소·식사·생활</span><b>중국·시안 호텔 체크인 실무 — 외국인 투숙·숙박 등록·보증금·发票</b><span class="t">시안 호텔 체크인 때 여권 원본과 숙박 등록, 14:00 체크인·12:00 체크아웃, 특급호텔 보증금 1박 500위안, 조식…</span></a><a class="rel" href="../g-medical/"><span class="c">생활·안전</span><b>중국·시안 병원·약국 이용과 여행자보험 청구 — 국제진료부·상비약·发票</b><span class="t">시안 외국인 진료 병원(교통대 제1부속병원·국제의학중심병원), 중국 약국 OTC·여권 실명구매, 여행자보험 청구 서류 4종을…</span></a><a class="rel" href="../g-airport/"><span class="c">교통·공항</span><b>셴양공항에서 시안 시내까지 — 도착 시간대별 선택</b><span class="t">T5 직결 14호선, 25위안 공항버스, 심야 노선과 디디 승차장까지 시간대별로 정리했습니다.</span></a></div></section><section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">허브 도구로 이어서</h2><p>중국·일본 여행·출장 허브에서 환율 계산, 티켓·체험, 체크리스트, 코스 플래너, 번호 핀 동선 지도를 한 화면에서 쓸 수 있습니다.</p><div class="btns"><a class="btn" href="https://opennoteworks.com/apps/global/">중국 허브 열기 →</a><a class="btn ghost" href="../">가이드 전체 목록</a><a class="btn ghost" href="https://opennoteworks.com/apps/japan/kagoshima/guides/">가고시마 가이드</a></div></section></main><aside class="fnad" aria-label="광고 · 리본기프트"><a class="fnad-in" href="https://www.reborngift.com/" target="_blank" rel="noopener sponsored"><span class="fnad-logo"><img src="/assets/hub/img/reborngift-logo.png" alt="리본기프트" width="105" height="32" decoding="async"></span><span class="fnad-tx"><span class="fnad-row"><span class="fnad-bd">AD</span><b class="fnad-h">기업·관공서 판촉물·기념품 맞춤 제작</b></span><span class="fnad-s">VIP 선물제작·전자기기·생활용품 등 친절상담<br><span class="fnad-tel">Tel:070-4246-5300</span></span></span><span class="fnad-cta">구경하기<span aria-hidden="true"> ↗</span></span></a></aside><footer class="foot"><div class="wrap"><p><span class="seal2">田帖</span>필드노트 · Field Note — 중국(시안·상하이·칭다오·옌타이)·가고시마 실전 여행·출장 노트</p><p>요금·운영시간·휴관일·정책은 현지 사정으로 바뀝니다. 예약·결제 전에 공식 채널에서 한 번 더 확인하세요. 이 사이트는 정보를 정리해 제공할 뿐 예약이나 결제를 대신하지 않습니다.</p><p class="flinks"><a href="https://opennoteworks.com/about/">사이트 소개</a><span>·</span><a href="https://opennoteworks.com/privacy/">개인정보처리방침</a><span>·</span><a href="https://opennoteworks.com/terms/">이용약관</a><span>·</span><a href="https://opennoteworks.com/about/#contact">문의·제보</a><span>·</span><a href="https://opennoteworks.com/sitemap.xml">사이트맵</a></p><p class="tiny" style="margin-top:9px">광고·제휴 자리는 AD로 표시하며, 제휴 링크를 통한 예약에는 수수료가 붙을 수 있습니다. 가격은 공식가 기준입니다. © 2026 필드노트</p></div></footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"시안 겨울 미세먼지·스모그 대처 — AQI 확인, 重污染预警 등급별 행동, KN95 마스크·공기청정기, 兵马俑·성벽 일정 조정","description":"시안 겨울 미세먼지 — HJ 633-2026 기준 AQI 등급(PM2.5 60µg/m³=100), 1월 1일 AQI 26 优·1월 상반기 예보(汾渭平原 良~轻度), 실시간 확인(高德 环境地图·空气质量发布·蔚蓝地图), 黄·橙·红预警별 조치(개인차 홀짝제 없음), KN95…","url":"https://opennoteworks.com/apps/china/xian-shanghai/guides/g-air-quality/","mainEntityOfPage":{"@type":"WebPage","@id":"https://opennoteworks.com/apps/china/xian-shanghai/guides/g-air-quality/"},"inLanguage":"ko-KR","articleSection":"생활·안전","author":{"@type":"Organization","name":"필드노트 Field Note","url":"https://opennoteworks.com/"},"publisher":{"@type":"Organization","name":"필드노트 Field Note","url":"https://opennoteworks.com/"},"datePublished":"2027-01-01","dateModified":"2027-01-01","isPartOf":{"@type":"WebSite","name":"중국·일본 여행·출장 허브","url":"https://opennoteworks.com/apps/global/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"대문","item":"https://opennoteworks.com/"},{"@type":"ListItem","position":2,"name":"중국·일본 여행·출장 허브","item":"https://opennoteworks.com/apps/global/"},{"@type":"ListItem","position":3,"name":"가이드 목록","item":"https://opennoteworks.com/apps/china/xian-shanghai/guides/"},{"@type":"ListItem","position":4,"name":"시안 겨울 미세먼지·스모그 대처 — AQI 확인, 重污染预警 등급별 행동, KN95 마스크·공기청정기, 兵马俑·성벽 일정 조정","item":"https://opennoteworks.com/apps/china/xian-shanghai/guides/g-air-quality/"}]}</script>
+<script>window.FN_VISITS_ENDPOINT='https://script.google.com/macros/s/AKfycbzy6eb42LvUh2YarVsm6QoyMSWhsAqdO-P7jXxKmnFD6aci2KCC1sX_eEVniyARH-BZ/exec';</script>
+<script src="/assets/hub/fn-visits.js?v=248604ac" defer></script>
+</body>
+</html>
