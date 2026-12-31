@@ -1,5 +1,5 @@
-/* Field Note — 입국 서류 매뉴얼 (v2.14.0, 2026-12-31)
-   02 체크리스트의 입국·서류 항목 아래 버튼(data-manual="cn" | "jp")이 연다.
+/* Field Note — 입국 서류 매뉴얼 (v2.14.0, 2026-12-31 · v2.14.1에서 이동)
+   출발 전 준비 매뉴얼(#manualCard) 1. 여권·입국 항목의 버튼(data-entry-manual="cn" | "jp")이 연다.
    hub.js 가 lang(ko|en) · country(cn|jp) 로 골라 <dialog id="entryDlg"> 안에 그린다.
    링크는 2026-12-31 에 직접 열어 확인한 공식 주소만 둔다. */
 (function () {

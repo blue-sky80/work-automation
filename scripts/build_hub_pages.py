@@ -225,7 +225,7 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
         b["pageTitle"] = plain_title   # 사이트 허브는 나라를 바꿔도 제목이 두 나라를 함께 가리킨다
     boot = json.dumps(b, ensure_ascii=False)
     manual_js = open(os.path.join(ROOT, "assets", "hub", "manual.js"), encoding="utf-8").read()
-    # 입국 서류 매뉴얼 (v2.14.0) — 02 체크리스트의 버튼(data-manual)이 여는 내용. 앱에서는 인라인한다
+    # 입국 서류 매뉴얼 (v2.14.0) — 출발 전 준비 매뉴얼 항목의 버튼(data-entry-manual)이 여는 내용. 앱에서는 인라인한다
     entry_manual_js = open(os.path.join(ROOT, "assets", "hub", "entry-manual.js"), encoding="utf-8").read()
     # the subway map data: a separate cacheable file on the site, inlined in the mini-app
     if mini:

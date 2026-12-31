@@ -2224,26 +2224,9 @@ def add_check_links(data):
     return data
 
 
-# ---------------------------------------------------------------- 체크리스트 → 입국 매뉴얼 버튼 (v2.14.0)
-# 02 체크리스트의 입국·서류 항목 옆에 매뉴얼 버튼을 붙인다. 값은 열리는 매뉴얼의
-# 나라 키(cn · jp)다. 버튼 문구와 단계별 내용은 assets/hub/entry-manual.js 에 있다.
-CHECK_MANUAL = {
-    ("ko", "cn"): {"cdac": "cn"},        # 중국 온라인 입국카드(CDAC) 작성
-    ("en", "cn"): {"c21": "cn"},         # China arrival card (online CDAC or paper card) ready
-    ("ko", "jp"): {"jp-ck-02": "jp"},    # Visit Japan Web 등록 — 입국심사·세관 QR 2종
-    ("en", "jp"): {"c22": "jp"},         # Visit Japan Web registered — immigration & customs QR
-}
-
-
-def add_check_manuals(data):
-    """Tag the entry-document checklist row with the manual it opens."""
-    tag = CHECK_MANUAL.get((data.get("lang"), data.get("country")), {})
-    for g in data.get("checklist") or []:
-        for it in g.get("items") or []:
-            m = tag.get(it.get("id"))
-            if m:
-                it["manual"] = m
-    return data
+# 입국·면세 매뉴얼 버튼 (v2.14.0 → v2.14.1에서 출발 전 준비 매뉴얼 1. 여권·입국 항목으로 이동)
+# 체크리스트 항목이 아니라 assets/hub/manual.js 의 해당 항목(manual: "cn" | "jp")에 붙는다.
+# 02 체크리스트 데이터에는 매뉴얼 표시가 없다(중복 버튼 제거).
 
 
 def en_clean(data):
@@ -2287,7 +2270,6 @@ def main():
             add_recs(data)
             data = clean_tree(data)
             add_admin(data)
-            add_check_manuals(data)
             path = os.path.join(OUT, f"{lang}-{country}.json")
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(data, f, ensure_ascii=False, separators=(",", ":"))

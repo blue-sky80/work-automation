@@ -2075,7 +2075,7 @@
         '<div class="dlg-body" id="bookDlgBody"></div>' +
         '<div class="dlg-foot book-foot"><p class="tiny book-note">' + esc(T.book.note) + '</p>' +
         '<button type="button" class="btn" data-close>' + esc(T.book.close) + '</button></div></dialog>' +
-      /* 입국 서류 매뉴얼 팝업 (v2.14.0) — 02 체크리스트의 입국·서류 항목 아래 버튼이 연다 */
+      /* 입국 서류 매뉴얼 팝업 (v2.14.0, v2.14.1부터 출발 전 준비 매뉴얼 1. 여권·입국 항목 버튼이 연다) */
       '<dialog id="entryDlg" class="entrydlg" aria-labelledby="entryDlgH"><div class="dlg-h"><div class="t">' +
         '<span class="k" id="entryDlgK"></span><h3 id="entryDlgH"></h3></div>' +
         '<button class="dlg-x" data-close type="button" aria-label="' + esc(T.places.close) + '">✕</button></div>' +
@@ -2533,10 +2533,14 @@
             var links = (it.links || []).map(function (k) {
               return '<a class="btn sm" href="' + esc(k.u) + '" target="_blank" rel="' + rel + '">' + esc(k.l || openLabel) + "</a>";
             }).join("");
+            /* 입국·면세 매뉴얼 (v2.14.1) — 온라인 입국카드·Visit Japan Web 항목에 매뉴얼 버튼을 링크와 같은 줄에 둔다 */
+            var man = it.manual ? entryManualOf(it.manual) : null;
+            var manBtn = man ? '<button type="button" class="btn sm man-btn" data-entry-manual="' + esc(it.manual) +
+              '" aria-haspopup="dialog">' + esc(man.btn || "") + "</button>" : "";
             return '<div class="mitem"><div class="mim"><b>' + esc(it.t) + "</b>" +
               (it.d ? "<p>" + esc(it.d) + "</p>" : "") +
               (it.u ? '<span class="mi-url">' + esc(it.u) + "</span>" : "") +
-              "</div>" + (links ? '<div class="mil">' + links + "</div>" : "") + "</div>";
+              "</div>" + ((manBtn || links) ? '<div class="mil">' + manBtn + links + "</div>" : "") + "</div>";
           }).join("") + "</div></details>";
       }).join("") +
       (M.note ? '<p class="tiny" style="margin:9px 0 0">' + esc(M.note) + "</p>" : "") +
@@ -2558,8 +2562,9 @@
         return '<a class="bookbar-a" href="' + b.u + '" target="_blank" rel="noopener noreferrer">' + esc(B[b.key]) + ' ↗</a>';
       }).join("") + '</span></aside>';
   }
-  /* 입국 서류 매뉴얼 (v2.14.0) — 02 체크리스트의 입국·서류 항목 아래 버튼이 연다.
-     내용은 assets/hub/entry-manual.js (window.HUB_ENTRY_MANUAL), 언어·나라는 지금 화면의 것. */
+  /* 입국 서류 매뉴얼 (v2.14.0, v2.14.1에서 출발 전 준비 매뉴얼의 1번 여권·입국 항목으로 이동) —
+     그 항목의 버튼(data-entry-manual)이 연다. 내용은 assets/hub/entry-manual.js (window.HUB_ENTRY_MANUAL),
+     언어·나라는 지금 화면의 것. */
   function entryManualOf(key) {
     var ALL = window.HUB_ENTRY_MANUAL;
     var G = ALL && ALL[LANG] && ALL[LANG][key || (D && D.meta && D.meta.key)];
@@ -2607,17 +2612,14 @@
       var done = g.items.filter(function (it) { return state.ck[it.id]; }).length;
       return '<section class="ckgrp"><h4>' + esc(g.group) + "<small>" + done + " / " + g.items.length + "</small></h4>" +
         g.items.map(function (it) {
-          /* 입국·서류 항목 옆 매뉴얼 버튼 — 체크박스(label) 바깥에 두어 눌러도 체크가 바뀌지 않는다 */
-          var man = it.manual ? entryManualOf(it.manual) : null;
-          var manBtn = man ? '<button type="button" class="ck-link ck-man" data-manual="' + esc(it.manual) +
-            '" aria-haspopup="dialog">' + esc(man.btn || "") + "</button>" : "";
+          /* 입국 매뉴얼 버튼은 v2.14.1에서 출발 전 준비 매뉴얼 1. 여권·입국 항목으로 옮겼다(여기 중복 버튼 없음) */
           var links = (it.links || []).map(function (k) {
             return '<a class="ck-link" href="' + esc(k.u) + '" target="_blank" rel="noopener sponsored">' + esc(k.l || "↗") + " ↗</a>";
           }).join("");
           return '<div class="ckitem"><label class="ck' + (state.ck[it.id] ? " done" : "") + '"><input type="checkbox" data-ck="' + esc(it.id) + '"' +
             (state.ck[it.id] ? " checked" : "") + "><span><b>" + esc(it.label) + "</b>" +
             (it.note ? "<small>" + esc(it.note) + "</small>" : "") + "</span></label>" +
-            ((manBtn || links) ? '<div class="ck-links">' + manBtn + links + "</div>" : "") + "</div>";
+            (links ? '<div class="ck-links">' + links + "</div>" : "") + "</div>";
         }).join("") + "</section>";
     }).join("");
     paintCheckProgress();
@@ -7885,7 +7887,7 @@
       /* 지역 가이드 칩 펼치기/접기 */
       var rg = e.target.closest ? e.target.closest("[data-rg-toggle]") : null;
       if (rg) { REGION.guideOpen = !REGION.guideOpen; paintRegionGuide(); if (e.preventDefault) e.preventDefault(); return; }
-      var t = e.target.closest ? e.target.closest("[data-manual],[data-book],[data-grp],[data-topgroup],[data-mgroup],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all]") : null;
+      var t = e.target.closest ? e.target.closest("[data-entry-manual],[data-manual],[data-book],[data-grp],[data-topgroup],[data-mgroup],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all]") : null;
       if (!t) return;
       if (t.hasAttribute("data-book")) {
         var bk = t.getAttribute("data-book") || "";
@@ -7897,6 +7899,7 @@
         }
         return;
       }
+      if (t.hasAttribute("data-entry-manual")) { openEntryManual(t.getAttribute("data-entry-manual")); return; }
       if (t.hasAttribute("data-manual")) { openEntryManual(t.getAttribute("data-manual")); return; }
       if (t.hasAttribute("data-fb-open")) { openFeedback(); return; }
       if (t.hasAttribute("data-mview")) { setMView(t.getAttribute("data-mview")); return; }

@@ -1087,11 +1087,13 @@ button.fn-pitem.is-sel:hover{background:var(--red2);color:#fff6ea;text-decoratio
 .rgrow::-webkit-scrollbar{height:5px}
 .rgrow::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
 
-/* ── 입국 서류 매뉴얼 버튼·팝업 (v2.14.0) ── */
+/* ── 입국 서류 매뉴얼 버튼·팝업 (v2.14.0 → v2.14.1 출발 전 준비 매뉴얼 항목으로 이동) ── */
 button.ck-link{font-family:inherit;cursor:pointer;line-height:1.45;font-size:11.5px;font-weight:700;color:var(--red2);
   border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--card);-webkit-appearance:none;appearance:none}
 button.ck-link:hover,button.ck-link:focus-visible{border-color:var(--red);text-decoration:none}
-button.ck-link.ck-man{background:var(--card2);border-color:var(--red2);white-space:normal;text-align:left;max-width:100%}
+.manual .mil button.man-btn{font-family:inherit;cursor:pointer;background:var(--card2);border-color:var(--red2);color:var(--red2);
+  white-space:normal;text-align:left;max-width:100%;-webkit-appearance:none;appearance:none}
+.manual .mil button.man-btn:hover,.manual .mil button.man-btn:focus-visible{border-color:var(--red);color:var(--red2)}
 .entrydlg{width:min(620px,calc(100vw - 24px))}
 .dlg-body .man-sub{margin:0 0 4px;font-size:12.8px;line-height:1.6;color:var(--ink2)}
 .dlg-body .man-upd{margin:0 0 10px;font-family:var(--mono);font-size:10px;line-height:1.45;color:var(--muted)}
