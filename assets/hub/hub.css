@@ -709,6 +709,28 @@ dialog::backdrop{background:rgba(20,14,10,.55)}
 .dlg-body figure.ph .ph-empty-box{display:flex;align-items:center;justify-content:center;gap:7px;min-height:96px;padding:22px 14px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5}
 .dlg-body figure.ph .ph-empty-ic{font-size:16px;line-height:1}
 @media (max-width:520px){.dlg-body figure.ph img{max-height:210px}.dlg-body figure.ph .ph-empty-box{min-height:84px}}
+/* 1~5장 갤러리 (v2.16.0) — 가로 스와이프(scroll-snap) · 좌/우 화살표 · 점·장수 표시 */
+.dlg-body figure.ph.ph-gal{position:relative}
+.dlg-body figure.ph .ph-view{position:relative}
+.dlg-body figure.ph .ph-track{display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;outline:none;overscroll-behavior-x:contain}
+.dlg-body figure.ph .ph-track::-webkit-scrollbar{display:none}
+.dlg-body figure.ph .ph-track:focus-visible{box-shadow:inset 0 0 0 2px var(--red)}
+.dlg-body figure.ph .ph-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;aspect-ratio:4/3;max-height:320px;overflow:hidden;background:var(--card2)}
+.dlg-body figure.ph .ph-slide img{width:100%;height:100%;max-height:none;object-fit:cover;background:var(--card2)}
+.dlg-body figure.ph .ph-nav{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:34px;height:44px;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:10px;background:rgba(20,16,12,.52);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2;transition:opacity .15s,background .15s}
+.dlg-body figure.ph .ph-nav:hover,.dlg-body figure.ph .ph-nav:focus-visible{background:rgba(20,16,12,.78)}
+.dlg-body figure.ph .ph-nav:disabled{opacity:.3;cursor:default}
+.dlg-body figure.ph .ph-prev{left:8px}
+.dlg-body figure.ph .ph-next{right:8px}
+.dlg-body figure.ph .ph-count{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(20,16,12,.62);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.02em;line-height:1.5;pointer-events:none;z-index:2}
+.dlg-body figure.ph .ph-dots{display:flex;justify-content:center;align-items:center;gap:2px;padding:5px 8px 0;background:var(--card2)}
+.dlg-body figure.ph .ph-dot{position:relative;width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer;border-radius:50%}
+.dlg-body figure.ph .ph-dot::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;background:var(--muted);opacity:.45;transition:width .15s,opacity .15s}
+.dlg-body figure.ph .ph-dot.on::after{width:16px;border-radius:999px;background:var(--red2);opacity:1}
+.dlg-body figure.ph .ph-dot:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.dlg-body figure.ph.ph-gal .ph-cap{display:block;min-height:24px}
+@media (max-width:520px){.dlg-body figure.ph .ph-slide{max-height:210px}.dlg-body figure.ph .ph-nav{width:30px;height:40px;font-size:20px}.dlg-body figure.ph .ph-count{font-size:10px}}
+.badge.ph-badge{background:var(--gold-soft);color:var(--gold)}
 /* ---------- 함께 가면 좋은 추천 코스 (상세창 맨 아래) ---------- */
 .recs{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
 .recs h4{margin:0 0 2px}

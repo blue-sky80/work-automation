@@ -128,6 +128,9 @@
         detailWhat: "무엇인가", detailView: "무엇을 보나", detailTip: "현장 팁", detailPractical: "실전 정보",
         photo: "사진",
         noPhoto: "등록된 실제 사진이 없습니다",
+        galPrev: "이전 사진", galNext: "다음 사진",
+        galOf: function (i, n) { return "사진 " + i + " / " + n; },
+        photoCount: function (n) { return "사진 " + n + "장"; },
         hours: "운영", closed: "휴무", access: "가는 길", allow: "권장 시간", booking: "예약", best: "추천 시간", note: "메모",
         openMaps: "지도 앱에서 열기", bookmark: "클룩·트립닷컴", close: "닫기",
         recTitle: "🧭 함께 가면 좋은 추천 코스",
@@ -508,6 +511,9 @@
         detailWhat: "What it is", detailView: "What to see", detailTip: "Local tip", detailPractical: "Practical",
         photo: "Photo",
         noPhoto: "No verified photo available yet",
+        galPrev: "Previous photo", galNext: "Next photo",
+        galOf: function (i, n) { return "Photo " + i + " of " + n; },
+        photoCount: function (n) { return n + " photos"; },
         hours: "Hours", closed: "Closed", access: "Getting there", allow: "Allow", booking: "Booking", best: "Best time", note: "Note",
         openMaps: "Open in maps", bookmark: "Klook · Trip.com", close: "Close",
         recTitle: "🧭 Recommended Pairings / Add to Route",
@@ -1728,6 +1734,7 @@
         (state.cities.length > 1 ? '<span class="badge city">' + esc(cityName(p.city)) + "</span>" : "") +
         '<span class="badge g' + (p.grade || 3) + '">' + esc(D.grades[p.grade] || "") + "</span>" +
         '<span class="badge">' + esc(catName(p.cat)) + "</span>" +
+        ((p.imgs && p.imgs.length > 1) ? '<span class="badge ph-badge" aria-label="' + esc(T.places.photoCount(p.imgs.length)) + '">📷 ' + p.imgs.length + "</span>" : "") +
         seasonBadges(p) +
         (p.hours ? '<span class="badge">' + esc(p.hours) + "</span>" : "") +
         (p.mins ? '<span class="badge">' + p.mins + " " + T.places.min + "</span>" : "") +
@@ -2394,6 +2401,7 @@
       this.textContent = "✓";
     });
     hideBrokenPhoto();
+    initGallery(p);
     /* 장소별 별점·후기 API 가 이 팝업의 평균 배지를 붙일 수 있게 장소 id 를 남긴다 */
     dlg.setAttribute("data-fn-place", p.id);
     PM.el = $("#placeDlgBody .placemap"); PM.p = p;
@@ -2411,9 +2419,9 @@
      iOS WebView 의 지연 레이아웃까지 덮도록 다음 두 프레임과 잠시 뒤에 한 번 더 확인한다. */
   function resetDlgScroll(d) {
     if (!d) return;
-    try { d.scrollTop = 0; } catch (e) {}
+    try { d.scrollTop = 0; d.scrollLeft = 0; } catch (e) {}
     var all = d.getElementsByTagName("*");
-    for (var i = 0; i < all.length; i++) { try { all[i].scrollTop = 0; } catch (e) {} }
+    for (var i = 0; i < all.length; i++) { try { all[i].scrollTop = 0; all[i].scrollLeft = 0; } catch (e) {} }
   }
   function resetDlgScrollNow(d) {
     if (!d) return;
@@ -2464,19 +2472,109 @@
         "background-position:" + (s.cols > 1 ? (s.c * 100 / (s.cols - 1)) : 0) + "% " +
         (s.rows > 1 ? (s.r * 100 / (s.rows - 1)) : 0) + "%";
       media = '<div class="ph-sprite" role="img" aria-label="' + esc(alt) + '" style="' + style + '"></div>';
-    } else {
-      media = '<img src="' + esc(p.img) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">';
+      return '<figure class="ph">' + media + '<figcaption>' + src + "</figcaption></figure>";
     }
+    if (p.imgs && p.imgs.length > 1) {
+      /* 1~5장 갤러리 (v2.16.0) — 가로 스와이프(scroll-snap) + 좌/우 화살표 + 점·장수 표시.
+         캡션·출처는 지금 보고 있는 사진의 것으로 바뀐다. */
+      var gim = p.imgs, gn = gim.length;
+      var slides = gim.map(function (im, i) {
+        return '<div class="ph-slide" data-i="' + i + '"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || alt) + '"' +
+          (i === 0 ? "" : ' loading="lazy"') + ' decoding="async"></div>';
+      }).join("");
+      var dots = gim.map(function (im, i) {
+        return '<button type="button" class="ph-dot' + (i === 0 ? " on" : "") + '" data-i="' + i +
+          '" aria-label="' + esc(T.places.galOf(i + 1, gn)) + '" aria-current="' + (i === 0 ? "true" : "false") + '"></button>';
+      }).join("");
+      return '<figure class="ph ph-gal" data-count="' + gn + '">' +
+        '<div class="ph-view">' +
+          '<div class="ph-track" tabindex="0" role="group" aria-label="' + esc(T.places.galOf(1, gn)) + '">' + slides + "</div>" +
+          '<button type="button" class="ph-nav ph-prev" aria-label="' + esc(T.places.galPrev) + '">‹</button>' +
+          '<button type="button" class="ph-nav ph-next" aria-label="' + esc(T.places.galNext) + '">›</button>' +
+          '<span class="ph-count" aria-live="polite">1/' + gn + "</span>" +
+        "</div>" +
+        '<div class="ph-dots" role="group" aria-label="' + esc(T.places.galOf(1, gn)) + '">' + dots + "</div>" +
+        '<figcaption class="ph-cap">' + src + "</figcaption>" +
+      "</figure>";
+    }
+    media = '<img src="' + esc(p.img) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">';
     return '<figure class="ph">' + media + '<figcaption>' + src + "</figcaption></figure>";
   }
+  /* 갤러리(2~5장) 조작 — 화살표·점·키보드로 사진을 넘기고, 스와이프(scroll)에 맞춰 장수·점·캡션을 맞춘다.
+     화살표는 scrollLeft 를 바로 옮긴다(스크롤 스냅이 칸에 맞춰 준다). */
+  function initGallery(p) {
+    var fig = $("#placeDlgBody .ph-gal");
+    if (!fig || !p || !p.imgs || p.imgs.length < 2) return;
+    var imgs = p.imgs, n = imgs.length;
+    var track = fig.querySelector(".ph-track");
+    var dots = fig.querySelectorAll(".ph-dot");
+    var prev = fig.querySelector(".ph-prev");
+    var next = fig.querySelector(".ph-next");
+    var count = fig.querySelector(".ph-count");
+    var cap = fig.querySelector(".ph-cap");
+    if (!track) return;
+    var idx = 0;
+    function paint(i, scroll) {
+      i = Math.max(0, Math.min(n - 1, i));
+      idx = i;
+      if (count) count.textContent = (i + 1) + "/" + n;
+      for (var k = 0; k < dots.length; k++) {
+        var on = k === i;
+        dots[k].classList.toggle("on", on);
+        dots[k].setAttribute("aria-current", on ? "true" : "false");
+      }
+      if (cap && imgs[i]) {
+        var label = T.places.photo + (imgs[i].cred ? " · " + imgs[i].cred : "");
+        cap.innerHTML = imgs[i].page
+          ? '<a href="' + esc(imgs[i].page) + '" target="_blank" rel="noopener nofollow">' + esc(label) + "</a>"
+          : esc(label);
+      }
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === n - 1;
+      if (scroll) track.scrollLeft = i * (track.clientWidth || 1);
+    }
+    function cur() {
+      var w = track.clientWidth || 1;
+      return Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / w)));
+    }
+    var raf = 0;
+    track.addEventListener("scroll", function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; var i = cur(); if (i !== idx) paint(i, false); });
+    }, { passive: true });
+    if (prev) prev.addEventListener("click", function () { paint(idx - 1, true); });
+    if (next) next.addEventListener("click", function () { paint(idx + 1, true); });
+    for (var d = 0; d < dots.length; d++) {
+      (function (b) {
+        b.addEventListener("click", function () { paint(Number(b.getAttribute("data-i")) || 0, true); });
+      })(dots[d]);
+    }
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); paint(idx + 1, true); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); paint(idx - 1, true); }
+    });
+    /* 창 너비가 바뀌어도 보고 있던 사진을 유지한다 */
+    if (window.__phGalResize) window.removeEventListener("resize", window.__phGalResize);
+    window.__phGalResize = function () { if (document.body.contains(track)) paint(idx, true); };
+    window.addEventListener("resize", window.__phGalResize);
+    track.scrollLeft = 0;
+    paint(0, true);
+  }
   function hideBrokenPhoto() {
-    var fig = $("#placeDlgBody .ph");
-    if (!fig) return;
-    var im = fig.querySelector("img");
-    if (!im) return;                      /* 접촉판 배경은 브라우저가 알아서 비운다 */
-    var hide = function () { fig.style.display = "none"; };
-    im.addEventListener("error", hide);
-    if (im.complete && im.naturalWidth === 0) hide();
+    var figs = $$("#placeDlgBody .ph");
+    for (var f = 0; f < figs.length; f++) {
+      (function (fig) {
+        var ims = fig.querySelectorAll("img");
+        if (!ims.length) return;                      /* 접촉판 배경은 브라우저가 알아서 비운다 */
+        var hide = function () { fig.style.display = "none"; };
+        for (var k = 0; k < ims.length; k++) {
+          (function (im) {
+            im.addEventListener("error", hide);
+            if (im.complete && im.naturalWidth === 0) hide();
+          })(ims[k]);
+        }
+      })(figs[f]);
+    }
   }
   function openFeedback() {
     var d = $("#fbDlg");

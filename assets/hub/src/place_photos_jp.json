@@ -159,7 +159,71 @@
   "file": "ferry.jpg",
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%81%8B%E3%82%89%E3%81%AE%E6%A1%9C%E5%B3%B620210923-IMG_6634.jpg",
-  "source": "1:1"
+  "photos": [
+   {
+    "alt_en": "Sakurajima Ferry photo",
+    "alt_ko": "사쿠라지마 페리 사진",
+    "author": "くろふね",
+    "credit": "くろふね · CC BY 4.0",
+    "file": "ferry.jpg",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%81%8B%E3%82%89%E3%81%AE%E6%A1%9C%E5%B3%B620210923-IMG_6634.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": ""
+   },
+   {
+    "alt_en": "Sakurajima Ferry photo 2",
+    "alt_ko": "사쿠라지마 페리 사진 2",
+    "author": "BirdsEyeLV",
+    "credit": "BirdsEyeLV · CC BY-SA 3.0",
+    "file": "ferry-2.jpg",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sakurajima_ferry_-_panoramio.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Sakurajima ferry - panoramio.jpg"
+   },
+   {
+    "alt_en": "Sakurajima Ferry photo 3",
+    "alt_ko": "사쿠라지마 페리 사진 3",
+    "author": "Hyppolyte de Saint-Rambert",
+    "credit": "Hyppolyte de Saint-Rambert · CC BY 4.0",
+    "file": "ferry-3.jpg",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ferry_to_Sakurajima_(Sakurajimayokoyama-ch%C5%8D,_Kagoshima)_VLux5_hdsr_05.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Ferry to Sakurajima (Sakurajimayokoyama-chō, Kagoshima) VLux5 hdsr 05.jpg"
+   },
+   {
+    "alt_en": "Sakurajima Ferry photo 4",
+    "alt_ko": "사쿠라지마 페리 사진 4",
+    "author": "Hyppolyte de Saint-Rambert",
+    "credit": "Hyppolyte de Saint-Rambert · CC BY 4.0",
+    "file": "ferry-4.jpg",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sakurajima_Ferry_(Kagoshima)_VLux5_hdsr_04.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Sakurajima Ferry (Kagoshima) VLux5 hdsr 04.jpg"
+   },
+   {
+    "alt_en": "Sakurajima Ferry photo 5",
+    "alt_ko": "사쿠라지마 페리 사진 5",
+    "author": "Hyppolyte de Saint-Rambert",
+    "credit": "Hyppolyte de Saint-Rambert · CC BY 4.0",
+    "file": "ferry-5.jpg",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sakurajima_Ferry_(Kagoshima)_VLux5_hdsr_08.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Sakurajima Ferry (Kagoshima) VLux5 hdsr 08.jpg"
+   }
+  ],
+  "source": "1:1",
+  "theme": "",
+  "title": ""
  },
  "flowerpark": {
   "alt_en": "Flower Park Kagoshima photo",
@@ -299,7 +363,59 @@
   "file": "jingu.jpg",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Kirishima-Jingu_Front.jpg",
-  "source": "1:1"
+  "photos": [
+   {
+    "alt_en": "Kirishima Jingu photo",
+    "alt_ko": "기리시마 신궁 사진",
+    "author": "MaedaAkihiko",
+    "credit": "MaedaAkihiko · CC BY-SA 4.0",
+    "file": "jingu.jpg",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kirishima-Jingu_Front.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": ""
+   },
+   {
+    "alt_en": "Kirishima Jingu photo 2",
+    "alt_ko": "기리시마 신궁 사진 2",
+    "author": "Raita Futo from Tokyo, Japan",
+    "credit": "Raita Futo from Tokyo, Japan · CC BY 2.0",
+    "file": "jingu-2.jpg",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kirishima-Jingu_Shrine_(52017682142).jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Kirishima-Jingu Shrine (52017682142).jpg"
+   },
+   {
+    "alt_en": "Kirishima Jingu photo 3",
+    "alt_ko": "기리시마 신궁 사진 3",
+    "author": "Hyppolyte de Saint-Rambert",
+    "credit": "Hyppolyte de Saint-Rambert · CC BY 4.0",
+    "file": "jingu-3.jpg",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kirishima-jing%C5%AB_(Kirishima,_Kagoshima)_VLux5_hdsr_03.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Kirishima-jingū (Kirishima, Kagoshima) VLux5 hdsr 03.jpg"
+   },
+   {
+    "alt_en": "Kirishima Jingu photo 4",
+    "alt_ko": "기리시마 신궁 사진 4",
+    "author": "Raita Futo from Tokyo, Japan",
+    "credit": "Raita Futo from Tokyo, Japan · CC BY 2.0",
+    "file": "jingu-4.jpg",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kirishima-Jingu_Shrine_(52018760308).jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Kirishima-Jingu Shrine (52018760308).jpg"
+   }
+  ],
+  "source": "1:1",
+  "theme": "",
+  "title": ""
  },
  "jomon": {
   "alt_en": "Jomon Sugi photo",
@@ -2589,7 +2705,71 @@
   "file": "senganen.jpg",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Isoteien-sakurajima2.jpg",
-  "source": "1:1"
+  "photos": [
+   {
+    "alt_en": "Sengan-en Garden photo",
+    "alt_ko": "센간엔 정원 사진",
+    "author": "Hiroaki Kikuchi",
+    "credit": "Hiroaki Kikuchi · CC BY-SA 4.0",
+    "file": "senganen.jpg",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Isoteien-sakurajima2.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": ""
+   },
+   {
+    "alt_en": "Sengan-en Garden photo 2",
+    "alt_ko": "센간엔 정원 사진 2",
+    "author": "_steffen",
+    "credit": "_steffen · CC BY-SA 2.0",
+    "file": "senganen-2.jpg",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_neighborhood,_Kagoshima_Prefecture;_March_2019_(13).jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Kagoshima neighborhood, Kagoshima Prefecture; March 2019 (13).jpg"
+   },
+   {
+    "alt_en": "Sengan-en Garden photo 3",
+    "alt_ko": "센간엔 정원 사진 3",
+    "author": "KimonBerlin",
+    "credit": "KimonBerlin · CC BY-SA 2.0",
+    "file": "senganen-3.jpg",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sengan-en_(4549678962).jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Sengan-en (4549678962).jpg"
+   },
+   {
+    "alt_en": "Sengan-en Garden photo 4",
+    "alt_ko": "센간엔 정원 사진 4",
+    "author": "Hyppolyte de Saint-Rambert",
+    "credit": "Hyppolyte de Saint-Rambert · CC BY 4.0",
+    "file": "senganen-4.jpg",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sengan-en_promenade_(Yoshino-ch%C5%8D,_Kagoshima)_VLux5_hdsr_06.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Sengan-en promenade (Yoshino-chō, Kagoshima) VLux5 hdsr 06.jpg"
+   },
+   {
+    "alt_en": "Sengan-en Garden photo 5",
+    "alt_ko": "센간엔 정원 사진 5",
+    "author": "_steffen",
+    "credit": "_steffen · CC BY-SA 2.0",
+    "file": "senganen-5.jpg",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_neighborhood,_Kagoshima_Prefecture;_March_2019_(14).jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Kagoshima neighborhood, Kagoshima Prefecture; March 2019 (14).jpg"
+   }
+  ],
+  "source": "1:1",
+  "theme": "",
+  "title": ""
  },
  "shinwa": {
   "alt_en": "Kirishima Myth Village Park photo",
@@ -2619,7 +2799,59 @@
   "file": "shiroyama.jpg",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:%E5%9F%8E%E5%B1%B1%E5%B1%95%E6%9C%9B%E5%8F%B0DSC01195.JPG",
-  "source": "1:1"
+  "photos": [
+   {
+    "alt_en": "Shiroyama Observatory photo",
+    "alt_ko": "시로야마 전망대 사진",
+    "author": "Bokanmania",
+    "credit": "Bokanmania · CC BY-SA 4.0",
+    "file": "shiroyama.jpg",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%9F%8E%E5%B1%B1%E5%B1%95%E6%9C%9B%E5%8F%B0DSC01195.JPG",
+    "source": "1:1",
+    "theme": "",
+    "title": ""
+   },
+   {
+    "alt_en": "Shiroyama Observatory photo 2",
+    "alt_ko": "시로야마 전망대 사진 2",
+    "author": "_steffen",
+    "credit": "_steffen · CC BY-SA 2.0",
+    "file": "shiroyama-2.jpg",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_neighborhood,_Kagoshima_Prefecture;_March_2019_(25).jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Kagoshima neighborhood, Kagoshima Prefecture; March 2019 (25).jpg"
+   },
+   {
+    "alt_en": "Shiroyama Observatory photo 3",
+    "alt_ko": "시로야마 전망대 사진 3",
+    "author": "Hyppolyte de Saint-Rambert",
+    "credit": "Hyppolyte de Saint-Rambert · CC BY 4.0",
+    "file": "shiroyama-3.jpg",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shiroyama_(Shiroyamacho,_Kagoshima)_VLux5_hdsr_08.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Shiroyama (Shiroyamacho, Kagoshima) VLux5 hdsr 08.jpg"
+   },
+   {
+    "alt_en": "Shiroyama Observatory photo 4",
+    "alt_ko": "시로야마 전망대 사진 4",
+    "author": "_steffen",
+    "credit": "_steffen · CC BY-SA 2.0",
+    "file": "shiroyama-4.jpg",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_neighborhood,_Kagoshima_Prefecture;_March_2019_(26).jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Kagoshima neighborhood, Kagoshima Prefecture; March 2019 (26).jpg"
+   }
+  ],
+  "source": "1:1",
+  "theme": "",
+  "title": ""
  },
  "sogi": {
   "alt_en": "Sogi Falls photo",
@@ -2699,7 +2931,71 @@
   "file": "tsurumaru.jpg",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tsurumaru_Castle_Gates.jpg",
-  "source": "1:1"
+  "photos": [
+   {
+    "alt_en": "Tsurumaru Castle Ruins photo",
+    "alt_ko": "쓰루마루성 터 사진",
+    "author": "NMaia",
+    "credit": "NMaia · CC BY-SA 4.0",
+    "file": "tsurumaru.jpg",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tsurumaru_Castle_Gates.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": ""
+   },
+   {
+    "alt_en": "Tsurumaru Castle Ruins photo 2",
+    "alt_ko": "쓰루마루성 터 사진 2",
+    "author": "Sakoppi",
+    "credit": "Sakoppi · CC BY-SA 4.0",
+    "file": "tsurumaru-2.jpg",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kagoshima_Castle_Goromon.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Kagoshima Castle Goromon.jpg"
+   },
+   {
+    "alt_en": "Tsurumaru Castle Ruins photo 3",
+    "alt_ko": "쓰루마루성 터 사진 3",
+    "author": "Christophe95",
+    "credit": "Christophe95 · CC BY-SA 4.0",
+    "file": "tsurumaru-3.jpg",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moat_of_Kagoshima_Castle_1.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Moat of Kagoshima Castle 1.jpg"
+   },
+   {
+    "alt_en": "Tsurumaru Castle Ruins photo 4",
+    "alt_ko": "쓰루마루성 터 사진 4",
+    "author": "SATcatype",
+    "credit": "SATcatype · CC BY-SA 3.0",
+    "file": "tsurumaru-4.jpg",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%9F%8E%E5%B1%B1%E4%BB%98%E8%BF%91_-_panoramio.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:城山付近 - panoramio.jpg"
+   },
+   {
+    "alt_en": "Tsurumaru Castle Ruins photo 5",
+    "alt_ko": "쓰루마루성 터 사진 5",
+    "author": "そらみみ",
+    "credit": "そらみみ · CC BY-SA 3.0",
+    "file": "tsurumaru-5.jpg",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Site_of_Kagoshima_Castle.JPG",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Entrance of Site of Kagoshima Castle.JPG"
+   }
+  ],
+  "source": "1:1",
+  "theme": "",
+  "title": ""
  },
  "uchinoura": {
   "alt_en": "Uchinoura Space Center photo",
@@ -2759,6 +3055,58 @@
   "file": "yunohira.jpg",
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Yunohira_Observatory_(Sakurajima,_Kagoshima)_VLux5_hdsr_03.jpg",
-  "source": "1:1"
+  "photos": [
+   {
+    "alt_en": "Yunohira Observatory photo",
+    "alt_ko": "유노히라 전망대 사진",
+    "author": "Hyppolyte de Saint-Rambert",
+    "credit": "Hyppolyte de Saint-Rambert · CC BY 4.0",
+    "file": "yunohira.jpg",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yunohira_Observatory_(Sakurajima,_Kagoshima)_VLux5_hdsr_03.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": ""
+   },
+   {
+    "alt_en": "Yunohira Observatory photo 2",
+    "alt_ko": "유노히라 전망대 사진 2",
+    "author": "BirdsEyeLV",
+    "credit": "BirdsEyeLV · CC BY-SA 3.0",
+    "file": "yunohira-2.jpg",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sakurajima_close_view_-_panoramio.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Sakurajima close view - panoramio.jpg"
+   },
+   {
+    "alt_en": "Yunohira Observatory photo 3",
+    "alt_ko": "유노히라 전망대 사진 3",
+    "author": "m-louis .® from Osaka, Japan",
+    "credit": "m-louis .® from Osaka, Japan · CC BY-SA 4.0",
+    "file": "yunohira-3.jpg",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E6%B9%AF%E4%B9%8B%E5%B9%B3%E5%B1%95%E6%9C%9B%E6%89%80%E3%82%88%E3%82%8A%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%86%85_(55058867945).jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:湯之平展望所より鹿児島市内 (55058867945).jpg"
+   },
+   {
+    "alt_en": "Yunohira Observatory photo 4",
+    "alt_ko": "유노히라 전망대 사진 4",
+    "author": "Hyppolyte de Saint-Rambert",
+    "credit": "Hyppolyte de Saint-Rambert · CC BY 4.0",
+    "file": "yunohira-4.jpg",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yunohira_Observatory_(Sakurajima,_Kagoshima)_VLux5_hdsr_33.jpg",
+    "source": "1:1",
+    "theme": "",
+    "title": "File:Yunohira Observatory (Sakurajima, Kagoshima) VLux5 hdsr 33.jpg"
+   }
+  ],
+  "source": "1:1",
+  "theme": "",
+  "title": ""
  }
 }

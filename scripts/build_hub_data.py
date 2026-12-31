@@ -2017,6 +2017,32 @@ def jp_checklist_regions_ko():
     return out
 
 
+def attach_photos(base, ph, img_prefix, lang):
+    """장소 사진을 붙인다 (v2.16.0 — 1~5장 갤러리).
+
+    · 대표 1장은 기존 그대로 img/imgCred/imgSrc/imgAlt 에 넣는다 (예전 1장 구조와 100% 하위 호환).
+    · place_photos_*.json 항목에 photos 배열이 있고 실사(source == "1:1")가 2장 이상이면
+      순서대로 [{src, alt, cred, page}] 를 imgs 에 싣는다. 첫 칸은 대표 1장과 같은 사진이다.
+      photos 배열이 없는 항목은 기존과 똑같이 1장짜리로 남는다.
+    """
+    if not (ph and ph.get("file") and ph.get("source") == "1:1"):
+        return
+    alt_key = "alt_ko" if lang == "ko" else "alt_en"
+    fallback = base["name"] + (" 사진" if lang == "ko" else " photo")
+    base["img"] = img_prefix + ph["file"]
+    base["imgCred"] = ph.get("credit", "")
+    base["imgSrc"] = ph.get("page", "")
+    base["imgAlt"] = ph.get(alt_key) or fallback
+    items = []
+    for x in (ph.get("photos") or []):
+        if not (x.get("file") and x.get("source") == "1:1"):
+            continue
+        items.append({"src": img_prefix + x["file"], "alt": x.get(alt_key) or base["imgAlt"],
+                      "cred": x.get("credit", ""), "page": x.get("page", "")})
+    if len(items) >= 2 and items[0]["src"] == base["img"]:
+        base["imgs"] = items
+
+
 def build_cn(lang):
     en = load("en_cn.json")
     ko = load("ko_cn.json")
@@ -2110,13 +2136,7 @@ def build_cn(lang):
             base["booking"] = p.get("booking") or ""
             base["note"] = p.get("note") or ""
         base["season"] = season_of("cn", pid)
-        ph = PLACE_PHOTOS_CN.get(pid)
-        if ph and ph.get("file") and ph.get("source") == "1:1":
-            base["img"] = "/assets/hub/img/places/cn/" + ph["file"]
-            base["imgCred"] = ph.get("credit", "")
-            base["imgSrc"] = ph.get("page", "")
-            base["imgAlt"] = (ph.get("alt_ko" if lang == "ko" else "alt_en")
-                              or base["name"] + (" 사진" if lang == "ko" else " photo"))
+        attach_photos(base, PLACE_PHOTOS_CN.get(pid), "/assets/hub/img/places/cn/", lang)
         base["kq"] = klook_query(lang, pid, base["name"], base.get("city") and
                                  next(c[lang] for c in CITY_CN if c["key"] == base["city"]))
         kurl = klook_product_url(lang, pid)
@@ -2282,13 +2302,7 @@ def build_jp(lang):
             base["note"] = p.get("note") or ""
         base["season"] = season_of("jp", pid)
         # 장소 사진 — 공용(Wikimedia)에서 실제 그 장소로 확인한 1:1 사진만. 없으면 비워 두고 팝업에서 숨긴다.
-        ph = photos.get(pid)
-        if ph and ph.get("file") and ph.get("source") == "1:1":
-            base["img"] = "/assets/hub/img/places/kg/" + ph["file"]
-            base["imgCred"] = ph.get("credit", "")
-            base["imgSrc"] = ph.get("page", "")
-            base["imgAlt"] = (ph.get("alt_ko" if lang == "ko" else "alt_en")
-                              or base["name"] + (" 사진" if lang == "ko" else " photo"))
+        attach_photos(base, photos.get(pid), "/assets/hub/img/places/kg/", lang)
         base["kq"] = klook_query(lang, pid, base["name"], c[lang])
         kurl = klook_product_url(lang, pid)
         if kurl:

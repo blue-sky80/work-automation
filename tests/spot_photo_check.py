@@ -124,10 +124,25 @@ def data_checks() -> None:
         check((ph.get("alt_en") or "").endswith(" photo")
               and "representative" not in (ph.get("alt_en") or "").lower(),
               f"[data] 1:1 en alt {pid} {ph.get('alt_en')!r}")
+        # v2.16.0 갤러리(1~5장): photos 배열이 있으면 첫 칸은 대표 1장과 같고, 전부 1:1 실사·파일 존재·출처 있음
+        if "photos" in ph:
+            gal = ph["photos"]
+            check(isinstance(gal, list) and 2 <= len(gal) <= 5, f"[data] 갤러리 장수 {pid} {len(gal) if isinstance(gal, list) else gal}")
+            check(gal[0].get("file") == ph["file"] and gal[0].get("page") == ph["page"],
+                  f"[data] 갤러리 첫 칸이 대표 1장과 다르다 {pid}")
+            for g in gal:
+                check(g.get("source") == "1:1", f"[data] 갤러리 1:1 아님 {pid} {g.get('file')}")
+                check((IMG / g["file"]).exists() and (IMG / g["file"]).stat().st_size > 8000,
+                      f"[data] 갤러리 파일 없음/작음 {pid} {g.get('file')}")
+                check(bool(g.get("credit")) and bool(g.get("license")), f"[data] 갤러리 출처 없음 {pid} {g.get('file')}")
+                check((g.get("page") or "").startswith("https://commons.wikimedia.org/"),
+                      f"[data] 갤러리 출처 주소 {pid} {g.get('file')}")
+                check(bool(g.get("alt_ko")) and bool(g.get("alt_en")) and "대표" not in (g.get("alt_ko") or ""),
+                      f"[data] 갤러리 alt {pid} {g.get('file')}")
 
-    # 1:1 외의 사진 파일(예전 폴백)이 폴더에 남아 있지 않다
+    # 1:1 외의 사진 파일(예전 폴백)이 폴더에 남아 있지 않다 — 갤러리 추가 사진까지 포함해 모두 쓰이는 파일이어야 한다
     kg_files = {f.name for f in IMG.iterdir() if f.is_file()}
-    want_kg = {ph["file"] for ph in photos.values()}
+    want_kg = {ph["file"] for ph in photos.values()} | {g["file"] for ph in photos.values() for g in (ph.get("photos") or [])}
     check(kg_files == want_kg, f"[data] 가고시마 사진 폴더에 1:1 외 파일 {sorted(kg_files - want_kg)[:4]}")
 
     # 사진 없는 곳은 img 관련 필드가 아예 없다 (폴백을 다시 넣지 않는다)
@@ -209,8 +224,22 @@ def data_checks() -> None:
         check((ph.get("alt_en") or "").endswith(" photo")
               and "representative" not in (ph.get("alt_en") or "").lower(),
               f"[data] 중국 1:1 en alt {pid} {ph.get('alt_en')!r}")
+        if "photos" in ph:
+            gal = ph["photos"]
+            check(isinstance(gal, list) and 2 <= len(gal) <= 5, f"[data] 중국 갤러리 장수 {pid} {len(gal) if isinstance(gal, list) else gal}")
+            check(gal[0].get("file") == ph["file"] and gal[0].get("page") == ph["page"],
+                  f"[data] 중국 갤러리 첫 칸이 대표 1장과 다르다 {pid}")
+            for g in gal:
+                check(g.get("source") == "1:1", f"[data] 중국 갤러리 1:1 아님 {pid} {g.get('file')}")
+                check((IMG_CN / g["file"]).exists() and (IMG_CN / g["file"]).stat().st_size > 8000,
+                      f"[data] 중국 갤러리 파일 없음/작음 {pid} {g.get('file')}")
+                check(bool(g.get("credit")) and bool(g.get("license")), f"[data] 중국 갤러리 출처 없음 {pid} {g.get('file')}")
+                check((g.get("page") or "").startswith("https://commons.wikimedia.org/"),
+                      f"[data] 중국 갤러리 출처 주소 {pid} {g.get('file')}")
+                check(bool(g.get("alt_ko")) and bool(g.get("alt_en")) and "대표" not in (g.get("alt_ko") or ""),
+                      f"[data] 중국 갤러리 alt {pid} {g.get('file')}")
     cn_files = {f.name for f in IMG_CN.iterdir() if f.is_file()}
-    want_cn = {ph["file"] for ph in photos_cn.values()}
+    want_cn = {ph["file"] for ph in photos_cn.values()} | {g["file"] for ph in photos_cn.values() for g in (ph.get("photos") or [])}
     check(cn_files == want_cn, f"[data] 중국 사진 폴더에 1:1 외 파일 {sorted(cn_files - want_cn)[:4]}")
     notes.append(f"[data] 한·영 사진 목록 일치 · 중국 1:1 사진 {len(photos_cn)}곳 / 전체 {N_CN}곳 · 대표 사진 0장")
 
@@ -301,7 +330,7 @@ def run_page(b, base, tag, path, width, lang):
     check("대표" not in (st["alt"] or "") and "representative" not in (st["alt"] or "").lower(),
           f"[{tag}] 1:1 사진인데 alt에 대표 표시 {st['alt']!r}")
     check("Wikimedia" in st["cap"] or "·" in st["cap"], f"[{tag}] 출처 캡션 {st['cap']!r}")
-    check(st["first"] == "ph", f"[{tag}] 사진이 본문 맨 위가 아니다 ({st['first']!r})")
+    check("ph" in (st["first"] or "").split(), f"[{tag}] 사진이 본문 맨 위가 아니다 ({st['first']!r})")
     check(st["pageOverflow"] == 0, f"[{tag}] 페이지 가로 넘침 {st['pageOverflow']}")
     check(st["dlgOverflow"] == 0, f"[{tag}] 상세창 가로 넘침 {st['dlgOverflow']}")
     if width == 390:
@@ -361,7 +390,7 @@ def run_cn(b, base, tag, width):
     check(st["shown"], f"[{tag}] 중국 상세창 사진 영역이 숨겨져 있다")
     if check(st["loaded"], f"[{tag}] 중국 사진이 실제로 안 떴다 ({CN_PLACE}) nw={st['nat']}"):
         notes.append(f"[{tag}] {CN_PLACE} 사진 {st['nat']}px 로드")
-    check(st["first"] == "ph", f"[{tag}] 중국 사진이 본문 맨 위가 아니다 ({st['first']!r})")
+    check("ph" in (st["first"] or "").split(), f"[{tag}] 중국 사진이 본문 맨 위가 아니다 ({st['first']!r})")
     check(("Wikimedia" in st["cap"]) or ("·" in st["cap"]), f"[{tag}] 중국 출처 캡션 {st['cap']!r}")
     check("대표" not in (st["alt"] or "") and "representative" not in (st["alt"] or "").lower(),
           f"[{tag}] 중국 1:1 사진인데 alt에 대표 표시 {st['alt']!r}")
