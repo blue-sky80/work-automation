@@ -1698,7 +1698,7 @@
   }
   function spotCard(p) {
     var isSel = V2 ? planIds().indexOf(p.id) >= 0 : !!state.sel[p.id];
-    return '<article class="spot" data-id="' + esc(p.id) + '">' +
+    return '<article class="spot" data-id="' + esc(p.id) + '" data-open="' + esc(p.id) + '">' +
       '<div class="spot-h"><span class="ic" aria-hidden="true">' + esc(catIcon(p.cat)) + "</span>" +
         '<div class="t"><b><button type="button" class="spot-name" data-open="' + esc(p.id) + '">' + esc(p.name) + "</button></b>" +
         "<small>" + esc(p.local || "") + (p.local ? " · " : "") + esc(areaName(p.area)) + "</small></div>" +
@@ -4653,9 +4653,10 @@
       b.setAttribute("aria-pressed", no ? "true" : "false");
       b.setAttribute("aria-label", p.name);
       b.textContent = no ? String(no) : "";
-      b.addEventListener("click", function () {
-        if (V2) { if (planIds().indexOf(p.id) < 0) togglePlan(p.id); }
-        else if (!state.sel[p.id]) toggleSel(p.id);
+      /* 지도 핀은 세부내용만 연다 — 동선 추가는 세부 팝업의 ‘＋ 동선에 담기’ 버튼에서만
+         (2026-12-31 v2.12.1, #36353: 세부내용 보려고 누르면 선택되던 현상) */
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();   /* 핀의 data-cat·data-grade 를 문서 클릭 처리(필터 칩)가 다시 읽지 않게 */
         openPlace(p.id);
       });
       stage.appendChild(b);
@@ -7986,9 +7987,8 @@
       }
       if (t.hasAttribute("data-gcat")) { gCat = t.getAttribute("data-gcat"); renderGuides(); return; }
       if (t.hasAttribute("data-pin-chip")) {
-        var cid = t.getAttribute("data-pin-chip");
-        if (V2) { if (planIds().indexOf(cid) >= 0) openPlace(cid); else togglePlan(cid); }
-        else if (!state.sel[cid]) toggleSel(cid); else openPlace(cid);
+        /* 지도 밖에서 고르기 칩도 세부내용만 연다 — 선택은 세부 팝업의 ‘＋ 동선에 담기’로 */
+        openPlace(t.getAttribute("data-pin-chip"));
         return;
       }
       if (t.hasAttribute("data-trans")) {
