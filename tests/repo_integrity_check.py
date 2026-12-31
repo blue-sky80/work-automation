@@ -160,6 +160,7 @@ def check_hubs() -> None:
         v = re.search(r'hub\.js\?v=([0-9a-f]+)', s)
         ck(f"B {route} 엔진 버전", bool(v), "hub.js?v= 없음")
         ck(f"B {route} 매뉴얼 스크립트", "manual.js" in s)
+        ck(f"B {route} 입국 매뉴얼 스크립트", "entry-manual.js" in s)
         for asset in ("metro-cn.js", "metro-jp.js", "stays-cn.js", "stays-jp.js"):
             ck(f"B {route} {asset}", asset in s)
         ck(f"B {route} 애드센스", "adsbygoogle.js" in s and ADS_CLIENT in s)

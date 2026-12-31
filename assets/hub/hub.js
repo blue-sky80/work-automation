@@ -1247,6 +1247,9 @@
       var bo = e.target.closest ? e.target.closest("a.book-opt") : null;
       if (bo) closeDlg(bd);
     });
+    /* 입국 서류 매뉴얼 — 바깥(배경)을 누르면 닫힌다. Esc·✕·닫기 버튼은 dialog 기본 동작과 data-close 가 맡는다 */
+    var ed = $("#entryDlg");
+    if (ed) ed.addEventListener("click", function (e) { if (e.target === ed) closeDlg(ed); });
     paintRegion();
     paintHero();
     paintRegionGuide();
@@ -2072,6 +2075,12 @@
         '<div class="dlg-body" id="bookDlgBody"></div>' +
         '<div class="dlg-foot book-foot"><p class="tiny book-note">' + esc(T.book.note) + '</p>' +
         '<button type="button" class="btn" data-close>' + esc(T.book.close) + '</button></div></dialog>' +
+      /* 입국 서류 매뉴얼 팝업 (v2.14.0) — 02 체크리스트의 입국·서류 항목 아래 버튼이 연다 */
+      '<dialog id="entryDlg" class="entrydlg" aria-labelledby="entryDlgH"><div class="dlg-h"><div class="t">' +
+        '<span class="k" id="entryDlgK"></span><h3 id="entryDlgH"></h3></div>' +
+        '<button class="dlg-x" data-close type="button" aria-label="' + esc(T.places.close) + '">✕</button></div>' +
+        '<div class="dlg-body" id="entryDlgBody"></div>' +
+        '<div class="dlg-foot"><button type="button" class="btn" data-close>' + esc(T.places.close) + '</button></div></dialog>' +
       itrDialog();
   }
   /* “함께 가면 좋은 곳” — the pairings come baked into the data (curated pairs first,
@@ -2549,6 +2558,40 @@
         return '<a class="bookbar-a" href="' + b.u + '" target="_blank" rel="noopener noreferrer">' + esc(B[b.key]) + ' ↗</a>';
       }).join("") + '</span></aside>';
   }
+  /* 입국 서류 매뉴얼 (v2.14.0) — 02 체크리스트의 입국·서류 항목 아래 버튼이 연다.
+     내용은 assets/hub/entry-manual.js (window.HUB_ENTRY_MANUAL), 언어·나라는 지금 화면의 것. */
+  function entryManualOf(key) {
+    var ALL = window.HUB_ENTRY_MANUAL;
+    var G = ALL && ALL[LANG] && ALL[LANG][key || (D && D.meta && D.meta.key)];
+    return (G && G.sections && G.sections.length) ? G : null;
+  }
+  function entryManualHtml(M) {
+    return (M.sub ? '<p class="man-sub">' + esc(M.sub) + "</p>" : "") +
+      (M.updated ? '<p class="man-upd">' + esc(M.updated) + "</p>" : "") +
+      M.sections.map(function (s, si) {
+        return '<section class="man-sec"><h4><span class="mn">' + esc(s.no || (si + 1)) + "</span>" + esc(s.t) + "</h4>" +
+          (s.lead ? '<p class="man-lead">' + esc(s.lead) + "</p>" : "") +
+          (s.list && s.list.length ? '<ul class="bul">' + s.list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
+          (s.rows && s.rows.length ? '<dl class="man-tbl">' + s.rows.map(function (r) {
+            return '<div class="man-row"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+          }).join("") + "</dl>" : "") +
+          (s.note ? '<p class="man-note">' + esc(s.note) + "</p>" : "") +
+          "</section>";
+      }).join("") +
+      (M.links && M.links.length ? '<div class="man-links">' + M.links.map(function (k) {
+        return '<a class="btn sm" href="' + esc(k.u) + '" target="_blank" rel="noopener noreferrer">' + esc(k.l) + " ↗</a>";
+      }).join("") + "</div>" : "") +
+      (M.source ? '<p class="man-src">' + esc(M.source) + "</p>" : "");
+  }
+  function openEntryManual(key) {
+    var M = entryManualOf(key), dlg = $("#entryDlg");
+    if (!M || !dlg) return;
+    var k = $("#entryDlgK"), h = $("#entryDlgH"), b = $("#entryDlgBody");
+    if (k) k.textContent = M.kicker || "";
+    if (h) h.textContent = M.title || "";
+    if (b) { b.innerHTML = entryManualHtml(M); b.scrollTop = 0; }
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+  }
   function checkPanel() {
     return bookBar() + manualCard() + '<section class="card"><div class="ckprog"><span class="badge" style="font-size:11px">' + T.check.progress + '</span>' +
       '<span class="bar"><i id="ckBar"></i></span><b class="mono" id="ckPct">0%</b></div>' +
@@ -2564,13 +2607,17 @@
       var done = g.items.filter(function (it) { return state.ck[it.id]; }).length;
       return '<section class="ckgrp"><h4>' + esc(g.group) + "<small>" + done + " / " + g.items.length + "</small></h4>" +
         g.items.map(function (it) {
+          /* 입국·서류 항목 옆 매뉴얼 버튼 — 체크박스(label) 바깥에 두어 눌러도 체크가 바뀌지 않는다 */
+          var man = it.manual ? entryManualOf(it.manual) : null;
+          var manBtn = man ? '<button type="button" class="ck-link ck-man" data-manual="' + esc(it.manual) +
+            '" aria-haspopup="dialog">' + esc(man.btn || "") + "</button>" : "";
           var links = (it.links || []).map(function (k) {
             return '<a class="ck-link" href="' + esc(k.u) + '" target="_blank" rel="noopener sponsored">' + esc(k.l || "↗") + " ↗</a>";
           }).join("");
           return '<div class="ckitem"><label class="ck' + (state.ck[it.id] ? " done" : "") + '"><input type="checkbox" data-ck="' + esc(it.id) + '"' +
             (state.ck[it.id] ? " checked" : "") + "><span><b>" + esc(it.label) + "</b>" +
             (it.note ? "<small>" + esc(it.note) + "</small>" : "") + "</span></label>" +
-            (links ? '<div class="ck-links">' + links + "</div>" : "") + "</div>";
+            ((manBtn || links) ? '<div class="ck-links">' + manBtn + links + "</div>" : "") + "</div>";
         }).join("") + "</section>";
     }).join("");
     paintCheckProgress();
@@ -7838,7 +7885,7 @@
       /* 지역 가이드 칩 펼치기/접기 */
       var rg = e.target.closest ? e.target.closest("[data-rg-toggle]") : null;
       if (rg) { REGION.guideOpen = !REGION.guideOpen; paintRegionGuide(); if (e.preventDefault) e.preventDefault(); return; }
-      var t = e.target.closest ? e.target.closest("[data-book],[data-grp],[data-topgroup],[data-mgroup],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all]") : null;
+      var t = e.target.closest ? e.target.closest("[data-manual],[data-book],[data-grp],[data-topgroup],[data-mgroup],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all]") : null;
       if (!t) return;
       if (t.hasAttribute("data-book")) {
         var bk = t.getAttribute("data-book") || "";
@@ -7850,6 +7897,7 @@
         }
         return;
       }
+      if (t.hasAttribute("data-manual")) { openEntryManual(t.getAttribute("data-manual")); return; }
       if (t.hasAttribute("data-fb-open")) { openFeedback(); return; }
       if (t.hasAttribute("data-mview")) { setMView(t.getAttribute("data-mview")); return; }
       if (t.hasAttribute("data-mcity")) { setMCity(t.getAttribute("data-mcity")); return; }

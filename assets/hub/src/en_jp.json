@@ -163,6 +163,11 @@
           "label": "Travel insurance covering volcanic activity and hiking"
         },
         {
+          "id": "c22",
+          "label": "Visit Japan Web registered — one QR for immigration and customs",
+          "note": "Recommended, not required. Opens two weeks before arrival; each person, children included, gets their own QR."
+        },
+        {
           "id": "c21",
           "label": "eSIM or Japan data SIM ready before you fly",
           "note": "Ferry and bus timetables are online only; airport Wi-Fi asks for a code."

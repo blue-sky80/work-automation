@@ -70,7 +70,7 @@ LABELS = {
 def asset_version():
     """short fingerprint of the shared engine, so a rebuilt page never serves a cached hub.js"""
     h = hashlib.sha1()
-    for name in ("hub.js", "hub.css", "manual.js", "fn-ratings.js", "fn-visits.js"):
+    for name in ("hub.js", "hub.css", "manual.js", "entry-manual.js", "fn-ratings.js", "fn-visits.js"):
         with open(os.path.join(ROOT, "assets", "hub", name), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:8]
@@ -225,6 +225,8 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
         b["pageTitle"] = plain_title   # 사이트 허브는 나라를 바꿔도 제목이 두 나라를 함께 가리킨다
     boot = json.dumps(b, ensure_ascii=False)
     manual_js = open(os.path.join(ROOT, "assets", "hub", "manual.js"), encoding="utf-8").read()
+    # 입국 서류 매뉴얼 (v2.14.0) — 02 체크리스트의 버튼(data-manual)이 여는 내용. 앱에서는 인라인한다
+    entry_manual_js = open(os.path.join(ROOT, "assets", "hub", "entry-manual.js"), encoding="utf-8").read()
     # the subway map data: a separate cacheable file on the site, inlined in the mini-app
     if mini:
         mjs = "<script>" + metro_blob("cn") + metro_blob("jp") + "</script>\n"
@@ -257,9 +259,11 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
                   '<script src="/assets/hub/fn-visits.js?v=%s" defer></script>\n' % asset_version())
     # every page now carries the pre-flight manual (top of tab 02); hub.js draws it when it is loaded
     manual = f"<script>{manual_js}</script>\n" if mini else '<script src="/assets/hub/manual.js?v=' + asset_version() + '" defer></script>\n'
+    entrym = (f"<script>{entry_manual_js}</script>\n" if mini else
+              '<script src="/assets/hub/entry-manual.js?v=' + asset_version() + '" defer></script>\n')
     scripts = (f'<script id="hub-data" type="application/json">{payload}</script>\n'
                f'<script id="hub-data-2" type="application/json">{op}</script>\n'
-               f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + mjs + engine + ratings + visits)
+               f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + entrym + mjs + engine + ratings + visits)
 
     # 한 페이지에 두 나라가 있으므로 색인 목록도 두 나라를 함께 담는다(합계·순번은 이어서)
     listed = cn["places"][:40] + jp["places"][:40]

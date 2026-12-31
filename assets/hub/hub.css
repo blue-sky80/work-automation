@@ -1086,3 +1086,35 @@ button.fn-pitem.is-sel:hover{background:var(--red2);color:#fff6ea;text-decoratio
 .rgrow{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:8px 1px 4px;min-width:0;max-width:100%}
 .rgrow::-webkit-scrollbar{height:5px}
 .rgrow::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+
+/* ── 입국 서류 매뉴얼 버튼·팝업 (v2.14.0) ── */
+button.ck-link{font-family:inherit;cursor:pointer;line-height:1.45;font-size:11.5px;font-weight:700;color:var(--red2);
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--card);-webkit-appearance:none;appearance:none}
+button.ck-link:hover,button.ck-link:focus-visible{border-color:var(--red);text-decoration:none}
+button.ck-link.ck-man{background:var(--card2);border-color:var(--red2);white-space:normal;text-align:left;max-width:100%}
+.entrydlg{width:min(620px,calc(100vw - 24px))}
+.dlg-body .man-sub{margin:0 0 4px;font-size:12.8px;line-height:1.6;color:var(--ink2)}
+.dlg-body .man-upd{margin:0 0 10px;font-family:var(--mono);font-size:10px;line-height:1.45;color:var(--muted)}
+.man-sec{border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:10px 12px;margin-top:9px;min-width:0}
+.dlg-body .man-sec h4{display:flex;align-items:center;gap:8px;margin:0 0 5px;font-size:13px;line-height:1.4;color:var(--ink)}
+.man-sec h4 .mn{flex:none;width:20px;height:20px;border-radius:6px;background:var(--red);color:#fff6ea;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.dlg-body .man-sec .man-lead{margin:0 0 4px;font-size:12.6px;line-height:1.6;color:var(--ink2)}
+.dlg-body .man-sec ul.bul{margin:4px 0 0;padding-left:17px;font-size:12.4px;line-height:1.6;color:var(--ink2)}
+.man-sec ul.bul li{margin:3px 0;overflow-wrap:anywhere}
+.man-tbl{margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--card);overflow:hidden}
+.man-row{display:grid;grid-template-columns:minmax(120px,36%) minmax(0,1fr);border-top:1px solid var(--line2)}
+.man-row:first-child{border-top:0}
+.man-row dt{padding:6px 9px;font-size:11.6px;font-weight:700;line-height:1.45;background:var(--card2);color:var(--ink);overflow-wrap:anywhere}
+.man-row dd{margin:0;padding:6px 9px;font-size:12px;line-height:1.55;color:var(--ink2);overflow-wrap:anywhere}
+.dlg-body .man-note{margin:7px 0 0;padding:6px 9px;border-left:3px solid var(--red);background:var(--card);
+  border-radius:0 7px 7px 0;font-size:11.6px;line-height:1.55;color:var(--ink2)}
+.man-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.man-links .btn{white-space:normal;text-align:left;justify-content:flex-start;height:auto;min-height:32px;line-height:1.35}
+.dlg-body .man-src{margin:9px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted)}
+@media(max-width:520px){
+  .man-row{grid-template-columns:minmax(0,1fr)}
+  .man-row dt{padding:6px 9px 1px;background:var(--card)}
+  .man-row dd{padding:0 9px 7px}
+  .man-links .btn{flex:1 1 100%}
+}
