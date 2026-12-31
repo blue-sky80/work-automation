@@ -1123,6 +1123,7 @@
           '<span class="bo-go" aria-hidden="true">↗</span></a></li>';
       }).join("") + "</ul>";
     if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+    resetDlgScrollNow(dlg);
   }
   function affNote() { return '<p class="tiny aff-note">' + esc(T.aff.note) + "</p>"; }
   function affEsim() { return (D.affiliate && D.affiliate.esim) || {}; }
@@ -1246,6 +1247,11 @@
     /* Esc or a tap on the backdrop closes the dialog without closeDlg(): the tile map
        inside has to be taken down there too */
     if (pd) pd.addEventListener("close", function () { PM.teardown(); });
+    /* 모든 팝업: Esc(cancel)·close 어느 길로 닫혀도 스크롤을 맨 위로 되돌려 둔다 (v2.15.1) */
+    $$("dialog").forEach(function (dl) {
+      dl.addEventListener("cancel", function () { resetDlgScroll(dl); });
+      dl.addEventListener("close", function () { resetDlgScroll(dl); });
+    });
     /* 예매 팝업 — 바깥(배경)을 누르면 닫히고, 사이트를 고르면 새 창이 열리며 팝업은 닫힌다 */
     var bd = $("#bookDlg");
     if (bd) bd.addEventListener("click", function (e) {
@@ -2387,17 +2393,40 @@
       try { localStorage.setItem("xh_spot_review:" + p.id, v); } catch (e) {}
       this.textContent = "✓";
     });
-    /* a partner opened from the list starts at the top of the new record */
-    var body = $("#placeDlgBody");
-    if (body) body.scrollTop = 0;
     hideBrokenPhoto();
     /* 장소별 별점·후기 API 가 이 팝업의 평균 배지를 붙일 수 있게 장소 id 를 남긴다 */
     dlg.setAttribute("data-fn-place", p.id);
     PM.el = $("#placeDlgBody .placemap"); PM.p = p;
-    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+    /* 보인 뒤에 맨 위로 — 닫혀 있을 때(display:none)는 scrollTop 대입이 먹지 않아 이전 위치가 되살아난다 (v2.15.1) */
+    resetDlgScrollNow(dlg);
     PM.fit();
     PM.live();
     if (window.FN_RATINGS) FN_RATINGS.refresh();
+  }
+  /* 팝업 스크롤 맨 위로 (v2.15.1)
+     장소 세부 팝업을 닫고 다른 장소를 열면 닫을 때의 스크롤 위치가 그대로 남던 문제(2026-12-31 요청).
+     dialog 가 닫혀 있는 동안에는 display:none 이라 scrollTop 대입이 먹지 않으므로 «열린 뒤»에 되돌려야 한다.
+     dialog 자신과 그 안의 모든 스크롤 상자(.dlg-body·내부 목록 포함)를 0 으로 맞추고, 모바일 Safari /
+     iOS WebView 의 지연 레이아웃까지 덮도록 다음 두 프레임과 잠시 뒤에 한 번 더 확인한다. */
+  function resetDlgScroll(d) {
+    if (!d) return;
+    try { d.scrollTop = 0; } catch (e) {}
+    var all = d.getElementsByTagName("*");
+    for (var i = 0; i < all.length; i++) { try { all[i].scrollTop = 0; } catch (e) {} }
+  }
+  function resetDlgScrollNow(d) {
+    if (!d) return;
+    resetDlgScroll(d);
+    var isOpen = function () { return !!(d.open || (d.hasAttribute && d.hasAttribute("open"))); };
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(function () {
+        if (!isOpen()) return;
+        resetDlgScroll(d);
+        requestAnimationFrame(function () { if (isOpen()) resetDlgScroll(d); });
+      });
+    }
+    setTimeout(function () { if (isOpen()) resetDlgScroll(d); }, 80);
   }
   function mapLink(p) {
     if (D.meta.key === "jp") {
@@ -2408,6 +2437,7 @@
   }
   function closeDlg(d) {
     if (!d) return;
+    resetDlgScroll(d);            /* 닫기 직전에 맨 위로 — 다음에 열 때 이전 위치가 되살아나지 않게 (v2.15.1) */
     if (d.id === "placeDlg") PM.teardown();
     if (typeof d.close === "function") d.close(); else d.removeAttribute("open");
   }
@@ -2451,7 +2481,8 @@
   function openFeedback() {
     var d = $("#fbDlg");
     if (!d) return;
-    if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+    if (typeof d.showModal === "function") { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
+    resetDlgScrollNow(d);
   }
 
   /* ---------------------------------------------------------------- city-to-city travel */
@@ -2607,8 +2638,9 @@
     var k = $("#entryDlgK"), h = $("#entryDlgH"), b = $("#entryDlgBody");
     if (k) k.textContent = M.kicker || "";
     if (h) h.textContent = M.title || "";
-    if (b) { b.innerHTML = entryManualHtml(M); b.scrollTop = 0; }
+    if (b) b.innerHTML = entryManualHtml(M);
     if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+    resetDlgScrollNow(dlg);
   }
   function checkPanel() {
     return bookBar() + manualCard() + '<section class="card"><div class="ckprog"><span class="badge" style="font-size:11px">' + T.check.progress + '</span>' +
@@ -5707,8 +5739,7 @@
     if (!dlg.open) {
       if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
     }
-    var body = $("#msBody");
-    if (body) body.scrollTop = 0;
+    resetDlgScrollNow(dlg);
     bindStopModal();
     msBuildMap();
   }
@@ -6107,7 +6138,8 @@
       "<h4>" + T.guides.phrases + "</h4>" + (D.phrases || []).map(function (p) {
         return '<div class="row"><span class="n">' + esc(p.meaning) + '<small>' + esc(p.local) + '</small></span><span class="v">' + esc(p.say) + "</span></div>";
       }).join("");
-    if (typeof dlg.showModal === "function") dlg.showModal();
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+    resetDlgScrollNow(dlg);
   }
 
   /* ---------------------------------------------------------------- interpreter */
@@ -6283,8 +6315,8 @@
     if (open) open.addEventListener("click", function () {
       var d = $("#itrDlg");
       if (!d) return;
-      if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
-      var body = $("#itrDlg .itr-body"); if (body) body.scrollTop = 0;
+      if (typeof d.showModal === "function") { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
+      resetDlgScrollNow(d);
     });
     $$("#itrDlg [data-itr-mode]").forEach(function (b) {
       b.addEventListener("click", function () { itrMode(b.getAttribute("data-itr-mode")); });
@@ -7455,6 +7487,7 @@
     paintAdmin(true);
     if (typeof d.showModal === "function") { if (!d.open) d.showModal(); }
     else d.setAttribute("open", "");
+    resetDlgScrollNow(d);
     ADMIN.open = true;
     var inp = $("#admQ"); if (inp) inp.value = "";
   }
@@ -7864,7 +7897,8 @@
     });
     var sosBtn = $("#sosOpen"); if (sosBtn) sosBtn.addEventListener("click", openSos);
     var fbOpen = $("#fbOpen"); if (fbOpen) fbOpen.addEventListener("click", function () {
-      var d = $("#fbDlg"); if (typeof d.showModal === "function") d.showModal();
+      var d = $("#fbDlg");
+      if (d) { if (typeof d.showModal === "function") { if (!d.open) d.showModal(); } else d.setAttribute("open", ""); resetDlgScrollNow(d); }
     });
     var fbSend = $("#fbSend");
     if (fbSend) fbSend.addEventListener("click", function () {

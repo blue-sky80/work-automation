@@ -209,7 +209,17 @@
     setStars(d, presetStars || 0);
     d.querySelector('.fnr-stars').setAttribute('data-pick', presetStars || 0);
     d.querySelector('.fnr-list').innerHTML = '';
-    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    if (typeof d.showModal === 'function') { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
+    /* 별점 작성 팝업도 열 때마다 맨 위로 (v2.15.1 — 닫혀 있을 때 scrollTop 대입은 먹지 않는다) */
+    var resetScroll = function () {
+      if (!d.open && !d.hasAttribute('open')) return;
+      d.scrollTop = 0;
+      var all = d.getElementsByTagName('*');
+      for (var i = 0; i < all.length; i++) all[i].scrollTop = 0;
+    };
+    resetScroll();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { resetScroll(); requestAnimationFrame(resetScroll); });
+    setTimeout(resetScroll, 80);
 
     place(placeId).then(function (r) {
       if (!r || !r.ok) return;
