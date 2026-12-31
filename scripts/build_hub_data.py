@@ -1172,7 +1172,7 @@ def budget_of(lang, city_key):
             "airport": e["airport"], "nights": b["nights"]}
 
 MAP_BOUNDS_CN = {
-    "xian": [("map/xian-wide.jpg", 107.49725, 33.73333, 110.36275, 34.84445),
+    "xian": [("map/xian-wide.jpg", 107.40784, 33.62034, 110.45242, 35.2187),
              ("map/xian-mid.jpg", 108.53000, 34.03000, 109.36000, 34.47000),
              ("map/xian-city.jpg", 108.79768, 34.14253, 109.08732, 34.35237)],
     "sh": [("map/sh-wide.jpg", 119.75021, 29.79234, 122.31979, 31.58501),
@@ -1181,13 +1181,13 @@ MAP_BOUNDS_CN = {
     "qd": [("map/qd-wide.jpg", 119.01057, 35.38987, 121.78943, 37.20676),
            ("map/qd-mid.jpg", 119.95500, 35.85500, 120.79500, 36.29500),
            ("map/qd-city.jpg", 120.21118, 35.96651, 120.53882, 36.18337)],
-    "yt": [("map/yt-wide.jpg", 119.72875, 36.75317, 122.32125, 38.19431),
+    "yt": [("map/yt-wide.jpg", 119.62051, 36.45774, 122.07047, 38.36858),
            ("map/yt-mid.jpg", 120.99500, 37.27500, 121.83500, 37.71500),
            ("map/yt-city.jpg", 121.21445, 37.36335, 121.61555, 37.63649)],
     "bj": [("map/bj-wide.jpg", 115.30014, 39.35023, 117.64984, 41.15022),
            ("map/bj-mid.jpg", 116.00000, 39.64998, 116.79995, 40.25005),
            ("map/bj-city.jpg", 116.29998, 39.85000, 116.51997, 40.01000)],
-    "cd": [("map/cd-wide.jpg", 103.39989, 30.77989, 104.41990, 31.11997),
+    "cd": [("map/cd-wide.jpg", 103.46752, 30.56315, 104.31999, 31.0644),
            ("map/cd-mid.jpg", 103.88002, 30.51998, 104.38007, 30.85994),
            ("map/cd-city.jpg", 103.99499, 30.62499, 104.10001, 30.69502)],
     "cq": [("map/cq-wide.jpg", 105.19958, 28.10106, 110.20111, 32.19886),
@@ -1197,25 +1197,27 @@ MAP_BOUNDS_CN = {
            ("map/hz-mid.jpg", 119.91989, 30.11989, 120.35007, 30.41996),
            ("map/hz-city.jpg", 120.10001, 30.22500, 120.18498, 30.27200)],
     # 산시성 시안 외 8개 도시 1차 (2026-12-30) — wide(스팟 전체 포함) + detail(중심부 확대)
-    "baoji": [("map/baoji-wide.jpg", 106.53751, 34.3148, 107.24613, 34.75826),
+    "baoji": [("map/baoji-wide.jpg", 106.49529, 34.28871, 107.28836, 34.78448),
            ("map/baoji-detail.jpg", 106.87946, 34.36228, 107.17712, 34.54856)],
     "weinan": [("map/weinan-wide.jpg", 110.26497, 35.27814, 110.61893, 35.63219),
            ("map/weinan-detail.jpg", 110.36556, 35.38513, 110.51422, 35.53376)],
-    "yanan": [("map/yanan-wide.jpg", 109.16428, 35.4931, 110.55405, 36.70146),
+    "yanan": [("map/yanan-wide.jpg", 109.08119, 35.42207, 110.63713, 36.77354),
            ("map/yanan-detail.jpg", 109.34006, 36.04743, 109.92405, 36.55488)],
-    "hanzhong": [("map/hanzhong-wide.jpg", 106.59519, 32.92744, 107.06486, 33.28118),
+    "hanzhong": [("map/hanzhong-wide.jpg", 106.56738, 33.02622, 107.09267, 33.18239),
            ("map/hanzhong-detail.jpg", 106.82384, 33.02349, 107.02126, 33.17219)],
-    "yulin": [("map/yulin-wide.jpg", 108.93219, 37.44706, 109.83032, 38.40948),
+    "yulin": [("map/yulin-wide.jpg", 108.87863, 37.3898, 109.88388, 38.46703),
            ("map/yulin-detail.jpg", 109.36306, 37.90385, 109.74037, 38.30826)],
     "xianyang": [("map/xianyang-wide.jpg", 107.81502, 34.89607, 108.16898, 35.25011),
            ("map/xianyang-detail.jpg", 107.91767, 34.99864, 108.06633, 35.14728)],
     "tongchuan": [("map/tongchuan-wide.jpg", 108.82439, 34.72835, 109.17835, 35.08255),
            ("map/tongchuan-detail.jpg", 108.92687, 34.83114, 109.07553, 34.9798)],
-    "shangluo": [("map/shangluo-wide.jpg", 109.03519, 33.33454, 110.69275, 33.68835),
+    "shangluo": [("map/shangluo-wide.jpg", 108.93631, 33.42571, 110.79025, 33.59746),
            ("map/shangluo-detail.jpg", 109.51584, 33.43689, 110.21175, 33.58574)],
 }
+# 중국 전체 지도 — 여러 도시를 같이 켜거나 하루 동선이 도시 경계를 넘을 때 화면을 꽉 채우는 배경
+MAP_BOUNDS_CN_ALL = [("map/cn-all.jpg", 100.63477, 27.68353, 124.85962, 42.09822)]
 MAP_BOUNDS_JP = {"kg": [("map/kagoshima-city-detail.jpg", 130.390034, 31.499970, 130.719967, 31.719990),
-                      ("map/kagoshima-all.jpg", 129.9752, 29.9448, 131.2648, 32.3752)]}
+                      ("map/kagoshima-all.jpg", 129.44641, 29.90614, 131.37863, 32.60352)]}
 
 PRESET_KO = {
     "xa-2d": ("시안 1박 2일", "성벽과 회민거리, 다음 날 병마용", ["성안", "린퉁"]),
@@ -1886,6 +1888,135 @@ def city_map(city, bounds, root):
     ]}
 
 
+# ---------------------------------------------------------------- checklist regions (v2.15.0)
+# 02 체크리스트 2층 구조 — 1층 «국가 공통»(data["checklist"], 늘 표시)과 2층 «선택 지역 맞춤»
+# (data["checklistRegions"], 상단 지역 선택에 따라 표시). match 의 city/area 키는 장소 데이터의
+# 중국 도시 키(city)와 가고시마 구역 키(area: city/sakura/south/north/island)에 정확히 붙는다.
+# 기존 항목 ID(passport, visa, jp-ck-01 …)는 그대로 둬 이미 체크한 상태가 이어지게 한다.
+
+def cn_checklist_regions_ko(fk):
+    """중국 16개 도시 — 시안·상하이·칭다오·옌타이는 원천 체크리스트(ko_faq_ck)의 도시별 항목을 쓰고,
+    나머지 도시는 도시 특징에 맞춘 항목을 새로 둔다. 산시성 내륙 8개 도시는 한 그룹으로 묶는다."""
+    def reg(key, name, cities, items):
+        return {"key": key, "name": name, "match": {"city": cities},
+                "groups": [{"group": name + " · 지역 맞춤", "items": items}]}
+    xian = [
+        {"id": "ticket", "label": "병마용·장한가·섬서역사박물관 실명 예약",
+         "note": "병마용·섬서역사박물관은 공식 채널(위챗·공식 누리집)에서 여권 정보로 사전 예약. 장한가는 12월 1일부터 휴연."},
+        {"id": "xian-wall", "label": "성벽·화산 걷기 — 편한 신발·겉옷",
+         "note": "성벽 자전거 13.7km, 화산 서봉 케이블카·계단. 12월 바람을 막을 겉옷과 미끄럼 없는 신발."},
+        {"id": "xian-mask", "label": "미세먼지 마스크",
+         "note": "12~1월 건조하고 먼지 많은 날이 있습니다. N95·KF94 한두 장."},
+        {"id": "xian-airport", "label": "시안 공항(T5) → 시내: 지하철 14호선+2호선(종루) 또는 공항버스 ¥25",
+         "note": "국제선은 T5. 도착층에서 지하철 14호선 표지판을 따라가면 됩니다."},
+    ]
+    out = [reg("xian", "시안", ["xian"], xian)]
+    # 상하이·칭다오·옌타이 — 원천의 도시별 항목(25번 이후). 25~33번은 공통과 겹치는 항목이라 덜어 낸다.
+    sh_items = ck_items(fk["sh"]["ck"][34:], "sh", 34)
+    out.append(reg("sh", "상하이", ["sh"], sh_items))
+    out.append(reg("bj", "베이징", ["bj"], [
+        {"id": "bj-reserve", "label": "자금성·천안문·국가박물관 사전 예약",
+         "note": "자금성은 7일 전부터 공식 위챗(故宫博物院)에서 여권 실명 예약, 월요일 휴관. 천안문 광장·국가박물관도 사전 예약과 여권 확인."},
+        {"id": "bj-cold", "label": "방한·건조 대비",
+         "note": "12월 베이징은 영하권이고 난방으로 건조합니다. 패딩·장갑·목도리, 보습제·립밤."},
+    ]))
+    out.append(reg("cd", "청두", ["cd"], [
+        {"id": "cd-reserve", "label": "판다기지·삼성퇴·무후사 예약",
+         "note": "판다번식연구기지(판다기지)는 공식 위챗에서 실명 예약 권장, 오전이 활동적입니다. 삼성퇴박물관·무후사도 예약과 여권 지참."},
+        {"id": "cd-food", "label": "매운 음식 — 소화제·우산",
+         "note": "훠궈 등 매운 음식이 많습니다. 소화제·지사제와 접이식 우산(흐린 날·비가 잦음)."},
+    ]))
+    out.append(reg("cq", "충칭", ["cq"], [
+        {"id": "cq-shoes", "label": "언덕·계단 — 편한 신발",
+         "note": "충칭은 산성 도시. 홍야동·산책로에 계단이 많아 미끄럼 없는 편한 신발이 필수입니다."},
+        {"id": "cq-rain", "label": "우산·방풍 겉옷",
+         "note": "12월 안개·비가 잦고 강바람이 붑니다."},
+        {"id": "cq-night", "label": "야경·케이블카 시간 확인",
+         "note": "홍야동 야경은 일몰 뒤, 양쯔강 케이블카(长江索道)는 예약·운행시간 확인. 야간에는 인파가 많습니다."},
+    ]))
+    out.append(reg("qd", "칭다오", ["qd"], ck_items(fk["qd"]["ck"][34:], "qd", 34)))
+    out.append(reg("yt", "옌타이", ["yt"], ck_items(fk["yt"]["ck"][34:], "yt", 34)))
+    out.append(reg("hz", "항저우", ["hz"], [
+        {"id": "hz-reserve", "label": "서호·영은사 예약과 교통",
+         "note": "영은사(링인사)는 위챗 예약 권장. 서호 유람선·전기차와 지하철 1호선 동선을 미리 정하세요."},
+        {"id": "hz-rain", "label": "우비·편한 신발",
+         "note": "서호 호숫가와 사찰 돌계단이 많습니다. 접이식 우산·우비와 미끄럼 없는 신발."},
+    ]))
+    shx = ["baoji", "weinan", "yanan", "hanzhong", "yulin", "xianyang", "tongchuan", "shangluo"]
+    out.append(reg("shaanxi", "산시성 내륙 도시", shx, [
+        {"id": "sx-train", "label": "장거리 열차·버스 예매",
+         "note": "시안북역에서 고속철로 1~3시간. 옌안·위린·바오지·한중행 표는 12306·위챗에서 여권으로 미리 예매하세요."},
+        {"id": "sx-cold", "label": "고산·내륙 일교차 — 방풍 겉옷",
+         "note": "내륙·고원은 아침저녁 기온 차가 큽니다. 겹쳐 입을 겉옷과 장갑."},
+        {"id": "sx-cash", "label": "현금·오프라인 지도",
+         "note": "작은 상점·시골 버스는 QR결제가 안 되거나 현금만 받는 곳이 있습니다. 소액 현금과 오프라인 지도를 준비하세요."},
+    ]))
+    return out
+
+
+JP_CK_REGION_ITEMS = {
+    "city": [
+        {"id": "jp-ck-06", "label": "큐슈 레일패스 종류 확인",
+         "note": "가고시마는 '전 큐슈' 패스만 포함됩니다. '북부 큐슈' 패스는 사쿠라지마·이부스키 구간이 안 됩니다."},
+        {"id": "jp-ck-12", "label": "라피카·CUTE·시티뷰 1일권 중 무엇을 살지 결정",
+         "note": "시내+사쿠라지마를 하루에 돌면 CUTE 1일권(1,400엔)이 이득입니다."},
+        {"id": "jp-ck-29", "label": "시티뷰·CUTE 1일권으로 사쿠라지마 페리 연계",
+         "note": "시티뷰 1일권은 시내 순환버스·노선버스, CUTE 1일권은 사쿠라지마 페리 할인까지 붙습니다. 페리 승선 전 매표소에서 권종을 확인하세요."},
+    ],
+    "sakura": [
+        {"id": "jp-ck-21", "label": "마스크",
+         "note": "사쿠라지마 분화로 화산재가 날리는 날이 있습니다."},
+        {"id": "jp-ck-24", "label": "사쿠라지마 페리 운항 시간 확인",
+         "note": "4:00~23:30 운항(2025-10-01부터 24시간 운항 종료), 편도 250엔·15분."},
+        {"id": "jp-ck-25", "label": "아일랜드뷰 1일권(500엔) 구매",
+         "note": "桜島港 승선 전 매표소에서 사면 페리·시설 할인도 붙습니다."},
+        {"id": "jp-ck-30", "label": "화산재 안약·분화 정보 확인",
+         "note": "분화 활동이 있으면 화산재가 날립니다. 안약·마스크를 챙기고 방문 전날 분화 정보를 확인하세요."},
+    ],
+    "south": [
+        {"id": "jp-ck-07", "label": "이부타마·야쿠시마 교통편 예약",
+         "note": "이부타마는 전차 지정석, 승차 1개월 전 10시부터 발매. JAC는 좌석이 적습니다."},
+        {"id": "jp-ck-20", "label": "모래찜질용 속옷·세면도구",
+         "note": "사라쿠는浴衣를 입고 들어가며, 렌탈 이너는 별도입니다."},
+        {"id": "jp-ck-31", "label": "모래찜질용 큰 수건·여벌 속옷",
+         "note": "사라쿠 모래찜질은 큰 수건과 여벌 속옷을 따로 챙기면 대여비를 아낍니다."},
+    ],
+    "north": [
+        {"id": "jp-ck-05", "label": "여행자보험 가입 — 화산·등산 특약 확인",
+         "note": "야쿠시마 산행·모래찜질은 제외되는 상품이 있습니다."},
+        {"id": "jp-ck-17", "label": "얇은 장갑·목도리",
+         "note": "기리시마·에비노 고원 아침은 0도 가까이 내려갑니다."},
+        {"id": "jp-ck-26", "label": "온천 입욕세·문신 규정 확인",
+         "note": "가고시마시 150엔, 이부스키 100~150엔, 기리시마 80~150엔. 문신은 사전 확인 필요."},
+        {"id": "jp-ck-28", "label": "화산 정보 확인 (사쿠라지마·신모에다케)",
+         "note": "기리시마 에비노 고원 일대는 신모에다케 화구 2km 규제가 발표된 상태입니다."},
+        {"id": "jp-ck-32", "label": "산악 겉옷·등산화",
+         "note": "기리시마·에비노 고원은 12월 아침 0도 안팎. 방풍·방수 겉옷과 미끄럼 없는 등산화."},
+    ],
+    "island": [
+        {"id": "jp-ck-33", "label": "고속선·페리 예약 (야쿠시마·다네가시마)",
+         "note": "가고시마항·가고시마공항에서 야쿠시마·다네가시마로 가는 고속선·페리·항공편은 좌석이 적습니다. 출발 1개월 전부터 예약."},
+        {"id": "jp-ck-34", "label": "야쿠시마 아라카와 셔틀 예약",
+         "note": "아라카와 산책로 셔틀버스는 시즌·날씨에 따라 운행합니다. 출발 전 예약·운행 여부 확인."},
+        {"id": "jp-ck-35", "label": "방수 우의·등산화·멀미약",
+         "note": "야쿠시마는 비가 잦고 계단·돌길이 많습니다. 우의(우산보다 유용), 등산화, 배 멀미약."},
+    ],
+}
+
+
+JP_CK_REGION_NAMES = {"city": "가고시마 시내", "sakura": "사쿠라지마",
+                      "south": "남부(이부스키·지란)", "north": "북부(기리시마·이즈미)",
+                      "island": "섬(야쿠시마·다네가시마)"}
+
+
+def jp_checklist_regions_ko():
+    out = []
+    for k in ("city", "sakura", "south", "north", "island"):
+        out.append({"key": k, "name": JP_CK_REGION_NAMES[k], "match": {"area": [k]},
+                    "groups": [{"group": JP_CK_REGION_NAMES[k] + " · 지역 맞춤", "items": JP_CK_REGION_ITEMS[k]}]})
+    return out
+
+
 def build_cn(lang):
     en = load("en_cn.json")
     ko = load("ko_cn.json")
@@ -1917,7 +2048,7 @@ def build_cn(lang):
             "chip": c["chip_" + lang],
             "blurb": c["blurb_" + lang],
             "hero": hero.get(c["key"], ""),
-            "map": city_map(c["key"], MAP_BOUNDS_CN[c["key"]], "assets/hub/map"),
+            "map": city_map(c["key"], MAP_BOUNDS_CN[c["key"]] + MAP_BOUNDS_CN_ALL, "assets/hub/map"),
             "budget": budget_of(lang, c["key"]),
             "faq": [],
         })
@@ -2016,6 +2147,7 @@ def build_cn(lang):
         "places": places,
         "quick": QUICK_KO["cn"] if lang == "ko" else en["quick"],
         "checklist": [],
+        "checklistRegions": [],
         "presets": [],
         "guides": guide_scope(build_guides(load("guides.json"), lang, "cn", CITY_CN), CITY_CN, lang, "cn"),
         "faq": [] if lang == "ko" else en["faq"],
@@ -2030,7 +2162,7 @@ def build_cn(lang):
                       "esim": esim_affiliate("cn", lang),
                       **booking_affiliate(lang)},
     }
-    # checklist
+    # checklist — 1층 국가 공통(어느 도시를 가도 공통인 항목만) + 2층 지역 맞춤(checklistRegions)
     if lang == "ko":
         groups = []
         ck = fk["xian"]["ck"]
@@ -2038,8 +2170,25 @@ def build_cn(lang):
         per = {0: (0, 15), 1: (15, 20), 2: (20, 25)}
         for gi, nm in enumerate(names):
             a, b = per[gi]
-            groups.append({"group": nm, "items": ck_items(ck[a:b], "cn")})
+            items = ck_items(ck[a:b], "cn")
+            if gi == 0:
+                # 시안 특화 항목(병마용·장한가 실명 예약)은 공통에서 빼고 시안 맞춤으로 보낸다
+                items = [it for it in items if it["id"] != "ticket"]
+                # 기본 상비약 — 어느 도시를 가도 공통
+                items.append({"id": "meds", "label": "기본 상비약·개인 복용약",
+                              "note": "두통약·소화제·밴드와 정기 복용약. 처방약은 원래 상자 그대로."})
+            if gi == 1:
+                # 복사 대신 도시 공통 문구로 (국제선 T5·14호선은 시안 맞춤 항목으로)
+                for it in items:
+                    if it["id"] == "luggage":
+                        it["note"] = "짐 찾는 곳·환전·교통 표지판 확인. 국제선 도착층에서 공항철도·지하철 표지판을 따라가면 됩니다."
+            if gi == 2:
+                for it in items:
+                    if it["id"] == "metro":
+                        it["note"] = "공항에서 시내까지 지하철·공항버스·택시. 앱으로 노선과 요금을 미리 확인하세요."
+            groups.append({"group": nm, "items": items})
         data["checklist"] = groups
+        data["checklistRegions"] = cn_checklist_regions_ko(fk)
         data["sos"] = [{"number": n, "label": l, "note": nt} for n, l, nt in SOS_KO["cn"]]
         data["phrases"] = [{"local": p["local"], "say": p["say"], "meaning": QUICK_KO and PHRASE_KO["cn"][i]}
                            for i, p in enumerate(en["phrases"])]
@@ -2047,6 +2196,7 @@ def build_cn(lang):
         data["rateHistory"] = [{"d": r["d"], "r": r["r"]} for r in ko["RATE_HISTORY"]]
     else:
         data["checklist"] = en["checklist"]
+        data["checklistRegions"] = en.get("checklistRegions") or []
         data["sos"] = en["sos"]
         data["phrases"] = [{"local": p["local"], "say": p["say"], "meaning": p["en"]} for p in en["phrases"]]
         data["faq"] = en["faq"]
@@ -2169,6 +2319,7 @@ def build_jp(lang):
         "places": places,
         "quick": QUICK_KO["jp"] if lang == "ko" else en["quick"],
         "checklist": [],
+        "checklistRegions": [],
         "presets": [],
         "guides": guide_scope(build_guides(load("guides.json"), lang, "jp", CITY_JP), CITY_JP, lang, "jp"),
         "faq": [],
@@ -2185,16 +2336,20 @@ def build_jp(lang):
     }
     if lang == "ko":
         ck = fk["ck"]
-        data["checklist"] = [
-            {"group": "출발 전", "items": ck_items(ck[:22], "jp", 1)},
-            {"group": "도착 후", "items": ck_items(ck[22:], "jp", 23)},
-        ]
+        # 1층 국가 공통 — 어느 구역을 가도 공통인 항목만. 구역 특화(화산·등산 특약·큐슈 레일패스·
+        # 이부타마·모래찜질·사쿠라지마 페리·아일랜드뷰·화산 정보 등)는 checklistRegions 로 보낸다.
+        region_ids = {it["id"] for items in JP_CK_REGION_ITEMS.values() for it in items}
+        dep = [it for it in ck_items(ck[:22], "jp", 1) if it["id"] not in region_ids]
+        arr = [it for it in ck_items(ck[22:], "jp", 23) if it["id"] not in region_ids]
+        data["checklist"] = [{"group": "출발 전", "items": dep}, {"group": "도착 후", "items": arr}]
+        data["checklistRegions"] = jp_checklist_regions_ko()
         data["sos"] = [{"number": n, "label": l, "note": nt} for n, l, nt in SOS_KO["jp"]]
         data["phrases"] = [{"local": p["local"], "say": p["say"], "meaning": PHRASE_KO["jp"][i]}
                            for i, p in enumerate(en["phrases"])]
         data["faq"] = [{"q": q, "a": a} for q, a in FAQ_KO["jp"]]
     else:
         data["checklist"] = en["checklist"]
+        data["checklistRegions"] = en.get("checklistRegions") or []
         data["sos"] = en["sos"]
         data["phrases"] = [{"local": p["local"], "say": p["say"], "meaning": p["en"]} for p in en["phrases"]]
         data["faq"] = en["faq"]
@@ -2214,7 +2369,10 @@ def build_jp(lang):
 def add_check_links(data):
     """a checklist line that tells you to buy an eSIM should open the shop."""
     ko = data["lang"] == "ko"
-    for g in data.get("checklist") or []:
+    groups = list(data.get("checklist") or [])
+    for reg in data.get("checklistRegions") or []:
+        groups.extend(reg.get("groups") or [])
+    for g in groups:
         for it in g.get("items") or []:
             hay = ((it.get("label") or "") + " " + (it.get("note") or "")).lower()
             if "esim" in hay or "이심" in hay:

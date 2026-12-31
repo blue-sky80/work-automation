@@ -147,6 +147,16 @@
           "label": "Passport valid for the whole stay"
         },
         {
+          "id": "c22",
+          "label": "Visit Japan Web registered — one QR for immigration and customs",
+          "note": "Recommended, not required. Opens two weeks before arrival; each person, children included, gets their own QR."
+        },
+        {
+          "id": "c21",
+          "label": "eSIM or Japan data SIM ready before you fly",
+          "note": "Ferry and bus timetables are online only; airport Wi-Fi asks for a code."
+        },
+        {
           "id": "c2",
           "label": "Cash for mountain buses and small baths (many are cash only)"
         },
@@ -159,83 +169,6 @@
           "label": "Credit card that works overseas, with the overseas fee checked"
         },
         {
-          "id": "c5",
-          "label": "Travel insurance covering volcanic activity and hiking"
-        },
-        {
-          "id": "c22",
-          "label": "Visit Japan Web registered — one QR for immigration and customs",
-          "note": "Recommended, not required. Opens two weeks before arrival; each person, children included, gets their own QR."
-        },
-        {
-          "id": "c21",
-          "label": "eSIM or Japan data SIM ready before you fly",
-          "note": "Ferry and bus timetables are online only; airport Wi-Fi asks for a code."
-        }
-      ]
-    },
-    {
-      "group": "Transport & bookings",
-      "items": [
-        {
-          "id": "c6",
-          "label": "Rental car booked if going to Sata, Ogawa Falls or Tanegashima"
-        },
-        {
-          "id": "c7",
-          "label": "Kyushu shinkansen or flight times confirmed"
-        },
-        {
-          "id": "c8",
-          "label": "Sand bath day chosen (12/14–12/18 closed at Saraku)"
-        },
-        {
-          "id": "c9",
-          "label": "Yakushima ferry and, in season, the Arakawa shuttle"
-        },
-        {
-          "id": "c10",
-          "label": "Sakurajima ferry timetable checked — no overnight sailings"
-        }
-      ]
-    },
-    {
-      "group": "Clothing & season",
-      "items": [
-        {
-          "id": "c11",
-          "label": "Warm coat: 8–13 °C on the coast, near freezing in Kirishima"
-        },
-        {
-          "id": "c12",
-          "label": "Socks for temples and the Goten (shoes come off)"
-        },
-        {
-          "id": "c13",
-          "label": "Shoes with grip for lava paths and crater trails"
-        },
-        {
-          "id": "c14",
-          "label": "Towel for foot baths and sand baths"
-        },
-        {
-          "id": "c15",
-          "label": "Gloves and hat for Kirishima and Ebino in December"
-        }
-      ]
-    },
-    {
-      "group": "On the ground",
-      "items": [
-        {
-          "id": "c16",
-          "label": "Volcanic alert level and crater restriction checked each morning"
-        },
-        {
-          "id": "c17",
-          "label": "Tide table for Chiringashima, Hirauchi and the sea caves"
-        },
-        {
           "id": "c18",
           "label": "Cash for the ¥100–¥300 cooperation fees at baths and trails"
         },
@@ -246,6 +179,56 @@
         {
           "id": "c20",
           "label": "Emergency numbers saved: 110 police, 119 ambulance, 118 coast guard"
+        }
+      ]
+    },
+    {
+      "group": "Transport & bookings",
+      "items": [
+        {
+          "id": "c7",
+          "label": "Kyushu shinkansen or flight times confirmed"
+        },
+        {
+          "id": "jp-ck-23-en",
+          "label": "Airport limousine bus stop 8, ¥1,500",
+          "note": "Chuo Station 38 min, Tenmonkan 46 min. No Suica; contactless accepted."
+        }
+      ]
+    },
+    {
+      "group": "Clothing & season",
+      "items": [
+        {
+          "id": "c11",
+          "label": "Warm coat: 8–13 °C on the coast, near freezing in the mountains"
+        },
+        {
+          "id": "c12",
+          "label": "Socks for temples and the Goten (shoes come off)"
+        },
+        {
+          "id": "c13",
+          "label": "Shoes with grip for walking days"
+        },
+        {
+          "id": "c14",
+          "label": "Towel for foot baths and sand baths"
+        },
+        {
+          "id": "jp-ck-18-en",
+          "label": "Basic first aid and personal medicine",
+          "note": "Painkillers, stomach medicine, plasters; prescriptions in their original box."
+        }
+      ]
+    },
+    {
+      "group": "On the ground",
+      "items": [
+        {
+          "id": "jp-ck-27-en",
+          "label": "Closures and opening days checked again",
+          "note": "Saraku closed 14–18 Dec, Tamatebako closed Thursdays, Ishin Furusato-kan closed until 22 Jan 2027."
         }
       ]
     }
@@ -30721,6 +30704,196 @@
       "note": "The official site says one irregular day off a week while maps and Tabelog list it as open daily — call ahead. Prices are tax-included as revised in February 2025.",
       "best": "A Kagoshima eel rice bowl",
       "booking": "Phone booking 099-258-2188"
+    }
+  ],
+  "checklistRegions": [
+    {
+      "key": "city",
+      "name": "Kagoshima city",
+      "match": {
+        "area": [
+          "city"
+        ]
+      },
+      "groups": [
+        {
+          "group": "Kagoshima city · regional checklist",
+          "items": [
+            {
+              "id": "jp-ck-06",
+              "label": "Kyushu Rail Pass type checked",
+              "note": "Only the All Kyushu pass covers Kagoshima; the Northern Kyushu pass does not reach Sakurajima or Ibusuki."
+            },
+            {
+              "id": "jp-ck-12",
+              "label": "Decide between Rapica, CUTE and City View 1-day passes",
+              "note": "For the city and Sakurajima in one day the CUTE 1-day pass (¥1,400) pays off."
+            },
+            {
+              "id": "jp-ck-29",
+              "label": "City View / CUTE 1-day pass with the Sakurajima ferry link",
+              "note": "City View covers the city loop and local buses; CUTE adds the Sakurajima ferry discount. Check the pass type at the ticket office before boarding."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sakura",
+      "name": "Sakurajima",
+      "match": {
+        "area": [
+          "sakura"
+        ]
+      },
+      "groups": [
+        {
+          "group": "Sakurajima · regional checklist",
+          "items": [
+            {
+              "id": "jp-ck-21",
+              "label": "Mask",
+              "note": "Ash blows on days when Sakurajima is active."
+            },
+            {
+              "id": "jp-ck-24",
+              "label": "Sakurajima ferry timetable checked",
+              "note": "4:00–23:30 (24-hour service ended 1 Oct 2025), ¥250 one way, 15 min."
+            },
+            {
+              "id": "jp-ck-25",
+              "label": "Island View 1-day pass (¥500)",
+              "note": "Buy it at the ticket office before boarding at Sakurajima port; it also gives ferry and facility discounts."
+            },
+            {
+              "id": "jp-ck-30",
+              "label": "Volcanic ash eye drops and eruption updates",
+              "note": "Ash falls during eruptions. Pack eye drops and a mask, and check the eruption information the day before."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "south",
+      "name": "South (Ibusuki & Chiran)",
+      "match": {
+        "area": [
+          "south"
+        ]
+      },
+      "groups": [
+        {
+          "group": "South · regional checklist",
+          "items": [
+            {
+              "id": "jp-ck-07",
+              "label": "Ibutama and Yakushima transport booked",
+              "note": "Ibutama is reserved-seat tram, tickets from 10:00 a month ahead. JAC has few seats."
+            },
+            {
+              "id": "jp-ck-20",
+              "label": "Sand-bath underwear and toiletries",
+              "note": "Saraku is entered in a yukata; rental innerwear costs extra."
+            },
+            {
+              "id": "jp-ck-31",
+              "label": "Large towel and spare underwear for the sand bath",
+              "note": "Bring your own big towel and spare underwear to save the rental fee."
+            },
+            {
+              "id": "c8",
+              "label": "Sand bath day chosen (12/14–12/18 closed at Saraku)"
+            },
+            {
+              "id": "c17",
+              "label": "Tide table for Chiringashima, Hirauchi and the sea caves"
+            },
+            {
+              "id": "c6",
+              "label": "Rental car booked if going to Sata, Ogawa Falls or Tanegashima"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "north",
+      "name": "North (Kirishima & Izumi)",
+      "match": {
+        "area": [
+          "north"
+        ]
+      },
+      "groups": [
+        {
+          "group": "North · regional checklist",
+          "items": [
+            {
+              "id": "c5",
+              "label": "Travel insurance covering volcanic activity and hiking"
+            },
+            {
+              "id": "c15",
+              "label": "Gloves and hat for Kirishima and Ebino in December"
+            },
+            {
+              "id": "c16",
+              "label": "Volcanic alert level and crater restriction checked each morning"
+            },
+            {
+              "id": "jp-ck-26",
+              "label": "Onsen bath tax and tattoo rules checked",
+              "note": "Kagoshima city ¥150, Ibusuki ¥100–150, Kirishima ¥80–150. Tattoos need checking ahead."
+            },
+            {
+              "id": "jp-ck-28",
+              "label": "Volcanic information checked (Sakurajima & Shinmoedake)",
+              "note": "A 2 km crater restriction is in force around Shinmoedake on the Kirishima / Ebino plateau."
+            },
+            {
+              "id": "jp-ck-32",
+              "label": "Mountain outerwear and hiking boots",
+              "note": "Kirishima and Ebino plateau are near 0 °C in December mornings. Windproof, waterproof jacket and boots with grip."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "island",
+      "name": "Islands (Yakushima & Tanegashima)",
+      "match": {
+        "area": [
+          "island"
+        ]
+      },
+      "groups": [
+        {
+          "group": "Islands · regional checklist",
+          "items": [
+            {
+              "id": "c9",
+              "label": "Yakushima ferry and, in season, the Arakawa shuttle"
+            },
+            {
+              "id": "jp-ck-33",
+              "label": "High-speed boat and ferry booked (Yakushima, Tanegashima)",
+              "note": "High-speed boats, ferries and flights from Kagoshima port and airport have few seats. Book from one month ahead."
+            },
+            {
+              "id": "jp-ck-34",
+              "label": "Yakushima Arakawa shuttle booked",
+              "note": "The Arakawa trail shuttle runs by season and weather. Check booking and operation before leaving."
+            },
+            {
+              "id": "jp-ck-35",
+              "label": "Rain poncho, hiking boots and motion-sickness tablets",
+              "note": "Yakushima is rainy with stairs and rocky paths. A poncho beats an umbrella; pack boots and seasickness tablets."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -173,7 +173,9 @@
       },
       check: {
         progress: "진행률", next: "다음 할 일", allDone: "모두 완료 — 여권과 결제 수단만 다시 확인하세요.",
-        reset: "체크 초기화", resetAsk: "체크를 모두 지울까요?", resetAsk2: "한 번 더 누르면 지웁니다", done: "완료"
+        reset: "체크 초기화", resetAsk: "체크를 모두 지울까요?", resetAsk2: "한 번 더 누르면 지웁니다", done: "완료",
+        regional: "지역 맞춤",
+        regionHint: "상단에서 지역을 선택하면 지역별 맞춤 체크리스트가 표시돼요"
       },
       planner: {
         modeTraveler: "여행자 코스", modeResident: "거주자·주말",
@@ -307,7 +309,8 @@
         /* 지도 안 상위 카테고리 필터 (2026-12-26) */
         groupLabel: "카테고리",
         groupEmpty: function (n) { return "이 지역에는 ‘" + n + "’ 장소가 없습니다."; },
-        groupEmptyHint: "다른 카테고리나 지역을 골라 보세요."
+        groupEmptyHint: "다른 카테고리나 지역을 골라 보세요.",
+        filterEmpty: "고른 필터에 맞는 장소가 이 지역에 없습니다.",
       },
       metro: {
         tabRoute: "🗺️ 동선 지도", tabMetro: "🚇 지하철 노선도", views: "동선 지도 보기",
@@ -550,7 +553,9 @@
       },
       check: {
         progress: "Progress", next: "Next", allDone: "All done — check your passport and payment once more.",
-        reset: "Reset ticks", resetAsk: "Clear every tick?", resetAsk2: "Tap again to clear", done: "done"
+        reset: "Reset ticks", resetAsk: "Clear every tick?", resetAsk2: "Tap again to clear", done: "done",
+        regional: "Regional",
+        regionHint: "Pick a region at the top to show its regional checklist here"
       },
       planner: {
         modeTraveler: "Traveller", modeResident: "Resident & weekends",
@@ -682,7 +687,8 @@
         /* top-group filter inside the map (2026-12-26) */
         groupLabel: "Category",
         groupEmpty: function (n) { return "No " + n + " places in this region."; },
-        groupEmptyHint: "Pick another category or region."
+        groupEmptyHint: "Pick another category or region.",
+        filterEmpty: "No places match these filters in this region.",
       },
       metro: {
         tabRoute: "🗺️ Route map", tabMetro: "🚇 Subway map", views: "Map view",
@@ -1609,19 +1615,24 @@
   /* The ticket list groups four ways and also reads A–Z. Each of the four group
      names is a header that stays closed until it is pressed, so the page no longer
      opens on a wall of every category, area, grade and rating at once. */
+  /* 보기 기준 머리줄 — 04 장소 목록과 06 동선 지도가 같은 벌을 쓴다(v2.15.0). */
+  function browseRowHtml(rowId) {
+    return '<div class="browse-row"' + (rowId ? ' id="' + rowId + '"' : "") + ' role="group" aria-label="' +
+      (LANG === "en" ? "How to list" : "보기 기준") + '">' +
+      BROWSE_GROUPS.map(function (k) {
+        return '<button type="button" class="bhead" data-view="' + k + '" data-group="' + k +
+          '" aria-pressed="false" aria-expanded="false"><span class="bl">' + T.places.views[k] +
+          '</span><span class="bv"></span><span class="caret" aria-hidden="true">▾</span></button>';
+      }).join("") +
+      '<button type="button" class="bhead bname" data-view="name" aria-pressed="false"><span class="bl">' +
+        T.places.views.name + "</span></button>" +
+      "</div>";
+  }
   function ticketsPanel() {
     return '<div class="grouptabs" id="groupChips" role="group" aria-label="' + esc(T.places.groupAria) + '"></div>' +
         '<div class="rguide" id="regionGuide" hidden></div>' +
         '<div class="browse" id="browse">' +
-        '<div class="browse-row" id="viewChips" role="group" aria-label="' + (LANG === "en" ? "How to list" : "보기 기준") + '">' +
-          BROWSE_GROUPS.map(function (k) {
-            return '<button type="button" class="bhead" data-view="' + k + '" data-group="' + k +
-              '" aria-pressed="false" aria-expanded="false"><span class="bl">' + T.places.views[k] +
-              '</span><span class="bv"></span><span class="caret" aria-hidden="true">▾</span></button>';
-          }).join("") +
-          '<button type="button" class="bhead bname" data-view="name" aria-pressed="false"><span class="bl">' +
-            T.places.views.name + "</span></button>" +
-        "</div>" +
+        browseRowHtml("viewChips") +
         '<p class="tiny browse-hint">' + esc(T.places.browseHint) + "</p>" +
         '<div class="browse-lists" id="filterHost"></div>' +
       "</div>" +
@@ -1796,8 +1807,8 @@
         if (bv) bv.textContent = groupValue(k) === T.places.all ? "" : groupValue(k);
       }
     });
-    var host = $("#filterHost");
-    if (!host) return;
+    var host = $("#filterHost"), mhost = $("#mpFilterHost");
+    if (!host && !mhost) return;
     var chip = function (attr, val, label, n, on) {
       return '<button type="button" class="chip' + (on ? " on" : "") + '" ' + attr + '="' + esc(val) +
         '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) +
@@ -1844,10 +1855,12 @@
         chips += chip("data-rate", "4", T.places.rate4, gpool.filter(function (p) { return (state.rating[p.id] || 0) >= 4; }).length, state.rateMin === 4);
         chips += chip("data-rate", "3", T.places.rate3, gpool.filter(function (p) { return (state.rating[p.id] || 0) >= 3; }).length, state.rateMin === 3);
       }
-      html += '<div class="blist" data-list="' + k + '"' + (state.openGroup === k ? "" : " hidden") +
+      html += '<div class="__L__" data-list="' + k + '"' + (state.openGroup === k ? "" : " hidden") +
         '><div class="chips">' + chips + "</div></div>";
     });
-    host.innerHTML = html;
+    /* 04 목록 쪽은 .blist, 06 지도 쪽은 .mblist — 같은 칩을 두 자리에 그린다(검사·스타일 구분) */
+    if (host) host.innerHTML = html.replace(/__L__/g, "blist");
+    if (mhost) mhost.innerHTML = html.replace(/__L__/g, "mblist");
   }
   /* ---------------------------------------------------------------- accordion list */
   /* 200곳이 넘는 목록을 한 번에 펼쳐 두면 찾기가 어렵다(2026-12-13 요청). 그래서
@@ -2605,30 +2618,109 @@
         '<span class="badge" id="ckScope"></span></div></section>' +
       '<div id="ckList"></div>';
   }
+  /* 02 체크리스트 2층 구조 (v2.15.0)
+     — 1층 «국가 공통»(D.checklist, 늘 표시) / 2층 «선택 지역 맞춤»(D.checklistRegions,
+     상단 지역 선택에 따라 표시). 행정구역 노드(또는 장소) 아래 장소들의 city/area 키로 정확히 맞춘다. */
+  function ckPlaceKeys(cc, nodeKey) {
+    var src = cc === D.meta.key ? D : kCountry(cc);
+    var out = { cities: [], areas: [] };
+    if (!src || !src.places) return out;
+    var isPlace = nodeKey.indexOf("p:") === 0;
+    var pid = isPlace ? nodeKey.slice(cc.length + 3) : "";
+    src.places.forEach(function (p) {
+      var hit;
+      if (isPlace) hit = p.id === pid;
+      else {
+        var a = p.admin;
+        if (!a) return;
+        var path = cc + "/" + a.regionKey + "/" + a.cityKey + "/" + a.districtKey;
+        hit = path === nodeKey || path.indexOf(nodeKey + "/") === 0;
+      }
+      if (!hit) return;
+      if (p.city && out.cities.indexOf(p.city) < 0) out.cities.push(p.city);
+      if (p.area && out.areas.indexOf(p.area) < 0) out.areas.push(p.area);
+    });
+    return out;
+  }
+  function ckRegionHit(r, ks) {
+    var m = r.match || {};
+    return (m.city || []).some(function (c) { return ks.cities.indexOf(c) >= 0; }) ||
+           (m.area || []).some(function (a) { return ks.areas.indexOf(a) >= 0; });
+  }
+  function selectedCkRegions() {
+    var regs = D.checklistRegions || [];
+    if (!regs.length) return [];
+    var out = [], seen = {};
+    var sel = state.region || [];
+    if (sel.length) {
+      sel.forEach(function (nodeKey) {
+        var cc = regionCc(nodeKey);
+        if (cc !== D.meta.key) return;
+        var ks = ckPlaceKeys(cc, nodeKey);
+        regs.forEach(function (r) {
+          if (seen[r.key] || !ckRegionHit(r, ks)) return;
+          seen[r.key] = 1; out.push(r);
+        });
+      });
+      return out;
+    }
+    /* 행정구역 선택이 없을 때 — 사용자가 상단 «지역» 칩으로 고른 도시가 저장돼 있으면 그 도시 기준.
+       아무것도 고르지 않았으면(첫 방문) 빈 목록 → 공통 항목과 선택 안내만 보여 준다. */
+    if (!lsGet("cities", "")) return [];
+    (state.cities || []).forEach(function (c) {
+      var ks = { cities: [c], areas: [] };
+      regs.forEach(function (r) {
+        if (seen[r.key] || !ckRegionHit(r, ks)) return;
+        seen[r.key] = 1; out.push(r);
+      });
+    });
+    return out;
+  }
+  function visibleCkGroups() {
+    var out = (D.checklist || []).slice();
+    selectedCkRegions().forEach(function (r) {
+      (r.groups || []).forEach(function (g) { out.push(g); });
+    });
+    return out;
+  }
+  function ckGroupHtml(g, reg) {
+    var done = g.items.filter(function (it) { return state.ck[it.id]; }).length;
+    return '<section class="ckgrp' + (reg ? " ck-region" : "") + '"' + (reg ? ' data-ck-region="' + esc(reg.key) + '"' : "") +
+      '><h4>' + (reg ? '<span class="ckr-h"><span class="ckr-badge">' + esc(T.check.regional) + "</span>" + esc(g.group) + "</span>" : esc(g.group)) +
+      "<small>" + done + " / " + g.items.length + "</small></h4>" +
+      g.items.map(function (it) {
+        /* 입국 매뉴얼 버튼은 v2.14.1에서 출발 전 준비 매뉴얼 1. 여권·입국 항목으로 옮겼다(여기 중복 버튼 없음) */
+        var links = (it.links || []).map(function (k) {
+          return '<a class="ck-link" href="' + esc(k.u) + '" target="_blank" rel="noopener sponsored">' + esc(k.l || "↗") + " ↗</a>";
+        }).join("");
+        return '<div class="ckitem"><label class="ck' + (state.ck[it.id] ? " done" : "") + '"><input type="checkbox" data-ck="' + esc(it.id) + '"' +
+          (state.ck[it.id] ? " checked" : "") + "><span><b>" + esc(it.label) + "</b>" +
+          (it.note ? "<small>" + esc(it.note) + "</small>" : "") + "</span></label>" +
+          (links ? '<div class="ck-links">' + links + "</div>" : "") + "</div>";
+      }).join("") + "</section>";
+  }
   function renderCheck() {
     var host = $("#ckList");
     if (!host) return;
-    host.innerHTML = esimCard() + (D.checklist || []).map(function (g) {
-      var done = g.items.filter(function (it) { return state.ck[it.id]; }).length;
-      return '<section class="ckgrp"><h4>' + esc(g.group) + "<small>" + done + " / " + g.items.length + "</small></h4>" +
-        g.items.map(function (it) {
-          /* 입국 매뉴얼 버튼은 v2.14.1에서 출발 전 준비 매뉴얼 1. 여권·입국 항목으로 옮겼다(여기 중복 버튼 없음) */
-          var links = (it.links || []).map(function (k) {
-            return '<a class="ck-link" href="' + esc(k.u) + '" target="_blank" rel="noopener sponsored">' + esc(k.l || "↗") + " ↗</a>";
-          }).join("");
-          return '<div class="ckitem"><label class="ck' + (state.ck[it.id] ? " done" : "") + '"><input type="checkbox" data-ck="' + esc(it.id) + '"' +
-            (state.ck[it.id] ? " checked" : "") + "><span><b>" + esc(it.label) + "</b>" +
-            (it.note ? "<small>" + esc(it.note) + "</small>" : "") + "</span></label>" +
-            (links ? '<div class="ck-links">' + links + "</div>" : "") + "</div>";
-        }).join("") + "</section>";
-    }).join("");
+    var regs = selectedCkRegions();
+    var parts = [esimCard()];
+    if (!regs.length && (D.checklistRegions || []).length) {
+      parts.push('<p class="ck-region-hint" id="ckRegionHint" role="note">' +
+        '<span class="ckr-ic" aria-hidden="true">📍</span>' + esc(T.check.regionHint) + "</p>");
+    }
+    (D.checklist || []).forEach(function (g) { parts.push(ckGroupHtml(g)); });
+    regs.forEach(function (r) {
+      (r.groups || []).forEach(function (g) { parts.push(ckGroupHtml(g, r)); });
+    });
+    host.innerHTML = parts.join("");
     paintCheckProgress();
   }
 
   function paintCheckProgress() {
-    var total = (D.checklist || []).reduce(function (a, g) { return a + g.items.length; }, 0);
+    var vis = visibleCkGroups();
+    var total = vis.reduce(function (a, g) { return a + g.items.length; }, 0);
     var done = 0, next = "";
-    (D.checklist || []).forEach(function (g) {
+    vis.forEach(function (g) {
       g.items.forEach(function (it) { if (state.ck[it.id]) done++; else if (!next) next = it.label; });
     });
     var pct = total ? Math.round(done / total * 100) : 0;
@@ -2636,11 +2728,14 @@
     if ($("#ckPct")) $("#ckPct").textContent = pct + "%";
     var scope = $("#ckScope");
     if (scope) {
-      scope.textContent = (LANG === "en" ? "Applied to " : "적용 지역 ") + state.cities.map(cityName).join("·");
+      var regs = selectedCkRegions();
+      scope.textContent = regs.length
+        ? (LANG === "en" ? "Common + " : "국가 공통 + ") + regs.map(function (r) { return r.name; }).join("·")
+        : (LANG === "en" ? "Country-wide" : "국가 공통");
     }
     if ($("#ckNext")) $("#ckNext").innerHTML = next ? T.check.next + " · <b>" + esc(next) + "</b>" : "<b>" + T.check.allDone + "</b>";
     $$(".ckgrp").forEach(function (grp, gi) {
-      var g = (D.checklist || [])[gi]; if (!g) return;
+      var g = vis[gi]; if (!g) return;
       var d = g.items.filter(function (it) { return state.ck[it.id]; }).length;
       var sm = grp.querySelector("h4 small"); if (sm) sm.textContent = d + " / " + g.items.length;
     });
@@ -4441,6 +4536,11 @@
           (state.mview === "metro" ? "true" : "false") + '">' + T.metro.tabMetro + "</button>" +
       "</div>" : "") +
       '<div id="mvRouteTop"><div class="chips grouptabs mapgroups" id="mpGroups" role="group" aria-label="' + esc(T.places.groupAria) + '"></div>' +
+      /* 01 장소 목록과 같은 필터 UI — 보기 기준(카테고리·지역·등급·계절·별점·이름순) + 세부 칩 */
+      '<div class="browse map-browse" id="mpBrowse">' + browseRowHtml("mpViewChips") +
+        '<p class="tiny browse-hint">' + esc(T.places.browseHint) + "</p>" +
+        '<div class="browse-lists" id="mpFilterHost"></div></div>' +
+      '<div class="metabar map-meta"><span id="mpSpotCount"></span></div>' +
       '<div class="chips" style="margin-bottom:8px">' +
         ["transit", "walk", "drive"].map(function (k) {
           return '<button type="button" class="chip" data-trans="' + k + '" aria-pressed="' + (state.trans === k) + '">' + T.map.trans[k] + "</button>";
@@ -4638,8 +4738,10 @@
     var stage = $("#mpStage");
     if (!stage) return;
     if (state.mapDay >= state.planDays.length) state.mapDay = -1;   /* 일수가 줄었다 */
-    /* 지역(위 지역 바)과 상위 카테고리(지도 안 선택)에 맞는 곳만 · 좌표 있는 곳은 빠짐없이 */
-    var list = state.places.filter(function (p) { return p.lat && p.lon && inGroup(p); });
+    /* 지역(위 지역 바)과 필터(상위 카테고리·세부 카테고리·지역·등급·계절·별점·검색)에 맞는 곳만 — 04 장소 목록과 같은 규칙 */
+    var list = state.places.filter(function (p) { return p.lat && p.lon && matches(p); });
+    var cnt = $("#mpSpotCount");
+    if (cnt) cnt.innerHTML = '<b>' + list.length + '</b> / ' + state.places.length + (LANG === "en" ? " places" : "곳");
     if (!list.length) {
       $$(".pin", stage).forEach(function (p) { p.remove(); });
       $$(".vpin", stage).forEach(function (p) { p.remove(); });
@@ -4649,7 +4751,10 @@
         em0.id = "mpEmpty"; em0.className = "mp-empty"; em0.setAttribute("role", "status");
         stage.appendChild(em0);
       }
-      em0.innerHTML = '<span class="emic" aria-hidden="true">🗺️</span><b>' + esc(T.map.groupEmpty(groupName(state.group))) +
+      var otherFlt = state.cat !== "all" || state.area !== "all" || state.grade !== "all" ||
+        state.season !== "all" || !!state.rateMin || !!(state.q && state.q.trim());
+      em0.innerHTML = '<span class="emic" aria-hidden="true">🗺️</span><b>' +
+        esc(otherFlt ? T.map.filterEmpty : T.map.groupEmpty(groupName(state.group))) +
         "</b><span>" + esc(T.map.groupEmptyHint) + "</span>";
       var ch0 = $("#mpChips"); if (ch0) ch0.innerHTML = "";
       renderLegs();
@@ -4673,6 +4778,20 @@
     else if (sel.length === 1) vb = padBounds(list.concat(sel));
     else if (!sel.length && vsel.length) vb = padBounds(list.concat(vsel));   /* 담은 곳 0곳 — 숙소·공항이 들어오게 */
     else vb = padBounds(list);
+    /* v2.15.0 — 정적 지도가 화면을 꽉 채우게: 고른 그림이 보이는 범위를 다 덮지 못하면(예: 새로 추가된
+       북쪽 핀 때문에 여백이 그림 밖으로 나가는 경우) 핀을 모두 감싸는 가장 좁은 그림을 고르고
+       보이는 범위를 그 그림 안쪽으로 맞춘다. 그러면 위·아래·좌·우 빈 회색 띠가 생기지 않는다. */
+    var needNodes = list.slice();
+    if (state.mapDay >= 0 && nodeSeq.length) needNodes = needNodes.concat(nodeSeq);
+    else { needNodes = needNodes.concat(sel); needNodes = needNodes.concat(vsel); }
+    var pool = mapImagePool();
+    var tight = pickImageCoveringNodes(pool, needNodes);
+    if (tight) {
+      /* 핀을 모두 감싸는 가장 좁은 그림 안으로 보이는 범위를 맞춘다 — 이미 범위가 그림 안이면 그대로 */
+      vb = { lat0: Math.max(vb.lat0, tight.lat0), lat1: Math.min(vb.lat1, tight.lat1),
+             lon0: Math.max(vb.lon0, tight.lon0), lon1: Math.min(vb.lon1, tight.lon1),
+             city: vb.city || null };
+    }
     var lat0 = vb.lat0, lat1 = vb.lat1, lon0 = vb.lon0, lon1 = vb.lon1;
     mpBounds = { lat0: lat0, lat1: lat1, lon0: lon0, lon1: lon1, city: vb.city || null };
     var W = 600, H = 420;
@@ -4755,15 +4874,25 @@
     }
     var chips = $("#mpChips");
     if (chips) {
-      /* 지도 밖에서 고르기 — 보기 기준과 상관없이 늘 이름순(가나다/abc) */
+      /* 지도 밖에서 고르기 — 선택된(동선에 담긴) 칩을 항상 맨 앞쪽에 동선 순서대로, 그 뒤에
+         미선택 칩을 기존 순서(가나다/abc)대로. 선택·해제 때마다 즉시 재정렬된다(v2.15.0). */
       var onRoute = planIds();            /* the same list the pins, legs and ticket tab use */
-      chips.innerHTML = state.places.filter(inGroup).slice().sort(function (a, b) {
+      var chipIdx = function (p) { return V2 ? onRoute.indexOf(p.id) : state.order.indexOf(p.id); };
+      var byName = function (a, b) {
         return sortName(a).localeCompare(sortName(b), LOCALE, { numeric: true, sensitivity: "base" }) ||
           String(a.local || "").localeCompare(String(b.local || ""));
-      }).map(function (p) {
-        var idx = V2 ? onRoute.indexOf(p.id) : state.order.indexOf(p.id);
+      };
+      var ordered = state.places.filter(matches).slice().sort(function (a, b) {
+        var ia = chipIdx(a), ib = chipIdx(b);
+        var oa = ia >= 0 ? 0 : 1, ob = ib >= 0 ? 0 : 1;
+        if (oa !== ob) return oa - ob;
+        if (oa === 0) return ia - ib;
+        return byName(a, b);
+      });
+      chips.innerHTML = ordered.map(function (p) {
+        var idx = chipIdx(p);
         var on = idx >= 0;
-        return '<button type="button" class="chip" data-pin-chip="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        return '<button type="button" class="chip' + (on ? " on" : "") + '" data-pin-chip="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           (on ? '<b class="ord">' + (idx + 1) + "</b> " : "") +
           (state.cities.length > 1 ? '<span class="tiny">' + esc(cityName(p.city)) + "</span> " : "") + esc(p.name) + "</button>";
       }).join("");
@@ -4897,41 +5026,52 @@
     paintWorld();
     placePins();
   }
-  function pickMapImage() {
-    if (!mpBounds) return null;
+  /* 그리는 그림 고르기 — 고른 도시들의 정적 지도 풀에서 이 화면(bounds)을 다 덮는 가장 좁은 그림,
+     없으면 가장 넓은 그림(국가 전체 지도 포함)을 돌려준다. 덮지 못하는 세부 그림을 억지로 깔아
+     빈 회색 띠가 생기던 문제를 막는다(v2.15.0). */
+  function mapImagePool() {
     var pool = [];
     D.cities.forEach(function (c) {
       if (state.cities.indexOf(c.key) < 0) return;
       (c.map && c.map.img || []).forEach(function (im) { pool.push(im); });
     });
-    if (!pool.length) return null;
-    if (mpBounds.city) {
-      var c = D.cities.filter(function (x) { return x.key === mpBounds.city; })[0];
-      var own = (c && c.map && c.map.img) || [];
-      if (own.length) {
-        /* the tightest picture of that city that still covers the view */
-        var best = null;
-        own.forEach(function (im) {
-          if (im.lon0 <= mpBounds.lon0 && im.lon1 >= mpBounds.lon1 && im.lat0 <= mpBounds.lat0 && im.lat1 >= mpBounds.lat1) {
-            var area = (im.lon1 - im.lon0) * (im.lat1 - im.lat0);
-            if (!best || area < best.__area) { best = im; best.__area = area; }
-          }
-        });
-        return best || own[own.length - 1];
-      }
-    }
-    var cover = null, widest = null, wideArea = 0;
+    return pool;
+  }
+  function smallestCovering(pool, b) {
+    if (!b || !pool.length) return null;
+    var cover = null;
     pool.forEach(function (im) {
-      var area = (im.lon1 - im.lon0) * (im.lat1 - im.lat0);
-      if (area > wideArea) { widest = im; wideArea = area; }
-      if (im.lon0 <= mpBounds.lon0 + 1e-6 && im.lon1 >= mpBounds.lon1 - 1e-6 &&
-          im.lat0 <= mpBounds.lat0 + 1e-6 && im.lat1 >= mpBounds.lat1 - 1e-6) {
+      if (im.lon0 <= b.lon0 + 1e-6 && im.lon1 >= b.lon1 - 1e-6 &&
+          im.lat0 <= b.lat0 + 1e-6 && im.lat1 >= b.lat1 - 1e-6) {
+        var area = (im.lon1 - im.lon0) * (im.lat1 - im.lat0);
         if (!cover || area < cover.__area) { cover = im; cover.__area = area; }
       }
     });
-    /* 어떤 그림도 이 화면을 다 덮지 못하면(가고시마 1000곳처럼 섬까지 넓어진 권역에서)
-       가장 넓은 그림을 제자리에 깔아 둔다 — 배경이 통째로 비는 것보다 낫다 */
-    return cover || widest;
+    return cover;
+  }
+  function widestOf(pool) {
+    var widest = null, wideArea = 0;
+    pool.forEach(function (im) {
+      var area = (im.lon1 - im.lon0) * (im.lat1 - im.lat0);
+      if (area > wideArea) { widest = im; wideArea = area; }
+    });
+    return widest;
+  }
+  /* 모든 노드(핀·공항·숙소)를 감싸는 가장 좁은 그림 — 보이는 범위를 그림 안쪽으로 맞출 때 쓴다 */
+  function pickImageCoveringNodes(pool, nodes) {
+    var best = null;
+    pool.forEach(function (im) {
+      if (!nodes.every(function (p) {
+        return p.lon >= im.lon0 && p.lon <= im.lon1 && p.lat >= im.lat0 && p.lat <= im.lat1;
+      })) return;
+      var area = (im.lon1 - im.lon0) * (im.lat1 - im.lat0);
+      if (!best || area < best.__area) { best = im; best.__area = area; }
+    });
+    return best;
+  }
+  function pickMapImage() {
+    var pool = mapImagePool();
+    return smallestCovering(pool, mpBounds) || widestOf(pool);
   }
   function imageRect(im, X, Y) {
     /* picture drawn in map space; mercator handled through Y of its own corners */
@@ -7940,14 +8080,14 @@
         }
         paintBrowse(); renderSpots(); renderMap(); return;
       }
-      if (t.hasAttribute("data-cat")) { state.cat = t.getAttribute("data-cat"); lsSet("cat", state.cat); paintBrowse(); renderSpots(); return; }
-      if (t.hasAttribute("data-area")) { state.area = t.getAttribute("data-area"); lsSet("area", state.area); paintBrowse(); renderSpots(); return; }
+      if (t.hasAttribute("data-cat")) { state.cat = t.getAttribute("data-cat"); lsSet("cat", state.cat); paintBrowse(); renderSpots(); renderMap(); return; }
+      if (t.hasAttribute("data-area")) { state.area = t.getAttribute("data-area"); lsSet("area", state.area); paintBrowse(); renderSpots(); renderMap(); return; }
       if (t.hasAttribute("data-rate")) {
         state.rateMin = parseInt(t.getAttribute("data-rate"), 10) || 0;
-        lsSet("rateMin", String(state.rateMin)); paintBrowse(); renderSpots(); return;
+        lsSet("rateMin", String(state.rateMin)); paintBrowse(); renderSpots(); renderMap(); return;
       }
-      if (t.hasAttribute("data-grade")) { state.grade = t.getAttribute("data-grade"); lsSet("grade", state.grade); paintBrowse(); renderSpots(); return; }
-      if (t.hasAttribute("data-season")) { state.season = t.getAttribute("data-season"); lsSet("season", state.season); paintBrowse(); renderSpots(); return; }
+      if (t.hasAttribute("data-grade")) { state.grade = t.getAttribute("data-grade"); lsSet("grade", state.grade); paintBrowse(); renderSpots(); renderMap(); return; }
+      if (t.hasAttribute("data-season")) { state.season = t.getAttribute("data-season"); lsSet("season", state.season); paintBrowse(); renderSpots(); renderMap(); return; }
       if (t.hasAttribute("data-sel")) {
         var sid = t.getAttribute("data-sel");
         if (V2) togglePlan(sid); else toggleSel(sid);
