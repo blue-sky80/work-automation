@@ -116,6 +116,9 @@
         expandAll: "모두 펼치기", collapseAll: "모두 접기",
         rate4: "★4 이상", rate3: "★3 이상",
         detailMap: "위치", mapOpen: "지도 앱에서 열기",
+        detailDir: "여기까지 길찾기",
+        detailDirMe: "📍 내 위치에서 출발합니다 — 누르면 지도 앱 길찾기가 열립니다.",
+        detailDirAuto: "출발지는 지도 앱이 지금 있는 곳으로 자동으로 잡습니다. 06 동선 지도에서 📍 내 위치를 누르면 내 위치에서 출발하는 길찾기로 바뀝니다.",
         count: function (n, m) { return nf(n) + " / " + nf(m) + "곳"; },
         empty: "조건에 맞는 곳이 없습니다. 필터를 풀거나 다른 단어로 찾아보세요.",
         addRoute: "＋ 동선에 담기", onRoute: "✓ 동선에 있음", rec: "👍 추천", recOn: "👍 추천함", detail: "상세",
@@ -309,6 +312,20 @@
         meUnavailable: "위치 정보를 받을 수 없습니다. 기기 위치 서비스가 켜져 있는지 확인해 주세요.",
         meFailed: "위치를 확인하지 못했습니다. 야외에서 다시 눌러 주세요.",
         meDone: function (d) { return d ? "내 위치 표시 · 오차 약 " + d + "m" : "내 위치를 표시했습니다."; },
+        /* 길찾기 모드(대중교통·도보·택시)와 내 위치 → 목적지 (v2.17.0) */
+        dir: { transit: "대중교통", walk: "도보", drive: "택시" },
+        dirAria: function (m, to) { return m + " 길찾기" + (to ? " — " + to : "") + " · 지도 앱에서 열기"; },
+        mrFrom: "내 위치 →",
+        mrDestAria: "목적지 고르기",
+        mrStraight: "직선거리",
+        mrEta: "어림 이동시간",
+        mrApprox: function (t) { return "약 " + t; },
+        mrEtaNote: "직선거리와 평균 속도(도보 4.6km/h · 차 24km/h · 대중교통 17km/h+대기 8분)로 낸 참고값입니다. 실제 노선·정류장·환승은 지도 앱에서 확인하세요.",
+        mrFarNote: "40km가 넘는 장거리라 이동시간 어림값은 접었습니다 — 이 수치는 직선거리입니다. 실제 경로는 지도 앱에서 확인하세요.",
+        mrNear: "가까운 역·정류장 안내",
+        mrMetro: "지하철·전차역",
+        mrFromDest: function (d) { return "목적지에서 " + d; },
+        mrNoTarget: "동선에 목적지를 담으면 내 위치에서 가는 길을 여기에 알려 줍니다.",
         /* 지도 안 상위 카테고리 필터 (2026-12-26) */
         groupLabel: "카테고리",
         groupEmpty: function (n) { return "이 지역에는 ‘" + n + "’ 장소가 없습니다."; },
@@ -499,6 +516,9 @@
         expandAll: "Expand all", collapseAll: "Collapse all",
         rate4: "★4 and up", rate3: "★3 and up",
         detailMap: "Where it is", mapOpen: "Open in maps",
+        detailDir: "Directions here",
+        detailDirMe: "📍 Starting from your location — opens directions in a map app.",
+        detailDirAuto: "The map app starts from your current location. Tap 📍 My location on the 06 route map and these links will start from your exact position.",
         count: function (n, m) { return nf(n) + " of " + nf(m) + " places"; },
         empty: "Nothing matches. Clear the filters or try another word.",
         addRoute: "＋ Add to route", onRoute: "✓ On your route", rec: "👍 Recommend", recOn: "👍 Recommended", detail: "Details",
@@ -690,6 +710,20 @@
         meUnavailable: "No location is available. Check that location services are turned on.",
         meFailed: "Could not get your location. Try again outdoors.",
         meDone: function (d) { return d ? "Your location · within about " + d + " m" : "Your location is shown."; },
+        /* directions modes (transit · walk · taxi) and my location → destination (v2.17.0) */
+        dir: { transit: "Transit", walk: "Walk", drive: "Taxi" },
+        dirAria: function (m, to) { return m + " directions" + (to ? " — " + to : "") + " · opens a map app"; },
+        mrFrom: "My location →",
+        mrDestAria: "Choose a destination",
+        mrStraight: "Straight line",
+        mrEta: "Rough travel time",
+        mrApprox: function (t) { return "~" + t; },
+        mrEtaNote: "A rough guide from the straight-line distance and average speeds (walk 4.6 km/h · car 24 km/h · transit 17 km/h + 8 min wait). Check real routes, stops and transfers in the map app.",
+        mrFarNote: "Over 40 km straight line, so no travel-time guess is shown — this figure is the straight-line distance. Check the map app for the real route.",
+        mrNear: "Nearest station / stop",
+        mrMetro: "Metro / tram stop",
+        mrFromDest: function (d) { return d + " from the destination"; },
+        mrNoTarget: "Add a destination to your route and the way from your location appears here.",
         /* top-group filter inside the map (2026-12-26) */
         groupLabel: "Category",
         groupEmpty: function (n) { return "No " + n + " places in this region."; },
@@ -2375,6 +2409,7 @@
       "</dl>" +
       (p.note ? "<h4>" + T.places.note + "</h4><p>" + esc(p.note) + "</p>" : "") +
       placeMapBlock(p) +
+      placeDirBlock(p) +
       nearBlock(p) +
       (opts.length ? "<h4>" + T.places.optTitle + '</h4><p class="tiny">' + T.places.optHint + "</p>" +
         opts.map(function (op) {
@@ -2442,6 +2477,54 @@
     }
     return "https://uri.amap.com/marker?position=" + p.lon + "," + p.lat +
       "&name=" + encodeURIComponent(p.name) + "&coordinate=gaode&callnative=0";
+  }
+
+  /* ------------------------------------------------------------ 길찾기 모드 (v2.17.0)
+     API 키·비용 없이 지도 앱의 공개 링크만으로 대중교통·도보·택시 길찾기를 연다.
+       중국(高德/Amap): https://uri.amap.com/navigation?from=lon,lat,이름&to=lon,lat,이름&mode=bus|walk|car
+         · from 을 비우면 앱이 지금 있는 곳을 출발지로 쓴다(공식 URI 규칙)
+         · 좌표·이름 인코딩은 mapLink·driveMapUrl 과 같은 규칙(lon,lat,지역어 이름)
+       일본(Google Maps): https://www.google.com/maps/dir/?api=1&origin=lat,lon&destination=lat,lon&travelmode=transit|walking|driving
+         · origin 을 비우면 앱이 지금 있는 곳을 출발지로 쓴다
+     출발지(a)가 없으면 목적지(b)만 넘겨 외부 앱이 현재 위치에서 출발하게 한다. */
+  var DIR_MODES = ["transit", "walk", "drive"];
+  var DIR_ICON = { transit: "🚇", walk: "🚶", drive: "🚕" };
+  function dirUrl(a, b, mode) {
+    if (!b || !hasCoords(b)) return "";
+    if (D.meta.key === "cn") {
+      var am = mode === "walk" ? "walk" : mode === "drive" ? "car" : "bus";
+      var u = "https://uri.amap.com/navigation?";
+      if (a && hasCoords(a)) u += "from=" + a.lon + "," + a.lat + "," + encodeURIComponent(a.name || "") + "&";
+      return u + "to=" + b.lon + "," + b.lat + "," + encodeURIComponent(b.name || "") + "&mode=" + am;
+    }
+    var tm = mode === "walk" ? "walking" : mode === "drive" ? "driving" : "transit";
+    var g = "https://www.google.com/maps/dir/?api=1";
+    if (a && hasCoords(a)) g += "&origin=" + a.lat + "," + a.lon;
+    return g + "&destination=" + b.lat + "," + b.lon + "&travelmode=" + tm;
+  }
+  /* 세 모드 칩 — 장소 세부 팝업과 내 위치 상자, 구간 줄이 같은 링크 규칙을 쓴다 */
+  function dirChipsHtml(a, b) {
+    if (!b || !hasCoords(b)) return "";
+    return DIR_MODES.map(function (k) {
+      return '<a class="dirchip" data-dir="' + k + '" href="' + esc(dirUrl(a, b, k)) + '" target="_blank" rel="noopener"' +
+        ' aria-label="' + esc(T.map.dirAria(T.map.dir[k], b.name || "")) + '">' +
+        '<i aria-hidden="true">' + DIR_ICON[k] + "</i>" + esc(T.map.dir[k]) + "</a>";
+    }).join("");
+  }
+  /* 두 곳 사이 구간의 세 모드 칩 — 도시 사이(항공·철도) 구간에는 두지 않는다 */
+  function hopDirRow(a, b) {
+    if (!a || !b || !hasCoords(a) || !hasCoords(b)) return "";
+    if (a.city && b.city && a.city !== b.city) return "";
+    return '<div class="hopdirs" data-hopdir="' + esc(a.id + "|" + b.id) + '"><span class="dirchips">' +
+      dirChipsHtml(a, b) + "</span></div>";
+  }
+  /* 장소 세부 팝업의 「여기까지 길찾기」 — 내 위치(GPS 를 잡았으면) 또는 지도 앱이 아는 현재 위치에서 출발 */
+  function placeDirBlock(p) {
+    if (!hasCoords(p)) return "";
+    var from = meNode();
+    return '<div class="dirbox" id="placeDir"><h4>' + esc(T.places.detailDir) + '</h4>' +
+      '<div class="dirchips" role="group" aria-label="' + esc(T.places.detailDir) + '">' + dirChipsHtml(from, p) + "</div>" +
+      '<p class="tiny dirhint">' + esc(from ? T.places.detailDirMe : T.places.detailDirAuto) + "</p></div>";
   }
   function closeDlg(d) {
     if (!d) return;
@@ -3509,7 +3592,8 @@
       '<span class="ln">' + esc(T.map.trans[l.mode]) + "</span>" +
       '<b class="lv">' + esc(distText(l.km)) + " · " + l.mins + " " + T.map.min + "</b>" +
       (fromId && toId ? legModeSelect(fromId, toId, l.mode, di) : "") + "</div>" +
-      (l.mode === "drive" ? driveRowHtml(nodeOf(fromId), nodeOf(toId)) : "");
+      (l.mode === "drive" ? driveRowHtml(nodeOf(fromId), nodeOf(toId)) : "") +
+      hopDirRow(nodeOf(fromId), nodeOf(toId));     /* 대중교통·도보·택시 길찾기 칩 (v2.17.0) */
   }
   /* a hop can be walked or driven even when the course is by transit */
   function legModeSelect(fromId, toId, mode, di) {
@@ -3531,14 +3615,7 @@
   var driveRouteCache = {};      /* legKey → { km, min, roads, geom } */
   var driveRouteBusy = {};
   var DRIVE_MS = 3500;
-  function driveMapUrl(a, b) {
-    if (D.meta.key === "cn") {
-      return "https://uri.amap.com/navigation?from=" + a.lon + "," + a.lat + "," + encodeURIComponent(a.name || "") +
-        "&to=" + b.lon + "," + b.lat + "," + encodeURIComponent(b.name || "") + "&mode=car";
-    }
-    return "https://www.google.com/maps/dir/?api=1&origin=" + a.lat + "," + a.lon +
-      "&destination=" + b.lat + "," + b.lon + "&travelmode=driving";
-  }
+  function driveMapUrl(a, b) { return dirUrl(a, b, "drive"); }   /* 택시·자동차 모드 = 기존 차량 노선 링크 */
   function driveInfoText(c) {
     var parts = [];
     if (c.roads && c.roads.length) parts.push(c.roads.slice(0, 3).join(" · "));
@@ -4701,6 +4778,7 @@
         '<button type="button" id="mpOut" aria-label="' + esc(T.map.zoomOut) + '">−</button></div>' +
       "</div>" +
       '<p class="mp-me-msg" id="mpMeMsg" role="status" aria-live="polite"></p>' +
+      '<div class="meroute" id="mpMeRoute" hidden></div>' +
       '<p class="mp-credit">' + esc(T.foot.line2) + "</p>" +
       (hasMetro ? '<p class="mp-credit">' + esc(T.metro.src) + "</p>" : "") + "</div>" +
       '<div id="mvSide"' + (state.mview === "metro" ? " hidden" : "") + '><h4 style="margin:0 0 5px;font-size:12.5px">' + T.map.chips + "</h4>" +
@@ -4754,10 +4832,131 @@
      WGS84 on 2026-12-10), so the browser's own coordinates go on the map as they
      are, with no datum shift. */
   var me = null;                  /* { lat, lon, acc } */
+  var meDestId = null;            /* 내 위치에서 갈 목적지 — 동선 번호 핀 중 고른 곳(없으면 1번) */
 
   function meMsg(t) {
     var el = $("#mpMeMsg");
     if (el) el.textContent = t || "";
+  }
+  /* ------------------------------------------------ my location → destination (v2.17.0)
+     내 위치를 잡았을 때 "지금 여기서 동선의 첫 목적지(또는 고른 목적지)까지"를 잰다.
+     동선 핀과 같은 번호·순서(일자별 보기면 그 날의 핀)를 쓰고, 담은 곳이 없으면 숙소·공항 같은
+     동선 노드를 쓴다. 거리는 직선거리(haversine), 시간은 앱이 구간마다 쓰는 legTime 어림식 그대로다. */
+  function meNode() {
+    if (!me || !isFinite(me.lat) || !isFinite(me.lon)) return null;
+    return { id: "__me__", virtual: true, name: T.map.me, lat: me.lat, lon: me.lon };
+  }
+  function meTargetList() {
+    var out = [], seen = {};
+    var push = function (n, no) {
+      if (!n || !hasCoords(n) || seen[n.id]) return;
+      seen[n.id] = 1;
+      out.push({ id: n.id, no: no || 0, node: n });
+    };
+    var ids = (V2 && state.mapDay >= 0 && state.planDays[state.mapDay]) ? state.planDays[state.mapDay] : routeIds();
+    (ids || []).forEach(function (id, i) { if (byId[id]) push(byId[id], i + 1); });
+    if (!out.length) routeNodes().forEach(function (n) { push(n, 0); });
+    return out;
+  }
+  function meTarget() {
+    var list = meTargetList();
+    if (!list.length) return null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === meDestId) return list[i];
+    return list[0];
+  }
+  function meTargetLabel(it) { return (it.no ? it.no + ". " : "") + (it.node.name || ""); }
+  function meRouteInfo() {
+    if (!me) return null;
+    var t = meTarget();
+    if (!t) return null;
+    return { target: t, km: haversine(me, t.node) };
+  }
+  function meRouteBounds() {
+    var pts = [{ lat: me.lat, lon: me.lon }];
+    var t = meTarget();
+    if (t) pts.push({ lat: t.node.lat, lon: t.node.lon });
+    var la0 = Math.min.apply(null, pts.map(function (p) { return p.lat; }));
+    var la1 = Math.max.apply(null, pts.map(function (p) { return p.lat; }));
+    var lo0 = Math.min.apply(null, pts.map(function (p) { return p.lon; }));
+    var lo1 = Math.max.apply(null, pts.map(function (p) { return p.lon; }));
+    /* 여백은 두 점 사이 간격의 25% 쯤 — padBounds 의 최소 0.02°(약 2km)는 1km 짝에 너무 넓어
+       도시 전체가 보이므로 여기서는 작게(0.004°, 약 400m) 둔다 */
+    var dLat = Math.max(0.004, (la1 - la0) * 0.25), dLon = Math.max(0.004, (lo1 - lo0) * 0.25);
+    return { lat0: la0 - dLat, lat1: la1 + dLat, lon0: lo0 - dLon, lon1: lo1 + dLon, city: null };
+  }
+  /* 점선 — 코스의 빨간 점선(stroke-dasharray 6 5)과 달리 파랑(#1f6feb) 촘촘한 점선으로 그린다 */
+  function meLineSvg(project) {
+    var info = meRouteInfo();
+    if (!info) return "";
+    var b = info.target.node;
+    if (haversine(me, b) * 1000 < 15) return "";      /* 이미 그 자리면 그을 선이 없다 */
+    var pts = project(me.lat, me.lon) + " " + project(b.lat, b.lon);
+    return '<polyline id="mpMeLineBg" points="' + pts + '" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>' +
+      '<polyline id="mpMeLine" class="meroute-line" data-dir="me" points="' + pts + '" fill="none" stroke="#1f6feb" stroke-width="2.6" stroke-dasharray="2 7" stroke-linecap="round" opacity=".95"/>';
+  }
+  /* 목적지 데이터에 적힌 가장 가까운 지하철·전차역 — 앱이 가진 노선도 데이터(METRO_DATA)를 그대로 쓴다.
+     그 도시의 노선 데이터가 없거나 800m 보다 멀면 아무것도 말하지 않는다(지어내지 않는다). */
+  function nearestMetroStop(p, maxM) {
+    if (!p || !hasCoords(p)) return null;
+    var d = metroData();
+    var city = d && d.cities ? d.cities[p.city] : null;
+    if (!city || !city.stops || !city.stops.length) return null;
+    var best = null, bd = Infinity;
+    city.stops.forEach(function (st) {
+      if (!st.ll) return;
+      var m = haversine(p, { lat: st.ll[0], lon: st.ll[1] }) * 1000;
+      if (m < bd) { bd = m; best = st; }
+    });
+    if (!best || bd > (maxM || 800)) return null;
+    var lines = (best.l || []).map(function (li) {
+      var ln = city.lines[li];
+      return (ln && ln.nm) ? ((LANG === "en" ? (ln.nm.en || ln.nm.ko) : ln.nm.ko) || "") : "";
+    }).filter(Boolean);
+    return { name: LANG === "en" ? (best.e || best.n) : (best.k || best.n), lines: lines, m: bd };
+  }
+  function paintMeRoute() {
+    var el = $("#mpMeRoute");
+    if (!el) return;
+    if (!me || state.mview === "metro") { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    var list = meTargetList(), t = meTarget();
+    if (!t) { el.innerHTML = '<p class="mer-note">' + esc(T.map.mrNoTarget) + "</p>"; return; }
+    var node = t.node, km = haversine(me, node), from = meNode();
+    var head = list.length > 1
+      ? '<select id="mpMeDest" class="mer-sel" aria-label="' + esc(T.map.mrDestAria) + '">' + list.map(function (it) {
+          return '<option value="' + esc(it.id) + '"' + (it.id === t.id ? " selected" : "") + ">" + esc(meTargetLabel(it)) + "</option>";
+        }).join("") + "</select>"
+      : "<b>" + esc(meTargetLabel(t)) + "</b>";
+    var eta;
+    if (km <= 40) {
+      eta = '<p class="mer-d"><span class="mer-k">' + esc(T.map.mrStraight) + "</span> <b>" + esc(distText(km)) + "</b> · " +
+        '<span class="mer-k">' + esc(T.map.mrEta) + "</span> " + DIR_MODES.map(function (k) {
+          return '<span class="mer-eta" data-eta="' + k + '">' + DIR_ICON[k] + " " + esc(T.map.mrApprox(HMath(legTime(km, k)))) + "</span>";
+        }).join(" · ") + "</p>" +
+        '<p class="mer-note">' + esc(T.map.mrEtaNote) + "</p>";
+    } else {
+      eta = '<p class="mer-d"><span class="mer-k">' + esc(T.map.mrStraight) + "</span> <b>" + esc(distText(km)) + "</b></p>" +
+        '<p class="mer-note">' + esc(T.map.mrFarNote) + "</p>";
+    }
+    var near = "";
+    if (node.access) near += '<p class="mer-n mer-near"><span class="mer-k">🚏 ' + esc(T.map.mrNear) + "</span> " + esc(node.access) + "</p>";
+    var st = nearestMetroStop(node, 800);
+    if (st) near += '<p class="mer-n mer-metro"><span class="mer-k">🚇 ' + esc(T.map.mrMetro) + "</span> " + esc(st.name) +
+      (st.lines.length ? " (" + esc(st.lines.join("·")) + ")" : "") + " · " + esc(T.map.mrFromDest(distText(st.m / 1000))) + "</p>";
+    el.innerHTML = '<p class="mer-h"><span aria-hidden="true">📍</span> ' + esc(T.map.mrFrom) + " " + head + "</p>" + eta + near +
+      '<div class="mer-links">' + dirChipsHtml(from, node) + "</div>";
+    var sel = $("#mpMeDest");
+    if (sel) sel.addEventListener("change", function () { meDestId = sel.value; fitMeRoute(); });
+  }
+  /* 목적지를 바꾸면 내 위치와 그 목적지가 함께 보이도록 다시 맞춘다 */
+  function fitMeRoute() {
+    if (!me) return;
+    var t = meTarget();
+    var d = t ? haversine(me, t.node) : 0;
+    mpViewport = (t && d > 0.05 && d <= 80) ? meRouteBounds() : locViewport(me.lat, me.lon);
+    mpView = { scale: 1, tx: 0, ty: 0 };
+    renderMap(true);
+    paintMeRoute();
   }
   /* zoom-15 box around one point: the drawn map (mini-app, blocked network) has
      fixed bounds, so going to a location means handing it new bounds */
@@ -4804,17 +5003,17 @@
   }
   function gotMe(lat, lon, acc) {
     me = { lat: lat, lon: lon, acc: acc || 0 };
-    if (mapLive()) {
-      var m = window.MPT.map, z = m.getZoom();
-      if (z < 14.5 || z > 16) z = 15;     /* a walkable scale, unless they are already there */
-      try { m.setView([lat, lon], z, { animate: false }); } catch (e) {}
-    } else {
-      mpViewport = locViewport(lat, lon);
-      mpView = { scale: 1, tx: 0, ty: 0 };
-      renderMap(true);
-    }
+    meDestId = null;                    /* 새 위치 — 목적지는 기본(1번)부터 */
+    var t = meTarget();
+    var d = t ? haversine(me, t.node) : 0;
+    /* 목적지가 350m 밖(같은 자리가 아니고) 80km 안이면 내 위치와 목적지가 함께 보이게 맞춘다.
+       같은 자리면 늘 하던 대로 내 위치를 가운데 두고 걸을 만한 줌(15)으로 둔다. */
+    mpViewport = (t && d > 0.35 && d <= 80) ? meRouteBounds() : locViewport(lat, lon);
+    mpView = { scale: 1, tx: 0, ty: 0 };
+    renderMap(true);
     placeMe();
     meMsg(T.map.meDone(acc ? Math.round(acc) : 0));
+    paintMeRoute();
   }
   function findMe() {
     var btn = $("#mpMeBtn");
@@ -4889,6 +5088,7 @@
       var ch0 = $("#mpChips"); if (ch0) ch0.innerHTML = "";
       renderLegs();
       paintGroupUI();
+      paintMeRoute();
       return;
     }
     var order = routeIds();
@@ -5034,6 +5234,7 @@
     paintWorld();
     paintGroupUI();
     placePins();
+    paintMeRoute();
   }
 
   /* real OSM tiles are on screen: Leaflet is loaded and a tile has arrived */
@@ -5070,8 +5271,13 @@
         var q = m.latLngToContainerPoint([lat, lon]);
         return q.x.toFixed(1) + "," + q.y.toFixed(1);
       });
+      /* 내 위치 → 목적지 점선(v2.17.0)은 코스 점선 뒤에 그린다 — 내 위치를 잡았을 때만 있다 */
+      var meLine = meLineSvg(function (lat, lon) {
+        var q = m.latLngToContainerPoint([lat, lon]);
+        return q.x.toFixed(1) + "," + q.y.toFixed(1);
+      });
       world.innerHTML = roads + (line ? '<polyline points="' + line + '" fill="none" stroke="#fff" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>' +
-        '<polyline points="' + line + '" fill="none" stroke="var(--red2)" stroke-width="2.8" stroke-dasharray="8 7" stroke-linecap="round" opacity=".95"/>' : "");
+        '<polyline points="' + line + '" fill="none" stroke="var(--red2)" stroke-width="2.8" stroke-dasharray="8 7" stroke-linecap="round" opacity=".95"/>' : "") + meLine;
       return;
     }
     var W = mpProj.W, H = mpProj.H, X = mpProj.X, Y = mpProj.Y;
@@ -5087,7 +5293,9 @@
     }
     /* 차량 노선도 도면 모드에서 같은 투영으로 그린다 */
     var drawnRoads = drivePolylines(function (lat, lon) { return X(lon) + "," + Y(lat); });
-    world.innerHTML = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="rgba(210,226,224,.55)"/>' + grid + drawnRoads + route;
+    /* 내 위치 → 목적지 점선(v2.17.0) — 같은 투영, 코스 점선과 다른 색·대시 */
+    var meLineDrawn = meLineSvg(function (lat, lon) { return X(lon) + "," + Y(lat); });
+    world.innerHTML = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="rgba(210,226,224,.55)"/>' + grid + drawnRoads + route + meLineDrawn;
     /* static picture: the region we are looking at, when one exists for it */
     var img = $("#mpImg");
     var pick = pickMapImage();
@@ -5252,6 +5460,7 @@
               : '<span class="legstat">' + legIcon(l.mode) + " " + l.mins + " " + T.map.min + " · " + esc(distText(l.km)) + "</span>" +
                 legModeSelect(a.node.id, b.node.id, l.mode, di)) + "</span></div>";
           if (!l.inter && l.mode === "drive") block += driveRowHtml(a.node, b.node);
+          if (!l.inter) block += hopDirRow(a.node, b.node);     /* 대중교통·도보·택시 길찾기 (v2.17.0) */
           use[l.mode] = 1;
         }
         if (!block) return;
@@ -5269,7 +5478,8 @@
             ? '<span class="legstat">' + legIcon(l2.mode) + " " + l2.mins + " " + T.map.min + " · " + esc(distText(l2.km)) + "</span>" +
               legModeSelect(stops[i - 1].id, stops[i].id, l2.mode)
             : '<span class="legstat">' + esc(distText(l2.km)) + " · " + l2.mins + " " + T.map.min + "</span>") + "</span></div>" +
-          (!l2.inter && l2.mode === "drive" ? driveRowHtml(stops[i - 1], stops[i]) : "");
+          (!l2.inter && l2.mode === "drive" ? driveRowHtml(stops[i - 1], stops[i]) : "") +
+          (!l2.inter ? hopDirRow(stops[i - 1], stops[i]) : "");
         modeUsed[l2.mode] = 1;
         rowsOut++;
       }
@@ -5285,7 +5495,8 @@
             ? '<span class="legstat inter">' + "🚄 " + esc(l3.from) + " → " + esc(l3.to) + "</span>"
             : '<span class="legstat">' + legIcon(l3.mode) + " " + l3.mins + " " + T.map.min + " · " + esc(distText(l3.km)) + "</span>" +
               legModeSelect(stops[j - 1].id, stops[j].id, l3.mode)) + "</span></div>" +
-          (!l3.inter && l3.mode === "drive" ? driveRowHtml(stops[j - 1], stops[j]) : "");
+          (!l3.inter && l3.mode === "drive" ? driveRowHtml(stops[j - 1], stops[j]) : "") +
+          (!l3.inter ? hopDirRow(stops[j - 1], stops[j]) : "");
         modeUsed[l3.mode] = 1;
         rowsOut++;
       }

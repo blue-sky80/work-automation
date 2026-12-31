@@ -569,6 +569,37 @@ html.map-live #mpSvg{position:absolute;inset:0;width:100%;height:100%;z-index:3;
 @media (prefers-reduced-motion:reduce){.me-pin .me-halo{animation:none;width:34px;height:34px;opacity:.35}}
 .mp-me-msg{margin:6px 0 0;font-size:11px;line-height:1.45;color:var(--ink2)}
 .mp-me-msg:empty{display:none}
+/* ---- 길찾기 모드(대중교통·도보·택시) 칩과 「내 위치 → 목적지」 상자 (v2.17.0) ---- */
+.dirchips{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%}
+a.dirchip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card2);color:var(--ink2);font-size:11.5px;line-height:1.5;text-decoration:none;white-space:nowrap}
+a.dirchip i{font-style:normal;font-size:12px;line-height:1}
+a.dirchip:hover,a.dirchip:focus-visible{border-color:var(--red);color:var(--red2);text-decoration:none}
+/* 장소 세부 팝업 — 지도 바로 아래 「여기까지 길찾기」 */
+.dirbox{margin:6px 0 0}
+.dirbox .dirchips{display:flex;margin:4px 0 0}
+.dirbox a.dirchip{padding:5px 12px;font-size:12.5px}
+.dirbox .dirhint{margin:5px 0 0;line-height:1.45}
+/* 구간 줄 아래 작은 칩 — 코스 플래너(.legrow 아래)와 동선 지도 구간 목록 */
+.hopdirs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px 22px;padding:0}
+.hopdirs a.dirchip{padding:1px 8px;font-size:10.5px;gap:3px}
+.hopdirs a.dirchip i{font-size:11px}
+#mpLegs .hopdirs{margin:-2px 0 7px 2px;padding:0 0 0 2px}
+/* 내 위치를 잡으면 지도 아래 상태 줄 밑에 서는 상자 */
+.meroute{margin:8px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);
+  font-size:11.5px;line-height:1.55;color:var(--ink2);overflow-wrap:anywhere}
+.meroute p{margin:0 0 3px}
+.meroute .mer-h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;font-size:12px;color:var(--ink)}
+.meroute .mer-h b{font-weight:700;color:var(--ink)}
+.meroute .mer-sel{max-width:100%;font:inherit;font-size:12px;font-weight:700;padding:2px 6px;border:1px solid var(--line);
+  border-radius:8px;background:var(--card);color:var(--ink)}
+.meroute .mer-k{color:var(--muted)}
+.meroute .mer-d b{font-family:var(--mono);color:var(--ink)}
+.meroute .mer-eta{white-space:nowrap}
+.meroute .mer-note{margin:2px 0 0;font-size:10.5px;color:var(--muted);line-height:1.45}
+.meroute .mer-links{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.meroute .mer-links a.dirchip{padding:4px 11px;font-size:12px}
+@media(max-width:520px){.meroute{padding:7px 9px}.meroute .mer-eta{font-size:11px}}
 
 /* ---------- map: route / subway sub-tabs ---------- */
 [hidden]{display:none!important}
