@@ -665,7 +665,7 @@
       "grade": 3,
       "price": 600,
       "hours": "9:00–17:00 (last entry 16:30)",
-      "closed": "Closed for renovation until 2027-01-22",
+      "closed": "Closed for renovation 2026-11-24 to 2027-01-22 · reopens 2027-01-23",
       "access": "8 min walk from Kagoshima-Chuo Station; City View bus, Ishin-furusato-kan-mae",
       "lat": 31.5856,
       "lon": 130.5477,
@@ -682,9 +682,9 @@
         "Covers the daily life of Satsuma domain people and Kagoshima's changes after the Restoration.",
         "The first-floor video and model displays keep children engaged."
       ],
-      "note": "Closed for works 2026-11-24 to 2027-01-22, with no ticket sales either — check the official reopening date before visiting.",
-      "best": "Closed for works 2026-11-24 to 2027-01-22 — leave it off this trip.",
-      "booking": "No online tickets are sold during the closure."
+      "note": "Closed for renovation 24 Nov 2026 – 22 Jan 2027; reopens Saturday 23 Jan 2027 with a new dialogue corner with the Meiji figures and renewed screens and sound. The opening weekend (23–24 Jan) has ceremonies. No ticket window during the closure.",
+      "best": "Closed for works until 22 Jan 2027; reopens 23 Jan 2027.",
+      "booking": "On-site tickets ¥600. Reopens 23 Jan 2027."
     },
     {
       "id": "amuran",
@@ -723,7 +723,7 @@
       "grade": 2,
       "price": 2000,
       "hours": "9:30–18:00 (last entry 17:00)",
-      "closed": "Early-December maintenance days; 12/15 and 12/22",
+      "closed": "First Monday of December for 4 days (2026: 12/7–12/10, plus 12/15 and 12/22) · open over New Year",
       "access": "City View bus, Suizokukan-mae (Sakurajima ferry terminal)",
       "lat": 31.5957,
       "lon": 130.5634,
@@ -741,9 +741,9 @@
         "Dolphin and seal shows run several times a day — check the timetable at the entrance first.",
         "Right beside the ferry terminal — handy before or after Sakurajima."
       ],
-      "note": "Temporary December closures: the first Monday for four days, 15 Dec and 22 Dec — avoid these dates.",
+      "note": "Closed the first Monday of December for four days (2026: 7–10 Dec, with extra days 15 and 22 Dec). Open through the New Year; no closures in January.",
       "best": "Opens 9:30. Check the dolphin show timetable at the gate and plan around it.",
-      "booking": "Tickets on site or on the official site. Avoid December closure days (first Monday for 4 days, 15 Dec, 22 Dec)."
+      "booking": "Tickets on site or on the official site. Avoid the first four days of December (from the first Monday)."
     },
     {
       "id": "tenmonkan",
@@ -893,7 +893,7 @@
         "A third-floor lookout over Kinko Bay and Kagoshima city.",
         "A bottle of ramune from the shop — the classic Sakurajima photo prop."
       ],
-      "note": "Entry may be restricted if a 2 km crater warning is issued. Last Island View bus leaves Sakurajima Port 16:30 (returns 17:25).",
+      "note": "As of 1 Jan 2027 Sakurajima stays at eruption alert level 3 (no entry within 2 km of the Minamidake and Showa craters). Last Island View bus leaves Sakurajima Port 16:30 (returns 17:25).",
       "best": "The crater is clearest in the morning. December wind is strong — warm clothing essential.",
       "booking": "Island View day pass 500 yen at Sakurajima Port ticket office. Restricted under a 2 km crater warning."
     },
@@ -1055,7 +1055,7 @@
       "grade": 1,
       "price": 1500,
       "hours": "8:30–21:00 (reception until 20:00)",
-      "closed": "Equipment maintenance 12/14–12/18",
+      "closed": "Closed for maintenance in July and December (2026: 12/14–12/18)",
       "access": "3 min by car or 5 min by bus from Ibusuki Station",
       "lat": 31.2518,
       "lon": 130.6362,
@@ -1073,9 +1073,9 @@
         "Shower off the sand in the large bath hall and soak in the onsen.",
         "Right by the shore — a beach walk follows."
       ],
-      "note": "08:30–21:00, last reception 20:00. Closed 14–18 Dec for equipment inspection.",
+      "note": "08:30–21:00, last reception 20:00. Maintenance closures in July and December (the December 2026 closure ended 18 Dec). Weekday sand-bath reception pauses 12:00–13:00. Special rates 29 Dec–3 Jan.",
       "best": "There is a wait after reception — go in the morning. Weekdays reception pauses 12:00–13:00.",
-      "booking": "No booking. Closed 14–18 Dec for equipment inspection. Special rates 29 Dec–3 Jan."
+      "booking": "No booking. Closed for maintenance in July and December (2026: 14–18 Dec). Special rates 29 Dec–3 Jan."
     },
     {
       "id": "tamatebako",
@@ -1563,7 +1563,7 @@
         "Lotus in the moat in summer; quiet in December, good for focusing on the exhibits."
       ],
       "note": "Last entry 17:30. In December it is dark after 17:00 — enter before 15:00. Special shows cost extra.",
-      "best": "Enter before 15:00. Closed Mondays and the 25th each month. 2026-12-01 to 2027-04-25 only floor 2 is under works; floors 1 and 3 are normal.",
+      "best": "Enter before 15:00. Closed Mondays and the 25th each month. 2026-12-01 to 2027-04-26 only floor 2 is under works; floors 1 and 3 are normal.",
       "booking": "On-site ticket 430 yen. Special exhibitions extra."
     },
     {
@@ -2861,7 +2861,7 @@
       "grade": 2,
       "price": 0,
       "hours": "24 hours",
-      "closed": "None",
+      "closed": "None · viewing platform approach closed 2027-01-05 to 02-18 (Qianxun Bridge works)",
       "access": "40 min by car from Yakushima airport",
       "lat": 30.2889,
       "lon": 130.4256,
@@ -2880,9 +2880,9 @@
         "Forest and valley — good on the drive toward Anbo.",
         "Water after rain — at its strongest."
       ],
-      "note": "Narrow mountain road and small car park. No path down to the waterfall.",
+      "note": "Narrow mountain road and small car park. No path down to the waterfall. The approach via Qianxun Bridge to the viewing platform is closed 5 Jan–18 Feb 2027 for works.",
       "best": "Daytime. 30–40 minutes.",
-      "booking": "None — free."
+      "booking": "None — free. Viewing platform unreachable 5 Jan–18 Feb 2027 (Qianxun Bridge closed)."
     },
     {
       "id": "yakusugimuseum",
@@ -3271,7 +3271,7 @@
       "grade": 1,
       "price": 22432,
       "hours": "Check-in 15:00, check-out 11:00; open-air onsen 13:00–11:00 next day",
-      "closed": "None",
+      "closed": "None · whole hotel closed 15–17 Feb 2027 (annual maintenance)",
       "access": "About 10 min by taxi from Kagoshima Chuo Station, on the 108 m hill above Shiroyama Park",
       "lat": 31.5947489,
       "lon": 130.547266,
@@ -3284,7 +3284,7 @@
         "sakurajima view"
       ],
       "view": [],
-      "note": "Breakfast buffet extra, 06:30–10:00 in seven seatings (choose a time at check-in). Parking 1,300 yen/night.",
+      "note": "Closed 15–17 February 2027 for the annual all-hotel maintenance. Breakfast buffet extra, 06:30–10:00 in seven seatings (choose a time at check-in). Parking 1,300 yen/night.",
       "best": "Check in before sunset — see Sakurajima's silhouette and city lights from the onsen.",
       "booking": "Official site or JTB / Rakuten Travel"
     },
@@ -3321,7 +3321,7 @@
       "grade": 2,
       "price": 7500,
       "hours": "Check-in 15:00 (last 26:00), check-out 10:00",
-      "closed": "None",
+      "closed": "None · whole hotel closed 2027-01-03 to 01-06 for annual inspection",
       "access": "Tenmonkan tram stop, 5 min on foot; about 5 min by car from Chuo Station",
       "lat": 31.5878367,
       "lon": 130.554537,
@@ -3334,7 +3334,7 @@
         "budget"
       ],
       "view": [],
-      "note": "Breakfast for two adds 3,740 yen (1,870 per person). By car, check affiliated parking.",
+      "note": "Closed to guests 3–6 January 2027 for annual equipment inspection (reopens 7 January). Breakfast for two adds 3,740 yen (1,870 per person). By car, check affiliated parking.",
       "best": "For a trip of eating and drinking — the evening ends inside Tenmonkan.",
       "booking": "Official site or JTB / Rakuten Travel"
     },
@@ -8411,7 +8411,7 @@
       "grade": 2,
       "price": 400,
       "hours": "9:00–17:00 (exhibition hall last entry 16:30)",
-      "closed": "Mondays (next day if a public holiday) · New Year holidays",
+      "closed": "Mondays (next day if a public holiday) · 12/30–1/1",
       "access": "15 min by car from Kokubu IC · 20 min by car from JR Kokubu Station",
       "lat": 31.711094,
       "lon": 130.802826,
@@ -8428,9 +8428,9 @@
         "Reconstructed Jomon house",
         "Hands-on yard"
       ],
-      "note": "Temporary closure in mid-February.",
+      "note": "The excavation preservation hall is partly closed for an air-conditioning upgrade (exhibition hall, hands-on hall, strata hall and restored village are open). Closed 30 Dec–1 Jan, back to normal from 2 Jan.",
       "best": "Closed Mondays; check the exhibition fee on site.",
-      "booking": "Temporary closure in mid-February."
+      "booking": "Closed 30 Dec–1 Jan; normal from 2 Jan. Preservation hall partly open."
     },
     {
       "id": "kg1-myoken",
@@ -10441,7 +10441,7 @@
         "Summer outdoor pool and waterslide",
         "Wide lawn"
       ],
-      "note": "Closed 30 Dec–2 Jan. Free entry.",
+      "note": "Closed 30 Dec–2 Jan. Free entry. Closed 30 Dec–2 Jan (normal from 3 Jan). 12–15 Jan the gym and park-golf course are shut for electrical works (tennis courts 17:00–19:00).",
       "best": "Free entry; the pool is summer-only.",
       "booking": "Closed 30 Dec–2 Jan. Free entry."
     },
@@ -10453,7 +10453,7 @@
       "grade": 2,
       "price": 390,
       "hours": "10:00~21:00",
-      "closed": "2nd Monday of each month (next day if a public holiday)",
+      "closed": "2nd Monday of each month (next day if a public holiday) · closed 2026-11-16 to 2027-01-22 for renovation works",
       "access": "About 45 min by car from Kagoshima-Chuo Station · about 10 min by car from JR Kiire Station",
       "lat": 31.378863,
       "lon": 130.545197,
@@ -10471,9 +10471,9 @@
         "Indoor onsen pool (adult 300 yen)",
         "Shop and restaurant"
       ],
-      "note": "Closed the second Monday each month. Adults 390 yen.",
+      "note": "The onsen building is closed 16 Nov 2026 – 22 Jan 2027 for equipment works (reopening to be announced); the plaza, pool and farm shop stay open. Otherwise closed the 2nd Monday. Adults ¥390.",
       "best": "Bring a towel; swimsuit and cap for the pool.",
-      "booking": "Closed the second Monday each month. Adults 390 yen."
+      "booking": "Closed 2026-11-16 to 2027-01-22 for works; closed the 2nd Monday. Adults ¥390."
     },
     {
       "id": "kg2-shintoso",
