@@ -106,6 +106,12 @@
         search: "장소·키워드 검색", clear: "지우기",
         views: { cat: "카테고리", area: "지역", grade: "등급", season: "계절", rate: "별점", name: "이름순" },
         all: "전체", free: "무료만",
+        /* v2.18.0 — 검색 범위 칩(전체 / 장소검색 (검색 단어)). 04·06·검색 팝업 맨 위 */
+        scopeLabel: "검색 범위", scopeAria: "검색 범위 — 전체 또는 장소검색",
+        scopeSearch: function (q) { return "장소검색 (" + q + ")"; },
+        scopeSearchEmpty: "장소검색 (검색어 없음)",
+        scopeOff: "검색어 미적용 — 전체를 보고 있습니다",
+        scopeEmptyHint: "장소를 검색할 단어를 입력하세요",
         /* 5대 상위 카테고리 (2026-12-26) — 명소·식당·카페·쇼핑·숙소·교통 */
         groupAria: "상위 카테고리", groupHint: "하나를 고르면 그 안의 세부 카테고리만 아래에 보입니다.",
         /* 계절 추천 — 2026-12-15 요청 */
@@ -383,9 +389,11 @@
         empty: "이름·지역·태그로 바로 찾습니다.",
         none: "맞는 곳이 없습니다. 다른 단어로 찾아보세요.",
         found: function (n) { return n + "곳이 맞습니다."; },
+        foundOff: function (n) { return "검색 결과 " + n + "곳 — 검색어 미적용 중(목록·지도에 적용 안 됨)"; },
         seeAll: function (n) { return "04 탭에서 " + n + "곳 보기"; },
         more: function (n) { return "외 " + nf(n) + "곳"; },
-        close: "닫기"
+        apply: "확인", close: "취소",
+        draftHint: "수정한 검색어는 「확인」을 누르면 이 내용으로 적용됩니다."
       },
       foot: {
         line1: "필드노트 · 여행·출장 허브 — 요금과 운영시간은 2026년 12월 현지 안내 기준 참고값입니다. 방문 전 공식 안내를 다시 확인하세요.",
@@ -506,6 +514,12 @@
         search: "Search places or keywords", clear: "Clear",
         views: { cat: "Category", area: "Area", grade: "Grade", season: "Season", rate: "Rating", name: "A–Z" },
         all: "All", free: "Free only",
+        /* v2.18.0 — search scope chips (All / Search (keyword)), top of tabs 04·06 and the search panel */
+        scopeLabel: "Search scope", scopeAria: "Search scope — all or search",
+        scopeSearch: function (q) { return "Search (" + q + ")"; },
+        scopeSearchEmpty: "Search (no keyword)",
+        scopeOff: "Keyword not applied — showing all",
+        scopeEmptyHint: "Type a keyword to search places",
         /* five top groups (2026-12-26) — attractions, food & cafe, shopping, stay, transit */
         groupAria: "Top category", groupHint: "Pick one to see only its sub-categories below.",
         /* best season — requested 2026-12-15 */
@@ -781,9 +795,11 @@
         empty: "Search by name, area or tag.",
         none: "Nothing matches. Try another word.",
         found: function (n) { return n + " matches."; },
+        foundOff: function (n) { return n + " matches — keyword not applied to lists or map"; },
         seeAll: function (n) { return "See all " + n + " in tab 04"; },
         more: function (n) { return n + " more"; },
-        close: "Close"
+        apply: "Apply", close: "Cancel",
+        draftHint: "Press Apply to use the edited keyword."
       },
       foot: {
         line1: "Field Note — travel & business hubs. Prices and hours are December 2026 references; check the official notice before you go.",
@@ -925,6 +941,11 @@
     state.openGroups = {};       /* which place groups the reader opened (tab 04) */
     state.grpSig = "";           /* the conditions those open groups belong to */
     state.q = lsGet("q", "");
+    /* v2.18.0 — 검색 범위: "search" = 입력한 검색어로 조회 결과를 좁힘, "all" = 검색어는 남겨 두고 전체 조회.
+       저장값이 없으면 예전처럼 검색어가 있을 때만 "search" 로 시작한다. */
+    state.qScope = lsGet("qScope", "");
+    if (state.qScope !== "all" && state.qScope !== "search") state.qScope = (state.q || "").trim() ? "search" : "all";
+    if (!(state.q || "").trim()) state.qScope = "all";
     state.trans = lsGet("trans", "transit");
     /* tab 06 has two views: the dotted route map and the subway map */
     state.mview = lsGet("mview", "route") === "metro" ? "metro" : "route";
@@ -1267,13 +1288,16 @@
       "</div></footer>" +
       '<div class="fabdock" id="fabDock">' +
         '<div class="qpanel" id="qPanel" role="search" hidden>' +
+          '<div class="qscope qscope-dock" id="qScopeDock" role="group" aria-label="' + esc(T.places.scopeAria) + '"></div>' +
           '<p class="qtitle">' + esc(T.dock.searchTitle) + '</p>' +
           '<div class="findbox"><span class="mag" aria-hidden="true">⌕</span>' +
             '<input type="search" id="search" autocomplete="off" placeholder="' + esc(T.places.search) + '" aria-label="' + esc(T.places.search) + '">' +
             '<button type="button" class="sx" id="searchClear" aria-label="' + esc(T.places.clear) + '">✕</button></div>' +
           '<div class="qres" id="qResults"></div>' +
           '<p class="tiny" id="qHint"></p>' +
+          '<p class="tiny qdraft" id="qDraftHint" hidden></p>' +
           '<div class="qfoot"><button type="button" class="btn sm primary" id="qGo"></button>' +
+            '<button type="button" class="btn sm primary" id="qApply">' + esc(T.dock.apply) + "</button>" +
             '<button type="button" class="btn sm" id="qClose">' + esc(T.dock.close) + "</button></div>" +
         "</div>" +
         '<div class="fabb">' +
@@ -1675,7 +1699,9 @@
       "</div>";
   }
   function ticketsPanel() {
-    return '<div class="grouptabs" id="groupChips" role="group" aria-label="' + esc(T.places.groupAria) + '"></div>' +
+    /* v2.18.0 — 검색 범위 칩은 검색·필터 영역 맨 위(상위 카테고리 칩 위) */
+    return '<div class="qscope" id="qScope04" role="group" aria-label="' + esc(T.places.scopeAria) + '"></div>' +
+        '<div class="grouptabs" id="groupChips" role="group" aria-label="' + esc(T.places.groupAria) + '"></div>' +
         '<div class="rguide" id="regionGuide" hidden></div>' +
         '<div class="browse" id="browse">' +
         browseRowHtml("viewChips") +
@@ -1705,16 +1731,64 @@
     if (state.season === "year") return arr.indexOf("all") >= 0;
     return arr.indexOf(state.season) >= 0;
   }
-  function matches(p) {
+  /* v2.18.0 — 검색 범위가 "장소검색"일 때만 검색어가 결과에 적용된다.
+     "전체"를 고른 동안에는 입력한 검색어가 남아 있어도 목록·지도에 적용하지 않는다. */
+  function scopeQ() { return state.qScope === "search" ? (state.q || "").trim() : ""; }
+  function qMatch(p, q) {
+    var hay = [p.name, p.local, p.desc, p.tip, p.area, p.cat, (p.tags || []).join(" "), p.priceNote].join(" ").toLowerCase();
+    return String(q || "").toLowerCase().split(/\s+/).filter(Boolean).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  /* 검색어를 빼고 나머지 조건(상위·세부 카테고리·지역·등급·계절·별점)만 본다 — 검색 범위 칩 건수용 */
+  function filterMatch(p) {
     if (!inGroup(p)) return false;
     if (state.cat !== "all" && p.cat !== state.cat) return false;
     if (state.area !== "all" && p.area !== state.area) return false;
     if (state.grade !== "all" && String(p.grade) !== state.grade) return false;
     if (!seasonOk(p)) return false;
     if (state.rateMin && (state.rating[p.id] || 0) < state.rateMin) return false;
-    if (!state.q) return true;
-    var hay = [p.name, p.local, p.desc, p.tip, p.area, p.cat, (p.tags || []).join(" "), p.priceNote].join(" ").toLowerCase();
-    return state.q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+    return true;
+  }
+  function matches(p) {
+    if (!filterMatch(p)) return false;
+    var q = scopeQ();
+    if (!q) return true;
+    return qMatch(p, q);
+  }
+  /* 검색 범위 줄 — 04 티켓·체험 고르기, 06 동선 지도, 검색 팝업 맨 위에 같은 벌을 그린다 */
+  function qScopeHtml() {
+    var q = (state.q || "").trim();
+    var on = !!q && state.qScope === "search";
+    var pool = (state.places || []).filter(filterMatch);
+    var hits = q ? pool.filter(function (p) { return qMatch(p, q); }).length : 0;
+    var html = '<span class="qslabel">' + esc(T.places.scopeLabel) + "</span>" +
+      '<button type="button" class="chip qchip" data-qscope="all" aria-pressed="' + (!on ? "true" : "false") + '">' +
+        esc(T.places.all) + ' <i class="cn">' + nf(pool.length) + "</i></button>";
+    if (q) {
+      html += '<button type="button" class="chip qchip" data-qscope="search" aria-pressed="' + (on ? "true" : "false") +
+        '" title="' + esc(T.places.scopeSearch(q)) + '"><span class="qsl">' + esc(T.places.scopeSearch(q)) +
+        '</span><i class="cn">' + nf(hits) + "</i></button>";
+    } else {
+      html += '<button type="button" class="chip qchip sc-empty" data-qscope="search" data-empty="1" aria-pressed="false" title="' +
+        esc(T.places.scopeEmptyHint) + '"><span class="qsl">' + esc(T.places.scopeSearchEmpty) + "</span></button>";
+    }
+    if (q && !on) html += '<span class="qnote tiny" role="status">' + esc(T.places.scopeOff) + "</span>";
+    return html;
+  }
+  function paintQScope() {
+    var q = (state.q || "").trim();
+    var off = !!q && state.qScope !== "search";
+    ["#qScope04", "#qScopeMap", "#qScopeDock"].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      var sig = q + "|" + state.qScope + "|" + (state.places || []).length + "|" + state.group + "|" + state.cat + "|" + state.area + "|" + state.grade + "|" + state.season + "|" + state.rateMin + "|" + Object.keys(state.rating || {}).length;
+      if (el.__sig === sig) return;
+      el.__sig = sig;
+      el.innerHTML = qScopeHtml();
+      el.classList.toggle("off", off);
+    });
+    /* "전체"(검색어 미적용) 상태면 검색창을 살짝 흐리게 — 지워지지 않고 남아 있음을 보여 준다 */
+    var fb = $(".qpanel .findbox");
+    if (fb) fb.classList.toggle("q-off", off);
   }
   /* the name the reader sees, in the language of the page: Korean sorts by 가나다,
      English by abc, and a Chinese-only record falls back to its local name */
@@ -1937,7 +2011,7 @@
   /* 검색어·필터·보기가 바뀌면 그 전에 접고 펼친 기억은 버린다 — 새 결과는
      바로 보여야 하고, 같은 목록을 다시 그릴 때(동선 담기·별점)만 기억을 쓴다 */
   function groupSig() {
-    return [state.view, state.q || "", state.group, state.cat, state.area, state.grade, state.season, state.rateMin].join("|");
+    return [state.view, scopeQ(), state.group, state.cat, state.area, state.grade, state.season, state.rateMin].join("|");
   }
   function openGroupsRemembered(k) {
     return Object.prototype.hasOwnProperty.call(state.openGroups, k) ? state.openGroups[k] : null;
@@ -1968,7 +2042,7 @@
         if (!byKey[k]) { byKey[k] = []; keys.push(k); }
         byKey[k].push(p);
       });
-      var forceOpen = !!(state.q && state.q.trim()) || state.group !== "all" || state.cat !== "all" ||
+      var forceOpen = !!scopeQ() || state.group !== "all" || state.cat !== "all" ||
         state.area !== "all" || state.grade !== "all" || state.season !== "all" || !!state.rateMin;
       keys.forEach(function (k) {
         var remembered = openGroupsRemembered(k);
@@ -1993,6 +2067,7 @@
       });
     });
     paintGroupButtons(grouped);
+    paintQScope();
     $("#spotCount").textContent = T.places.count(list.length, state.places.length);
     paintSelBar();
     /* 평균 별점 배지(장소별 별점·후기 API) — fn-ratings.js 가 없으면 그냥 넘어간다 */
@@ -2026,7 +2101,9 @@
     if (!q) { res.innerHTML = ""; if (hint) hint.textContent = T.dock.empty; return; }
     if (!rows.length) { res.innerHTML = ""; if (hint) hint.textContent = T.dock.none; return; }
     var top = rows.slice(0, 6);
-    res.innerHTML = '<p class="tiny qcount">' + esc(T.dock.found(rows.length)) + "</p>" +
+    var applied = state.qScope === "search";
+    res.innerHTML = '<p class="tiny qcount' + (applied ? "" : " qcnt-off") + '">' +
+      esc(applied ? T.dock.found(rows.length) : T.dock.foundOff(rows.length)) + "</p>" +
       top.map(function (p) {
         return '<button type="button" class="qrow" data-open="' + esc(p.id) + '"><span class="qn">' + esc(p.name) +
           '</span><small>' + esc(catName(p.cat)) + " · " + esc(areaName(p.area)) + "</small></button>";
@@ -2034,15 +2111,73 @@
       (rows.length > top.length ? '<p class="tiny qmore">' + esc(T.dock.more(rows.length - top.length)) + "</p>" : "");
     if (hint) hint.textContent = "";
   }
-  function toggleSearch(force) {
+  /* v2.18.0 — 검색 팝업의 두 모드 (확정 규칙)
+     live  : 🔎 전역 장소 검색으로 연 보통 팝업 — 입력하는 동안 바로 미리 보여 주고,
+             「확인」은 저장·적용, 「취소」는 연 때의 검색어·범위로 되돌린다.
+     scope : 「장소검색 (단어)」 칩으로 연 팝업 — 이전 검색어가 이미 재적용된 채 열리고, 입력은 초안다.
+             「확인」을 눌러야 그 내용으로 적용되고, 「취소」/× 로 닫으면 재적용된 이전 검색어가 그대로 남는다. */
+  var SEARCH = { mode: "live", baseQ: null, baseScope: null };
+  function paintDraftHint() {
+    var p = $("#qPanel"), h = $("#qDraftHint"), inp = $("#search");
+    if (!h) return;
+    var open = !!(p && !p.hidden);
+    var draft = inp ? inp.value.trim() : "";
+    var diff = !!(open && SEARCH.mode === "scope" && draft !== (state.q || "").trim());
+    h.hidden = !diff;
+    h.textContent = diff ? T.dock.draftHint : "";
+    var ap = $("#qApply");
+    if (ap) ap.classList.toggle("attn", diff);
+    if (p) p.setAttribute("data-mode", SEARCH.mode);
+  }
+  function applySearch() {
+    var inp = $("#search");
+    var v = inp ? inp.value.trim() : "";
+    state.q = v;
+    state.qScope = v ? "search" : "all";
+    lsSet("q", state.q); lsSet("qScope", state.qScope);
+    SEARCH.baseQ = state.q; SEARCH.baseScope = state.qScope;
+    toggleSearch(false);
+    paintSearch(); paintQScope(); renderSpots(); renderMap(true);
+  }
+  function cancelSearch() {
+    var p = $("#qPanel");
+    if (p && !p.hidden && SEARCH.baseQ !== null && SEARCH.baseQ !== undefined) {
+      state.q = SEARCH.baseQ;
+      state.qScope = SEARCH.baseScope || "all";
+      if ($("#search")) $("#search").value = state.q;
+    }
+    toggleSearch(false);
+    paintSearch(); paintQScope(); renderSpots(); renderMap(true);
+  }
+  function toggleSearch(force, opts) {
     var p = $("#qPanel"), b = $("#fabSearch");
     if (!p) return;
     var open = typeof force === "boolean" ? force : p.hidden;
-    p.hidden = !open;
-    if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) {
-      paintSearch();
-      if ($("#search")) $("#search").focus();
+    if (!open) {
+      p.hidden = true;
+      if (b) b.setAttribute("aria-expanded", "false");
+      paintDraftHint();
+      return;
+    }
+    var wasHidden = p.hidden;
+    if (wasHidden) {
+      SEARCH.baseQ = state.q || "";
+      SEARCH.baseScope = state.qScope;
+      SEARCH.mode = (opts && opts.mode === "scope") ? "scope" : "live";
+    } else if (opts && opts.mode) {
+      SEARCH.mode = opts.mode;
+      SEARCH.baseQ = state.q || "";
+      SEARCH.baseScope = state.qScope;
+    }
+    p.setAttribute("data-mode", SEARCH.mode);
+    var inp = $("#search");
+    if (inp && (wasHidden || (opts && opts.mode))) inp.value = state.q || "";
+    p.hidden = false;
+    if (b) b.setAttribute("aria-expanded", "true");
+    paintSearch(); paintQScope(); paintDraftHint();
+    if (inp) {
+      inp.focus();
+      try { inp.select(); } catch (e) {}
     }
   }
 
@@ -4742,7 +4877,8 @@
         '<button type="button" class="mtab' + (state.mview === "metro" ? " on" : "") + '" data-mview="metro" role="tab" aria-selected="' +
           (state.mview === "metro" ? "true" : "false") + '">' + T.metro.tabMetro + "</button>" +
       "</div>" : "") +
-      '<div id="mvRouteTop"><div class="chips grouptabs mapgroups" id="mpGroups" role="group" aria-label="' + esc(T.places.groupAria) + '"></div>' +
+      '<div id="mvRouteTop"><div class="qscope" id="qScopeMap" role="group" aria-label="' + esc(T.places.scopeAria) + '"></div>' +
+      '<div class="chips grouptabs mapgroups" id="mpGroups" role="group" aria-label="' + esc(T.places.groupAria) + '"></div>' +
       /* 01 장소 목록과 같은 필터 UI — 보기 기준(카테고리·지역·등급·계절·별점·이름순) + 세부 칩 */
       '<div class="browse map-browse" id="mpBrowse">' + browseRowHtml("mpViewChips") +
         '<p class="tiny browse-hint">' + esc(T.places.browseHint) + "</p>" +
@@ -5066,6 +5202,7 @@
     if (state.mview === "metro") { renderMetro(force); return; }
     var stage = $("#mpStage");
     if (!stage) return;
+    paintQScope();
     if (state.mapDay >= state.planDays.length) state.mapDay = -1;   /* 일수가 줄었다 */
     /* 지역(위 지역 바)과 필터(상위 카테고리·세부 카테고리·지역·등급·계절·별점·검색)에 맞는 곳만 — 04 장소 목록과 같은 규칙 */
     var list = state.places.filter(function (p) { return p.lat && p.lon && matches(p); });
@@ -5081,7 +5218,7 @@
         stage.appendChild(em0);
       }
       var otherFlt = state.cat !== "all" || state.area !== "all" || state.grade !== "all" ||
-        state.season !== "all" || !!state.rateMin || !!(state.q && state.q.trim());
+        state.season !== "all" || !!state.rateMin || !!scopeQ();
       em0.innerHTML = '<span class="emic" aria-hidden="true">🗺️</span><b>' +
         esc(otherFlt ? T.map.filterEmpty : T.map.groupEmpty(groupName(state.group))) +
         "</b><span>" + esc(T.map.groupEmptyHint) + "</span>";
@@ -8135,19 +8272,49 @@
     if (search) {
       search.value = state.q || "";
       search.addEventListener("input", function () {
-        state.q = this.value.trim(); lsSet("q", state.q);
-        paintSearch(); renderSpots();
+        var v = this.value.trim();
+        /* 장소검색 칩으로 연 팝업 — 입력은 초안이고 「확인」을 눌러야 적용된다 */
+        if (SEARCH.mode === "scope" && $("#qPanel") && !$("#qPanel").hidden) { paintDraftHint(); return; }
+        /* 보통 팝업 — 입력하는 동안 바로 미리 보기 (저장은 「확인」 때) */
+        state.q = v;
+        var sc = v ? "search" : "all";
+        if (state.qScope !== sc) state.qScope = sc;
+        paintSearch(); paintQScope(); renderSpots(); renderMap(true); paintDraftHint();
+      });
+      search.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); applySearch(); }
       });
     }
     var sc = $("#searchClear");
     if (sc) sc.addEventListener("click", function () {
+      var p = $("#qPanel");
+      if (p && !p.hidden && SEARCH.mode === "scope") {
+        /* 수정 중인 초안 지우기 — 적용 중인 검색어는 그대로 */
+        if ($("#search")) { $("#search").value = ""; $("#search").focus(); }
+        paintDraftHint();
+        return;
+      }
       state.q = ""; if ($("#search")) $("#search").value = "";
-      lsSet("q", ""); paintSearch(); renderSpots();
+      state.qScope = "all";
+      paintSearch(); paintQScope(); renderSpots(); renderMap(true); paintDraftHint();
       if ($("#search")) $("#search").focus();
     });
-    var fabS = $("#fabSearch"); if (fabS) fabS.addEventListener("click", function () { toggleSearch(); });
-    var qc = $("#qClose"); if (qc) qc.addEventListener("click", function () { toggleSearch(false); });
-    var qg = $("#qGo"); if (qg) qg.addEventListener("click", function () { toggleSearch(false); goTab(4); });
+    var fabS = $("#fabSearch");
+    if (fabS) fabS.addEventListener("click", function () {
+      var p = $("#qPanel");
+      if (p && !p.hidden) cancelSearch(); else toggleSearch(true, { mode: "live" });
+    });
+    var qc = $("#qClose"); if (qc) qc.addEventListener("click", function () { cancelSearch(); });
+    var qa = $("#qApply"); if (qa) qa.addEventListener("click", function () { applySearch(); });
+    var qg = $("#qGo"); if (qg) qg.addEventListener("click", function () {
+      /* 「04 탭에서 N곳 보기」는 그 검색어로 좁힌 결과를 바로 보여 준다 */
+      if ((state.q || "").trim()) {
+        state.qScope = "search"; lsSet("q", state.q); lsSet("qScope", "search");
+        paintQScope(); renderSpots(); renderMap(true);
+      }
+      SEARCH.baseQ = state.q || ""; SEARCH.baseScope = state.qScope;
+      toggleSearch(false); goTab(4);
+    });
     var reset = $("#ckReset");
     if (reset) reset.addEventListener("click", function () {
       if (reset.getAttribute("data-armed") === "1") {
@@ -8370,8 +8537,35 @@
       /* 지역 가이드 칩 펼치기/접기 */
       var rg = e.target.closest ? e.target.closest("[data-rg-toggle]") : null;
       if (rg) { REGION.guideOpen = !REGION.guideOpen; paintRegionGuide(); if (e.preventDefault) e.preventDefault(); return; }
-      var t = e.target.closest ? e.target.closest("[data-entry-manual],[data-manual],[data-book],[data-grp],[data-topgroup],[data-mgroup],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all]") : null;
+      var t = e.target.closest ? e.target.closest("[data-entry-manual],[data-manual],[data-book],[data-grp],[data-topgroup],[data-mgroup],[data-view],[data-cat],[data-area],[data-rate],[data-grade],[data-season],[data-sel],[data-recsel],[data-rec],[data-open],[data-star],[data-close],[data-plan-x],[data-plan-up],[data-plan-down],[data-plan-start],[data-course],[data-mode],[data-gcat],[data-pin-chip],[data-trans],[data-amt],[data-ck],[data-period],[data-mview],[data-mcity],[data-mline],[data-st],[data-mclose],[data-msadd],[data-fb-open],[data-mapday],[data-car],[data-car-all],[data-qscope]") : null;
       if (!t) return;
+      if (t.hasAttribute("data-qscope")) {
+        /* v2.18.0 — 확정 규칙
+           전체      : 검색어와 상관없이 전체 결과(검색어는 그대로 장소검색 (단어) 칩에 남김)
+           장소검색  : 이전 검색어가 있으면 즉시 그 검색어로 재적용하고, 이전 단어가 적힌 검색 팝업을 연다.
+                      팝업에서 확인 → 수정한 내용으로 적용 / 취소·× → 재적용된 이전 검색어 유지 */
+        var wantScope = t.getAttribute("data-qscope");
+        var popOpen = !!($("#qPanel") && !$("#qPanel").hidden);
+        if (wantScope === "search") {
+          if ((state.q || "").trim()) {
+            state.qScope = "search"; lsSet("qScope", "search"); lsSet("q", state.q);
+            paintQScope(); paintSearch(); renderSpots(); renderMap(true);
+            toggleSearch(true, { mode: "scope" });
+          } else {
+            /* 검색어 없음 — 빈 입력창의 검색 팝업을 연다 */
+            toggleSearch(true, { mode: "scope" });
+          }
+          return;
+        }
+        state.qScope = "all"; lsSet("qScope", "all");
+        if ((state.q || "").trim()) lsSet("q", state.q);
+        if (popOpen) {
+          SEARCH.baseQ = state.q || ""; SEARCH.baseScope = "all";
+          if ($("#search")) $("#search").value = state.q || "";
+        }
+        paintSearch(); paintQScope(); renderSpots(); renderMap(true); paintDraftHint();
+        return;
+      }
       if (t.hasAttribute("data-book")) {
         var bk = t.getAttribute("data-book") || "";
         if (bk.indexOf("place:") === 0) {

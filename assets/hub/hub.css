@@ -241,6 +241,27 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .grouplabel-inline{flex:none;display:inline-flex;align-items:center}
 .mapgroups{margin:0 0 8px}
 @media (max-width:520px){.mapgroups{gap:5px}.mapgroups .gchip{padding:5px 10px;font-size:12px}}
+/* v2.18.0 — 검색 범위 칩(전체 / 장소검색 (검색 단어)): 04·06 검색·필터 맨 위와 검색 팝업 맨 위 */
+.qscope{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;padding:6px 8px;
+  border:1px solid var(--line);border-radius:12px;background:var(--card2);min-width:0}
+.qscope .qslabel{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:var(--muted)}
+.qscope .qchip{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:36px;
+  padding:5px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.qscope .qchip .qsl{display:inline-block;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qscope .qchip .cn{font-style:normal;font-size:10px;font-family:var(--mono);opacity:.75;margin-left:2px}
+.qscope .qchip.sc-empty{color:var(--muted);border-style:dashed;border-color:var(--line)}
+.qscope .qchip.sc-empty:hover{color:var(--ink2);border-color:var(--ink2)}
+.qscope .qchip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.qscope .qnote{flex:1 1 100%;font-size:10.5px;font-weight:700;color:var(--red2);line-height:1.35}
+.qscope.off{background:var(--gold-soft);border-color:var(--gold)}
+.qscope-dock{margin:0 0 7px;padding:5px 6px;gap:5px}
+.qscope-dock .qslabel{display:none}
+.qscope-dock .qchip{min-height:32px;padding:4px 9px;font-size:11.5px}
+.qscope-dock .qchip .qsl{max-width:158px}
+@media (max-width:520px){.qscope{padding:5px 6px;gap:5px}.qscope .qchip{padding:5px 9px;font-size:11.5px}.qscope .qchip .qsl{max-width:150px}}
+.qpanel .findbox.q-off{opacity:.55;border-style:dashed}
+.qpanel .findbox.q-off input{color:var(--muted)}
+.qcount.qcnt-off{color:var(--red2);font-weight:700}
 .spot-h .t b{display:block;font-size:14px;line-height:1.35}
 .spot-name{border:0;background:transparent;padding:0;margin:0;font:inherit;font-size:14px;font-weight:700;
   color:var(--ink);text-align:left;cursor:pointer;line-height:1.35}
@@ -895,6 +916,10 @@ footer .seal2{display:inline-block;font-family:var(--display);color:var(--red2);
 .qmore{margin:2px 0 0}
 .qfoot{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
 .qfoot .btn{flex:1 1 0}
+.qfoot #qGo{flex:1 1 100%}
+.qfoot #qApply.attn{box-shadow:0 0 0 2px rgba(200,85,61,.35)}
+.qdraft{margin:4px 0 0;color:var(--red2);font-weight:700;line-height:1.4}
+.qpanel[data-mode="scope"] .findbox{border-color:var(--red)}
 @media (max-width:359px){.fab .lb{display:none}.fab{padding:9px 11px}}
 .itr-fab .ic{font-size:15px;line-height:1}
 #itrDlg{width:min(600px,calc(100vw - 20px))}
