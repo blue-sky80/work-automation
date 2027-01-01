@@ -1830,11 +1830,25 @@
     if (p.priceNote) return p.priceNote;
     return T.places.freePrice;
   }
+  /* v2.19.0 — 장소명 옆 사진 배지. 실제 사진이 1장 이상 있는 곳에만 붙이고(갤러리 장수와 일치),
+     0장인 곳에는 아무것도 그리지 않는다. 미니앱은 접촉판 1칸이 있는 곳만 사진이 보인다. */
+  function photoN(p) {
+    if (!p) return 0;
+    if (p.imgs && p.imgs.length) return p.imgs.length;
+    if (p.img) return 1;
+    if (p.imgSheet) return 1;
+    return 0;
+  }
+  function namePh(p) {
+    var n = photoN(p);
+    if (!n) return "";
+    return ' <span class="badge ph-badge nm-ph" aria-label="' + esc(T.places.photoCount(n)) + '">📷 ' + n + "</span>";
+  }
   function spotCard(p) {
     var isSel = V2 ? planIds().indexOf(p.id) >= 0 : !!state.sel[p.id];
     return '<article class="spot" data-id="' + esc(p.id) + '" data-open="' + esc(p.id) + '">' +
       '<div class="spot-h"><span class="ic" aria-hidden="true">' + esc(catIcon(p.cat)) + "</span>" +
-        '<div class="t"><b><button type="button" class="spot-name" data-open="' + esc(p.id) + '">' + esc(p.name) + "</button></b>" +
+        '<div class="t"><b><button type="button" class="spot-name" data-open="' + esc(p.id) + '">' + esc(p.name) + "</button>" + namePh(p) + "</b>" +
         "<small>" + esc(p.local || "") + (p.local ? " · " : "") + esc(areaName(p.area)) + "</small></div>" +
         '<div class="p">' + esc(priceText(p)) + "<small>" + (p.price ? krw(p.price) : "") + "</small></div></div>" +
       '<p class="spot-d">' + esc(p.desc) + "</p>" +
@@ -1842,7 +1856,6 @@
         (state.cities.length > 1 ? '<span class="badge city">' + esc(cityName(p.city)) + "</span>" : "") +
         '<span class="badge g' + (p.grade || 3) + '">' + esc(D.grades[p.grade] || "") + "</span>" +
         '<span class="badge">' + esc(catName(p.cat)) + "</span>" +
-        ((p.imgs && p.imgs.length > 1) ? '<span class="badge ph-badge" aria-label="' + esc(T.places.photoCount(p.imgs.length)) + '">📷 ' + p.imgs.length + "</span>" : "") +
         seasonBadges(p) +
         (p.hours ? '<span class="badge">' + esc(p.hours) + "</span>" : "") +
         (p.mins ? '<span class="badge">' + p.mins + " " + T.places.min + "</span>" : "") +
@@ -2106,7 +2119,7 @@
       esc(applied ? T.dock.found(rows.length) : T.dock.foundOff(rows.length)) + "</p>" +
       top.map(function (p) {
         return '<button type="button" class="qrow" data-open="' + esc(p.id) + '"><span class="qn">' + esc(p.name) +
-          '</span><small>' + esc(catName(p.cat)) + " · " + esc(areaName(p.area)) + "</small></button>";
+          namePh(p) + '</span><small>' + esc(catName(p.cat)) + " · " + esc(areaName(p.area)) + "</small></button>";
       }).join("") +
       (rows.length > top.length ? '<p class="tiny qmore">' + esc(T.dock.more(rows.length - top.length)) + "</p>" : "");
     if (hint) hint.textContent = "";
@@ -2292,7 +2305,7 @@
         return '<div class="rec">' +
           '<button type="button" class="rec-t" data-open="' + esc(q.id) + '" aria-label="' + esc(q.name) + " " + esc(T.places.recOpen) + '">' +
             '<span class="ic" aria-hidden="true">' + esc(catIcon(q.cat)) + "</span>" +
-            '<span class="tt"><b>' + esc(q.name) + "</b><small>" + esc(r.why || "") + "</small></span></button>" +
+            '<span class="tt"><b>' + esc(q.name) + namePh(q) + "</b><small>" + esc(r.why || "") + "</small></span></button>" +
           '<button type="button" class="btn sm rec-a" data-recsel="' + esc(q.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
             (on ? T.places.recAdded : T.places.recAdd) + "</button></div>";
       }).join("") + "</div>";
@@ -2351,7 +2364,7 @@
     return '<div class="rec">' +
       '<button type="button" class="rec-t" data-open="' + esc(q.id) + '" aria-label="' + esc(q.name) + " " + esc(T.places.recOpen) + '">' +
         '<span class="ic" aria-hidden="true">' + esc(catIcon(q.cat)) + "</span>" +
-        '<span class="tt"><b>' + esc(q.name) + "</b><small>" + esc(sub) + "</small></span>" +
+        '<span class="tt"><b>' + esc(q.name) + namePh(q) + "</b><small>" + esc(sub) + "</small></span>" +
         '<i class="near-d">' + esc(nearDist(r.km)) + "</i></button>" +
       '<button type="button" class="btn sm rec-a" data-recsel="' + esc(q.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
         (on ? T.places.recAdded : T.places.recAdd) + "</button></div>";
@@ -2526,7 +2539,7 @@
     var opts = (p.opts || []);
     var chosen = state.opt[id] || {};
     $("#placeDlg .k").textContent = catName(p.cat) + " · " + areaName(p.area);
-    $("#placeDlg h3").innerHTML = esc(p.name) + "<small>" + esc(p.local || "") + "</small>";
+    $("#placeDlg h3").innerHTML = esc(p.name) + namePh(p) + "<small>" + esc(p.local || "") + "</small>";
     $("#placeDlgBody").innerHTML =
       photoBlock(p) +
       '<p><span class="badge g' + (p.grade || 3) + '">' + esc(D.grades[p.grade] || "") + "</span> <b>" + esc(priceText(p)) +
@@ -4420,7 +4433,7 @@
         var w = isClosed(p, dow) ? '<span class="warn">' + esc(T.planner.closedWarn(DOW[dow], p.closed || "")) + "</span>" : "";
         var isStart = (di === 0 && i === 0);
         prev = p; stopIdx++;
-        rows += '<div class="planitem"><span class="no">' + (i + 1) + '</span><div class="n"><b>' + esc(p.name) +
+        rows += '<div class="planitem"><span class="no">' + (i + 1) + '</span><div class="n"><b>' + esc(p.name) + namePh(p) +
           (isStart ? ' <span class="badge pstart">🚩 ' + esc(T.planner.startBadge) + "</span>" : "") + "</b><small>" +
           (state.cities.length > 1 ? esc(cityName(p.city)) + " · " : "") + hhmm(start) + "–" + hhmm(clock) + " · " + esc(catName(p.cat)) +
           (p.mins ? " · " + p.mins + " " + T.places.min : "") + (fee ? " · " + money(fee) : "") + "</small>" + w + "</div>" +
@@ -5361,7 +5374,7 @@
         var on = idx >= 0;
         return '<button type="button" class="chip' + (on ? " on" : "") + '" data-pin-chip="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           (on ? '<b class="ord">' + (idx + 1) + "</b> " : "") +
-          (state.cities.length > 1 ? '<span class="tiny">' + esc(cityName(p.city)) + "</span> " : "") + esc(p.name) + "</button>";
+          (state.cities.length > 1 ? '<span class="tiny">' + esc(cityName(p.city)) + "</span> " : "") + esc(p.name) + namePh(p) + "</button>";
       }).join("");
     }
     renderLegs();
@@ -6121,7 +6134,7 @@
       if (key && p.city !== key) return;
       var m = msMeters(st.ll, [p.lat, p.lon]);
       if (m > MS_R) return;
-      out.push({ id: p.id, name: p.name, cat: p.cat, grade: p.grade, lat: p.lat, lon: p.lon, m: m });
+      out.push({ id: p.id, name: p.name, cat: p.cat, grade: p.grade, lat: p.lat, lon: p.lon, m: m, ph: photoN(p) });
     });
     out.sort(function (a, b) { return a.m - b.m; });
     return out.slice(0, MS_MAX);
@@ -6133,7 +6146,7 @@
       var on = onRoute(p.id);
       return '<div class="msrow"><button type="button" class="msrow-t" data-open="' + esc(p.id) + '">' +
           '<i class="msdot g' + (p.grade || 3) + '"></i>' +
-          '<span class="msrow-n"><b>' + esc(p.name) + "</b><small>" + esc(catName(p.cat)) + " · " + esc(msDist(p.m)) + "</small></span></button>" +
+          '<span class="msrow-n"><b>' + esc(p.name) + (p.ph ? ' <span class="badge ph-badge nm-ph" aria-label="' + esc(T.places.photoCount(p.ph)) + '">📷 ' + p.ph + "</span>" : "") + "</b><small>" + esc(catName(p.cat)) + " · " + esc(msDist(p.m)) + "</small></span></button>" +
         '<button type="button" class="btn sm msrow-a" data-msadd="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           (on ? T.metro.stopAdded : T.metro.stopAdd) + "</button></div>";
     }).join("");

@@ -645,6 +645,8 @@ CN_MARKET_GROUP = {
     # 옛 거리·역사/예술 거리·산책 골목 — 보는 곳
     "qjc": "spot", "dts": "spot", "xa-kunzhongxiang": "spot", "xa-bingjiaoxiang": "spot",
     "xa-jianguolu": "spot", "xa-xiamaling": "spot", "xa-qinzhen": "spot", "hyde": "spot",
+    # v2.19.0 시안 — 복합몰·랜드마크 (완샹청 생명의 나무)
+    "xa-xiantree": "spot",
 }
 JP_GROUP_BY_CAT = {
     "volcano": "spot", "view": "spot", "onsen": "spot", "history": "spot", "museum": "spot",

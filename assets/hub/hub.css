@@ -783,6 +783,17 @@ dialog::backdrop{background:rgba(20,14,10,.55)}
 .dlg-body figure.ph.ph-gal .ph-cap{display:block;min-height:24px}
 @media (max-width:520px){.dlg-body figure.ph .ph-slide{max-height:210px}.dlg-body figure.ph .ph-nav{width:30px;height:40px;font-size:20px}.dlg-body figure.ph .ph-count{font-size:10px}}
 .badge.ph-badge{background:var(--gold-soft);color:var(--gold)}
+/* v2.19.0 — 장소명 바로 옆 사진 배지(📷 N). 사진이 있는 곳에만 붙고 이름줄과 같은 줄에 둔다 */
+.badge.nm-ph{display:inline-flex;align-items:center;vertical-align:middle;margin-left:4px;padding:0 5px;
+  font-family:var(--mono);font-size:9.5px;font-weight:700;line-height:1.45;white-space:nowrap;letter-spacing:0}
+/* 목록 카드 이름줄 — 이름이 길어 줄바꿈돼도 배지는 이름 옆 같은 줄에 둔다 */
+.spot-h .t b{display:flex;align-items:flex-start;gap:4px;min-width:0}
+.spot-h .t b .spot-name{flex:0 1 auto;min-width:0}
+.spot-h .t b .nm-ph{flex:none;margin-left:0;margin-top:1px}
+.qrow .qn .nm-ph{font-size:9.5px}
+.rec-t b .nm-ph,.planitem .n b .nm-ph,.dlg-h h3 .nm-ph{font-weight:700}
+#mpChips .chip .nm-ph{font-size:9px;padding:0 4px;margin-left:3px}
+.msrow-n b .nm-ph{font-size:9px;padding:0 4px}
 /* ---------- 함께 가면 좋은 추천 코스 (상세창 맨 아래) ---------- */
 .recs{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
 .recs h4{margin:0 0 2px}

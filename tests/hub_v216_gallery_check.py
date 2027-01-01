@@ -4,7 +4,7 @@
 사용자 요청: "장소별 대표사진이 한장인데, 대표하지 않는 사진도 많은거 같아. 사진은 1장에서 5장까지 배치해줘."
 
 검사 항목 (한/영 × 중국/일본 × PC 1440 / 모바일 390 = 8조합)
-  A. 목록 카드: 2장 이상인 곳에만 작은 장수 배지(📷 N)가 있고, 1장·0장인 곳에는 없다
+  A. 목록 카드: v2.19.0부터 장소명 옆에 사진 배지(📷 N) — 2장 이상은 그 장수, 1장은 📷 1, 0장은 없다
   B. 갤러리(2~5장): #placeDlg 에 .ph-gal · 장수만큼 .ph-slide/.ph-dot · 카운터 "1/N" · 이전 화살표 비활성
   C. 다음(›) 화살표로 N장까지 넘기면 카운터 "i/N" · 점 활성 · scrollLeft 가 (i-1)*너비 · 캡션/출처가 그 사진의 것
      · 그 사진의 naturalWidth > 0 (깨진 사진 0)
@@ -197,15 +197,17 @@ def run_page(browser, port: int, lang: str, country: str, path: str, vname: str,
     n1 = len(g1.get("imgs") or [])
     n2 = len(g2.get("imgs") or [])
 
-    # A. 목록 카드 장수 배지 — 2장 이상인 곳만
-    b1 = page.locator(f'#spotList .spot[data-id="{pk["g1"]}"] .ph-badge')
+    # A. 목록 카드 사진 배지 — v2.19.0부터 장소명 옆, 사진 1장 이상인 곳에만(장수 일치)
+    b1 = page.locator(f'#spotList .spot[data-id="{pk["g1"]}"] .nm-ph.ph-badge')
     check(b1.count() == 1, f"[{tag}] A: {pk['g1']} 카드에 장수 배지 {b1.count()}개 (1개여야 함)")
     if b1.count():
         t = (b1.first.inner_text() or "").strip()
         check(str(n1) in t, f"[{tag}] A: {pk['g1']} 배지 {t!r} 에 {n1} 없음")
-    for other in (pk["one"], pk["zero"]):
-        nb = page.locator(f'#spotList .spot[data-id="{other}"] .ph-badge').count()
-        check(nb == 0, f"[{tag}] A: {other} 카드에 장수 배지가 있으면 안 된다 ({nb})")
+    b_one = page.locator(f'#spotList .spot[data-id="{pk["one"]}"] .nm-ph.ph-badge')
+    check(b_one.count() == 1 and "1" in (b_one.first.inner_text() or "") if b_one.count() else False,
+          f"[{tag}] A: 1장인 {pk['one']} 카드에 📷 1 배지가 있어야 한다 ({b_one.count()})")
+    nb = page.locator(f'#spotList .spot[data-id="{pk["zero"]}"] .nm-ph.ph-badge').count()
+    check(nb == 0, f"[{tag}] A: 0장인 {pk['zero']} 카드에 배지가 있으면 안 된다 ({nb})")
 
     # B. 갤러리 열기
     open_place(page, pk["g1"])
