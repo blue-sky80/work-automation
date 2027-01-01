@@ -750,6 +750,7 @@ GUIDE_CAT_BY_ID = {
     "g-domestic-flight": "airport",
     "g-2027-holidays": "plan",
     "g-air-quality": "safety",
+    "g-changan-lantern": "culture",
     "g-taxi": "transport", "g-bmy-tips": "sight", "g-pay-limit": "money",
     "g-budget": "money", "g-car": "transport", "g-ibusuki": "onsen", "g-onsen": "onsen",
     "g-sakura": "sight", "g-shiden": "transport", "g-volcano": "safety", "g-yakushima": "plan",
@@ -1400,6 +1401,7 @@ GUIDE_REGION_NODE = {
         "g-t5-terminal": ["cn/shaanxi/xian"], "g-cash-atm": ["cn/shaanxi/xian"],
         "g-hotel-checkin": ["cn/shaanxi/xian"], "g-hanfu": ["cn/shaanxi/xian"],
         "g-air-quality": ["cn/shaanxi/xian"],
+        "g-changan-lantern": ["cn/shaanxi/xian"],
         # 시안 — 구·현 단위(린퉁구 병마용·화청궁 / 화인시 화산)
         "g-bmy": ["cn/shaanxi/xian/lintong"], "g-changhen": ["cn/shaanxi/xian/lintong"],
         "g-hotspring": ["cn/shaanxi/xian/lintong"], "g-scam": ["cn/shaanxi/xian/lintong"],
