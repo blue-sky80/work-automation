@@ -62,10 +62,12 @@ def titles(lang, cn, jp, kr=None):
 LABELS = {
     "ko": {"brand": "여행·출장 허브", "menu": "메뉴", "where": "국가·지역", "city": "지역",
            "places": "곳", "guides": "편", "sp": "", "guidesH": "실전 가이드", "faq": "자주 묻는 질문",
-           "open": "허브 열기", "index": "전체 목록", "noscript": "자바스크립트를 켜면 지도·계산기·코스 플래너가 함께 열립니다. 아래는 이 페이지의 전체 목록입니다."},
+           "open": "허브 열기", "index": "전체 목록", "boot": "허브를 불러오는 중…",
+           "noscript": "자바스크립트를 켜면 지도·계산기·코스 플래너가 함께 열립니다. 아래는 이 페이지의 전체 목록입니다."},
     "en": {"brand": "Travel & Business", "menu": "Menu", "where": "Country & region", "city": "City",
            "places": "places", "guides": "guides", "sp": " ", "guidesH": "Field guides", "faq": "Questions",
-           "open": "Open the hub", "index": "Full index", "noscript": "Turn JavaScript on for the map, the calculators and the course planner. Below is the full index for this page."},
+           "open": "Open the hub", "index": "Full index", "boot": "Loading the hub…",
+           "noscript": "Turn JavaScript on for the map, the calculators and the course planner. Below is the full index for this page."},
 }
 
 
@@ -109,6 +111,62 @@ def load_sheets():
 
 
 SHEETS = load_sheets()
+
+
+# ---------------------------------------------------------------- v2.24.0 분할 로딩
+# 사이트 허브는 가벼운 공통 쉘만 먼저 내려주고, 나라별 장소 JSON(build_hub_data.py 가 만든
+# assets/hub/data/<lang>-<cc>.json)은 그 나라를 열 때 fetch 로 따로 불러온다. 미니앱은
+# 밖으로 fetch 할 수 없으므로 지금처럼 세 나라 데이터를 페이지 안에 인라인한다(오프라인 100%).
+# 여기 인라인하는 hub-meta 에는 세 나라 건수·도시·청크 주소와 «행정구역 인덱스»만 들어간다
+# (지역 선택 팝업이 다른 나라 데이터 없이도 전국 지도·검색·건수를 그대로 보여 주기 위한 것).
+
+def chunk_info(lang, country):
+    """나라별 장소 JSON 청크 주소 — 데이터가 바뀌면 ?v= 도 바뀌어 캐시가 섞이지 않는다."""
+    rel = f"/assets/hub/data/{lang}-{country}.json"
+    p = os.path.join(ROOT, rel.lstrip("/"))
+    with open(p, "rb") as f:
+        v = hashlib.sha1(f.read()).hexdigest()[:8]
+    return rel + "?v=" + v
+
+
+def admin_index(data):
+    """행정구역 인덱스 — adminBuildTree 가 쓰는 필드(지역·도시·구역 이름/키, adminType, 장소 id·name)만
+    남긴 압축본. 설명·사진·가격·좌표·가이드는 뺐다."""
+    ix = {"name": data["meta"]["name"],
+          "cities": [[c["key"], c["name"]] for c in data["cities"]],
+          "regions": {}, "places": {}}
+    for p in data["places"]:
+        a = p.get("admin") or {}
+        rk, ck, dk = a.get("regionKey"), a.get("cityKey"), a.get("districtKey")
+        if not rk or not ck or not dk:
+            continue
+        r = ix["regions"].setdefault(rk, {"t": a.get("adminType") or "",
+                                           "l": [a.get("region") or "", a.get("regionLocal") or ""], "c": {}})
+        c = r["c"].setdefault(ck, {"l": [a.get("city") or "", a.get("cityLocal") or ""], "d": {}})
+        if dk not in c["d"]:
+            c["d"][dk] = [a.get("district") or "", a.get("districtLocal") or ""]
+        ix["places"][p["id"]] = [rk, ck, dk, p.get("name") or p["id"]]
+    return ix
+
+
+def hub_meta(lang, country):
+    """사이트 허브의 가벼운 공통 쉘에 인라인하는 메타 — 세 나라 건수·도시·청크 주소·행정구역 인덱스."""
+    datas = {c: load(lang, c) for c in COUNTRIES}
+    meta = {"lang": lang, "default": country, "lazy": True,
+            "total": {"places": sum(len(datas[c]["places"]) for c in COUNTRIES),
+                      "guides": sum(len(datas[c]["guides"]) for c in COUNTRIES)},
+            "countries": {}, "admin": {}}
+    for c in COUNTRIES:
+        d = datas[c]
+        meta["countries"][c] = {
+            "key": c, "flag": d["meta"].get("flag", ""), "name": d["meta"]["name"],
+            "places": len(d["places"]), "guides": len(d["guides"]),
+            "cities": [{"key": x["key"], "name": x["name"],
+                        "places": sum(1 for p in d["places"] if p.get("city") == x["key"])} for x in d["cities"]],
+            "chunk": chunk_info(lang, c),
+        }
+        meta["admin"][c] = admin_index(d)
+    return meta
 
 
 def noscript(d, L):
@@ -201,7 +259,9 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
                   f'<link rel="icon" type="image/svg+xml" href="/assets/hub/favicon.svg">\n'
                   f'<link rel="apple-touch-icon" href="/assets/hub/apple-touch-icon.png">\n'
                   f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS}" crossorigin="anonymous"></script>')
-        scripts = f'<script id="hub-data" type="application/json">{payload}</script>\n'
+        # v2.24.0 — 사이트는 나라 데이터를 인라인하지 않는다: 가벼운 메타·행정구역 인덱스만 쉘에 넣고
+        # 나라별 장소 JSON 은 그 나라를 열 때 hub.js 가 fetch 한다
+        scripts = ""
 
     ops = []
     for od in others:
@@ -228,6 +288,8 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
             b["miniTitle"] = mini_title   # the merged app keeps one name on both countries
     else:
         b["pageTitle"] = plain_title   # 사이트 허브는 나라를 바꿔도 제목이 두 나라를 함께 가리킨다
+        b["lazy"] = True               # v2.24.0 — 나라별 장소 JSON 을 필요할 때 fetch
+        b["chunks"] = {c: chunk_info(lang, c) for c in COUNTRIES}
     boot = json.dumps(b, ensure_ascii=False)
     manual_js = open(os.path.join(ROOT, "assets", "hub", "manual.js"), encoding="utf-8").read()
     # 입국 서류 매뉴얼 (v2.14.0) — 출발 전 준비 매뉴얼 항목의 버튼(data-entry-manual)이 여는 내용. 앱에서는 인라인한다
@@ -268,9 +330,20 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
               '<script src="/assets/hub/entry-manual.js?v=' + asset_version() + '" defer></script>\n')
     other_tags = "".join(f'<script id="hub-data-{i + 2}" type="application/json">{op}</script>\n'
                          for i, op in enumerate(ops))
-    scripts = (f'<script id="hub-data" type="application/json">{payload}</script>\n'
-               + other_tags +
-               f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + entrym + mjs + engine + ratings + visits)
+    if mini:
+        # 미니앱: 밖으로 fetch 할 수 없으므로 세 나라 데이터를 지금처럼 인라인한다(오프라인 100%)
+        scripts = (f'<script id="hub-data" type="application/json">{payload}</script>\n'
+                   + other_tags +
+                   f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + entrym + mjs + engine + ratings + visits)
+        app_html = '<div id="app"></div>'
+    else:
+        # 사이트: 메타·행정구역 인덱스만 인라인 + 첫 화면 로딩 자리(hub.js 가 곧바로 그린다)
+        meta_blob = json.dumps(hub_meta(lang, country), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        scripts = (f'<script id="hub-meta" type="application/json">{meta_blob}</script>\n'
+                   f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + entrym + mjs + engine + ratings + visits)
+        app_html = ('<div id="app"><div id="hubBoot" class="hubboot" role="status" aria-live="polite">'
+                    '<span class="hubload-sp" aria-hidden="true"></span>'
+                    f'<p class="hubboot-t" id="hubBootText">{html.escape(L["boot"])}</p></div></div>')
 
     # 한 페이지에 두 나라가 있으므로 색인 목록도 두 나라를 함께 담는다(합계·순번은 이어서)
     listed = cn["places"][:40] + jp["places"][:40] + kr["places"][:40]
@@ -306,7 +379,7 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ItemList","name":"{html.escape(title)}","numberOfItems":{n_total},"itemListElement":[{items}]}}</script>
 </head>
 <body data-city="{default_city}" data-country="{country}">
-<div id="app"></div>
+{app_html}
 {'' if mini else noscript(cn, L) + noscript(jp, L) + noscript(kr, L)}
 {scripts}
 </body>

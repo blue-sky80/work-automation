@@ -40,6 +40,17 @@
   var D = null;            /* active country data */
   var STORE = {};          /* loaded countries by key */
 
+  /* ---------------------------------------------------------------- v2.24.0 분할 로딩
+     사이트 허브는 나라별 장소 JSON(/assets/hub/data/<lang>-<cc>.json)을 그 나라를 열 때 fetch 한다.
+     페이지에 hub-data 가 인라인돼 있으면(미니앱) 예전처럼 그 데이터를 그대로 쓴다 — 오프라인 100% 호환.
+     hub-meta 에는 세 나라 건수·도시·청크 주소와 «행정구역 인덱스»만 들어 있다. */
+  var META = null;
+  try { var metaEl = document.getElementById("hub-meta"); if (metaEl) META = JSON.parse(metaEl.textContent); } catch (e) { META = null; }
+  var CHUNK_URLS = BOOT.chunks || {};
+  var INFLIGHT = {};             /* cc -> fetch Promise (같은 나라를 두 번 부르지 않는다) */
+  var ADMIN_INDEX_CACHE = {};    /* cc -> 행정구역 인덱스로 만든 가벼운 데이터셋 */
+  var SWITCH_SEQ = 0;            /* 나라 전환 연타 — 마지막으로 누른 나라만 적용한다 */
+
   /* ---------------------------------------------------------------- strings */
   var I18N = {
     ko: {
@@ -401,6 +412,16 @@
         more: function (n) { return "외 " + nf(n) + "곳"; },
         apply: "확인", close: "취소",
         draftHint: "수정한 검색어는 「확인」을 누르면 이 내용으로 적용됩니다."
+      },
+      load: {
+        boot: "허브를 불러오는 중…",
+        loading: function (name) { return name + " 장소 데이터를 불러오는 중…"; },
+        switching: function (name) { return name + " 데이터를 불러오는 중…"; },
+        errorTitle: function (name) { return name + " 장소 데이터를 불러오지 못했습니다"; },
+        errorBody: "네트워크 연결을 확인한 뒤 다시 시도해 주세요. 인터넷이 끊겨 있어도 이미 불러온 나라는 그대로 볼 수 있습니다.",
+        switchError: function (name) { return name + " 데이터를 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요."; },
+        retry: "다시 시도", retrying: "다시 불러오는 중…",
+        loadingAria: "불러오는 중"
       },
       foot: {
         line1: "필드노트 · 여행·출장 허브 — 요금과 운영시간은 2026년 12월 현지 안내 기준 참고값입니다. 방문 전 공식 안내를 다시 확인하세요.",
@@ -819,6 +840,16 @@
         more: function (n) { return n + " more"; },
         apply: "Apply", close: "Cancel",
         draftHint: "Press Apply to use the edited keyword."
+      },
+      load: {
+        boot: "Loading the hub…",
+        loading: function (name) { return "Loading " + name + " places…"; },
+        switching: function (name) { return "Loading " + name + "…"; },
+        errorTitle: function (name) { return "Could not load " + name + " places"; },
+        errorBody: "Check your connection and try again. Countries already loaded stay readable even offline.",
+        switchError: function (name) { return "Could not load " + name + ". Check your connection and try again."; },
+        retry: "Try again", retrying: "Loading again…",
+        loadingAria: "Loading"
       },
       foot: {
         line1: "Field Note — travel & business hubs. Prices and hours are December 2026 references; check the official notice before you go.",
@@ -7238,10 +7269,15 @@
     }
     state.region = next;
     regionSave();
-    if (cc !== D.meta.key && kCountry(cc)) {
-      var wasOpen = !!ADMIN.open;
-      switchCountry(cc);            /* readState 가 저장된 선택을 읽어 다시 좁힌다 */
-      if (wasOpen) adminOpenDlg();
+    if (cc !== D.meta.key) {
+      /* 다른 나라의 지역을 골랐다 — 그 나라가 이미 있으면 바로, 없으면 청크를 fetch 한 뒤
+         readState 가 저장된 선택을 읽어 다시 좁힌다. */
+      if (kCountry(cc)) {
+        switchCountry(cc);
+        if (ADMIN.open) adminOpenDlg();
+      } else {
+        switchCountry(cc).then(function (ok) { if (ok && ADMIN.open) adminOpenDlg(); });
+      }
       return;
     }
     regionApply();
@@ -7433,10 +7469,35 @@
   }
 
   /* ── 행정구역 트리 ── */
+  /* v2.24.0 — 아직 안 받은 나라 데이터는 hub-meta 의 «행정구역 인덱스»로 대신한다(지역 선택 팝업의
+     세계지도·전국 검색·건수가 다른 나라 청크를 기다리지 않고 그대로 동작). 실제 데이터가 도착하면
+     loadCountry 가 ADMIN.tree 를 비워 다음에 전체 데이터로 다시 만든다. */
+  function adminIndexDataset(cc) {
+    if (ADMIN_INDEX_CACHE[cc]) return ADMIN_INDEX_CACHE[cc];
+    var ix = META && META.admin && META.admin[cc];
+    if (!ix) return null;
+    var places = [];
+    Object.keys(ix.places || {}).forEach(function (id) {
+      var rec = ix.places[id];
+      var r = ix.regions && ix.regions[rec[0]];
+      var c = r && r.c && r.c[rec[1]];
+      var dd = c && c.d && c.d[rec[2]];
+      if (!r || !c || !dd) return;
+      places.push({ id: id, name: rec[3] || id, admin: {
+        countryCode: cc, adminType: r.t, regionKey: rec[0], region: r.l[0], regionLocal: r.l[1],
+        cityKey: rec[1], city: c.l[0], cityLocal: c.l[1],
+        districtKey: rec[2], district: dd[0], districtLocal: dd[1]
+      } });
+    });
+    var cities = (ix.cities || []).map(function (x) { return { key: x[0], name: x[1] }; });
+    ADMIN_INDEX_CACHE[cc] = { meta: { key: cc, name: ix.name }, cities: cities, places: places, _index: true };
+    return ADMIN_INDEX_CACHE[cc];
+  }
   function adminDatasets() {
     var out = [];
     ["cn", "jp", "kr"].forEach(function (k) {
       var d = (D && D.meta.key === k) ? D : kCountry(k);
+      if (!d || !d.places) d = adminIndexDataset(k);
       if (d && d.places) out.push(d);
     });
     return out;
@@ -7506,7 +7567,7 @@
     }
     return n;
   }
-  function adminCountryData(cc) { return (D && D.meta.key === cc) ? D : kCountry(cc); }
+  function adminCountryData(cc) { return (D && D.meta.key === cc) ? D : (kCountry(cc) || adminIndexDataset(cc)); }
   function adminCityShort(node) {
     var d = node ? adminCountryData(node.cc) : null;
     if (d && d.cities) {
@@ -8636,7 +8697,136 @@
     setCities(has ? state.cities.filter(function (x) { return x !== k; }) : state.cities.concat([k]));
   }
 
+  /* ---------------------------------------------------------------- v2.24.0 나라 청크 로더
+     fetch + 메모리 캐시(STORE) + 진행 중 Promise 중복 방지(INFLIGHT). 같은 나라를 여러 번 눌러도
+     요청은 한 번이고, 받은 나라는 다시 받지 않는다. 실패하면 INFLIGHT 를 비워 «다시 시도» 가 다시 받게 한다. */
+  function chunkUrl(cc) { return CHUNK_URLS[cc] || ""; }
+  function countryLabel(cc) {
+    if (T && T.countries && T.countries[cc]) return T.countries[cc];
+    return (META && META.countries && META.countries[cc] && META.countries[cc].name) || cc;
+  }
+  function loadCountry(cc) {
+    if (STORE[cc]) return Promise.resolve(STORE[cc]);
+    if (INFLIGHT[cc]) return INFLIGHT[cc];
+    var url = chunkUrl(cc);
+    if (!url) return Promise.reject(new Error("no chunk: " + cc));
+    if (typeof fetch !== "function") return Promise.reject(new Error("fetch unavailable"));
+    var p = fetch(url, { credentials: "same-origin" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (d) {
+      if (!d || !d.meta || d.meta.key !== cc || !d.places) throw new Error("bad chunk: " + cc);
+      STORE[cc] = d;
+      window.HUB_DATA_OTHER = window.HUB_DATA_OTHER || {};
+      window.HUB_DATA_OTHER[cc] = d;
+      /* 나라가 늘면 행정구역 트리를 실제 데이터로 다시 만들게 비운다 */
+      ADMIN.tree = null;
+      ADMIN_INDEX_CACHE[cc] = null;
+      delete INFLIGHT[cc];
+      return d;
+    }).then(null, function (err) {
+      delete INFLIGHT[cc];
+      throw err;
+    });
+    INFLIGHT[cc] = p;
+    return p;
+  }
+  function setCountryBusy(cc, on) {
+    $$(".fn-countries [data-country]").forEach(function (b) {
+      if (b.getAttribute("data-country") !== cc) return;
+      b.classList.toggle("loading", !!on);
+      if (on) b.setAttribute("aria-busy", "true"); else b.removeAttribute("aria-busy");
+    });
+  }
+  function ensureHubStatus() {
+    var el = $("#hubStatus");
+    if (!el && document.body) {
+      el = document.createElement("div");
+      el.id = "hubStatus";
+      el.className = "hubstatus";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      el.hidden = true;
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+  function showHubStatus(cc) {
+    var el = ensureHubStatus();
+    if (!el) return;
+    el.className = "hubstatus";
+    el.setAttribute("role", "status");
+    el.innerHTML = '<span class="hubload-sp sm" aria-hidden="true"></span><span class="hubstatus-t">' +
+      esc(T.load.switching(countryLabel(cc))) + "</span>";
+    el.hidden = false;
+  }
+  function showHubStatusError(cc) {
+    var el = ensureHubStatus();
+    if (!el) return;
+    el.className = "hubstatus hubstatus-err";
+    el.setAttribute("role", "alert");
+    el.innerHTML = '<span class="hubstatus-t">' + esc(T.load.switchError(countryLabel(cc))) + '</span>' +
+      '<button type="button" class="btn sm hubretry" data-hub-retry-country="' + esc(cc) + '">' + esc(T.load.retry) + "</button>";
+    el.hidden = false;
+  }
+  function hideHubStatus() {
+    var el = $("#hubStatus");
+    if (el) { el.hidden = true; el.className = "hubstatus"; el.innerHTML = ""; }
+  }
+  /* 처음 진입(쉘 → 나라 청크) 로딩 화면과 실패 화면 — #app 안에 그린다(hub.js 안의 .hubboot 스타일) */
+  function hubBootHtml(cc) {
+    return '<div id="hubBoot" class="hubboot" role="status" aria-live="polite">' +
+      '<span class="hubload-sp" aria-hidden="true"></span>' +
+      '<p class="hubboot-t" id="hubBootText">' + esc(T.load.loading(countryLabel(cc))) + '</p></div>';
+  }
+  function showHubBootLoading(cc) {
+    var app = $("#app");
+    if (app) app.innerHTML = hubBootHtml(cc);
+  }
+  function showHubBootError(cc) {
+    var app = $("#app");
+    if (!app) return;
+    app.innerHTML = '<div id="hubBoot" class="hubboot hubboot-err" role="alert">' +
+      '<span class="hubboot-ic" aria-hidden="true">⚠️</span>' +
+      '<p class="hubboot-t" id="hubBootText">' + esc(T.load.errorTitle(countryLabel(cc))) + '</p>' +
+      '<p class="hubboot-s">' + esc(T.load.errorBody) + '</p>' +
+      '<button type="button" class="btn primary hubretry" id="hubBootRetry" data-hub-boot-retry="' + esc(cc) + '">' + esc(T.load.retry) + '</button></div>';
+    var b = $("#hubBootRetry");
+    if (b) b.addEventListener("click", function () { hideHubStatus(); startHubLoad(cc); });
+  }
+  function startHubLoad(cc) {
+    showHubBootLoading(cc);
+    loadCountry(cc).then(function (d) {
+      bootWith(d);
+    }, function () {
+      showHubBootError(cc);
+    });
+  }
+
+  /* v2.24.0 — 나라 전환: 이미 받은 나라(STORE)는 지금처럼 즉시, 아직 안 받은 나라는 청크를 fetch 해서
+     전환한다. 로딩 중에는 상태 표시(aria-busy·하단 상태줄), 실패하면 «다시 시도» 안내를 보여 준다. */
   function switchCountry(k) {
+    if (!k || k === D.meta.key) return Promise.resolve(true);
+    if (kCountry(k)) { hideHubStatus(); doSwitchCountry(k); return Promise.resolve(true); }
+    if (!chunkUrl(k)) return Promise.resolve(false);
+    var seq = ++SWITCH_SEQ;
+    showHubStatus(k);
+    setCountryBusy(k, true);
+    return loadCountry(k).then(function () {
+      if (seq !== SWITCH_SEQ) return false;       /* 그 사이 다른 나라를 눌렀다 — 마지막으로 누른 쪽이 이긴다 */
+      setCountryBusy(k, false);
+      hideHubStatus();
+      if (!kCountry(k) || k === D.meta.key) return false;
+      doSwitchCountry(k);
+      return true;
+    }, function () {
+      if (seq !== SWITCH_SEQ) return false;
+      setCountryBusy(k, false);
+      showHubStatusError(k);
+      return false;
+    });
+  }
+  function doSwitchCountry(k) {
     var next = kCountry(k);
     if (!next || k === D.meta.key) return;
     var keepTab = state.tab;
@@ -8701,6 +8891,14 @@
       }
     });
     document.addEventListener("click", function (e) {
+      /* v2.24.0 — 나라 청크 로딩 실패 안내의 «다시 시도» 버튼 */
+      var rty = e.target.closest ? e.target.closest("[data-hub-retry-country]") : null;
+      if (rty) {
+        if (e.preventDefault) e.preventDefault();
+        hideHubStatus();
+        switchCountry(rty.getAttribute("data-hub-retry-country"));
+        return;
+      }
       if (adminClick(e)) return;
       /* 지역 가이드 칩 펼치기/접기 */
       var rg = e.target.closest ? e.target.closest("[data-rg-toggle]") : null;
@@ -9244,36 +9442,45 @@
   /* ---------------------------------------------------------------- boot */
   var closeCountryData = false;
   function boot() {
+    window.HUB_DATA_OTHER = window.HUB_DATA_OTHER || {};
     var el = document.getElementById("hub-data");
-    D = JSON.parse(el.textContent);
-    window.HUB_DATA_OTHER = {};
-    ["hub-data-2", "hub-data-3"].forEach(function (hid) {
-      var oel = document.getElementById(hid);
-      if (oel) { try { var od = JSON.parse(oel.textContent); window.HUB_DATA_OTHER[od.meta.key] = od; } catch (e) {} }
-    });
-    /* 이 페이지의 기본 나라도 여기에 넣어 둔다 — ?c=jp 로 바로 열면 D 가 일본이 되는데,
-       그때 기본 나라(cn)가 빠져 있으면 중국 버튼이 아무 일도 하지 않는다(kCountry('cn')=null). */
-    window.HUB_DATA_OTHER[D.meta.key] = D;
+    if (el) {
+      /* 미니앱·인라인 페이지: 세 나라 데이터가 페이지 안에 있다 — 지금처럼 즉시 부팅(오프라인 100%) */
+      var base = JSON.parse(el.textContent);
+      STORE = {}; STORE[base.meta.key] = base;
+      window.HUB_DATA_OTHER = {};
+      window.HUB_DATA_OTHER[base.meta.key] = base;
+      ["hub-data-2", "hub-data-3"].forEach(function (hid) {
+        var oel = document.getElementById(hid);
+        if (oel) { try { var od = JSON.parse(oel.textContent); STORE[od.meta.key] = od; window.HUB_DATA_OTHER[od.meta.key] = od; } catch (e) {} }
+      });
+      D = base;
+      var params = new URLSearchParams(location.search);
+      /* 마지막으로 보던 나라 기억은 미니앱 안에서만 쓴다 — 앱에는 주소창이 없어 다시 열 때마다
+         첫 화면(중국)으로 튀지 않게 하려는 것이다. 사이트에서는 주소에 ?c= 가 없으면 중국 화면이
+         기본이어야 한다. 저장값을 여기서 쓰면, 일본을 본 뒤 대문의 시안·상하이 링크(?r=xian)나
+         옛 /apps/china/ 주소가 일본 화면으로 열려 중국 화면으로 넘어가지 못한다. */
+      var wantCountry = params.get("c") || "";
+      if (!wantCountry && OFFLINE) {
+        var lastCountry = "";
+        try { lastCountry = localStorage.getItem("fn.hub.country") || ""; } catch (e) {}
+        wantCountry = lastCountry || lsGet("country", "");
+      }
+      if (wantCountry && wantCountry !== D.meta.key && kCountry(wantCountry)) D = kCountry(wantCountry);
+      bootWith(D);
+      return;
+    }
+    /* 사이트(v2.24.0): 가벼운 공통 쉘 + 나라별 청크 지연 로딩 — ?c= 로 지정한 나라 하나만 먼저 받는다.
+       나머지 나라는 사용자가 국가 칩이나 지역 선택 팝업에서 그 나라를 고를 때 fetch 한다. */
+    var q = new URLSearchParams(location.search);
+    var want = q.get("c") || "";
+    startHubLoad((want && chunkUrl(want)) ? want : (BOOT.country || "cn"));
+  }
+  function bootWith(data) {
+    D = data;
     byId = {};
     D.places.forEach(function (p) { byId[p.id] = p; });
     var params = new URLSearchParams(location.search);
-    /* 마지막으로 보던 나라 기억은 미니앱 안에서만 쓴다 — 앱에는 주소창이 없어 다시 열 때마다
-       첫 화면(중국)으로 튀지 않게 하려는 것이다. 사이트에서는 주소에 ?c= 가 없으면 중국 화면이
-       기본이어야 한다. 저장값을 여기서 쓰면, 일본을 본 뒤 대문의 시안·상하이 링크(?r=xian)나
-       옛 /apps/china/ 주소가 일본 화면으로 열려 중국 화면으로 넘어가지 못한다. */
-    var wantCountry = params.get("c") || "";
-    if (!wantCountry && OFFLINE) {
-      var lastCountry = "";
-      try { lastCountry = localStorage.getItem("fn.hub.country") || ""; } catch (e) {}
-      wantCountry = lastCountry || lsGet("country", "");
-    }
-    if (wantCountry && wantCountry !== D.meta.key && kCountry(wantCountry)) {
-      D = kCountry(wantCountry);
-      byId = {};
-      D.places.forEach(function (p) { byId[p.id] = p; });
-      document.documentElement.setAttribute("data-country", D.meta.key);
-      document.body.setAttribute("data-country", D.meta.key);
-    }
     var rp = (params.get("r") || "").split(",").filter(function (k) { return D.cities.some(function (c) { return c.key === k; }); });
     if (rp.length) { state.cities = rp; state.city = rp[0]; }
     readState();
@@ -9299,6 +9506,15 @@
     paintMoney(); paintSearch();
     goTab(state.tab, false);
   }
+  /* v2.24.0 — 테스트·진단용 공개 핸들 (청크 주소·받은 나라·진행 중 요청) */
+  window.HUB_LAZY = {
+    chunkUrl: chunkUrl,
+    loaded: function () { return Object.keys(STORE); },
+    pending: function () { return Object.keys(INFLIGHT); },
+    load: loadCountry,
+    switchCountry: switchCountry,
+    meta: function () { return META; }
+  };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();

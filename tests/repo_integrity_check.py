@@ -7,8 +7,9 @@
 화면 조작은 하지 않고 파일·데이터만 본다(화면 검사는 unified_form_check.py 등이 맡는다).
 검사 항목
   A. 사이트 페이지 존재·제목·canonical·hreflang·애드센스
-  B. 허브 4종: 페이지에 박힌 데이터가 소스(assets/hub/data)와 같은지, 장소·가이드 수,
-     도시별 히어로 일러스트·정적 지도 파일, 국가 전환용 반대편 데이터
+  B. 허브 4종: 사이트 페이지는 가벼운 공통 쉘(hub-meta — 건수·도시·청크 주소·행정구역 인덱스)만 두고
+     나라별 장소 JSON 은 assets/hub/data/<lang>-<cc>.json 청크를 ?v=sha1[:8] 로 가리킨다(v2.24.0 분할 로딩).
+     청크 파일 = 소스, 장소·가이드 수, 도시별 히어로 일러스트·정적 지도 파일, 메타의 청크·건수.
   C. 가이드: 한·영 84편의 개별 페이지·목록·데이터 id 일치, 고아 폴더 없음
   D. 통합 미니앱: 두 나라 데이터·오프라인 플래그·바깥 요청 없음·지도 파일 존재,
      옛 일본 미니앱 소스/생성 코드가 남아 있지 않은지
@@ -83,6 +84,14 @@ def boot(page: str) -> dict:
     return json.loads(m.group(1)) if m else {}
 
 
+def hub_meta(page: str):
+    """v2.24.0 가벼운 공통 쉘의 hub-meta(건수·도시·청크 주소·행정구역 인덱스)를 읽는다."""
+    m = re.search(r'<script id="hub-meta" type="application/json">(.*?)</script>', page, re.S)
+    if not m:
+        return None
+    return json.loads(m.group(1).replace("<\\/", "</"))
+
+
 # ---------------------------------------------------------------- A. 페이지
 def check_pages() -> None:
     pages = {
@@ -140,13 +149,44 @@ def check_hubs() -> None:
         eq(f"B {route} 한국 장소 수", len(d["kr"]["places"]), n_kr)
         ck(f"B {route} 가이드 수", len(d["cn"]["guides"]) + len(d["jp"]["guides"]) + len(d["kr"]["guides"]) >= n_guides,
            str(len(d["cn"]["guides"]) + len(d["jp"]["guides"]) + len(d["kr"]["guides"])))
-        # 한 페이지에 두 나라 데이터가 그대로 박혀 있어야 나라 전환이 새로고침 없이 된다
-        ck(f"B {route} 페이지 데이터(중국) = 소스", embedded(s, "hub-data") == d["cn"],
-           "페이지에 박힌 데이터가 assets/hub/data와 다름")
-        ck(f"B {route} 페이지 데이터(일본) = 소스", embedded(s, "hub-data-2") == d["jp"],
-           "두 번째 나라 데이터가 페이지에 없거나 다름")
-        ck(f"B {route} 페이지 데이터(한국) = 소스", embedded(s, "hub-data-3") == d["kr"],
-           "세 번째 나라 데이터가 페이지에 없거나 다름")
+        # v2.24.0 분할 로딩 — 사이트 페이지에는 나라 데이터를 인라인하지 않고, 가벼운 공통 쉘(hub-meta:
+        # 건수·도시·청크 주소·행정구역 인덱스)만 둔다. 나라별 장소 JSON 은 assets/hub/data/<lang>-<cc>.json
+        # 청크를 그 나라를 열 때 hub.js 가 fetch 한다(청크 파일 = 소스, ?v= = 파일 sha1 앞 8자).
+        # 미니앱은 지금처럼 hub-data·hub-data-2·hub-data-3 를 인라인한다(오프라인 100%, 아래 D 검사).
+        meta = hub_meta(s)
+        ck(f"B {route} hub-meta 있음", meta is not None, "hub-meta 없음")
+        ck(f"B {route} 나라 JSON 인라인 없음(가벼운 쉘)",
+           'id="hub-data"' not in s and "hub-data-2" not in s and "hub-data-3" not in s,
+           "사이트 페이지에 나라 데이터가 인라인돼 있음")
+        if meta:
+            import hashlib as _hl
+            b0 = boot(s)
+            chunks = b0.get("chunks") or {}
+            eq(f"B {route} 부트 lazy", b0.get("lazy"), True)
+            eq(f"B {route} 메타 lazy", meta.get("lazy"), True)
+            for cc in ("cn", "jp", "kr"):
+                mc = (meta.get("countries") or {}).get(cc) or {}
+                eq(f"B {route} 메타 {cc} 장소 수", mc.get("places"), len(d[cc]["places"]))
+                eq(f"B {route} 메타 {cc} 가이드 수", mc.get("guides"), len(d[cc]["guides"]))
+                url = chunks.get(cc) or ""
+                ck(f"B {route} 청크 주소 {cc}", url.startswith(f"/assets/hub/data/{lang}-{cc}.json?v="), str(url))
+                eq(f"B {route} 메타 청크 {cc} = 부트", mc.get("chunk"), url)
+                fp = ROOT / url.split("?", 1)[0].lstrip("/")
+                ck(f"B {route} 청크 파일 {cc}", fp.is_file(), str(fp))
+                if fp.is_file():
+                    raw = fp.read_bytes()
+                    ck(f"B {route} 청크 내용 {cc} = 소스", json.loads(raw.decode("utf-8")) == d[cc],
+                       "청크 파일이 assets/hub/data 와 다름")
+                    ck(f"B {route} 청크 버전 {cc}", url.endswith("?v=" + _hl.sha1(raw).hexdigest()[:8]), url)
+            eq(f"B {route} 메타 합계 장소", (meta.get("total") or {}).get("places"), n_cn + n_jp + n_kr)
+            eq(f"B {route} 메타 합계 가이드", (meta.get("total") or {}).get("guides"),
+               len(d["cn"]["guides"]) + len(d["jp"]["guides"]) + len(d["kr"]["guides"]))
+            adm = meta.get("admin") or {}
+            for cc in ("cn", "jp", "kr"):
+                eq(f"B {route} 행정 인덱스 {cc} 장소 수", len(((adm.get(cc) or {}).get("places")) or {}), len(d[cc]["places"]))
+                eq(f"B {route} 행정 인덱스 {cc} 지역 수",
+                   len(((adm.get(cc) or {}).get("regions")) or {}),
+                   len({p["admin"]["regionKey"] for p in d[cc]["places"] if p.get("admin")}))
 
         b = boot(s)
         eq(f"B {route} 부트 국가", b.get("country"), country)

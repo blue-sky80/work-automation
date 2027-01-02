@@ -10,8 +10,9 @@
       「트립닷컴 / Trip.com / 아고다 / Agoda / 승인 전까지 숨김 / hidden until approval」 0건. 내부 태그(tags)는 유지.
   A. 데이터(ko-kr / en-kr): 시·도 17개(이름·히어로 SVG) · 총 371곳(숙소 278 · 명소 93) · 서울 25개 자치구 전부 1곳 이상 · 좌표가 한국 범위 안 · 한·영 이름/설명 짝 ·
      등급 1 명소 59곳(기존) · 상태 배지 3곳 · 사진 0장 · 가이드 2편 · 체크리스트 2층 · FAQ 8 · 참고환율 4.
-  B. 페이지: apps/global·en/apps/global 에 hub-data-3 == 데이터 · routes 에 kr · 제목·설명에 한국 포함 ·
-     미니앱 제목 "중국·일본·한국 … 2322곳 · 가이드 109편" · 미니앱에 hub-data-3.
+  B. 페이지: apps/global·en/apps/global 는 가벼운 쉘(hub-meta)만 두고 한국 데이터는 청크(ko-kr/en-kr.json)로 내려받는다(v2.24.0) ·
+     hub-meta 한국 371곳·가이드 2편·합계 2322곳·109편 · routes 에 kr · 제목·설명에 한국 포함 ·
+     미니앱 제목 "중국·일본·한국 … 2322곳 · 가이드 109편" · 미니앱에 hub-data-3(인라인 오프라인).
   C. admin_place_map kr: 시·도 17 · 시·군·구 96(서울 25개 구) · 구역 122 · 장소 371 · 4단계 경로 · 지도(ADMIN_GEO) 연결.
   D. 예매 사이트: agoda·trip approved=false 유지(승인 전 노출 금지) · klook 만 true.
   E. 가이드 정적 페이지 · 확장 계획 문서(서울 25개 구 체크리스트 포함).
@@ -194,17 +195,34 @@ def page_checks():
     en = load("assets/hub/data/en-kr.json")
     for lang, route in PAGES:
         s = (ROOT / (route.strip("/") + "/index.html")).read_text(encoding="utf-8")
-        m = re.search(r'<script id="hub-data-3" type="application/json">(.*?)</script>', s, re.S)
-        check(bool(m), f"[{lang}] hub-data-3 없음")
-        if m:
-            emb = json.loads(m.group(1).replace("<\\/", "</"))
-            check(len(emb["places"]) == ALL_PLACES, f"[{lang}] hub-data-3 장소 {ALL_PLACES} 아님")
-            check(emb == (ko if lang == "ko" else en), f"[{lang}] hub-data-3 != assets/hub/data")
-            # emb 공개 문구에도 금지 문구 0건 (tags 제외)
-            eh = [p["id"] for p in emb["places"] if BANNED.search(json.dumps({k: v for k, v in p.items() if k != "tags"}, ensure_ascii=False))]
-            check(not eh, f"[{lang}] hub-data-3 공개 문구 금지어: {eh[:4]}")
+        # v2.24.0 분할 로딩 — 사이트 페이지는 가벼운 쉘(hub-meta)만 두고 한국 데이터는 청크(ko-kr.json)로 내려받는다
+        m = re.search(r'<script id="hub-meta" type="application/json">(.*?)</script>', s, re.S)
+        check(bool(m), f"[{lang}] hub-meta 없음")
+        check('id="hub-data"' not in s and 'id="hub-data-3"' not in s, f"[{lang}] 사이트 페이지에 나라 데이터 인라인 남음")
         b = re.search(r"window\.HUB_BOOT = (\{.*?\});", s)
         check(bool(b) and '"kr"' in b.group(1), f"[{lang}] HUB_BOOT routes 에 kr 없음")
+        if m:
+            meta = json.loads(m.group(1).replace("<\\/", "</"))
+            mc = meta["countries"]["kr"]
+            check(mc["places"] == ALL_PLACES and mc["guides"] == 2, f"[{lang}] hub-meta 한국 {mc.get('places')}/{mc.get('guides')}")
+            check(meta["total"]["places"] == 2322 and meta["total"]["guides"] == 109,
+                  f"[{lang}] hub-meta 합계 {meta.get('total')}")
+            url = (json.loads(b.group(1)).get("chunks") or {}).get("kr", "") if b else ""
+            check(url.startswith(f"/assets/hub/data/{lang}-kr.json?v="), f"[{lang}] kr 청크 주소 {url}")
+            check(mc.get("chunk") == url, f"[{lang}] 메타 kr 청크 주소 != 부트")
+            fp = ROOT / url.split("?", 1)[0].lstrip("/")
+            check(fp.is_file(), f"[{lang}] kr 청크 파일 없음 {fp}")
+            if fp.is_file():
+                chunk = json.loads(fp.read_text(encoding="utf-8"))
+                check(len(chunk["places"]) == ALL_PLACES, f"[{lang}] kr 청크 장소 {ALL_PLACES} 아님")
+                check(chunk == (ko if lang == "ko" else en), f"[{lang}] kr 청크 != assets/hub/data")
+                eh = [p["id"] for p in chunk["places"] if BANNED.search(json.dumps({k: v for k, v in p.items() if k != "tags"}, ensure_ascii=False))]
+                check(not eh, f"[{lang}] kr 청크 공개 문구 금지어: {eh[:4]}")
+            adm = meta["admin"]["kr"]
+            check(len(adm["places"]) == ALL_PLACES, f"[{lang}] 행정 인덱스 한국 장소 {len(adm['places'])} != {ALL_PLACES}")
+            check(len(adm["regions"]) == 17, f"[{lang}] 행정 인덱스 한국 시·도 {len(adm['regions'])} != 17")
+            mh = BANNED.search(json.dumps(adm, ensure_ascii=False))
+            check(not mh, f"[{lang}] 행정 인덱스에 금지어 {mh.group(0) if mh else ''}")
         title = re.search(r"<title>(.*?)</title>", s, re.S).group(1)
         check("한국" in title or "Korea" in title, f"[{lang}] 제목에 한국 없음: {title}")
         check("2322" in title or "2,322" in title, f"[{lang}] 제목 합계 2322 아님: {title}")

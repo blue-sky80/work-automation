@@ -63,7 +63,7 @@ SCAN_TEXT = """() => {
   return hits;
 }"""
 
-DATA_SCAN = """() => {
+DATA_SCAN = """async () => {
   const bad = /<\\s*\\/?\\s*(br|b|i|span|p|strong|em|small|div|u)\\b[^>]*>/i;
   const out = [];
   const seen = new Set();
@@ -74,13 +74,15 @@ DATA_SCAN = """() => {
       for (const k in o) walk(o[k], path + '/' + k);
     }
   };
-  for (const id of ['hub-data', 'hub-data-2']) {
-    const el = document.getElementById(id);
-    if (!el) continue;
-    const d = JSON.parse(el.textContent);
+  /* v2.24.0 — 사이트 페이지는 나라 데이터를 청크로 지연 로딩한다. 테스트는 로더 어댑터로 받아 본다
+     (미니앱은 인라인 데이터라 HUB_LAZY.load 가 그대로 돌려준다). */
+  for (const cc of ['cn', 'jp']) {
+    let d = null;
+    try { d = await window.HUB_LAZY.load(cc); } catch (e) { d = null; }
+    if (!d) continue;
     if (seen.has(d.country + d.lang)) continue;
     seen.add(d.country + d.lang);
-    walk(d, id + ':' + d.lang + '-' + d.country);
+    walk(d, 'chunk:' + d.lang + '-' + d.country);
   }
   return out;
 }"""

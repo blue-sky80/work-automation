@@ -72,15 +72,14 @@ def free_port() -> int:
     return p
 
 
-PLACES_JS = """(ids) => {
+PLACES_JS = """async (ids) => {
   const out = {};
-  for (const sid of ['hub-data', 'hub-data-2']) {
-    const el = document.getElementById(sid);
-    if (!el) continue;
-    try {
-      const d = JSON.parse(el.textContent);
-      (d.places || []).forEach(p => { if (ids.indexOf(p.id) >= 0) out[p.id] = {name: p.name, imgs: p.imgs || null, img: p.img || null, imgCred: p.imgCred || '', imgSrc: p.imgSrc || ''}; });
-    } catch (e) {}
+  /* v2.24.0 — 사이트는 나라 데이터를 청크로 지연 로딩한다(미니앱은 인라인). 로더 어댑터로 받아 본다. */
+  for (const cc of ['cn', 'jp']) {
+    let d = null;
+    try { d = await window.HUB_LAZY.load(cc); } catch (e) { d = null; }
+    if (!d) continue;
+    (d.places || []).forEach(p => { if (ids.indexOf(p.id) >= 0) out[p.id] = {name: p.name, imgs: p.imgs || null, img: p.img || null, imgCred: p.imgCred || '', imgSrc: p.imgSrc || ''}; });
   }
   return out;
 }"""

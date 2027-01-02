@@ -1254,3 +1254,28 @@ button.ck-link:hover,button.ck-link:focus-visible{border-color:var(--red);text-d
   .man-row dd{padding:0 9px 7px}
   .man-links .btn{flex:1 1 100%}
 }
+
+/* v2.24.0 — 나라별 분할 로딩: 첫 화면 로딩 · 전환 상태줄 · 다시 시도 */
+.hubboot{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:32px 20px calc(32px + env(safe-area-inset-bottom));text-align:center;max-width:100%;box-sizing:border-box}
+.hubboot-t{margin:0;font-size:15px;line-height:1.5;font-weight:700;color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+.hubboot-s{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2);max-width:34em;overflow-wrap:anywhere}
+.hubboot-ic{font-size:26px;line-height:1}
+.hubload-sp{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--red);
+  animation:hubspin .8s linear infinite;display:inline-block;flex:none}
+.hubload-sp.sm{width:16px;height:16px;border-width:2px}
+@keyframes hubspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hubload-sp{animation-duration:2.4s}}
+.hubstatus{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:9999;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);box-sizing:border-box;
+  padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  box-shadow:var(--shadow);font-size:12.6px;line-height:1.45}
+.hubstatus[hidden]{display:none}
+.hubstatus-t{min-width:0;overflow-wrap:anywhere}
+.hubstatus-err{border-color:var(--red);background:var(--red-soft);color:var(--ink)}
+.hubstatus .hubretry{flex:none}
+.hubretry{min-height:36px}
+.fn-country.loading{opacity:.65;cursor:progress}
+.fn-country.loading::after{content:"";display:inline-block;width:10px;height:10px;margin-left:6px;border-radius:50%;
+  border:2px solid currentColor;border-top-color:transparent;animation:hubspin .8s linear infinite;vertical-align:-1px}
+@media (prefers-reduced-motion:reduce){.fn-country.loading::after{animation-duration:2.4s}}

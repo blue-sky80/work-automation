@@ -283,8 +283,9 @@ def run(browser, port, lang, path, vname, vp, mobile, shots):
     if book:
         check("trip" not in book["sites"] and "agoda" not in book["sites"],
               f"[{tag}] E: 신규 숙소 예매 버튼에 미승인 제휴 {book}")
-    aff = page.evaluate("""() => {
-      const d = JSON.parse(document.getElementById('hub-data').textContent.replace(/<\\\\\\//g, '</'));
+    aff = page.evaluate("""async () => {
+      /* v2.24.0 — 나라별 청크 지연 로딩: 지금 화면의 나라 데이터를 로더 어댑터로 받는다 */
+      const d = await window.HUB_LAZY.load(document.body.dataset.country);
       return {trip: d.affiliate.trip.approved, agoda: d.affiliate.agoda.approved, klook: d.affiliate.klook.approved};
     }""")
     check(aff.get("trip") is False and aff.get("agoda") is False and aff.get("klook") is True,

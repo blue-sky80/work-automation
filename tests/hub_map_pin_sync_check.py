@@ -87,8 +87,9 @@ def serve_routes(ctx, libs, tiles: bool):
 
 
 MEASURE = r"""
-() => {
-  const data = JSON.parse(document.getElementById('hub-data').textContent);
+async () => {
+  /* v2.24.0 — 사이트는 나라별 청크 지연 로딩: 지금 화면의 나라 데이터를 로더 어댑터로 받는다 */
+  const data = await window.HUB_LAZY.load(document.body.dataset.country);
   const by = {}; data.places.forEach(p => { by[p.id] = p; });
   const stage = document.getElementById('mpStage');
   const svg = document.getElementById('mpSvg');

@@ -146,13 +146,10 @@ def run() -> int:
                 # 04 티켓 세부 옵션 — 가격대별 옵션이 장소 상세에 있고, 실제로 렌더되는지
                 page.click("#tab-4")
                 page.wait_for_timeout(500)
-                # 통합 페이지는 두 나라 데이터를 함께 들고 있다 — 지금 화면의 나라를 골라 본다
-                info = page.evaluate("""() => {
+                # v2.24.0 분할 로딩 — 사이트는 지금 화면의 나라 청크를 로더 어댑터로 받아 본다(미니앱은 인라인)
+                info = page.evaluate("""async () => {
                     const cc = document.body.dataset.country;
-                    const a = JSON.parse(document.querySelector('#hub-data').textContent);
-                    const bEl = document.querySelector('#hub-data-2');
-                    const b = bEl ? JSON.parse(bEl.textContent) : null;
-                    const d = (a.meta.key === cc || !b) ? a : b;
+                    const d = await window.HUB_LAZY.load(cc);
                     const withOpts = d.places.filter(p => (p.opts || []).length);
                     return { places: d.places.length, withOpts: withOpts.length,
                              ids: withOpts.slice(0, 8).map(p => p.id),
