@@ -353,13 +353,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .metabar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 0 8px;font-size:12px;color:var(--muted)}
 .spot{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:11px 12px;box-shadow:var(--shadow);cursor:pointer}
 .spot + .spot{margin-top:7px}
-.spot-h{display:flex;gap:8px;align-items:flex-start;min-width:0}
+/* v2.23.0 — 긴 priceNote가 와도 제목·영문 부제가 세로로 찌그러지지 않게: 줄바꿈 허용 +
+   제목 칸 최소 폭 확보 + 가격 칸은 넘치면 제목 아래 오른쪽으로 내려간다 */
+.spot-h{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-start;min-width:0}
 .spot-h .ic{flex:none;width:30px;height:30px;border-radius:8px;background:var(--red-soft);color:var(--red2);
   display:grid;place-items:center;font-family:var(--display);font-size:12px}
-.spot-h .t{flex:1;min-width:0}
+.spot-h .t{flex:1 1 150px;min-width:0}
 .spot-h .t b{display:block;font-size:14px;line-height:1.35}
 .spot-h .t small{display:block;font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em;margin-top:1px}
-.spot-h .p{flex:none;text-align:right;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--red2);white-space:nowrap}
+.spot-h .p{flex:0 1 auto;margin-left:auto;max-width:100%;text-align:right;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--red2);white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 .spot-h .p small{display:block;font-size:9.5px;color:var(--muted);font-weight:400}
 .spot-d{margin:6px 0 0;font-size:12.3px;color:var(--ink2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .spot-meta{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 0}
