@@ -30895,5 +30895,67 @@
         }
       ]
     }
-  ]
+  ],
+  "PLACE_STATUS": {
+    "kg2-kiire-yahata": {
+      "status": "temp_closed",
+      "text": "Onsen building closed until Jan 22, 2027 for equipment works",
+      "until": "2027-01-22"
+    },
+    "kg-plaza-tenmonkan": {
+      "status": "temp_closed",
+      "text": "Jan 3–6, 2027 · whole hotel closed for annual inspection",
+      "until": "2027-01-06"
+    },
+    "kg-shiroyama-hotel": {
+      "status": "temp_closed",
+      "text": "Feb 15–17, 2027 · whole hotel closed for annual maintenance",
+      "until": "2027-02-17"
+    },
+    "ishin": {
+      "status": "temp_closed",
+      "text": "Closed for renovation until Jan 22, 2027 · reopens Jan 23",
+      "until": "2027-01-22"
+    },
+    "reimeikan": {
+      "status": "temp_closed",
+      "text": "2F permanent exhibition closed Dec 1, 2026 – Apr 26, 2027 (1F·3F open)",
+      "until": "2027-04-26"
+    },
+    "saraku": {
+      "status": "changed",
+      "text": "Special rates Dec 29–Jan 3 · maintenance closures in July and December",
+      "until": "2027-01-03"
+    },
+    "kg1-uenohara": {
+      "status": "temp_closed",
+      "text": "As of Jan 2, 2027 · excavation preservation hall partly closed for an air-conditioning upgrade"
+    },
+    "chihiro": {
+      "status": "temp_closed",
+      "text": "Viewing platform approach closed Jan 5 – Feb 18, 2027 (Qianxun Bridge works)",
+      "until": "2027-02-18"
+    },
+    "kg2-kenko-mori": {
+      "status": "temp_closed",
+      "text": "Jan 12–15, 2027 · gym and park-golf course closed for electrical works",
+      "until": "2027-01-15"
+    },
+    "yunohira": {
+      "status": "changed",
+      "text": "As of Jan 1, 2027 · Sakurajima eruption alert level 3 · crater entry restricted"
+    },
+    "kg-frespo-jungle": {
+      "status": "temp_closed",
+      "text": "Whole complex closed for renovation Oct 14, 2026 – around summer 2027"
+    },
+    "kg-okoba-yojiro": {
+      "status": "temp_closed",
+      "text": "Closed with the Frespo Jungle Park complex (until around summer 2027)"
+    },
+    "kg6-kammuridake-en": {
+      "status": "temp_closed",
+      "text": "Pavilion and building interiors closed since Feb 21, 2026 for deterioration"
+    }
+  }
 }

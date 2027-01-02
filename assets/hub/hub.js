@@ -140,6 +140,9 @@
         galPrev: "이전 사진", galNext: "다음 사진",
         galOf: function (i, n) { return "사진 " + i + " / " + n; },
         photoCount: function (n) { return "사진 " + n + "장"; },
+        /* v2.20.0 — 폐업·휴관·변경 상태 배지(있을 때만). 평상시 장소에는 아무것도 표시하지 않는다 */
+        statusLabels: { closed: "⛔ 폐업", temp_closed: "🚫 휴관", changed: "⚠️ 변경" },
+        statusChecked: function (d) { return d + " 기준 확인 · 방문 전 공식 공지로 다시 확인하세요"; },
         hours: "운영", closed: "휴무", access: "가는 길", allow: "권장 시간", booking: "예약", best: "추천 시간", note: "메모",
         openMaps: "지도 앱에서 열기", bookmark: "클룩·트립닷컴", close: "닫기",
         recTitle: "🧭 함께 가면 좋은 추천 코스",
@@ -548,6 +551,9 @@
         galPrev: "Previous photo", galNext: "Next photo",
         galOf: function (i, n) { return "Photo " + i + " of " + n; },
         photoCount: function (n) { return n + " photos"; },
+        /* v2.20.0 — closed / temporarily closed / changed status badge (shown only when present) */
+        statusLabels: { closed: "⛔ Closed", temp_closed: "🚫 Temp. closed", changed: "⚠️ Updated" },
+        statusChecked: function (d) { return "Checked " + d + " · confirm with the official notice before visiting"; },
         hours: "Hours", closed: "Closed", access: "Getting there", allow: "Allow", booking: "Booking", best: "Best time", note: "Note",
         openMaps: "Open in maps", bookmark: "Klook · Trip.com", close: "Close",
         recTitle: "🧭 Recommended Pairings / Add to Route",
@@ -1844,11 +1850,42 @@
     if (!n) return "";
     return ' <span class="badge ph-badge nm-ph" aria-label="' + esc(T.places.photoCount(n)) + '">📷 ' + n + "</span>";
   }
+  /* v2.20.0 — 폐업·휴관·변경 상태 배지. 데이터에 status·statusText 가 있는 곳에만 붙이고(평상시 장소는 필드 없음 → 아무것도 그리지 않는다),
+     목록·검색·코스·지도 칩에는 짧은 배지(⛔ 폐업 / 🚫 휴관 / ⚠️ 변경)만, 상세 팝업 제목에는 배지와 날짜·변경 사유를 함께 보여 준다. */
+  var STATUS_KINDS = { closed: 1, temp_closed: 1, changed: 1 };
+  function statusKind(p) {
+    if (!p || !p.status || !STATUS_KINDS[p.status]) return "";
+    if (!String(p.statusText || "").trim()) return "";
+    return p.status;
+  }
+  function statusLabel(kind) { return ((T.places.statusLabels || {})[kind]) || ""; }
+  function statusBadgeHtml(k, tx) {
+    return ' <span class="badge st-badge st-' + k + '" aria-label="' + esc(statusLabel(k) + (tx ? " · " + tx : "")) + '">' + esc(statusLabel(k)) + "</span>";
+  }
+  function statusBadge(p) {
+    var k = statusKind(p);
+    return k ? statusBadgeHtml(k, String(p.statusText || "").trim()) : "";
+  }
+  function statusHead(p) {
+    var k = statusKind(p);
+    if (!k) return "";
+    return '<span class="st-head st-' + k + '"><span class="badge st-badge st-' + k + '">' + esc(statusLabel(k)) +
+      '</span><span class="st-head-tx">' + esc(String(p.statusText || "").trim()) + "</span></span>";
+  }
+  function statusCallout(p) {
+    var k = statusKind(p);
+    if (!k) return "";
+    var ck = p.statusChecked || (D.meta && D.meta.statusChecked) || "";
+    return '<div class="st-call st-' + k + '" id="placeStatus" role="note">' +
+      '<div class="st-call-h"><span class="st-call-b">' + esc(statusLabel(k)) + '</span>' +
+        '<b class="st-call-tx">' + esc(String(p.statusText || "").trim()) + "</b></div>" +
+      (ck ? '<p class="st-call-m">' + esc(T.places.statusChecked(ck)) + "</p>" : "") + "</div>";
+  }
   function spotCard(p) {
     var isSel = V2 ? planIds().indexOf(p.id) >= 0 : !!state.sel[p.id];
     return '<article class="spot" data-id="' + esc(p.id) + '" data-open="' + esc(p.id) + '">' +
       '<div class="spot-h"><span class="ic" aria-hidden="true">' + esc(catIcon(p.cat)) + "</span>" +
-        '<div class="t"><b><button type="button" class="spot-name" data-open="' + esc(p.id) + '">' + esc(p.name) + "</button>" + namePh(p) + "</b>" +
+        '<div class="t"><b><button type="button" class="spot-name" data-open="' + esc(p.id) + '">' + esc(p.name) + "</button>" + namePh(p) + statusBadge(p) + "</b>" +
         "<small>" + esc(p.local || "") + (p.local ? " · " : "") + esc(areaName(p.area)) + "</small></div>" +
         '<div class="p">' + esc(priceText(p)) + "<small>" + (p.price ? krw(p.price) : "") + "</small></div></div>" +
       '<p class="spot-d">' + esc(p.desc) + "</p>" +
@@ -2119,7 +2156,7 @@
       esc(applied ? T.dock.found(rows.length) : T.dock.foundOff(rows.length)) + "</p>" +
       top.map(function (p) {
         return '<button type="button" class="qrow" data-open="' + esc(p.id) + '"><span class="qn">' + esc(p.name) +
-          namePh(p) + '</span><small>' + esc(catName(p.cat)) + " · " + esc(areaName(p.area)) + "</small></button>";
+          namePh(p) + statusBadge(p) + '</span><small>' + esc(catName(p.cat)) + " · " + esc(areaName(p.area)) + "</small></button>";
       }).join("") +
       (rows.length > top.length ? '<p class="tiny qmore">' + esc(T.dock.more(rows.length - top.length)) + "</p>" : "");
     if (hint) hint.textContent = "";
@@ -2305,7 +2342,7 @@
         return '<div class="rec">' +
           '<button type="button" class="rec-t" data-open="' + esc(q.id) + '" aria-label="' + esc(q.name) + " " + esc(T.places.recOpen) + '">' +
             '<span class="ic" aria-hidden="true">' + esc(catIcon(q.cat)) + "</span>" +
-            '<span class="tt"><b>' + esc(q.name) + namePh(q) + "</b><small>" + esc(r.why || "") + "</small></span></button>" +
+            '<span class="tt"><b>' + esc(q.name) + namePh(q) + statusBadge(q) + "</b><small>" + esc(r.why || "") + "</small></span></button>" +
           '<button type="button" class="btn sm rec-a" data-recsel="' + esc(q.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
             (on ? T.places.recAdded : T.places.recAdd) + "</button></div>";
       }).join("") + "</div>";
@@ -2364,7 +2401,7 @@
     return '<div class="rec">' +
       '<button type="button" class="rec-t" data-open="' + esc(q.id) + '" aria-label="' + esc(q.name) + " " + esc(T.places.recOpen) + '">' +
         '<span class="ic" aria-hidden="true">' + esc(catIcon(q.cat)) + "</span>" +
-        '<span class="tt"><b>' + esc(q.name) + namePh(q) + "</b><small>" + esc(sub) + "</small></span>" +
+        '<span class="tt"><b>' + esc(q.name) + namePh(q) + statusBadge(q) + "</b><small>" + esc(sub) + "</small></span>" +
         '<i class="near-d">' + esc(nearDist(r.km)) + "</i></button>" +
       '<button type="button" class="btn sm rec-a" data-recsel="' + esc(q.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
         (on ? T.places.recAdded : T.places.recAdd) + "</button></div>";
@@ -2539,8 +2576,9 @@
     var opts = (p.opts || []);
     var chosen = state.opt[id] || {};
     $("#placeDlg .k").textContent = catName(p.cat) + " · " + areaName(p.area);
-    $("#placeDlg h3").innerHTML = esc(p.name) + namePh(p) + "<small>" + esc(p.local || "") + "</small>";
+    $("#placeDlg h3").innerHTML = '<span class="h3-nm">' + esc(p.name) + "</span>" + namePh(p) + statusHead(p) + "<small>" + esc(p.local || "") + "</small>";
     $("#placeDlgBody").innerHTML =
+      statusCallout(p) +
       photoBlock(p) +
       '<p><span class="badge g' + (p.grade || 3) + '">' + esc(D.grades[p.grade] || "") + "</span> <b>" + esc(priceText(p)) +
         (p.price ? " · " + krw(p.price) : "") + "</b></p>" +
@@ -4433,7 +4471,7 @@
         var w = isClosed(p, dow) ? '<span class="warn">' + esc(T.planner.closedWarn(DOW[dow], p.closed || "")) + "</span>" : "";
         var isStart = (di === 0 && i === 0);
         prev = p; stopIdx++;
-        rows += '<div class="planitem"><span class="no">' + (i + 1) + '</span><div class="n"><b>' + esc(p.name) + namePh(p) +
+        rows += '<div class="planitem"><span class="no">' + (i + 1) + '</span><div class="n"><b>' + esc(p.name) + namePh(p) + statusBadge(p) +
           (isStart ? ' <span class="badge pstart">🚩 ' + esc(T.planner.startBadge) + "</span>" : "") + "</b><small>" +
           (state.cities.length > 1 ? esc(cityName(p.city)) + " · " : "") + hhmm(start) + "–" + hhmm(clock) + " · " + esc(catName(p.cat)) +
           (p.mins ? " · " + p.mins + " " + T.places.min : "") + (fee ? " · " + money(fee) : "") + "</small>" + w + "</div>" +
@@ -5374,7 +5412,7 @@
         var on = idx >= 0;
         return '<button type="button" class="chip' + (on ? " on" : "") + '" data-pin-chip="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           (on ? '<b class="ord">' + (idx + 1) + "</b> " : "") +
-          (state.cities.length > 1 ? '<span class="tiny">' + esc(cityName(p.city)) + "</span> " : "") + esc(p.name) + namePh(p) + "</button>";
+          (state.cities.length > 1 ? '<span class="tiny">' + esc(cityName(p.city)) + "</span> " : "") + esc(p.name) + namePh(p) + statusBadge(p) + "</button>";
       }).join("");
     }
     renderLegs();
@@ -6134,7 +6172,8 @@
       if (key && p.city !== key) return;
       var m = msMeters(st.ll, [p.lat, p.lon]);
       if (m > MS_R) return;
-      out.push({ id: p.id, name: p.name, cat: p.cat, grade: p.grade, lat: p.lat, lon: p.lon, m: m, ph: photoN(p) });
+      out.push({ id: p.id, name: p.name, cat: p.cat, grade: p.grade, lat: p.lat, lon: p.lon, m: m, ph: photoN(p),
+                 st: statusKind(p), stx: String(p.statusText || "").trim() });
     });
     out.sort(function (a, b) { return a.m - b.m; });
     return out.slice(0, MS_MAX);
@@ -6146,7 +6185,7 @@
       var on = onRoute(p.id);
       return '<div class="msrow"><button type="button" class="msrow-t" data-open="' + esc(p.id) + '">' +
           '<i class="msdot g' + (p.grade || 3) + '"></i>' +
-          '<span class="msrow-n"><b>' + esc(p.name) + (p.ph ? ' <span class="badge ph-badge nm-ph" aria-label="' + esc(T.places.photoCount(p.ph)) + '">📷 ' + p.ph + "</span>" : "") + "</b><small>" + esc(catName(p.cat)) + " · " + esc(msDist(p.m)) + "</small></span></button>" +
+          '<span class="msrow-n"><b>' + esc(p.name) + (p.ph ? ' <span class="badge ph-badge nm-ph" aria-label="' + esc(T.places.photoCount(p.ph)) + '">📷 ' + p.ph + "</span>" : "") + (p.st ? statusBadgeHtml(p.st, p.stx) : "") + "</b><small>" + esc(catName(p.cat)) + " · " + esc(msDist(p.m)) + "</small></span></button>" +
         '<button type="button" class="btn sm msrow-a" data-msadd="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           (on ? T.metro.stopAdded : T.metro.stopAdd) + "</button></div>";
     }).join("");

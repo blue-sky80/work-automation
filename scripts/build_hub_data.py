@@ -2049,9 +2049,35 @@ def attach_photos(base, ph, img_prefix, lang):
         base["imgs"] = items
 
 
+# ---------------------------------------------------------------- status badges (v2.20.0)
+# 동만 님 요청 [#39527]: "폐업신고나 변경점이 있는 장소는 이름 옆에 표시해줘"
+#                    [#39539]: "세부 장소 들어가면 제목 옆에 날짜와 변경 사유 표시"
+# 원천 JSON(ko_cn·en_cn·ko_jp·en_jp)의 선택 필드 PLACE_STATUS = {장소 id: {status, text, until?}}.
+#   status : closed(폐업) | temp_closed(휴관·부분 휴관·통행 불가) | changed(운영·요금·행사 변경)
+# 평상시 장소에는 필드 자체가 없고, 빌드 결과에도 아무것도 넣지 않는다.
+STATUS_KINDS = ("closed", "temp_closed", "changed")
+STATUS_CHECKED = "2027-01-02"      # 이번 주간 폐업·변경 점검으로 확인한 날짜
+
+
+def apply_status(base, rec):
+    """선택 상태 필드를 빌드 장소 레코드에 옮긴다(없거나 형태가 어긋나면 아무것도 하지 않는다)."""
+    if not isinstance(rec, dict):
+        return
+    kind = rec.get("status") or ""
+    text = (rec.get("text") or "").strip()
+    if kind not in STATUS_KINDS or not text:
+        return
+    base["status"] = kind
+    base["statusText"] = text
+    until = (rec.get("until") or "").strip()
+    if until:
+        base["statusUntil"] = until
+
+
 def build_cn(lang):
     en = load("en_cn.json")
     ko = load("ko_cn.json")
+    status_src = (ko if lang == "ko" else en).get("PLACE_STATUS") or {}
     xh = ko.get("XH_INFO", {}).get("info", {})
     enr = ko.get("XH_ENRICH", {})
     cnd = ko.get("XH_CN_DETAIL", {})
@@ -2148,6 +2174,7 @@ def build_cn(lang):
         kurl = klook_product_url(lang, pid)
         if kurl:
             base["klook"] = kurl
+        apply_status(base, status_src.get(pid))
         places.append(base)
     refine_cats(places, "cn")
     # the daily rate job only appends to RATE_HISTORY; the hub's rate follows its
@@ -2160,7 +2187,8 @@ def build_cn(lang):
                  "currency": {"code": "CNY", "symbol": "¥", "rate": cny_rate, "label": "위안" if lang == "ko" else "yuan"},
                  "fee": {"mode": "platform", "threshold": 200, "rate": 0.03},
                  "title": "중국 여행·출장 허브" if lang == "ko" else "China Travel & Business Hub",
-                 "local": "西安 · 上海 · 青岛 · 烟台 · 北京 · 成都 · 重庆 · 杭州 · 宝鸡 · 渭南 · 延安 · 汉中 · 榆林 · 咸阳 · 铜川 · 商洛 旅帖"},
+                 "local": "西安 · 上海 · 青岛 · 烟台 · 北京 · 成都 · 重庆 · 杭州 · 宝鸡 · 渭南 · 延安 · 汉中 · 榆林 · 咸阳 · 铜川 · 商洛 旅帖",
+                 "statusChecked": STATUS_CHECKED},
         "cities": cities,
         "groups": groups_for(lang),
         "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic}
@@ -2245,6 +2273,7 @@ def build_cn(lang):
 def build_jp(lang):
     en = load("en_jp.json")
     ko = load("ko_jp.json")
+    status_src = (ko if lang == "ko" else en).get("PLACE_STATUS") or {}
     rj = load("rate_history_jp.json").get("RATE_HISTORY") or []
     photos = PLACE_PHOTOS
     tickets = {t["id"]: t for t in ko["KGTICKETS"]}
@@ -2313,6 +2342,7 @@ def build_jp(lang):
         kurl = klook_product_url(lang, pid)
         if kurl:
             base["klook"] = kurl
+        apply_status(base, status_src.get(pid))
         places.append(base)
     refine_cats(places, "jp")
     data = {
@@ -2323,7 +2353,7 @@ def build_jp(lang):
                               "per": 100, "label": "엔" if lang == "ko" else "yen"},
                  "fee": {"mode": "card", "threshold": 0, "rate": 0.015},
                  "title": "일본 여행·출장 허브" if lang == "ko" else "Japan Travel & Business Hub",
-                 "local": "鹿児島 旅帖"},
+                 "local": "鹿児島 旅帖", "statusChecked": STATUS_CHECKED},
         "cities": [city],
         "groups": groups_for(lang),
         "cats": [{"key": k, "name": n if lang == "ko" else en_, "ic": ic}

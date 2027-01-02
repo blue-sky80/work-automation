@@ -794,6 +794,40 @@ dialog::backdrop{background:rgba(20,14,10,.55)}
 .rec-t b .nm-ph,.planitem .n b .nm-ph,.dlg-h h3 .nm-ph{font-weight:700}
 #mpChips .chip .nm-ph{font-size:9px;padding:0 4px;margin-left:3px}
 .msrow-n b .nm-ph{font-size:9px;padding:0 4px}
+/* v2.20.0 — 폐업·휴관·변경 상태 배지. 있을 때만 붙고, 목록·검색·코스·지도 칩에는 짧은 배지만 */
+.badge.st-badge{display:inline-flex;align-items:center;vertical-align:middle;gap:2px;margin-left:4px;padding:0 6px;
+  font-family:var(--body);font-size:10px;font-weight:700;line-height:1.55;white-space:nowrap;letter-spacing:0}
+.badge.st-closed{background:var(--red);border-color:var(--red);color:#fff6ea}
+.badge.st-temp_closed{background:var(--red-soft);border-color:var(--red);color:var(--red2)}
+.badge.st-changed{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+@media(prefers-color-scheme:dark){
+  .badge.st-closed{background:#e0705c;border-color:#e0705c;color:#1a1210}
+  .badge.st-temp_closed{background:var(--red-soft);border-color:#6d3a29;color:#f08a76}
+  .badge.st-changed{background:var(--gold-soft);border-color:#5a4720;color:#d6a94c}
+}
+.spot-h .t b .st-badge{flex:none;margin-left:0;margin-top:1px}
+.qrow .qn .st-badge{font-size:9.5px}
+#mpChips .chip .st-badge{font-size:9px;padding:0 4px;margin-left:3px}
+.msrow-n b .st-badge{font-size:9px;padding:0 4px;margin-left:3px}
+/* 상세 팝업 제목 — 제목 옆에 상태 배지 + 날짜·변경 사유. inline 흐름이라 폭이 모자라면(모바일 390) 통째로 바로 아래 줄로 깔끔히 내려간다 */
+.st-head{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 5px;max-width:100%;vertical-align:middle}
+.st-head .st-badge{margin-left:4px;font-size:10px;padding:1px 7px}
+.st-head-tx{font-size:11.5px;line-height:1.45;color:var(--ink2);font-weight:700;min-width:0;overflow-wrap:anywhere}
+.st-temp_closed .st-head-tx,.st-closed .st-head-tx{color:var(--red2)}
+.st-changed .st-head-tx{color:#7d5c16}
+@media(prefers-color-scheme:dark){
+  .st-temp_closed .st-head-tx,.st-closed .st-head-tx{color:#f08a76}
+  .st-changed .st-head-tx{color:#d6a94c}
+}
+/* 상세 팝업 본문 맨 위의 휴관·변경 안내 상자 */
+.st-call{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--card2)}
+.st-call.st-temp_closed,.st-call.st-closed{border-color:var(--red);background:var(--red-soft)}
+.st-call.st-changed{border-color:var(--gold);background:var(--gold-soft)}
+.st-call-h{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.st-call-b{flex:none;display:inline-flex;align-items:center;border-radius:999px;padding:1px 8px;background:var(--red);color:#fff6ea;font-size:11px;font-weight:700;line-height:1.55}
+.st-call.st-changed .st-call-b{background:var(--gold);color:#fff6ea}
+.st-call-tx{font-size:13px;font-weight:700;line-height:1.5;color:var(--ink);min-width:0;overflow-wrap:anywhere;flex:1 1 auto}
+.dlg-body .st-call-m{margin:4px 0 0;font-size:11px;line-height:1.5;color:var(--muted)}
 /* ---------- 함께 가면 좋은 추천 코스 (상세창 맨 아래) ---------- */
 .recs{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
 .recs h4{margin:0 0 2px}

@@ -65662,5 +65662,52 @@
         "烟台山·朝阳街·广仁路 옛 거리가 도보 거리입니다."
       ]
     }
+  },
+  "PLACE_STATUS": {
+    "wall": {
+      "status": "changed",
+      "text": "2027-01-01~04-05 제40회 신춘 등회",
+      "until": "2027-04-05"
+    },
+    "furong": {
+      "status": "changed",
+      "text": "2027-01-01~03-09 대당부용원 등회",
+      "until": "2027-03-09"
+    },
+    "xym": {
+      "status": "temp_closed",
+      "text": "2027-01-01~09-30 지하 1층 기본진열 1~3구 휴관",
+      "until": "2027-09-30"
+    },
+    "expo": {
+      "status": "temp_closed",
+      "text": "2026-12-18~ 长安塔·珍宝馆 임시휴관 · 12/28~ 儿童萌宠馆 휴관"
+    },
+    "kg": {
+      "status": "changed",
+      "text": "2027-01-02 기준 입장 마감 16:20 · 예약 5일 전으로 변경"
+    },
+    "xa-taibai": {
+      "status": "changed",
+      "text": "동계 운영 2026-12-01~2027-02-28 · 일부 구간 통제",
+      "until": "2027-02-28"
+    },
+    "qd-beer": {
+      "status": "temp_closed",
+      "text": "2026-12-01~ 리모델링 휴관 (2027-06 하순 전체 재개 예정)"
+    },
+    "yt-xipaotai": {
+      "status": "temp_closed",
+      "text": "2026-05 하순~ 보수공사 휴관 (재개 공지 대기)"
+    },
+    "yt-south": {
+      "status": "temp_closed",
+      "text": "2025-10-28~2027-06-30 개축 공사로 운행 중단",
+      "until": "2027-06-30"
+    },
+    "yt-luoshan": {
+      "status": "temp_closed",
+      "text": "2026-10-07~ 산불예방 기간 莲花盆 구역 폐쇄"
+    }
   }
 }
