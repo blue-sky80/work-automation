@@ -8,7 +8,7 @@
 검사 항목
   1) 네 본 페이지(한·영 × 중·일)와 통합 미니앱의 인라인 데이터에 태그가 없다 (city.hero 그림 제외)
   2) 01~06 탭과 가이드·자주 묻는 질문을 모두 펼친 화면의 텍스트에 `<br`, `<b>`, `</` 가 없다
-  3) 모든 장소(2043곳: 중국 943 + 일본 1008 + 한국 92)의 상세창: 태그 노출 없음, 추천 2~3곳, 각 줄에 ‘+ 담기’ 버튼
+  3) 모든 장소(2193곳: 중국 943 + 일본 1008 + 한국 242)의 상세창: 태그 노출 없음, 추천 2~3곳, 각 줄에 ‘+ 담기’ 버튼
   4) ‘+ 담기’가 실제 동선·경비에 반영되고 버튼이 `✓ 담김`으로 바뀐다
 """
 from __future__ import annotations
@@ -37,8 +37,8 @@ PAGES = [
     ("/apps/global/?c=jp", "ko-jp", 1008),
     ("/en/apps/global/", "en-cn", 943),
     ("/en/apps/global/?c=jp", "en-jp", 1008),
-    ("/apps/global/?c=kr", "ko-kr", 92),
-    ("/en/apps/global/?c=kr", "en-kr", 92),
+    ("/apps/global/?c=kr", "ko-kr", 242),
+    ("/en/apps/global/?c=kr", "en-kr", 242),
 ]
 MINI = ("/mini-apps/global-hub/index.html", "mini")
 
@@ -297,7 +297,7 @@ def run() -> int:
             mod2 = page.evaluate(ALL_MODALS)
             total += mod2["total"]; rows += mod2["rows"]
             taghits += mod2["tagHits"]; short += mod2["short"]
-            page.click('[data-country="kr"]')      # v2.21.0 — 한국 92곳
+            page.click('[data-country="kr"]')      # v2.22.0 — 한국 242곳
             page.wait_for_timeout(600)
             page.click("#tab-4")
             page.wait_for_timeout(200)
@@ -308,8 +308,8 @@ def run() -> int:
             mod3 = page.evaluate(ALL_MODALS)
             total += mod3["total"]; rows += mod3["rows"]
             taghits += mod3["tagHits"]; short += mod3["short"]
-            if total != 2043:
-                fails.append(f"mini: 상세 {total} (기대 2043)")
+            if total != 2193:
+                fails.append(f"mini: 상세 {total} (기대 2193)")
             if taghits or short:
                 fails.append(f"mini: 태그 {taghits[:3]} / 추천 {short[:3]}")
             if errs:
