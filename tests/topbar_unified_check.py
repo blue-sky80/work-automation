@@ -125,8 +125,8 @@ def _main() -> int:
                 fails.append(f"{width} {name} 탭 {len(d['tabLabels'])}개")
         for path, name, ncity in PAGES:
             d = data[name]
-            if len(d["labels"]) != 2 + ncity + 2:
-                fails.append(f"{width} {name} 칩 개수 {len(d['labels'])} != {2 + ncity + 2} ({d['labels']})")
+            if len(d["labels"]) != 3 + ncity + 2:   # v2.21.0: 언어 2 + 국가 3(중·일·한) + 도시 + 도구 2
+                fails.append(f"{width} {name} 칩 개수 {len(d['labels'])} != {3 + ncity + 2} ({d['labels']})")
         # 1단·2단·3단의 세로 순서
         if not (ref["top"]["y"] < ref["tabs"]["y"] < ref["region"]["y"]):
             fails.append(f"{width} 상단 3단 순서 어긋남 {ref['top']['y']}/{ref['tabs']['y']}/{ref['region']['y']}")

@@ -30,7 +30,8 @@ VISITS_ENDPOINT = RATINGS_ENDPOINT
 
 # 한 언어에 한 주소 — 두 나라 데이터를 모두 담고 ?c=jp 로 나라를 바꾼다
 HUB = {"ko": "/apps/global/", "en": "/en/apps/global/"}
-ROUTES = {(lang, country): HUB[lang] for lang in ("ko", "en") for country in ("cn", "jp")}
+COUNTRIES = ("cn", "jp", "kr")
+ROUTES = {(lang, country): HUB[lang] for lang in ("ko", "en") for country in COUNTRIES}
 # 페이지가 처음 열릴 때의 나라(주소에 ?c= 가 없을 때)
 DEFAULT_COUNTRY = "cn"
 # 2026-12-17 통합 이전 주소 — 무거운 복제본 대신 가벼운 리다이렉트 페이지만 둔다
@@ -46,16 +47,17 @@ OLD_ROUTES = [
 
 # titles carry the counts of the data they are built from, so a data rebuild never
 # leaves a stale number in the page head
-def titles(lang, cn, jp):
-    """The one hub page covers both countries, so its title and description count both."""
+def titles(lang, cn, jp, kr=None):
+    """The one hub page covers China, Japan and Korea (v2.21.0), so its title and description count all three."""
     n_cn, n_jp = len(cn["places"]), len(jp["places"])
-    n_total = n_cn + n_jp
-    g_total = len(cn["guides"]) + len(jp["guides"])
+    n_kr = len(kr["places"]) if kr else 0
+    n_total = n_cn + n_jp + n_kr
+    g_total = len(cn["guides"]) + len(jp["guides"]) + (len(kr["guides"]) if kr else 0)
     if lang == "ko":
-        return ("중국·일본 여행·출장 허브",
-                f"중국 여행·출장 수첩 — 시안·상하이·칭다오·옌타이·베이징·청두·충칭·항저우와 산시성 8개 도시(바오지·웨이난·옌안·한중·위린·셴양·퉁촨·상뤄) {n_cn}곳과 가고시마 {n_jp:,}곳, 모두 {n_total:,}곳의 2026년 12월 요금과 운영시간, 위안·엔 경비 계산(수수료 포함), 티켓·체험, 출발 전 준비 매뉴얼, 준비 체크리스트, 코스 플래너, 동선 지도, 실전 가이드 {g_total}편.")
-    return ("China & Japan Travel & Business Hub",
-            f"China and Japan travel and business hub in English: {n_cn} places across Xi'an, Shanghai, Qingdao, Yantai, Beijing, Chengdu, Chongqing, Hangzhou and eight Shaanxi cities (Baoji, Weinan, Yan'an, Hanzhong, Yulin, Xianyang, Tongchuan, Shangluo) and {n_jp:,} in Kagoshima — {n_total:,} places with December 2026 prices and hours, a yuan/yen budget sheet, tickets, a pre-flight manual, a checklist, a course planner, a route map and {g_total} field guides.")
+        return ("중국·일본·한국 여행·출장 허브",
+                f"중국 여행·출장 수첩 — 시안·상하이·칭다오·옌타이·베이징·청두·충칭·항저우와 산시성 8개 도시(바오지·웨이난·옌안·한중·위린·셴양·퉁촨·상뤄) {n_cn}곳과 가고시마 {n_jp:,}곳, 한국 17개 시·도 {n_kr}곳, 모두 {n_total:,}곳의 요금과 운영시간, 위안·엔·원 경비 계산(수수료 포함), 티켓·체험, 출발 전 준비 매뉴얼, 준비 체크리스트, 코스 플래너, 동선 지도, 실전 가이드 {g_total}편.")
+    return ("China & Japan & Korea Travel & Business Hub",
+            f"China, Japan and Korea travel and business hub in English: {n_cn} places across Xi'an, Shanghai, Qingdao, Yantai, Beijing, Chengdu, Chongqing, Hangzhou and eight Shaanxi cities (Baoji, Weinan, Yan'an, Hanzhong, Yulin, Xianyang, Tongchuan, Shangluo), {n_jp:,} in Kagoshima and {n_kr} across all 17 provinces and cities of Korea — {n_total:,} places with prices and hours, a yuan/yen/won budget sheet, tickets, a pre-flight manual, a checklist, a course planner, a route map and {g_total} field guides.")
 
 LABELS = {
     "ko": {"brand": "여행·출장 허브", "menu": "메뉴", "where": "국가·지역", "city": "지역",
@@ -144,16 +146,15 @@ def noscript(d, L):
 def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
     d = load(lang, country)
     L = LABELS[lang]
-    other_country = "jp" if country == "cn" else "cn"
-    routes = {"ko": {"cn": ROUTES[("ko", "cn")], "jp": ROUTES[("ko", "jp")]},
-              "en": {"cn": ROUTES[("en", "cn")], "jp": ROUTES[("en", "jp")]}}
+    routes = {lg: {c: ROUTES[(lg, c)] for c in COUNTRIES} for lg in ("ko", "en")}
     url = SITE + ROUTES[(lang, country)]
-    cn, jp = (d, load(lang, other_country)) if country == "cn" else (load(lang, other_country), d)
+    cn, jp, kr = load(lang, "cn"), load(lang, "jp"), load(lang, "kr")
+    others = [load(lang, c) for c in COUNTRIES if c != country]
     n_places = len(d["places"])
     n_guides = len(d["guides"])
-    n_total = len(cn["places"]) + len(jp["places"])
-    g_total = len(cn["guides"]) + len(jp["guides"])
-    title, desc = titles(lang, cn, jp)
+    n_total = len(cn["places"]) + len(jp["places"]) + len(kr["places"])
+    g_total = len(cn["guides"]) + len(jp["guides"]) + len(kr["guides"])
+    title, desc = titles(lang, cn, jp, kr)
     # in the app the page's <title> is the mini-app's name in the tab list; the merged copy
     # carries both countries, so it gets a both-country name. On the site the one hub page
     # names both countries too, and hub.js keeps that title on a country switch.
@@ -202,22 +203,23 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
                   f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS}" crossorigin="anonymous"></script>')
         scripts = f'<script id="hub-data" type="application/json">{payload}</script>\n'
 
-    od = load(lang, other_country)
-    if mini:
-        for c in od["cities"]:
-            imgs = ((c.get("map") or {}).get("img") or [])
-            for im in imgs:
-                im["file"] = "map/" + os.path.basename(im["file"])
-            c["map"] = {"img": imgs}
-        for p in od["places"]:
-            if (p.get("img") or "").startswith("/assets/hub/img/"):
-                sh = SHEETS.get(p["id"])
-                if sh:
-                    p["imgSheet"] = {"f": "img/places/" + sh["sheet"], "c": sh["col"],
-                                     "r": sh["row"], "cols": sh["cols"], "rows": sh["rows"]}
-                p.pop("img", None)   # 앱 폴더에 없는 사이트 경로는 남기지 않는다(접촉판이 있는 곳만 imgSheet)
-                p.pop("imgs", None)  # 갤러리 목록도 앱에서는 접촉판 1장만 (v2.16.0)
-    op = json.dumps(od, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    ops = []
+    for od in others:
+        if mini:
+            for c in od["cities"]:
+                imgs = ((c.get("map") or {}).get("img") or [])
+                for im in imgs:
+                    im["file"] = "map/" + os.path.basename(im["file"])
+                c["map"] = {"img": imgs}
+            for p in od["places"]:
+                if (p.get("img") or "").startswith("/assets/hub/img/"):
+                    sh = SHEETS.get(p["id"])
+                    if sh:
+                        p["imgSheet"] = {"f": "img/places/" + sh["sheet"], "c": sh["col"],
+                                         "r": sh["row"], "cols": sh["cols"], "rows": sh["rows"]}
+                    p.pop("img", None)   # 앱 폴더에 없는 사이트 경로는 남기지 않는다(접촉판이 있는 곳만 imgSheet)
+                    p.pop("imgs", None)  # 갤러리 목록도 앱에서는 접촉판 1장만 (v2.16.0)
+        ops.append(json.dumps(od, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     b = {"lang": lang, "country": country, "city": default_city, "routes": routes, "site": SITE,
          "manual": True, "planner2": True}
     if mini:
@@ -264,12 +266,14 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
     manual = f"<script>{manual_js}</script>\n" if mini else '<script src="/assets/hub/manual.js?v=' + asset_version() + '" defer></script>\n'
     entrym = (f"<script>{entry_manual_js}</script>\n" if mini else
               '<script src="/assets/hub/entry-manual.js?v=' + asset_version() + '" defer></script>\n')
+    other_tags = "".join(f'<script id="hub-data-{i + 2}" type="application/json">{op}</script>\n'
+                         for i, op in enumerate(ops))
     scripts = (f'<script id="hub-data" type="application/json">{payload}</script>\n'
-               f'<script id="hub-data-2" type="application/json">{op}</script>\n'
+               + other_tags +
                f'<script>window.HUB_BOOT = {boot};</script>\n' + manual + entrym + mjs + engine + ratings + visits)
 
     # 한 페이지에 두 나라가 있으므로 색인 목록도 두 나라를 함께 담는다(합계·순번은 이어서)
-    listed = cn["places"][:40] + jp["places"][:40]
+    listed = cn["places"][:40] + jp["places"][:40] + kr["places"][:40]
     items = ",".join(json.dumps({"@type": "ListItem", "position": i + 1, "name": p["name"]}, ensure_ascii=False)
                      for i, p in enumerate(listed))
     head = f"""<!DOCTYPE html>
@@ -303,7 +307,7 @@ def page(lang, country=DEFAULT_COUNTRY, mini=False, mini_title=None):
 </head>
 <body data-city="{default_city}" data-country="{country}">
 <div id="app"></div>
-{'' if mini else noscript(cn, L) + noscript(jp, L)}
+{'' if mini else noscript(cn, L) + noscript(jp, L) + noscript(kr, L)}
 {scripts}
 </body>
 </html>
@@ -374,9 +378,9 @@ def main():
     # One mini-app carries both countries behind the country toggle, so only the
     # merged copy is written; the old Japan-only mini-app was retired 2026-12-11
     # and its source is kept in backups/2026-12-11-old-japan-miniapp/.
-    cn, jp = load("ko", "cn"), load("ko", "jp")
-    merged_title = ("중국·일본 여행·출장 허브 — "
-                    f"{len(cn['places']) + len(jp['places'])}곳 · 가이드 {len(cn['guides']) + len(jp['guides'])}편")
+    cn, jp, kr = load("ko", "cn"), load("ko", "jp"), load("ko", "kr")
+    merged_title = ("중국·일본·한국 여행·출장 허브 — "
+                    f"{len(cn['places']) + len(jp['places']) + len(kr['places'])}곳 · 가이드 {len(cn['guides']) + len(jp['guides']) + len(kr['guides'])}편")
     mini = "/workspace/mini-apps/global-hub"
     if os.path.isdir(mini):
         d = os.path.join(mini, "index.html")

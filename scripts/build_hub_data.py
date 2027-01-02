@@ -59,7 +59,7 @@ if os.path.exists(ADMIN_MAP_PATH):
     with open(ADMIN_MAP_PATH, encoding="utf-8") as f:
         ADMIN_MAP = json.load(f)
 
-COUNTRY_LOCAL = {"cn": "中国", "jp": "日本"}
+COUNTRY_LOCAL = {"cn": "中国", "jp": "日本", "kr": "대한민국"}
 
 
 def admin_of(data, pid):
@@ -755,6 +755,7 @@ GUIDE_CAT_BY_ID = {
     "g-budget": "money", "g-car": "transport", "g-ibusuki": "onsen", "g-onsen": "onsen",
     "g-sakura": "sight", "g-shiden": "transport", "g-volcano": "safety", "g-yakushima": "plan",
     "g-stay-areas": "stay",
+    "g-kr-transit": "transport", "g-kr-etiquette": "culture",
 }
 # a guide added later (the morning job adds one nearly every day) has no row above yet:
 # its free tag is read against these words, then its title, before it lands in 명소·자연.
@@ -1378,6 +1379,7 @@ CITY_PREFIX = ("sh-", "qd-", "yt-", "kgh-", "koj-")
 #              시(cc/regionKey/cityKey) / 구·현(cc/regionKey/cityKey/districtKey).
 #              지역 조회 시 그 노드(또는 하위·상위 노드)에 걸리는 지역 가이드만 상단에 뜬다.
 GUIDE_COMMON = {
+    "kr": {"g-kr-transit", "g-kr-etiquette"},
     "cn": {
         "g-amap", "g-courier-sf", "g-delivery", "g-didi", "g-entry", "g-esim", "g-esim-vpn",
         "g-fapiao", "g-lost-passport", "g-pay", "g-pay-limit", "g-rail", "g-tax-refund", "g-security-battery", "g-domestic-flight", "g-2027-holidays", "sh-g-esim", "sh-g-pay",
@@ -2416,6 +2418,21 @@ def build_jp(lang):
     return data
 
 
+
+def build_kr(lang):
+    """한국(KR) — 17개 시·도 · 1등급 장소 + 아고다·트립 조회 숙소.
+    원천(assets/hub/src/{lang}_kr.json)이 이미 허브 데이터 모양(장소·도시·체크리스트·FAQ)으로
+    조립되어 있고, 여기서는 가이드(guides.json 의 ko-kr/en-kr)와 기존 단계(추천·정리·행정구역)만
+    붙인다. en_clean 은 러시아어가 섞일 여지가 없어 건너뛴다(원문이 영어)."""
+    data = json.loads(json.dumps(load("ko_kr.json" if lang == "ko" else "en_kr.json")))
+    en_src = load("en_kr.json")
+    kr_cities = [{"key": c["key"], "en": c["name"], "ko": c["name"]} for c in en_src["cities"]]
+    guides = build_guides(load("guides.json"), lang, "kr", kr_cities)
+    for g in guides:
+        g["city"] = ""      # 한국 가이드는 나라 전체 공통 — 도시별로 걸리지 않는다
+    data["guides"] = guide_scope(guides, kr_cities, lang, "kr")
+    return data
+
 def add_check_links(data):
     """a checklist line that tells you to buy an eSIM should open the shop."""
     ko = data["lang"] == "ko"
@@ -2471,9 +2488,9 @@ def en_clean(data):
 def main():
     os.makedirs(OUT, exist_ok=True)
     for lang in ("ko", "en"):
-        for country, fn in (("cn", build_cn), ("jp", build_jp)):
+        for country, fn in (("cn", build_cn), ("jp", build_jp), ("kr", build_kr)):
             data = fn(lang)
-            if lang == "en":
+            if lang == "en" and country != "kr":
                 data = en_clean(data)
             add_recs(data)
             data = clean_tree(data)

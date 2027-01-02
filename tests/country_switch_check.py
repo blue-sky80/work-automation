@@ -142,7 +142,8 @@ def web_runs(b):
             check(allon["spots"] > prev, f"C {tag}: 도시 추가 후 장소 {prev} → {allon['spots']}")
             page.click('#rgSwitch [data-city="*"]')
             page.wait_for_timeout(400)
-            check(len(state(page)["cities"]) == 4, f"C {tag}: 전체 버튼")
+            n_all = page.evaluate("() => document.querySelectorAll('#rgSwitch [data-city]:not([data-city=\"*\"])').length")
+            check(len(state(page)["cities"]) == n_all and state(page)["allOn"], f"C {tag}: 전체 버튼")
             ctx.close()
 
     # D. 저장값 fn.hub.country=jp 가 중국 주소를 가로채지 않는다

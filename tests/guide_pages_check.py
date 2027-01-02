@@ -145,6 +145,31 @@ def main(argv: list[str] | None = None) -> int:
     expected_urls: set[str] = {f"{SITE}/", f"{SITE}/apps/", f"{SITE}/about/", f"{SITE}/privacy/",
                                f"{SITE}/terms/", f"{SITE}/apps/global/"}
 
+    # 한국(KR) 가이드 — v2.21.0. 앱/일본 가이드와 같은 규격이되 자기 폴더(apps/korea/guides/)를 쓴다
+    kr_data = json.loads((ROOT / "assets" / "hub" / "data" / "ko-kr.json").read_text(encoding="utf-8"))
+    kr_ids = {g["id"] for g in kr_data["guides"]}
+    for lang_prefix, folder in (("", "apps/korea"), ("en/", "en/apps/korea")):
+        gdir = ROOT / folder / "guides"
+        pages = {q.parent.name for q in gdir.glob("*/index.html")}
+        eq(f"korea {lang_prefix or 'ko'} 개별 페이지 = 데이터", pages, kr_ids)
+        idx = gdir / "index.html"
+        ck(f"korea {lang_prefix or 'ko'} 목록 페이지", idx.is_file())
+        linked = set(re.findall(r'href="[^"]*guides/([a-z0-9-]+)/"', read(idx) if idx.is_file() else ""))
+        ck(f"korea {lang_prefix or 'ko'} 목록 링크 = 데이터", kr_ids <= linked, str(sorted(kr_ids - linked)[:3]))
+        if not lang_prefix:
+            expected_urls.add(f"{SITE}/{folder}/guides/")
+        for gid in kr_ids:
+            if not lang_prefix:
+                expected_urls.add(f"{SITE}/{folder}/guides/{gid}/")
+            gp = gdir / gid / "index.html"
+            ck(f"korea {gid} 페이지", gp.is_file())
+            if gp.is_file():
+                gs = read(gp)
+                ck(f"korea {gid} canonical", f'<link rel="canonical" href="{SITE}/{folder}/guides/{gid}/"' in gs)
+                ck(f"korea {gid} hreflang en", 'hreflang="en"' in gs)
+                ck(f"korea {gid} 허브 링크", "apps/global/" in gs)
+                ck(f"korea {gid} AdSense", ADS_CLIENT in gs)
+
     # 허브 본체는 2026-12-17 통합 뒤 /apps/global/ 하나 — 두 나라 목록이 그 안에 있다
     hub = read(ROOT / "apps" / "global" / "index.html")
     for region in REGIONS:
@@ -215,8 +240,8 @@ def main(argv: list[str] | None = None) -> int:
     ck("sitemap 전부 https", all(u.startswith("https://opennoteworks.com/") for u in locs))
     missing_files = [u for u in locs if web_to_file(u) is None or not (web_to_file(u)).is_file()]
     ck("sitemap 모든 URL의 파일 존재", not missing_files, str(missing_files[:3]))
-    eq("sitemap 한국어 가이드 수", len([u for u in ko_locs if "/guides/" in u and not u.endswith("/guides/")]), 107)
-    eq("sitemap 영어 가이드 수", len([u for u in en_locs if "/guides/" in u and not u.endswith("/guides/")]), 107)
+    eq("sitemap 한국어 가이드 수", len([u for u in ko_locs if "/guides/" in u and not u.endswith("/guides/")]), 107 + len(kr_ids))
+    eq("sitemap 영어 가이드 수", len([u for u in en_locs if "/guides/" in u and not u.endswith("/guides/")]), 107 + len(kr_ids))
     bad_lastmod = [
         el.findtext("sm:lastmod", namespaces=ns)
         for el in tree.getroot().findall("sm:url", ns)

@@ -44,7 +44,7 @@ PAGES = [("ko", "/apps/global/"), ("en", "/en/apps/global/")]
 S = {
     "ko": {
         "regionBtn": "지역 선택", "title": "지역 선택", "save": "저장", "reset": "초기화",
-        "cn": "중국", "jp": "일본", "world": "세계",
+        "cn": "중국", "jp": "일본", "kr": "한국", "world": "세계",
         "shaanxi": "산시성", "shandong": "산둥성", "xian": "시안시", "sh": "상하이시",
         "huangpu": "황푸구", "pudong": "푸둥신구", "xianShort": "시안", "shShort": "상하이",
         "kgPref": "가고시마현", "kgCity": "가고시마시", "kgCityDistrict": "가고시마시·시내·긴코만", "kgArea": "시내·긴코만",
@@ -58,7 +58,7 @@ S = {
     },
     "en": {
         "regionBtn": "Regions", "title": "Choose regions", "save": "Save", "reset": "Reset",
-        "cn": "China", "jp": "Japan", "world": "World",
+        "cn": "China", "jp": "Japan", "kr": "Korea", "world": "World",
         "shaanxi": "Shaanxi", "shandong": "Shandong", "xian": "Xi'an", "sh": "Shanghai",
         "huangpu": "Huangpu District", "pudong": "Pudong New Area", "xianShort": "Xi'an", "shShort": "Shanghai",
         "kgPref": "Kagoshima Prefecture", "kgCity": "Kagoshima", "kgCityDistrict": "Kagoshima·City & Kinko Bay", "kgArea": "City & Kinko Bay",
@@ -323,9 +323,9 @@ def run_main_flow(b, base, lang, path):
     check(p["saveBtn"] == S_["save"], f"{tag} 저장 버튼 글자 {p['saveBtn']!r}")
     check("✕" in p["closeBtn"], f"{tag} 닫기 버튼 {p['closeBtn']!r}")
     cty = p["countries"]
-    check(len(cty) == 2 and cty[0]["k"] == "cn" and cty[1]["k"] == "jp", f"{tag} 국가 배지 {cty}")
-    check(S_["cn"] in cty[0]["t"] and S_["jp"] in cty[1]["t"], f"{tag} 국가 배지 이름 {cty}")
-    check(S_["title"] in p["header"] and cty[0]["t"] in p["header"] and cty[1]["t"] in p["header"],
+    check(len(cty) == 3 and [c["k"] for c in cty] == ["cn", "jp", "kr"], f"{tag} 국가 배지 {cty}")
+    check(S_["cn"] in cty[0]["t"] and S_["jp"] in cty[1]["t"] and S_["kr"] in cty[2]["t"], f"{tag} 국가 배지 이름 {cty}")
+    check(S_["title"] in p["header"] and cty[0]["t"] in p["header"] and cty[1]["t"] in p["header"] and cty[2]["t"] in p["header"],
           f"{tag} 헤더(제목 옆 국가 목록) {p['header']!r}")
     hdr = page.evaluate("""() => {
       const s = document.querySelector('#adminSave').getBoundingClientRect();
@@ -342,7 +342,7 @@ def run_main_flow(b, base, lang, path):
     page.wait_for_timeout(650)
     p = probe(page)
     check(p["path"] == "", f"{tag} 세계 단계 이동 {p['path']!r} crumb {p['crumb']!r}")
-    check(sorted(x["k"] for x in p["polys"]) == ["cn", "jp"], f"{tag} 세계지도 폴리곤 {[x['k'] for x in p['polys']]}")
+    check(sorted(x["k"] for x in p["polys"]) == ["cn", "jp", "kr"], f"{tag} 세계지도 폴리곤 {[x['k'] for x in p['polys']]}")
     xy = pt(page, "cn")
     page.mouse.move(xy[0], xy[1])
     page.wait_for_timeout(200)
@@ -439,7 +439,7 @@ def run_main_flow(b, base, lang, path):
     check(p["dlg"] is False, f"{tag} 저장하고 닫기 → 닫힘")
     check(p["spots"] == 301, f"{tag} 산둥성 저장 → 301곳 ({p['spots']})")
     check(p["toggleOn"] == "cn" and p["levels"] == E[lang]["shandong"], f"{tag} 저장 뒤 상단 바 경로 {p['levels']!r} toggle={p['toggleOn']!r}")
-    check(p["toggles"] == ["cn", "jp"], f"{tag} 저장 뒤에도 국가 버튼 중국·일본 그대로 {p['toggles']}")
+    check(p["toggles"] == ["cn", "jp", "kr"], f"{tag} 저장 뒤에도 국가 버튼 중국·일본 그대로 {p['toggles']}")
     all_path_checks(p, tag + "/shandong", E[lang]["shandong"], ["cn/shandong"])
 
     # ---------- ③ 재진입: 저장 상태가 지도에 그대로 (산둥성 전체 선택 = 진한 색)
@@ -658,7 +658,7 @@ def run_filter_steps(b, base):
     page.wait_for_timeout(600)
     p = probe(page)
     check(p["spots"] == 943, f"{tag} 중국 전체 943 ({p['spots']})")
-    check(p["toggleOn"] == "cn" and p["toggles"] == ["cn", "jp"], f"{tag} 상단 바 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
+    check(p["toggleOn"] == "cn" and p["toggles"] == ["cn", "jp", "kr"], f"{tag} 상단 바 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
 
     # 2) 다시 열면 세계(중국 선택 상태) → 중국 확대 → 산시성 두 번 → 드롭다운에서 시안시 → 저장 → 356
     open_popup(page)
@@ -733,7 +733,7 @@ def run_filter_steps(b, base):
     all_path_checks(p, tag + "/412", E[lang]["xian_sh_huangpu"] + " · " + S_["pudong"],
                     ["cn/shaanxi/xian", "cn/municipality/sh", "cn/municipality/sh/huangpu", "cn/municipality/sh/pudong"])
     check(p["levelBranches"] == 2, f"{tag} 412 경로 갈래 수 {p['levelBranches']}")
-    check(p["toggleOn"] == "cn" and p["toggles"] == ["cn", "jp"], f"{tag} 상단 바 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
+    check(p["toggleOn"] == "cn" and p["toggles"] == ["cn", "jp", "kr"], f"{tag} 상단 바 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
     check(p["guide"] != "" and "📚" in p["guide"] and "가이드" in p["guide"], f"{tag} 지역 가이드 칩 {p['guide']!r}")
     check(p["guideCards"] == 0, f"{tag} 지역 가이드 기본 접힘")
 
@@ -809,7 +809,7 @@ def run_jp(b, base):
     page.click('#admCrumb [data-admin-jump=""]')
     page.wait_for_timeout(650)
     p = probe(page)
-    check(p["path"] == "" and sorted(x["k"] for x in p["polys"]) == ["cn", "jp"], f"{tag} 세계 {p['path']}")
+    check(p["path"] == "" and sorted(x["k"] for x in p["polys"]) == ["cn", "jp", "kr"], f"{tag} 세계 {p['path']}")
     click_key(page, "jp", wait=650)
     p = probe(page)
     # 2026-12-29 v2.8.0 — 일본은 중국의 성 묶음과 같은 구조: «가고시마현» 하나의 통합 폴리곤으로 보인다
@@ -916,7 +916,7 @@ def run_country_toggle_roundtrip(b, base, lang, path):
 
     # 초기 중국 · 시안: 국가 버튼 중국·일본이 옆에 보인다
     p = probe(page)
-    check(p["toggleOn"] == "cn" and p["toggles"] == ["cn", "jp"], f"{tag} 초기 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
+    check(p["toggleOn"] == "cn" and p["toggles"] == ["cn", "jp", "kr"], f"{tag} 초기 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
     check(p["spots"] == 356, f"{tag} 초기 356 ({p['spots']})")
 
     # 지역 선택 팝업: 日本 → 가고시마현 → 저장
@@ -927,7 +927,7 @@ def run_country_toggle_roundtrip(b, base, lang, path):
     page.click("#adminSave")
     page.wait_for_timeout(700)
     p = probe(page)
-    check(p["toggleOn"] == "jp" and p["toggles"] == ["cn", "jp"], f"{tag} 저장 뒤 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
+    check(p["toggleOn"] == "jp" and p["toggles"] == ["cn", "jp", "kr"], f"{tag} 저장 뒤 국가 버튼 {p['toggleOn']!r} {p['toggles']}")
     all_path_checks(p, tag + "/saved", E[lang]["kg_pref"], ["jp/kagoshima"])
     check(p["levelsChips"] == [S_["kgPref"]], f"{tag} 저장 뒤 선택 항목 {p['levelsChips']}")
     check(p["spots"] == 1008, f"{tag} 저장 뒤 1008 ({p['spots']})")
@@ -1033,7 +1033,7 @@ def run_hierarchy_matrix(b, base, lang, path):
             p = probe(page)
             all_path_checks(p, tag, exp, keys)
             check(p["overflow"] == 0 and p["barOverflowX"] == 0, f"{tag} 가로 넘침 {p['overflow']}/{p['barOverflowX']}")
-            check(p["toggles"] == ["cn", "jp"] and p["toggleOn"] == cc, f"{tag} 국가 버튼 상시 {p['toggles']} on={p['toggleOn']!r}")
+            check(p["toggles"] == ["cn", "jp", "kr"] and p["toggleOn"] == cc, f"{tag} 국가 버튼 상시 {p['toggles']} on={p['toggleOn']!r}")
             check(p["levelSeps"].count(">") == exp.count(" > ") and p["levelSeps"].count("·") == exp.count(" · "),
                   f"{tag} 구분자 {p['levelSeps']} vs {exp!r}")
             if cc == "cn" and sel == ["cn/shaanxi/xian/yanta"]:
@@ -1056,7 +1056,7 @@ def run_hierarchy_matrix(b, base, lang, path):
                 page.wait_for_timeout(400)
                 p3 = probe(page)
                 check(p3["levels"] is None and p3["oldChips"] == 0, f"{tag} 시안 해제 뒤 기본 바 {p3['levels']!r}")
-                check(p3["toggles"] == ["cn", "jp"] and p3["spots"] == 356, f"{tag} 해제 뒤 국가 버튼/목록 {p3['toggles']} {p3['spots']}")
+                check(p3["toggles"] == ["cn", "jp", "kr"] and p3["spots"] == 356, f"{tag} 해제 뒤 국가 버튼/목록 {p3['toggles']} {p3['spots']}")
             check(not errs, f"{tag} 콘솔 에러 {errs[:2]}")
             ctx.close()
 
@@ -1118,7 +1118,7 @@ def run_shots(b, base):
     page.click('#admCrumb [data-admin-jump=""]')
     page.wait_for_timeout(700)
     p = probe(page)
-    check(p["path"] == "" and len(p["polys"]) == 2, f"{tag} 세계 지도 화면")
+    check(p["path"] == "" and len(p["polys"]) == 3, f"{tag} 세계 지도 화면")
     page.screenshot(path=str(TMP / "hub_v23_popup_world_390.png"))
     if errs:
         fails.append(f"{tag} 콘솔 에러 {errs[:3]}")

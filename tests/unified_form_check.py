@@ -110,7 +110,7 @@ def run() -> int:
                 d = page.evaluate(PROBE)
                 if len(d["tabs"]) != 6:
                     fails.append(f"{name} 탭 {len(d['tabs'])}개 {d['tabs']}")
-                if d["countries"] != 2:
+                if d["countries"] != 3:
                     fails.append(f"{name} 국가 칩 {d['countries']}개")
                 if d["places"] < 1:
                     fails.append(f"{name} 장소 카드 없음")

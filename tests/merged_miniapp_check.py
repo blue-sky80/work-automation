@@ -30,8 +30,9 @@ def expected_title() -> str:
     data = ROOT / "repo/assets/hub/data"
     cn = json.loads((data / "ko-cn.json").read_text(encoding="utf-8"))
     jp = json.loads((data / "ko-jp.json").read_text(encoding="utf-8"))
-    return (f"중국·일본 여행·출장 허브 — {len(cn['places']) + len(jp['places'])}곳 · "
-            f"가이드 {len(cn['guides']) + len(jp['guides'])}편")
+    kr = json.loads((data / "ko-kr.json").read_text(encoding="utf-8"))
+    return (f"중국·일본·한국 여행·출장 허브 — {len(cn['places']) + len(jp['places']) + len(kr['places'])}곳 · "
+            f"가이드 {len(cn['guides']) + len(jp['guides']) + len(kr['guides'])}편")
 
 
 TITLE = expected_title()
@@ -102,7 +103,7 @@ def main() -> int:
             check(d["spots"] >= 80, f"중국 장소 렌더 부족: {d['spots']}")
             check(d["overflow"] == 0, f"중국 가로 넘침: {d['overflow']}")
             check(d["country"] == "cn", f"기본 국가: {d['country']}")
-            check(d["toggles"] == 2, f"국가 토글 버튼 2개 아님: {d['toggles']}")
+            check(d["toggles"] == 3, f"국가 토글 버튼 3개 아님: {d['toggles']}")
 
             page.screenshot(path=str(ROOT / "reports/merged_mini_cn_m390.png"))
 
